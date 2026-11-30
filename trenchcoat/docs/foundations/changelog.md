@@ -2,7 +2,9 @@
 
 # Changelog
 
-## Unreleased – More from what agents show: lanes, routing, critical paths and more
+## 0.37.1 – Lanes, routing, critical paths and more; settings controls enabled again
+
+### More from what agents show: lanes, routing, critical paths and more
 
 - **[Agent Lanes](../components/agent-lanes.md):** lanes for people and tools as well as agents – `kind: "person"` draws a round avatar and `kind: "tool"` a wrench (or its own logo), each named in words before the model, so a run that passes from an agent to a person for approval to a tool reads in one view.
 - **[Agent Handoff](../components/agent-handoff.md):** a run log – `log` lists who did what and when under the handoffs, oldest first, with each handoff marked, behind a toggle that opens and closes it (`log-expanded`, `tc-log-expanded-change`).
@@ -15,7 +17,7 @@
 - **[Segmented Control](../components/segmented-control.md):** `multiple` turns it into a row of toggles – several options on at once (`values`), each a toggle button filled while it's on, arrows to move and Space or Enter to toggle, `min` to keep some on, and a cancelable `tc-values-change` with the whole list.
 - **[Shimmer Loader](../motion/shimmer-loader.md):** `tc-shimmer-fade` (`ShimmerFade`) wraps content that loads – nothing changes for `delay` ms, so fast loads never flash; then skeleton lines (or your `slot="placeholder"`) stand in for at least `min-duration` and cross-fade to the content when loading ends, with `aria-busy` throughout and no fade under reduced motion.
 
-## Unreleased – Settings controls enabled again
+### Settings controls enabled again
 
 - **[Switch](../components/switch.md), [Checkbox](../components/checkbox.md) and [Number Field](../components/number-field.md):** one that was disabled (as a form does while it saves) and then enabled again stayed disabled until something else redrew it; it's usable again straight away.
 
