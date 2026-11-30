@@ -31,8 +31,20 @@ export function renderLayers(layers, icons, stroke = 2, prefix = 'composer', pal
   }
   return content;
 }
-export function svgDocument(layers, icons, stroke, name, palette = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-label="${escapeXml(name)}">${renderLayers(layers, icons, stroke, 'export', palette)}</svg>`;
+const COMPOSITION_METADATA = 'icon-composer-composition';
+export function svgDocument(layers, icons, stroke, name, palette = {}, composition) {
+  const metadata = composition ? `<metadata id="${COMPOSITION_METADATA}">${escapeXml(JSON.stringify(composition))}</metadata>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-label="${escapeXml(name)}">${metadata}${renderLayers(layers, icons, stroke, 'export', palette)}</svg>`;
+}
+/** Reads the editable composition embedded in an SVG exported by svgDocument, or undefined when there is none. */
+export function compositionFromSvg(svg) {
+  const match = String(svg).match(new RegExp(`<metadata\\b[^>]*\\bid=["']${COMPOSITION_METADATA}["'][^>]*>([\\s\\S]*?)</metadata>`));
+  if (!match) return undefined;
+  let text = match[1].trim();
+  const cdata = text.match(/^<!\[CDATA\[([\s\S]*)\]\]>$/);
+  if (cdata) text = cdata[1];
+  else text = text.replace(/&(?:#(\d+)|#x([0-9a-f]+)|(lt|gt|quot|apos|amp));/gi, (_, dec, hex, named) => dec ? String.fromCodePoint(Number(dec)) : hex ? String.fromCodePoint(parseInt(hex, 16)) : {lt:'<',gt:'>',quot:'"',apos:"'",amp:'&'}[named.toLowerCase()]);
+  return JSON.parse(text);
 }
 export function validComposition(value, icons) {
   if(!value || value.version!==1 || typeof value.name!=='string'||value.name.length>100||!Number.isFinite(value.stroke)||value.stroke<.5||value.stroke>4||!Array.isArray(value.layers)||value.layers.length>100)return false;

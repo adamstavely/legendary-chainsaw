@@ -2,7 +2,7 @@
 import { computed, ref, watch, onMounted, useId, nextTick } from 'vue';
 import { Magnet, PenTool, Type, Square, Circle, Triangle, Diamond, Pencil, Search, Layers, Download, Plus, Minus, Undo2, Redo2, Copy, Trash2, Eye, EyeOff, ChevronUp, ChevronDown, RotateCcw, FlipHorizontal, Grid2X2, Moon, Sun, Upload, Check, Folder, Sparkles, ArrowUpRight, X } from '@lucide/vue';
 import type { Composition, IconExport, Layer, PathPoint, Palette, ColorChannel, Erasure } from './types';
-import { isSharedColor, colorStyle, drawLayer, renderLayers, svgDocument, vueDocument, validComposition } from './composition.mjs';
+import { isSharedColor, colorStyle, drawLayer, renderLayers, svgDocument, compositionFromSvg, vueDocument, validComposition } from './composition.mjs';
 import { iconToPaths, splitSegment, moveAnchor } from './vectors.mjs';
 import { fonts, shapeNames, supportedText, layerLabel, pathData } from './geometry.mjs';
 const files = import.meta.glob('/node_modules/lucide-static/icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string,string>;
@@ -210,7 +210,7 @@ function download(content:string,filename:string,type:string) {
   deliver(new Blob([content], {type}), filename, filename.endsWith('.vue') ? 'vue' : filename.endsWith('.json') ? 'json' : 'svg', content);
 }
 const safeName = computed(()=>name.value.replace(/[^a-zA-Z0-9_-]/g,'-') || 'custom-icon');
-function exportSvg() { download(svgDocument(layers.value,icons,stroke.value,name.value,palette.value),`${safeName.value}.svg`,'image/svg+xml'); }
+function exportSvg() { download(svgDocument(layers.value,icons,stroke.value,name.value,palette.value,JSON.parse(snapshot())),`${safeName.value}.svg`,'image/svg+xml'); }
 function exportVue() { download(vueDocument(layers.value,icons,stroke.value,palette.value),`${safeName.value}.vue`,'text/plain'); }
 async function exportPng() {
   const color = root.value ? getComputedStyle(root.value).getPropertyValue('--ic-icon-color').trim() || getComputedStyle(root.value).color : 'currentColor';
@@ -232,7 +232,7 @@ async function exportPng() {
   };
   img.onerror = fail; img.src = url;
 }
-async function importFile(event:Event) { const file=(event.target as HTMLInputElement).files?.[0]; if(!file)return;try{if(file.size>1_000_000)throw Error();const data=JSON.parse(await file.text());if(!validComposition(data,icons))throw Error();remember();restore(JSON.stringify(data));notify('Composition opened');}catch{notify('Could not open this composition file');}(event.target as HTMLInputElement).value=''; }
+async function importFile(event:Event) { const file=(event.target as HTMLInputElement).files?.[0]; if(!file)return;try{if(file.size>1_000_000)throw Error();const text=await file.text();const data=/\.svg$/i.test(file.name)||file.type==='image/svg+xml'||/^\s*</.test(text)?compositionFromSvg(text):JSON.parse(text);if(!validComposition(data,icons))throw Error();remember();restore(JSON.stringify(data));notify('Composition opened');}catch{notify('Could not open this composition file');}(event.target as HTMLInputElement).value=''; }
 let dragging: {x:number;y:number;startX:number;startY:number;element:SVGSVGElement;pointIndex?:number;control?:boolean|'c1'|'c2'}|undefined;
 function canvasPosition(e:{clientX:number;clientY:number}, svg:SVGSVGElement, local=false, free=false) {
   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
@@ -328,7 +328,7 @@ watch([layers,name,stroke,palette], () => {
 <template>
 <div ref="root" class="app" part="root" @keydown="keyboard" :class="{ 'dark-preview': dark }">
   <nav class="skip-links" aria-label="Editor shortcuts"><button @click="focusCanvas">Skip to canvas</button><button @click="root?.querySelector<HTMLElement>('.inspector')?.focus()">Skip to layer controls</button></nav>
-  <header part="header"><slot name="brand"><a class="brand" href="#"><span class="brand-icon"><Layers /></span>icon<span class="brand-light">composer</span><span class="beta">BETA</span></a></slot><div class="header-right"><slot name="toolbar"></slot><button class="button quiet" @click="blank">New icon</button><span v-if="storageStatus" class="saved"><span></span>{{ storageStatus }}</span><label class="button quiet file-open" part="button open-button"><Upload/> Open<input class="file-input" type="file" accept=".json" aria-label="Open composition" @change="importFile"/></label><div class="export-wrap" @focusout="($event.relatedTarget && !($event.currentTarget as HTMLElement).contains($event.relatedTarget as Node)) && (exportOpen=false)"><button class="button primary" part="button export-button" :aria-expanded="exportOpen" :aria-controls="maskId('export-options')" @click="toggleExport"><Download/> Export icon <ChevronDown/></button><div v-if="exportOpen" class="export-menu" part="export-menu" :id="maskId('export-options')" role="group" aria-label="Export formats"><button @click="exportSvg">Download SVG <span>.svg</span></button><button @click="exportVue">Vue component <span>.vue</span></button><button @click="exportPng">Transparent PNG <span>512px</span></button><button @click="download(snapshot(),`${safeName}.json`,'application/json')">Editable composition <span>.json</span></button></div></div></div></header>
+  <header part="header"><slot name="brand"><a class="brand" href="#"><span class="brand-icon"><Layers /></span>icon<span class="brand-light">composer</span><span class="beta">BETA</span></a></slot><div class="header-right"><slot name="toolbar"></slot><button class="button quiet" @click="blank">New icon</button><span v-if="storageStatus" class="saved"><span></span>{{ storageStatus }}</span><label class="button quiet file-open" part="button open-button"><Upload/> Open<input class="file-input" type="file" accept=".json,.svg,application/json,image/svg+xml" aria-label="Open composition" @change="importFile"/></label><div class="export-wrap" @focusout="($event.relatedTarget && !($event.currentTarget as HTMLElement).contains($event.relatedTarget as Node)) && (exportOpen=false)"><button class="button primary" part="button export-button" :aria-expanded="exportOpen" :aria-controls="maskId('export-options')" @click="toggleExport"><Download/> Export icon <ChevronDown/></button><div v-if="exportOpen" class="export-menu" part="export-menu" :id="maskId('export-options')" role="group" aria-label="Export formats"><button @click="exportSvg">Download SVG <span>.svg</span></button><button @click="exportVue">Vue component <span>.vue</span></button><button @click="exportPng">Transparent PNG <span>512px</span></button><button @click="download(snapshot(),`${safeName}.json`,'application/json')">Editable composition <span>.json</span></button></div></div></div></header>
   <div v-if="chrome" class="intro" part="intro"><div><div class="eyebrow">A LITTLE MIX. A NEW MEANING.</div><h1>Make an icon of your own.</h1><p>Combine icons, add labels, or draw something entirely your own.</p></div><span class="intro-note"><Sparkles/> Same strokes. New possibilities.</span></div>
   <main class="workspace" part="workspace" :inert="exportOpen">
     <aside class="library" part="library" aria-label="Toolbox">

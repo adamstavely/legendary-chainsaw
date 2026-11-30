@@ -8,3 +8,14 @@ test('cutout does not draw the cutting shape',()=>{const out=renderLayers([base,
 test('hidden layers are excluded and names are escaped',()=>{const out=svgDocument([{...base,visible:false}],icons,2,'<hello>"');assert.ok(!out.includes('<path'));assert.match(out,/&lt;hello&gt;&quot;/);});
 test('mask IDs are isolated for multiple rendered instances',()=>{assert.match(renderLayers([{...base,mode:'space'}],icons,2,'unique'),/id="unique-mask-0"/);});
 test('imports reject unknown icons and invalid transforms',()=>{const data={version:1,name:'test',stroke:2,layers:[base]};assert.ok(validComposition(data,icons));assert.ok(!validComposition({...data,layers:[{...base,icon:'unknown'}]},icons));assert.ok(!validComposition({...data,layers:[{...base,scale:0}]},icons));});
+test('exported SVG embeds the composition and can be reopened for editing',async()=>{
+  const {compositionFromSvg}=await import('../src/composition.mjs');
+  const data={version:1,name:'a <b> & "c"',stroke:2,palette:{fillColor:'#112233'},layers:[base,{...base,id:'badge',icon:'check',scale:.5,mode:'space'}]};
+  const svg=svgDocument(data.layers,icons,data.stroke,data.name,data.palette,data);
+  assert.match(svg,/<metadata id="icon-composer-composition">/);
+  assert.doesNotMatch(svg.match(/<metadata[^>]*>([\s\S]*?)<\/metadata>/)[1],/[<>]/);
+  const reopened=compositionFromSvg(svg);
+  assert.deepEqual(reopened,data);
+  assert.ok(validComposition(reopened,icons));
+  assert.equal(compositionFromSvg(svgDocument(data.layers,icons,2,'plain')),undefined);
+});
