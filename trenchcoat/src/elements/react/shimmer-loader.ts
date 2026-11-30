@@ -1,10 +1,14 @@
 import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcShimmerText, TcSkeleton } from "../shimmer-loader";
+import { TcShimmerFade, TcShimmerText, TcSkeleton } from "../shimmer-loader";
 import { h, isNode, useStaged } from "./internal";
 
 const RawSkeleton = createComponent({ tagName: "tc-skeleton", elementClass: TcSkeleton, react: React });
 const RawShimmerText = createComponent({ tagName: "tc-shimmer-text", elementClass: TcShimmerText, react: React });
+const RawShimmerFade = createComponent({ tagName: "tc-shimmer-fade", elementClass: TcShimmerFade, react: React });
+type RawShimmerFadeProps = React.ComponentProps<typeof RawShimmerFade>;
+
+export type { ShimmerFadePhase } from "../shimmer-loader";
 type RawSkeletonProps = React.ComponentProps<typeof RawSkeleton>;
 type RawShimmerTextProps = React.ComponentProps<typeof RawShimmerText>;
 
@@ -54,4 +58,32 @@ export function ShimmerText({ children, ...props }: ShimmerTextProps) {
     stage,
     h(RawShimmerText, { ...(props as RawShimmerTextProps), text: plain ? String(children) : "", content: plain ? undefined : els.content }),
   );
+}
+
+export type ShimmerFadeOwnProps = {
+  /** The content that loads – it stays where React put it, and is hidden only while the lines stand in for it */
+  children?: React.ReactNode;
+  /** The content is loading: after `delay` the lines stand in for it, until loading ends */
+  loading?: boolean;
+  /** How long a load may take, in ms, before the lines show – loads faster than this never flash */
+  delay?: number;
+  /** Once shown, the least time the lines stay, in ms */
+  minDuration?: number;
+  /** How many skeleton lines stand in for the content */
+  lines?: number;
+  /** Height of each skeleton line – a number is px, a string any CSS length */
+  lineHeight?: number | string;
+  /** Your own placeholder in place of the lines; it's given slot="placeholder" */
+  placeholder?: React.ReactNode;
+  /** Classes on the element */
+  className?: string;
+  /** The wrapper element */
+  ref?: React.Ref<TcShimmerFade>;
+};
+/** Other DOM props go to the wrapper */
+export type ShimmerFadeProps = Omit<RawShimmerFadeProps, keyof ShimmerFadeOwnProps> & ShimmerFadeOwnProps;
+
+/** Delayed skeleton lines over content that loads: no flash on fast loads, then a cross-fade to the content */
+export function ShimmerFade({ children, placeholder, ...props }: ShimmerFadeProps) {
+  return h(RawShimmerFade, props as RawShimmerFadeProps, placeholder != null ? h("div", { slot: "placeholder", "aria-hidden": true }, placeholder) : null, children);
 }

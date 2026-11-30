@@ -20,12 +20,26 @@ import { initials } from "./internal/util";
  *   · the tree pattern's keys: ↑ ↓ between the people shown, → opens or goes to the first report, ← closes or goes to
  *     the manager, Home / End, * opens every sibling, Enter or Space picks
  *   · vacant roles are dashed, away people carry a dot and the word
+ *   · agents sit in the same tree (kind: "agent"): a rounded-square agent mark, an "Agent" tag and who owns them
+ *   · `escalations` draw dashed arrows from one card to another – where a case goes when it's beyond someone – apart
+ *     from the reporting lines, with a legend, and listed in words (shown in the outline, where nothing is drawn)
  * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
  *
  *   <tc-org-chart .people=${[{ id: "ceo", name: "Ines Okafor", title: "Director" }, { id: "a", name: "Tomás Reyes", manager: "ceo" }]}></tc-org-chart>
  */
 
 export type OrgChartPersonStatus = "active" | "away" | "vacant";
+/** A person, or an agent that works in the organisation */
+export type OrgChartNodeKind = "person" | "agent";
+/** Where a case goes when it's beyond someone: drawn as a dashed arrow from one card to another */
+export type OrgChartEscalation = {
+  /** The id of who escalates */
+  from: string;
+  /** The id of who it goes to */
+  to: string;
+  /** When, in a few words: "Claims over $10,000" */
+  reason?: string;
+};
 export type OrgChartPerson = {
   id: string;
   /** The person's name; for a vacant role, what to call the gap ("Open role") */
@@ -38,6 +52,10 @@ export type OrgChartPerson = {
   avatar?: string;
   location?: string;
   status?: OrgChartPersonStatus;
+  /** "agent" draws an agent: a rounded-square agent mark (or `avatar`), an "Agent" tag and its owner. "person" by default */
+  kind?: OrgChartNodeKind;
+  /** Who answers for an agent – the id of someone in the chart, or a name */
+  owner?: string;
 };
 export type OrgChartLayout = "auto" | "tree" | "list";
 
@@ -58,6 +76,8 @@ const minusIcon = () => lucide(14, svg`<path d="M5 12h14"></path>`);
 const plusIcon = () => lucide(14, svg`<path d="M5 12h14"></path><path d="M12 5v14"></path>`);
 const fitIcon = () => lucide(14, svg`<path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>`);
 const chevron = () => lucide(12, svg`<path d="m6 9 6 6 6-6"></path>`);
+/* bot: Lucide (ISC, lucide.dev) */
+const botIcon = (size: number) => lucide(size, svg`<path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path>`);
 const arrow = () => lucide(12, svg`<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>`);
 
 /** A name's avatar colour: one of the tone families, the same for the same name */
@@ -89,12 +109,16 @@ export class TcOrgChart extends TcElement {
   @property() accessor filter = "";
   /** "tree" draws cards top-down, "list" an indented outline; "auto" is the tree, the outline when narrow */
   @property({ reflect: true }) accessor layout: OrgChartLayout = "auto";
+  /** Escalation paths: dashed arrows from one card to another, apart from the reporting lines, with a legend and a list in words */
+  @property({ attribute: false }) accessor escalations: OrgChartEscalation[] = [];
 
   @state() private accessor active: string | null = null;
   @state() private accessor zoom = 1;
   @state() private accessor matchAt = -1;
   @state() private accessor announce = "";
   @state() private accessor natural = { w: 0, h: 0 };
+  /** The escalation arrows as drawn, in the canvas's own (unzoomed) pixels */
+  @state() private accessor wires: { key: string; d: string; label: string }[] = [];
 
   private uid = `tc-org-${++uidCount}`;
   private resize: ResizeObserver | null = null;
@@ -102,6 +126,8 @@ export class TcOrgChart extends TcElement {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    cancelAnimationFrame(this.wireFrame);
+    this.wireFrame = 0;
     this.resize?.disconnect();
     this.resize = null;
   }
@@ -157,6 +183,7 @@ export class TcOrgChart extends TcElement {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    this.queueWires();
     const tree = this.querySelector<HTMLElement>(".ui-org__tree");
     if (tree && !this.resize) {
       this.resize = new ResizeObserver(() => {
@@ -164,12 +191,75 @@ export class TcOrgChart extends TcElement {
         const w = tree.offsetWidth;
         const h = tree.offsetHeight;
         if (w !== this.natural.w || h !== this.natural.h) this.natural = { w, h };
+        this.queueWires();
       });
       this.resize.observe(tree);
     } else if (!tree && this.resize) {
       this.resize.disconnect();
       this.resize = null;
     }
+  }
+
+  /** The escalations between two people in the chart, in words: "Intake agent escalates to Mara Lindqvist: Claims over $10,000" */
+  private get escalationList() {
+    return this.escalations
+      .filter((e) => e.from !== e.to && this.byId.has(e.from) && this.byId.has(e.to))
+      .map((e) => ({ e, from: this.byId.get(e.from)!, to: this.byId.get(e.to)! }));
+  }
+
+  private escalationWords(from: OrgChartPerson, to: OrgChartPerson, reason?: string) {
+    return `${from.name} escalates to ${to.name}${reason ? `: ${reason}` : ""}`;
+  }
+
+  private wireFrame = 0;
+  /** Measures the arrows on the next frame, once, after the cards have their places */
+  private queueWires() {
+    if (this.wireFrame || (!this.escalations.length && !this.wires.length)) return;
+    this.wireFrame = requestAnimationFrame(() => {
+      this.wireFrame = 0;
+      if (this.isConnected) this.measureWires();
+    });
+  }
+
+  /** Where each escalation's arrow runs, between the two cards as laid out now – only when both show, in the tree */
+  private measureWires() {
+    const canvas = this.querySelector<HTMLElement>(".ui-org__canvas");
+    const list = this.escalationList;
+    let next: { key: string; d: string; label: string }[] = [];
+    if (canvas && list.length && getComputedStyle(this.querySelector(".ui-org__tree") ?? canvas).display !== "block") {
+      const box = canvas.getBoundingClientRect();
+      const z = this.zoom || 1;
+      const at = (id: string) => {
+        const r = this.itemOf(id)?.getBoundingClientRect();
+        // Rounded to a tenth of a pixel, so a re-measure that moved nothing draws nothing new
+        const n = (v: number) => Math.round((v / z) * 10) / 10;
+        return r && r.width ? { l: n(r.left - box.left), r: n(r.right - box.left), t: n(r.top - box.top), b: n(r.bottom - box.top) } : null;
+      };
+      next = list.flatMap(({ e, from, to }) => {
+        const a = at(e.from);
+        const b = at(e.to);
+        if (!a || !b) return [];
+        const ay = (a.t + a.b) / 2;
+        const by = (b.t + b.b) / 2;
+        const acx = (a.l + a.r) / 2;
+        const bcx = (b.l + b.r) / 2;
+        let d: string;
+        if (Math.abs(acx - bcx) < (a.r - a.l) / 2) {
+          // One above the other: out of the right edges and round, clear of the reporting line between them
+          const x = Math.max(a.r, b.r);
+          const bend = x + 28;
+          d = `M ${a.r} ${ay} C ${bend} ${ay}, ${bend} ${by}, ${b.r + 6} ${by}`;
+        } else {
+          const right = bcx > acx;
+          const x1 = right ? a.r : a.l;
+          const x2 = right ? b.l - 6 : b.r + 6;
+          const mid = (x1 + x2) / 2;
+          d = `M ${x1} ${ay} C ${mid} ${ay}, ${mid} ${by}, ${x2} ${by}`;
+        }
+        return [{ key: `${e.from}>${e.to}`, d, label: this.escalationWords(from, to, e.reason) }];
+      });
+    }
+    if (next.map((w) => w.key + w.d).join("|") !== this.wires.map((w) => w.key + w.d).join("|")) this.wires = next;
   }
 
   /** The managers whose reports show: `expanded`, or the roots by default */
@@ -402,8 +492,15 @@ export class TcOrgChart extends TcElement {
   private avatar(p: OrgChartPerson, size: "md" | "sm" = "md") {
     if (p.status === "vacant") return html`<span class="ui-org__avatar" data-size=${size} data-vacant aria-hidden="true">${plusIcon()}</span>`;
     const src = safeMediaUrl(p.avatar);
+    if (p.kind === "agent")
+      return html`<span class="ui-org__avatar" data-size=${size} data-agent aria-hidden="true">${src ? html`<img src=${src} alt="" loading="lazy" decoding="async" />` : botIcon(size === "sm" ? 12 : 16)}</span>`;
     if (src) return html`<span class="ui-org__avatar" data-size=${size} aria-hidden="true"><img src=${src} alt="" loading="lazy" decoding="async" /></span>`;
     return html`<span class="ui-org__avatar" data-size=${size} data-hue=${hue(p.name)} aria-hidden="true">${initials(p.name)}</span>`;
+  }
+
+  /** An agent's owner, by name: someone in the chart, or the name given */
+  private ownerName(p: OrgChartPerson) {
+    return p.owner ? (this.byId.get(p.owner)?.name ?? p.owner) : undefined;
   }
 
   private renderPerson(p: OrgChartPerson, level: number, pos: number, size: number, open: Set<string>, seen: Set<string>): TemplateResult {
@@ -429,6 +526,7 @@ export class TcOrgChart extends TcElement {
         ?data-match=${hit}
         ?data-current=${this.hits[this.matchAt] === p.id}
         ?data-vacant=${p.status === "vacant"}
+        ?data-agent=${p.kind === "agent"}
         ?data-selected=${this.selected === p.id}
         @focus=${() => (this.active = p.id)}
         @click=${() => {
@@ -439,9 +537,11 @@ export class TcOrgChart extends TcElement {
       >
         ${this.avatar(p)}
         <span class="ui-org__who">
-          <span class="ui-org__name">${this.hl(p.name)}${p.status === "vacant" ? html`<span class="tc-sr-only">, vacant</span>` : nothing}</span>
+          <span class="ui-org__name">${this.hl(p.name)}${p.status === "vacant" ? html`<span class="tc-sr-only">, vacant</span>` : nothing}${p.kind === "agent" ? html`<span class="tc-sr-only">, agent</span>` : nothing}</span>
           ${p.title ? html`<span class="ui-org__title">${this.hl(p.title)}</span>` : nothing}
+          ${p.kind === "agent" && this.ownerName(p) ? html`<span class="ui-org__owner">Owner: ${this.ownerName(p)}</span>` : nothing}
           <span class="ui-org__meta">
+            ${p.kind === "agent" ? html`<span class="ui-org__kind" aria-hidden="true">${botIcon(11)}Agent</span>` : nothing}
             ${p.team ? html`<span class="ui-org__team">${this.hl(p.team)}</span>` : nothing}
             ${p.status === "away" ? html`<span class="ui-org__away"><span class="ui-org__dot" aria-hidden="true"></span>Away</span>` : nothing}
           </span>
@@ -485,7 +585,7 @@ export class TcOrgChart extends TcElement {
       }}>${this.avatar(x, "sm")}<span>${x.name}</span></button>`;
     return html`<div class="ui-org__strip" role="group" aria-label=${`${p.name}'s place`}>
       ${boss ? html`<span class="ui-org__step"><span class="ui-org__step-label">Reports to</span>${chip(boss)}</span>${arrow()}` : nothing}
-      <span class="ui-org__step"><span class="ui-org__step-label">${p.status === "vacant" ? "Vacant role" : "Picked"}</span><span class="ui-org__me">${this.avatar(p, "sm")}<span><strong>${p.name}</strong>${p.title ? html` · ${p.title}` : nothing}${p.location ? html` · ${p.location}` : nothing}</span></span></span>
+      <span class="ui-org__step"><span class="ui-org__step-label">${p.status === "vacant" ? "Vacant role" : p.kind === "agent" ? "Agent" : "Picked"}</span><span class="ui-org__me">${this.avatar(p, "sm")}<span><strong>${p.name}</strong>${p.title ? html` · ${p.title}` : nothing}${p.kind === "agent" && this.ownerName(p) ? html` · Owner: ${this.ownerName(p)}` : nothing}${p.location ? html` · ${p.location}` : nothing}</span></span></span>
       ${kids.length
         ? html`${arrow()}<span class="ui-org__step"><span class="ui-org__step-label">${kids.length} ${kids.length === 1 ? "report" : "reports"}</span><span class="ui-org__chips">${kids.slice(0, 6).map(chip)}${kids.length > 6 ? html`<span class="ui-org__more">+${kids.length - 6}</span>` : nothing}</span></span>`
         : nothing}
@@ -500,9 +600,11 @@ export class TcOrgChart extends TcElement {
     const n = this.hits.length;
     const scale = this.zoom;
     const seen = new Set<string>();
-    const total = this.people.filter((p) => p.status !== "vacant").length;
-    const vacant = this.people.length - total;
-    const sub = this.description ?? `${total} ${total === 1 ? "person" : "people"}${vacant ? ` · ${vacant} open ${vacant === 1 ? "role" : "roles"}` : ""}`;
+    const agents = this.people.filter((p) => p.kind === "agent" && p.status !== "vacant").length;
+    const total = this.people.filter((p) => p.status !== "vacant").length - agents;
+    const vacant = this.people.filter((p) => p.status === "vacant").length;
+    const sub = this.description ?? `${total} ${total === 1 ? "person" : "people"}${agents ? ` · ${agents} ${agents === 1 ? "agent" : "agents"}` : ""}${vacant ? ` · ${vacant} open ${vacant === 1 ? "role" : "roles"}` : ""}`;
+    const esc = this.escalationList;
     return html`
       <span class="tc-sr-only" role="status">${this.announce}</span>
       ${cardHead({ icon: orgIcon, title: this.heading, subtitle: sub, id: `${id}-title` })}
@@ -544,10 +646,27 @@ export class TcOrgChart extends TcElement {
                   <ul class="ui-org__tree" role="tree" aria-labelledby=${`${id}-title`} @keydown=${this.onTreeKey}>
                     ${this.roots.map((r, i) => this.renderPerson(r, 1, i + 1, this.roots.length, open, seen))}
                   </ul>
+                  ${this.wires.length
+                    ? html`<svg class="ui-org__wires" aria-hidden="true">
+                        <defs><marker id=${`${id}-head`} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ui-org__wire-head" d="M1 1 7 4 1 7"></path></marker></defs>
+                        ${this.wires.map((w) => svg`<path class="ui-org__wire" data-key=${w.key} d=${w.d} marker-end=${`url(#${id}-head)`}><title>${w.label}</title></path>`)}
+                      </svg>`
+                    : nothing}
                 </div>
               </div>`
             : html`<p class="ui-org__empty">No one to show yet.</p>`}
         </div>
+        ${esc.length
+          ? html`<div class="ui-org__escalations">
+              <span class="ui-org__legend" aria-hidden="true">
+                <span class="ui-org__key"><span class="ui-org__swatch"></span>Reports to</span>
+                <span class="ui-org__key" data-kind="escalation"><span class="ui-org__swatch"></span>Escalates to</span>
+              </span>
+              <ul class="ui-org__esc-list" aria-label="Escalation paths">
+                ${esc.map(({ e, from, to }) => html`<li class="ui-org__esc" data-key=${`${e.from}>${e.to}`}><strong>${from.name}</strong> escalates to <strong>${to.name}</strong>${e.reason ? html`<span class="ui-org__esc-reason">: ${e.reason}</span>` : nothing}</li>`)}
+              </ul>
+            </div>`
+          : nothing}
         ${this.renderStrip()}
       </div>
     `;
@@ -600,7 +719,12 @@ export class TcOrgChart extends TcElement {
 .ui-org__view { position: relative; max-height: var(--tc-org-view-h); overflow: auto; overscroll-behavior: contain; padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-4); cursor: grab; scrollbar-width: thin; }
 .ui-org__view[data-panning] { cursor: grabbing; user-select: none; }
 .ui-org__sizer { position: relative; min-width: 100%; }
-.ui-org__canvas { width: max-content; min-width: 100%; transform: scale(var(--org-zoom, 1)); transform-origin: 0 0; }
+.ui-org__canvas { position: relative; width: max-content; min-width: 100%; transform: scale(var(--org-zoom, 1)); transform-origin: 0 0; }
+/* Escalation arrows: dashed and in their own colour, over the cards' gaps, never in the way of a click */
+[data-ui="org"] { --tc-org-escalation: var(--tc-status-warning-solid); }
+.ui-org__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ui-org__wire { fill: none; stroke: var(--tc-org-escalation); stroke-width: 1.5; stroke-dasharray: 5 4; stroke-linecap: round; }
+.ui-org__wire-head { fill: none; stroke: var(--tc-org-escalation); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .ui-org__empty { padding: var(--tc-space-8) 0; color: var(--tc-text-muted); text-align: center; cursor: default; }
 /* Tree: top-down, a reporting line from each manager to a bar over their reports */
 .ui-org__tree { display: flex; justify-content: center; gap: var(--tc-space-6); width: max-content; margin-inline: auto; }
@@ -625,6 +749,7 @@ export class TcOrgChart extends TcElement {
 .ui-org__avatar { display: grid; flex: none; place-items: center; width: var(--tc-space-8); height: var(--tc-space-8); overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-surface-sunken); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-none); }
 .ui-org__avatar[data-size="sm"] { width: var(--tc-space-6); height: var(--tc-space-6); font-size: var(--tc-font-size-xs); }
 .ui-org__avatar > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ui-org__avatar[data-agent] { border-radius: var(--tc-avatar-radius-agent); background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-org__avatar[data-vacant] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tc-border-strong); color: var(--tc-icon-muted); }
 .ui-org__avatar[data-hue="teal"] { background: var(--tc-tone-teal-bg); color: var(--tc-tone-teal-fg); }
 .ui-org__avatar[data-hue="violet"] { background: var(--tc-tone-violet-bg); color: var(--tc-tone-violet-fg); }
@@ -637,6 +762,8 @@ export class TcOrgChart extends TcElement {
 .ui-org__title { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
 .ui-org__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); margin-top: var(--tc-space-0-5); }
 .ui-org__team { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-text-secondary); }
+.ui-org__kind { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-info-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-status-info-fg); }
+.ui-org__owner { overflow: hidden; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
 .ui-org__away { display: inline-flex; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 .ui-org__dot { width: var(--tc-space-1-5); height: var(--tc-space-1-5); border-radius: var(--tc-radius-full); background: var(--tc-status-warning-solid); }
 .ui-org__fold { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-1); height: var(--tc-pill-h-lg); margin: var(--tc-space-0-5) calc(-1 * var(--tc-space-1)) calc(-1 * var(--tc-space-1)); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); }
@@ -644,6 +771,14 @@ export class TcOrgChart extends TcElement {
 .ui-org__fold svg { transition: transform var(--tc-duration-fast) var(--tc-ease-standard); transform: rotate(-90deg); }
 .ui-org__fold[data-open] svg { transform: none; }
 .ui-org__under { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
+/* ----- Escalations: the legend, and the paths in words – read by screen readers, and shown in the outline ----- */
+.ui-org__escalations { padding: 0 var(--tc-space-4) var(--tc-space-3); font-size: var(--tc-font-size-xs); color: var(--tc-text-secondary); }
+.ui-org__legend { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-4); }
+.ui-org__key { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }
+.ui-org__swatch { width: var(--tc-space-5); border-top: 1px solid var(--tc-org-line); }
+.ui-org__key[data-kind="escalation"] .ui-org__swatch { border-top: 1.5px dashed var(--tc-org-escalation); }
+.ui-org__esc-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ui-org__esc strong { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 /* ----- The picked person: manager → them → reports ----- */
 .ui-org__strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-sm); }
 .ui-org__strip > svg { color: var(--tc-icon-muted); }
@@ -666,6 +801,8 @@ export class TcOrgChart extends TcElement {
   [data-ui="org"]:is([layout="auto"], :not([layout])) .ui-org__canvas { width: auto; }
   [data-ui="org"]:is([layout="auto"], :not([layout])) .ui-org__zoom { display: none; }
   [data-ui="org"]:is([layout="auto"], :not([layout])) .ui-org__view { cursor: default; }
+  [data-ui="org"]:is([layout="auto"], :not([layout])) .ui-org__legend { display: none; }
+  [data-ui="org"]:is([layout="auto"], :not([layout])) .ui-org__esc-list { position: static; display: grid; gap: var(--tc-space-1); width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
 }
 [data-ui="org"][layout="list"] .ui-org__tree { display: block; width: auto; }
 [data-ui="org"][layout="list"] :is(.ui-org__item, .ui-org__group) { display: block; padding: 0; }
@@ -676,10 +813,13 @@ export class TcOrgChart extends TcElement {
 [data-ui="org"][layout="list"] .ui-org__canvas { width: auto; }
 [data-ui="org"][layout="list"] .ui-org__zoom { display: none; }
 [data-ui="org"][layout="list"] .ui-org__view { cursor: default; }
+[data-ui="org"][layout="list"] .ui-org__legend { display: none; }
+[data-ui="org"][layout="list"] .ui-org__esc-list { position: static; display: grid; gap: var(--tc-space-1); width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
 @media (forced-colors: active) {
   .ui-org__card { border: 1px solid CanvasText; }
   .ui-org__card:is([data-selected], [data-match]) { outline: 2px solid Highlight; }
   .ui-org__group::before, .ui-org__group > .ui-org__item::before, .ui-org__group > .ui-org__item::after { border-color: CanvasText; }
+  .ui-org__wire, .ui-org__wire-head { stroke: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="org"] *, [data-ui="org"] *::before, [data-ui="org"] *::after { animation: none !important; transition: none !important; }

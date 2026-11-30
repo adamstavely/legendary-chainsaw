@@ -23,6 +23,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "escalation": {
+          "$ref": "#/definitions/RouteEscalation"
         }
       },
       "required": [
@@ -82,6 +85,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "escalated": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -100,6 +106,26 @@
     "readonly": {
       "type": "boolean",
       "description": "Shows the route without reorder handles or remove buttons"
+    },
+    "traffic": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/RouteTraffic"
+      },
+      "description": "Recent traffic by target id – share, requests, cost and quality. Shows the Traffic section when set"
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "cost",
+        "quality",
+        "volume"
+      ],
+      "description": "How the Traffic section splits the targets: \"volume\", \"cost\" or \"quality\". Changed by the user unless tc-view-change is prevented"
+    },
+    "trafficLabel": {
+      "type": "string",
+      "description": "The Traffic section's label, e.g. \"Last hour\""
     }
   },
   "additionalProperties": false,
@@ -134,6 +160,29 @@
       "additionalProperties": false,
       "description": "One rule: when every condition holds, send to `target`"
     },
+    "RouteEscalation": {
+      "type": "object",
+      "properties": {
+        "below": {
+          "type": "number",
+          "description": "The confidence (0–1) under which a request escalates, e.g. 0.7"
+        },
+        "target": {
+          "type": "string",
+          "description": "The target's id – a person or a stronger model"
+        },
+        "note": {
+          "type": "string",
+          "description": "A quiet line, e.g. \"Reviewed within 4 working hours\""
+        }
+      },
+      "required": [
+        "below",
+        "target"
+      ],
+      "additionalProperties": false,
+      "description": "Where requests the router is unsure about go"
+    },
     "RouteTarget": {
       "type": "object",
       "properties": {
@@ -142,6 +191,10 @@
         },
         "label": {
           "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/RouteTargetKind",
+          "description": "What it is – drawn with its own mark and named in words; default \"model\""
         },
         "detail": {
           "type": "string",
@@ -157,7 +210,16 @@
         "label"
       ],
       "additionalProperties": false,
-      "description": "A model or deployment a rule can send to"
+      "description": "A model, agent or person a rule can send to"
+    },
+    "RouteTargetKind": {
+      "type": "string",
+      "enum": [
+        "agent",
+        "model",
+        "person"
+      ],
+      "description": "What a target is: a model or deployment (the default), an agent, or a person"
     },
     "RouteTargetHealth": {
       "type": "object",
@@ -196,6 +258,29 @@
         "half-open",
         "open"
       ]
+    },
+    "RouteTraffic": {
+      "type": "object",
+      "properties": {
+        "share": {
+          "type": "number",
+          "description": "Its fraction of recent requests, 0–1 – worked out from `requests` when left out"
+        },
+        "requests": {
+          "type": "number",
+          "description": "How many recent requests it took"
+        },
+        "cost": {
+          "type": "number",
+          "description": "What those requests cost, in the app's currency"
+        },
+        "quality": {
+          "type": "number",
+          "description": "Their quality score, 0–1 – e.g. an eval pass rate"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A target's share of recent traffic, as the app measures it"
     }
   }
 }

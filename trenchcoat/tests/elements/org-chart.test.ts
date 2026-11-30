@@ -10,7 +10,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/org-chart";
-import type { OrgChartExpandedChange, OrgChartPerson, OrgChartSelectedChange, TcOrgChart } from "../../src/elements/org-chart";
+import type { OrgChartEscalation, OrgChartExpandedChange, OrgChartPerson, OrgChartSelectedChange, TcOrgChart } from "../../src/elements/org-chart";
 import { OrgChart } from "../../src/elements/react/org-chart";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
@@ -270,4 +270,99 @@ describe("tc-org-chart", () => {
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
   }
+});
+
+describe("tc-org-chart: agents and escalations", () => {
+  const MIXED: OrgChartPerson[] = [
+    ...PEOPLE,
+    { id: "ag", name: "Grant intake", kind: "agent", title: "Screens applications", manager: "ops", owner: "o1" },
+    { id: "ag2", name: "Sorter", kind: "agent", manager: "ops", owner: "An outside vendor" },
+  ];
+  const ESC: OrgChartEscalation[] = [
+    { from: "ag", to: "o1", reason: "Budgets over €250,000" },
+    { from: "o1", to: "dir" },
+    { from: "ag", to: "missing" },
+  ];
+  const open = ["dir", "ops", "res"];
+  const mixed = (extra: Partial<TcOrgChart> = {}) =>
+    fixture<TcOrgChart>(html`<tc-org-chart heading="Institute" .people=${MIXED} .escalations=${ESC} .expanded=${open} layout=${extra.layout ?? "tree"}></tc-org-chart>`);
+
+  test("an agent gets the agent mark, an Agent tag, its owner, and says so to screen readers", async () => {
+    const el = await mixed();
+    const card = item(el, "ag");
+    expect(card.hasAttribute("data-agent")).toBe(true);
+    expect(card.querySelector(".ui-org__avatar[data-agent] svg")).toBeTruthy();
+    expect(text(card.querySelector(".ui-org__kind"))).toBe("Agent");
+    expect(text(card.querySelector(".ui-org__owner"))).toBe("Owner: Samuel Brooks");
+    expect(text(card.querySelector(".ui-org__name"))).toBe("Grant intake, agent");
+    expect(text(item(el, "ag2").querySelector(".ui-org__owner"))).toBe("Owner: An outside vendor");
+    expect(item(el, "o1").hasAttribute("data-agent")).toBe(false);
+    expect(text(el.querySelector(".tc-head__sub"))).toBe("6 people · 2 agents · 1 open role");
+  });
+
+  test("picking an agent: the strip says Agent and names the owner", async () => {
+    const el = await mixed();
+    item(el, "ag").click();
+    await settle();
+    expect(text(el.querySelector(".ui-org__strip"))).toContain("Agent");
+    expect(text(el.querySelector(".ui-org__strip"))).toContain("Owner: Samuel Brooks");
+  });
+
+  test("escalations are listed in words with a legend; unknown ids are left out", async () => {
+    const el = await mixed();
+    const list = el.querySelector('.ui-org__esc-list[aria-label="Escalation paths"]')!;
+    expect([...list.querySelectorAll("li")].map(text)).toEqual(["Grant intake escalates to Samuel Brooks: Budgets over €250,000", "Samuel Brooks escalates to Ines Okafor"]);
+    expect(el.querySelector(".ui-org__legend")!.getAttribute("aria-hidden")).toBe("true");
+    expect(text(el.querySelector(".ui-org__legend"))).toBe("Reports to Escalates to");
+  });
+
+  test("the arrows are drawn dashed between both cards while they show, and go when one is folded away", async () => {
+    const el = await mixed();
+    await expect.poll(() => el.querySelectorAll(".ui-org__wire").length).toBe(2);
+    const wire = el.querySelector<SVGPathElement>('.ui-org__wire[data-key="ag>o1"]')!;
+    expect(getComputedStyle(wire).strokeDasharray).not.toBe("none");
+    expect(wire.querySelector("title")!.textContent).toBe("Grant intake escalates to Samuel Brooks: Budgets over €250,000");
+    expect(el.querySelector(".ui-org__wires")!.getAttribute("aria-hidden")).toBe("true");
+    // The path starts at the agent's card edge and ends beside Samuel's
+    const canvas = el.querySelector(".ui-org__canvas")!.getBoundingClientRect();
+    const a = item(el, "ag").getBoundingClientRect();
+    const [x0, y0] = wire.getAttribute("d")!.match(/^M ([\d.-]+) ([\d.-]+)/)!.slice(1).map(Number);
+    expect(Math.abs(y0 - ((a.top + a.bottom) / 2 - canvas.top))).toBeLessThan(1.5);
+    expect(Math.min(Math.abs(x0 - (a.left - canvas.left)), Math.abs(x0 - (a.right - canvas.left)))).toBeLessThan(1.5);
+    // Fold Operations: the agent and Samuel are hidden, so neither arrow has both ends showing
+    el.expanded = ["dir", "res"];
+    await expect.poll(() => [...el.querySelectorAll<SVGPathElement>(".ui-org__wire")].map((w) => w.dataset.key)).toEqual([]);
+    // The words stay
+    expect(el.querySelectorAll(".ui-org__esc-list li")).toHaveLength(2);
+  });
+
+  test("in the outline nothing is drawn and the paths show in words", async () => {
+    const el = await mixed({ layout: "list" });
+    await settle();
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    expect(el.querySelector(".ui-org__wire")).toBeNull();
+    const list = el.querySelector<HTMLElement>(".ui-org__esc-list")!;
+    expect(list.getBoundingClientRect().height).toBeGreaterThan(10);
+    expect(getComputedStyle(el.querySelector(".ui-org__legend")!).display).toBe("none");
+  });
+
+  test("no escalations, no legend or arrows; old people without a kind are people", async () => {
+    const el = await make();
+    expect(el.querySelector(".ui-org__escalations")).toBeNull();
+    expect(el.querySelector(".ui-org__wires")).toBeNull();
+    expect(el.querySelector("[data-agent]")).toBeNull();
+  });
+
+  test("axe: agents and escalations in both looks and themes", async () => {
+    for (const look of ["standard", "clean"]) {
+      for (const scheme of ["light", "dark"]) {
+        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}><tc-org-chart heading="Institute" layout="tree" .people=${MIXED} .escalations=${ESC} .expanded=${open} selected="ag"></tc-org-chart></div>`);
+        await expect.poll(() => wrap.querySelectorAll(".ui-org__wire").length).toBe(2);
+        await finish(wrap);
+        const { violations } = await axe.run(wrap);
+        expect(violations.map((v) => `${look} ${scheme} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+        wrap.remove();
+      }
+    }
+  });
 });

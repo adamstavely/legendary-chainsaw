@@ -9,7 +9,7 @@
 Complete assistant app – sidebar, welcome, streaming chat and projects, built on the Chat Composer (uses `chat-composer`, `button`)
 
 - **Element:** `<tc-ai-workspace>`
-- **Size:** 104.2 KB gzip · 445.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 105.0 KB gzip · 448.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -474,7 +474,7 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 ## Performance
 
-*Measured 2026-11-23 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -498,14 +498,14 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 | [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
 | [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
 | [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [model-settings](../components/model-settings.md) · Element it renders | 30.7 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 29.8 KB | – |
 | [context-tray](../components/context-tray.md) · Element it renders | 25.2 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **445.9 KB** | **104.7 KB** |
-| With Lit – the first component on a page | 466.7 KB | 111.8 KB |
+| **Added to a page that already has Lit** | **448.4 KB** | **105.5 KB** |
+| With Lit – the first component on a page | 469.1 KB | 112.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -513,9 +513,9 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.9 ms** | default properties, 265 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 39 ms | default properties; includes adding its CSS to the document |
+| First render | **5.0 ms** | default properties, 265 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 41 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

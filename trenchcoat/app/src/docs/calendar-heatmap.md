@@ -41,8 +41,10 @@ drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
 4. **Labels** `.tc-chart__tick` – month names along the top, every other weekday down the side, and each year's
    number when there are several
 5. **Ring** `.ui-clh__ring` – round the day under the pointer or the keyboard
-6. **Tooltip** `.tc-chart__tip` – the day's date and value
+6. **Tooltip** `.tc-chart__tip` – the day's date and value; by category, its amount for each category too
 7. **Canvas** `.tc-chart__canvas` – where the days are painted above `canvas-threshold`
+8. **Category toggles** `.ui-clh__cats` – with `color-by="category"`, in place of the legend: a toggle per category,
+   its swatch filled while it's shown and struck through while it's hidden
 
 ## Looks
 
@@ -50,7 +52,9 @@ Standard puts the header on the gray tray above a white card; Clean is one white
 row; `bare` drops both (and the legend with the header), for a chart inside another component. The shades are
 `--tc-clh-ink` (by default `--tc-plot-accent`) mixed into `--tc-plot-bg`; empty days take `--tc-clh-empty` (by default
 `--tc-plot-grid`) and the outline `--tc-clh-mark` (by default `--tc-plot-focus`). Set any of them on the element; the
-canvas reads the same tokens. No value is written on a square – they're in the tooltip and the table. `still` (or the
+canvas reads the same tokens. With `color-by="category"` a day takes the chart's categorical ink for its biggest
+category (`--tc-plot-ink-1` to `-6`, in the order the categories first appear) mixed in by the day's total, so a busy
+day is still the strongest. No value is written on a square – they're in the tooltip and the table. `still` (or the
 system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
@@ -61,7 +65,7 @@ system's reduced-motion setting) draws everything at once.
 | ↑ / ↓ | The previous or next day; the tooltip shows it and it's read with its value |
 | ← / → | The same weekday a week earlier or later; past either end, the previous or next day |
 | Home / End | The first or last day |
-| Enter / Space | Picks the day (fires `tc-mark-click`) |
+| Enter / Space | Picks the day (fires `tc-mark-click`); on a category toggle, shows or hides that category |
 | Escape | Lets go of the day; pressed again, it's the page's |
 
 ## Screen readers
@@ -69,7 +73,9 @@ system's reduced-motion setting) draws everything at once.
 - The plot is a group named by the heading, described in words (how many days, and the most on one).
 - A table of every day and its value is always there for screen readers (the first 60, then how many more); the
   Table button shows it to everyone.
-- Moving with the arrows announces the day with its value and position ("Mon, June 1: 3, 1 of 14").
+- Moving with the arrows announces the day with its value and position ("Mon, June 1: 3, 1 of 14"); by category, its
+  breakdown follows the value ("Mon, June 1: 14 (Spectrometer 9, Microscope 5), 1 of 14").
+- The category toggles are a group named "Categories", each a toggle button that says whether it's shown.
 - The legend is an image named by its range ("Shading from 0 to 15 or more"); the drawing itself is hidden.
 
 ## Content
@@ -77,11 +83,17 @@ system's reduced-motion setting) draws everything at once.
 - Give one row per day, or several – rows on the same day are added up. Dates may be ISO strings, epoch ms or Dates.
 - Give `unit` (" samples", " h") rather than baking it into the values.
 - Start the week on Monday with `week-start="1"` where that's the custom.
+- To colour by category, give each row a `category` (or point `category` at another field) – several rows on a day,
+  one per category – and set `color-by="category"`. Toggling a category off takes it out of every day's total;
+  `categories` lists the ones shown, and `tc-categories-change` is cancelable for a controlled list. The last one shown
+  can't be turned off.
 
 ## Do
 
 - Let the shading show the pattern and leave exact values to the tooltip and the table.
 - Use it for daily data over months – the grid needs a few weeks before a rhythm shows.
+- Colour by category when which kind of work dominated a day matters – which instrument, which tool, which desk – and
+  keep it to six categories or fewer.
 
 ## Don't
 

@@ -21,6 +21,12 @@ import { FocusRescueController, OnScreenController, RowWindowController, rescueF
  *
  *   <tc-trace-waterfall .root=${run} .startedAt=${Date.now()}></tc-trace-waterfall>
  *
+ *   · `critical-path` highlights the chain of spans that decided how long the run took – worked out from the tree and
+ *     the timings, or `criticalSpans` from the app – dims the rest and says it in words: "Critical path: 4 spans, 12.3s
+ *     of 14.1s"
+ *   · when spans carry a `cost`, Order by Cost (`sort="cost"`, tc-sort-change) lists the calls most expensive first,
+ *     with cost bars and each call's share of the run's cost
+ *
  * Time: spans are in ms from the start of the run. Set `elapsed` (ms into the run) to drive the clock yourself, or
  * `startedAt` (epoch ms) and optionally `now` (epoch ms) – without `now` it keeps its own clock while spans run, and
  * writes the live bars and numbers straight into the DOM every 100 ms (an update only when the axis rescales).
@@ -59,6 +65,9 @@ export type TraceSpan = {
 /** Details of the events */
 export type TraceCollapsedChange = { collapsed: string[] };
 export type TraceOpenChange = { openId: string | null; span?: TraceSpan };
+/** How the spans are ordered: as a timeline, or as a list by cost */
+export type TraceSort = "time" | "cost";
+export type TraceSortChange = { sort: TraceSort };
 
 const KIND: Record<TraceSpanKind, string> = { agent: "Agent run", subagent: "Sub-agent", llm: "LLM call", tool: "Tool call" };
 const STATUS: Record<TraceSpanStatus, string> = { running: "Running", done: "Done", failed: "Failed" };
@@ -88,6 +97,37 @@ const tickLabel = (v: number) => {
 };
 const tokens = (n: number) => (n < 1000 ? String(Math.round(n)) : n < 100_000 ? `${(n / 1000).toFixed(1)}k` : `${Math.round(n / 1000)}k`);
 const walk = (s: TraceSpan): TraceSpan[] => [s, ...(s.children ?? []).flatMap(walk)];
+const SORTS: { id: TraceSort; label: string }[] = [
+  { id: "time", label: "Timeline" },
+  { id: "cost", label: "Cost" },
+];
+/**
+ * The critical path: the chain of spans the run's length waited on. Under each span, the child that ended last, then
+ * the one that ended last before that child started, and so on back to the start – each of them followed down the
+ * same way. Returns the ids on the path.
+ */
+function criticalOf(root: TraceSpan, endOf: (s: TraceSpan) => number): Set<string> {
+  const on = new Set<string>();
+  const follow = (s: TraceSpan) => {
+    on.add(s.id);
+    const kids = s.children ?? [];
+    let cursor = endOf(s);
+    const used = new Set<TraceSpan>();
+    for (;;) {
+      let pick: TraceSpan | undefined;
+      for (const c of kids) {
+        if (used.has(c) || endOf(c) > cursor + 1) continue;
+        if (!pick || endOf(c) > endOf(pick)) pick = c;
+      }
+      if (!pick) break;
+      used.add(pick);
+      follow(pick);
+      cursor = pick.start;
+    }
+  };
+  follow(root);
+  return on;
+}
 const costOf = (s: TraceSpan): number => (s.cost ?? 0) + (s.children ?? []).reduce((sum, c) => sum + costOf(c), 0);
 const tokensOf = (s: TraceSpan): [number, number] =>
   (s.children ?? []).reduce<[number, number]>(
@@ -158,6 +198,7 @@ const spanIcon = (s: TraceSpan) => html`<span class="ui-tw__icon" data-logo=${if
  * @tag tc-trace-waterfall
  * @fires tc-collapsed-change - Spans were folded or unfolded; detail `{ collapsed: string[] }`. Cancelable: preventDefault() keeps the folds (controlled use)
  * @fires tc-open-change - A span's details opened or closed; detail `{ openId: string | null, span?: TraceSpan }`. Cancelable
+ * @fires tc-sort-change - Order by changed between the timeline and the cost list; detail `{ sort: TraceSort }`. Cancelable: preventDefault() keeps `sort` (controlled use)
  */
 export class TcTraceWaterfall extends TcElement {
   static override ui = "tw";
@@ -182,6 +223,12 @@ export class TcTraceWaterfall extends TcElement {
   @property({ attribute: false }) accessor formatCost: (amount: number) => string = dollars;
   /** The heading, and the tree's name */
   @property() accessor heading = "Trace";
+  /** Highlights the critical path – the chain of spans the run's length waited on – and dims the rest */
+  @property({ type: Boolean, reflect: true, attribute: "critical-path" }) accessor criticalPath = false;
+  /** Ids of the spans on the critical path, when the app works it out itself; otherwise it's worked out from the timings */
+  @property({ attribute: false }) accessor criticalSpans: string[] | undefined = undefined;
+  /** "time" shows the timeline; "cost" lists the calls by cost, most expensive first. Changed by the user unless tc-sort-change is prevented */
+  @property({ reflect: true }) accessor sort: TraceSort = "time";
 
   /** @internal The own clock's last reading that caused an update (epoch ms) */
   @state() accessor tick: number | undefined = undefined;
@@ -370,7 +417,8 @@ export class TcTraceWaterfall extends TcElement {
     const finished = leaves.filter((s) => s.status !== "running" && s.end !== undefined);
     const slowest = this.markSlowest && finished.length > 1 ? finished.reduce((a, b) => (durOf(b) > durOf(a) ? b : a)) : undefined;
     const runState: TraceSpanStatus = root.status === "running" || live ? "running" : root.status === "failed" ? "failed" : "done";
-    return { all, live, lastEnd, ownClock, now, range, endOf, durOf, openSpan, tickList, rows, delays, shownRows, findRow, activeId, slowest, runState };
+    const critical = this.criticalPath ? (this.criticalSpans ? new Set(this.criticalSpans) : criticalOf(root, (s) => s.end ?? (s.status === "running" ? Infinity : s.start))) : null;
+    return { all, live, lastEnd, ownClock, now, range, endOf, durOf, openSpan, tickList, rows, delays, shownRows, findRow, activeId, slowest, runState, critical };
   }
 
   protected override willUpdate(changed: PropertyValues) {
@@ -579,6 +627,7 @@ export class TcTraceWaterfall extends TcElement {
       data-folded=${ifDefined(isFolded ? "" : undefined)}
       data-leaving=${ifDefined(leaving ? "" : undefined)}
       data-open=${ifDefined(isOpen ? "" : undefined)}
+      data-critical=${ifDefined(m.critical ? (m.critical.has(s.id) ? "on" : "off") : undefined)}
       style=${styleMap({ animationDelay: `${leaving ? r.leaving : delay}ms`, marginTop: gap ? `calc(${gap} * var(--tc-trace-waterfall-row))` : undefined })}
       @click=${() => {
         if (leaving) return;
@@ -604,7 +653,7 @@ export class TcTraceWaterfall extends TcElement {
           }}
         >${kids.length > 0 ? chevronIcon : nothing}</span>
         ${spanIcon(s)}
-        <span class="ui-tw__label"><span class="ui-tw__title">${s.name}</span>${s.detail ? html`<span class="ui-tw__detail">${s.detail}</span>` : nothing}<span class="ui-tw__sr">, ${KIND[s.kind]}, ${STATUS[s.status]},</span></span>
+        <span class="ui-tw__label"><span class="ui-tw__title">${s.name}</span>${s.detail ? html`<span class="ui-tw__detail">${s.detail}</span>` : nothing}<span class="ui-tw__sr">, ${KIND[s.kind]}, ${STATUS[s.status]},${m.critical?.has(s.id) ? " on the critical path," : ""}</span></span>
         ${hiddenCount > 0 ? html`<span class="ui-tw__more">+${hiddenCount}<span class="ui-tw__sr"> folded</span></span>` : nothing}
         ${s.status === "running" && !kids.length ? html`<span class="ui-tw__state" data-status="running">${spinnerIcon}</span>` : nothing}
         ${s.status === "failed" ? html`<span class="ui-tw__state" data-status="failed">${warningIcon}</span>` : nothing}
@@ -671,6 +720,88 @@ export class TcTraceWaterfall extends TcElement {
     </div>`;
   }
 
+  /* ---------- Order by, and the critical path in words ---------- */
+
+  /** Spans with a cost of their own: the calls the cost list ranks */
+  private costed() {
+    return this.m!.all.filter((s) => (s.cost ?? 0) > 0);
+  }
+  private shownSort(): TraceSort {
+    return this.sort === "cost" && this.costed().length ? "cost" : "time";
+  }
+  private setSort(sort: TraceSort, focus = false) {
+    if (sort === this.shownSort()) return;
+    if (this.openId) this.setOpen(null);
+    if (this.emit<TraceSortChange>("tc-sort-change", { sort }, { cancelable: true })) this.sort = sort;
+    if (focus) void this.updateComplete.then(() => this.querySelector<HTMLElement>('.ui-tw__sort[aria-checked="true"]')?.focus());
+  }
+  private onSortKey(e: KeyboardEvent) {
+    const at = SORTS.findIndex((x) => x.id === this.shownSort());
+    const to =
+      e.key === "ArrowRight" || e.key === "ArrowDown" ? (at + 1) % SORTS.length
+      : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (at - 1 + SORTS.length) % SORTS.length
+      : e.key === "Home" ? 0
+      : e.key === "End" ? SORTS.length - 1
+      : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    this.setSort(SORTS[to].id, true);
+  }
+
+  /** "Critical path: 4 spans, 12.3s of 14.1s" – the spans at the bottom of the path, and the time they took; "Critical path so far: 3 spans" while the run is live */
+  get criticalSummary(): string | null {
+    const m = this.m;
+    if (!m?.critical) return null;
+    const on = m.all.filter((s) => m.critical!.has(s.id));
+    const ends = on.filter((s) => !(s.children ?? []).some((c) => m.critical!.has(c.id)));
+    const count = ends.length === 1 ? "1 span" : `${ends.length} spans`;
+    // A live run paints its times outside the update, so the path's times are only said once it's over
+    if (m.runState === "running") return `Critical path so far: ${count}`;
+    const time = ends.reduce((sum, s) => sum + m.durOf(s), 0);
+    return `Critical path: ${count}, ${took(time)} of ${took(m.durOf(this.root))}`;
+  }
+
+  private renderTools() {
+    const summary = this.criticalSummary;
+    const sorting = this.costed().length > 0;
+    if (!summary && !sorting) return nothing;
+    const sort = this.shownSort();
+    return html`<div class="ui-tw__tools">
+      ${summary ? html`<p class="ui-tw__critical"><span class="ui-tw__critical-key" aria-hidden="true"></span>${summary}</p>` : html`<span></span>`}
+      ${sorting
+        ? html`<div class="ui-tw__sorts" role="radiogroup" aria-label="Order by" @keydown=${(e: KeyboardEvent) => this.onSortKey(e)}>
+            ${SORTS.map(
+              (x) => html`<button type="button" class="ui-tw__sort" role="radio" aria-checked=${x.id === sort ? "true" : "false"} tabindex=${x.id === sort ? 0 : -1} @click=${() => this.setSort(x.id)}>${x.label}</button>`,
+            )}
+          </div>`
+        : nothing}
+    </div>`;
+  }
+
+  /** The calls by cost, most expensive first: a bar against the priciest, and each one's share of the run's cost */
+  private renderCosts() {
+    const calls = this.costed().sort((a, b) => (b.cost ?? 0) - (a.cost ?? 0));
+    const total = costOf(this.root);
+    const top = calls[0]?.cost ?? 0;
+    const critical = this.m!.critical;
+    return html`<ol class="ui-tw__costs" aria-label="Calls by cost, most expensive first">
+      ${repeat(
+        calls,
+        (s) => s.id,
+        (s, i) => {
+          const share = total ? (s.cost ?? 0) / total : 0;
+          return html`<li class="ui-tw__cost" data-kind=${s.kind} data-status=${s.status} data-critical=${ifDefined(critical ? (critical.has(s.id) ? "on" : "off") : undefined)}>
+            <span class="ui-tw__cost-rank" aria-hidden="true">${i + 1}</span>
+            ${spanIcon(s)}
+            <span class="ui-tw__label"><span class="ui-tw__title">${s.name}</span>${s.detail ? html`<span class="ui-tw__detail">${s.detail}</span>` : nothing}<span class="ui-tw__sr">, ${KIND[s.kind]},</span></span>
+            <span class="ui-tw__cost-bar" aria-hidden="true"><span style=${styleMap({ width: `${top ? ((s.cost ?? 0) / top) * 100 : 0}%` })}></span></span>
+            <span class="ui-tw__cost-amount">${this.formatCost(s.cost ?? 0)}<span class="ui-tw__cost-share"> · ${Math.round(share * 100)}%<span class="ui-tw__sr"> of the run's cost</span></span></span>
+          </li>`;
+        },
+      )}
+    </ol>`;
+  }
+
   protected override render() {
     const m = this.m!;
     const root = this.root;
@@ -733,7 +864,9 @@ export class TcTraceWaterfall extends TcElement {
           )}
         </dl>
 
-        <div class="ui-tw__body">
+        ${this.renderTools()}
+        ${this.shownSort() === "cost" ? this.renderCosts() : nothing}
+        <div class="ui-tw__body" ?hidden=${this.shownSort() === "cost"}>
           <div class="ui-tw__layer" aria-hidden="true" style=${styleMap({ "--tc-trace-waterfall-at": String(m.now) })}>
             ${repeat(
               m.tickList,
@@ -1005,6 +1138,28 @@ export class TcTraceWaterfall extends TcElement {
 .ui-tw__row[data-status="failed"] .ui-tw__tag { color: var(--tc-status-danger-fg); }
 /* The slowest call: a warning status pill */
 .ui-tw__slow { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-warning-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-status-warning-fg); animation: ui-tw-pop var(--tc-duration-moderate) var(--tc-ease-move) both; }
+/* ----- The critical path: the bars on it get an accent edge; the rest step back to neutral colours (not opacity) ----- */
+[data-ui="tw"] .ui-tw__row[data-critical="off"], [data-ui="tw"] .ui-tw__row[data-critical="off"] [data-kind] { --tc-trace-waterfall-span-bg: var(--tc-fill-subtle); --tc-trace-waterfall-span-edge: var(--tc-border-subtle); --tc-trace-waterfall-span-ink: var(--tc-text-muted); --tc-trace-waterfall-span-mark: var(--tc-chart-neutral); }
+.ui-tw__row[data-critical="off"] .ui-tw__title { color: var(--tc-text-secondary); }
+.ui-tw__row[data-critical="on"] .ui-tw__bar, .ui-tw__row[data-critical="on"]:is(:hover, [data-open]) .ui-tw__bar { box-shadow: inset 0 0 0 max(1px, var(--tc-hairline)) var(--tc-accent); }
+/* ----- Order by, and the critical path in words ----- */
+.ui-tw__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-tw__critical { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); font-variant-numeric: tabular-nums; }
+.ui-tw__critical-key { flex: none; width: 14px; height: 8px; border-radius: var(--tc-radius-2xs); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 max(1px, var(--tc-hairline)) var(--tc-accent); }
+.ui-tw__sorts { display: inline-flex; gap: var(--tc-space-0-5); margin-left: auto; padding: var(--tc-space-0-5); border-radius: var(--tc-control-radius-sm); background: var(--tc-fill-default); }
+.ui-tw__sort { height: calc(var(--tc-control-h-sm) - 4px); padding: 0 var(--tc-space-2-5); border-radius: var(--tc-radius-xs); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-tw__sort:hover { color: var(--tc-text-primary); }
+.ui-tw__sort[aria-checked="true"] { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
+/* ----- The cost list: the calls most expensive first, their bars in their kind's colours ----- */
+.ui-tw__costs { display: grid; margin: 0; padding: var(--tc-space-2) 0 var(--tc-space-4); list-style: none; }
+.ui-tw__cost { display: grid; grid-template-columns: var(--tc-space-5) auto minmax(0, var(--tc-trace-waterfall-name)) minmax(0, 1fr) auto; align-items: center; column-gap: var(--tc-space-2); min-height: var(--tc-trace-waterfall-row); padding: 0 var(--tc-trace-waterfall-end) 0 var(--tc-trace-waterfall-pad); }
+.ui-tw__cost .ui-tw__icon { margin-right: 0; }
+.ui-tw__cost-rank { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); text-align: right; font-variant-numeric: tabular-nums; }
+.ui-tw__cost-bar { position: relative; height: var(--tc-trace-waterfall-bar); }
+.ui-tw__cost-bar > span { position: absolute; top: 0; bottom: 0; left: 0; min-width: 3px; border-radius: var(--tc-trace-waterfall-bar-radius); background: var(--tc-trace-waterfall-span-bg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-trace-waterfall-span-edge); transition: width var(--tc-duration-moderate) var(--tc-ease-move); }
+.ui-tw__cost[data-critical="on"] .ui-tw__cost-bar > span { box-shadow: inset 0 0 0 max(1px, var(--tc-hairline)) var(--tc-accent); }
+.ui-tw__cost-amount { color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-tw__cost-share { color: var(--tc-text-muted); }
 /* ----- The details window ----- */
 .ui-tw__pop { position: absolute; top: 0; left: 0; z-index: 5; display: grid; gap: var(--tc-space-2-5); padding: var(--tc-space-3); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); cursor: auto; transform-origin: 24px top; animation: ui-tw-open var(--tc-duration-base) var(--tc-ease-move) both; }
 :where([data-look="standard"], [data-look="standard"] *).ui-tw__pop { width: min(330px, calc(100% - 16px)); border-radius: var(--tc-radius-2xl); }
@@ -1074,6 +1229,13 @@ export class TcTraceWaterfall extends TcElement {
   :where([data-look="clean"], [data-look="clean"] *).ui-tw__meta { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
   .ui-tw__row[data-status="failed"] .ui-tw__meta { color: var(--tc-status-danger-fg); }
   .ui-tw__pop-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui-tw__tools { padding-inline: var(--tc-space-3); }
+  .ui-tw__cost { grid-template-columns: var(--tc-space-5) auto minmax(0, 1fr) auto; grid-template-areas: "rank icon label amount" ". . bar bar"; row-gap: var(--tc-space-1); padding-block: var(--tc-space-1-5); }
+  .ui-tw__cost-rank { grid-area: rank; }
+  .ui-tw__cost .ui-tw__icon { grid-area: icon; }
+  .ui-tw__cost .ui-tw__label { grid-area: label; }
+  .ui-tw__cost-bar { grid-area: bar; height: 8px; }
+  .ui-tw__cost-amount { grid-area: amount; }
 }
 /* Phones: the name gets the room – only the duration beside it, "Slowest" becomes a small dot (its name stays for
    screen readers and in the title) */
@@ -1101,6 +1263,7 @@ export class TcTraceWaterfall extends TcElement {
 @keyframes ui-tw-pulse { 50% { opacity: 0.35; } }
 @keyframes ui-tw-spin { to { transform: rotate(360deg); } }
 @media (pointer: coarse) {
+  .ui-tw__sort { height: 36px; }
   .ui-tw__chev { width: 24px; height: 28px; margin-left: -4px; }
 }
 @media (prefers-reduced-motion: reduce) {

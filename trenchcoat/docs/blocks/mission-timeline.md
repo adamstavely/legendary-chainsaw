@@ -9,7 +9,7 @@
 The home of an agent product on one clock – what happened since you looked, every agent on its own lane of a live timeline, and what needs you, under one status filter for all three (uses `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-timeline>`
-- **Size:** 34.4 KB gzip · 132.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 35.3 KB gzip · 136.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -368,7 +368,7 @@ The lanes and the inbox announce their own changes.
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -387,13 +387,13 @@ The lanes and the inbox announce their own changes.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [agent-lanes](../components/agent-lanes.md) · Element it renders | 34.5 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 29.8 KB | – |
+| [agent-lanes](../components/agent-lanes.md) · Element it renders | 35.6 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [agent-recap](../components/agent-recap.md) · Element it renders | 21.7 KB | – |
 | [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **132.5 KB** | **34.4 KB** |
-| With Lit – the first component on a page | 154.4 KB | 41.6 KB |
+| **Added to a page that already has Lit** | **136.0 KB** | **35.4 KB** |
+| With Lit – the first component on a page | 157.9 KB | 42.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -401,9 +401,9 @@ The lanes and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | default properties, 93 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| First render | **2.5 ms** | default properties, 93 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 30 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

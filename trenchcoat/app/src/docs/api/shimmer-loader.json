@@ -52,8 +52,11 @@
    "ui": "shm",
    "cssProperties": [],
    "tokens": [
+    "--tc-duration-moderate",
     "--tc-duration-shimmer",
+    "--tc-ease-standard",
     "--tc-shimmer",
+    "--tc-space-2",
     "--tc-text-strong"
    ]
   },
@@ -101,8 +104,79 @@
    "ui": "shm-text",
    "cssProperties": [],
    "tokens": [
+    "--tc-duration-moderate",
     "--tc-duration-shimmer",
+    "--tc-ease-standard",
     "--tc-shimmer",
+    "--tc-space-2",
+    "--tc-text-strong"
+   ]
+  },
+  {
+   "tag": "tc-shimmer-fade",
+   "className": "TcShimmerFade",
+   "description": "Wraps content that loads: skeleton lines take its place only once loading has taken longer than `delay`, stay at\nleast `min-duration`, then cross-fade to the content. Its content is its children; a child with slot=\"placeholder\"\nreplaces the lines.",
+   "properties": [
+    {
+     "name": "loading",
+     "attribute": "loading",
+     "type": "boolean",
+     "default": "false",
+     "description": "The content is loading: after `delay` the lines stand in for it, until loading ends",
+     "readonly": false
+    },
+    {
+     "name": "delay",
+     "attribute": "delay",
+     "type": "number",
+     "default": "200",
+     "description": "How long a load may take, in ms, before the lines show – loads faster than this never flash",
+     "readonly": false
+    },
+    {
+     "name": "minDuration",
+     "attribute": "min-duration",
+     "type": "number",
+     "default": "500",
+     "description": "Once shown, the least time the lines stay, in ms, so they don't blink",
+     "readonly": false
+    },
+    {
+     "name": "lines",
+     "attribute": "lines",
+     "type": "number",
+     "default": "3",
+     "description": "How many skeleton lines stand in for the content, when there's no child with slot=\"placeholder\"",
+     "readonly": false
+    },
+    {
+     "name": "lineHeight",
+     "attribute": "line-height",
+     "type": "number | string",
+     "default": "12",
+     "description": "Height of each skeleton line – a number is px, a string any CSS length",
+     "readonly": false
+    },
+    {
+     "name": "look",
+     "attribute": "look",
+     "type": "Look | undefined",
+     "default": "undefined",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "readonly": false
+    }
+   ],
+   "events": [],
+   "slots": [],
+   "methods": [],
+   "ui": "shm-fade",
+   "cssProperties": [],
+   "tokens": [
+    "--tc-duration-moderate",
+    "--tc-duration-shimmer",
+    "--tc-ease-standard",
+    "--tc-shimmer",
+    "--tc-space-2",
     "--tc-text-strong"
    ]
   }
@@ -275,9 +349,136 @@
     "content"
    ],
    "events": {}
+  },
+  {
+   "component": "ShimmerFadeOwn",
+   "exported": false,
+   "props": [
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "optional": true,
+     "description": "The content that loads – it stays where React put it, and is hidden only while the lines stand in for it"
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "optional": true,
+     "description": "The content is loading: after `delay` the lines stand in for it, until loading ends"
+    },
+    {
+     "name": "delay",
+     "type": "number",
+     "optional": true,
+     "description": "How long a load may take, in ms, before the lines show – loads faster than this never flash"
+    },
+    {
+     "name": "minDuration",
+     "type": "number",
+     "optional": true,
+     "description": "Once shown, the least time the lines stay, in ms"
+    },
+    {
+     "name": "lines",
+     "type": "number",
+     "optional": true,
+     "description": "How many skeleton lines stand in for the content"
+    },
+    {
+     "name": "lineHeight",
+     "type": "number | string",
+     "optional": true,
+     "description": "Height of each skeleton line – a number is px, a string any CSS length"
+    },
+    {
+     "name": "placeholder",
+     "type": "React.ReactNode",
+     "optional": true,
+     "description": "Your own placeholder in place of the lines; it's given slot=\"placeholder\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "optional": true,
+     "description": "Classes on the element"
+    },
+    {
+     "name": "ref",
+     "type": "React.Ref<TcShimmerFade>",
+     "optional": true,
+     "description": "The wrapper element"
+    }
+   ],
+   "hides": [],
+   "events": {}
+  },
+  {
+   "component": "ShimmerFade",
+   "exported": true,
+   "props": [
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "optional": true,
+     "description": "The content that loads – it stays where React put it, and is hidden only while the lines stand in for it"
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "optional": true,
+     "description": "The content is loading: after `delay` the lines stand in for it, until loading ends"
+    },
+    {
+     "name": "delay",
+     "type": "number",
+     "optional": true,
+     "description": "How long a load may take, in ms, before the lines show – loads faster than this never flash"
+    },
+    {
+     "name": "minDuration",
+     "type": "number",
+     "optional": true,
+     "description": "Once shown, the least time the lines stay, in ms"
+    },
+    {
+     "name": "lines",
+     "type": "number",
+     "optional": true,
+     "description": "How many skeleton lines stand in for the content"
+    },
+    {
+     "name": "lineHeight",
+     "type": "number | string",
+     "optional": true,
+     "description": "Height of each skeleton line – a number is px, a string any CSS length"
+    },
+    {
+     "name": "placeholder",
+     "type": "React.ReactNode",
+     "optional": true,
+     "description": "Your own placeholder in place of the lines; it's given slot=\"placeholder\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "optional": true,
+     "description": "Classes on the element"
+    },
+    {
+     "name": "ref",
+     "type": "React.Ref<TcShimmerFade>",
+     "optional": true,
+     "description": "The wrapper element"
+    }
+   ],
+   "hides": [
+    "placeholder"
+   ],
+   "events": {}
   }
  ],
  "changelog": [
+  "**[Shimmer Loader](#/shimmer-loader):** `tc-shimmer-fade` (`ShimmerFade`) wraps content that loads – nothing changes for `delay` ms, so fast loads never flash; then skeleton lines (or your `slot=\"placeholder\"`) stand in for at least `min-duration` and cross-fade to the content when loading ends, with `aria-busy` throughout and no fade under reduced motion.",
   "The 22 illustrations and 8 motion pieces as elements (step 2.7), 105 tags in all; shimmer-loader is two (`tc-skeleton`, `tc-shimmer-text`). Same React names and props through `trenchcoat/react`; parity with the React versions at 0.00 % except voice-orb's canvas particles (timing) and tilt-card, which drops 3 px of line space under its inline-block root."
  ],
  "frameworks": [
@@ -324,6 +525,38 @@
     {
      "name": "duration",
      "attribute": "duration"
+    }
+   ],
+   "events": [],
+   "controlled": [],
+   "form": null,
+   "slots": []
+  },
+  {
+   "tag": "tc-shimmer-fade",
+   "className": "TcShimmerFade",
+   "module": "@adamstavely/trenchcoat/shimmer-loader",
+   "data": [],
+   "attributes": [
+    {
+     "name": "loading",
+     "attribute": "loading"
+    },
+    {
+     "name": "delay",
+     "attribute": "delay"
+    },
+    {
+     "name": "minDuration",
+     "attribute": "min-duration"
+    },
+    {
+     "name": "lines",
+     "attribute": "lines"
+    },
+    {
+     "name": "lineHeight",
+     "attribute": "line-height"
     }
    ],
    "events": [],
@@ -517,7 +750,9 @@
   ]
  },
  "runtime": {
-  "timers": [],
+  "timers": [
+   "setTimeout"
+  ],
   "frames": [],
   "animations": 0,
   "observers": [
@@ -540,7 +775,7 @@
   "windowed": false
  },
  "size": {
-  "min": 15128,
-  "gzip": 5503
+  "min": 19216,
+  "gzip": 6634
  }
 }

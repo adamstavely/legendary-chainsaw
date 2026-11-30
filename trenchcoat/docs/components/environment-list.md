@@ -9,7 +9,7 @@
 Where a session runs, as rows of machine, folders, repository and branch, each with an optional small action or a switch.
 
 - **Element:** `<tc-environment-list>`
-- **Size:** 9.1 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -400,7 +400,7 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -416,8 +416,8 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **33.2 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 55.5 KB | 16.4 KB |
+| **Added to a page that already has Lit** | **33.3 KB** | **9.1 KB** |
+| With Lit – the first component on a page | 55.6 KB | 16.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -425,13 +425,13 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| First render | **1.7 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.2 ms | items: first render, 705 nodes; update 0.3 ms |
-| 1,000 items | 26 ms | items: first render, 7,005 nodes; update 2.9 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | items: first render, 705 nodes; update 0.7 ms |
+| 1,000 items | 39 ms | items: first render, 7,005 nodes; update 3.0 ms |
 
-1,000 items of items: 26 ms, 7,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 39 ms, 7,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

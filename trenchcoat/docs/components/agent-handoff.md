@@ -9,7 +9,7 @@
 A task passed along a chain of agents – at each handoff how much carried over and, in words, what got lost, with the total in the header
 
 - **Element:** `<tc-agent-handoff>`
-- **Size:** 9.1 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -27,7 +27,7 @@ The live example is in the gallery at `#/agent-handoff`, at 320 px, 480 px or fu
 
 ## Overview
 
-A task passed along a chain of agents. The agents are listed in order and, between them, each handoff says how much carried over and, in words, how much got lost. The header totals what was lost, so a dropped caveat or missing file is easy to spot. With `view="pipeline"`, the agents run across the top with a queue of waiting work between each pair.
+A task passed along a chain of agents. The agents are listed in order and, between them, each handoff says how much carried over and, in words, how much got lost. The header totals what was lost, so a dropped caveat or missing file is easy to spot. With `view="pipeline"`, the agents run across the top with a queue of waiting work between each pair. A `log` adds the run log underneath: who did what and when, oldest first, with each handoff marked, behind a toggle that opens and closes it.
 
 ### When to use
 
@@ -51,6 +51,7 @@ A task passed along a chain of agents. The agents are listed in order and, betwe
 4. **Detail** `.ui-agh__detail` – the lists of what carried over and what was lost
 6. **Pipeline** `.ui-agh__pipeline` – each `.ui-agh__stage`, with a `.ui-agh__queue` and its `.ui-agh__wire` between them
 7. **Queue item** `.ui-agh__item` – a piece of waiting work, with `.ui-agh__warning` when it needs care
+8. **Run log** `.ui-agh__log` – `.ui-agh__log-toggle` with its count, and `.ui-agh__entry` lines: the time, who, what and a detail, with `.ui-agh__entry-mark` on a handoff
 
 ## Looks
 
@@ -175,6 +176,8 @@ export class AgentHandoffExample {
 | `currency` | `currency` | `string` | `"USD"` | The currency for `cost` |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for costs |
 | `labels` | – | `Partial<AgentHandoffLabels>` | `{}` | Rename any of the words |
+| `log` | – | `AgentHandoffLogEntry[]` | `[]` | The run log: who did what and when, shown under the handoffs as a list that opens and closes, oldest first, with handoffs marked. Nothing is shown without it |
+| `logExpanded` | `log-expanded` | `boolean` | `false` | Whether the run log is open. Changed by the user unless a tc-log-expanded-change listener calls preventDefault() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
 
 #### Events
@@ -183,6 +186,7 @@ export class AgentHandoffExample {
 | --- | --- | --- | --- |
 | `tc-selected-change` | – | Yes | A handoff was opened or closed ({ selected, handoff }: AgentHandoffSelectedChange); cancelable – prevented, `selected` stays as it was |
 | `tc-item-selected-change` | – | Yes | A queue's item was picked or cleared ({ itemSelected, item }: AgentHandoffItemSelectedChange); cancelable – prevented, `itemSelected` stays as it was |
+| `tc-log-expanded-change` | – | Yes | The run log was opened or closed ({ logExpanded }: AgentHandoffLogExpandedChange); cancelable – prevented, `logExpanded` stays as it was |
 
 #### Component tokens
 
@@ -195,9 +199,9 @@ export class AgentHandoffExample {
 | `--tc-agh-wire` | `var(--tc-space-6)` | both |
 | `--tc-agh-line` | `var(--tc-border-strong)` | not set – this fallback applies |
 
-#### Design tokens it reads (41)
+#### Design tokens it reads (48)
 
-`--tc-agh-column`, `--tc-agh-columns`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-agh-column`, `--tc-agh-columns`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
 
 #### Functions
 
@@ -229,8 +233,9 @@ export class AgentHandoffExample {
 | `handoffs` | `el.handoffs = …;` | `<… handoffs={…} />` | `<tc-agent-handoff :handoffs="…">` | `<tc-agent-handoff [handoffs]="…">` | `<tc-agent-handoff {handoffs}>` |
 | `queues` | `el.queues = …;` | `<… queues={…} />` | `<tc-agent-handoff :queues="…">` | `<tc-agent-handoff [queues]="…">` | `<tc-agent-handoff {queues}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-handoff :labels="…">` | `<tc-agent-handoff [labels]="…">` | `<tc-agent-handoff {labels}>` |
+| `log` | `el.log = …;` | `<… log={…} />` | `<tc-agent-handoff :log="…">` | `<tc-agent-handoff [log]="…">` | `<tc-agent-handoff {log}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `view`, `item-selected`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `view`, `item-selected`, `currency`, `locale`, `log-expanded` – see the API table.*
 
 ### Events
 
@@ -238,10 +243,13 @@ export class AgentHandoffExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-selected-change` | Yes | `el.addEventListener("tc-selected-change", (e) => …)` | `onSelectedChange={…}` | `@tc-selected-change="…"` | `(tc-selected-change)="…($event)"` | `el.addEventListener("tc-selected-change", …)` |
 | `tc-item-selected-change` | Yes | `el.addEventListener("tc-item-selected-change", (e) => …)` | `onItemSelectedChange={…}` | `@tc-item-selected-change="…"` | `(tc-item-selected-change)="…($event)"` | `el.addEventListener("tc-item-selected-change", …)` |
+| `tc-log-expanded-change` | Yes | `el.addEventListener("tc-log-expanded-change", (e) => …)` | `ref.current.addEventListener("tc-log-expanded-change", …)` | `@tc-log-expanded-change="…"` | `(tc-log-expanded-change)="…($event)"` | `el.addEventListener("tc-log-expanded-change", …)` |
+
+*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `selected` and `itemSelected` itself unless a listener calls `preventDefault()` on `tc-selected-change` or `tc-item-selected-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `selected`, `itemSelected` and `logExpanded` itself unless a listener calls `preventDefault()` on `tc-selected-change`, `tc-item-selected-change` or `tc-log-expanded-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -379,8 +387,11 @@ No slots: everything it shows comes from its properties.
 | `itemSelected` | `string \| null` | The picked queue item's id – controlled when given |
 | `defaultItemSelected` | `string \| null` | The picked queue item on mount when `itemSelected` isn't controlled |
 | `onItemSelectedChange` | `(itemSelected: string \| null, item: AgentHandoffQueueItem \| null) => void` | A queue's item was picked or cleared |
+| `logExpanded` | `boolean` | Whether the run log is open – controlled when given |
+| `defaultLogExpanded` | `boolean` | Whether the run log starts open when `logExpanded` isn't controlled |
+| `onLogExpandedChange` | `(logExpanded: boolean) => void` | The run log was opened or closed |
 
-*Renamed or hidden on the wrapper: `heading`, `selected`, `itemSelected`, `children`*
+*Renamed or hidden on the wrapper: `heading`, `selected`, `itemSelected`, `logExpanded`, `children`*
 
 ## Accessibility
 
@@ -394,11 +405,11 @@ No slots: everything it shows comes from its properties.
 | Escape | Close the open handoff, or clear the picked item from within a queue |
 | ← → | In the pipeline, move between queue headers or items |
 
-In the pipeline, the queue headers are one tab stop and the items another. On an item, ↑ ↓ ← → move across all the queues, and Enter or Space picks it. The lines can also be clicked, and the header does the same thing by keyboard.
+The run log's toggle is its own tab stop; Enter or Space opens or closes it. In the pipeline, the queue headers are one tab stop and the items another. On an item, ↑ ↓ ← → move across all the queues, and Enter or Space picks it. The lines can also be clicked, and the header does the same thing by keyboard.
 
 ### Screen readers
 
-The chain is an ordered list named by the heading. The handoffs are one tab stop, and each is a button named for who passed to whom, with `aria-expanded` and `aria-controls`. Status, losses and warnings are always in words. Queue items are buttons with `aria-pressed`. In the pipeline, the agents and queues are read in order in one list, and the lines are hidden.
+The chain is an ordered list named by the heading. The handoffs are one tab stop, and each is a button named for who passed to whom, with `aria-expanded` and `aria-controls`. Status, losses and warnings are always in words. Queue items are buttons with `aria-pressed`. In the pipeline, the agents and queues are read in order in one list, and the lines are hidden. The run log's toggle is a button named "Run log" with its count and `aria-expanded`; open, the log is an ordered list named "Run log", each line starting with a `<time>` and a handoff saying "Handoff" in words.
 
 ### Every component
 
@@ -440,13 +451,13 @@ The chain is an ordered list named by the heading. The handoffs are one tab stop
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.9 KB | 6.6 KB |
+| **This component alone** | 27.4 KB | 7.5 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -454,8 +465,8 @@ The chain is an ordered list named by the heading. The handoffs are one tab stop
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **31.3 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 52.0 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **35.8 KB** | **10.1 KB** |
+| With Lit – the first component on a page | 56.6 KB | 16.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -463,13 +474,13 @@ The chain is an ordered list named by the heading. The handoffs are one tab stop
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 89 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of steps replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 32 ms | steps: first render, 1,738 nodes; update 3.3 ms |
-| 1,000 items | 182 ms | steps: first render, 17,038 nodes; update 18 ms |
+| First render | **2.6 ms** | the gallery demo's data, 144 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of log replaced |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | log: first render, 781 nodes; update 4.3 ms |
+| 1,000 items | 64 ms | log: first render, 6,954 nodes; update 23 ms |
 
-1,000 items of steps: 182 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
+1,000 items of log: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 780 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -486,7 +497,7 @@ The chain is an ordered list named by the heading. The handoffs are one tab stop
 
 ## Content
 
-Write `carried` and `lost` as things a person would recognise, such as "The note that two studies share a sample". The element only shows what you give it, so what counts as lost is for your system to work out. Queues show only in the pipeline view, between agents next to each other in `steps`, and item ids must be unique across all the queues. `icon` is an element from your page, and is decorative.
+Write `carried` and `lost` as things a person would recognise, such as "The note that two studies share a sample". The element only shows what you give it, so what counts as lost is for your system to work out. Write a log line as who and what – "Reader · Handed over to Writer" – with `at` as a time, a Date or an ISO string; the log sorts them, so the newest is last. Mark the moments work changed hands with `handoff: true`. Queues show only in the pipeline view, between agents next to each other in `steps`, and item ids must be unique across all the queues. `icon` is an element from your page, and is decorative.
 
 ## Do and don't
 
@@ -494,6 +505,7 @@ Write `carried` and `lost` as things a person would recognise, such as "The note
 
 - Report what was dropped, even when it was on purpose.
 - Listen for `tc-selected-change` and `tc-item-selected-change` to show more elsewhere on the page.
+- Keep the log to what a person checking the run would want: the handoffs, what was found, what went wrong. Use `log-expanded` (or `tc-log-expanded-change`) to open it from elsewhere.
 
 ### Don't
 

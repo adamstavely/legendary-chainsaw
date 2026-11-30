@@ -18,9 +18,16 @@ import { safeUrl } from "./internal/safe-url";
  *
  * Unset, `progress` and `done` follow the element's own timeline (a step every `step-ms`); set, they come from the
  * page (e.g. stream events). The timer is painted into the header's text – the element doesn't re-render per tick.
+ *   · `sections` adds a deep research run's report outline below the steps: each section's state and how many of the
+ *     sources found so far feed it; a section picked (or under the pointer or focus) marks its sources, a source under
+ *     the pointer or focus marks the sections it feeds
+ *   · `variant="summary"`, once finished, shows a small card – time per step, the models used, the sources – and folds
+ *     the steps away; the header unfolds the full trace
  */
 
 export type ThinkingSource = {
+  /** What a section's `sources` call it – defaults to the label */
+  id?: string;
   label: string;
   /** A favicon element (cloned) */
   icon?: Element;
@@ -38,8 +45,34 @@ export type ThinkingStep =
       sources: ThinkingSource[];
       /** Hidden behind a "+N more" chip until it is clicked */
       moreSources?: ThinkingSource[];
+      /** How long it took, in ms – for the summary; unset, measured from when the next step appeared */
+      ms?: number;
+      /** The model that did it, e.g. "Claude Haiku" – the summary lists the models used */
+      model?: string;
     }
-  | { kind: "step"; label: string };
+  | {
+      kind: "step";
+      label: string;
+      /** How long it took, in ms – for the summary; unset, measured from when the next step appeared */
+      ms?: number;
+      /** The model that did it, e.g. "Claude Opus" – the summary lists the models used */
+      model?: string;
+    };
+
+/** Where a section of the report stands */
+export type ThinkingSectionState = "waiting" | "drafting" | "done";
+/** A section of the report a deep research run is writing, and the sources that feed it */
+export type ThinkingSection = {
+  /** Identifies it; defaults to the label */
+  id?: string;
+  label: string;
+  /** Waiting for sources, being drafted, or done (default "waiting") */
+  state?: ThinkingSectionState;
+  /** The sources that feed it, by their `id` (or label) – only the ones a search has turned up so far count */
+  sources?: string[];
+};
+
+const SECTION_STATE_WORDS: Record<ThinkingSectionState, string> = { waiting: "waiting", drafting: "drafting", done: "done" };
 
 /** How many times `loop` starts over before it stays finished */
 const MAX_RUNS = 3;
@@ -53,6 +86,11 @@ const PIXEL_DELAYS = [0, 120, 240, 120, 240, 360, 240, 360, 480];
 const stepKey = (s: ThinkingStep) => (s.kind === "search" ? `search\u0001${s.label}\u0001${s.sources.length}` : `step\u0001${s.label}`);
 /** 9s, 1m 05s */
 const format = (s: number) => (s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`);
+/** A step's time: "<1s", "4s", "1m 05s" */
+const formatMs = (ms: number) => (ms < 500 ? "<1s" : format(Math.round(ms / 1000)));
+const sourceKey = (s: ThinkingSource) => s.id ?? s.label;
+const sectionKey = (s: ThinkingSection) => s.id ?? s.label;
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 let uidSeq = 0;
 
 const globe = html`<svg viewBox="0 0 24 24" class="ui-think__globe">${svg`<path d="M22 12A10 10 0 1 0 12 22"></path><path d="M20 5.7c-.93.07-2.13.43-2.96 1.5-1.5 1.94-3 2.1-4 1.46-1.5-.97-.24-2.54-2-3.4-1.15-.56-1.31-2.07-.67-3.26"></path><path d="M2 11c.76.66 1.83 1.27 3.09 1.27 2.6 0 3.12.5 3.12 2.48s0 1.99.52 3.48c.34.97.46 1.94-.22 2.77"></path><path d="m19.9 19.93 2.1 2.07m-.89-4.95a4.05 4.05 0 1 1-8.11 0 4.05 4.05 0 0 1 8.11 0Z"></path>`}</svg>`;
@@ -90,6 +128,14 @@ export class TcThinkingState extends TcElement {
   @property({ type: Boolean, attribute: "hide-tally" }) accessor hideTally = false;
   /** When the work started, in epoch ms – the header's timer counts from here. Defaults to when the run started */
   @property({ type: Number, attribute: "started-at" }) accessor startedAt: number | undefined = undefined;
+  /** A deep research run's report outline: each section with its state and how many of the sources found so far
+   *  feed it. Picking a section marks its sources; pointing at or focusing a source marks the sections it feeds */
+  @property({ attribute: false }) accessor sections: ThinkingSection[] = [];
+  /** The heading over `sections` */
+  @property({ attribute: "sections-label" }) accessor sectionsLabel = "Report outline";
+  /** "trace" shows every step; "summary", once finished, adds a small card – time per step, the models used and the
+   *  sources – and folds the steps away, a click on the header from the full trace */
+  @property({ reflect: true }) accessor variant: "trace" | "summary" = "trace";
 
   /** @internal */
   @state() accessor run = 0;
@@ -101,6 +147,10 @@ export class TcThinkingState extends TcElement {
   @state() accessor seconds = 0;
   /** @internal Searches whose "+N more" is open */
   @state() accessor expanded = new Set<number>();
+  /** @internal The source or section under the pointer or focus, whose links are marked */
+  @state() accessor linked: { kind: "source" | "section"; key: string } | null = null;
+  /** @internal The section picked with a click, whose sources stay marked */
+  @state() accessor pinned: string | null = null;
 
   private uid = `tc-think-${++uidSeq}`;
   private screen = new OnScreenController(this);
@@ -114,6 +164,9 @@ export class TcThinkingState extends TcElement {
   private pendingDone: number | null = null;
   private ticker = 0;
   private hotChip: HTMLElement | null = null;
+  /** When each step appeared, and when it finished – the summary's times when steps don't give `ms` */
+  private stamps: number[] = [];
+  private doneAt = 0;
 
   constructor() {
     super();
@@ -187,6 +240,8 @@ export class TcThinkingState extends TcElement {
       this.timedShown = firstShown;
       this.timedDone = false;
       this.seconds = 0;
+      this.stamps = [];
+      this.doneAt = 0;
       if (!first) this.setOpen(true);
       this.expanded = new Set();
     } else if (tl.done && steps.length > tl.shown) {
@@ -230,15 +285,25 @@ export class TcThinkingState extends TcElement {
   protected override willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
     if (this.isConnected) this.timeline();
+    // When each step appeared – the summary's times
+    const now = Date.now();
+    const shown = this.shown;
+    if (shown < this.stamps.length) this.stamps.length = shown;
+    while (this.stamps.length < shown) this.stamps.push(now);
     // Finished: count the seconds before the browser paints (reported after the update)
     const done = this.isDone;
-    if (!done) this.reported = false;
-    else if (!this.reported) {
+    if (!done) {
+      this.reported = false;
+      this.doneAt = 0;
+    } else if (!this.reported) {
       this.reported = true;
-      const now = Date.now();
+      this.doneAt = now;
       this.seconds = Math.max(1, Math.round((now - this.startOf(now)) / 1000));
       this.pendingDone = this.seconds;
+      // The summary folds the steps away; the header unfolds the full trace
+      if (this.variant === "summary") this.setOpen(false);
     }
+    if (changed.has("sections") && this.pinned && !this.sections.some((s) => sectionKey(s) === this.pinned)) this.pinned = null;
     this.toggleAttribute("data-done", done);
   }
 
@@ -273,25 +338,134 @@ export class TcThinkingState extends TcElement {
   private onDocKey = (e: KeyboardEvent) => {
     if (e.key === "Escape" && this.hotChip?.querySelector(".ui-think__tip")) this.hotChip.setAttribute("data-tip-off", "");
   };
-  private chipIn = (e: Event) => (this.hotChip = e.currentTarget as HTMLElement);
+  private chipIn = (e: Event) => {
+    const chip = e.currentTarget as HTMLElement;
+    this.hotChip = chip;
+    if (this.sections.length && chip.dataset.key !== undefined) this.linked = { kind: "source", key: chip.dataset.key };
+  };
   private chipOut = (e: Event) => {
     const chip = e.currentTarget as HTMLElement;
     chip.removeAttribute("data-tip-off");
     if (this.hotChip === chip) this.hotChip = null;
+    if (this.linked?.kind === "source" && this.linked.key === chip.dataset.key) this.linked = null;
   };
 
-  private renderSource(source: ThinkingSource, delay: number) {
+  /* ---------- The report outline: which sources feed which sections ---------- */
+
+  /** The sources the shown searches have turned up so far, folded ones too, by key */
+  private foundSources() {
+    const found = new Map<string, ThinkingSource>();
+    for (const step of this.steps.slice(0, this.shown)) {
+      if (step.kind === "search") for (const s of [...step.sources, ...(step.moreSources ?? [])]) if (!found.has(sourceKey(s))) found.set(sourceKey(s), s);
+    }
+    return found;
+  }
+
+  /** What's marked: the keys of the sources and the sections linked to what's under the pointer, focus or picked */
+  private marks(found: Map<string, ThinkingSource>) {
+    const sources = new Set<string>();
+    const sections = new Set<string>();
+    const at = this.linked ?? (this.pinned ? { kind: "section" as const, key: this.pinned } : null);
+    if (!at) return { sources, sections };
+    if (at.kind === "section") {
+      sections.add(at.key);
+      const section = this.sections.find((s) => sectionKey(s) === at.key);
+      for (const k of section?.sources ?? []) if (found.has(k)) sources.add(k);
+    } else {
+      sources.add(at.key);
+      for (const s of this.sections) if (s.sources?.includes(at.key)) sections.add(sectionKey(s));
+    }
+    return { sources, sections };
+  }
+
+  /** "– feeds Methods, Budget": said after a source's name, when it feeds sections */
+  private feeds(key: string) {
+    const names = this.sections.filter((s) => s.sources?.includes(key)).map((s) => s.label);
+    return names.length ? `, feeds ${names.join(", ")}` : "";
+  }
+
+  private renderOutline(found: Map<string, ThinkingSource>, marked: Set<string>) {
+    const headId = `${this.uid}-outline`;
+    const enter = (key: string) => () => (this.linked = { kind: "section", key });
+    const leave = (key: string) => () => {
+      if (this.linked?.kind === "section" && this.linked.key === key) this.linked = null;
+    };
+    return html`<div class="ui-think__outline" role="group" aria-labelledby=${headId}>
+      <span class="ui-think__outline-head" id=${headId}>${this.sectionsLabel}</span>
+      <ul class="ui-think__sections">
+        ${this.sections.map((section) => {
+          const key = sectionKey(section);
+          const state = section.state ?? "waiting";
+          const feeding = (section.sources ?? []).filter((k) => found.has(k)).map((k) => found.get(k)!.label);
+          const count = feeding.length ? plural(feeding.length, "source") : "No sources yet";
+          return html`<li class="ui-think__section" data-state=${state} ?data-linked=${marked.has(key)}>
+            <button
+              type="button"
+              class="ui-think__section-btn"
+              aria-pressed=${this.pinned === key ? "true" : "false"}
+              @click=${() => (this.pinned = this.pinned === key ? null : key)}
+              @pointerenter=${enter(key)}
+              @pointerleave=${leave(key)}
+              @focus=${enter(key)}
+              @blur=${leave(key)}
+            >
+              <span class="ui-think__section-mark" aria-hidden="true">${state === "done" ? html`<svg viewBox="0 0 16 16">${svg`<path d="M4.5 8.25 7 10.75l4.5-5"></path>`}</svg>` : nothing}</span>
+              <span class="ui-think__section-label">${section.label}</span>
+              <span class="ui-think__section-count">${count}</span>
+              <span class="ui-think__sr">, ${SECTION_STATE_WORDS[state]}${feeding.length ? `. Sources: ${feeding.join(", ")}` : ""}</span>
+            </button>
+          </li>`;
+        })}
+      </ul>
+    </div>`;
+  }
+
+  /* ---------- The summary: time per step, the models used and the sources ---------- */
+
+  /** How long each shown step took: its `ms`, or from when it appeared to when the next one did (or the end) */
+  private times() {
+    const shown = this.steps.slice(0, this.shown);
+    return shown.map((step, i) => step.ms ?? Math.max(0, (this.stamps[i + 1] ?? this.doneAt) - (this.stamps[i] ?? 0)));
+  }
+
+  private renderSummary(tally: string) {
+    const steps = this.steps.slice(0, this.shown);
+    const times = this.times();
+    const most = Math.max(1, ...times);
+    const models = [...new Set(steps.map((s) => s.model).filter((m): m is string => !!m))];
+    return html`<div class="ui-think__summary">
+      <ol class="ui-think__times" aria-label="Time per step">
+        ${steps.map(
+          (step, i) => html`<li class="ui-think__time-row">
+            <span class="ui-think__time-label">${step.label}</span>
+            <span class="ui-think__time-bar" aria-hidden="true"><i style=${styleMap({ width: `${Math.max(4, (times[i] / most) * 100)}%` })}></i></span>
+            <span class="ui-think__time-value">${formatMs(times[i])}</span>
+          </li>`,
+        )}
+      </ol>
+      ${models.length || tally
+        ? html`<p class="ui-think__meta">
+            ${models.length ? html`<span class="ui-think__meta-part">${models.length === 1 ? "Model" : "Models"}: ${models.join(", ")}</span>` : nothing}
+            ${tally ? html`<span class="ui-think__meta-part">${tally}</span>` : nothing}
+          </p>`
+        : nothing}
+    </div>`;
+  }
+
+  private renderSource(source: ThinkingSource, delay: number, marked: Set<string>) {
     const tip = source.tooltip ?? source.href?.replace(/^https?:\/\//, "");
-    const inner = html`${source.icon ? html`<span class="ui-think__favicon">${source.icon.cloneNode(true)}</span>` : nothing}<span class="ui-think__source-label">${source.label}</span>${tip ? html`<span class="ui-think__tip" aria-hidden="true">${tip}</span>` : nothing}`;
+    const key = sourceKey(source);
+    const feeds = this.sections.length ? this.feeds(key) : "";
+    const inner = html`${source.icon ? html`<span class="ui-think__favicon">${source.icon.cloneNode(true)}</span>` : nothing}<span class="ui-think__source-label">${source.label}</span>${feeds ? html`<span class="ui-think__sr">${feeds}</span>` : nothing}${tip ? html`<span class="ui-think__tip" aria-hidden="true">${tip}</span>` : nothing}`;
     const style = styleMap({ animationDelay: `${delay}ms` });
     return safeUrl(source.href)
-      ? html`<a class="ui-think__source" ?data-count=${!source.icon} style=${style} href=${ifDefined(safeUrl(source.href))} target="_blank" rel="noreferrer" @pointerenter=${this.chipIn} @pointerleave=${this.chipOut} @focus=${this.chipIn} @blur=${this.chipOut}>${inner}</a>`
-      : html`<span class="ui-think__source" ?data-count=${!source.icon} style=${style} @pointerenter=${this.chipIn} @pointerleave=${this.chipOut} @focus=${this.chipIn} @blur=${this.chipOut}>${inner}</span>`;
+      ? html`<a class="ui-think__source" data-key=${key} ?data-linked=${marked.has(key)} ?data-count=${!source.icon} style=${style} href=${ifDefined(safeUrl(source.href))} target="_blank" rel="noreferrer" @pointerenter=${this.chipIn} @pointerleave=${this.chipOut} @focus=${this.chipIn} @blur=${this.chipOut}>${inner}</a>`
+      : html`<span class="ui-think__source" data-key=${key} ?data-linked=${marked.has(key)} ?data-count=${!source.icon} style=${style} @pointerenter=${this.chipIn} @pointerleave=${this.chipOut} @focus=${this.chipIn} @blur=${this.chipOut}>${inner}</span>`;
   }
 
   /* ---------- Render ---------- */
 
-  private renderList() {
+  private renderList(marked: Set<string>) {
     const clean = this.clean;
     const done = this.isDone;
     const shown = this.shown;
@@ -309,7 +483,7 @@ export class TcThinkingState extends TcElement {
               ? html`<div class="ui-think__sources">
                   ${[...step.sources, ...(open ? (step.moreSources ?? []) : [])].map((source, j) =>
                     // Extra sources pop in quickly after a click, the first ones follow the search
-                    this.renderSource(source, j < step.sources.length ? 120 + j * CHIP_MS : (j - step.sources.length) * 70),
+                    this.renderSource(source, j < step.sources.length ? 120 + j * CHIP_MS : (j - step.sources.length) * 70, marked),
                   )}
                   ${step.moreSources?.length
                     ? html`<button
@@ -352,7 +526,9 @@ export class TcThinkingState extends TcElement {
     const tally = this.hideTally ? "" : this.tally;
     const open = this.open;
     const bodyId = `${this.uid}-steps`;
-    const list = this.renderList();
+    const found = this.sections.length ? this.foundSources() : new Map<string, ThinkingSource>();
+    const marked = this.marks(found);
+    const list = this.renderList(marked.sources);
     // A new run starts from scratch, like the React component's key
     return keyed(
       this.run,
@@ -370,7 +546,9 @@ export class TcThinkingState extends TcElement {
           )}
           ${clean ? html`<span class="ui-think__chevron" aria-hidden="true">${chevronClean}</span>` : nothing}
         </button>
+        ${done && this.variant === "summary" ? this.renderSummary(this.tally) : nothing}
         <div class="ui-think__body" id=${bodyId} data-open=${open ? "true" : "false"} .inert=${!open}>${clean ? html`<div class="ui-think__clip">${list}</div>` : list}</div>
+        ${this.sections.length ? this.renderOutline(found, marked.sections) : nothing}
       `,
     );
   }
@@ -985,7 +1163,103 @@ a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
 :where([data-look="clean"], [data-look="clean"] *).ui-think__head { height: 52px; }
 :where([data-look="clean"], [data-look="clean"] *).ui-think__source { height: 32px; }
 }
+/* A source that feeds the section under the pointer, or that's picked */
+.ui-think__source[data-linked] {
+  background: var(--tc-accent-subtle);
+  box-shadow: inset 0 0 0 max(1px, var(--tc-hairline)) var(--tc-border-selected);
+  color: var(--tc-accent-text);
+}
+.ui-think__source[data-linked] .ui-think__source-label { color: var(--tc-accent-text); }
+
+/* The summary: time per step as quiet bars, then the models and the sources */
+.ui-think__summary {
+  display: grid;
+  gap: var(--tc-space-2);
+  font-size: var(--tc-font-size-sm);
+  animation: ui-think-in var(--tc-duration-slower) var(--tc-ease-move) both;
+}
+:where([data-look="standard"], [data-look="standard"] *).ui-think__summary {
+  margin: var(--tc-space-2) 0 0;
+  padding: var(--tc-space-3);
+  border-radius: var(--tc-radius-lg);
+  background: var(--tc-fill-subtle);
+}
+:where([data-look="clean"], [data-look="clean"] *).ui-think__summary {
+  padding: var(--tc-space-1) var(--tc-space-3) var(--tc-space-3);
+}
+.ui-think__times { display: grid; gap: var(--tc-space-1); margin: 0; padding: 0; list-style: none; }
+.ui-think__time-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(48px, 30%) auto;
+  align-items: center;
+  gap: var(--tc-space-2);
+}
+.ui-think__time-label { min-width: 0; overflow: hidden; color: var(--tc-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.ui-think__time-bar { display: block; height: 4px; border-radius: var(--tc-radius-full); background: var(--tc-fill-default); overflow: hidden; }
+.ui-think__time-bar i { display: block; height: 100%; border-radius: inherit; background: var(--tc-icon-muted); }
+.ui-think__time-value { min-width: 4ch; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; text-align: right; }
+.ui-think__meta { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-3); margin: 0; color: var(--tc-text-muted); }
+
+/* The report outline: each section, its state and how many sources feed it */
+.ui-think__outline {
+  display: grid;
+  gap: var(--tc-space-1);
+  font-size: var(--tc-font-size-sm);
+}
+:where([data-look="standard"], [data-look="standard"] *).ui-think__outline { margin-top: var(--tc-space-1); }
+:where([data-look="clean"], [data-look="clean"] *).ui-think__outline {
+  padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-3);
+  border-top: var(--tc-hairline) solid var(--tc-border-default);
+}
+.ui-think__outline-head { color: var(--tc-text-muted); font-weight: var(--tc-font-weight-medium); }
+.ui-think__sections { display: grid; gap: var(--tc-space-0-5); margin: 0; padding: 0; list-style: none; }
+[data-ui="think"] .ui-think__section-btn {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--tc-space-2);
+  width: 100%;
+  min-height: var(--tc-control-h-sm);
+  margin: 0;
+  padding: var(--tc-space-1) var(--tc-space-2);
+  border: 0;
+  border-radius: var(--tc-radius-md);
+  background: none;
+  color: var(--tc-text-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
+}
+[data-ui="think"] .ui-think__section-btn:hover { background: var(--tc-fill-default); }
+[data-ui="think"] .ui-think__section[data-linked] .ui-think__section-btn,
+[data-ui="think"] .ui-think__section-btn[aria-pressed="true"] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
+.ui-think__section-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-think__section[data-state="done"] .ui-think__section-label,
+.ui-think__section[data-state="drafting"] .ui-think__section-label { color: var(--tc-text-primary); }
+.ui-think__section[data-linked] .ui-think__section-label { color: var(--tc-accent-text); }
+.ui-think__section-count { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-think__section[data-linked] .ui-think__section-count { color: var(--tc-accent-text); }
+/* Waiting is a hollow ring, drafting a ring that fills and breathes, done a check on a filled dot */
+.ui-think__section-mark {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--tc-radius-full);
+  box-shadow: inset 0 0 0 max(1px, var(--tc-hairline)) var(--tc-border-strong);
+}
+.ui-think__section[data-state="drafting"] .ui-think__section-mark {
+  background: var(--tc-accent-subtle);
+  box-shadow: inset 0 0 0 1.5px var(--tc-accent);
+  animation: ui-think-breathe var(--tc-duration-shimmer) var(--tc-ease-standard) infinite;
+}
+.ui-think__section[data-state="done"] .ui-think__section-mark { background: var(--tc-status-success-fg); box-shadow: none; }
+.ui-think__section-mark svg { width: 12px; height: 12px; fill: none; stroke: var(--tc-text-on-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes ui-think-breathe { 50% { opacity: 0.45; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .ui-think__section[data-state="drafting"] .ui-think__section-mark { animation: none; }
   [data-ui="think"] *,
   [data-ui="think"] *::before,
   [data-ui="think"] *::after {

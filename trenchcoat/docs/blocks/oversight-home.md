@@ -9,7 +9,7 @@
 A role's home dashboard – the headline that needs doing, the one thing first, KPI charts against last week and the service posture table with a state filter; switch roles at the top (uses `@adamstavely/trenchcoat/react`: `segmented-control`, `kpi-chart`, `data-table`, `button`)
 
 - **Element:** `<tc-oversight-home>`
-- **Size:** 34.0 KB gzip · 143.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.6 KB gzip · 145.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -346,13 +346,13 @@ is a word in the table, never only a colour.
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 12.3 KB | 4.6 KB |
+| **This piece alone** | 12.3 KB | 4.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.7 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
@@ -363,12 +363,12 @@ is a word in the table, never only a colour.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [data-table](../components/data-table.md) · Element it renders | 49.4 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 29.8 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [kpi-chart](../components/kpi-chart.md) · Element it renders | 25.3 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **143.1 KB** | **34.0 KB** |
-| With Lit – the first component on a page | 164.9 KB | 41.2 KB |
+| **Added to a page that already has Lit** | **145.6 KB** | **34.7 KB** |
+| With Lit – the first component on a page | 167.4 KB | 41.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -376,9 +376,9 @@ is a word in the table, never only a colour.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | default properties, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.7 ms | default properties; includes adding its CSS to the document |
+| First render | **0.3 ms** | default properties, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 2.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

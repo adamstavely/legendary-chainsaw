@@ -45,10 +45,22 @@
         "empty": {
           "type": "string"
         },
+        "pause": {
+          "type": "string"
+        },
+        "edit": {
+          "type": "string"
+        },
         "added": {
           "type": "string"
         },
+        "edits": {
+          "type": "string"
+        },
         "deleted": {
+          "type": "string"
+        },
+        "play": {
           "type": "string"
         },
         "modified": {
@@ -65,10 +77,31 @@
         },
         "collapseAll": {
           "type": "string"
+        },
+        "previousEdit": {
+          "type": "string"
+        },
+        "nextEdit": {
+          "type": "string"
         }
       },
       "additionalProperties": false,
       "description": "Renames the status words and buttons"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/DiffStep"
+      },
+      "description": "A run of edits to walk one at a time, oldest first; set, it shows the current edit's files in place of `files`"
+    },
+    "step": {
+      "type": "number",
+      "description": "With `steps`, the edit shown – its place in `steps`, from 0"
+    },
+    "playMs": {
+      "type": "number",
+      "description": "With `steps`, how long Play shows each edit, in ms"
     }
   },
   "additionalProperties": false,
@@ -118,6 +151,41 @@
         "modified",
         "renamed"
       ]
+    },
+    "DiffStep": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifies it"
+        },
+        "label": {
+          "type": "string",
+          "description": "What it did: \"Tightened the aims\""
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made it"
+        },
+        "at": {
+          "type": "string",
+          "description": "When, shown as given: \"May 3 · 10:12\""
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DiffFile"
+          },
+          "description": "The files it changed, as in `files`"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "files"
+      ],
+      "additionalProperties": false,
+      "description": "One edit in a run of edits: what it did, who made it and when, and the files it changed"
     }
   }
 }

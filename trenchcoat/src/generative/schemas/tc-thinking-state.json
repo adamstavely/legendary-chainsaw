@@ -43,6 +43,25 @@
     "startedAt": {
       "type": "number",
       "description": "When the work started, in epoch ms – the header's timer counts from here. Defaults to when the run started"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ThinkingSection"
+      },
+      "description": "A deep research run's report outline: each section with its state and how many of the sources found so far feed it. Picking a section marks its sources; pointing at or focusing a source marks the sections it feeds"
+    },
+    "sectionsLabel": {
+      "type": "string",
+      "description": "The heading over `sections`"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "summary",
+        "trace"
+      ],
+      "description": "\"trace\" shows every step; \"summary\", once finished, adds a small card – time per step, the models used and the sources – and folds the steps away, a click on the header from the full trace"
     }
   },
   "additionalProperties": false,
@@ -74,6 +93,14 @@
                 "$ref": "#/definitions/ThinkingSource"
               },
               "description": "Hidden behind a \"+N more\" chip until it is clicked"
+            },
+            "ms": {
+              "type": "number",
+              "description": "How long it took, in ms – for the summary; unset, measured from when the next step appeared"
+            },
+            "model": {
+              "type": "string",
+              "description": "The model that did it, e.g. \"Claude Haiku\" – the summary lists the models used"
             }
           },
           "required": [
@@ -92,6 +119,14 @@
             },
             "label": {
               "type": "string"
+            },
+            "ms": {
+              "type": "number",
+              "description": "How long it took, in ms – for the summary; unset, measured from when the next step appeared"
+            },
+            "model": {
+              "type": "string",
+              "description": "The model that did it, e.g. \"Claude Opus\" – the summary lists the models used"
             }
           },
           "required": [
@@ -105,6 +140,10 @@
     "ThinkingSource": {
       "type": "object",
       "properties": {
+        "id": {
+          "type": "string",
+          "description": "What a section's `sources` call it – defaults to the label"
+        },
         "label": {
           "type": "string"
         },
@@ -122,6 +161,43 @@
         "label"
       ],
       "additionalProperties": false
+    },
+    "ThinkingSection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifies it; defaults to the label"
+        },
+        "label": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/definitions/ThinkingSectionState",
+          "description": "Waiting for sources, being drafted, or done (default \"waiting\")"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The sources that feed it, by their `id` (or label) – only the ones a search has turned up so far count"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "A section of the report a deep research run is writing, and the sources that feed it"
+    },
+    "ThinkingSectionState": {
+      "type": "string",
+      "enum": [
+        "done",
+        "drafting",
+        "waiting"
+      ],
+      "description": "Where a section of the report stands"
     }
   }
 }

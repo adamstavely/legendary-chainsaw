@@ -9,7 +9,7 @@
 Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 
 - **Element:** `<tc-agent-lanes>`
-- **Size:** 13.4 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 46.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -33,6 +33,9 @@ me?” – the running task grows into now and shimmers, a task waiting for a pe
 flag, and a click on it opens Approve and Reject in place. Hand-offs between agents are drawn as thin curves, and
 any other block opens a short summary of what got done.
 
+Lanes can be people and tools as well as agents: give a lane `kind: "person"` or `kind: "tool"` and it says so, so a
+run that passes from an agent to a person for approval and on to a tool reads in one view.
+
 ### When to use
 
 - Supervising several agents that work in parallel and hand work to each other.
@@ -50,7 +53,7 @@ any other block opens a short summary of what got done.
 
 *Turn on “Show anatomy” on the example to see each part numbered on the live component.*
 
-2. **Agent** `.ui-al__agent` – the lane's avatar, name, model and current state
+2. **Agent** `.ui-al__agent` – the lane's avatar, name, model and current state; with a `kind`, `.ui-al__kind` says
 3. **Block** `.ui-al__block` – one task across the time it took; opens its details or decision
 4. **Time scale** `.ui-al__grid` – minutes ago, along the top and down the lanes
 5. **Hand-offs** `.ui-al__curves` – curves from the end of one task to the next agent's task
@@ -60,7 +63,8 @@ any other block opens a short summary of what got done.
 ## Looks
 
 Standard puts the header on the gray tray above a white card with the lanes. Clean is one white card with the
-header as its first row. Both slide the same timeline, use the same colours for running, waiting and failed tasks,
+header as its first row. An agent's avatar is a rounded square, a person's a circle, and a tool's a wrench on an outlined tile (or its own
+logo). Both slide the same timeline, use the same colours for running, waiting and failed tasks,
 and open the same decision and details.
 
 ## Usage
@@ -413,7 +417,8 @@ press outside closes the decision or details.
 
 ### Screen readers
 
-Each lane is a list named “Coder's tasks”; each block is a button named with the agent, the task, its state and its
+Each lane is a list named “Coder's tasks”; a person or tool lane's kind is read with its name and model (“Person ·
+Maintainer”). Each block is a button named with the agent, the task, its state and its
 time – “Coder: Implement theme tokens – Done, took 15m” – with `aria-expanded`. A decision is a `dialog` named
 “Decide: Ship v3.8”; if the handler fails, an alert says “Didn't go through – try again”. Details are a group named
 “Implement theme tokens – details”. A polite live region keeps the count current: “3 running”, or “2 tasks need you”
@@ -465,13 +470,13 @@ moves.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 37.0 KB | 10.9 KB |
+| **This component alone** | 38.0 KB | 11.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -479,8 +484,8 @@ moves.
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **45.5 KB** | **13.4 KB** |
-| With Lit – the first component on a page | 68.1 KB | 20.8 KB |
+| **Added to a page that already has Lit** | **46.5 KB** | **13.8 KB** |
+| With Lit – the first component on a page | 69.1 KB | 21.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -488,13 +493,13 @@ moves.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of tasks replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | tasks: first render, 856 nodes; update 3.9 ms |
-| 1,000 items | 51 ms | tasks: first render, 7,876 nodes; update 24 ms |
+| First render | **3.5 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of agents replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | agents: first render, 1,140 nodes; update 1.5 ms |
+| 1,000 items | 57 ms | agents: first render, 10,740 nodes; update 5.6 ms |
 
-1,000 items of tasks: 51 ms. It renders every item, so a first render passes 50 ms (a long task) at about 980 items – page or filter longer lists.
+1,000 items of agents: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 5 React commits (clean), 5 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -514,6 +519,8 @@ moves.
 ## Content
 
 - Name agents by their job (“Planner”, “Reviewer”) and put the model in `model`.
+- Name a person lane by the person, with their role in `model` (“Dana Ortiz” · “Maintainer”), and a tool lane by the
+  tool (“CI” · “GitHub Actions”).
 - Title tasks as short actions: “Implement theme tokens”, “Ship v3.8” – they are cut to the block's width.
 - Write `ask` as the exact question: “Deploy v3.8 to production and post the release notes in #releases?”.
 - Keep `summary` to two or three short lines of what got done: “Added 48 tokens”.

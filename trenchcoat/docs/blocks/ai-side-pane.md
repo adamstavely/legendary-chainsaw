@@ -9,7 +9,7 @@
 An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 
 - **Element:** `<tc-ai-side-pane>`
-- **Size:** 166.4 KB gzip · 702.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 167.1 KB gzip · 705.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -568,7 +568,7 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 ## Performance
 
-*Measured 2026-11-23 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -598,16 +598,16 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
 | [reflection-gate](../components/reflection-gate.md) · Element it renders | 34.2 KB | – |
 | [claim-answer](../components/claim-answer.md) · Element it renders | 34.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [model-settings](../components/model-settings.md) · Element it renders | 30.7 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 29.9 KB | – |
 | [context-tray](../components/context-tray.md) · Element it renders | 25.2 KB | – |
 | [validity-badge](../components/validity-badge.md) · Element it renders | 17.9 KB | – |
 | [prompt-starters](../components/prompt-starters.md) · Element it renders | 15.5 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **702.8 KB** | **167.4 KB** |
-| With Lit – the first component on a page | 721.5 KB | 173.6 KB |
+| **Added to a page that already has Lit** | **705.3 KB** | **168.2 KB** |
+| With Lit – the first component on a page | 724.0 KB | 174.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -615,9 +615,9 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 45 ms | default properties; includes adding its CSS to the document |
+| First render | **3.8 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 46 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

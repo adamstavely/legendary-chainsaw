@@ -6,7 +6,7 @@ import { h, isNode, useControlled, useStaged } from "./internal";
 /** React nodes in place of elements: avatars and tool logos */
 export type LaneAgent = Omit<ElementAgent, "avatar"> & { avatar?: React.ReactNode };
 export type LaneTask = Omit<ElementTask, "tools"> & { tools?: React.ReactNode[] };
-export type { LaneTaskStatus } from "../agent-lanes";
+export type { LaneKind, LaneTaskStatus } from "../agent-lanes";
 /** A decision's handler. It may return a promise: the decision waits while it runs, and if it rejects the block stays
  *  as it was and the decision says so, so you can try again */
 export type LaneTaskHandler = (task: LaneTask) => void | Promise<unknown>;

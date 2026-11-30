@@ -43,6 +43,10 @@ export class OrgChart {
   @Input() set layout(v: TcOrgChart["layout"]) {
     this.#el.layout = v;
   }
+  /** Escalation paths: dashed arrows from one card to another, apart from the reporting lines, with a legend and a list in words */
+  @Input() set escalations(v: TcOrgChart["escalations"]) {
+    this.#el.escalations = v;
+  }
   /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
   @Input() set look(v: TcOrgChart["look"]) {
     this.#el.look = v;

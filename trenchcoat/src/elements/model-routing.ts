@@ -4,7 +4,8 @@ import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
-import { FocusRescueController } from "./internal/controllers";
+import { FocusRescueController, RollingController } from "./internal/controllers";
+import { dollars } from "./internal/format";
 
 /*
  * <tc-model-routing> – where a request goes. The routing reads as a route, top to bottom:
@@ -20,15 +21,25 @@ import { FocusRescueController } from "./internal/controllers";
  *
  *   <tc-model-routing .targets=${targets} .value=${{ rules, fallbacks }} .health=${health}></tc-model-routing>
  *
+ * A target can be a model, an agent or a person (`kind`), each drawn with its own mark and named in words. An
+ * `escalation` in the value sends requests the router is unsure about – confidence under a threshold – to a person or a
+ * stronger model, shown as its own path under the route. With `traffic` set, a Traffic section splits recent requests
+ * between the targets by volume, cost or quality (`view`, tc-view-change); its numbers roll to new values when the
+ * page raises them, and jump under reduced motion.
+ *
  * Every change to the rules or the chain fires a cancelable tc-value-change ({ value }) – call preventDefault() to
  * control `value`. Standard is a white card on a gray tray, the rules on a numbered rail with filled target chips.
  * Clean is one white card with hairline dividers, outlined target chips and quieter numbers.
  */
 
-/** A model or deployment a rule can send to */
+/** What a target is: a model or deployment (the default), an agent, or a person */
+export type RouteTargetKind = "model" | "agent" | "person";
+/** A model, agent or person a rule can send to */
 export type RouteTarget = {
   id: string;
   label: string;
+  /** What it is – drawn with its own mark and named in words; default "model" */
+  kind?: RouteTargetKind;
   /** A quiet line, e.g. "200k context" */
   detail?: string;
   /** Where it runs, e.g. "EU" – compared with `residency` */
@@ -44,12 +55,38 @@ export type RouteRule = {
   /** The target's id */
   target: string;
 };
+/** Where requests the router is unsure about go */
+export type RouteEscalation = {
+  /** The confidence (0–1) under which a request escalates, e.g. 0.7 */
+  below: number;
+  /** The target's id – a person or a stronger model */
+  target: string;
+  /** A quiet line, e.g. "Reviewed within 4 working hours" */
+  note?: string;
+};
 export type ModelRoutingValue = {
   /** Checked in order; the first that matches wins */
   rules: RouteRule[];
   /** Target ids, tried in order when no rule matches or a target is unavailable */
   fallbacks: string[];
+  /** Requests under a confidence threshold go here instead – its own path under the route */
+  escalation?: RouteEscalation;
 };
+/** A target's share of recent traffic, as the app measures it */
+export type RouteTraffic = {
+  /** Its fraction of recent requests, 0–1 – worked out from `requests` when left out */
+  share?: number;
+  /** How many recent requests it took */
+  requests?: number;
+  /** What those requests cost, in the app's currency */
+  cost?: number;
+  /** Their quality score, 0–1 – e.g. an eval pass rate */
+  quality?: number;
+};
+/** How the Traffic section splits the targets */
+export type RouteTrafficView = "volume" | "cost" | "quality";
+/** tc-view-change */
+export type RouteViewChange = { view: RouteTrafficView };
 export type RouteHealthStatus = "healthy" | "degraded" | "down" | "unknown";
 export type RouteBreakerState = "closed" | "open" | "half-open";
 /** A target's health as the app reports it */
@@ -72,6 +109,8 @@ export type RouteTestResult = {
   reasons: string[];
   /** Target ids passed over on the way */
   skipped?: string[];
+  /** True when the request went to the escalation target because the router was unsure */
+  escalated?: boolean;
 };
 /** tc-value-change */
 export type ModelRoutingChange = { value: ModelRoutingValue };
@@ -81,6 +120,14 @@ export type RouteTestRequest = { input: string; value: ModelRoutingValue };
 const STATUS: Record<RouteHealthStatus, string> = { healthy: "Healthy", degraded: "Degraded", down: "Down", unknown: "No data" };
 const BREAKER: Record<RouteBreakerState, string> = { closed: "Breaker closed", open: "Breaker open", "half-open": "Breaker half-open" };
 const DEFAULT_VALUE: ModelRoutingValue = { rules: [], fallbacks: [] };
+const KIND: Record<RouteTargetKind, string> = { model: "Model", agent: "Agent", person: "Person" };
+const VIEWS: { id: RouteTrafficView; label: string }[] = [
+  { id: "volume", label: "Volume" },
+  { id: "cost", label: "Cost" },
+  { id: "quality", label: "Quality" },
+];
+const percent = (n: number) => `${Math.round(n * 100)}%`;
+const INTEGER = new Intl.NumberFormat("en-US");
 let instances = 0;
 
 /* route, grip-vertical, arrow-right, x, flask-conical: Lucide (ISC, lucide.dev) */
@@ -91,6 +138,15 @@ const gripIcon = () =>
   lucide("ui-mrt__icon", svg`<circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="19" r="1"></circle>`);
 const arrowIcon = () => lucide("ui-mrt__arrow", svg`<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>`);
 const xIcon = () => lucide("ui-mrt__icon", svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`);
+/* bot and user: Lucide (ISC, lucide.dev) – an agent's and a person's mark */
+const kindIcon = (kind: RouteTargetKind) =>
+  kind === "agent"
+    ? lucide("ui-mrt__kind-icon", svg`<path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path>`)
+    : kind === "person"
+      ? lucide("ui-mrt__kind-icon", svg`<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>`)
+      : nothing;
+/* git-branch: Lucide – the escalation path's mark */
+const branchIcon = () => lucide("ui-mrt__icon", svg`<line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path>`);
 const testIcon = () => lucide("ui-mrt__icon", svg`<path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path>`);
 
 type ListName = "rules" | "fallbacks";
@@ -104,6 +160,7 @@ type Drag = { list: ListName; from: number; to: number; pointer: number };
  * @tag tc-model-routing
  * @fires tc-value-change - The rules or the fallback chain changed ({ value: ModelRoutingValue }); cancelable – prevent it to control `value`
  * @fires tc-route-test - Test a route was submitted ({ input, value }: RouteTestRequest); answer by setting `testResult`; cancelable – prevented, nothing shows as pending
+ * @fires tc-view-change - The Traffic section's view changed ({ view: RouteTrafficView }); cancelable – prevent it to control `view`
  */
 export class TcModelRouting extends TcElement {
   static override ui = "mrt";
@@ -124,6 +181,14 @@ export class TcModelRouting extends TcElement {
   @property({ attribute: "test-placeholder" }) accessor testPlaceholder = "Describe a request, e.g. 140k-token contract from an EU customer";
   /** Shows the route without reorder handles or remove buttons */
   @property({ type: Boolean, reflect: true }) accessor readonly = false;
+  /** Recent traffic by target id – share, requests, cost and quality. Shows the Traffic section when set */
+  @property({ attribute: false }) accessor traffic: Record<string, RouteTraffic> = {};
+  /** How the Traffic section splits the targets: "volume", "cost" or "quality". Changed by the user unless tc-view-change is prevented */
+  @property({ reflect: true }) accessor view: RouteTrafficView = "volume";
+  /** The Traffic section's label, e.g. "Last hour" */
+  @property({ attribute: "traffic-label" }) accessor trafficLabel = "Recent traffic";
+  /** Formats costs in the Traffic section – defaults to dollars, e.g. "$12.40" */
+  @property({ attribute: false }) accessor formatCost: (amount: number) => string = dollars;
 
   @state() private accessor pending: string | null = null;
   @state() private accessor drag: Drag | null = null;
@@ -131,6 +196,8 @@ export class TcModelRouting extends TcElement {
   @state() private accessor draft = "";
 
   private readonly uid = `tc-mrt${++instances}`;
+  /** The Traffic section's numbers roll from where they were to the page's new ones */
+  private readonly rolling = new RollingController(this, () => this.trafficNumbers(), 600);
 
   constructor() {
     super();
@@ -283,10 +350,13 @@ export class TcModelRouting extends TcElement {
     const chosen = !!r && r.target === id;
     const outside = this.outside(t);
     const tone = h ? (h.status === "down" || h.breaker === "open" ? "danger" : h.status === "degraded" || h.breaker === "half-open" ? "warning" : h.status === "healthy" ? "success" : "neutral") : "neutral";
-    return html`<span class="ui-mrt__target" data-tone=${tone} ?data-chosen=${chosen} ?data-skipped=${skipped} ?data-matched=${opts.matched}>
+    const kind = t?.kind ?? "model";
+    return html`<span class="ui-mrt__target" data-tone=${tone} data-kind=${kind} ?data-chosen=${chosen} ?data-skipped=${skipped} ?data-matched=${opts.matched}>
       <span class="ui-mrt__target-main">
         <span class="ui-mrt__dot" aria-hidden="true"></span>
+        ${kind !== "model" ? kindIcon(kind) : nothing}
         <span class="ui-mrt__target-name">${t?.label ?? id}</span>
+        ${kind !== "model" ? html`<span class="ui-mrt__kind">${KIND[kind]}</span>` : nothing}
         ${t?.region ? html`<span class="ui-mrt__region" ?data-outside=${outside}>${t.region}</span>` : nothing}
       </span>
       <span class="ui-mrt__target-meta">
@@ -336,6 +406,10 @@ export class TcModelRouting extends TcElement {
     const { rules, fallbacks } = this.value;
     const hit = r.rule === null ? -1 : rules.findIndex((x) => x.id === r.rule);
     const skipped = new Set(r.skipped ?? []);
+    // Escalated: the router decided, then handed the request on – the escalation path shows where it went
+    if (r.escalated) {
+      return { rules: rules.map((_, i) => (hit < 0 || i < hit ? "passed" : i === hit ? "hit" : "after")), fallbacks: fallbacks.map(() => "after"), fellBack: false };
+    }
     const fellBack = hit < 0 || skipped.has(rules[hit].target) || r.target !== rules[hit].target;
     const chosen = fellBack && r.target ? fallbacks.indexOf(r.target) : -1;
     return {
@@ -439,12 +513,150 @@ export class TcModelRouting extends TcElement {
                 }}
               >
                 <option value="" selected>Add a fallback…</option>
-                ${unused.map((t) => html`<option value=${t.id}>${t.label}${t.region ? ` · ${t.region}` : ""}</option>`)}
+                ${unused.map((t) => html`<option value=${t.id}>${t.label}${t.kind && t.kind !== "model" ? ` · ${KIND[t.kind]}` : ""}${t.region ? ` · ${t.region}` : ""}</option>`)}
               </select>
             </label>`
           : nothing}
       </div>
     </div>`;
+  }
+
+  /** The escalation path: requests under the confidence threshold go to a person or a stronger model */
+  private renderEscalation() {
+    const esc = this.value.escalation;
+    if (!esc) return nothing;
+    const r = this.testResult;
+    const state = r ? (r.escalated ? "hit" : "after") : "";
+    return html`<div class="ui-mrt__escalation" data-path=${state} aria-labelledby=${`${this.uid}-esc`} role="group">
+      <span class="ui-mrt__esc-mark" aria-hidden="true">${branchIcon()}</span>
+      <div class="ui-mrt__esc-body">
+        <div class="ui-mrt__section-head">
+          <span class="ui-mrt__section-label" id=${`${this.uid}-esc`}>If unsure, escalate</span>
+          ${r ? (r.escalated ? html`<span class="ui-mrt__hit">Escalated</span>` : html`<span class="ui-mrt__tag">Not needed</span>`) : nothing}
+        </div>
+        <span class="ui-mrt__esc-route">
+          <span class="ui-mrt__conds"><span class="ui-mrt__kw">If</span> <span class="ui-mrt__cond">Confidence is under ${percent(esc.below)}</span></span>
+          <span class="ui-mrt__to"><span class="ui-mrt__sr">, send to </span>${arrowIcon()}${this.renderTarget(esc.target)}</span>
+        </span>
+        ${esc.note ? html`<span class="ui-mrt__esc-note">${esc.note}</span>` : nothing}
+      </div>
+    </div>`;
+  }
+
+  /* ---------- Traffic ---------- */
+
+  /** Each target's traffic, with `share` worked out from `requests` when the app left it out */
+  private trafficRows() {
+    const entries = Object.entries(this.traffic ?? {});
+    const requests = entries.reduce((sum, [, t]) => sum + (t.requests ?? 0), 0);
+    return entries.map(([id, t]) => ({ id, share: t.share ?? (requests ? (t.requests ?? 0) / requests : undefined), requests: t.requests, cost: t.cost, quality: t.quality }));
+  }
+  /** The numbers the Traffic section rolls, flat: "id:share", "id:cost", … */
+  private trafficNumbers() {
+    const out: Record<string, number> = {};
+    for (const r of this.trafficRows()) {
+      for (const k of ["share", "requests", "cost", "quality"] as const) if (r[k] !== undefined) out[`${r.id}:${k}`] = r[k]!;
+    }
+    return out;
+  }
+  /** The views the data can fill */
+  private views() {
+    const rows = this.trafficRows();
+    return VIEWS.filter((v) => rows.some((r) => (v.id === "volume" ? r.share !== undefined : r[v.id] !== undefined)));
+  }
+  private shownView(): RouteTrafficView {
+    const views = this.views();
+    return views.some((v) => v.id === this.view) ? this.view : (views[0]?.id ?? "volume");
+  }
+  private setView(view: RouteTrafficView, focus = false) {
+    if (view === this.shownView()) return;
+    if (this.emit<RouteViewChange>("tc-view-change", { view }, { cancelable: true })) this.view = view;
+    if (focus) void this.updateComplete.then(() => this.querySelector<HTMLElement>(`.ui-mrt__view[aria-checked="true"]`)?.focus());
+  }
+  private onViewKey(e: KeyboardEvent) {
+    const views = this.views();
+    const at = views.findIndex((v) => v.id === this.shownView());
+    const to =
+      e.key === "ArrowRight" || e.key === "ArrowDown" ? (at + 1) % views.length
+      : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (at - 1 + views.length) % views.length
+      : e.key === "Home" ? 0
+      : e.key === "End" ? views.length - 1
+      : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    this.setView(views[to].id, true);
+  }
+
+  private renderTraffic() {
+    const rows = this.trafficRows();
+    if (!rows.length) return nothing;
+    const view = this.shownView();
+    const views = this.views();
+    const shown = this.rolling.shown;
+    const num = (id: string, k: string) => shown[`${id}:${k}`];
+    const measure = (id: string) => (view === "volume" ? num(id, "share") : view === "cost" ? num(id, "cost") : num(id, "quality")) ?? 0;
+    const order = new Map(this.targets.map((t, i) => [t.id, i]));
+    // A target keeps its colour whatever the view: its place in `targets`
+    const colour = (id: string) => `var(--tc-chart-${((order.get(id) ?? rows.findIndex((r) => r.id === id)) % 6) + 1})`;
+    const sorted = [...rows].sort((a, b) => measure(b.id) - measure(a.id));
+    const total = rows.reduce((sum, r) => sum + measure(r.id), 0);
+    const totalCost = rows.reduce((sum, r) => sum + (num(r.id, "cost") ?? 0), 0);
+    const figure = (id: string) => {
+      if (view === "quality") return num(id, "quality") === undefined ? "No score" : `${percent(num(id, "quality")!)} quality`;
+      if (view === "cost") {
+        const c = num(id, "cost");
+        return c === undefined ? "No cost" : `${this.formatCost(c)} · ${totalCost ? percent(c / totalCost) : "0%"} of spend`;
+      }
+      const req = num(id, "requests");
+      return `${percent(num(id, "share") ?? 0)}${req !== undefined ? ` · ${INTEGER.format(Math.round(req))} requests` : ""}`;
+    };
+    const stacked = view !== "quality" && total > 0;
+    const headId = `${this.uid}-traffic`;
+    return html`<section class="ui-mrt__traffic" aria-labelledby=${headId}>
+      <div class="ui-mrt__traffic-head">
+        <span class="ui-mrt__section-label" id=${headId}>${this.trafficLabel}</span>
+        ${views.length > 1
+          ? html`<div class="ui-mrt__views" role="radiogroup" aria-label="Show traffic by" @keydown=${(e: KeyboardEvent) => this.onViewKey(e)}>
+              ${views.map(
+                (v) => html`<button
+                  type="button"
+                  class="ui-mrt__view"
+                  role="radio"
+                  aria-checked=${v.id === view ? "true" : "false"}
+                  tabindex=${v.id === view ? 0 : -1}
+                  @click=${() => this.setView(v.id)}
+                >${v.label}</button>`,
+              )}
+            </div>`
+          : nothing}
+      </div>
+      ${stacked
+        ? html`<div class="ui-mrt__split" aria-hidden="true">
+            ${repeat(
+              sorted,
+              (r) => r.id,
+              (r) => html`<span class="ui-mrt__seg" style=${styleMap({ flexGrow: String(measure(r.id) / total), background: colour(r.id) })}></span>`,
+            )}
+          </div>`
+        : nothing}
+      <ol class="ui-mrt__shares" aria-label=${`${this.trafficLabel}, by ${view}`}>
+        ${repeat(
+          sorted,
+          (r) => r.id,
+          (r) => {
+            const t = this.target(r.id);
+            const kind = t?.kind ?? "model";
+            const width = view === "quality" ? measure(r.id) : total ? measure(r.id) / total : 0;
+            return html`<li class="ui-mrt__share" data-id=${r.id}>
+              <span class="ui-mrt__swatch" style=${styleMap({ background: colour(r.id) })} aria-hidden="true"></span>
+              <span class="ui-mrt__share-name">${t?.label ?? r.id}${kind !== "model" ? html`<span class="ui-mrt__kind">${KIND[kind]}</span>` : nothing}</span>
+              <span class="ui-mrt__share-bar" aria-hidden="true"><span style=${styleMap({ width: `${Math.max(0, Math.min(1, width)) * 100}%`, background: colour(r.id) })}></span></span>
+              <span class="ui-mrt__share-figure">${figure(r.id)}</span>
+            </li>`;
+          },
+        )}
+      </ol>
+    </section>`;
   }
 
   private renderTest() {
@@ -477,7 +689,13 @@ export class TcModelRouting extends TcElement {
             ? html`<div class="ui-mrt__answer" data-state=${r.target ? "routed" : "none"}>
                 <p class="ui-mrt__verdict">${r.rule !== null
                     ? html`<strong>${this.ruleName(this.value.rules.find((x) => x.id === r.rule) ?? { id: r.rule, conditions: [], target: "" }, Math.max(0, this.value.rules.findIndex((x) => x.id === r.rule)))}</strong> matched`
-                    : html`<strong>No rule matched</strong> – the fallback chain was used`}${r.target ? html`, so it goes to <strong>${this.name(r.target)}</strong>.` : html`, and no target could take it.`}</p>
+                    : r.escalated
+                      ? html`<strong>No rule matched</strong>`
+                      : html`<strong>No rule matched</strong> – the fallback chain was used`}${r.escalated && this.value.escalation
+                    ? html`, but confidence was under ${percent(this.value.escalation.below)}, so it escalates to <strong>${this.name(r.target ?? this.value.escalation.target)}</strong>.`
+                    : r.target
+                      ? html`, so it goes to <strong>${this.name(r.target)}</strong>.`
+                      : html`, and no target could take it.`}</p>
                 ${r.reasons.length ? html`<ol class="ui-mrt__reasons">${r.reasons.map((x) => html`<li>${x}</li>`)}</ol>` : nothing}
                 <p class="ui-mrt__tested">Tested: “${r.input}”</p>
               </div>`
@@ -519,10 +737,10 @@ export class TcModelRouting extends TcElement {
             ${this.testResult ? html`<span class="ui-mrt__req">Testing “${this.testResult.input}”</span>` : nothing}
           </span>
         </div>
-        ${this.renderRules()} ${this.renderFallbacks()}
+        ${this.renderRules()} ${this.renderFallbacks()} ${this.renderEscalation()}
         <p class="ui-mrt__sr" id=${`${this.uid}-move-hint`}>Arrow keys move it; Home and End move it to the start or end.</p>
       </div>
-      ${this.renderTest()}
+      ${this.renderTraffic()} ${this.renderTest()}
     `;
     return html`<span class="ui-mrt__sr" role="status">${this.announcement}</span>${head}${clean ? body : html`<div class="ui-mrt__card">${body}</div>`}`;
   }
@@ -688,6 +906,39 @@ export class TcModelRouting extends TcElement {
 .ui-mrt__select:focus-visible, .ui-mrt__test-input:focus-visible { box-shadow: var(--tc-field-shadow-focus); }
 .ui-mrt__test-input::placeholder { color: var(--tc-text-placeholder); }
 
+/* A target's kind: an agent's or a person's mark before the name, and the kind in words after it */
+.ui-mrt__kind-icon { flex: none; width: 13px; height: 13px; stroke-width: 1.75; color: var(--tc-text-secondary); }
+:where([data-look="clean"], [data-look="clean"] *) .ui-mrt__kind-icon { stroke-width: 1.5; }
+.ui-mrt__kind { flex: none; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); }
+.ui-mrt__target[data-kind="agent"] .ui-mrt__kind { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
+
+/* ---------- The escalation path: its own branch under the route, drawn dashed ---------- */
+.ui-mrt__escalation { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--tc-space-2-5); margin-top: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-1); border: max(1px, var(--tc-hairline)) dashed var(--tc-border-control-hover); border-radius: var(--tc-radius-lg); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), border-color var(--tc-duration-base) var(--tc-ease-standard); }
+:where([data-look="clean"], [data-look="clean"] *).ui-mrt__escalation { border-radius: var(--tc-radius-md); }
+.ui-mrt__escalation[data-path="hit"] { border-color: var(--tc-accent); background: var(--tc-accent-subtle); }
+.ui-mrt__esc-mark { display: grid; place-items: start center; width: 22px; padding-top: var(--tc-space-0-5); color: var(--tc-icon-muted); }
+.ui-mrt__escalation[data-path="hit"] .ui-mrt__esc-mark { color: var(--tc-accent-text); }
+.ui-mrt__esc-body { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
+.ui-mrt__esc-route { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2) var(--tc-space-3); min-width: 0; }
+.ui-mrt__esc-note { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); }
+
+/* ---------- Traffic: the split between the targets, by volume, cost or quality ---------- */
+.ui-mrt__traffic { display: grid; gap: var(--tc-space-2-5); padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-mrt__traffic-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2); }
+.ui-mrt__views { display: inline-flex; gap: var(--tc-space-0-5); padding: var(--tc-space-0-5); border-radius: var(--tc-control-radius-sm); background: var(--tc-fill-default); }
+.ui-mrt__view { height: calc(var(--tc-control-h-sm) - 4px); padding: 0 var(--tc-space-2-5); border-radius: var(--tc-radius-xs); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-mrt__view:hover { color: var(--tc-text-primary); }
+.ui-mrt__view[aria-checked="true"] { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
+.ui-mrt__split { display: flex; gap: var(--tc-space-0-5); height: 10px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-subtle); }
+.ui-mrt__seg { flex-basis: 0; min-width: 2px; }
+.ui-mrt__shares { display: grid; gap: var(--tc-space-1-5); }
+.ui-mrt__share { display: grid; grid-template-columns: auto minmax(6rem, 11rem) minmax(0, 1fr) auto; align-items: center; gap: var(--tc-space-2-5); min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
+.ui-mrt__swatch { width: 8px; height: 8px; border-radius: var(--tc-radius-2xs); }
+.ui-mrt__share-name { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
+.ui-mrt__share-bar { position: relative; height: 6px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-subtle); }
+.ui-mrt__share-bar > span { position: absolute; top: 0; bottom: 0; left: 0; border-radius: inherit; }
+.ui-mrt__share-figure { color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
 /* ---------- Test a route ---------- */
 .ui-mrt__test { display: grid; gap: var(--tc-space-1-5); padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-mrt__test-row { display: flex; gap: var(--tc-space-2); }
@@ -708,7 +959,12 @@ export class TcModelRouting extends TcElement {
 /* Narrow: the target drops under the conditions */
 @container (max-width: 520px) {
   .ui-mrt__rule { grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "rail handle when remove" "rail . to to"; }
-  .ui-mrt__route, .ui-mrt__test { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
+  .ui-mrt__route, .ui-mrt__test, .ui-mrt__traffic { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
+  .ui-mrt__share { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "swatch name figure" ". bar bar"; row-gap: var(--tc-space-1); }
+  .ui-mrt__swatch { grid-area: swatch; }
+  .ui-mrt__share-name { grid-area: name; }
+  .ui-mrt__share-bar { grid-area: bar; }
+  .ui-mrt__share-figure { grid-area: figure; }
 }
 @container (max-width: 360px) {
   .ui-mrt__test-row { flex-wrap: wrap; }
@@ -716,6 +972,7 @@ export class TcModelRouting extends TcElement {
 }
 @media (pointer: coarse) {
   .ui-mrt__btn, .ui-mrt__select, .ui-mrt__test-input, .ui-mrt__remove { height: 40px; }
+  .ui-mrt__view { height: 36px; }
   .ui-mrt__handle { width: 32px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {

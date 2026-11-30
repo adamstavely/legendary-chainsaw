@@ -9,7 +9,7 @@
 Routing rules as a route with a fallback chain, target health, breakers and residency, and a route test that lights up the path taken
 
 - **Element:** `<tc-model-routing>`
-- **Size:** 12.3 KB gzip · 44.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.1 KB gzip · 56.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -34,11 +34,20 @@ outside the allowed regions is flagged. Test a route asks the app where a reques
 it took – the rules it passed, the one that matched, the targets it skipped and where it ended up – with the app's
 reasons. People reorder rules and fallbacks by dragging or with the keyboard. The component routes nothing itself.
 
+A target can be a model, an agent or a person (`kind`): agents and people carry their own mark and say what they are
+in words. The value's `escalation` sends requests the router is unsure about – confidence under a threshold – to a
+person or a stronger model, drawn as its own dashed path under the route; a test the app answers with `escalated`
+lights it. With `traffic` set, a Traffic section splits recent requests between the targets by volume, cost or
+quality (`view`, `tc-view-change`): a stacked bar and one row per target, most first. Its numbers roll to new values
+when the page raises them, and jump straight there under reduced motion.
+
 ### When to use
 
 - An operations or settings view of a model router, so a team can see and change what goes where.
 - Checking a routing change before it ships: test a few typical requests and read the path each one takes.
 - Showing where a request will land while a provider is degraded or a breaker is open.
+- Routing between agents as well as models, with uncertain requests handed to a person.
+- Watching how traffic, spend and quality split between the targets after a routing change.
 
 ### When not to use
 
@@ -55,7 +64,9 @@ reasons. People reorder rules and fallbacks by dragging or with the keyboard. Th
 3. **Rail** `.ui-mrt__rail` – the line through every step that lights up along a tested route
 4. **Target** `.ui-mrt__target` – a model with its region, health, breaker state and note
 5. **Fallback chain** `.ui-mrt__otherwise` – the targets tried in order when no rule takes the request
-6. **Route test** `.ui-mrt__test` – a request to try and the app's explanation of where it went
+6. **Escalation** `.ui-mrt__escalation` – the dashed path for requests under the confidence threshold
+7. **Traffic** `.ui-mrt__traffic` – Volume, Cost or Quality, the stacked split and one row per target
+8. **Route test** `.ui-mrt__test` – a request to try and the app's explanation of where it went
 
 ## Looks
 
@@ -199,6 +210,10 @@ export class ModelRoutingExample {
 | `testResult` | – | `RouteTestResult \| null` | `null` | The app's answer to the last route test; setting it ends the pending state |
 | `testPlaceholder` | `test-placeholder` | `string` | `"Describe a request, e.g. 140k-token contract from an EU customer"` | Placeholder in the route test's field |
 | `readonly` | `readonly` | `boolean` | `false` | Shows the route without reorder handles or remove buttons |
+| `traffic` | – | `Record<string, RouteTraffic>` | `{}` | Recent traffic by target id – share, requests, cost and quality. Shows the Traffic section when set |
+| `view` | `view` | `RouteTrafficView` | `"volume"` | How the Traffic section splits the targets: "volume", "cost" or "quality". Changed by the user unless tc-view-change is prevented |
+| `trafficLabel` | `traffic-label` | `string` | `"Recent traffic"` | The Traffic section's label, e.g. "Last hour" |
+| `formatCost` | – | `(amount: number) => string` | `dollars` | Formats costs in the Traffic section – defaults to dollars, e.g. "$12.40" |
 | `path` | – | `{ rules: RoutePathStep[]; fallbacks: RoutePathStep[]; fellBack: boolean } \| null` | – | Where the last test went: each rule's and each fallback's part in it |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
 
@@ -208,6 +223,7 @@ export class ModelRoutingExample {
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | The rules or the fallback chain changed ({ value: ModelRoutingValue }); cancelable – prevent it to control `value` |
 | `tc-route-test` | – | Yes | Test a route was submitted ({ input, value }: RouteTestRequest); answer by setting `testResult`; cancelable – prevented, nothing shows as pending |
+| `tc-view-change` | – | Yes | The Traffic section's view changed ({ view: RouteTrafficView }); cancelable – prevent it to control `view` |
 
 #### Methods
 
@@ -215,9 +231,9 @@ export class ModelRoutingExample {
 | --- | --- | --- |
 | `test(input: unknown)` | `void` | Runs a route test: the app answers by setting `testResult` |
 
-#### Design tokens it reads (99)
+#### Design tokens it reads (101)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -242,8 +258,10 @@ export class ModelRoutingExample {
 | `health` | `el.health = …;` | `<… health={…} />` | `<tc-model-routing :health="…">` | `<tc-model-routing [health]="…">` | `<tc-model-routing {health}>` |
 | `residency` | `el.residency = …;` | `<… residency={…} />` | `<tc-model-routing :residency="…">` | `<tc-model-routing [residency]="…">` | `<tc-model-routing {residency}>` |
 | `testResult` | `el.testResult = …;` | `<… testResult={…} />` | `<tc-model-routing :testResult="…">` | `<tc-model-routing [testResult]="…">` | `<tc-model-routing {testResult}>` |
+| `traffic` | `el.traffic = …;` | `<… traffic={…} />` | `<tc-model-routing :traffic="…">` | `<tc-model-routing [traffic]="…">` | `<tc-model-routing {traffic}>` |
+| `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-model-routing :formatCost="…">` | `<tc-model-routing [formatCost]="…">` | `<tc-model-routing {formatCost}>` |
 
-*Also attributes: `heading`, `test-placeholder`, `readonly` – see the API table.*
+*Also attributes: `heading`, `test-placeholder`, `readonly`, `view`, `traffic-label` – see the API table.*
 
 ### Events
 
@@ -251,10 +269,11 @@ export class ModelRoutingExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-value-change` | Yes | `el.addEventListener("tc-value-change", (e) => …)` | `onChange={…}` | `@tc-value-change="…"` | `(tc-value-change)="…($event)"` | `el.addEventListener("tc-value-change", …)` |
 | `tc-route-test` | Yes | `el.addEventListener("tc-route-test", (e) => …)` | `onTest={…}` | `@tc-route-test="…"` | `(tc-route-test)="…($event)"` | `el.addEventListener("tc-route-test", …)` |
+| `tc-view-change` | Yes | `el.addEventListener("tc-view-change", (e) => …)` | `onViewChange={…}` | `@tc-view-change="…"` | `(tc-view-change)="…($event)"` | `el.addEventListener("tc-view-change", …)` |
 
 ### Controlled
 
-The element changes `value` itself unless a listener calls `preventDefault()` on `tc-value-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `value` and `view` itself unless a listener calls `preventDefault()` on `tc-value-change` or `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -439,8 +458,11 @@ No slots: everything it shows comes from its properties.
 | `defaultValue` | `ModelRoutingValue` | The rules and the chain to start with when uncontrolled |
 | `onChange` | `(value: ModelRoutingValue) => void` | Called with the whole routing after a reorder, removal or added fallback |
 | `onTest` | `(input: string, value: ModelRoutingValue) => void` | Test a route was submitted: work out where `input` goes and pass the answer back as `testResult` |
+| `view` | `RouteTrafficView` | How the Traffic section splits the targets (controlled) |
+| `defaultView` | `RouteTrafficView` | The Traffic section's view to start with when uncontrolled |
+| `onViewChange` | `(view: RouteTrafficView) => void` | Called with the view the person picked |
 
-*Renamed or hidden on the wrapper: `value`, `defaultValue`, `heading`, `onChange`*
+*Renamed or hidden on the wrapper: `value`, `defaultValue`, `heading`, `view`, `onChange`*
 
 ## Accessibility
 
@@ -455,7 +477,8 @@ No slots: everything it shows comes from its properties.
 | Enter | In the test field: runs the test |
 | Space / Enter | On Remove or Test: does it |
 
-Focus stays on the handle after a move. Add a fallback is a native select.
+Focus stays on the handle after a move. Add a fallback is a native select. The Traffic view switch is a radio group
+with one tab stop: ← / → (or ↑ / ↓) pick Volume, Cost or Quality, Home and End the first or last.
 
 ### Screen readers
 
@@ -464,7 +487,14 @@ and “Otherwise, try in order”; each rule reads its conditions, then “send 
 breaker state. A handle is named “Move Long inputs, position 1 of 3” and described by “Arrow keys move it; Home and
 End move it to the start or end.” A status region says where an item went – “Long inputs moved to position 2 of 3”
 – and what was removed or added. The test result is a polite status region: “Asking where “…” would go…”, then the
-verdict – “Long inputs matched, so it goes to Atlas 2.” – and the app's reasons as a numbered list.
+verdict – “Long inputs matched, so it goes to Atlas 2.” – and the app's reasons as a numbered list. An escalated
+test reads “No rule matched, but confidence was under 70%, so it escalates to Contracts team.”
+
+An agent or person target says its kind after its name (“Clause agent Agent”). The escalation path is a group named
+“If unsure, escalate”. The Traffic section is named by its label; the view switch is a `radiogroup` named “Show
+traffic by”, and the rows are an ordered list – “Last hour, by cost” – each reading the target and its figure:
+“38% · 1,240 requests”, “$18.60 · 46% of spend” or “91% quality”. The stacked bar is hidden from screen readers; the
+rows say the same.
 
 ### Every component
 
@@ -506,22 +536,23 @@ verdict – “Long inputs matched, so it goes to Atlas 2.” – and the app's 
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 36.2 KB | 9.8 KB |
+| **This component alone** | 47.3 KB | 12.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **44.6 KB** | **12.3 KB** |
-| With Lit – the first component on a page | 67.2 KB | 19.8 KB |
+| `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **56.5 KB** | **15.2 KB** |
+| With Lit – the first component on a page | 79.2 KB | 22.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -529,24 +560,24 @@ verdict – “Long inputs matched, so it goes to Atlas 2.” – and the app's 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.6 ms** | the gallery demo's data, 200 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of targets replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.8 ms | targets: first render, 296 nodes; update 0.6 ms |
-| 1,000 items | 20 ms | targets: first render, 1,196 nodes; update 1.5 ms |
+| First render | **4.0 ms** | the gallery demo's data, 312 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of targets replaced |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.4 ms | targets: first render, 406 nodes; update 0.5 ms |
+| 1,000 items | 21 ms | targets: first render, 1,306 nodes; update 1.4 ms |
 
-1,000 items of targets: 20 ms, 1,196 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of targets: 21 ms, 1,306 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
-- At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- No animation-frame loop.
+- At rest with the demo's data: **24 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
+- Animation frames: `requestAnimationFrame, cancelled` (internal/controllers – RollingController).
 - No timers.
 - Stops or pauses under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController).
-- Doesn't read the clock.
+- Reads the clock: `performance.now()` (internal/controllers – RollingController).
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*
 
@@ -556,6 +587,8 @@ verdict – “Long inputs matched, so it goes to Atlas 2.” – and the app's 
 - Name rules for their purpose – “Long inputs”, “Quick lookups” – so the test verdict reads well.
 - Make each health `note` say why: “Opened 3 min ago after 5 timeouts”, not only “Open”.
 - Write `reasons` in the order the router decided, one fact per line.
+- Give `escalation.note` the promise a person makes: “Reviewed within 4 working hours”.
+- Label the traffic window (`traffic-label`): “Last hour”, “Today”.
 
 ## Do and don't
 

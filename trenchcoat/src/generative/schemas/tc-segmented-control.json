@@ -57,6 +57,21 @@
     "form": {
       "type": "string",
       "description": "The id of the form the hidden input belongs to, when the control sits outside it"
+    },
+    "multiple": {
+      "type": "boolean",
+      "description": "Several options can be on at once: a group of toggle buttons, read from and written to `values`"
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With `multiple`: the options that are on. Changed by the user unless a tc-values-change listener calls preventDefault()"
+    },
+    "min": {
+      "type": "number",
+      "description": "With `multiple`: how many options must stay on – the last ones can't be turned off"
     }
   },
   "additionalProperties": false,

@@ -9,7 +9,7 @@
 A masked credential input with an explicit reveal control
 
 - **Element:** `<tc-secret-field>`
-- **Size:** 6.9 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.9 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -418,7 +418,7 @@ Visible labels name native controls. Form panels group their controls under a he
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -433,8 +433,8 @@ Visible labels name native controls. Form panels group their controls under a he
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **24.6 KB** | **6.9 KB** |
-| With Lit – the first component on a page | 45.3 KB | 13.6 KB |
+| **Added to a page that already has Lit** | **24.7 KB** | **6.9 KB** |
+| With Lit – the first component on a page | 45.4 KB | 13.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -444,7 +444,7 @@ Visible labels name native controls. Form panels group their controls under a he
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -3,7 +3,8 @@ import type * as UI from "../../../src/elements/react";
 import { caption, textButton } from "../demo-kit";
 
 /* A research institute's sample-intake desk: samples logged each day from January to June – busy midweek, quiet at
-   weekends, a closure week at Easter. “Show last year” re-shades the grid with the year before. */
+   weekends, a closure week at Easter. “Show last year” re-shades the grid with the year before; “Colour by
+   instrument” splits each day by the instrument that ran its samples, and the legend's toggles filter them. */
 
 /** A seeded pseudo-random number in [0, 1), so the thumbnail is the same every time */
 const noise = (seed: number) => {
@@ -25,16 +26,48 @@ function intake(year: number) {
 }
 const YEARS = { 2026: intake(2026), 2025: intake(2025) };
 
+const INSTRUMENTS = ["Spectrometer", "Microscope", "Sequencer"] as const;
+/** Each day's samples split across the instruments: the spectrometer early in the year, the sequencer from spring */
+function byInstrument(rows: { date: string; samples: number }[]) {
+  return rows.flatMap((r) => {
+    const month = Number(r.date.slice(5, 7)) - 1;
+    const day = Number(r.date.slice(8, 10));
+    const weights = [Math.max(0.2, 1 - month / 5), 0.5 + noise(month * 31 + day) * 0.4, month / 5 + noise(day) * 0.3];
+    const sum = weights.reduce((a, b) => a + b, 0);
+    let left = r.samples;
+    return INSTRUMENTS.map((instrument, k) => {
+      const n = k === INSTRUMENTS.length - 1 ? left : Math.round((r.samples * weights[k]) / sum);
+      left -= n;
+      return { date: r.date, samples: Math.max(0, n), instrument };
+    });
+  });
+}
+const SPLIT = { 2026: byInstrument(YEARS[2026]), 2025: byInstrument(YEARS[2025]) };
+
 export default function Demo({ ui }: { ui: typeof UI }) {
   const { CalendarHeatmap } = ui;
   const [year, setYear] = useState<2025 | 2026>(2026);
+  const [split, setSplit] = useState(false);
   return (
     <div style={{ width: "100%", maxWidth: 980, display: "grid", gap: 8 }}>
-      <CalendarHeatmap title="Samples logged" description={`January to June ${year}, by day`} data={YEARS[year]} value="samples" unit=" samples" weekStart={1} />
+      <CalendarHeatmap
+        title="Samples logged"
+        description={`January to June ${year}, by day${split ? " and instrument" : ""}`}
+        data={split ? SPLIT[year] : YEARS[year]}
+        value="samples"
+        category="instrument"
+        colorBy={split ? "category" : "value"}
+        unit=" samples"
+        weekStart={1}
+      />
       <div style={{ ...caption, textAlign: "center" }}>
         Point at a day, or Tab in and use the arrows – ← → move a week.{" "}
         <button type="button" style={textButton} onClick={() => setYear(year === 2026 ? 2025 : 2026)}>
           Show {year === 2026 ? "last year" : "this year"}
+        </button>{" "}
+        ·{" "}
+        <button type="button" style={textButton} onClick={() => setSplit(!split)}>
+          {split ? "One colour" : "Colour by instrument"}
         </button>
       </div>
     </div>

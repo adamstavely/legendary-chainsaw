@@ -46,6 +46,30 @@
      "readonly": false
     },
     {
+     "name": "category",
+     "attribute": null,
+     "type": "Accessor<T, unknown> | undefined",
+     "default": "undefined",
+     "description": "The category field, for `color-by=\"category\"`; by default \"category\". Rows without one count as \"Other\"",
+     "readonly": false
+    },
+    {
+     "name": "colorBy",
+     "attribute": "color-by",
+     "type": "CalendarColorBy",
+     "default": "\"value\"",
+     "description": "\"value\" shades every day in one ink; \"category\" colours each day by its biggest category, shaded by its total",
+     "readonly": false
+    },
+    {
+     "name": "categories",
+     "attribute": null,
+     "type": "string[] | undefined",
+     "default": "undefined",
+     "description": "With `color-by=\"category\"`: the categories shown, in any order; unset shows them all. Changed by the legend's toggles unless a tc-categories-change listener calls preventDefault()",
+     "readonly": false
+    },
+    {
      "name": "heading",
      "attribute": "heading",
      "type": "string",
@@ -208,6 +232,12 @@
      "detail": "",
      "description": "A day was clicked, or picked with Enter or Space ({ event }: ChartMarkClick)",
      "cancelable": false
+    },
+    {
+     "name": "tc-categories-change",
+     "detail": "",
+     "description": "A category was toggled in the legend ({ categories }: CalendarCategoriesChange); cancelable – prevented, `categories` stays as it was",
+     "cancelable": true
     }
    ],
    "slots": [],
@@ -250,18 +280,28 @@
     }
    ],
    "tokens": [
+    "--tc-border-control",
+    "--tc-clh-cat",
     "--tc-clh-delay",
     "--tc-duration-slow",
     "--tc-ease-out",
     "--tc-ease-standard",
+    "--tc-fill-hover",
+    "--tc-focus-outline",
+    "--tc-focus-ring-offset",
     "--tc-font-size-xs",
+    "--tc-hairline",
     "--tc-line-height-tight",
     "--tc-plot-accent",
     "--tc-plot-focus",
     "--tc-plot-grid",
+    "--tc-radius-sm",
     "--tc-space-0-5",
+    "--tc-space-1",
     "--tc-space-1-5",
-    "--tc-text-muted"
+    "--tc-space-6",
+    "--tc-text-muted",
+    "--tc-text-primary"
    ]
   }
  ],
@@ -306,17 +346,37 @@
      "type": "(event: ChartEvent) => void",
      "optional": true,
      "description": "A mark was clicked, or picked with Enter or Space"
+    },
+    {
+     "name": "categories",
+     "type": "string[]",
+     "optional": true,
+     "description": "With colorBy=\"category\": the categories shown – controlled when given"
+    },
+    {
+     "name": "defaultCategories",
+     "type": "string[]",
+     "optional": true,
+     "description": "The categories shown on mount when `categories` isn't controlled; all of them when left out"
+    },
+    {
+     "name": "onCategoriesChange",
+     "type": "(categories: string[]) => void",
+     "optional": true,
+     "description": "A category was toggled in the legend"
     }
    ],
    "hides": [
     "heading",
     "view",
+    "categories",
     "children"
    ],
    "events": {
     "tc-view-change": null,
     "tc-mark-hover": "onMarkHover",
-    "tc-mark-click": "onMarkClick"
+    "tc-mark-click": "onMarkClick",
+    "tc-categories-change": null
    }
   }
  ],
@@ -331,6 +391,8 @@
    "data": [
     "date",
     "value",
+    "category",
+    "categories",
     "data",
     "highlight",
     "format",
@@ -348,6 +410,10 @@
     {
      "name": "canvasThreshold",
      "attribute": "canvas-threshold"
+    },
+    {
+     "name": "colorBy",
+     "attribute": "color-by"
     },
     {
      "name": "heading",
@@ -414,9 +480,17 @@
     {
      "name": "tc-mark-click",
      "cancelable": false
+    },
+    {
+     "name": "tc-categories-change",
+     "cancelable": true
     }
    ],
    "controlled": [
+    {
+     "property": "categories",
+     "event": "tc-categories-change"
+    },
     {
      "property": "view",
      "event": "tc-view-change"
@@ -519,6 +593,7 @@
     "progressive": false,
     "why": "Focus rings for keyboard users.",
     "via": [
+     "itself",
      "internal/kit",
      "internal/chart/element"
     ]
@@ -679,7 +754,7 @@
   "windowed": false
  },
  "size": {
-  "min": 54209,
-  "gzip": 19043
+  "min": 57336,
+  "gzip": 20004
  }
 }
