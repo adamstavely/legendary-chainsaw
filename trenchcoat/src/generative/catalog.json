@@ -1,5 +1,16 @@
 [
   {
+    "tag": "tc-access-grants",
+    "name": "AccessGrants",
+    "description": "The standing access an assistant or agent has – by source, with scope, level, who granted it, last use and expiry –",
+    "events": [
+      "tc-filter-change",
+      "tc-revoke",
+      "tc-renew",
+      "tc-drift-review"
+    ]
+  },
+  {
     "tag": "tc-access-request",
     "name": "AccessRequest",
     "description": "A request for access to one piece of data – the resource and its classification, the level, how long, a",
@@ -311,6 +322,16 @@
     ]
   },
   {
+    "tag": "tc-ai-disclosure",
+    "name": "AiDisclosure",
+    "description": "Marks AI-made content – an inline badge that opens what made it, its limits and whether a person reviewed it – or",
+    "events": [
+      "tc-open-change",
+      "tc-report",
+      "tc-dismiss"
+    ]
+  },
+  {
     "tag": "tc-ai-side-pane",
     "name": "AiSidePane",
     "description": "An assistant docked beside a page: a conversation about what's on it, with history, starters, a reflection gate for",
@@ -366,17 +387,22 @@
     ]
   },
   {
-    "tag": "tc-all-done",
-    "name": "AllDone",
-    "description": "An empty tray with a check above it, for an inbox or queue with nothing waiting.",
-    "events": []
-  },
-  {
     "tag": "tc-answer-arena",
     "name": "AnswerArena",
     "description": "Two to four models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.",
     "events": [
       "tc-value-change"
+    ]
+  },
+  {
+    "tag": "tc-api-keys",
+    "name": "ApiKeys",
+    "description": "A workspace's API keys: masked values, permissions, last use and status in words, with Create key (the secret shown",
+    "events": [
+      "tc-key-create",
+      "tc-key-revoke",
+      "tc-reveal-dismiss",
+      "tc-copy"
     ]
   },
   {
@@ -462,6 +488,14 @@
     ]
   },
   {
+    "tag": "tc-assignee-picker",
+    "name": "AssigneePicker",
+    "description": "Assign a case or task to a person, a team or a team's round-robin – with each person's open items, a load bar against their capacity, Away and Over capacity in words, and Assign to me.",
+    "events": [
+      "tc-value-change"
+    ]
+  },
+  {
     "tag": "tc-atomic-design",
     "name": "AtomicDesign",
     "description": "Atomic design, one stage at a time – from the five stages in a row to atoms, a molecule, an organism, a template and a page.",
@@ -491,9 +525,13 @@
   {
     "tag": "tc-audit-trail",
     "name": "AuditTrail",
-    "description": "Who did what and when, for the record, with search, a filter by outcome and export.",
+    "description": "Who did what and when, for the record – with what changed, before and after – with search, filters by outcome, person, type and date, and export.",
     "events": [
       "tc-query-change",
+      "tc-actor-change",
+      "tc-action-change",
+      "tc-range-change",
+      "tc-outcome-change",
       "tc-export"
     ]
   },
@@ -505,12 +543,6 @@
       "tc-level-change",
       "tc-pinned-change"
     ]
-  },
-  {
-    "tag": "tc-awaiting-review",
-    "name": "AwaitingReview",
-    "description": "A document with an hourglass on it, for content that's held until someone approves it.",
-    "events": []
   },
   {
     "tag": "tc-away-summary",
@@ -1108,7 +1140,7 @@
   {
     "tag": "tc-content-hidden",
     "name": "ContentHidden",
-    "description": "A photo pixelated to a person's outline, with a warning sign on it, for sensitive content that's been covered.",
+    "description": "A picture pixelated into an obscured grid, with a warning sign on it, for sensitive content that's been covered.",
     "events": []
   },
   {
@@ -1407,6 +1439,12 @@
     ]
   },
   {
+    "tag": "tc-doc-status",
+    "name": "DocStatus",
+    "description": "Where a document stands – released, in review, processing, done, failed, uploading, scanned for malware, metadata being cleansed, saved to a reading list – as one illustration whose `status` picks the drawing, colours and words.",
+    "events": []
+  },
+  {
     "tag": "tc-document-list",
     "name": "DocumentList",
     "description": "Identity and record documents with masked numbers, expiry and a status each – Active, Verified, Expired, Flagged,",
@@ -1424,12 +1462,6 @@
       "tc-mark-hover",
       "tc-mark-click"
     ]
-  },
-  {
-    "tag": "tc-downloading",
-    "name": "Downloading",
-    "description": "A document with a badge showing an arrow dropping into a tray, for a file or an export on its way to the person.",
-    "events": []
   },
   {
     "tag": "tc-drag-lift",
@@ -1649,6 +1681,20 @@
     ]
   },
   {
+    "tag": "tc-export-dialog",
+    "name": "ExportDialog",
+    "description": "Export a list: format, which rows and which columns, then progress, a download link, or an email when it's ready.",
+    "events": [
+      "tc-open-change",
+      "tc-format-change",
+      "tc-rows-change",
+      "tc-selected-columns-change",
+      "tc-email-me-change",
+      "tc-export",
+      "tc-export-cancel"
+    ]
+  },
+  {
     "tag": "tc-extraction-review",
     "name": "ExtractionReview",
     "description": "Fields extracted from a document, each linked to its box on the page: confidence per field, accept, correct or",
@@ -1791,12 +1837,6 @@
     ]
   },
   {
-    "tag": "tc-first-use",
-    "name": "FirstUse",
-    "description": "An empty workspace with one highlighted spot to start from, for a new team or project with nothing in it yet.",
-    "events": []
-  },
-  {
     "tag": "tc-flow-builder",
     "name": "FlowBuilder",
     "description": "An automation built in place as a top-down flow – + on every line, If / else paths, undo, and a test run that lights",
@@ -1804,6 +1844,12 @@
       "tc-flow-change",
       "tc-test-run"
     ]
+  },
+  {
+    "tag": "tc-folder-status",
+    "name": "FolderStatus",
+    "description": "A folder scene that says where a folder stands – empty, shared, archived or locked.",
+    "events": []
   },
   {
     "tag": "tc-footnotes",
@@ -1955,6 +2001,16 @@
     ]
   },
   {
+    "tag": "tc-help-guide",
+    "name": "HelpGuide",
+    "description": "Point-in-time help from the help center: a small guide icon to put beside a heading or label, linking to one written tutorial.",
+    "events": [
+      "tc-guide-open",
+      "tc-read-change",
+      "tc-update-seen-change"
+    ]
+  },
+  {
     "tag": "tc-help-video",
     "name": "HelpVideo",
     "description": "Point-in-time help: a small film-frame icon to put beside a heading or label, opening one short tutorial in a modal player with captions and chapters.",
@@ -2049,24 +2105,6 @@
       "tc-skip-problems-change",
       "tc-import"
     ]
-  },
-  {
-    "tag": "tc-in-coordination",
-    "name": "InCoordination",
-    "description": "A document with three linked points on it, for work being agreed between teams before it goes ahead.",
-    "events": []
-  },
-  {
-    "tag": "tc-in-quality-control",
-    "name": "InQualityControl",
-    "description": "A document with a magnifying glass over a check on it, for content being checked before it moves on.",
-    "events": []
-  },
-  {
-    "tag": "tc-in-translation",
-    "name": "InTranslation",
-    "description": "A document with two speech bubbles on it, for content being translated into other languages.",
-    "events": []
   },
   {
     "tag": "tc-inline-diff",
@@ -2262,12 +2300,6 @@
     ]
   },
   {
-    "tag": "tc-limit-reached",
-    "name": "LimitReached",
-    "description": "A gauge at the end of its range with a clock beside it, for work that's stopped until a quota or rate limit resets.",
-    "events": []
-  },
-  {
     "tag": "tc-line-chart",
     "name": "LineChart",
     "description": "Values over time or along x as lines – one emphasised or each in its own ink – with names at their ends, reference",
@@ -2295,12 +2327,6 @@
       "tc-selected-change",
       "tc-view-change"
     ]
-  },
-  {
-    "tag": "tc-link-expired",
-    "name": "LinkExpired",
-    "description": "Two chain links on a tile, parted, with a clock badge, for a share link or invitation past its date.",
-    "events": []
   },
   {
     "tag": "tc-list-motion",
@@ -2333,12 +2359,6 @@
       "tc-mark-hover",
       "tc-mark-click"
     ]
-  },
-  {
-    "tag": "tc-malware-blocked",
-    "name": "MalwareBlocked",
-    "description": "A file behind a warning shield with a bug on it, for a file that can't be shown because it may be malware.",
-    "events": []
   },
   {
     "tag": "tc-map-itinerary",
@@ -2389,7 +2409,9 @@
       "tc-memories-change",
       "tc-enabled-change",
       "tc-consent",
-      "tc-action"
+      "tc-action",
+      "tc-tone-change",
+      "tc-instructions-change"
     ]
   },
   {
@@ -2410,7 +2432,8 @@
       "tc-feedback",
       "tc-speak",
       "tc-report",
-      "tc-report-undo"
+      "tc-report-undo",
+      "tc-refine"
     ]
   },
   {
@@ -2575,18 +2598,6 @@
     ]
   },
   {
-    "tag": "tc-no-access",
-    "name": "NoAccess",
-    "description": "A folder held shut by a padlock, for when someone isn't entitled to see what they opened.",
-    "events": []
-  },
-  {
-    "tag": "tc-nothing-found",
-    "name": "NothingFound",
-    "description": "A magnifying glass passing over a list of blank results, for a search or filter with no matches.",
-    "events": []
-  },
-  {
     "tag": "tc-notification-stack",
     "name": "NotificationStack",
     "description": "Notices stacked behind each other; dismissing the front one brings up the next.",
@@ -2607,12 +2618,6 @@
     "events": [
       "tc-value-change"
     ]
-  },
-  {
-    "tag": "tc-offline",
-    "name": "Offline",
-    "description": "A cloud and a device with the dashed link between them broken, for a page that can't reach the server right now.",
-    "events": []
   },
   {
     "tag": "tc-ops-overview",
@@ -2673,6 +2678,12 @@
     "events": []
   },
   {
+    "tag": "tc-page-state",
+    "name": "PageState",
+    "description": "The full-page and empty states – nothing found, offline, something wrong, link expired, no access, limit reached, first use, page not found, maintenance, session expired, access requested, coming soon, not available in your region and AI unavailable – as one illustration.",
+    "events": []
+  },
+  {
     "tag": "tc-panel-card",
     "name": "PanelCard",
     "description": "A compact card for one section of a side panel, which folds or opens something else.",
@@ -2722,10 +2733,15 @@
     ]
   },
   {
-    "tag": "tc-pending-release",
-    "name": "PendingRelease",
-    "description": "A document with an arrow ready to go up on it, for content approved and waiting for its release.",
-    "events": []
+    "tag": "tc-partial-results",
+    "name": "PartialResults",
+    "description": "A bulk run that partly finished: what finished, what didn't and why, and a way to retry the rest.",
+    "events": [
+      "tc-collapsed-change",
+      "tc-retry",
+      "tc-continue",
+      "tc-export"
+    ]
   },
   {
     "tag": "tc-permission-request",
@@ -2767,12 +2783,6 @@
       "tc-mark-hover",
       "tc-mark-click"
     ]
-  },
-  {
-    "tag": "tc-pixel-loader",
-    "name": "PixelLoader",
-    "description": "A pixel-grid working indicator: dots lit in a pattern, a shimmering label and the time since the work started; a check or a cross when it ends.",
-    "events": []
   },
   {
     "tag": "tc-place-list",
@@ -2856,12 +2866,6 @@
     ]
   },
   {
-    "tag": "tc-preview-unavailable",
-    "name": "PreviewUnavailable",
-    "description": "A file whose contents have faded to a dashed outline, with a question mark, for a file type the viewer can't show.",
-    "events": []
-  },
-  {
     "tag": "tc-pricing-plans",
     "name": "PricingPlans",
     "description": "A pricing section: a Monthly / Yearly switch and a card per plan with limits, a call to action and collapsible details.",
@@ -2917,12 +2921,6 @@
       "tc-create",
       "tc-action"
     ]
-  },
-  {
-    "tag": "tc-processing",
-    "name": "Processing",
-    "description": "A document with a progress ring on it, for a long job that's still running.",
-    "events": []
   },
   {
     "tag": "tc-profile-header",
@@ -3216,12 +3214,6 @@
     ]
   },
   {
-    "tag": "tc-released",
-    "name": "Released",
-    "description": "A document with a check on it and a few sparks around, for content that's out and live.",
-    "events": []
-  },
-  {
     "tag": "tc-reliance-gauge",
     "name": "RelianceGauge",
     "description": "Whether trust in an AI matches its performance: a reliance–accuracy dial with its trend, signals against review",
@@ -3324,6 +3316,17 @@
       "tc-undo",
       "tc-index-change",
       "tc-results-change"
+    ]
+  },
+  {
+    "tag": "tc-revision-loop",
+    "name": "RevisionLoop",
+    "description": "An agent improving its own work against a stated bar, round by round, with a visible end.",
+    "events": [
+      "tc-expanded-change",
+      "tc-stop",
+      "tc-accept",
+      "tc-extend"
     ]
   },
   {
@@ -3529,6 +3532,22 @@
       "tc-alerts-change",
       "tc-run",
       "tc-open"
+    ]
+  },
+  {
+    "tag": "tc-saved-views",
+    "name": "SavedViews",
+    "description": "Saved views as tabs above a list or table – counts, shared and default marks, rename, duplicate, share, set as default and delete, and Save changes when the view on screen has been edited.",
+    "events": [
+      "tc-active-change",
+      "tc-view-save",
+      "tc-view-create",
+      "tc-view-reset",
+      "tc-view-rename",
+      "tc-view-duplicate",
+      "tc-view-share",
+      "tc-view-default",
+      "tc-view-delete"
     ]
   },
   {
@@ -3876,12 +3895,6 @@
       "tc-accepted-change",
       "tc-open-change"
     ]
-  },
-  {
-    "tag": "tc-something-wrong",
-    "name": "SomethingWrong",
-    "description": "Two connected tiles with the line between them broken, for a page or request that failed.",
-    "events": []
   },
   {
     "tag": "tc-soup-cans",
@@ -4327,6 +4340,12 @@
     ]
   },
   {
+    "tag": "tc-tray-status",
+    "name": "TrayStatus",
+    "description": "A tray scene that says where something stands – all done, empty, an upload that failed, an import complete, an export ready, storage full, or a place to drop files.",
+    "events": []
+  },
+  {
     "tag": "tc-tree-select",
     "name": "TreeSelect",
     "description": "Pick one or many options from a nested hierarchy, with type-to-filter and parent checkboxes.",
@@ -4383,18 +4402,6 @@
     "events": [
       "tc-hidden-change"
     ]
-  },
-  {
-    "tag": "tc-upload-failed",
-    "name": "UploadFailed",
-    "description": "A file lifted above an open tray, its upload arrow stopping short, with a cross badge, for an upload that didn't finish.",
-    "events": []
-  },
-  {
-    "tag": "tc-uploading",
-    "name": "Uploading",
-    "description": "A document with a badge showing an arrow rising out of a tray, for a file on its way up.",
-    "events": []
   },
   {
     "tag": "tc-usage-meter",
@@ -4481,6 +4488,19 @@
     "description": "Core Web Vitals for a page: a tile per measure with its value, a rating word, a three-zone track and earlier readings.",
     "events": [
       "tc-device-change"
+    ]
+  },
+  {
+    "tag": "tc-webhooks",
+    "name": "Webhooks",
+    "description": "A workspace's webhook endpoints: events, an on/off switch, delivery health in words, recent deliveries with Retry,",
+    "events": [
+      "tc-endpoint-toggle",
+      "tc-endpoint-create",
+      "tc-endpoint-update",
+      "tc-endpoint-delete",
+      "tc-endpoint-test",
+      "tc-delivery-retry"
     ]
   },
   {

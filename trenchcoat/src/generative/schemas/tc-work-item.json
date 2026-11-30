@@ -23,13 +23,13 @@
     "statusLabels": {
       "type": "object",
       "properties": {
+        "review": {
+          "type": "string"
+        },
         "paused": {
           "type": "string"
         },
         "done": {
-          "type": "string"
-        },
-        "review": {
           "type": "string"
         },
         "active": {

@@ -85,6 +85,9 @@
     "literal font-family": 1,
     "literal spacing": 2
   },
+  "src/elements/access-grants.ts": {
+    "clock/environment read": 1
+  },
   "src/elements/access-request.ts": {
     "clock/environment read": 1
   },
@@ -167,9 +170,15 @@
   "src/elements/alert-feed.ts": {
     "clock/environment read": 1
   },
+  "src/elements/api-keys.ts": {
+    "clock/environment read": 1
+  },
   "src/elements/approval-card.ts": {
     "clock/environment read": 1,
     "literal spacing": 1
+  },
+  "src/elements/audit-trail.ts": {
+    "clock/environment read": 1
   },
   "src/elements/autonomy-dial.ts": {
     "literal spacing": 1
@@ -301,6 +310,9 @@
   "src/elements/gradient-text.ts": {
     "background-position animation": 1
   },
+  "src/elements/help-guide.ts": {
+    "clock/environment read": 1
+  },
   "src/elements/help-video.ts": {
     "clock/environment read": 1
   },
@@ -387,9 +399,6 @@
     "literal spacing": 8
   },
   "src/elements/person-hovercard.ts": {
-    "clock/environment read": 1
-  },
-  "src/elements/pixel-loader.ts": {
     "clock/environment read": 1
   },
   "src/elements/plan-vs-actual.ts": {
@@ -486,7 +495,7 @@
     "literal spacing": 1
   },
   "src/elements/thinking-loader.ts": {
-    "clock/environment read": 3
+    "clock/environment read": 1
   },
   "src/elements/thinking-state.ts": {
     "clock/environment read": 3,
@@ -529,6 +538,9 @@
     "clock/environment read": 3,
     "literal border-radius": 1,
     "literal spacing": 1
+  },
+  "src/elements/webhooks.ts": {
+    "clock/environment read": 1
   },
   "src/elements/work-item.ts": {
     "clock/environment read": 1
