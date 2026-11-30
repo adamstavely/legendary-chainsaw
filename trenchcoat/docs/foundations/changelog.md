@@ -2,6 +2,10 @@
 
 # Changelog
 
+## Unreleased – Settings controls enabled again
+
+- **[Switch](../components/switch.md), [Checkbox](../components/checkbox.md) and [Number Field](../components/number-field.md):** one that was disabled (as a form does while it saves) and then enabled again stayed disabled until something else redrew it; it's usable again straight away.
+
 ## 0.37.0 – Trust and control for AI features, dashboard charts and Help Guide
 
 ### Trust and control for AI features
