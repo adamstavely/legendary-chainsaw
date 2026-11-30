@@ -154,7 +154,7 @@ The canvas's **dark preview** switch changes the artwork preview, not the whole 
 
 ![Creation tools and editable geometry in Icon Composer](images/creation-tools.jpg)
 
-*Create from scratch starts a blank document. Shapes, text, path points, and numeric editing controls support custom artwork and alternatives to dragging.*
+*Draw & add text opens the authoring tools without clearing the canvas, so they work on a new icon or on top of a library icon; New icon starts a blank document. Shapes, text, path points, and numeric editing controls support custom artwork and alternatives to dragging.*
 
 ![Per-layer style controls for colors, opacity, and shared stroke width](images/layer-styling.jpg)
 
@@ -192,7 +192,7 @@ Generated Vue icons require Vue 3.5+ (`useId`) and accept `size`, `color`, `stro
 
 Only the bundled Lucide catalog is integrated. Material Symbols or another set needs a source/provider integration, licensing review, and geometry/filled-icon validation; there is no public runtime icon-provider prop today. Arbitrary SVG upload, boolean path operations, collaborative editing, and server persistence are outside this handoff. The full catalog and font outlines make the built module large; load the editor on demand and measure its cost in the host app.
 
-Composition import is bounded and validated (including layer count, known icons, colors, geometry, and eraser edits). Continue using your application's usual asset validation and trust boundaries when saving or rendering derived files. Include [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) when distributing artifacts; the bundle includes Lucide and Roboto/Roboto Mono glyph data.
+Composition import is bounded and validated (including layer count, known icons, colors, geometry, and eraser edits). Continue using your application's usual asset validation and trust boundaries when saving or rendering derived files. Include [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) when distributing artifacts; the bundle includes Lucide and Inter glyph data.
 
 ## Team acceptance checks
 
