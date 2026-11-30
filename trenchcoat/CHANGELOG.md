@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased – Settings controls enabled again
+
+- **[Switch](#/switch), [Checkbox](#/checkbox) and [Number Field](#/number-field):** one that was disabled (as a form does while it saves) and then enabled again stayed disabled until something else redrew it; it's usable again straight away.
+
 ## 0.37.0 – Trust and control for AI features, dashboard charts and Help Guide
 
 ### Trust and control for AI features
@@ -105,8 +109,6 @@
 ### Help Video
 
 - **Help Video:** point-in-time help – a small film-frame icon (a film cell with sprocket holes and a play mark cut through it) to put beside a heading, a field label or a toolbar, sized to the text around it, with a tooltip naming the video and its length, words beside it if wanted ("Watch how"), and a check once watched. A click opens one short tutorial in a modal player with captions, chapters to jump to, and Watch again and Done at the end; a file played to its end counts as watched (`tc-watched-change`), embeds from a video host play in an iframe, and Escape puts focus back on the icon. The player's Transcript shows the words as timed lines, read from the captions or passed as `transcript`, marking the line being said and jumping to a line when picked; Download transcript saves them as a text file, or links `transcript-file`. `updated-on` puts a small dot on the icon's top-right corner for `new-days` days (14 by default) after the video changes, until the person opens it (`tc-update-seen-change`, `update-seen`).
-
-- **Fix – settings controls enabled again:** a Switch, Checkbox or Number Field that was disabled (as a form does while it saves) and then enabled again stayed disabled until something else redrew it; it's usable again straight away.
 
 ## 0.35.0 – Agent screens: Agent Orchestration, Agents and AI Chat / Double Sidebar
 
