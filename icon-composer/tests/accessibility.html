@@ -26,7 +26,7 @@ document.querySelector('#run').onclick=async()=>{
  await click('Erase / restore');reports.push(await scan('Brush erase'));
  const select=host.shadowRoot.querySelector('select[aria-label="Eraser shape"]');select.value='rect';select.dispatchEvent(new Event('change',{bubbles:true}));await wait();reports.push(await scan('Rectangle erase'));
  await click('Transform');reports.push(await scan('Transform'));
- await click('Draw a custom path').catch(async()=>{await click('Create from scratch');await click('Draw a custom path');});reports.push(await scan('Drawing coordinates'));
+ await click('Draw a custom path').catch(async()=>{await click('Draw & add text');await click('Draw a custom path');});reports.push(await scan('Drawing coordinates'));
  await click('Add point to drawing');host.shadowRoot.querySelector('input[min="0"][max="24"]').value='8';host.shadowRoot.querySelector('input[min="0"][max="24"]').dispatchEvent(new Event('input',{bubbles:true}));await click('Add point to drawing');await click('Finish path');reports.push(await scan('Custom path'));
  await click('Add rectangle');await click('Style');const appearance=host.shadowRoot.querySelector('select[aria-label="Shape appearance"]');appearance.value='both';appearance.dispatchEvent(new Event('change',{bubbles:true}));await wait();reports.push(await scan('Shape fill and outline'));
  await click('Add text layer');reports.push(await scan('Text editing'));await click('Style');reports.push(await scan('Text colors'));

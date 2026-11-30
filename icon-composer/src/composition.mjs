@@ -46,6 +46,12 @@ export function compositionFromSvg(svg) {
   else text = text.replace(/&(?:#(\d+)|#x([0-9a-f]+)|(lt|gt|quot|apos|amp));/gi, (_, dec, hex, named) => dec ? String.fromCodePoint(Number(dec)) : hex ? String.fromCodePoint(parseInt(hex, 16)) : {lt:'<',gt:'>',quot:'"',apos:"'",amp:'&'}[named.toLowerCase()]);
   return JSON.parse(text);
 }
+const legacyFonts = {'mono-400':'sans-400','mono-700':'sans-700'};
+/** Upgrades older saved compositions (e.g. Roboto Mono text, now Inter) before validation. Returns a copy. */
+export function migrateComposition(value) {
+  if (!value || typeof value !== 'object' || !Array.isArray(value.layers)) return value;
+  return {...value, layers: value.layers.map(l => l && l.kind === 'text' && Object.hasOwn(legacyFonts, l.font) ? {...l, font: legacyFonts[l.font]} : l)};
+}
 export function validComposition(value, icons) {
   if(!value || value.version!==1 || typeof value.name!=='string'||value.name.length>100||!Number.isFinite(value.stroke)||value.stroke<.5||value.stroke>4||!Array.isArray(value.layers)||value.layers.length>100)return false;
   const validColor=c=>c===undefined||c==='currentColor'||typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);

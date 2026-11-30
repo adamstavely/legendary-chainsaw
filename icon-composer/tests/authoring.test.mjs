@@ -9,7 +9,7 @@ const shape={...base,kind:'shape',shape:'rectangle',width:8.3,height:4.7,radius:
 const path={...base,kind:'path',points:[{x:2,y:20},{x:12,y:4,cx:3,cy:2},{x:22,y:20}],closed:true,paint:'fill'};
 const document=layers=>({version:1,name:'test',stroke:2,layers});
 test('text exports as deterministic vector outlines with no font/text dependency',()=>{const out=svgDocument([base,text],icons,2,'PDF');assert.match(out,/<path d="M/);assert.doesNotMatch(out,/<text|font-family|NaN|undefined/);assert.equal(textPath(text),textPath({...text}));assert.match(out,/fill="#aabbcc"/);assert.match(out,/fill="black" stroke="black"/);});
-test('font, text content, alignment and spacing alter outlines',()=>{for(const change of [{text:'123'},{font:'mono-400'},{align:'left'},{fontSize:3},{spacing:.5}])assert.notEqual(textPath(text),textPath({...text,...change}));});
+test('font, text content, alignment and spacing alter outlines',()=>{for(const change of [{text:'123'},{font:'sans-400'},{align:'left'},{fontSize:3},{spacing:.5}])assert.notEqual(textPath(text),textPath({...text,...change}));});
 test('filled shapes keep independent colors and decimal dimensions',()=>{const out=drawLayer(shape,icons,2);assert.match(out,/width="8.3" height="4.7" rx="0.6"/);assert.match(out,/fill="#ff6600" stroke="#334455" stroke-width="0.3"/);});
 test('filled text clearance expands mask only; cutout omits foreground',()=>{const filled=renderLayers([text],icons,2);assert.match(filled,/fill="black" stroke="black" stroke-width="2"/);assert.match(filled,/fill="#aabbcc" stroke="none" stroke-width="0"/);const cut=renderLayers([{...text,mode:'cutout'}],icons,2);assert.doesNotMatch(cut,/#aabbcc/);});
 test('editable paths preserve curves and closure',()=>{assert.equal(pathData(path.points,true),'M2 20Q3 2 12 4L22 20Z');assert.match(geometry(path,icons),/Q3 2 12 4/);assert.ok(validComposition(document([path]),icons));});
@@ -60,4 +60,14 @@ test('palette roundtrips and invalid shared values are rejected',()=>{
   assert.ok(validComposition(JSON.parse(JSON.stringify(value)),icons));
   for(const palette of [null,[],{strokeOpacity:2},{fillColor:'red" onload="bad'}])assert.ok(!validComposition({...value,palette},icons));
   assert.ok(!validComposition(document([{...base,fillColorScope:'unknown'}]),icons));
+});
+test('Inter is the only bundled font and legacy Roboto Mono text migrates to it',async()=>{
+  const {fonts}=await import('../src/geometry.mjs');const {migrateComposition}=await import('../src/composition.mjs');
+  assert.deepEqual(Object.values(fonts).map(f=>f.label),['Inter Regular','Inter Bold']);
+  const legacy={version:1,name:'old',stroke:2,layers:[base,{...text,font:'mono-700'}]};
+  assert.ok(!validComposition(legacy,icons));
+  const migrated=migrateComposition(legacy);
+  assert.equal(migrated.layers[1].font,'sans-700');
+  assert.equal(legacy.layers[1].font,'mono-700');
+  assert.ok(validComposition(migrated,icons));
 });
