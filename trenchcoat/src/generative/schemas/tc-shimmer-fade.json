@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-shimmer-fade.json",
+  "title": "tc-shimmer-fade",
+  "description": "Wraps content that loads: skeleton lines take its place only once loading has taken longer than `delay`, stay at\nleast `min-duration`, then cross-fade to the content. Its content is its children; a child with slot=\"placeholder\"\nreplaces the lines.",
+  "type": "object",
+  "properties": {
+    "loading": {
+      "type": "boolean",
+      "description": "The content is loading: after `delay` the lines stand in for it, until loading ends"
+    },
+    "delay": {
+      "type": "number",
+      "description": "How long a load may take, in ms, before the lines show – loads faster than this never flash"
+    },
+    "minDuration": {
+      "type": "number",
+      "description": "Once shown, the least time the lines stay, in ms, so they don't blink"
+    },
+    "lines": {
+      "type": "number",
+      "description": "How many skeleton lines stand in for the content, when there's no child with slot=\"placeholder\""
+    },
+    "lineHeight": {
+      "type": [
+        "string",
+        "number"
+      ],
+      "description": "Height of each skeleton line – a number is px, a string any CSS length"
+    }
+  },
+  "additionalProperties": false
+}

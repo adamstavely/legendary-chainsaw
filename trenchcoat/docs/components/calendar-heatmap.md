@@ -9,7 +9,7 @@
 An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 
 - **Element:** `<tc-calendar-heatmap>`
-- **Size:** 18.6 KB gzip · 52.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.5 KB gzip · 56.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,8 +63,9 @@ drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
 3. **Day** `.ui-clh__day` – a square shaded by the day's value; the emphasised day outlined
 4. **Labels** `.tc-chart__tick` – month names along the top, every other weekday down the side, and each year's
 5. **Ring** `.ui-clh__ring` – round the day under the pointer or the keyboard
-6. **Tooltip** `.tc-chart__tip` – the day's date and value
+6. **Tooltip** `.tc-chart__tip` – the day's date and value; by category, its amount for each category too
 7. **Canvas** `.tc-chart__canvas` – where the days are painted above `canvas-threshold`
+8. **Category toggles** `.ui-clh__cats` – with `color-by="category"`, in place of the legend: a toggle per category,
 
 ## Looks
 
@@ -72,7 +73,9 @@ Standard puts the header on the gray tray above a white card; Clean is one white
 row; `bare` drops both (and the legend with the header), for a chart inside another component. The shades are
 `--tc-clh-ink` (by default `--tc-plot-accent`) mixed into `--tc-plot-bg`; empty days take `--tc-clh-empty` (by default
 `--tc-plot-grid`) and the outline `--tc-clh-mark` (by default `--tc-plot-focus`). Set any of them on the element; the
-canvas reads the same tokens. No value is written on a square – they're in the tooltip and the table. `still` (or the
+canvas reads the same tokens. With `color-by="category"` a day takes the chart's categorical ink for its biggest
+category (`--tc-plot-ink-1` to `-6`, in the order the categories first appear) mixed in by the day's total, so a busy
+day is still the strongest. No value is written on a square – they're in the tooltip and the table. `still` (or the
 system's reduced-motion setting) draws everything at once.
 
 ## Usage
@@ -186,6 +189,9 @@ export class CalendarHeatmapExample {
 | `weekStart` | `week-start` | `0 \| 1` | `0` | The first day of the week: 0 Sunday, 1 Monday |
 | `gap` | `gap` | `number` | `2.5` | The space between days, in px |
 | `canvasThreshold` | `canvas-threshold` | `number` | `4000` | Above this many days the grid is painted on a canvas instead of drawn in SVG |
+| `category` | – | `Accessor<T, unknown> \| undefined` | `undefined` | The category field, for `color-by="category"`; by default "category". Rows without one count as "Other" |
+| `colorBy` | `color-by` | `CalendarColorBy` | `"value"` | "value" shades every day in one ink; "category" colours each day by its biggest category, shaded by its total |
+| `categories` | – | `string[] \| undefined` | `undefined` | With `color-by="category"`: the categories shown, in any order; unset shows them all. Changed by the legend's toggles unless a tc-categories-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `""` | The heading, and the chart's name |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
 | `data` | – | `readonly T[]` | `[]` | The rows to draw |
@@ -212,6 +218,7 @@ export class CalendarHeatmapExample {
 | `tc-view-change` | – | Yes | The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was |
 | `tc-mark-hover` | – | No | The pointer or keyboard moved to a day, or off them ({ event }: ChartMarkHover) |
 | `tc-mark-click` | – | No | A day was clicked, or picked with Enter or Space ({ event }: ChartMarkClick) |
+| `tc-categories-change` | – | Yes | A category was toggled in the legend ({ categories }: CalendarCategoriesChange); cancelable – prevented, `categories` stays as it was |
 
 #### Methods
 
@@ -230,9 +237,9 @@ export class CalendarHeatmapExample {
 | `--tc-clh-empty` | `var(--tc-plot-grid)` | both |
 | `--tc-clh-mark` | `var(--tc-plot-focus)` | both |
 
-#### Design tokens it reads (12)
+#### Design tokens it reads (22)
 
-`--tc-clh-delay`, `--tc-duration-slow`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-font-size-xs`, `--tc-line-height-tight`, `--tc-plot-accent`, `--tc-plot-focus`, `--tc-plot-grid`, `--tc-space-0-5`, `--tc-space-1-5`, `--tc-text-muted`
+`--tc-border-control`, `--tc-clh-cat`, `--tc-clh-delay`, `--tc-duration-slow`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-xs`, `--tc-hairline`, `--tc-line-height-tight`, `--tc-plot-accent`, `--tc-plot-focus`, `--tc-plot-grid`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-6`, `--tc-text-muted`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -254,12 +261,14 @@ export class CalendarHeatmapExample {
 | --- | --- | --- | --- | --- | --- |
 | `date` | `el.date = …;` | `<… date={…} />` | `<tc-calendar-heatmap :date="…">` | `<tc-calendar-heatmap [date]="…">` | `<tc-calendar-heatmap {date}>` |
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-calendar-heatmap :value="…">` | `<tc-calendar-heatmap [value]="…">` | `<tc-calendar-heatmap {value}>` |
+| `category` | `el.category = …;` | `<… category={…} />` | `<tc-calendar-heatmap :category="…">` | `<tc-calendar-heatmap [category]="…">` | `<tc-calendar-heatmap {category}>` |
+| `categories` | `el.categories = …;` | `<… categories={…} />` | `<tc-calendar-heatmap :categories="…">` | `<tc-calendar-heatmap [categories]="…">` | `<tc-calendar-heatmap {categories}>` |
 | `data` | `el.data = …;` | `<… data={…} />` | `<tc-calendar-heatmap :data="…">` | `<tc-calendar-heatmap [data]="…">` | `<tc-calendar-heatmap {data}>` |
 | `highlight` | `el.highlight = …;` | `<… highlight={…} />` | `<tc-calendar-heatmap :highlight="…">` | `<tc-calendar-heatmap [highlight]="…">` | `<tc-calendar-heatmap {highlight}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-calendar-heatmap :format="…">` | `<tc-calendar-heatmap [format]="…">` | `<tc-calendar-heatmap {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-calendar-heatmap :labels="…">` | `<tc-calendar-heatmap [labels]="…">` | `<tc-calendar-heatmap {labels}>` |
 
-*Also attributes: `week-start`, `gap`, `canvas-threshold`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `week-start`, `gap`, `canvas-threshold`, `color-by`, `heading`, `description`, `unit`, `locale` and 9 more – see the API table.*
 
 ### Events
 
@@ -268,12 +277,13 @@ export class CalendarHeatmapExample {
 | `tc-view-change` | Yes | `el.addEventListener("tc-view-change", (e) => …)` | `ref.current.addEventListener("tc-view-change", …)` | `@tc-view-change="…"` | `(tc-view-change)="…($event)"` | `el.addEventListener("tc-view-change", …)` |
 | `tc-mark-hover` | No | `el.addEventListener("tc-mark-hover", (e) => …)` | `onMarkHover={…}` | `@tc-mark-hover="…"` | `(tc-mark-hover)="…($event)"` | `el.addEventListener("tc-mark-hover", …)` |
 | `tc-mark-click` | No | `el.addEventListener("tc-mark-click", (e) => …)` | `onMarkClick={…}` | `@tc-mark-click="…"` | `(tc-mark-click)="…($event)"` | `el.addEventListener("tc-mark-click", …)` |
+| `tc-categories-change` | Yes | `el.addEventListener("tc-categories-change", (e) => …)` | `ref.current.addEventListener("tc-categories-change", …)` | `@tc-categories-change="…"` | `(tc-categories-change)="…($event)"` | `el.addEventListener("tc-categories-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `view` itself unless a listener calls `preventDefault()` on `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `categories` and `view` itself unless a listener calls `preventDefault()` on `tc-categories-change` or `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -284,9 +294,9 @@ The element changes `view` itself unless a listener calls `preventDefault()` on 
   import "@adamstavely/trenchcoat/calendar-heatmap";
 
   const el = document.querySelector("#calendar-heatmap");
-  el.addEventListener("tc-view-change", (e) => {
-    e.preventDefault(); // the element keeps its view…
-    if (allowed(e.detail.view)) el.view = e.detail.view; // …until the app sets it
+  el.addEventListener("tc-categories-change", (e) => {
+    e.preventDefault(); // the element keeps its categories…
+    if (allowed(e.detail.categories)) el.categories = e.detail.categories; // …until the app sets it
   });
   const allowed = (next) => true; // your rule
 </script>
@@ -304,17 +314,17 @@ import { shallowRef } from "vue";
 import "@adamstavely/trenchcoat/calendar-heatmap";
 import type { TcCalendarHeatmap } from "@adamstavely/trenchcoat/calendar-heatmap";
 
-const props = defineProps<{ initial: TcCalendarHeatmap["view"] }>();
-const view = shallowRef(props.initial);
+const props = defineProps<{ initial: TcCalendarHeatmap["categories"] }>();
+const categories = shallowRef(props.initial);
 // Controlled: the element proposes, the app decides
-const onViewChange = (e: CustomEvent<{ view: TcCalendarHeatmap["view"] }>) => {
+const onCategoriesChange = (e: CustomEvent<{ categories: TcCalendarHeatmap["categories"] }>) => {
   e.preventDefault();
-  view.value = e.detail.view;
+  categories.value = e.detail.categories;
 };
 </script>
 
 <template>
-  <tc-calendar-heatmap :view="view" @tc-view-change="onViewChange"></tc-calendar-heatmap>
+  <tc-calendar-heatmap :categories="categories" @tc-categories-change="onCategoriesChange"></tc-calendar-heatmap>
 </template>
 ```
 
@@ -328,15 +338,15 @@ import type { TcCalendarHeatmap } from "@adamstavely/trenchcoat/calendar-heatmap
 @Component({
   selector: "app-controlled-calendar-heatmap",
   imports: [CalendarHeatmap],
-  template: `<tc-calendar-heatmap [view]="view()" (tc-view-change)="onViewChange($event)"></tc-calendar-heatmap>`,
+  template: `<tc-calendar-heatmap [categories]="categories()" (tc-categories-change)="onCategoriesChange($event)"></tc-calendar-heatmap>`,
 })
 export class ControlledCalendarHeatmap {
-  readonly initial = input.required<TcCalendarHeatmap["view"]>();
-  readonly view = linkedSignal(() => this.initial());
+  readonly initial = input.required<TcCalendarHeatmap["categories"]>();
+  readonly categories = linkedSignal(() => this.initial());
   // Controlled: the element proposes, the app decides
-  onViewChange(e: CustomEvent<{ view: TcCalendarHeatmap["view"] }>) {
+  onCategoriesChange(e: CustomEvent<{ categories: TcCalendarHeatmap["categories"] }>) {
     e.preventDefault();
-    this.view.set(e.detail.view);
+    this.categories.set(e.detail.categories);
   }
 }
 ```
@@ -348,22 +358,22 @@ export class ControlledCalendarHeatmap {
   import "@adamstavely/trenchcoat/calendar-heatmap";
   import type { TcCalendarHeatmap } from "@adamstavely/trenchcoat/calendar-heatmap";
 
-  let { initial }: { initial: TcCalendarHeatmap["view"] } = $props();
+  let { initial }: { initial: TcCalendarHeatmap["categories"] } = $props();
   // A derived the handler can overwrite: it follows initial, and holds the app's value between changes
-  let view = $derived(initial);
+  let categories = $derived(initial);
   let el: TcCalendarHeatmap;
   // Controlled: the element proposes, the app decides
   $effect(() => {
     const on = (e: Event) => {
       e.preventDefault();
-      view = (e as CustomEvent<{ view: TcCalendarHeatmap["view"] }>).detail.view;
+      categories = (e as CustomEvent<{ categories: TcCalendarHeatmap["categories"] }>).detail.categories;
     };
-    el.addEventListener("tc-view-change", on);
-    return () => el.removeEventListener("tc-view-change", on);
+    el.addEventListener("tc-categories-change", on);
+    return () => el.removeEventListener("tc-categories-change", on);
   });
 </script>
 
-<tc-calendar-heatmap bind:this={el} {view}></tc-calendar-heatmap>
+<tc-calendar-heatmap bind:this={el} {categories}></tc-calendar-heatmap>
 ```
 
 ### Slots and children
@@ -398,8 +408,11 @@ No slots: everything it shows comes from its properties.
 | `onViewChange` | `(view: ChartView) => void` | The Table button was pressed |
 | `onMarkHover` | `(event: ChartEvent \| null) => void` | The pointer or keyboard moved to a mark (null: off them) |
 | `onMarkClick` | `(event: ChartEvent) => void` | A mark was clicked, or picked with Enter or Space |
+| `categories` | `string[]` | With colorBy="category": the categories shown – controlled when given |
+| `defaultCategories` | `string[]` | The categories shown on mount when `categories` isn't controlled; all of them when left out |
+| `onCategoriesChange` | `(categories: string[]) => void` | A category was toggled in the legend |
 
-*Renamed or hidden on the wrapper: `heading`, `view`, `children`*
+*Renamed or hidden on the wrapper: `heading`, `view`, `categories`, `children`*
 
 ## Accessibility
 
@@ -411,7 +424,7 @@ No slots: everything it shows comes from its properties.
 | ↑ / ↓ | The previous or next day; the tooltip shows it and it's read with its value |
 | ← / → | The same weekday a week earlier or later; past either end, the previous or next day |
 | Home / End | The first or last day |
-| Enter / Space | Picks the day (fires `tc-mark-click`) |
+| Enter / Space | Picks the day (fires `tc-mark-click`); on a category toggle, shows or hides that category |
 | Escape | Lets go of the day; pressed again, it's the page's |
 
 ### Screen readers
@@ -419,7 +432,9 @@ No slots: everything it shows comes from its properties.
 - The plot is a group named by the heading, described in words (how many days, and the most on one).
 - A table of every day and its value is always there for screen readers (the first 60, then how many more); the
   Table button shows it to everyone.
-- Moving with the arrows announces the day with its value and position ("Mon, June 1: 3, 1 of 14").
+- Moving with the arrows announces the day with its value and position ("Mon, June 1: 3, 1 of 14"); by category, its
+  breakdown follows the value ("Mon, June 1: 14 (Spectrometer 9, Microscope 5), 1 of 14").
+- The category toggles are a group named "Categories", each a toggle button that says whether it's shown.
 - The legend is an image named by its range ("Shading from 0 to 15 or more"); the drawing itself is hidden.
 
 ### Every component
@@ -447,7 +462,7 @@ No slots: everything it shows comes from its properties.
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | itself, internal/chart/element, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | internal/chart/element | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/chart/element | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/chart/element | Focus rings for keyboard users. |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element | – |
@@ -465,14 +480,14 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 13.2 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
+| **This component alone** | 16.3 KB | 7.0 KB |
+| Lit · the library every element is built on, the parts it uses | 19.1 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 19.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
@@ -493,8 +508,8 @@ No slots: everything it shows comes from its properties.
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **52.9 KB** | **18.7 KB** |
-| With Lit – the first component on a page | 73.0 KB | 25.1 KB |
+| **Added to a page that already has Lit** | **56.0 KB** | **19.6 KB** |
+| With Lit – the first component on a page | 76.0 KB | 26.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,11 +517,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 221 DOM nodes – to layout, median of 7 |
+| First render | **2.4 ms** | the gallery demo's data, 221 DOM nodes – to layout, median of 7 |
 | Typical update | **2.0 ms** | one item of data replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | data: first render, 221 nodes; update 0.3 ms |
-| 1,000 items | 2.2 ms | data: first render, 221 nodes; update 1.0 ms |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | data: first render, 221 nodes; update 0.6 ms |
+| 1,000 items | 3.1 ms | data: first render, 221 nodes; update 1.3 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 
@@ -529,6 +544,10 @@ What it renders doesn't grow with data (tested to 1,000 items).
 - Give one row per day, or several – rows on the same day are added up. Dates may be ISO strings, epoch ms or Dates.
 - Give `unit` (" samples", " h") rather than baking it into the values.
 - Start the week on Monday with `week-start="1"` where that's the custom.
+- To colour by category, give each row a `category` (or point `category` at another field) – several rows on a day,
+  one per category – and set `color-by="category"`. Toggling a category off takes it out of every day's total;
+  `categories` lists the ones shown, and `tc-categories-change` is cancelable for a controlled list. The last one shown
+  can't be turned off.
 
 ## Do and don't
 
@@ -536,6 +555,8 @@ What it renders doesn't grow with data (tested to 1,000 items).
 
 - Let the shading show the pattern and leave exact values to the tooltip and the table.
 - Use it for daily data over months – the grid needs a few weeks before a rhythm shows.
+- Colour by category when which kind of work dominated a day matters – which instrument, which tool, which desk – and
+  keep it to six categories or fewer.
 
 ### Don't
 

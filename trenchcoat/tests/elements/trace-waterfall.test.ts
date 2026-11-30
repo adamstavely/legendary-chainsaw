@@ -375,6 +375,28 @@ describe("tc-trace-waterfall", () => {
     expect(el.querySelector('.ui-tw__row[data-id="fast"] .ui-tw__sr')!.textContent).not.toContain("critical");
   });
 
+  test("critical-path on a live run: running spans count as ending last, and only the count is said until it ends", async () => {
+    const live: TraceSpan = {
+      id: "run",
+      name: "Run",
+      kind: "agent",
+      status: "running",
+      start: 0,
+      children: [
+        { id: "plan", name: "Plan", kind: "llm", status: "done", start: 0, end: 1000 },
+        { id: "fast", name: "Lookup", kind: "tool", status: "done", start: 1100, end: 2000 },
+        { id: "slow", name: "Reader", kind: "subagent", status: "running", start: 1100 },
+      ],
+    };
+    // The own clock (startedAt, no now) never re-runs the update each frame – the path must not depend on it
+    const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall critical-path .root=${live} .startedAt=${Date.now()}></tc-trace-waterfall>`);
+    expect(critical(el)).toEqual({ run: "on", plan: "on", fast: "off", slow: "on" });
+    expect(el.criticalSummary).toBe("Critical path so far: 2 spans");
+    el.root = { ...live, status: "done", end: 5000, children: live.children!.map((c) => (c.id === "slow" ? { ...c, status: "done" as const, end: 5000 } : c)) };
+    await settle();
+    expect(el.criticalSummary).toBe("Critical path: 2 spans, 4.9s of 5.0s");
+  });
+
   test("criticalSpans: the app's own path overrides the worked-out one", async () => {
     const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall critical-path .criticalSpans=${["run", "fast"]} .root=${branchy} elapsed="10000"></tc-trace-waterfall>`);
     expect(critical(el)).toEqual({ run: "on", plan: "off", fast: "on", slow: "off", s1: "off", s2: "off", write: "off" });

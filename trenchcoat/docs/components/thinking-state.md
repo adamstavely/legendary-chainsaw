@@ -9,7 +9,7 @@
 AI working panel with a live timer, searched sources and thinking steps that appear one by one
 
 - **Element:** `<tc-thinking-state>`
-- **Size:** 10.9 KB gzip · 42.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 51.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -34,11 +34,19 @@ how many sources its searches turned up, folded ones too (`hide-tally` leaves th
 folds the steps away. It shows people that something is happening and what it's based on, so a long wait reads
 as work rather than a stall.
 
+For deep research, `sections` adds the report's outline below the steps: each section says whether it's waiting,
+being drafted or done, and how many of the sources found so far feed it. Picking a section marks the sources that
+feed it; pointing at or focusing a source marks the sections it feeds. `variant="summary"` ends a run in a small
+card – time per step, the models used and the sources – and folds the steps away, so the full trace is one click on
+the header.
+
 ### When to use
 
 - Answers that take more than a few seconds and go through visible stages – reading, searching, comparing.
 - Research or retrieval answers, where the sources searched are part of why people trust the result.
 - Streaming the agent's real progress: set `progress` and `done` from your stream events.
+- Deep research that writes a report: pass `sections` so people see which sources feed which part as it runs.
+- Answers people rarely need the trace for: `variant="summary"` keeps a compact record and folds the rest.
 
 ### When not to use
 
@@ -55,6 +63,8 @@ as work rather than a stall.
 2. **Step** `.ui-think__item` – one thing it did, the current one shimmering
 3. **Sources** `.ui-think__sources` – the pages a search found, as chips that open them
 4. **More** `.ui-think__more` – “+N more”, showing the rest of a search's sources
+5. **Summary** `.ui-think__summary` – with `variant="summary"`, once finished: time per step `.ui-think__times`, the
+6. **Outline** `.ui-think__outline` – with `sections`: a section `.ui-think__section` per part of the report, its
 
 ## Looks
 
@@ -192,6 +202,9 @@ export class ThinkingStateExample {
 | `open` | `open` | `boolean` | `true` | Whether the steps are unfolded |
 | `hideTally` | `hide-tally` | `boolean` | `false` | Leaves the number of sources searched ("· 12 sources") off the finished header |
 | `startedAt` | `started-at` | `number \| undefined` | `undefined` | When the work started, in epoch ms – the header's timer counts from here. Defaults to when the run started |
+| `sections` | – | `ThinkingSection[]` | `[]` | A deep research run's report outline: each section with its state and how many of the sources found so far feed it. Picking a section marks its sources; pointing at or focusing a source marks the sections it feeds |
+| `sectionsLabel` | `sections-label` | `string` | `"Report outline"` | The heading over `sections` |
+| `variant` | `variant` | `"trace" \| "summary"` | `"trace"` | "trace" shows every step; "summary", once finished, adds a small card – time per step, the models used and the sources – and folds the steps away, a click on the header from the full trace |
 | `tally` | – | `string` | – | "12 sources": every source the searches turned up, the folded ones too; empty without searches |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
 
@@ -211,9 +224,9 @@ export class ThinkingStateExample {
 | --- | --- | --- |
 | `--tc-thinking-state-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | standard, clean |
 
-#### Design tokens it reads (53)
+#### Design tokens it reads (61)
 
-`--tc-accent`, `--tc-border-default`, `--tc-border-strong`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`
 
 ## Frameworks
 
@@ -235,8 +248,9 @@ export class ThinkingStateExample {
 | --- | --- | --- | --- | --- | --- |
 | `steps` | `el.steps = …;` | `<… steps={…} />` | `<tc-thinking-state :steps="…">` | `<tc-thinking-state [steps]="…">` | `<tc-thinking-state {steps}>` |
 | `done` | `el.done = …;` | `<… done={…} />` | `<tc-thinking-state :done="…">` | `<tc-thinking-state [done]="…">` | `<tc-thinking-state {done}>` |
+| `sections` | `el.sections = …;` | `<… sections={…} />` | `<tc-thinking-state :sections="…">` | `<tc-thinking-state [sections]="…">` | `<tc-thinking-state {sections}>` |
 
-*Also attributes: `done-label`, `step-ms`, `progress`, `loop`, `open`, `hide-tally`, `started-at` – see the API table.*
+*Also attributes: `done-label`, `step-ms`, `progress`, `loop`, `open`, `hide-tally`, `started-at`, `sections-label` and 1 more – see the API table.*
 
 ### Events
 
@@ -397,7 +411,7 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | Key | What it does |
 |---|---|
 | Tab | Moves to the header, then each source link and “+N more” |
-| Enter / Space | On the header, folds or unfolds the steps; on “+N more”, shows or hides the extra sources |
+| Enter / Space | On the header, folds or unfolds the steps; on “+N more”, shows or hides the extra sources; on a section, marks its sources (again, lets go) |
 | Enter | On a source, opens it in a new tab |
 | Escape | Hides the tooltip of the source under the pointer or focus |
 
@@ -408,6 +422,11 @@ timer is hidden) and “Worked for 9s · 12 sources” after. The steps are an o
 New steps aren't announced one by one; when it finishes, a status message says the done label and the time:
 “Ready to answer. Worked for 9s, searched 12 sources”. Source chips with an `href` are links; their tooltips are hidden from screen
 readers. “+N more” is a button with `aria-expanded`.
+
+The outline is a group named by its heading (“Report outline”). Each section is a toggle button (`aria-pressed`)
+whose name says its label, its source count, its state and the sources that feed it: “Methods, 2 sources, drafting.
+Sources: Scoring rubric, Pilot report”. A source that feeds sections says so after its name: “Scoring rubric, feeds
+Aims, Methods”. The summary's times are a list named “Time per step”; its bars are hidden, the time is read out.
 
 ### Every component
 
@@ -451,13 +470,13 @@ readers. “+N more” is a button with `aria-expanded`.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 34.8 KB | 8.7 KB |
+| **This component alone** | 44.3 KB | 10.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -466,8 +485,8 @@ readers. “+N more” is a button with `aria-expanded`.
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **42.3 KB** | **11.0 KB** |
-| With Lit – the first component on a page | 63.4 KB | 17.9 KB |
+| **Added to a page that already has Lit** | **51.8 KB** | **13.1 KB** |
+| With Lit – the first component on a page | 72.9 KB | 20.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -475,11 +494,11 @@ readers. “+N more” is a button with `aria-expanded`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | steps: first render, 10 nodes; update 0.2 ms |
-| 1,000 items | 2.3 ms | steps: first render, 10 nodes; update 0.3 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | steps: first render, 10 nodes; update 0.1 ms |
+| 1,000 items | 2.9 ms | steps: first render, 10 nodes; update 0.3 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 
@@ -490,6 +509,7 @@ What it renders doesn't grow with steps (tested to 1,000 items).
 - At rest with the demo's data: **4 timer callbacks/s** on screen, **4 timer callbacks/s** scrolled away, **4 timer callbacks/s** under reduced motion (measured).
 - No animation-frame loop.
 - Timers: `setInterval, cleared`, `setTimeout`.
+- 1 infinite CSS animation.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `IntersectionObserver` (internal/controllers – OnScreenController).
 - Listens on the page: `document keydown`, `document visibilitychange` (internal/controllers – OnScreenController).
@@ -503,6 +523,10 @@ What it renders doesn't grow with steps (tested to 1,000 items).
   “Checking available tax credits”.
 - Give searches both forms: `activeLabel` “Searching ‘…’” while it runs, `label` “Searched ‘…’” after.
 - Label sources with the site's domain (“energy.gov”); put the full address in `tooltip` if it matters.
+- Name sections as the report does (“Aims”, “Methods”, “Budget”), and refer to sources by `id` in their `sources`
+  so a renamed label doesn't break the link.
+- Give steps `ms` and `model` when your events carry them; without `ms`, the summary measures each step from when it
+  appeared.
 - Set `doneLabel` to what comes next – “Ready to answer” – rather than the default “Finished thinking” when the
   answer follows.
 
@@ -513,6 +537,7 @@ What it renders doesn't grow with steps (tested to 1,000 items).
 - Drive it from real events: set `progress` as steps arrive and `done` when the answer starts.
 - Show three to six steps; fold long lists of sources into `moreSources`.
 - Pass `startedAt` when the work began before the panel was shown, so the timer is honest.
+- Move each section's `state` along as the run drafts it – waiting, drafting, done.
 
 ### Don't
 

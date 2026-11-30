@@ -9,7 +9,7 @@
 Any of the library's charts from a JSON spec – checked first, then drawn with the chart the spec names; what's wrong shown instead of a chart; the same specs draw as SVG on a server
 
 - **Element:** `<tc-chart>`
-- **Size:** 144.8 KB gzip · 453.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 145.7 KB gzip · 456.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -292,7 +292,7 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -338,12 +338,12 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | [heatmap](heatmap.md) · Element it renders | 30.1 KB | – |
 | [gauge](gauge.md) · Element it renders | 19.9 KB | – |
 | [bubble-chart](bubble-chart.md) · Element it renders | 16.8 KB | – |
-| [candlestick-chart](candlestick-chart.md) · Element it renders | 15.4 KB | – |
+| [candlestick-chart](candlestick-chart.md) · Element it renders | 15.5 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.4 KB | – |
 | [radar-chart](radar-chart.md) · Element it renders | 14.4 KB | – |
+| [calendar-heatmap](calendar-heatmap.md) · Element it renders | 13.6 KB | – |
 | [network-graph](network-graph.md) · Element it renders | 12.8 KB | – |
 | [radial-bar-chart](radial-bar-chart.md) · Element it renders | 10.9 KB | – |
-| [calendar-heatmap](calendar-heatmap.md) · Element it renders | 10.6 KB | – |
 | [combo-chart](combo-chart.md) · Element it renders | 10.5 KB | – |
 | [bar-chart](bar-chart.md) · Element it renders | 10.0 KB | – |
 | [venn-diagram](venn-diagram.md) · Element it renders | 9.3 KB | – |
@@ -375,8 +375,8 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | [line-chart](line-chart.md) · Element it renders | 0.8 KB | – |
 | [pie-chart](pie-chart.md) · Element it renders | 0.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **453.6 KB** | **145.6 KB** |
-| With Lit – the first component on a page | 470.6 KB | 150.7 KB |
+| **Added to a page that already has Lit** | **456.6 KB** | **146.5 KB** |
+| With Lit – the first component on a page | 473.6 KB | 151.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -386,7 +386,7 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | --- | --- | --- |
 | First render | **0.4 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | re-render with the same data |
-| First on the page | 2.3 ms | default properties; includes adding its CSS to the document |
+| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

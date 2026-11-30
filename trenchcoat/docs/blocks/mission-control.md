@@ -9,7 +9,7 @@
 The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom, and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 36.6 KB gzip · 145.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 37.2 KB gzip · 147.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -375,7 +375,7 @@ The tree and the inbox announce their own changes.
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -396,12 +396,12 @@ The tree and the inbox announce their own changes.
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | [agent-tree](../components/agent-tree.md) · Element it renders | 47.1 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 29.8 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [agent-recap](../components/agent-recap.md) · Element it renders | 21.8 KB | – |
 | [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **145.3 KB** | **36.6 KB** |
-| With Lit – the first component on a page | 167.1 KB | 43.7 KB |
+| **Added to a page that already has Lit** | **147.7 KB** | **37.3 KB** |
+| With Lit – the first component on a page | 169.6 KB | 44.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -409,9 +409,9 @@ The tree and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
+| First render | **2.9 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 32 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

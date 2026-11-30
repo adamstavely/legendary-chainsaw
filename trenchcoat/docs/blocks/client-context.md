@@ -9,7 +9,7 @@
 A client workspace with live numbers and a shared context timeline – switch clients, search, filter and add notes or files (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-client-context>`
-- **Size:** 28.5 KB gzip · 113.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.1 KB gzip · 116.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -457,13 +457,13 @@ P&L”. A collapsed report's body is `inert`, so its buttons aren't reached. Swi
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 62.2 KB | 16.9 KB |
+| **This piece alone** | 62.2 KB | 17.0 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -473,11 +473,11 @@ P&L”. A collapsed report's body is `inert`, so its buttons aren't reached. Swi
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 29.8 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **113.6 KB** | **28.5 KB** |
-| With Lit – the first component on a page | 136.4 KB | 36.1 KB |
+| **Added to a page that already has Lit** | **116.0 KB** | **29.2 KB** |
+| With Lit – the first component on a page | 138.9 KB | 36.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,9 +485,9 @@ P&L”. A collapsed report's body is `inert`, so its buttons aren't reached. Swi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | default properties, 183 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| First render | **3.1 ms** | default properties, 183 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | re-render with the same data |
+| First on the page | 34 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

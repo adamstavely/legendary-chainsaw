@@ -70,6 +70,38 @@
      "readonly": false
     },
     {
+     "name": "traffic",
+     "attribute": null,
+     "type": "Record<string, RouteTraffic>",
+     "default": "{}",
+     "description": "Recent traffic by target id – share, requests, cost and quality. Shows the Traffic section when set",
+     "readonly": false
+    },
+    {
+     "name": "view",
+     "attribute": "view",
+     "type": "RouteTrafficView",
+     "default": "\"volume\"",
+     "description": "How the Traffic section splits the targets: \"volume\", \"cost\" or \"quality\". Changed by the user unless tc-view-change is prevented",
+     "readonly": false
+    },
+    {
+     "name": "trafficLabel",
+     "attribute": "traffic-label",
+     "type": "string",
+     "default": "\"Recent traffic\"",
+     "description": "The Traffic section's label, e.g. \"Last hour\"",
+     "readonly": false
+    },
+    {
+     "name": "formatCost",
+     "attribute": null,
+     "type": "(amount: number) => string",
+     "default": "dollars",
+     "description": "Formats costs in the Traffic section – defaults to dollars, e.g. \"$12.40\"",
+     "readonly": false
+    },
+    {
      "name": "path",
      "attribute": null,
      "type": "{ rules: RoutePathStep[]; fallbacks: RoutePathStep[]; fellBack: boolean } | null",
@@ -98,6 +130,12 @@
      "detail": "",
      "description": "Test a route was submitted ({ input, value }: RouteTestRequest); answer by setting `testResult`; cancelable – prevented, nothing shows as pending",
      "cancelable": true
+    },
+    {
+     "name": "tc-view-change",
+     "detail": "",
+     "description": "The Traffic section's view changed ({ view: RouteTrafficView }); cancelable – prevent it to control `view`",
+     "cancelable": true
     }
    ],
    "slots": [],
@@ -122,6 +160,7 @@
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
     "--tc-border-control",
+    "--tc-border-control-hover",
     "--tc-border-default",
     "--tc-border-selected",
     "--tc-border-strong",
@@ -175,6 +214,7 @@
     "--tc-pill-h",
     "--tc-pill-px",
     "--tc-pill-radius",
+    "--tc-radius-2xs",
     "--tc-radius-full",
     "--tc-radius-lg",
     "--tc-radius-md",
@@ -249,17 +289,37 @@
      "type": "(input: string, value: ModelRoutingValue) => void",
      "optional": true,
      "description": "Test a route was submitted: work out where `input` goes and pass the answer back as `testResult`"
+    },
+    {
+     "name": "view",
+     "type": "RouteTrafficView",
+     "optional": true,
+     "description": "How the Traffic section splits the targets (controlled)"
+    },
+    {
+     "name": "defaultView",
+     "type": "RouteTrafficView",
+     "optional": true,
+     "description": "The Traffic section's view to start with when uncontrolled"
+    },
+    {
+     "name": "onViewChange",
+     "type": "(view: RouteTrafficView) => void",
+     "optional": true,
+     "description": "Called with the view the person picked"
     }
    ],
    "hides": [
     "value",
     "defaultValue",
     "heading",
+    "view",
     "onChange"
    ],
    "events": {
     "tc-value-change": "onChange",
-    "tc-route-test": "onTest"
+    "tc-route-test": "onTest",
+    "tc-view-change": "onViewChange"
    }
   }
  ],
@@ -274,7 +334,9 @@
     "targets",
     "health",
     "residency",
-    "testResult"
+    "testResult",
+    "traffic",
+    "formatCost"
    ],
    "attributes": [
     {
@@ -288,6 +350,14 @@
     {
      "name": "readonly",
      "attribute": "readonly"
+    },
+    {
+     "name": "view",
+     "attribute": "view"
+    },
+    {
+     "name": "trafficLabel",
+     "attribute": "traffic-label"
     }
    ],
    "events": [
@@ -298,12 +368,20 @@
     {
      "name": "tc-route-test",
      "cancelable": true
+    },
+    {
+     "name": "tc-view-change",
+     "cancelable": true
     }
    ],
    "controlled": [
     {
      "property": "value",
      "event": "tc-value-change"
+    },
+    {
+     "property": "view",
+     "event": "tc-view-change"
     }
    ],
    "form": {
@@ -485,14 +563,18 @@
  },
  "runtime": {
   "timers": [],
-  "frames": [],
+  "frames": [
+   "requestAnimationFrame, cancelled (internal/controllers › RollingController)"
+  ],
   "animations": 0,
   "observers": [
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)"
   ],
-  "clock": [],
+  "clock": [
+   "performance.now() (internal/controllers › RollingController)"
+  ],
   "listeners": [],
   "pauses": {
    "offscreen": [],
@@ -505,7 +587,7 @@
   "windowed": false
  },
  "size": {
-  "min": 45652,
-  "gzip": 12578
+  "min": 57891,
+  "gzip": 15499
  }
 }

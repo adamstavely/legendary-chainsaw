@@ -417,7 +417,7 @@ export class TcTraceWaterfall extends TcElement {
     const finished = leaves.filter((s) => s.status !== "running" && s.end !== undefined);
     const slowest = this.markSlowest && finished.length > 1 ? finished.reduce((a, b) => (durOf(b) > durOf(a) ? b : a)) : undefined;
     const runState: TraceSpanStatus = root.status === "running" || live ? "running" : root.status === "failed" ? "failed" : "done";
-    const critical = this.criticalPath ? (this.criticalSpans ? new Set(this.criticalSpans) : criticalOf(root, endOf)) : null;
+    const critical = this.criticalPath ? (this.criticalSpans ? new Set(this.criticalSpans) : criticalOf(root, (s) => s.end ?? (s.status === "running" ? Infinity : s.start))) : null;
     return { all, live, lastEnd, ownClock, now, range, endOf, durOf, openSpan, tickList, rows, delays, shownRows, findRow, activeId, slowest, runState, critical };
   }
 
@@ -748,14 +748,17 @@ export class TcTraceWaterfall extends TcElement {
     this.setSort(SORTS[to].id, true);
   }
 
-  /** "Critical path: 4 spans, 12.3s of 14.1s" – the spans at the bottom of the path, and the time they took */
+  /** "Critical path: 4 spans, 12.3s of 14.1s" – the spans at the bottom of the path, and the time they took; "Critical path so far: 3 spans" while the run is live */
   get criticalSummary(): string | null {
     const m = this.m;
     if (!m?.critical) return null;
     const on = m.all.filter((s) => m.critical!.has(s.id));
     const ends = on.filter((s) => !(s.children ?? []).some((c) => m.critical!.has(c.id)));
+    const count = ends.length === 1 ? "1 span" : `${ends.length} spans`;
+    // A live run paints its times outside the update, so the path's times are only said once it's over
+    if (m.runState === "running") return `Critical path so far: ${count}`;
     const time = ends.reduce((sum, s) => sum + m.durOf(s), 0);
-    return `Critical path: ${ends.length === 1 ? "1 span" : `${ends.length} spans`}, ${took(time)} of ${took(m.durOf(this.root))}`;
+    return `Critical path: ${count}, ${took(time)} of ${took(m.durOf(this.root))}`;
   }
 
   private renderTools() {

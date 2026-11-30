@@ -9,7 +9,7 @@
 Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
 
 - **Element:** `<tc-chat-composer>`
-- **Size:** 89.0 KB gzip · 384.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 89.8 KB gzip · 386.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -783,7 +783,7 @@ the token's tint is hidden from screen readers.
 
 ## Performance
 
-*Measured 2026-11-23 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -806,13 +806,13 @@ the token's tint is hidden from screen readers.
 | [prompt-library](prompt-library.md) · Element it renders | 47.7 KB | – |
 | [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
 | [model-picker](model-picker.md) · Element it renders | 36.3 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
 | [model-settings](model-settings.md) · Element it renders | 30.7 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 29.8 KB | – |
 | [context-tray](context-tray.md) · Element it renders | 25.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **384.1 KB** | **89.4 KB** |
-| With Lit – the first component on a page | 405.5 KB | 96.6 KB |
+| **Added to a page that already has Lit** | **386.6 KB** | **90.2 KB** |
+| With Lit – the first component on a page | 408.0 KB | 97.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -820,11 +820,11 @@ the token's tint is hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **6.7 ms** | the gallery demo's data, 304 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of skills replaced |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.5 ms | skills: first render, 304 nodes; update 0.4 ms |
-| 1,000 items | 6.6 ms | skills: first render, 304 nodes; update 0.5 ms |
+| First render | **6.8 ms** | the gallery demo's data, 304 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of skills replaced |
+| First on the page | 31 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.4 ms | skills: first render, 304 nodes; update 0.3 ms |
+| 1,000 items | 5.5 ms | skills: first render, 304 nodes; update 0.3 ms |
 
 What it renders doesn't grow with skills (tested to 1,000 items).
 

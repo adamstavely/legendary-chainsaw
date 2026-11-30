@@ -9,7 +9,7 @@
 Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 
 - **Element:** `<tc-segmented-control>`
-- **Size:** 9.7 KB gzip · 39.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 42.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -31,17 +31,21 @@ A row of two to six options where exactly one is picked – a view (List, Grid, 
 filter (All, Unread, Mentions). The picked option sits on a raised pill or an underline that glides to the next
 pick, stretching a little on the way, and people can drag the pill across the options to pick as they go. Options
 can carry an icon, a count or a badge. With `kind="tabs"` the same control becomes a set of tabs that switch panels.
+With `multiple` it becomes a row of toggles – several options on at once, each filled while it's on, read from and
+written to `values`, with `min` keeping that many on.
 
 ### When to use
 
 - Switching how one set of content is shown – view modes, chart ranges, sort orders.
 - A small choice that takes effect at once and should stay visible: billing period, units, a filter.
 - A few tabs over one panel, with `kind="tabs"` and `variant="underline"`.
+- With `multiple`, a few on/off filters over one view that read best side by side – which instruments, which
+  series, which kinds of event.
 
 ### When not to use
 
 - More than six options, or options that don't fit in one row – use [Combobox](combobox.md).
-- Several choices at once, or filters across more than one facet – use [Filter Menu](filter-menu.md).
+- Filters across more than one facet, or more choices than fit in a row – use [Filter Menu](filter-menu.md).
 - Turning one setting on and off – use a checkbox or a switch.
 - Actions (“Export”, “Share”) rather than a choice – use a [Button](button.md) for each.
 
@@ -53,6 +57,7 @@ can carry an icon, a count or a badge. With `kind="tabs"` the same control becom
 2. **Option** `.ui-seg__opt:nth-of-type(3)` – one choice: a label, an icon or both
 3. **Count** `.ui-seg__count` – a small number after the label, such as unread items
 4. **Badge** `.ui-seg__badge` – a small tinted tag, such as “Save 20%”
+5. **Toggle** `[multiple] .ui-seg__opt[aria-pressed="true"]` – with `multiple`, an option that's on, filled on its own
 
 ## Looks
 
@@ -115,12 +120,12 @@ import "@adamstavely/trenchcoat/segmented-control";
 import "@adamstavely/trenchcoat/tokens.css";
 import type { TcSegmentedControl } from "@adamstavely/trenchcoat/segmented-control";
 
-defineProps<{ options: TcSegmentedControl["options"] }>();
+defineProps<{ options: TcSegmentedControl["options"]; values: TcSegmentedControl["values"] }>();
 const onValueChange = (e: CustomEvent) => console.log(e.detail);
 </script>
 
 <template>
-  <tc-segmented-control :options="options" @tc-value-change="onValueChange"></tc-segmented-control>
+  <tc-segmented-control :options="options" :values="values" @tc-value-change="onValueChange"></tc-segmented-control>
 </template>
 ```
 
@@ -136,10 +141,11 @@ import type { TcSegmentedControl } from "@adamstavely/trenchcoat/segmented-contr
 @Component({
   selector: "app-segmented-control-example",
   imports: [SegmentedControl],
-  template: `<tc-segmented-control [options]="options()" (tc-value-change)="onValueChange($event)"></tc-segmented-control>`,
+  template: `<tc-segmented-control [options]="options()" [values]="values()" (tc-value-change)="onValueChange($event)"></tc-segmented-control>`,
 })
 export class SegmentedControlExample {
   readonly options = input.required<TcSegmentedControl["options"]>();
+  readonly values = input.required<TcSegmentedControl["values"]>();
   onValueChange(e: CustomEvent) {
     console.log(e.detail);
   }
@@ -156,7 +162,7 @@ export class SegmentedControlExample {
   import "@adamstavely/trenchcoat/tokens.css";
   import type { TcSegmentedControl } from "@adamstavely/trenchcoat/segmented-control";
 
-  let { options }: { options: TcSegmentedControl["options"] } = $props();
+  let { options, values }: { options: TcSegmentedControl["options"]; values: TcSegmentedControl["values"] } = $props();
   let el: TcSegmentedControl;
   // Event names with dashes are listened to on the element
   $effect(() => {
@@ -166,7 +172,7 @@ export class SegmentedControlExample {
   });
 </script>
 
-<tc-segmented-control bind:this={el} {options}></tc-segmented-control>
+<tc-segmented-control bind:this={el} {options} {values}></tc-segmented-control>
 ```
 
 *Generated from the element's API and compiled in `examples/svelte` by `npm run check:snippets`. The Frameworks section below covers events, control, slots, server rendering and types.*
@@ -186,6 +192,9 @@ export class SegmentedControlExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every option off; the hidden form input is disabled too |
 | `name` | `name` | `string \| undefined` | `undefined` | Submits the picked value with a native form, through a hidden input |
 | `form` | `form` | `string \| undefined` | `undefined` | The id of the form the hidden input belongs to, when the control sits outside it |
+| `multiple` | `multiple` | `boolean` | `false` | Several options can be on at once: a group of toggle buttons, read from and written to `values` |
+| `values` | – | `string[]` | `[]` | With `multiple`: the options that are on. Changed by the user unless a tc-values-change listener calls preventDefault() |
+| `min` | `min` | `number` | `0` | With `multiple`: how many options must stay on – the last ones can't be turned off |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
 
 #### Events
@@ -193,6 +202,7 @@ export class SegmentedControlExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | The user picked an option ({ value }: SegmentValueChange); cancelable |
+| `tc-values-change` | – | Yes | With `multiple`, the user turned an option on or off ({ values }: SegmentValuesChange); cancelable – prevented, `values` stays as it was |
 
 #### Component tokens
 
@@ -233,20 +243,22 @@ export class SegmentedControlExample {
 | Property | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- |
 | `options` | `el.options = …;` | `<… options={…} />` | `<tc-segmented-control :options="…">` | `<tc-segmented-control [options]="…">` | `<tc-segmented-control {options}>` |
+| `values` | `el.values = …;` | `<… values={…} />` | `<tc-segmented-control :values="…">` | `<tc-segmented-control [values]="…">` | `<tc-segmented-control {values}>` |
 
-*Also attributes: `value`, `size`, `variant`, `full-width`, `kind`, `disabled`, `name`, `form` – see the API table.*
+*Also attributes: `value`, `size`, `variant`, `full-width`, `kind`, `disabled`, `name`, `form` and 2 more – see the API table.*
 
 ### Events
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-value-change` | Yes | `el.addEventListener("tc-value-change", (e) => …)` | `ref.current.addEventListener("tc-value-change", …)` | `@tc-value-change="…"` | `(tc-value-change)="…($event)"` | `el.addEventListener("tc-value-change", …)` |
+| `tc-values-change` | Yes | `el.addEventListener("tc-values-change", (e) => …)` | `ref.current.addEventListener("tc-values-change", …)` | `@tc-values-change="…"` | `(tc-values-change)="…($event)"` | `el.addEventListener("tc-values-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `value` itself unless a listener calls `preventDefault()` on `tc-value-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `value` and `values` itself unless a listener calls `preventDefault()` on `tc-value-change` or `tc-values-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -413,8 +425,11 @@ No slots: everything it shows comes from its properties.
 | `value` | `T` | Controlled value |
 | `defaultValue` | `T` | Starting value when uncontrolled – defaults to the first enabled option |
 | `onChange` | `(value: T) => void` | Called with the picked value each time the user picks an option |
+| `values` | `T[]` | With `multiple`: the options that are on – controlled when given |
+| `defaultValues` | `T[]` | With `multiple`: the options on at the start when `values` isn't controlled |
+| `onValuesChange` | `(values: T[]) => void` | With `multiple`: called with every option that's on each time the user turns one on or off |
 
-*Renamed or hidden on the wrapper: `value`, `options`, `onChange`, `defaultValue`*
+*Renamed or hidden on the wrapper: `value`, `values`, `options`, `onChange`, `defaultValue`*
 
 ## Accessibility
 
@@ -432,12 +447,17 @@ Follows the WAI-ARIA [Radio group pattern](https://www.w3.org/WAI/ARIA/apg/patte
 
 Arrow keys, Home and End skip disabled options, and the pick follows the focus.
 
+With `multiple`, the arrows, Home and End only move the focus – one option takes Tab, the one last focused – and
+Enter or Space turns the focused option on or off. Turning off one of the last `min` does nothing.
+
 ### Screen readers
 
 The options sit in a `radiogroup`, each a `radio` with `aria-checked`; with `kind="tabs"` they're a horizontal
 `tablist` of `tab`s with `aria-selected` and `aria-controls` pointing at each option's `controls` panel. The
 `aria-label` or `aria-labelledby` you set on the element names the group. A count is part of the option's name
 (“Unread 8”); an icon-only option is named by its `ariaLabel`. A disabled control sets `aria-disabled` on the group.
+With `multiple` the options are a `group` of toggle buttons, each with `aria-pressed`, so it's read as “Microscope,
+toggle button, not pressed”.
 
 ### Every component
 
@@ -483,13 +503,13 @@ The options sit in a `radiogroup`, each a `radio` with `aria-checked`; with `kin
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 32.1 KB | 7.5 KB |
+| **This component alone** | 34.6 KB | 8.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -497,8 +517,8 @@ The options sit in a `radiogroup`, each a `radio` with `aria-checked`; with `kin
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **39.6 KB** | **9.7 KB** |
-| With Lit – the first component on a page | 61.5 KB | 16.9 KB |
+| **Added to a page that already has Lit** | **42.1 KB** | **10.3 KB** |
+| With Lit – the first component on a page | 63.9 KB | 17.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -506,13 +526,13 @@ The options sit in a `radiogroup`, each a `radio` with `aria-checked`; with `kin
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 25 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of options replaced |
-| First on the page | 6.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | options: first render, 553 nodes; update 0.6 ms |
-| 1,000 items | 72 ms | options: first render, 5,503 nodes; update 4.6 ms |
+| First render | **1.9 ms** | the gallery demo's data, 25 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of options replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | options: first render, 553 nodes; update 0.8 ms |
+| 1,000 items | 69 ms | options: first render, 5,503 nodes; update 2.9 ms |
 
-1,000 items of options: 72 ms. It renders every item, so a first render passes 50 ms (a long task) at about 700 items – page or filter longer lists.
+1,000 items of options: 69 ms. It renders every item, so a first render passes 50 ms (a long task) at about 730 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -540,7 +560,10 @@ The options sit in a `radiogroup`, each a `radio` with `aria-checked`; with `kin
 
 - Show the result of the pick right away – the control implies an immediate change.
 - Use `fullWidth` for two or three options that should fill a card or a form row.
-- Set `name` to submit the pick with a form, through the hidden input.
+- Set `name` to submit the pick with a form, through the hidden input – with `multiple`, a hidden input for each option
+  that's on.
+- With `multiple`, set `min="1"` when showing nothing makes no sense, and listen for `tc-values-change` ({ values },
+  cancelable) – it carries the whole list, in the options' order.
 
 ### Don't
 

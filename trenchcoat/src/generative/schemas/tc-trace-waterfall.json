@@ -101,6 +101,25 @@
     "heading": {
       "type": "string",
       "description": "The heading, and the tree's name"
+    },
+    "criticalPath": {
+      "type": "boolean",
+      "description": "Highlights the critical path – the chain of spans the run's length waited on – and dims the rest"
+    },
+    "criticalSpans": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids of the spans on the critical path, when the app works it out itself; otherwise it's worked out from the timings"
+    },
+    "sort": {
+      "type": "string",
+      "enum": [
+        "cost",
+        "time"
+      ],
+      "description": "\"time\" shows the timeline; \"cost\" lists the calls by cost, most expensive first. Changed by the user unless tc-sort-change is prevented"
     }
   },
   "additionalProperties": false,

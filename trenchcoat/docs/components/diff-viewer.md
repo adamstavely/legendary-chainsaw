@@ -9,7 +9,7 @@
 The changes to a set of files – totals, a row per file with its status and lines added and removed, opening to a line diff
 
 - **Element:** `<tc-diff-viewer>`
-- **Size:** 25.7 KB gzip · 96.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.1 KB gzip · 101.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -31,10 +31,15 @@ The changes to a set of files. The top gives the totals, and each file is a row 
 removed, opening to a line diff with long unchanged runs folded. Give it each file's text before and after; any source
 works, and it doesn't need to know about Git.
 
+`steps` walks a run of edits one at a time instead – a document drafted over a week, or an agent's changes in the
+order it made them. Previous, Play and Next sit beside a slider over the edits; each edit shows the files it changed,
+what it did, and who made it when. Play shows the edits one after another and stops at the last.
+
 ### When to use
 
 - A Changes view in a session or review panel: everything a branch, run or agent changed.
 - Showing what a set of edits would do before someone accepts them.
+- Replaying how something came to be, one edit at a time, with `steps`.
 
 ### When not to use
 
@@ -53,6 +58,7 @@ works, and it doesn't need to know about Git.
 5. **Status** `.ui-dfv__status` – Added, Modified, Deleted or Renamed; hidden when narrow
 6. **Counts** `.ui-dfv__counts` – lines added and removed
 7. **Diff** `.ui-dfv__body` – a `tc-code-block` in its diff view
+8. **Edits** `.ui-dfv__steps` – with `steps`: Previous, Play, Next and the slider `.ui-dfv__range`, the edit's place
 
 ## Looks
 
@@ -171,6 +177,9 @@ export class DiffViewerExample {
 | `maxHeight` | `max-height` | `number` | `360` | Height in px at which one file's diff scrolls; 0 lets it grow |
 | `wrap` | `wrap` | `boolean` | `false` | Wrap long lines instead of scrolling sideways |
 | `labels` | – | `Partial<DiffViewerLabels>` | `{}` | Renames the status words and buttons |
+| `steps` | – | `DiffStep[]` | `[]` | A run of edits to walk one at a time, oldest first; set, it shows the current edit's files in place of `files` |
+| `step` | `step` | `number` | `0` | With `steps`, the edit shown – its place in `steps`, from 0 |
+| `playMs` | `play-ms` | `number` | `2500` | With `steps`, how long Play shows each edit, in ms |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
 
 #### Events
@@ -178,10 +187,11 @@ export class DiffViewerExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-expanded-change` | – | Yes | A file was opened or closed, or all of them ({ expanded, path }: DiffViewerExpandedChange); cancelable – prevented, `expanded` stays as it was |
+| `tc-step-change` | – | Yes | With `steps`, another edit was shown ({ step, id }: DiffViewerStepChange); cancelable – prevented, `step` stays as it was (controlled use: set `step` from the event); Play stops when `step` doesn't follow |
 
-#### Design tokens it reads (33)
+#### Design tokens it reads (37)
 
-`--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
 
 #### Functions
 
@@ -213,20 +223,22 @@ export class DiffViewerExample {
 | `files` | `el.files = …;` | `<… files={…} />` | `<tc-diff-viewer :files="…">` | `<tc-diff-viewer [files]="…">` | `<tc-diff-viewer {files}>` |
 | `expanded` | `el.expanded = …;` | `<… expanded={…} />` | `<tc-diff-viewer :expanded="…">` | `<tc-diff-viewer [expanded]="…">` | `<tc-diff-viewer {expanded}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-diff-viewer :labels="…">` | `<tc-diff-viewer [labels]="…">` | `<tc-diff-viewer {labels}>` |
+| `steps` | `el.steps = …;` | `<… steps={…} />` | `<tc-diff-viewer :steps="…">` | `<tc-diff-viewer [steps]="…">` | `<tc-diff-viewer {steps}>` |
 
-*Also attributes: `heading`, `description`, `auto-expand`, `max-height`, `wrap` – see the API table.*
+*Also attributes: `heading`, `description`, `auto-expand`, `max-height`, `wrap`, `step`, `play-ms` – see the API table.*
 
 ### Events
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-expanded-change` | Yes | `el.addEventListener("tc-expanded-change", (e) => …)` | `ref.current.addEventListener("tc-expanded-change", …)` | `@tc-expanded-change="…"` | `(tc-expanded-change)="…($event)"` | `el.addEventListener("tc-expanded-change", …)` |
+| `tc-step-change` | Yes | `el.addEventListener("tc-step-change", (e) => …)` | `onStepChange={…}` | `@tc-step-change="…"` | `(tc-step-change)="…($event)"` | `el.addEventListener("tc-step-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `expanded` itself unless a listener calls `preventDefault()` on `tc-expanded-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `expanded` and `step` itself unless a listener calls `preventDefault()` on `tc-expanded-change` or `tc-step-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -349,8 +361,11 @@ No slots: everything it shows comes from its properties.
 | `expanded` | `string[]` | The paths of the open files – controlled when given |
 | `defaultExpanded` | `string[]` | The paths open at first, when `expanded` isn't controlled; unset opens the first `autoExpand` |
 | `onExpandedChange` | `(expanded: string[]) => void` | A file was opened or closed |
+| `step` | `number` | With `steps`, the edit shown (its place in `steps`) – controlled when given |
+| `defaultStep` | `number` | With `steps`, the edit shown at first, when `step` isn't controlled (default 0) |
+| `onStepChange` | `(step: number, id: string) => void` | With `steps`, another edit was shown – by the buttons, the slider, the arrows or Play |
 
-*Renamed or hidden on the wrapper: `heading`, `expanded`, `children`*
+*Renamed or hidden on the wrapper: `heading`, `expanded`, `step`, `children`*
 
 ## Accessibility
 
@@ -364,12 +379,19 @@ Follows the WAI-ARIA [Accordion pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 | Home / End | Go to the first or last row |
 | Enter / Space | Open or close the file |
 | Tab | Moves on to the file's diff, which scrolls with the arrow keys |
+| ← / → | With `steps`, on Previous, Play, Next or the slider: the edit before or after |
+| Home / End | With `steps`, on Previous, Play, Next or the slider: the first or last edit |
 
 ### Screen readers
 
 Rows are buttons with `aria-expanded`, in a list named by the heading. Each names its path, status and counts. Every diff
 is a region named after its changes, with added and removed lines marked as Code Block marks them. `role="status"` says
 when a file opens or closes.
+
+With `steps`, the controls are a group named “Edits”. Previous, Play (Pause while playing) and Next are buttons named
+by their labels; the slider is named “Edit” and reads its place and the edit in words: “Edit 2 of 4: Made the aims
+measurable, by Lin Park, May 2 · 14:05”. Each new edit is said through the status message. Play is left out for people
+who ask for reduced motion – the edits stay a step away with the buttons, the slider and the arrows.
 
 ### Every component
 
@@ -416,14 +438,14 @@ when a file opens or closes.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 13.1 KB | 5.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.8 KB | – |
+| **This component alone** | 18.7 KB | 6.5 KB |
+| Lit · the library every element is built on, the parts it uses | 22.4 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -432,8 +454,8 @@ when a file opens or closes.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [inline-diff](inline-diff.md) · Element it renders | 42.3 KB | – |
 | [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **96.0 KB** | **25.7 KB** |
-| With Lit – the first component on a page | 118.6 KB | 33.2 KB |
+| **Added to a page that already has Lit** | **101.7 KB** | **27.2 KB** |
+| With Lit – the first component on a page | 124.8 KB | 34.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -441,13 +463,13 @@ when a file opens or closes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.3 ms** | the gallery demo's data, 233 DOM nodes – to layout, median of 7 |
+| First render | **4.2 ms** | the gallery demo's data, 233 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of files replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 41 ms | files: first render, 5,345 nodes; update 2.4 ms |
-| 1,000 items | 188 ms | files: first render, 53,270 nodes; update 16 ms |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 38 ms | files: first render, 5,345 nodes; update 2.8 ms |
+| 1,000 items | 207 ms | files: first render, 53,270 nodes; update 17 ms |
 
-1,000 items of files: 188 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
+1,000 items of files: 207 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -455,7 +477,7 @@ when a file opens or closes.
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - No animation-frame loop.
-- Timers: `setTimeout` (code-block), `setTimeout` (inline-diff).
+- Timers: `setInterval, cleared`, `setTimeout` (code-block), `setTimeout` (inline-diff).
 - 2 infinite CSS animations.
 - Stops or pauses off screen and under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `IntersectionObserver` (internal/controllers – OffScreenController), `ResizeObserver` (inline-diff).
@@ -468,12 +490,15 @@ when a file opens or closes.
 
 - Leave `before` out for a new file and `after` out for a deleted one, and the status follows.
 - Set `previousPath` for a rename, and `binary` for a file with no text to compare.
+- With `steps`, label each edit by what it did – “Made the aims measurable” – not by its number; the place is shown.
 
 ## Do and don't
 
 ### Do
 
 - Keep `autoExpand` small on a large change: only open files draw a diff.
+- Give each step only the files that edit changed, so the totals say what that edit did. A file open in one edit stays
+  open in the next.
 - List files in an order that helps, such as the most important first.
 
 ### Don't

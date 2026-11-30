@@ -78,6 +78,30 @@
      "readonly": false
     },
     {
+     "name": "multiple",
+     "attribute": "multiple",
+     "type": "boolean",
+     "default": "false",
+     "description": "Several options can be on at once: a group of toggle buttons, read from and written to `values`",
+     "readonly": false
+    },
+    {
+     "name": "values",
+     "attribute": null,
+     "type": "string[]",
+     "default": "[]",
+     "description": "With `multiple`: the options that are on. Changed by the user unless a tc-values-change listener calls preventDefault()",
+     "readonly": false
+    },
+    {
+     "name": "min",
+     "attribute": "min",
+     "type": "number",
+     "default": "0",
+     "description": "With `multiple`: how many options must stay on – the last ones can't be turned off",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -91,6 +115,12 @@
      "name": "tc-value-change",
      "detail": "",
      "description": "The user picked an option ({ value }: SegmentValueChange); cancelable",
+     "cancelable": true
+    },
+    {
+     "name": "tc-values-change",
+     "detail": "",
+     "description": "With `multiple`, the user turned an option on or off ({ values }: SegmentValuesChange); cancelable – prevented, `values` stays as it was",
      "cancelable": true
     }
    ],
@@ -257,16 +287,36 @@
      "type": "(value: T) => void",
      "optional": true,
      "description": "Called with the picked value each time the user picks an option"
+    },
+    {
+     "name": "values",
+     "type": "T[]",
+     "optional": true,
+     "description": "With `multiple`: the options that are on – controlled when given"
+    },
+    {
+     "name": "defaultValues",
+     "type": "T[]",
+     "optional": true,
+     "description": "With `multiple`: the options on at the start when `values` isn't controlled"
+    },
+    {
+     "name": "onValuesChange",
+     "type": "(values: T[]) => void",
+     "optional": true,
+     "description": "With `multiple`: called with every option that's on each time the user turns one on or off"
     }
    ],
    "hides": [
     "value",
+    "values",
     "options",
     "onChange",
     "defaultValue"
    ],
    "events": {
-    "tc-value-change": null
+    "tc-value-change": null,
+    "tc-values-change": null
    }
   }
  ],
@@ -279,7 +329,8 @@
    "className": "TcSegmentedControl",
    "module": "@adamstavely/trenchcoat/segmented-control",
    "data": [
-    "options"
+    "options",
+    "values"
    ],
    "attributes": [
     {
@@ -313,11 +364,23 @@
     {
      "name": "form",
      "attribute": "form"
+    },
+    {
+     "name": "multiple",
+     "attribute": "multiple"
+    },
+    {
+     "name": "min",
+     "attribute": "min"
     }
    ],
    "events": [
     {
      "name": "tc-value-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-values-change",
      "cancelable": true
     }
    ],
@@ -325,6 +388,10 @@
     {
      "property": "value",
      "event": "tc-value-change"
+    },
+    {
+     "property": "values",
+     "event": "tc-values-change"
     }
    ],
    "form": {
@@ -596,7 +663,7 @@
   "windowed": false
  },
  "size": {
-  "min": 40536,
-  "gzip": 9944
+  "min": 43067,
+  "gzip": 10471
  }
 }

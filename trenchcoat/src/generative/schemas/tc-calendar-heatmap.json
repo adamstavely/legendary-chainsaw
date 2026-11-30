@@ -29,6 +29,25 @@
       "type": "number",
       "description": "Above this many days the grid is painted on a canvas instead of drawn in SVG"
     },
+    "category": {
+      "type": "string",
+      "description": "The category field, for `color-by=\"category\"`; by default \"category\". Rows without one count as \"Other\""
+    },
+    "colorBy": {
+      "type": "string",
+      "enum": [
+        "category",
+        "value"
+      ],
+      "description": "\"value\" shades every day in one ink; \"category\" colours each day by its biggest category, shaded by its total"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With `color-by=\"category\"`: the categories shown, in any order; unset shows them all. Changed by the legend's toggles unless a tc-categories-change listener calls preventDefault()"
+    },
     "heading": {
       "type": "string",
       "description": "The heading, and the chart's name"

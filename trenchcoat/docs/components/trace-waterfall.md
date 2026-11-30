@@ -9,7 +9,7 @@
 Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 
 - **Element:** `<tc-trace-waterfall>`
-- **Size:** 18.3 KB gzip · 68.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.1 KB gzip · 76.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -34,11 +34,20 @@ goes on, running bars grow, a “now” line moves across and the axis rescales 
 finished call is marked, branches fold into their parent as small marks, and any span opens a small window with its
 model, tokens, cost, input, output and error.
 
+`critical-path` highlights the chain of spans the run's length waited on – under each span, the child that ended
+last, then the one that ended last before it started, and so on – and dims the rest to neutral colours, with the
+path in words above the timeline: “Critical path: 4 spans, 12.3s of 14.1s”. Pass `criticalSpans` when the app works
+the path out itself. When spans carry a `cost`, Order by switches between the timeline and the calls by cost: the
+most expensive first, each with a bar against the priciest and its share of the run's cost (`sort`,
+`tc-sort-change`).
+
 ### When to use
 
 - Debugging why a run was slow, expensive or failed – which call took the time, which tool errored.
 - Watching a live run's steps arrive, with what they cost so far.
 - Developer and operator views of agent runs, where timing and overlap matter.
+- Finding what to speed up: the critical path shows which spans the run waited on, and which ran alongside for free.
+- Finding what to make cheaper: the cost list ranks the calls by what they cost.
 
 ### When not to use
 
@@ -57,6 +66,8 @@ model, tokens, cost, input, output and error.
 4. **Span** `.ui-tw__row` – one span: its name, detail, duration and cost on the left, its bar on the right
 5. **Bar** `.ui-tw__bar` – when the span ran, tinted by kind; red when it failed
 6. **Slowest** `.ui-tw__slow` – the mark on the slowest finished LLM or tool call
+7. **Tools** `.ui-tw__tools` – the critical path in words, and Order by (Timeline or Cost) when spans have costs
+8. **Cost list** `.ui-tw__costs` – with Order by Cost: each call's rank, name, cost bar, cost and share of the run
 
 ## Looks
 
@@ -196,6 +207,10 @@ export class TraceWaterfallExample {
 | `minRange` | `min-range` | `` | – | The shortest time the axis shows, in ms (default 10s) |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.042" |
 | `heading` | `heading` | `string` | `"Trace"` | The heading, and the tree's name |
+| `criticalPath` | `critical-path` | `boolean` | `false` | Highlights the critical path – the chain of spans the run's length waited on – and dims the rest |
+| `criticalSpans` | – | `string[] \| undefined` | `undefined` | Ids of the spans on the critical path, when the app works it out itself; otherwise it's worked out from the timings |
+| `sort` | `sort` | `TraceSort` | `"time"` | "time" shows the timeline; "cost" lists the calls by cost, most expensive first. Changed by the user unless tc-sort-change is prevented |
+| `criticalSummary` | – | `string \| null` | – | "Critical path: 4 spans, 12.3s of 14.1s" – the spans at the bottom of the path, and the time they took; "Critical path so far: 3 spans" while the run is live |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
 
 #### Events
@@ -204,6 +219,7 @@ export class TraceWaterfallExample {
 | --- | --- | --- | --- |
 | `tc-collapsed-change` | – | Yes | Spans were folded or unfolded; detail `{ collapsed: string[] }`. Cancelable: preventDefault() keeps the folds (controlled use) |
 | `tc-open-change` | – | Yes | A span's details opened or closed; detail `{ openId: string \| null, span?: TraceSpan }`. Cancelable |
+| `tc-sort-change` | – | Yes | Order by changed between the timeline and the cost list; detail `{ sort: TraceSort }`. Cancelable: preventDefault() keeps `sort` (controlled use) |
 
 #### Component tokens
 
@@ -237,9 +253,9 @@ export class TraceWaterfallExample {
 | `--tc-trace-waterfall-indent` | `14px` | standard, clean |
 | `--tc-trace-waterfall-range` | `10000` | standard, clean |
 
-#### Design tokens it reads (102)
+#### Design tokens it reads (107)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-avatar-radius-agent`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xl`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-trace-waterfall-at`, `--tc-trace-waterfall-span-bg`, `--tc-trace-waterfall-span-edge`, `--tc-trace-waterfall-span-ink`, `--tc-trace-waterfall-span-mark`, `--tc-tracking-normal`, `--tc-tracking-snug`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-avatar-radius-agent`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-neutral`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xl`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-trace-waterfall-at`, `--tc-trace-waterfall-span-bg`, `--tc-trace-waterfall-span-edge`, `--tc-trace-waterfall-span-ink`, `--tc-trace-waterfall-span-mark`, `--tc-tracking-normal`, `--tc-tracking-snug`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -262,8 +278,9 @@ export class TraceWaterfallExample {
 | `root` | `el.root = …;` | `<… root={…} />` | `<tc-trace-waterfall :root="…">` | `<tc-trace-waterfall [root]="…">` | `<tc-trace-waterfall {root}>` |
 | `collapsed` | `el.collapsed = …;` | `<… collapsed={…} />` | `<tc-trace-waterfall :collapsed="…">` | `<tc-trace-waterfall [collapsed]="…">` | `<tc-trace-waterfall {collapsed}>` |
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-trace-waterfall :formatCost="…">` | `<tc-trace-waterfall [formatCost]="…">` | `<tc-trace-waterfall {formatCost}>` |
+| `criticalSpans` | `el.criticalSpans = …;` | `<… criticalSpans={…} />` | `<tc-trace-waterfall :criticalSpans="…">` | `<tc-trace-waterfall [criticalSpans]="…">` | `<tc-trace-waterfall {criticalSpans}>` |
 
-*Also attributes: `elapsed`, `now`, `started-at`, `open-id`, `mark-slowest`, `min-range`, `heading` – see the API table.*
+*Also attributes: `elapsed`, `now`, `started-at`, `open-id`, `mark-slowest`, `min-range`, `heading`, `critical-path` and 1 more – see the API table.*
 
 ### Events
 
@@ -271,12 +288,13 @@ export class TraceWaterfallExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `ref.current.addEventListener("tc-collapsed-change", …)` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
 | `tc-open-change` | Yes | `el.addEventListener("tc-open-change", (e) => …)` | `ref.current.addEventListener("tc-open-change", …)` | `@tc-open-change="…"` | `(tc-open-change)="…($event)"` | `el.addEventListener("tc-open-change", …)` |
+| `tc-sort-change` | Yes | `el.addEventListener("tc-sort-change", (e) => …)` | `ref.current.addEventListener("tc-sort-change", …)` | `@tc-sort-change="…"` | `(tc-sort-change)="…($event)"` | `el.addEventListener("tc-sort-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `collapsed` itself unless a listener calls `preventDefault()` on `tc-collapsed-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `collapsed` and `sort` itself unless a listener calls `preventDefault()` on `tc-collapsed-change` or `tc-sort-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -403,8 +421,11 @@ No slots: everything it shows comes from its properties.
 | `openId` | `string \| null` | Controlled id of the span whose details are open |
 | `defaultOpenId` | `string \| null` | Id of the span whose details are open on mount when `openId` isn't controlled |
 | `onOpenChange` | `(id: string \| null, span?: TraceSpan) => void` | Called when a span's details open (with the span) or close (null) |
+| `sort` | `TraceSort` | Controlled order: "time" (the timeline) or "cost" (the calls by cost) |
+| `defaultSort` | `TraceSort` | The order on mount when `sort` isn't controlled |
+| `onSortChange` | `(sort: TraceSort) => void` | Called with the order the person picked |
 
-*Renamed or hidden on the wrapper: `root`, `heading`, `collapsed`, `openId`*
+*Renamed or hidden on the wrapper: `root`, `heading`, `collapsed`, `openId`, `sort`*
 
 ## Accessibility
 
@@ -425,6 +446,8 @@ One span is in the tab order at a time; the arrow keys move between spans.
 
 Moving to another span closes the open details, so they never cover the rows being read.
 
+Order by is a radio group with one tab stop: ← / → (or ↑ / ↓) pick Timeline or Cost, Home and End the first or last.
+
 ### Screen readers
 
 The spans are a `tree` named by the heading (“Trace”), each a `treeitem` with its level, position, `aria-expanded`
@@ -433,6 +456,10 @@ then its duration and cost (“Plan the research claude-opus, LLM call, Done, 2.
 many spans it hides (“+5 folded”), and the slowest call says “Slowest”. The run's status in the header is a polite
 live region, so “Done” or “Failed” is read when the run ends. The details are a `dialog` named “Plan the research
 details”, with the stats as a description list and a “Close details” button.
+
+With `critical-path`, a span on the path adds “on the critical path”, and the path in words is plain text above the
+tree. Order by is a `radiogroup` named “Order by”. The cost list is an ordered list named “Calls by cost, most
+expensive first”; each call reads its name, detail and kind, then its cost and its share “of the run's cost”.
 
 ### Every component
 
@@ -478,13 +505,13 @@ details”, with the stats as a description list and a “Close details” butto
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 57.8 KB | 14.9 KB |
+| **This component alone** | 65.6 KB | 16.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
@@ -494,8 +521,8 @@ details”, with the stats as a description list and a “Close details” butto
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **68.8 KB** | **18.3 KB** |
-| With Lit – the first component on a page | 91.4 KB | 25.7 KB |
+| **Added to a page that already has Lit** | **76.6 KB** | **20.2 KB** |
+| With Lit – the first component on a page | 99.2 KB | 27.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -503,9 +530,9 @@ details”, with the stats as a description list and a “Close details” butto
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **1.1 ms** | re-render with the same data |
-| First on the page | 29 ms | default properties; includes adding its CSS to the document |
+| First render | **2.4 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | re-render with the same data |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 8 React commits (clean), 8 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

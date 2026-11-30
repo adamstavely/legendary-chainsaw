@@ -86,6 +86,38 @@
      "readonly": false
     },
     {
+     "name": "criticalPath",
+     "attribute": "critical-path",
+     "type": "boolean",
+     "default": "false",
+     "description": "Highlights the critical path – the chain of spans the run's length waited on – and dims the rest",
+     "readonly": false
+    },
+    {
+     "name": "criticalSpans",
+     "attribute": null,
+     "type": "string[] | undefined",
+     "default": "undefined",
+     "description": "Ids of the spans on the critical path, when the app works it out itself; otherwise it's worked out from the timings",
+     "readonly": false
+    },
+    {
+     "name": "sort",
+     "attribute": "sort",
+     "type": "TraceSort",
+     "default": "\"time\"",
+     "description": "\"time\" shows the timeline; \"cost\" lists the calls by cost, most expensive first. Changed by the user unless tc-sort-change is prevented",
+     "readonly": false
+    },
+    {
+     "name": "criticalSummary",
+     "attribute": null,
+     "type": "string | null",
+     "default": null,
+     "description": "\"Critical path: 4 spans, 12.3s of 14.1s\" – the spans at the bottom of the path, and the time they took; \"Critical path so far: 3 spans\" while the run is live",
+     "readonly": true
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -105,6 +137,12 @@
      "name": "tc-open-change",
      "detail": "",
      "description": "A span's details opened or closed; detail `{ openId: string | null, span?: TraceSpan }`. Cancelable",
+     "cancelable": true
+    },
+    {
+     "name": "tc-sort-change",
+     "detail": "",
+     "description": "Order by changed between the timeline and the cost list; detail `{ sort: TraceSort }`. Cancelable: preventDefault() keeps `sort` (controlled use)",
      "cancelable": true
     }
    ],
@@ -311,6 +349,7 @@
     }
    ],
    "tokens": [
+    "--tc-accent",
     "--tc-accent-subtle",
     "--tc-accent-text",
     "--tc-avatar-radius-agent",
@@ -326,6 +365,9 @@
     "--tc-caption-transform",
     "--tc-card-radius",
     "--tc-card-shadow",
+    "--tc-chart-neutral",
+    "--tc-control-h-sm",
+    "--tc-control-radius-sm",
     "--tc-divider",
     "--tc-duration-base",
     "--tc-duration-fast",
@@ -389,6 +431,7 @@
     "--tc-space-3-5",
     "--tc-space-4",
     "--tc-space-4-5",
+    "--tc-space-5",
     "--tc-status-danger-bg",
     "--tc-status-danger-border",
     "--tc-status-danger-fg",
@@ -469,17 +512,37 @@
      "type": "(id: string | null, span?: TraceSpan) => void",
      "optional": true,
      "description": "Called when a span's details open (with the span) or close (null)"
+    },
+    {
+     "name": "sort",
+     "type": "TraceSort",
+     "optional": true,
+     "description": "Controlled order: \"time\" (the timeline) or \"cost\" (the calls by cost)"
+    },
+    {
+     "name": "defaultSort",
+     "type": "TraceSort",
+     "optional": true,
+     "description": "The order on mount when `sort` isn't controlled"
+    },
+    {
+     "name": "onSortChange",
+     "type": "(sort: TraceSort) => void",
+     "optional": true,
+     "description": "Called with the order the person picked"
     }
    ],
    "hides": [
     "root",
     "heading",
     "collapsed",
-    "openId"
+    "openId",
+    "sort"
    ],
    "events": {
     "tc-collapsed-change": null,
-    "tc-open-change": null
+    "tc-open-change": null,
+    "tc-sort-change": null
    }
   }
  ],
@@ -495,7 +558,8 @@
    "data": [
     "root",
     "collapsed",
-    "formatCost"
+    "formatCost",
+    "criticalSpans"
    ],
    "attributes": [
     {
@@ -525,6 +589,14 @@
     {
      "name": "heading",
      "attribute": "heading"
+    },
+    {
+     "name": "criticalPath",
+     "attribute": "critical-path"
+    },
+    {
+     "name": "sort",
+     "attribute": "sort"
     }
    ],
    "events": [
@@ -535,12 +607,20 @@
     {
      "name": "tc-open-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-sort-change",
+     "cancelable": true
     }
    ],
    "controlled": [
     {
      "property": "collapsed",
      "event": "tc-collapsed-change"
+    },
+    {
+     "property": "sort",
+     "event": "tc-sort-change"
     }
    ],
    "form": null,
@@ -826,7 +906,7 @@
   "windowed": true
  },
  "size": {
-  "min": 70441,
-  "gzip": 18718
+  "min": 78442,
+  "gzip": 20614
  }
 }

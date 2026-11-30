@@ -43,6 +43,13 @@
         "tree"
       ],
       "description": "\"tree\" draws cards top-down, \"list\" an indented outline; \"auto\" is the tree, the outline when narrow"
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/OrgChartEscalation"
+      },
+      "description": "Escalation paths: dashed arrows from one card to another, apart from the reporting lines, with a legend and a list in words"
     }
   },
   "additionalProperties": false,
@@ -76,6 +83,14 @@
         },
         "status": {
           "$ref": "#/definitions/OrgChartPersonStatus"
+        },
+        "kind": {
+          "$ref": "#/definitions/OrgChartNodeKind",
+          "description": "\"agent\" draws an agent: a rounded-square agent mark (or `avatar`), an \"Agent\" tag and its owner. \"person\" by default"
+        },
+        "owner": {
+          "type": "string",
+          "description": "Who answers for an agent – the id of someone in the chart, or a name"
         }
       },
       "required": [
@@ -91,6 +106,37 @@
         "away",
         "vacant"
       ]
+    },
+    "OrgChartNodeKind": {
+      "type": "string",
+      "enum": [
+        "agent",
+        "person"
+      ],
+      "description": "A person, or an agent that works in the organisation"
+    },
+    "OrgChartEscalation": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "The id of who escalates"
+        },
+        "to": {
+          "type": "string",
+          "description": "The id of who it goes to"
+        },
+        "reason": {
+          "type": "string",
+          "description": "When, in a few words: \"Claims over $10,000\""
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "description": "Where a case goes when it's beyond someone: drawn as a dashed arrow from one card to another"
     }
   }
 }

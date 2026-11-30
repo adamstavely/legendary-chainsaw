@@ -114,10 +114,33 @@
         },
         "warning": {
           "type": "string"
+        },
+        "runLog": {
+          "type": "string"
+        },
+        "logCount": {
+          "type": "string"
+        },
+        "logCountOne": {
+          "type": "string"
+        },
+        "handoffMark": {
+          "type": "string"
         }
       },
       "additionalProperties": false,
       "description": "Rename any of the words"
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AgentHandoffLogEntry"
+      },
+      "description": "The run log: who did what and when, shown under the handoffs as a list that opens and closes, oldest first, with handoffs marked. Nothing is shown without it"
+    },
+    "logExpanded": {
+      "type": "boolean",
+      "description": "Whether the run log is open. Changed by the user unless a tc-log-expanded-change listener calls preventDefault()"
     }
   },
   "additionalProperties": false,
@@ -258,6 +281,49 @@
         "title"
       ],
       "additionalProperties": false
+    },
+    "AgentHandoffLogEntry": {
+      "type": "object",
+      "properties": {
+        "who": {
+          "type": "string",
+          "description": "Who did it – an agent's name, a person or a tool"
+        },
+        "what": {
+          "type": "string",
+          "description": "What happened, in a few words: \"Passed 41 papers to Reader\""
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "When – epoch ms, a Date or an ISO string"
+        },
+        "detail": {
+          "type": "string",
+          "description": "More about it, in a line"
+        },
+        "handoff": {
+          "type": "boolean",
+          "description": "This line is a handoff – it's marked in the log"
+        }
+      },
+      "required": [
+        "who",
+        "what",
+        "at"
+      ],
+      "additionalProperties": false,
+      "description": "One line of the run log"
     }
   }
 }

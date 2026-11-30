@@ -78,6 +78,30 @@
      "readonly": false
     },
     {
+     "name": "sections",
+     "attribute": null,
+     "type": "ThinkingSection[]",
+     "default": "[]",
+     "description": "A deep research run's report outline: each section with its state and how many of the sources found so far\nfeed it. Picking a section marks its sources; pointing at or focusing a source marks the sections it feeds",
+     "readonly": false
+    },
+    {
+     "name": "sectionsLabel",
+     "attribute": "sections-label",
+     "type": "string",
+     "default": "\"Report outline\"",
+     "description": "The heading over `sections`",
+     "readonly": false
+    },
+    {
+     "name": "variant",
+     "attribute": "variant",
+     "type": "\"trace\" | \"summary\"",
+     "default": "\"trace\"",
+     "description": "\"trace\" shows every step; \"summary\", once finished, adds a small card – time per step, the models used and the\nsources – and folds the steps away, a click on the header from the full trace",
+     "readonly": false
+    },
+    {
      "name": "tally",
      "attribute": null,
      "type": "string",
@@ -129,8 +153,12 @@
    ],
    "tokens": [
     "--tc-accent",
+    "--tc-accent-subtle",
+    "--tc-accent-text",
     "--tc-border-default",
+    "--tc-border-selected",
     "--tc-border-strong",
+    "--tc-control-h-sm",
     "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-moderate",
@@ -153,9 +181,11 @@
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
+    "--tc-hairline",
     "--tc-icon-muted",
     "--tc-line-height-normal",
     "--tc-line-height-tight",
+    "--tc-radius-full",
     "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-sm",
@@ -170,9 +200,11 @@
     "--tc-space-3",
     "--tc-space-3-5",
     "--tc-space-4",
+    "--tc-status-success-fg",
     "--tc-surface-raised",
     "--tc-text-disabled",
     "--tc-text-muted",
+    "--tc-text-on-accent",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-tooltip-bg",
@@ -248,7 +280,8 @@
    "module": "@adamstavely/trenchcoat/thinking-state",
    "data": [
     "steps",
-    "done"
+    "done",
+    "sections"
    ],
    "attributes": [
     {
@@ -278,6 +311,14 @@
     {
      "name": "startedAt",
      "attribute": "started-at"
+    },
+    {
+     "name": "sectionsLabel",
+     "attribute": "sections-label"
+    },
+    {
+     "name": "variant",
+     "attribute": "variant"
     }
    ],
    "events": [
@@ -512,7 +553,7 @@
    "setTimeout"
   ],
   "frames": [],
-  "animations": 0,
+  "animations": 1,
   "observers": [
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
@@ -542,7 +583,7 @@
   "windowed": false
  },
  "size": {
-  "min": 43315,
-  "gzip": 11168
+  "min": 53050,
+  "gzip": 13330
  }
 }

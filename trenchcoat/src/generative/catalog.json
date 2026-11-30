@@ -145,7 +145,8 @@
     "description": "A task passed along a chain of agents, with what carried over and what got lost at each handoff.",
     "events": [
       "tc-selected-change",
-      "tc-item-selected-change"
+      "tc-item-selected-change",
+      "tc-log-expanded-change"
     ]
   },
   {
@@ -763,7 +764,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-categories-change"
     ]
   },
   {
@@ -1408,7 +1410,8 @@
     "name": "DiffViewer",
     "description": "The changes to a set of files: a row per file with its status and line counts, opening to a line diff.",
     "events": [
-      "tc-expanded-change"
+      "tc-expanded-change",
+      "tc-step-change"
     ]
   },
   {
@@ -2520,7 +2523,8 @@
     "description": "Model routing as a route: rules in order, then the fallback chain, with each target's health, breaker and region,",
     "events": [
       "tc-value-change",
-      "tc-route-test"
+      "tc-route-test",
+      "tc-view-change"
     ]
   },
   {
@@ -3677,7 +3681,8 @@
     "name": "SegmentedControl",
     "description": "Switch between two to six options, with a sliding indicator.",
     "events": [
-      "tc-value-change"
+      "tc-value-change",
+      "tc-values-change"
     ]
   },
   {
@@ -3799,6 +3804,12 @@
     "events": [
       "tc-open-change"
     ]
+  },
+  {
+    "tag": "tc-shimmer-fade",
+    "name": "ShimmerFade",
+    "description": "Wraps content that loads: skeleton lines take its place only once loading has taken longer than `delay`, stay at",
+    "events": []
   },
   {
     "tag": "tc-side-nav",
@@ -4306,7 +4317,8 @@
     "description": "An agent run as a tree of spans next to a timeline: durations, costs, folding and a details window per span.",
     "events": [
       "tc-collapsed-change",
-      "tc-open-change"
+      "tc-open-change",
+      "tc-sort-change"
     ]
   },
   {

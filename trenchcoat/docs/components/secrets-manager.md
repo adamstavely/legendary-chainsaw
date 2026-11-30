@@ -9,7 +9,7 @@
 The secrets agents run on, write-only – missing ones first with the agents that need them, expired and expiring next, Set value or Replace in a password field that's handed to the page and forgotten, Delete that names what will stop working, and new secrets by UPPER_SNAKE name
 
 - **Element:** `<tc-secrets-manager>`
-- **Size:** 12.1 KB gzip · 45.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -436,7 +436,7 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -453,8 +453,8 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [secret-field](secret-field.md) · Element it renders | 1.4 KB | – |
-| **Added to a page that already has Lit** | **45.4 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 67.6 KB | 19.4 KB |
+| **Added to a page that already has Lit** | **45.5 KB** | **12.2 KB** |
+| With Lit – the first component on a page | 67.7 KB | 19.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -462,13 +462,13 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of secrets replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | secrets: first render, 1,441 nodes; update 3.5 ms |
-| 1,000 items | 98 ms | secrets: first render, 14,221 nodes; update 26 ms |
+| First render | **2.5 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of secrets replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 19 ms | secrets: first render, 1,441 nodes; update 4.9 ms |
+| 1,000 items | 86 ms | secrets: first render, 14,221 nodes; update 27 ms |
 
-1,000 items of secrets: 98 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of secrets: 86 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

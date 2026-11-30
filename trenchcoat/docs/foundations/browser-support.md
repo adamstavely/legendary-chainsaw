@@ -27,7 +27,7 @@ features that set those versions, and the features it uses only where they exist
 | :is() and :where() | 88 | 78 | 14 | 14 | 515 | Needed |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | 514 | Needed |
 | Container size queries | 105 | 110 | 16 | 16 | 393 | Needed |
-| inset | 87 | 66 | 14.1 | 14.1 | 228 | Needed |
+| inset | 87 | 66 | 14.1 | 14.1 | 229 | Needed |
 | ResizeObserver | 64 | 69 | 13.1 | 13.4 | 209 | Needed |
 | inert | 102 | 112 | 15.5 | 15.5 | 183 | Needed |
 | IntersectionObserver | 51 | 55 | 12.1 | 12.2 | 160 | Needed |

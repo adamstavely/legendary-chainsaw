@@ -83,8 +83,8 @@ elsewhere (“Loading the log…”) when the wait matters.
   import "@adamstavely/trenchcoat/shimmer-loader";
 
   document.querySelector("#status").duration = 2;
-  // Loaded: the lines (if they showed) cross-fade to the list
-  fetchEntries().then(() => (document.querySelector("#log").loading = false));
+  // When the entries arrive, the lines (if they showed) cross-fade to the list
+  setTimeout(() => (document.querySelector("#log").loading = false), 1200);
 </script>
 ```
 

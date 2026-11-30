@@ -9,7 +9,7 @@
 “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 
 - **Element:** `<tc-trigger-builder>`
-- **Size:** 42.4 KB gzip · 179.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 43.0 KB gzip · 182.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -535,7 +535,7 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -554,10 +554,10 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [date-range-picker](date-range-picker.md) · Element it renders | 55.3 KB | – |
 | [combobox](combobox.md) · Element it renders | 41.5 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 29.8 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **179.7 KB** | **42.4 KB** |
-| With Lit – the first component on a page | 202.3 KB | 49.8 KB |
+| **Added to a page that already has Lit** | **182.2 KB** | **43.2 KB** |
+| With Lit – the first component on a page | 204.8 KB | 50.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -565,11 +565,11 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of events replaced |
-| First on the page | 34 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | events: first render, 143 nodes; update 0.2 ms |
-| 1,000 items | 2.1 ms | events: first render, 143 nodes; update 0.2 ms |
+| First render | **3.4 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of events replaced |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.3 ms | events: first render, 143 nodes; update 0.5 ms |
+| 1,000 items | 3.3 ms | events: first render, 143 nodes; update 0.5 ms |
 
 What it renders doesn't grow with events (tested to 1,000 items).
 

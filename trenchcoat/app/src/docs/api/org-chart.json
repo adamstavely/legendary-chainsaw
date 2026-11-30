@@ -62,6 +62,14 @@
      "readonly": false
     },
     {
+     "name": "escalations",
+     "attribute": null,
+     "type": "OrgChartEscalation[]",
+     "default": "[]",
+     "description": "Escalation paths: dashed arrows from one card to another, apart from the reporting lines, with a legend and a list in words",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -121,10 +129,18 @@
      "looks": [
       "clean"
      ]
+    },
+    {
+     "name": "--tc-org-escalation",
+     "value": "var(--tc-status-warning-solid)",
+     "looks": [
+      "both"
+     ]
     }
    ],
    "tokens": [
     "--tc-action-ghost-bg-hover",
+    "--tc-avatar-radius-agent",
     "--tc-border-default",
     "--tc-border-selected",
     "--tc-border-strong",
@@ -183,6 +199,8 @@
     "--tc-space-5",
     "--tc-space-6",
     "--tc-space-8",
+    "--tc-status-info-bg",
+    "--tc-status-info-fg",
     "--tc-status-warning-solid",
     "--tc-surface-on-tray",
     "--tc-surface-raised",
@@ -300,7 +318,8 @@
    "module": "@adamstavely/trenchcoat/org-chart",
    "data": [
     "people",
-    "expanded"
+    "expanded",
+    "escalations"
    ],
    "attributes": [
     {
@@ -452,6 +471,22 @@
     ]
    },
    {
+    "id": "inset",
+    "name": "inset",
+    "bcd": "css.properties.inset",
+    "versions": {
+     "chrome": "87",
+     "edge": "87",
+     "firefox": "66",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "itself"
+    ]
+   },
+   {
     "id": "is-where",
     "name": ":is() and :where()",
     "bcd": "css.selectors.where",
@@ -561,7 +596,9 @@
  },
  "runtime": {
   "timers": [],
-  "frames": [],
+  "frames": [
+   "requestAnimationFrame, cancelled"
+  ],
   "animations": 0,
   "observers": [
    "ResizeObserver",
@@ -581,7 +618,7 @@
   "windowed": false
  },
  "size": {
-  "min": 40187,
-  "gzip": 11698
+  "min": 46897,
+  "gzip": 13412
  }
 }

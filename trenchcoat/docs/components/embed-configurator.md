@@ -9,7 +9,7 @@
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 
 - **Element:** `<tc-embed-configurator>`
-- **Size:** 51.0 KB gzip · 200.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 51.7 KB gzip · 202.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -507,7 +507,7 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -526,12 +526,12 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [inline-diff](inline-diff.md) · Element it renders | 42.3 KB | – |
 | [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 29.8 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
 | [color-picker](color-picker.md) · Element it renders | 26.3 KB | – |
 | [embed-widget](embed-widget.md) · Element it renders | 18.9 KB | – |
 | [tag-input](tag-input.md) · Element it renders | 17.1 KB | – |
-| **Added to a page that already has Lit** | **200.1 KB** | **51.0 KB** |
-| With Lit – the first component on a page | 222.5 KB | 58.5 KB |
+| **Added to a page that already has Lit** | **202.6 KB** | **51.9 KB** |
+| With Lit – the first component on a page | 224.9 KB | 59.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -539,11 +539,11 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 274 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of swatches replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.8 ms | swatches: first render, 274 nodes; update 0.2 ms |
-| 1,000 items | 2.6 ms | swatches: first render, 274 nodes; update 0.4 ms |
+| First render | **4.1 ms** | the gallery demo's data, 274 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of swatches replaced |
+| First on the page | 35 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.7 ms | swatches: first render, 274 nodes; update 0.4 ms |
+| 1,000 items | 4.7 ms | swatches: first render, 274 nodes; update 0.2 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

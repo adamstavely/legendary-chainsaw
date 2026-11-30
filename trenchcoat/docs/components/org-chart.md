@@ -9,7 +9,7 @@
 Who reports to whom – people's cards joined by reporting lines, branches that fold, search that opens the way to matches, a picked person's manager and reports, pan and zoom, and an outline when narrow
 
 - **Element:** `<tc-org-chart>`
-- **Size:** 11.4 KB gzip · 39.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 45.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -36,6 +36,11 @@ the next one. Pick a person and a strip under the chart shows their manager, the
 that moves there. The drawing scrolls inside the card – drag empty space to pan, and zoom with − / + / Fit. In a
 narrow container, or with `layout="list"`, it becomes an indented outline.
 
+Agents can sit in the same tree as the people they work beside: `kind: "agent"` draws a rounded-square agent mark
+instead of a picture, an "Agent" tag and who owns it (`owner`). `escalations` draw where a case goes when it's beyond
+someone – a dashed arrow from one card to another, apart from the reporting lines – with a legend under the chart and
+the paths in words.
+
 ### When to use
 
 - Showing a team, a department or a whole organisation's reporting lines.
@@ -57,12 +62,16 @@ narrow container, or with `layout="list"`, it becomes an indented outline.
 4. **Reports** `.ui-org__fold` – how many report to them; folds or opens the branch
 5. **Lines** `.ui-org__group` – from a manager to a bar over their reports
 6. **Strip** `.ui-org__strip` – the picked person's manager, them, and their reports
+7. **Agent** `.ui-org__card[data-agent]` – the agent mark, `.ui-org__kind` ("Agent") and `.ui-org__owner`
+8. **Escalations** `.ui-org__wire` – dashed arrows between cards; `.ui-org__legend` tells them from reporting lines, and
 
 ## Looks
 
 Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
 People's cards are raised; a vacant role is a dashed outline with a plus where the picture would be; the picked person
-is tinted; search matches get an amber ring. A page can set `--tc-org-card-w` (196px), `--tc-org-gap` (the space a
+is tinted; search matches get an amber ring. An agent's mark is a rounded square (people are circles) with a blue
+"Agent" tag. Escalation arrows are dashed, in `--tc-org-escalation` (the warning colour), and are drawn only while both
+ends show – in the outline, the paths are listed in words instead. A page can set `--tc-org-card-w` (196px), `--tc-org-gap` (the space a
 reporting line crosses), `--tc-org-line` (its colour) and `--tc-org-view-h` (how tall the drawing grows before it
 scrolls).
 
@@ -171,6 +180,7 @@ export class OrgChartExample {
 | `selected` | `selected` | `string \| null` | `null` | The person picked. Changed by the user unless tc-selected-change is prevented |
 | `filter` | `filter` | `string` | `""` | What the search box holds. Changed by the user unless tc-filter-change is prevented |
 | `layout` | `layout` | `OrgChartLayout` | `"auto"` | "tree" draws cards top-down, "list" an indented outline; "auto" is the tree, the outline when narrow |
+| `escalations` | – | `OrgChartEscalation[]` | `[]` | Escalation paths: dashed arrows from one card to another, apart from the reporting lines, with a legend and a list in words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
 
 #### Events
@@ -191,10 +201,11 @@ export class OrgChartExample {
 | `--tc-org-gap` | `var(--tc-space-6)` | clean |
 | `--tc-org-line` | `var(--tc-border-strong)` | clean |
 | `--tc-org-view-h` | `460px` | clean |
+| `--tc-org-escalation` | `var(--tc-status-warning-solid)` | both |
 
-#### Design tokens it reads (82)
+#### Design tokens it reads (85)
 
-`--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-space-8`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-avatar-radius-agent`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-space-8`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -216,6 +227,7 @@ export class OrgChartExample {
 | --- | --- | --- | --- | --- | --- |
 | `people` | `el.people = …;` | `<… people={…} />` | `<tc-org-chart :people="…">` | `<tc-org-chart [people]="…">` | `<tc-org-chart {people}>` |
 | `expanded` | `el.expanded = …;` | `<… expanded={…} />` | `<tc-org-chart :expanded="…">` | `<tc-org-chart [expanded]="…">` | `<tc-org-chart {expanded}>` |
+| `escalations` | `el.escalations = …;` | `<… escalations={…} />` | `<tc-org-chart :escalations="…">` | `<tc-org-chart [escalations]="…">` | `<tc-org-chart {escalations}>` |
 
 *Also attributes: `heading`, `description`, `selected`, `filter`, `layout` – see the API table.*
 
@@ -383,11 +395,14 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 ### Screen readers
 
 - The chart is a `tree` named by the heading. Each person is a `treeitem` with their level, place among siblings,
-  open or folded state and whether they're picked. Each is named by name and title, plus "vacant" or "away".
+  open or folded state and whether they're picked. Each is named by name and title, plus "vacant", "agent" or "away",
+  and an agent's owner.
 - One person is in the tab order at a time; the reports buttons are for the pointer, as → and ← do the same.
 - The search's count is the field's description. Opening, folding, picking, matches and zoom are announced in a
   polite status line.
 - The strip is a group named after the picked person, and its people are buttons.
+- Escalations are a list named "Escalation paths" – "Grant intake escalates to Noah Fischer: Budgets over €250,000".
+  The arrows and the legend are hidden from screen readers.
 
 ### Every component
 
@@ -415,6 +430,7 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| inset | 87 | 66 | 14.1 | 14.1 | itself | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 
@@ -431,13 +447,13 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.3 KB | 9.1 KB |
+| **This component alone** | 37.9 KB | 10.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -448,8 +464,8 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.2 KB** | **11.4 KB** |
-| With Lit – the first component on a page | 59.9 KB | 18.1 KB |
+| **Added to a page that already has Lit** | **45.8 KB** | **13.1 KB** |
+| With Lit – the first component on a page | 66.5 KB | 19.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -457,20 +473,20 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of people replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | people: first render, 267 nodes; update 0.7 ms |
-| 1,000 items | 17 ms | people: first render, 1,451 nodes; update 2.2 ms |
+| First render | **4.6 ms** | the gallery demo's data, 272 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of people replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.4 ms | people: first render, 691 nodes; update 0.8 ms |
+| 1,000 items | 43 ms | people: first render, 6,084 nodes; update 4.0 ms |
 
-1,000 items of people: 17 ms, 1,451 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of people: 43 ms, 6,084 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- No animation-frame loop.
+- Animation frames: `requestAnimationFrame, cancelled`.
 - No timers.
 - Stops or pauses under reduced motion.
 - Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController).
@@ -483,6 +499,9 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 - List people in the order their manager would; reports are drawn in that order.
 - Keep titles short ("Head of Data", not "Head of the Data and Analytics Function").
 - Name vacant roles for the role ("Postdoctoral fellow"), with `status: "vacant"`.
+- Name an agent for its job ("Grant intake"), give it a `title` for what it does and an `owner` – the person who
+  answers for it.
+- Give each escalation a short `reason`: when it happens ("Budgets over €250,000").
 
 ## Do and don't
 
@@ -491,6 +510,7 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 - Open the branches people came for with `expanded`, and pick the person with `selected`, when you link to the chart
   from someone's profile.
 - Let the outline take over on phones – it reads better than a pinched tree.
+- Open the branches at both ends of an escalation, so its arrow shows.
 
 ### Don't
 

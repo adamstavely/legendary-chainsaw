@@ -54,6 +54,24 @@ export class ThinkingState {
   @Input() set startedAt(v: TcThinkingState["startedAt"] | `${number}`) {
     this.#el.startedAt = typeof v === "string" ? Number(v) : v;
   }
+  /**
+   * A deep research run's report outline: each section with its state and how many of the sources found so far
+   * feed it. Picking a section marks its sources; pointing at or focusing a source marks the sections it feeds
+   */
+  @Input() set sections(v: TcThinkingState["sections"]) {
+    this.#el.sections = v;
+  }
+  /** The heading over `sections` */
+  @Input() set sectionsLabel(v: TcThinkingState["sectionsLabel"]) {
+    this.#el.sectionsLabel = v;
+  }
+  /**
+   * "trace" shows every step; "summary", once finished, adds a small card – time per step, the models used and the
+   * sources – and folds the steps away, a click on the header from the full trace
+   */
+  @Input() set variant(v: TcThinkingState["variant"]) {
+    this.#el.variant = v;
+  }
   /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
   @Input() set look(v: TcThinkingState["look"]) {
     this.#el.look = v;

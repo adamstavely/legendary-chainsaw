@@ -9,7 +9,7 @@
 When a person decides – the conditions that pause a run, who reviews, what they see, and what they're allowed to do
 
 - **Element:** `<tc-gate-config>`
-- **Size:** 16.0 KB gzip · 64.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.6 KB gzip · 66.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -506,13 +506,13 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.9 KB | 8.0 KB |
+| **This component alone** | 25.9 KB | 8.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -520,9 +520,9 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 29.8 KB | – |
-| **Added to a page that already has Lit** | **64.2 KB** | **16.0 KB** |
-| With Lit – the first component on a page | 86.4 KB | 23.3 KB |
+| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
+| **Added to a page that already has Lit** | **66.6 KB** | **16.6 KB** |
+| With Lit – the first component on a page | 88.9 KB | 24.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,13 +530,13 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.6 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
+| First render | **4.9 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of conditions replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | conditions: first render, 702 nodes; update 0.8 ms |
-| 1,000 items | 43 ms | conditions: first render, 6,102 nodes; update 7.1 ms |
+| First on the page | 30 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | conditions: first render, 702 nodes; update 0.9 ms |
+| 1,000 items | 45 ms | conditions: first render, 6,102 nodes; update 3.4 ms |
 
-1,000 items of conditions: 43 ms, 6,102 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of conditions: 45 ms, 6,102 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
