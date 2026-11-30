@@ -232,7 +232,18 @@ async function exportPng() {
   };
   img.onerror = fail; img.src = url;
 }
-async function importFile(event:Event) { const file=(event.target as HTMLInputElement).files?.[0]; if(!file)return;try{if(file.size>1_000_000)throw Error();const text=await file.text();const data=migrateComposition(/\.svg$/i.test(file.name)||file.type==='image/svg+xml'||/^\s*</.test(text)?compositionFromSvg(text):JSON.parse(text));if(!validComposition(data,icons))throw Error();remember();restore(JSON.stringify(data));notify('Composition opened');}catch{notify('Could not open this composition file');}(event.target as HTMLInputElement).value=''; }
+async function importFile(event:Event) {
+  const input=event.target as HTMLInputElement, file=input.files?.[0]; input.value=''; if(!file)return;
+  if(file.size>1_000_000){notify('This file is over 1 MB. Open a .json or .svg exported from Icon Composer.');return;}
+  try{
+    const text=await file.text(), svg=/\.svg$/i.test(file.name)||file.type==='image/svg+xml'||/^\s*</.test(text);
+    const raw=svg?compositionFromSvg(text):JSON.parse(text);
+    if(svg&&raw===undefined){notify('Only SVGs exported from Icon Composer can be reopened for editing.');return;}
+    const data=migrateComposition(raw);
+    if(!validComposition(data,icons))throw Error();
+    remember();restore(JSON.stringify(data));notify('Composition opened');
+  }catch{notify('This isn’t a valid Icon Composer file. It may be damaged or from another app.');}
+}
 let dragging: {x:number;y:number;startX:number;startY:number;element:SVGSVGElement;pointIndex?:number;control?:boolean|'c1'|'c2'}|undefined;
 function canvasPosition(e:{clientX:number;clientY:number}, svg:SVGSVGElement, local=false, free=false) {
   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
