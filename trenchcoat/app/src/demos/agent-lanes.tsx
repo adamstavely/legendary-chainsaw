@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type * as UI from "../../../src/elements/react";
-import type { LaneTask } from "../../../src/elements/react";
+import type { LaneAgent, LaneTask } from "../../../src/elements/react";
 
 /* A fast clock (1 real second = 20 demo seconds) drives the lanes, so you can watch tasks grow into "now",
-   finish, hand off to the next agent and stop for an approval. The script loops every ~2.5 real minutes. */
+   finish, hand off to the next agent and stop for an approval. A person edits the release notes and CI – a tool –
+   runs the builds, each in a lane of its own. The script loops every ~2.5 real minutes. */
 
 const MIN = 60_000;
 const SPEED = 20;
@@ -18,10 +19,12 @@ const LIN = <Dot color="#5e6ad2" />;
 const SLK = <Dot color="#e01e5a" />;
 const FIG = <Dot color="#a259ff" />;
 
-const agents = [
+const agents: LaneAgent[] = [
   { id: "plan", name: "Planner", model: "Opus 5.5" },
   { id: "code", name: "Coder", model: "Sonnet 5" },
   { id: "rev", name: "Reviewer", model: "Sonnet 5" },
+  { id: "dana", name: "Dana Ortiz", kind: "person", model: "Maintainer" },
+  { id: "ci", name: "CI", kind: "tool", model: "Build runner" },
   { id: "ops", name: "Release", model: "Haiku 5" },
 ];
 
@@ -38,13 +41,14 @@ function world(t0: number, m: number, decisions: Record<string, { d: "approved" 
     { id: "p0", agentId: "plan", title: "Triage new issues", status: "done", start: at(-26), end: at(-19), tools: [LIN], summary: ["Labelled 14 issues", "Closed 3 duplicates"], handoffTo: "c0" },
     { id: "c0", agentId: "code", title: "Fix date picker overflow", status: "done", start: at(-18), end: at(-8), tools: [GH], summary: ["Patched popover.tsx", "Added a test"], handoffTo: "r0" },
     { id: "r0", agentId: "rev", title: "Review PR #412", status: "done", start: at(-7), end: at(-3), tools: [GH], summary: ["2 nits, approved"] },
-    { id: "o0", agentId: "ops", title: "Nightly build", status: "failed", start: at(-22), end: at(-14), summary: ["Flaky e2e: checkout.spec", "Retry scheduled"] },
+    { id: "o0", agentId: "ci", title: "Nightly build", status: "failed", start: at(-22), end: at(-14), summary: ["Flaky e2e: checkout.spec", "Retry scheduled"] },
     // The live script
     span("p1", -4, 6, { agentId: "plan", title: "Plan dark-mode tokens", tools: [LIN, FIG], summary: ["Read 6 Figma frames", "Wrote 4 sub-tasks"], handoffTo: "c1" }),
     span("c1", 7, 22, { agentId: "code", title: "Implement theme tokens", tools: [GH, FIG], summary: ["Added 48 tokens", "Migrated 12 components"], handoffTo: "r1" }),
     span("r1", 23, 30, { agentId: "rev", title: "Review PR #418", tools: [GH], summary: ["Checked contrast ratios", "1 change requested"] }),
-    span("o1", 2, 9, { agentId: "ops", title: "Re-run nightly build", tools: [GH], summary: ["All 312 tests green"] }),
-    span("p2", 12, 21, { agentId: "plan", title: "Draft release notes", tools: [LIN], summary: ["Collected 9 changes"], handoffTo: "o2" }),
+    span("o1", 2, 9, { agentId: "ci", title: "Re-run nightly build", tools: [GH], summary: ["All 312 tests green"] }),
+    span("p2", 12, 21, { agentId: "plan", title: "Draft release notes", tools: [LIN], summary: ["Collected 9 changes"], handoffTo: "m1" }),
+    span("m1", 22, 29, { agentId: "dana", title: "Edit release notes", summary: ["Reworded 3 entries", "Added the upgrade note"], handoffTo: "o2" }),
   ];
   // The release step waits for you until you decide
   if (m >= 31) {

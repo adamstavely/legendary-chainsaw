@@ -1,9 +1,9 @@
 import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTraceWaterfall, type TraceCollapsedChange, type TraceOpenChange, type TraceSpan as TraceSpanData } from "../trace-waterfall";
+import { TcTraceWaterfall, type TraceCollapsedChange, type TraceOpenChange, type TraceSort, type TraceSortChange, type TraceSpan as TraceSpanData } from "../trace-waterfall";
 import { h, isNode, useStaged } from "./internal";
 
-export type { TraceSpanKind, TraceSpanStatus } from "../trace-waterfall";
+export type { TraceSort, TraceSpanKind, TraceSpanStatus } from "../trace-waterfall";
 /** React nodes in place of elements: a span's icon */
 export type TraceSpan = Omit<TraceSpanData, "icon" | "children"> & { icon?: React.ReactNode; children?: TraceSpan[] };
 
@@ -14,10 +14,11 @@ const RawTraceWaterfall = createComponent({
   events: {
     onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<TraceCollapsedChange>>,
     onTcOpenChange: "tc-open-change" as EventName<CustomEvent<TraceOpenChange>>,
+    onTcSortChange: "tc-sort-change" as EventName<CustomEvent<TraceSortChange>>,
   },
 });
 type RawTraceWaterfallProps = React.ComponentProps<typeof RawTraceWaterfall>;
-export type TraceWaterfallProps = Omit<RawTraceWaterfallProps, "root" | "heading" | "collapsed" | "openId" | "onTcCollapsedChange" | "onTcOpenChange"> & {
+export type TraceWaterfallProps = Omit<RawTraceWaterfallProps, "root" | "heading" | "collapsed" | "openId" | "sort" | "onTcCollapsedChange" | "onTcOpenChange" | "onTcSortChange"> & {
   /** The run: its root span, with the others as children */
   root: TraceSpan;
   /** The heading, and the tree's name */
@@ -34,6 +35,12 @@ export type TraceWaterfallProps = Omit<RawTraceWaterfallProps, "root" | "heading
   defaultOpenId?: string | null;
   /** Called when a span's details open (with the span) or close (null) */
   onOpenChange?: (id: string | null, span?: TraceSpan) => void;
+  /** Controlled order: "time" (the timeline) or "cost" (the calls by cost) */
+  sort?: TraceSort;
+  /** The order on mount when `sort` isn't controlled */
+  defaultSort?: TraceSort;
+  /** Called with the order the person picked */
+  onSortChange?: (sort: TraceSort) => void;
 };
 
 /**
@@ -54,13 +61,14 @@ function useValue<T>(value: T | undefined, defaultValue: T, onChange: ((next: T)
 const walk = (s: TraceSpan): TraceSpan[] => [s, ...(s.children ?? []).flatMap(walk)];
 const NONE: string[] = [];
 
-export function TraceWaterfall({ root, title = "Trace", collapsed, defaultCollapsed = NONE, onCollapsedChange, openId, defaultOpenId = null, onOpenChange, ...props }: TraceWaterfallProps) {
+export function TraceWaterfall({ root, title = "Trace", collapsed, defaultCollapsed = NONE, onCollapsedChange, openId, defaultOpenId = null, onOpenChange, sort, defaultSort = "time", onSortChange, ...props }: TraceWaterfallProps) {
   const { stage, els } = useStaged(walk(root).filter((s) => isNode(s.icon)).map((s) => [s.id, s.icon]));
   const data = React.useMemo(() => {
     const map = (s: TraceSpan): TraceSpanData => ({ ...s, icon: isNode(s.icon) ? els[s.id] : (s.icon as Element | undefined), children: s.children?.map(map) });
     return map(root);
   }, [root, els]);
   const c = useValue(collapsed, defaultCollapsed, onCollapsedChange);
+  const so = useValue<TraceSort>(sort, defaultSort, onSortChange);
   const o = useValue<string | null>(openId, defaultOpenId, onOpenChange && ((id) => onOpenChange(id, id ? walk(root).find((s) => s.id === id) : undefined)));
   return h(React.Fragment, null, stage, h(RawTraceWaterfall, {
     ...props,
@@ -68,6 +76,8 @@ export function TraceWaterfall({ root, title = "Trace", collapsed, defaultCollap
     heading: title,
     collapsed: c.value,
     openId: o.value,
+    sort: so.value,
+    onTcSortChange: (e: CustomEvent<TraceSortChange>) => so.handler(e.detail.sort, e),
     onTcCollapsedChange: (e: CustomEvent<TraceCollapsedChange>) => c.handler(e.detail.collapsed, e),
     onTcOpenChange: (e: CustomEvent<TraceOpenChange>) => o.handler(e.detail.openId, e),
   }));

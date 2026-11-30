@@ -1,6 +1,7 @@
 import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
+import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
@@ -10,6 +11,8 @@ import "./code-block";
  * <tc-diff-viewer> – the changes to a set of files: totals at the top, then a row per file with its status and lines
  * added and removed, which opens to a line diff (tc-code-block's, with long unchanged runs folded). Only open files draw
  * a diff, so a large change stays quick. The rows are an accordion: ↑ ↓ Home End move, Enter or Space opens.
+ * `steps` walks a run of edits one at a time instead: a scrubber with previous, next and play over the edits in order,
+ * each showing its own files' diff and who made it when (← → move, the slider follows; `step` is controllable).
  * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
  *
  *   <tc-diff-viewer .files=${[{ path: "src/a.ts", before: "…", after: "…" }]}></tc-diff-viewer>
@@ -32,8 +35,23 @@ export type DiffFile = {
   /** A file with no text to compare: the row says so, and doesn't open */
   binary?: boolean;
 };
+/** One edit in a run of edits: what it did, who made it and when, and the files it changed */
+export type DiffStep = {
+  /** Identifies it */
+  id: string;
+  /** What it did: "Tightened the aims" */
+  label: string;
+  /** Who made it */
+  author?: string;
+  /** When, shown as given: "May 3 · 10:12" */
+  at?: string;
+  /** The files it changed, as in `files` */
+  files: DiffFile[];
+};
 export type DiffViewerExpandedChange = { expanded: string[]; path: string };
-export type DiffViewerLabels = Record<DiffFileStatus | "binary" | "empty" | "expandAll" | "collapseAll", string>;
+/** The edit shown changed: its place in `steps` and its id */
+export type DiffViewerStepChange = { step: number; id: string };
+export type DiffViewerLabels = Record<DiffFileStatus | "binary" | "empty" | "expandAll" | "collapseAll" | "edits" | "edit" | "previousEdit" | "nextEdit" | "play" | "pause", string>;
 export const defaultDiffViewerLabels: DiffViewerLabels = {
   added: "Added",
   modified: "Modified",
@@ -43,6 +61,12 @@ export const defaultDiffViewerLabels: DiffViewerLabels = {
   empty: "No changes",
   expandAll: "Expand all",
   collapseAll: "Collapse all",
+  edits: "Edits",
+  edit: "Edit",
+  previousEdit: "Previous edit",
+  nextEdit: "Next edit",
+  play: "Play the edits",
+  pause: "Pause",
 };
 
 /** The status a file's texts and paths say it has */
@@ -110,6 +134,12 @@ export function diffFileCounts(file: DiffFile): { additions: number; deletions: 
 /* After Lucide: file-diff, chevron-right (ISC licence) */
 const headIcon = svg`<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M9 10h6"></path><path d="M12 13V7"></path><path d="M9 17h6"></path>`;
 const chevron = html`<svg class="ui-dfv__chevron" viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="m9 18 6-6-6-6"></path>`}</svg>`;
+/* After Lucide: chevron-left, chevron-right, play, pause (ISC licence) */
+const stepIcon = (d: string) => html`<svg class="ui-dfv__step-icon" viewBox="0 0 24 24" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
+const prevIcon = stepIcon("m15 18-6-6 6-6");
+const nextIcon = stepIcon("m9 18 6-6-6-6");
+const playIcon = stepIcon("M7 4.5v15l12-7.5Z");
+const pauseIcon = stepIcon("M8 5v14M16 5v14");
 // The block's own parts, hidden below: ui-cblk__name, ui-cblk__title, ui-cblk__stat, ui-cblk__lang
 const count = (n: number) => n.toLocaleString("en-US");
 
@@ -117,6 +147,7 @@ const count = (n: number) => n.toLocaleString("en-US");
  * The changes to a set of files: a row per file with its status and line counts, opening to a line diff.
  * @tag tc-diff-viewer
  * @fires tc-expanded-change - A file was opened or closed, or all of them ({ expanded, path }: DiffViewerExpandedChange); cancelable – prevented, `expanded` stays as it was
+ * @fires tc-step-change - With `steps`, another edit was shown ({ step, id }: DiffViewerStepChange); cancelable – prevented, `step` stays as it was (controlled use: set `step` from the event); Play stops when `step` doesn't follow
  */
 export class TcDiffViewer extends TcElement {
   static override ui = "dfv";
@@ -137,15 +168,34 @@ export class TcDiffViewer extends TcElement {
   @property({ type: Boolean }) accessor wrap = false;
   /** Renames the status words and buttons */
   @property({ attribute: false }) accessor labels: Partial<DiffViewerLabels> = {};
+  /** A run of edits to walk one at a time, oldest first; set, it shows the current edit's files in place of `files` */
+  @property({ attribute: false }) accessor steps: DiffStep[] = [];
+  /** With `steps`, the edit shown – its place in `steps`, from 0 */
+  @property({ type: Number }) accessor step = 0;
+  /** With `steps`, how long Play shows each edit, in ms */
+  @property({ type: Number, attribute: "play-ms" }) accessor playMs = 2500;
 
   @state() private accessor message = "";
+  /** @internal Play is walking the edits */
+  @state() private accessor playing = false;
+  private timer = 0;
+  /** Where Play's last tick moved from: a tick that finds the edit still there stops (the page held `step`) */
+  private tickFrom = -1;
   private counts = new Map<string, { file: DiffFile; counts: { additions: number; deletions: number } }>();
 
   private get words() {
     return { ...defaultDiffViewerLabels, ...this.labels };
   }
+  /** The edit shown, when walking `steps` */
+  private get current() {
+    return this.steps.length ? this.steps[Math.max(0, Math.min(this.steps.length - 1, Math.round(this.step) || 0))] : undefined;
+  }
+  /** The files shown: the current edit's, or `files` */
+  private get shownFiles() {
+    return this.current?.files ?? this.files;
+  }
   private get openable() {
-    return this.files.filter((f) => !f.binary);
+    return this.shownFiles.filter((f) => !f.binary);
   }
   private get open() {
     return this.expanded ?? this.openable.slice(0, this.autoExpand).map((f) => f.path);
@@ -160,7 +210,114 @@ export class TcDiffViewer extends TcElement {
 
   protected override willUpdate(changed: PropertyValues) {
     super.willUpdate(changed);
-    if (changed.has("files")) for (const path of [...this.counts.keys()]) if (!this.files.some((f) => f.path === path)) this.counts.delete(path);
+    if (changed.has("files") || changed.has("steps") || changed.has("step")) {
+      const files = this.shownFiles;
+      for (const path of [...this.counts.keys()]) if (!files.some((f) => f.path === path)) this.counts.delete(path);
+    }
+    if (this.playing && !this.steps.length) this.stop();
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.stop();
+  }
+
+  /* ---------- Walking the edits ---------- */
+
+  /** The current edit's place, within `steps` */
+  private get at() {
+    return this.steps.length ? this.steps.indexOf(this.current!) : 0;
+  }
+
+  /** Shows edit `to`, unless the page prevents it; says which edit it is */
+  private go(to: number) {
+    const n = this.steps.length;
+    if (!n) return false;
+    const next = Math.max(0, Math.min(n - 1, to));
+    if (next === this.at) return false;
+    const target = this.steps[next];
+    if (!this.emit<DiffViewerStepChange>("tc-step-change", { step: next, id: target.id }, { cancelable: true })) {
+      // Controlled: `step` changes when the page says so
+      this.requestUpdate();
+      return false;
+    }
+    this.step = next;
+    this.message = this.stepWords(next);
+    return true;
+  }
+
+  /** "Edit 3 of 8: Tightened the aims, by Ada Okafor, May 3" */
+  private stepWords(i: number) {
+    const s = this.steps[i];
+    return `${this.words.edit} ${i + 1} of ${this.steps.length}: ${s.label}${s.author ? `, by ${s.author}` : ""}${s.at ? `, ${s.at}` : ""}`;
+  }
+
+  private stop() {
+    clearInterval(this.timer);
+    this.timer = 0;
+    this.playing = false;
+  }
+
+  private togglePlay() {
+    if (this.playing) {
+      this.stop();
+      return;
+    }
+    // From the end, Play starts over
+    if (this.at >= this.steps.length - 1) this.go(0);
+    this.playing = true;
+    this.tickFrom = -1;
+    this.timer = window.setInterval(() => {
+      const at = this.at;
+      if (at >= this.steps.length - 1 || at === this.tickFrom) return this.stop();
+      this.tickFrom = at;
+      this.go(at + 1);
+      if (this.at >= this.steps.length - 1) this.stop();
+    }, Math.max(250, this.playMs));
+  }
+
+  private onStepKey = (e: KeyboardEvent) => {
+    // The slider moves itself with the arrows; the buttons move the edits
+    if ((e.target as HTMLElement).classList.contains("ui-dfv__range")) return;
+    const to = e.key === "ArrowLeft" ? this.at - 1 : e.key === "ArrowRight" ? this.at + 1 : e.key === "Home" ? 0 : e.key === "End" ? this.steps.length - 1 : null;
+    if (to === null) return;
+    e.preventDefault();
+    this.stop();
+    this.go(to);
+  };
+
+  private renderSteps() {
+    const words = this.words;
+    const n = this.steps.length;
+    const at = this.at;
+    const s = this.steps[at];
+    return html`<div class="ui-dfv__steps" role="group" aria-label=${words.edits} @keydown=${this.onStepKey}>
+      <div class="ui-dfv__step-controls">
+        <button type="button" class="ui-dfv__step-btn" aria-label=${words.previousEdit} ?disabled=${at === 0} @click=${() => (this.stop(), this.go(at - 1))}>${prevIcon}</button>
+        <button type="button" class="ui-dfv__step-btn ui-dfv__play" aria-label=${this.playing ? words.pause : words.play} @click=${() => this.togglePlay()}>${this.playing ? pauseIcon : playIcon}</button>
+        <button type="button" class="ui-dfv__step-btn" aria-label=${words.nextEdit} ?disabled=${at === n - 1} @click=${() => (this.stop(), this.go(at + 1))}>${nextIcon}</button>
+        <input
+          type="range"
+          class="ui-dfv__range"
+          min="0"
+          max=${n - 1}
+          step="1"
+          .value=${live(String(at))}
+          aria-label=${words.edit}
+          aria-valuetext=${this.stepWords(at)}
+          @input=${(e: Event) => {
+            this.stop();
+            const input = e.target as HTMLInputElement;
+            if (!this.go(Number(input.value))) input.value = String(this.at);
+          }}
+        />
+        <span class="ui-dfv__step-count" aria-hidden="true">${at + 1} / ${n}</span>
+      </div>
+      <p class="ui-dfv__step-info">
+        <span class="ui-dfv__step-label">${s.label}</span>
+        ${s.author || s.at ? html`<span class="ui-dfv__step-meta">${[s.author, s.at].filter(Boolean).join(" · ")}</span>` : nothing}
+      </p>
+    </div>`;
   }
 
   private setExpanded(expanded: string[], path: string) {
@@ -225,7 +382,7 @@ export class TcDiffViewer extends TcElement {
 
   protected override render() {
     const words = this.words;
-    const files = this.files;
+    const files = this.shownFiles;
     const totals = files.reduce(
       (t, f) => {
         const c = this.countsOf(f);
@@ -239,6 +396,7 @@ export class TcDiffViewer extends TcElement {
       : nothing;
     return html`${this.heading ? cardHead({ icon: headIcon, title: this.heading, subtitle: this.description, aside }) : nothing}
       <div class="ui-dfv__card">
+        ${this.steps.length ? this.renderSteps() : nothing}
         ${files.length
           ? html`${this.openable.length > 1
                 ? html`<div class="ui-dfv__bar"><button type="button" class="ui-dfv__all" @click=${() => this.setExpanded(allOpen ? [] : this.openable.map((f) => f.path), "")}>${allOpen ? words.collapseAll : words.expandAll}</button></div>`
@@ -318,8 +476,35 @@ export class TcDiffViewer extends TcElement {
 .ui-dfv__body .ui-cblk__name, .ui-dfv__body .ui-cblk__title > svg, .ui-dfv__body .ui-cblk__stat { display: none; }
 .ui-dfv__body .ui-cblk__name + .ui-cblk__lang::before { content: none; }
 .ui-dfv__empty { margin: 0; padding: var(--tc-space-6) var(--tc-space-3); color: var(--tc-text-muted); text-align: center; }
+/* Walking the edits: previous, play, next and the slider, then what the edit did, who and when */
+.ui-dfv__steps { display: grid; gap: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-border-default); }
+.ui-dfv__step-controls { display: flex; align-items: center; gap: var(--tc-space-1); min-width: 0; }
+.ui-dfv__step-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--tc-control-h-sm);
+  height: var(--tc-control-h-sm);
+  border-radius: var(--tc-control-radius-sm);
+  color: var(--tc-text-secondary);
+  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
+}
+.ui-dfv__step-btn:hover:not(:disabled) { background: var(--tc-fill-default); color: var(--tc-text-primary); }
+.ui-dfv__step-btn:disabled { color: var(--tc-text-disabled); cursor: default; }
+.ui-dfv__step-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui-dfv__play .ui-dfv__step-icon { fill: currentColor; stroke-width: 1.5; }
+.ui-dfv__range { flex: 1; min-width: 0; margin: 0 var(--tc-space-1); accent-color: var(--tc-accent); cursor: pointer; }
+[data-ui="dfv"] .ui-dfv__range:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+.ui-dfv__step-count { flex: none; min-width: 5ch; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; text-align: right; }
+.ui-dfv__step-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--tc-space-2); margin: 0; min-width: 0; }
+.ui-dfv__step-label { min-width: 0; color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
+.ui-dfv__step-meta { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 @container (max-width: 420px) {
   .ui-dfv__status { display: none; }
+}
+/* Play changes what's shown by itself: left out for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui-dfv__play { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="dfv"] *, [data-ui="dfv"] *::before, [data-ui="dfv"] *::after { transition: none !important; }

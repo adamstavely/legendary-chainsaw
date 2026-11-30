@@ -3,7 +3,7 @@ import * as React from "react";
 import { TcOrgChart, type OrgChartExpandedChange, type OrgChartFilterChange, type OrgChartPerson, type OrgChartSelectedChange } from "../org-chart";
 import { h, useControlled } from "./internal";
 
-export type { OrgChartLayout, OrgChartPerson, OrgChartPersonStatus } from "../org-chart";
+export type { OrgChartEscalation, OrgChartLayout, OrgChartNodeKind, OrgChartPerson, OrgChartPersonStatus } from "../org-chart";
 
 const RawOrgChart = createComponent({
   tagName: "tc-org-chart",

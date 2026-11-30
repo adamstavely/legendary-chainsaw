@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
+import { reducedMotion } from "../internal/reduced-motion";
 import { TcElement } from "./internal/base";
 
 /*
@@ -15,6 +16,13 @@ import { TcElement } from "./internal/base";
  * change that), and hold while the element is off screen (data-off). Reduced motion (live, via the media query) shows
  * plain blocks and plain text. The React file had two components, so this module has two elements, sharing one
  * stylesheet.
+ *
+ * <tc-shimmer-fade> wraps the real content and stands in for it while it loads, without flashing on fast loads:
+ * while `loading`, nothing changes for `delay` ms; then skeleton lines (or the child with slot="placeholder") take the
+ * content's place and stay at least `min-duration` ms, and when loading ends they cross-fade to the content.
+ * Reduced motion swaps them without the fade. aria-busy is set for as long as it's loading or still showing lines.
+ *
+ *   <tc-shimmer-fade ?loading=${pending} lines="3"><p>${summary}</p></tc-shimmer-fade>
  */
 
 const len = (v: number | string | undefined) => (typeof v === "number" ? `${v}px` : v);
@@ -224,12 +232,128 @@ export class TcShimmerText extends TcElement {
   }
 }
 
+/** Where a shimmer fade is: showing the content, loading but still waiting, showing the lines, or fading to the content */
+export type ShimmerFadePhase = "content" | "waiting" | "shimmer" | "fading";
+
+/**
+ * Wraps content that loads: skeleton lines take its place only once loading has taken longer than `delay`, stay at
+ * least `min-duration`, then cross-fade to the content. Its content is its children; a child with slot="placeholder"
+ * replaces the lines.
+ * @tag tc-shimmer-fade
+ */
+export class TcShimmerFade extends TcElement {
+  static override ui = "shm-fade";
+  static override looks = false;
+  static override css = /* css */ `
+[data-ui="shm-fade"] { position: relative; display: block; }
+/* The lines, and a placeholder of the page's own, only while they stand in for the content */
+.ui-shm-fade__lines { display: grid; gap: var(--tc-space-2, 8px); }
+.ui-shm-fade__lines > [data-ui="shm"]:last-child:not(:first-child) { width: 60%; }
+[data-ui="shm-fade"]:not([data-phase="shimmer"]):not([data-phase="fading"]) > .ui-shm-fade__lines,
+[data-ui="shm-fade"]:not([data-phase="shimmer"]):not([data-phase="fading"]) > [slot="placeholder"] { display: none; }
+/* Showing the lines: the content is out of the layout, so the lines take its place */
+[data-ui="shm-fade"][data-phase="shimmer"] > :not(.ui-shm-fade__lines):not([slot="placeholder"]) { display: none; }
+/* Fading: the content back in its place, the lines over it fading out */
+[data-ui="shm-fade"][data-phase="fading"] > .ui-shm-fade__lines,
+[data-ui="shm-fade"][data-phase="fading"] > [slot="placeholder"] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; animation: ui-shm-fade-out var(--tc-duration-moderate, 240ms) var(--tc-ease-standard, ease) both; }
+[data-ui="shm-fade"][data-phase="fading"] > :not(.ui-shm-fade__lines):not([slot="placeholder"]) { animation: ui-shm-fade-in var(--tc-duration-moderate, 240ms) var(--tc-ease-standard, ease) both; }
+@keyframes ui-shm-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ui-shm-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-ui="shm-fade"] > * { animation: none !important; }
+}
+`;
+
+  /** The content is loading: after `delay` the lines stand in for it, until loading ends */
+  @property({ type: Boolean, reflect: true }) accessor loading = false;
+  /** How long a load may take, in ms, before the lines show – loads faster than this never flash */
+  @property({ type: Number }) accessor delay = 200;
+  /** Once shown, the least time the lines stay, in ms, so they don't blink */
+  @property({ type: Number, attribute: "min-duration" }) accessor minDuration = 500;
+  /** How many skeleton lines stand in for the content, when there's no child with slot="placeholder" */
+  @property({ type: Number }) accessor lines = 3;
+  /** Height of each skeleton line – a number is px, a string any CSS length */
+  @property({ converter: lengthConverter, attribute: "line-height" }) accessor lineHeight: number | string = 12;
+
+  /** @internal Where it is: the content, waiting, the lines, or fading */
+  phase: ShimmerFadePhase = "content";
+  private timer = 0;
+  /** Running from when the lines show until min-duration has passed */
+  private holdTimer = 0;
+  private holding = false;
+
+  override connectedCallback() {
+    super.connectedCallback();
+    // Back on the page: it starts again from where `loading` says
+    if (this.hasUpdated) this.go(this.loading ? "waiting" : "content");
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    clearTimeout(this.timer);
+    clearTimeout(this.holdTimer);
+    this.holding = false;
+  }
+
+  protected override willUpdate(changed: PropertyValues<this>) {
+    super.willUpdate(changed);
+    if (!changed.has("loading")) return;
+    if (this.loading) {
+      if (this.phase === "content" || this.phase === "fading") this.go("waiting");
+    } else if (this.phase === "waiting") this.go("content");
+    // Shown for at least min-duration, then the fade – the hold's timer finishes it if it's still running
+    else if (this.phase === "shimmer" && !this.holding) this.finish();
+  }
+
+  /** Loading is over and the lines have stayed long enough: fade to the content, or swap at once */
+  private finish() {
+    if (this.loading) return;
+    if (reducedMotion()) return this.go("content");
+    this.go("fading");
+  }
+
+  private go(phase: ShimmerFadePhase) {
+    clearTimeout(this.timer);
+    this.phase = phase;
+    this.dataset.phase = phase;
+    // Busy while loading and while the lines are still up
+    if (phase === "content") this.removeAttribute("aria-busy");
+    else this.setAttribute("aria-busy", "true");
+    if (phase === "waiting") this.timer = window.setTimeout(() => this.loading && this.show(), Math.max(0, this.delay));
+    if (phase === "fading") {
+      const lines = this.querySelector<HTMLElement>(":scope > .ui-shm-fade__lines, :scope > [slot='placeholder']");
+      const anims = lines?.getAnimations?.() ?? [];
+      if (!anims.length) this.go("content");
+      else void Promise.all(anims.map((a) => a.finished)).then(() => this.phase === "fading" && this.go("content"), () => {});
+    }
+  }
+
+  private show() {
+    this.go("shimmer");
+    this.holding = true;
+    clearTimeout(this.holdTimer);
+    this.holdTimer = window.setTimeout(() => {
+      this.holding = false;
+      if (this.phase === "shimmer") this.finish();
+    }, Math.max(0, this.minDuration));
+  }
+
+  protected override render() {
+    if (this.querySelector(":scope > [slot='placeholder']")) return nothing;
+    const n = Math.max(1, Math.floor(this.lines));
+    const h = len(this.lineHeight);
+    return html`<div class="ui-shm-fade__lines" aria-hidden="true">${Array.from({ length: n }, () => html`<tc-skeleton .height=${h}></tc-skeleton>`)}</div>`;
+  }
+}
+
 if (!customElements.get("tc-skeleton")) customElements.define("tc-skeleton", TcSkeleton);
 if (!customElements.get("tc-shimmer-text")) customElements.define("tc-shimmer-text", TcShimmerText);
+if (!customElements.get("tc-shimmer-fade")) customElements.define("tc-shimmer-fade", TcShimmerFade);
 
 declare global {
   interface HTMLElementTagNameMap {
     "tc-skeleton": TcSkeleton;
     "tc-shimmer-text": TcShimmerText;
+    "tc-shimmer-fade": TcShimmerFade;
   }
 }

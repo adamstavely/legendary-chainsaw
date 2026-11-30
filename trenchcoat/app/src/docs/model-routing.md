@@ -13,11 +13,20 @@ outside the allowed regions is flagged. Test a route asks the app where a reques
 it took – the rules it passed, the one that matched, the targets it skipped and where it ended up – with the app's
 reasons. People reorder rules and fallbacks by dragging or with the keyboard. The component routes nothing itself.
 
+A target can be a model, an agent or a person (`kind`): agents and people carry their own mark and say what they are
+in words. The value's `escalation` sends requests the router is unsure about – confidence under a threshold – to a
+person or a stronger model, drawn as its own dashed path under the route; a test the app answers with `escalated`
+lights it. With `traffic` set, a Traffic section splits recent requests between the targets by volume, cost or
+quality (`view`, `tc-view-change`): a stacked bar and one row per target, most first. Its numbers roll to new values
+when the page raises them, and jump straight there under reduced motion.
+
 ## When to use
 
 - An operations or settings view of a model router, so a team can see and change what goes where.
 - Checking a routing change before it ships: test a few typical requests and read the path each one takes.
 - Showing where a request will land while a provider is degraded or a breaker is open.
+- Routing between agents as well as models, with uncertain requests handed to a person.
+- Watching how traffic, spend and quality split between the targets after a routing change.
 
 ## When not to use
 
@@ -32,7 +41,9 @@ reasons. People reorder rules and fallbacks by dragging or with the keyboard. Th
 3. **Rail** `.ui-mrt__rail` – the line through every step that lights up along a tested route
 4. **Target** `.ui-mrt__target` – a model with its region, health, breaker state and note
 5. **Fallback chain** `.ui-mrt__otherwise` – the targets tried in order when no rule takes the request
-6. **Route test** `.ui-mrt__test` – a request to try and the app's explanation of where it went
+6. **Escalation** `.ui-mrt__escalation` – the dashed path for requests under the confidence threshold
+7. **Traffic** `.ui-mrt__traffic` – Volume, Cost or Quality, the stacked split and one row per target
+8. **Route test** `.ui-mrt__test` – a request to try and the app's explanation of where it went
 
 ## Looks
 
@@ -52,7 +63,8 @@ a narrow container a rule's target drops under its conditions and the health pil
 | Enter | In the test field: runs the test |
 | Space / Enter | On Remove or Test: does it |
 
-Focus stays on the handle after a move. Add a fallback is a native select.
+Focus stays on the handle after a move. Add a fallback is a native select. The Traffic view switch is a radio group
+with one tab stop: ← / → (or ↑ / ↓) pick Volume, Cost or Quality, Home and End the first or last.
 
 ## Screen readers
 
@@ -61,7 +73,14 @@ and “Otherwise, try in order”; each rule reads its conditions, then “send 
 breaker state. A handle is named “Move Long inputs, position 1 of 3” and described by “Arrow keys move it; Home and
 End move it to the start or end.” A status region says where an item went – “Long inputs moved to position 2 of 3”
 – and what was removed or added. The test result is a polite status region: “Asking where “…” would go…”, then the
-verdict – “Long inputs matched, so it goes to Atlas 2.” – and the app's reasons as a numbered list.
+verdict – “Long inputs matched, so it goes to Atlas 2.” – and the app's reasons as a numbered list. An escalated
+test reads “No rule matched, but confidence was under 70%, so it escalates to Contracts team.”
+
+An agent or person target says its kind after its name (“Clause agent Agent”). The escalation path is a group named
+“If unsure, escalate”. The Traffic section is named by its label; the view switch is a `radiogroup` named “Show
+traffic by”, and the rows are an ordered list – “Last hour, by cost” – each reading the target and its figure:
+“38% · 1,240 requests”, “$18.60 · 46% of spend” or “91% quality”. The stacked bar is hidden from screen readers; the
+rows say the same.
 
 ## Content
 
@@ -69,6 +88,8 @@ verdict – “Long inputs matched, so it goes to Atlas 2.” – and the app's 
 - Name rules for their purpose – “Long inputs”, “Quick lookups” – so the test verdict reads well.
 - Make each health `note` say why: “Opened 3 min ago after 5 timeouts”, not only “Open”.
 - Write `reasons` in the order the router decided, one fact per line.
+- Give `escalation.note` the promise a person makes: “Reviewed within 4 working hours”.
+- Label the traffic window (`traffic-label`): “Last hour”, “Today”.
 
 ## Do
 

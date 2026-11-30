@@ -5,7 +5,7 @@ import { reducedMotion } from "../internal/reduced-motion";
 import { getter, numGetter } from "./internal/chart/accessor";
 import { txt } from "./internal/chart/axis";
 import { canvasUnderlay, paintCanvas } from "./internal/chart/canvas";
-import { AXIS_FONT, TcChartElement, type ChartFrame, type ChartModel } from "./internal/chart/element";
+import { AXIS_FONT, categoricalInk, TcChartElement, type ChartFrame, type ChartModel } from "./internal/chart/element";
 import { formatDate, toDate } from "./internal/chart/format";
 import { resolveHighlight } from "./internal/chart/highlight";
 import { plural } from "./internal/chart/i18n";
@@ -22,6 +22,9 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * doesn't wash out the rest); a day with nothing is the quiet empty ink, and the busiest day is outlined (`highlight`
  * picks others). Weeks fade in from left to right when the chart comes on screen; data changes cross-fade the shades.
  * Above `canvas-threshold` days (4,000 by default – about eleven years) the days are painted on a canvas under the SVG.
+ * Rows can carry a `category` (which tool, which desk): with `color-by="category"` each day takes the colour of its
+ * biggest category, still shaded by its total, and the legend becomes a row of category toggles that filter the grid
+ * (`categories`, `tc-categories-change`); the tooltip and the keyboard read the day's breakdown.
  *   · one tab stop: ↑ ↓ move a day, ← → a week; each day is read with its value
  * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
  *
@@ -47,7 +50,16 @@ export type CalendarDay<T = Row> = {
   value: number;
   /** The last row for the day, or null */
   datum: T | null;
+  /** With categories: the day's amounts by category, biggest first, only the categories shown */
+  parts: { category: string; value: number }[];
+  /** With categories: the index of the day's biggest category among all of them, or -1 */
+  top: number;
 };
+
+/** tc-categories-change: a category was toggled in the legend; `categories` is the list that would be shown */
+export type CalendarCategoriesChange = { categories: string[] };
+/** How days are coloured: one ink shaded by value, or the ink of each day's biggest category */
+export type CalendarColorBy = "value" | "category";
 
 const DAY = 86400000;
 /** The lightest shade, as the share of the accent mixed into the card */
@@ -60,10 +72,12 @@ const isoDay = (t: number) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 /** The shade for a level 0–1: the accent mixed into the card's colour */
-const shade = (level: number) => `color-mix(in srgb, var(--tc-clh-ink) ${Math.round((MIN_MIX + (1 - MIN_MIX) * Math.max(0, Math.min(1, level))) * 100)}%, var(--tc-plot-bg))`;
+const shade = (level: number, ink = "var(--tc-clh-ink)") => `color-mix(in srgb, ${ink} ${Math.round((MIN_MIX + (1 - MIN_MIX) * Math.max(0, Math.min(1, level))) * 100)}%, var(--tc-plot-bg))`;
+/** The name for rows without a category */
+const NO_CATEGORY = "Other";
 const EMPTY = "var(--tc-clh-empty)";
 
-type Prep<T> = { byDay: Map<number, { v: number; d: T }>; keys: number[]; years: number[] };
+type Prep<T> = { byDay: Map<number, { v: number; d: T; parts: Map<string, number> }>; keys: number[]; years: number[]; cats: string[] };
 type Geo = {
   x0: number;
   leftW: number;
@@ -91,6 +105,7 @@ type Geo = {
  * @fires tc-view-change - The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was
  * @fires tc-mark-hover - The pointer or keyboard moved to a day, or off them ({ event }: ChartMarkHover)
  * @fires tc-mark-click - A day was clicked, or picked with Enter or Space ({ event }: ChartMarkClick)
+ * @fires tc-categories-change - A category was toggled in the legend ({ categories }: CalendarCategoriesChange); cancelable – prevented, `categories` stays as it was
  */
 export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
   static override ui = "clh";
@@ -105,18 +120,24 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
   @property({ type: Number }) accessor gap = 2.5;
   /** Above this many days the grid is painted on a canvas instead of drawn in SVG */
   @property({ type: Number, attribute: "canvas-threshold" }) accessor canvasThreshold = 4000;
+  /** The category field, for `color-by="category"`; by default "category". Rows without one count as "Other" */
+  @property({ attribute: false }) accessor category: Accessor<T, unknown> | undefined = undefined;
+  /** "value" shades every day in one ink; "category" colours each day by its biggest category, shaded by its total */
+  @property({ attribute: "color-by" }) accessor colorBy: CalendarColorBy = "value";
+  /** With `color-by="category"`: the categories shown, in any order; unset shows them all. Changed by the legend's toggles unless a tc-categories-change listener calls preventDefault() */
+  @property({ attribute: false }) accessor categories: string[] | undefined = undefined;
 
   protected override readonly kind = "Calendar heatmap";
   protected override readonly icon = calendarIcon;
   protected override defaultDuration = 700;
-  protected override modelKeys = ["date", "value", "weekStart", "gap", "canvasThreshold"];
+  protected override modelKeys = ["date", "value", "weekStart", "gap", "canvasThreshold", "category", "colorBy", "categories"];
 
   private days: CalendarDay<T>[] = [];
   private hiSet: ReadonlySet<number> = new Set();
   private geo: Geo | null = null;
   private version = 0;
   private prepKey: unknown[] = [];
-  private prepped: Prep<T> = { byDay: new Map(), keys: [], years: [] };
+  private prepped: Prep<T> = { byDay: new Map(), keys: [], years: [], cats: [] };
   private cellsKey = "";
   private cellsTpl: SVGTemplateResult | typeof nothing = nothing;
   private bitmap: HTMLCanvasElement | null = null;
@@ -134,24 +155,32 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
 
   /** The days with data, added up per day, and the years they cover */
   private prep(): Prep<T> {
-    const key = [this.data, this.date, this.value];
+    const key = [this.data, this.date, this.value, this.category];
     if (key.every((k, i) => k === this.prepKey[i])) return this.prepped;
     const gd = getter(this.date, "date");
     const gv = numGetter(this.value, "value");
-    const byDay = new Map<number, { v: number; d: T }>();
+    const gc = getter(this.category, "category");
+    const byDay = new Map<number, { v: number; d: T; parts: Map<string, number> }>();
+    const cats = new Set<string>();
     this.data.forEach((d, i) => {
       const dt = toDate(gd(d, i));
       if (!dt) return;
       const k = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
       // A missing value stays missing unless the day also has a real one
       const v = gv(d, i);
-      const pv = byDay.get(k)?.v ?? NaN;
-      byDay.set(k, { v: Number.isFinite(v) ? (Number.isFinite(pv) ? pv : 0) + v : pv, d });
+      const prev = byDay.get(k);
+      const pv = prev?.v ?? NaN;
+      const parts = prev?.parts ?? new Map<string, number>();
+      const c = gc(d, i);
+      const name = c === undefined || c === null || c === "" ? NO_CATEGORY : String(c);
+      cats.add(name);
+      if (Number.isFinite(v)) parts.set(name, (parts.get(name) ?? 0) + v);
+      byDay.set(k, { v: Number.isFinite(v) ? (Number.isFinite(pv) ? pv : 0) + v : pv, d, parts });
     });
     const keys = [...byDay.keys()].sort((a, b) => a - b);
     const years = [...new Set(keys.map((k) => new Date(k).getFullYear()))].sort((a, b) => a - b);
     this.prepKey = key;
-    this.prepped = { byDay, keys, years };
+    this.prepped = { byDay, keys, years, cats: [...cats] };
     return this.prepped;
   }
 
@@ -166,7 +195,9 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
 
   protected override buildModel(f: ChartFrame): ChartModel<null, T> {
     const { width: W, height: H } = f;
-    const { byDay, keys, years } = this.prep();
+    const { byDay, keys, years, cats } = this.prep();
+    const byCat = this.byCategory;
+    const shown = this.shownSet();
     const nYears = Math.max(1, years.length);
     const multi = nYears > 1;
     const ws = this.weekStart === 1 ? 1 : 0;
@@ -188,7 +219,16 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
         for (const d = new Date(a.getFullYear(), a.getMonth(), a.getDate()); d.getTime() <= end; d.setDate(d.getDate() + 1)) {
           const t = d.getTime();
           const hit = byDay.get(t);
-          days.push({ i: days.length, t, week: Math.floor((t - start.getTime() + 3600000) / (7 * DAY)), wd: (d.getDay() - ws + 7) % 7, year: yi, value: hit ? hit.v : 0, datum: hit?.d ?? null });
+          let value = hit ? hit.v : 0;
+          let parts: CalendarDay<T>["parts"] = [];
+          let top = -1;
+          if (byCat && hit) {
+            // Only the categories shown count: the day's total is theirs, and its colour the biggest of them
+            parts = [...hit.parts].filter(([c, v]) => shown.has(c) && v !== 0).map(([category, v]) => ({ category, value: v })).sort((a, b) => b.value - a.value);
+            if (Number.isFinite(hit.v)) value = parts.reduce((sum, p) => sum + p.value, 0);
+            top = parts.length ? cats.indexOf(parts[0].category) : -1;
+          }
+          days.push({ i: days.length, t, week: Math.floor((t - start.getTime() + 3600000) / (7 * DAY)), wd: (d.getDay() - ws + 7) % 7, year: yi, value, datum: hit?.d ?? null, parts, top });
         }
       });
     }
@@ -239,16 +279,41 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
     const events = lazyArray(days.length, (k) => {
       const d = days[k];
       const known = Number.isFinite(d.value);
-      return { datum: d.datum as T, index: d.i, key: String(d.t), label: dayFmt.format(d.t), value: known ? d.value : null, formatted: known ? f.fv(d.value) : "–" };
+      const breakdown = d.parts.length ? ` (${d.parts.map((p) => `${p.category} ${f.fv(p.value)}`).join(", ")})` : "";
+      return { datum: d.datum as T, index: d.i, key: String(d.t), label: dayFmt.format(d.t), value: known ? d.value : null, formatted: known ? f.fv(d.value) + breakdown : "–" };
     });
     const summary = days.length ? `${plural(days.length, "day")}, max ${f.fv(mx)}` : "";
     return { marks, events, summary };
   }
 
+  /** Colouring by category, and there are categories to colour by */
+  private get byCategory() {
+    return this.colorBy === "category";
+  }
+  /** The categories shown: all of them unless `categories` names some */
+  private shownSet(): ReadonlySet<string> {
+    const all = this.prep().cats;
+    return new Set(this.categories ? all.filter((c) => this.categories!.includes(c)) : all);
+  }
+  /** A category's ink, by its place among all of them */
+  private catInk(i: number) {
+    return categoricalInk(Math.max(0, i));
+  }
   /** A day's shade */
   private fill(d: CalendarDay<T>) {
     const g = this.geo!;
-    return d.value ? shade((d.value - g.lo) / g.span) : EMPTY;
+    if (!d.value) return EMPTY;
+    return shade((d.value - g.lo) / g.span, this.byCategory && d.top >= 0 ? this.catInk(d.top) : undefined);
+  }
+
+  /** A legend toggle: the categories shown with this one flipped, as long as one stays */
+  private toggleCategory(name: string) {
+    const all = this.prep().cats;
+    const shown = this.shownSet();
+    const next = all.filter((c) => (c === name ? !shown.has(c) : shown.has(c)));
+    if (!next.length) return;
+    if (!this.emit<CalendarCategoriesChange>("tc-categories-change", { categories: next }, { cancelable: true })) return;
+    this.categories = next;
   }
   private pos(d: CalendarDay<T>) {
     const g = this.geo!;
@@ -260,7 +325,10 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
     if (!d || !this.geo) return null;
     const q = this.pos(d);
     const ev = this.model.events[i];
-    return { x: q.x + this.geo.cell / 2, y: q.y, title: ev.label, rows: [{ label: this.words.value, value: Number.isFinite(d.value) ? f.fv(d.value) : "–", color: this.fill(d) }] };
+    const total = { label: this.words.value, value: Number.isFinite(d.value) ? f.fv(d.value) : "–", color: this.fill(d) };
+    const cats = this.prep().cats;
+    const parts = this.byCategory ? d.parts.map((p) => ({ label: p.category, value: f.fv(p.value), color: this.catInk(cats.indexOf(p.category)) })) : [];
+    return { x: q.x + this.geo.cell / 2, y: q.y, title: ev.label, rows: [total, ...parts] };
   }
 
   protected override plotMove(px: number, py: number, e: PointerEvent) {
@@ -292,6 +360,17 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
     const g = this.geo;
     if (!g || !this.days.length) return nothing;
     const fmt = this.frame.fmt;
+    if (this.byCategory) {
+      const shown = this.shownSet();
+      const cats = this.prep().cats;
+      return html`<div class="ui-clh__cats" role="group" aria-label="Categories">
+        ${cats.map(
+          (c, i) => html`<button type="button" class="ui-clh__cat" aria-pressed=${shown.has(c) ? "true" : "false"} @click=${() => this.toggleCategory(c)}>
+            <span class="tc-chart__swatch ui-clh__cat-swatch" aria-hidden="true" style=${`--tc-clh-cat: ${this.catInk(i)}`}></span>${c}
+          </button>`,
+        )}
+      </div>`;
+    }
     const steps = Array.from({ length: LEGEND_STEPS }, (_, k) => shade(k / (LEGEND_STEPS - 1)));
     return html`<div class="ui-clh__legend" role="img" aria-label=${`Shading from ${fmt(g.lo)} to ${fmt(g.top)} or more`}>
       <span aria-hidden="true">${fmt(g.lo)}</span>
@@ -436,8 +515,16 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
 /* The legend: the lowest value, the empty shade and the ramp, the top of the scale */
 .ui-clh__legend { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-clh__ramp { display: inline-flex; gap: var(--tc-space-0-5); }
+/* Colour by category: a toggle per category; one that's off keeps its name but loses its colour */
+.ui-clh__cats { display: inline-flex; flex-wrap: wrap; gap: var(--tc-space-1); }
+.ui-clh__cat { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-height: var(--tc-space-6); padding: 0 var(--tc-space-1-5); border: 0; border-radius: var(--tc-radius-sm); background: none; color: var(--tc-text-muted); font: inherit; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); cursor: pointer; }
+.ui-clh__cat:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
+.ui-clh__cat:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+.ui-clh__cat-swatch { background: var(--tc-clh-cat); }
+.ui-clh__cat[aria-pressed="false"] { text-decoration: line-through; }
+.ui-clh__cat[aria-pressed="false"] .ui-clh__cat-swatch { background: none; box-shadow: inset 0 0 0 max(1px, var(--tc-hairline)) var(--tc-border-control); }
 @media (forced-colors: active) {
-  .ui-clh__day, .ui-clh__ramp .tc-chart__swatch { forced-color-adjust: none; }
+  .ui-clh__day, .ui-clh__ramp .tc-chart__swatch, .ui-clh__cat-swatch { forced-color-adjust: none; }
 }
 `;
 }

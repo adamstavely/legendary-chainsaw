@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import type * as UI from "@components/segmented-control";
+import type { SegmentedControl as LitSegmentedControl } from "../../../src/elements/react/segmented-control";
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -27,6 +28,9 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const [billing, setBilling] = useState("yearly");
   const [view, setView] = useState("list");
   const [tab, setTab] = useState("overview");
+  const [instruments, setInstruments] = useState(["spectrometer", "sequencer"]);
+  // Several on at once is the Lit element's – the gallery's demo runs on its wrapper
+  const Toggles = SegmentedControl as unknown as typeof LitSegmentedControl;
   const panelId = "seg-panel" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
   // New mail arrives every few seconds, so the count – and the control's width – morphs
@@ -81,6 +85,25 @@ export default function Demo({ ui }: { ui: typeof UI }) {
             { value: "board", icon: <Icon d={BOARD} />, ariaLabel: "Board" },
           ]}
         />
+      </div>
+
+      <div style={{ display: "grid", gap: 8, justifyItems: "start" }}>
+        <Label>Several on at once</Label>
+        <Toggles
+          aria-label="Instruments shown"
+          multiple
+          min={1}
+          values={instruments}
+          onValuesChange={setInstruments}
+          options={[
+            { value: "spectrometer", label: "Spectrometer" },
+            { value: "microscope", label: "Microscope" },
+            { value: "sequencer", label: "Sequencer" },
+          ]}
+        />
+        <div style={{ fontSize: 13, color: "var(--tc-text-secondary, light-dark(#404040, #c8c8cc))" }}>
+          Showing {instruments.length} of 3 instruments – at least one stays on
+        </div>
       </div>
 
       <div style={{ display: "grid", gap: 10 }}>

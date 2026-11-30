@@ -23,13 +23,19 @@ import { FocusRescueController, rescueFocus } from "./internal/controllers";
  * renders only when a label changes or a block leaves the window. It holds still while paused, hovered or focused.
  */
 
+/** Who works in a lane: an agent (the default), a person – who approves or edits – or a tool the run calls */
+export type LaneKind = "agent" | "person" | "tool";
+
 export type LaneAgent = {
   id: string;
   name: string;
   /** Model or role, shown under the name, e.g. "Opus 5.5" */
   model?: string;
-  /** A small mark (cloned) – defaults to the initials on a soft tile */
+  /** A small mark (cloned) – defaults to the initials on a soft tile (a person's on a circle, a tool's a wrench) */
   avatar?: Element;
+  /** Who works in this lane – "agent" (the default), "person" or "tool". A person or tool lane is named so in words
+   *  ("Person", "Tool") before its model, so a run that passes from an agent to a person to a tool reads in one view */
+  kind?: LaneKind;
 };
 
 export type LaneTaskStatus = "done" | "running" | "waiting" | "failed";
@@ -96,6 +102,8 @@ const lanesIcon = svg`<path d="M3 6h9M7 12h11M5 18h8"></path><path d="M21 3v18">
 const failIcon = html`<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">${svg`<path d="M2.5 2.5l5 5M7.5 2.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>`}</svg>`;
 const pauseIcon = (paused: boolean) =>
   html`<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">${paused ? svg`<path d="M3.5 2.2v7.6L9.8 6 3.5 2.2Z" fill="currentColor"></path>` : svg`<path d="M3.5 2.5v7M8.5 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>`}</svg>`;
+const toolIcon = html`<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">${svg`<path d="M7.6 1.6a2.6 2.6 0 0 0-2.4 3.5L1.7 8.6a1 1 0 0 0 1.4 1.4l3.5-3.5a2.6 2.6 0 0 0 3.5-2.4l-1.5 1.5-1.4-.3-.3-1.4 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"></path>`}</svg>`;
+const KIND: Record<LaneKind, string> = { agent: "Agent", person: "Person", tool: "Tool" };
 const handIcon = html`<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">${svg`<path d="M6 1.8 10.8 10H1.2L6 1.8Z" fill="currentColor"></path>`}</svg>`;
 
 type Curve = { id: string; d: string; live: boolean; fromNow: boolean; y1: number; x2: number; y2: number };
@@ -415,14 +423,15 @@ export class TcAgentLanes extends TcElement {
         (a) => a.id,
         (a) => {
           const busy = list.find((t) => t.agentId === a.id && (t.status === "running" || t.status === "waiting"));
-          return html`<li class="ui-al__agent" title=${a.name}>
-            <span class="ui-al__avatar" ?data-logo=${!!a.avatar}>${a.avatar ? a.avatar.cloneNode(true) : initials(a.name)}</span>
+          const kind = a.kind ?? "agent";
+          return html`<li class="ui-al__agent" title=${a.kind ? `${a.name} – ${KIND[kind]}` : a.name} data-kind=${kind}>
+            <span class="ui-al__avatar" data-kind=${kind} ?data-logo=${!!a.avatar}>${a.avatar ? a.avatar.cloneNode(true) : kind === "tool" ? toolIcon : initials(a.name)}</span>
             <span class="ui-al__who" data-state=${busy?.status ?? "idle"}>
               <span class="ui-al__name-line">
                 <span class="ui-al__name">${a.name}</span>
                 <span class="ui-al__state" ?data-show=${busy?.status !== "running"} aria-hidden=${busy?.status === "running" ? "true" : "false"}><span>${busy?.status === "waiting" ? "Needs you" : busy ? (this.lastState[a.id] ?? "Idle") : "Idle"}</span></span>
               </span>
-              <span class="ui-al__model">${a.model ? html`<span class="ui-al__model-name">${a.model}</span>` : nothing}</span>
+              <span class="ui-al__model">${a.kind ? html`<span class="ui-al__kind">${KIND[kind]}</span>` : nothing}${a.model ? html`<span class="ui-al__model-name">${a.model}</span>` : nothing}</span>
             </span>
           </li>`;
         },
@@ -669,6 +678,13 @@ export class TcAgentLanes extends TcElement {
 /* A logo sits on a small white tile */
 .ui-al__avatar[data-logo] { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-al__avatar > svg { width: 14px; height: 14px; }
+/* A person is a circle; a tool is its wrench (or logo) on a small outlined tile */
+.ui-al__avatar[data-kind="person"] { border-radius: 50%; }
+.ui-al__avatar[data-kind="tool"]:not([data-logo]) { background: transparent; box-shadow: inset 0 0 0 1px var(--tc-border-default); }
+.ui-al__avatar[data-kind="tool"] > svg { width: 12px; height: 12px; }
+/* The kind in words, quietly before the model: "Person · Maintainer" */
+.ui-al__kind { flex: none; }
+.ui-al__kind + .ui-al__model-name::before { content: "·"; margin: 0 var(--tc-space-1); }
 .ui-al__who { display: grid; min-width: 0; }
 .ui-al__name { overflow: hidden; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
 .ui-al__name-line { display: flex; align-items: center; min-width: 0; }

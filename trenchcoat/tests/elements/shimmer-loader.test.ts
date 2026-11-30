@@ -1,14 +1,22 @@
 /*
- * <tc-skeleton> and <tc-shimmer-text> in real browsers – the React components' contract and regression checks, ported.
+ * <tc-skeleton> and <tc-shimmer-text> in real browsers – the React components' contract and regression checks, ported;
+ * and <tc-shimmer-fade>: the delay, the least time shown, the cross-fade, reduced motion, aria-busy and its wrapper.
  */
 import { html } from "lit";
 import axe from "axe-core";
-import { afterEach, describe, expect, test } from "vitest";
+import * as React from "react";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/shimmer-loader";
-import { TcShimmerText, TcSkeleton } from "../../src/elements/shimmer-loader";
+import { TcShimmerText, TcSkeleton, type TcShimmerFade } from "../../src/elements/shimmer-loader";
+import { ShimmerFade } from "../../src/elements/react/shimmer-loader";
 import { cleanup, fixture, settle } from "./helpers";
 
-afterEach(cleanup);
+afterEach(() => {
+  vi.restoreAllMocks();
+  cleanup();
+});
 
 const until = async (check: () => boolean, ms = 2000) => {
   const end = performance.now() + ms;
@@ -120,5 +128,136 @@ describe("tc-shimmer-text", () => {
     </div>`);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});
+
+describe("tc-shimmer-fade", () => {
+  const make = (o: { loading?: boolean; delay?: number; min?: number; placeholder?: boolean } = {}) =>
+    fixture<TcShimmerFade>(
+      html`<tc-shimmer-fade ?loading=${o.loading} .delay=${o.delay ?? 60} .minDuration=${o.min ?? 150} lines="2">${o.placeholder ? html`<p slot="placeholder">Fetching…</p>` : ""}<p class="real">Sequencer run 318 queued</p></tc-shimmer-fade>`,
+    );
+  const real = (el: Element) => el.querySelector<HTMLElement>(".real")!;
+  const shown = (e: Element) => getComputedStyle(e).display !== "none";
+
+  test("not loading: just the content; no lines, not busy", async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("shm-fade");
+    expect(shown(real(el))).toBe(true);
+    expect(shown(el.querySelector(".ui-shm-fade__lines")!)).toBe(false);
+    expect(el.querySelector(".ui-shm-fade__lines")!.getAttribute("aria-hidden")).toBe("true");
+    expect(el.querySelectorAll(".ui-shm-fade__lines tc-skeleton")).toHaveLength(2);
+    expect(el.hasAttribute("aria-busy")).toBe(false);
+  });
+
+  test("a load faster than the delay never shows the lines", async () => {
+    const el = await make({ delay: 300 });
+    el.loading = true;
+    await settle();
+    expect(el.getAttribute("aria-busy")).toBe("true");
+    expect(el.phase).toBe("waiting");
+    expect(shown(real(el))).toBe(true);
+    el.loading = false;
+    await settle();
+    expect(el.phase).toBe("content");
+    expect(el.hasAttribute("aria-busy")).toBe(false);
+    await new Promise((r) => setTimeout(r, 350));
+    expect(el.phase).toBe("content");
+  });
+
+  test("a slow load: lines after the delay in the content's place, kept min-duration, then a cross-fade to the content", async () => {
+    const el = await make({ delay: 40, min: 250 });
+    el.loading = true;
+    await settle();
+    await expect.poll(() => el.phase).toBe("shimmer");
+    expect(shown(real(el))).toBe(false);
+    expect(shown(el.querySelector(".ui-shm-fade__lines")!)).toBe(true);
+    const at = performance.now();
+    el.loading = false;
+    await settle();
+    // Still the lines: they stay for min-duration
+    expect(el.phase).toBe("shimmer");
+    expect(el.getAttribute("aria-busy")).toBe("true");
+    await expect.poll(() => el.phase, { timeout: 2000 }).not.toBe("shimmer");
+    expect(performance.now() - at).toBeGreaterThanOrEqual(200);
+    // Fading: the content back, the lines over it fading out
+    if (el.phase === "fading") {
+      expect(shown(real(el))).toBe(true);
+      expect(getComputedStyle(el.querySelector(".ui-shm-fade__lines")!).position).toBe("absolute");
+    }
+    await expect.poll(() => el.phase, { timeout: 2000 }).toBe("content");
+    expect(el.hasAttribute("aria-busy")).toBe(false);
+    expect(shown(real(el))).toBe(true);
+    expect(shown(el.querySelector(".ui-shm-fade__lines")!)).toBe(false);
+  });
+
+  test("loading again while it fades goes back to waiting", async () => {
+    const el = await make({ delay: 20, min: 20 });
+    el.loading = true;
+    await expect.poll(() => el.phase).toBe("shimmer");
+    el.loading = false;
+    await expect.poll(() => el.phase).toBe("fading");
+    el.loading = true;
+    await settle();
+    expect(el.phase).toBe("waiting");
+    await expect.poll(() => el.phase).toBe("shimmer");
+  });
+
+  test("reduced motion swaps without the fade", async () => {
+    const mm = window.matchMedia;
+    vi.spyOn(window, "matchMedia").mockImplementation((q: string) => (q.includes("reduce") ? ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} } as unknown as MediaQueryList) : mm.call(window, q)));
+    const el = await make({ delay: 20, min: 20 });
+    el.loading = true;
+    await expect.poll(() => el.phase).toBe("shimmer");
+    const seen: string[] = [];
+    const mo = new MutationObserver(() => seen.push(el.dataset.phase!));
+    mo.observe(el, { attributes: true, attributeFilter: ["data-phase"] });
+    el.loading = false;
+    await expect.poll(() => el.phase).toBe("content");
+    mo.disconnect();
+    expect(seen).not.toContain("fading");
+  });
+
+  test("a child with slot=placeholder stands in instead of the lines", async () => {
+    const el = await make({ loading: true, delay: 20, placeholder: true });
+    expect(el.querySelector(".ui-shm-fade__lines")).toBeNull();
+    const ph = el.querySelector<HTMLElement>('[slot="placeholder"]')!;
+    expect(shown(ph)).toBe(false);
+    await expect.poll(() => el.phase).toBe("shimmer");
+    expect(shown(ph)).toBe(true);
+    expect(shown(real(el))).toBe(false);
+  });
+
+  test("React wrapper: loading, timing and a placeholder reach the element", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const render = (loading: boolean) =>
+      act(async () => root.render(React.createElement(ShimmerFade, { loading, delay: 20, minDuration: 30, lines: 4, placeholder: React.createElement("span", null, "Fetching…") }, React.createElement("p", { className: "real" }, "Entries"))));
+    await render(false);
+    const el = host.querySelector<TcShimmerFade>("tc-shimmer-fade")!;
+    expect(el.delay).toBe(20);
+    expect(el.minDuration).toBe(30);
+    expect(el.lines).toBe(4);
+    expect(el.querySelector('[slot="placeholder"]')!.getAttribute("aria-hidden")).toBe("true");
+    await render(true);
+    await expect.poll(() => el.phase).toBe("shimmer");
+    await render(false);
+    await expect.poll(() => el.phase).toBe("content");
+    expect(real(el).textContent).toBe("Entries");
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  test("axe: light and dark, showing the lines", async () => {
+    for (const theme of ["light", "dark"]) {
+      const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); color: var(--tc-text-primary)">
+        <tc-shimmer-fade loading .delay=${10} lines="3"><p>Sequencer run 318 queued</p></tc-shimmer-fade>
+        <tc-shimmer-fade><p>Spectrometer calibrated</p></tc-shimmer-fade>
+      </div>`);
+      const el = wrap.querySelector<TcShimmerFade>("tc-shimmer-fade")!;
+      await expect.poll(() => el.phase).toBe("shimmer");
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${theme} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      wrap.remove();
+    }
   });
 });

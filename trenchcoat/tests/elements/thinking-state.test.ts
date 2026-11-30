@@ -229,3 +229,143 @@ test("axe: no violations in either look", async () => {
   const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
   expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 });
+
+/* ---------- Deep research: the report outline ---------- */
+
+const FUNDERS: ThinkingStep = {
+  kind: "search",
+  label: "Searched funder guidance",
+  sources: [
+    { id: "guide", label: "Funder guide", href: "https://example.org/guide" },
+    { id: "rubric", label: "Scoring rubric", href: "https://example.org/rubric" },
+  ],
+  moreSources: [{ id: "faq", label: "Applicant FAQ" }],
+};
+const PILOT: ThinkingStep = { kind: "search", label: "Searched pilot results", sources: [{ id: "pilot", label: "Pilot report", href: "https://example.org/pilot" }] };
+const SECTIONS = [
+  { label: "Aims", state: "done" as const, sources: ["guide", "rubric"] },
+  { label: "Methods", state: "drafting" as const, sources: ["rubric", "pilot"] },
+  { label: "Budget", sources: ["faq"] },
+];
+const sectionRows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-think__section")];
+
+for (const look of ["standard", "clean"] as const) {
+  describe(`tc-thinking-state ${look}: sections`, () => {
+    test("each section shows its state and counts only the sources found so far", async () => {
+      const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} .steps=${[FUNDERS, PILOT]} progress="1" .sections=${SECTIONS}></tc-thinking-state>`);
+      const outline = el.querySelector(".ui-think__outline")!;
+      expect(outline.getAttribute("role")).toBe("group");
+      expect(el.querySelector(`#${outline.getAttribute("aria-labelledby")}`)!.textContent).toBe("Report outline");
+      const rows = sectionRows(el);
+      expect(rows.map((r) => r.dataset.state)).toEqual(["done", "drafting", "waiting"]);
+      expect(rows.map((r) => r.querySelector(".ui-think__section-count")!.textContent)).toEqual(["2 sources", "1 source", "1 source"]);
+      // The pilot search hasn't run yet; once it has, Methods has two
+      el.progress = 2;
+      await el.updateComplete;
+      expect(rows[1].querySelector(".ui-think__section-count")!.textContent).toBe("2 sources");
+      // Screen readers hear the state and the sources' names
+      expect(rows[1].querySelector(".ui-think__section-btn")!.textContent!.replace(/\s+/g, " ")).toContain("Methods 2 sources , drafting. Sources: Scoring rubric, Pilot report");
+    });
+
+    test("a picked section marks the sources that feed it; picking it again lets go", async () => {
+      const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} .steps=${[FUNDERS, PILOT]} progress="2" .sections=${SECTIONS}></tc-thinking-state>`);
+      const btn = sectionRows(el)[1].querySelector<HTMLButtonElement>(".ui-think__section-btn")!;
+      btn.click();
+      btn.blur();
+      await el.updateComplete;
+      expect(btn.getAttribute("aria-pressed")).toBe("true");
+      const marked = () => [...el.querySelectorAll<HTMLElement>(".ui-think__source[data-linked]")].map((c) => c.dataset.key);
+      expect(marked()).toEqual(["rubric", "pilot"]);
+      expect(sectionRows(el)[1].hasAttribute("data-linked")).toBe(true);
+      btn.click();
+      btn.blur();
+      await el.updateComplete;
+      expect(btn.getAttribute("aria-pressed")).toBe("false");
+      expect(marked()).toEqual([]);
+    });
+
+    test("a source under focus marks the sections it feeds, and says so to screen readers", async () => {
+      const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} .steps=${[FUNDERS]} progress="1" .sections=${SECTIONS}></tc-thinking-state>`);
+      const rubric = el.querySelector<HTMLAnchorElement>('a[data-key="rubric"]')!;
+      expect(rubric.textContent).toContain("Scoring rubric, feeds Aims, Methods");
+      rubric.focus();
+      await el.updateComplete;
+      expect(sectionRows(el).map((r) => r.hasAttribute("data-linked"))).toEqual([true, true, false]);
+      rubric.blur();
+      await el.updateComplete;
+      expect(sectionRows(el).some((r) => r.hasAttribute("data-linked"))).toBe(false);
+    });
+
+    test("without sections there's no outline, and sources say nothing more", async () => {
+      const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} .steps=${[FUNDERS]} progress="1"></tc-thinking-state>`);
+      expect(el.querySelector(".ui-think__outline")).toBeNull();
+      expect(el.querySelector('a[data-key="rubric"]')!.textContent).not.toContain("feeds");
+    });
+  });
+
+  /* ---------- The summary ---------- */
+
+  describe(`tc-thinking-state ${look}: summary`, () => {
+    const timed: ThinkingStep[] = [
+      { kind: "step", label: "Reading the call", ms: 2000, model: "Claude Haiku" },
+      { ...FUNDERS, ms: 9000, model: "Claude Opus" } as ThinkingStep,
+      { kind: "step", label: "Drafting the aims", ms: 300, model: "Claude Opus" },
+    ];
+
+    test("finished, it shows time per step, the models and the sources, and folds the steps away", async () => {
+      const opens: boolean[] = [];
+      const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} variant="summary" .steps=${timed} progress="3" @tc-open-change=${(e: CustomEvent) => opens.push(e.detail.open)}></tc-thinking-state>`);
+      expect(el.querySelector(".ui-think__summary")).toBeNull();
+      el.done = true;
+      await el.updateComplete;
+      const rows = [...el.querySelectorAll(".ui-think__time-row")];
+      expect(rows.map((r) => r.querySelector(".ui-think__time-label")!.textContent)).toEqual(["Reading the call", "Searched funder guidance", "Drafting the aims"]);
+      expect(rows.map((r) => r.querySelector(".ui-think__time-value")!.textContent)).toEqual(["2s", "9s", "<1s"]);
+      expect(el.querySelector(".ui-think__times")!.getAttribute("aria-label")).toBe("Time per step");
+      expect(el.querySelector(".ui-think__meta")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Models: Claude Haiku, Claude Opus 3 sources");
+      expect(opens).toEqual([false]);
+      const head = el.querySelector<HTMLButtonElement>(".ui-think__head")!;
+      expect(head.getAttribute("aria-expanded")).toBe("false");
+      head.click();
+      await el.updateComplete;
+      expect(head.getAttribute("aria-expanded")).toBe("true");
+    });
+
+    test("without ms, each step's time is measured from when it appeared", async () => {
+      const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} variant="summary" .steps=${[A, B]} progress="1"></tc-thinking-state>`);
+      await advance(el, 3000);
+      el.progress = 2;
+      await el.updateComplete;
+      await advance(el, 1000);
+      el.done = true;
+      await el.updateComplete;
+      expect([...el.querySelectorAll(".ui-think__time-value")].map((v) => v.textContent)).toEqual(["3s", "1s"]);
+    });
+
+    test("the trace variant shows no summary and keeps the steps open", async () => {
+      const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} .steps=${timed} progress="3" .done=${true}></tc-thinking-state>`);
+      expect(el.querySelector(".ui-think__summary")).toBeNull();
+      expect(el.open).toBe(true);
+    });
+  });
+}
+
+describe("sections and summary: axe", () => {
+  for (const look of ["standard", "clean"]) {
+    for (const scheme of ["light", "dark"]) {
+      test(`no axe violations, ${look} ${scheme}`, async () => {
+        vi.useRealTimers();
+        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas; padding: 8px`}>
+          <tc-thinking-state .steps=${[FUNDERS, PILOT]} progress="2" .sections=${SECTIONS}></tc-thinking-state>
+          <tc-thinking-state variant="summary" .steps=${[{ ...A, ms: 1200, model: "Claude Haiku" }, FUNDERS]} progress="2" .done=${true} .sections=${SECTIONS}></tc-thinking-state>
+        </div>`);
+        const [first] = wrap.querySelectorAll("tc-thinking-state");
+        first.querySelector<HTMLButtonElement>(".ui-think__section-btn")!.click();
+        await settle();
+        for (const a of wrap.getAnimations({ subtree: true })) if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish();
+        const { violations } = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      });
+    }
+  }
+});

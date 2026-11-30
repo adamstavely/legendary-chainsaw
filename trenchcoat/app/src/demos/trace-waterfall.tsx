@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type * as UI from "../../../src/elements/react";
 import type { TraceSpan } from "../../../src/elements/react";
+import { buttonSm, caption } from "../demo-kit";
 
 const S = 1000;
 
@@ -102,9 +103,17 @@ export default function Demo({ ui }: { ui: typeof UI }) {
     schedule(0);
     return () => window.clearTimeout(timer);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- one schedule for the demo's lifetime, from its first start
+  const [critical, setCritical] = useState(true);
   return (
-    <div style={{ width: "100%", maxWidth: 860 }}>
-      <TraceWaterfall key={round} root={at(RUN, clock)!} startedAt={startedAt} title="Trace" />
+    <div style={{ width: "100%", maxWidth: 860, display: "grid", gap: 12 }}>
+      <TraceWaterfall key={round} root={at(RUN, clock)!} startedAt={startedAt} title="Trace" criticalPath={critical} />
+      <div style={{ ...caption, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+        <span>Order by Cost lists the calls by what they cost; the critical path is the chain the run's length waited on.</span>
+        <span style={{ flex: "1 1 auto" }} />
+        <button type="button" style={buttonSm} aria-pressed={critical} onClick={() => setCritical(!critical)}>
+          {critical ? "Hide the critical path" : "Show the critical path"}
+        </button>
+      </div>
     </div>
   );
 }

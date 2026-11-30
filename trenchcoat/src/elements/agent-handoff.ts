@@ -68,6 +68,20 @@ export type AgentHandoffQueue = {
   items: AgentHandoffQueueItem[];
 };
 export type AgentHandoffView = "chain" | "pipeline";
+/** One line of the run log */
+export type AgentHandoffLogEntry = {
+  /** Who did it – an agent's name, a person or a tool */
+  who: string;
+  /** What happened, in a few words: "Passed 41 papers to Reader" */
+  what: string;
+  /** When – epoch ms, a Date or an ISO string */
+  at: number | Date | string;
+  /** More about it, in a line */
+  detail?: string;
+  /** This line is a handoff – it's marked in the log */
+  handoff?: boolean;
+};
+export type AgentHandoffLogExpandedChange = { logExpanded: boolean };
 export type AgentHandoffItemSelectedChange = { itemSelected: string | null; item: AgentHandoffQueueItem | null };
 export type AgentHandoffSelectedChange = { selected: string | null; handoff: AgentHandoffLink | null };
 
@@ -95,6 +109,13 @@ export type AgentHandoffLabels = {
   queueCount: string;
   queueEmpty: string;
   warning: string;
+  /** The run log's toggle */
+  runLog: string;
+  /** {n} – the run log's size */
+  logCount: string;
+  logCountOne: string;
+  /** The mark on a handoff in the run log */
+  handoffMark: string;
 };
 export const defaultAgentHandoffLabels: AgentHandoffLabels = {
   waiting: "Waiting",
@@ -115,6 +136,10 @@ export const defaultAgentHandoffLabels: AgentHandoffLabels = {
   queueCount: "{n} waiting",
   queueEmpty: "Nothing waiting.",
   warning: "Warning:",
+  runLog: "Run log",
+  logCount: "{n} entries",
+  logCountOne: "1 entry",
+  handoffMark: "Handoff",
 };
 
 /** A handoff's id: `from` and `to` joined, which is what `selected` holds */
@@ -122,6 +147,8 @@ export const agentHandoffId = (h: Pick<AgentHandoffLink, "from" | "to">) => `${h
 
 /* arrow-right-left: Lucide (ISC, lucide.dev) */
 const ICON = svg`<path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"></path>`;
+const CHEVRON = svg`<path d="m6 9 6 6 6-6"></path>`;
+const when = (at: number | Date | string) => (at instanceof Date ? at : new Date(at));
 const WARN = svg`<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"></path><path d="M12 9v4M12 17h.01"></path>`;
 let instances = 0;
 
@@ -130,6 +157,7 @@ let instances = 0;
  * @tag tc-agent-handoff
  * @fires tc-selected-change - A handoff was opened or closed ({ selected, handoff }: AgentHandoffSelectedChange); cancelable – prevented, `selected` stays as it was
  * @fires tc-item-selected-change - A queue's item was picked or cleared ({ itemSelected, item }: AgentHandoffItemSelectedChange); cancelable – prevented, `itemSelected` stays as it was
+ * @fires tc-log-expanded-change - The run log was opened or closed ({ logExpanded }: AgentHandoffLogExpandedChange); cancelable – prevented, `logExpanded` stays as it was
  */
 export class TcAgentHandoff extends TcElement {
   static override ui = "agh";
@@ -156,6 +184,11 @@ export class TcAgentHandoff extends TcElement {
   @property() accessor locale: string | undefined = undefined;
   /** Rename any of the words */
   @property({ attribute: false }) accessor labels: Partial<AgentHandoffLabels> = {};
+  /** The run log: who did what and when, shown under the handoffs as a list that opens and closes, oldest first, with
+   *  handoffs marked. Nothing is shown without it */
+  @property({ attribute: false }) accessor log: AgentHandoffLogEntry[] = [];
+  /** Whether the run log is open. Changed by the user unless a tc-log-expanded-change listener calls preventDefault() */
+  @property({ type: Boolean, attribute: "log-expanded", reflect: true }) accessor logExpanded = false;
 
   /** The handoff that holds the one tab stop */
   @state() private accessor active: string | null = null;
@@ -274,6 +307,50 @@ export class TcAgentHandoff extends TcElement {
     const id = all[next]!.id;
     this.activeItem = id;
     this.updateComplete.then(() => this.querySelector<HTMLElement>(`[data-item="${CSS.escape(id)}"]`)?.focus());
+  }
+
+  private setLogExpanded(logExpanded: boolean) {
+    if (this.emit<AgentHandoffLogExpandedChange>("tc-log-expanded-change", { logExpanded }, { cancelable: true })) this.logExpanded = logExpanded;
+  }
+
+  private time(d: Date) {
+    try {
+      return new Intl.DateTimeFormat(this.locale, { hour: "numeric", minute: "2-digit", second: "2-digit" }).format(d);
+    } catch {
+      return d.toISOString();
+    }
+  }
+
+  /** The run log: a toggle and, open, the entries oldest first – newest last – with handoffs marked */
+  private renderLog() {
+    const w = this.words;
+    const entries = this.log
+      .map((e, i) => ({ e, d: when(e.at), i }))
+      .sort((a, b) => a.d.getTime() - b.d.getTime() || a.i - b.i);
+    const open = this.logExpanded;
+    const panel = `${this.uid}-log`;
+    const count = entries.length === 1 ? w.logCountOne : w.logCount.replace("{n}", String(entries.length));
+    return html`<div class="ui-agh__log" ?data-open=${open}>
+      <button type="button" class="ui-agh__log-toggle" aria-expanded=${open ? "true" : "false"} aria-controls=${open ? panel : nothing} @click=${() => this.setLogExpanded(!open)}>
+        <svg class="ui-agh__chevron" viewBox="0 0 24 24" aria-hidden="true">${CHEVRON}</svg>
+        <span class="ui-agh__log-title">${w.runLog}</span>
+        <span class="ui-agh__log-count">${count}</span>
+      </button>
+      ${open
+        ? html`<ol class="ui-agh__log-list" id=${panel} aria-label=${w.runLog}>
+            ${entries.map(({ e, d }) => {
+              const valid = !Number.isNaN(d.getTime());
+              return html`<li class="ui-agh__entry" ?data-handoff=${!!e.handoff}>
+                <time class="ui-agh__entry-time" datetime=${valid ? d.toISOString() : nothing}>${valid ? this.time(d) : String(e.at)}</time>
+                <span class="ui-agh__entry-body">
+                  <span class="ui-agh__entry-line"><span class="ui-agh__entry-who">${e.who}</span> <span class="ui-agh__entry-what">${e.what}</span>${e.handoff ? html` <span class="ui-agh__entry-mark">${w.handoffMark}</span>` : nothing}</span>
+                  ${e.detail ? html`<span class="ui-agh__entry-detail">${e.detail}</span>` : nothing}
+                </span>
+              </li>`;
+            })}
+          </ol>`
+        : nothing}
+    </div>`;
   }
 
   private cost(value: number) {
@@ -409,6 +486,7 @@ export class TcAgentHandoff extends TcElement {
               )}
             </ol>`
           : html`<p class="ui-agh__empty">${w.empty}</p>`}
+        ${this.log.length ? this.renderLog() : nothing}
       </div>`;
   }
 
@@ -486,6 +564,26 @@ export class TcAgentHandoff extends TcElement {
 .ui-agh__item-detail, .ui-agh__item-status { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); overflow-wrap: anywhere; }
 .ui-agh__warning { display: flex; align-items: flex-start; gap: var(--tc-space-1); color: var(--tc-status-warning-fg); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); }
 .ui-agh__mark { flex: none; width: var(--tc-space-3); height: var(--tc-space-3); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The run log: a quiet toggle under the handoffs, and a compact list with the time in its own column */
+.ui-agh__log { border-top: var(--tc-hairline) solid var(--tc-border-subtle); padding: var(--tc-space-1) var(--tc-space-2); }
+.ui-agh__log-toggle { display: flex; align-items: center; gap: var(--tc-space-1-5); width: 100%; min-height: var(--tc-control-h-sm); padding: var(--tc-space-1) var(--tc-space-2); border: 0; border-radius: var(--tc-control-radius-sm); background: none; color: var(--tc-text-secondary); font: inherit; font-size: var(--tc-font-size-xs); text-align: left; cursor: pointer; }
+.ui-agh__log-toggle:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
+.ui-agh__log-toggle:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+.ui-agh__log-title { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
+.ui-agh__chevron { flex: none; width: var(--tc-space-3); height: var(--tc-space-3); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-90deg); transition: transform var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-agh__log[data-open] .ui-agh__chevron { transform: none; }
+.ui-agh__log-list { display: grid; gap: var(--tc-space-0-5); padding: var(--tc-space-1) var(--tc-space-2) var(--tc-space-2); list-style: none; font-size: var(--tc-font-size-xs); }
+.ui-agh__entry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--tc-space-3); padding: var(--tc-space-1) var(--tc-space-2); border-radius: var(--tc-control-radius-sm); }
+.ui-agh__entry[data-handoff] { background: var(--tc-fill-hover); }
+.ui-agh__entry-time { color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-agh__entry-body { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
+.ui-agh__entry-line { overflow-wrap: anywhere; }
+.ui-agh__entry-who { font-weight: var(--tc-font-weight-medium); }
+.ui-agh__entry-detail { color: var(--tc-text-secondary); overflow-wrap: anywhere; }
+.ui-agh__entry-mark { display: inline-block; padding: 0 var(--tc-space-1); border-radius: var(--tc-pill-radius); background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-agh__chevron { transition: none; }
+}
 @container (max-width: 640px) {
   .ui-agh__pipeline { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-2); overflow-x: visible; }
   .ui-agh__stage, .ui-agh__queue { grid-row: auto; grid-column: auto; }

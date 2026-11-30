@@ -1,7 +1,21 @@
+import { useState } from "react";
 import type * as UI from "../../../../src/elements/react";
 
+/* The lab's instrument log loads on demand: “Fast load” answers in 100 ms, before the lines would show, so nothing
+   flashes; “Slow load” takes two seconds, so the lines stand in and then cross-fade to the entries */
+const LOG = ["Spectrometer calibrated – 09:12", "Microscope slides 14–22 imaged – 10:40", "Sequencer run 318 queued – 11:05"];
+
 export default function Demo({ ui }: { ui: typeof UI }) {
-  const { Skeleton, ShimmerText } = ui;
+  const { Skeleton, ShimmerText, ShimmerFade } = ui;
+  const [loading, setLoading] = useState(false);
+  const [loads, setLoads] = useState(0);
+  const load = (ms: number) => {
+    setLoading(true);
+    window.setTimeout(() => {
+      setLoads((n) => n + 1);
+      setLoading(false);
+    }, ms);
+  };
   return (
     <div style={{ width: "100%", maxWidth: 420, display: "grid", gap: 20 }}>
       <div
@@ -34,6 +48,24 @@ export default function Demo({ ui }: { ui: typeof UI }) {
       </div>
       <div style={{ fontSize: "var(--tc-font-size-lg-plus, 15px)", fontWeight: "var(--tc-font-weight-medium, 500)" }}>
         <ShimmerText>Thinking…</ShimmerText>
+      </div>
+      <div style={{ display: "grid", gap: 10 }}>
+        <ShimmerFade loading={loading} lines={3} style={{ minHeight: 72 }}>
+          <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 6, fontSize: "var(--tc-font-size-md, 14px)", color: "var(--tc-text-primary, light-dark(#171717, #f5f5f5))" }}>
+            {LOG.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </ShimmerFade>
+        <div style={{ display: "flex", gap: 8, fontSize: "var(--tc-font-size-sm, 13px)", color: "var(--tc-text-muted, light-dark(#646464, #9a9aa1))", alignItems: "center" }}>
+          <button type="button" disabled={loading} onClick={() => load(100)}>
+            Fast load
+          </button>
+          <button type="button" disabled={loading} onClick={() => load(2000)}>
+            Slow load
+          </button>
+          <span aria-live="polite">{loading ? "Loading the log…" : loads ? `Loaded ${loads} time${loads === 1 ? "" : "s"}` : ""}</span>
+        </div>
       </div>
     </div>
   );

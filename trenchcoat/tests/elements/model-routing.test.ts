@@ -9,9 +9,9 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/model-routing";
-import type { ModelRoutingValue, RouteTarget, RouteTargetHealth, TcModelRouting } from "../../src/elements/model-routing";
+import type { ModelRoutingValue, RouteTarget, RouteTargetHealth, RouteTraffic, RouteViewChange, TcModelRouting } from "../../src/elements/model-routing";
 import { ModelRouting } from "../../src/elements/react/model-routing";
-import { cleanup, fixture, settle } from "./helpers";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -285,6 +285,192 @@ describe("tc-model-routing", () => {
       </div>`);
       await settle();
       for (const a of document.getAnimations()) if (a.effect?.getTiming().iterations !== Infinity) a.finish();
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+
+  /* ---------- Agents, people, escalation and traffic ---------- */
+
+  const MIXED: RouteTarget[] = [
+    ...TARGETS,
+    { id: "clause", label: "Clause agent", kind: "agent", region: "EU" },
+    { id: "team", label: "Contracts team", kind: "person" },
+  ];
+  const ESCALATING: ModelRoutingValue = {
+    rules: [...VALUE.rules.slice(0, 2), { id: "r4", name: "Clause questions", conditions: ["Question names a clause"], target: "clause" }],
+    fallbacks: ["main"],
+    escalation: { below: 0.7, target: "team", note: "Reviewed within 4 working hours" },
+  };
+  const TRAFFIC: Record<string, RouteTraffic> = {
+    main: { requests: 300, cost: 12, quality: 0.9 },
+    mini: { requests: 600, cost: 3, quality: 0.8 },
+    clause: { requests: 100, cost: 15, quality: 0.95 },
+  };
+  const mountMixed = (look: "standard" | "clean" = "standard", extra: Partial<TcModelRouting> = {}) =>
+    fixture<TcModelRouting>(html`<tc-model-routing look=${look} .targets=${MIXED} .value=${ESCALATING} .traffic=${extra.traffic ?? TRAFFIC} view=${extra.view ?? "volume"}></tc-model-routing>`);
+  const shares = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-mrt__share")].map((r) => [r.dataset.id, r.querySelector(".ui-mrt__share-figure")!.textContent]);
+
+  test("targets can be agents or people: drawn with their own mark and named in words", async () => {
+    const el = await mountMixed();
+    const clause = rules(el)[2].querySelector<HTMLElement>(".ui-mrt__target")!;
+    expect(clause.dataset.kind).toBe("agent");
+    expect(clause.querySelector(".ui-mrt__kind-icon")).toBeTruthy();
+    expect(clause.querySelector(".ui-mrt__kind")!.textContent).toBe("Agent");
+    const model = rules(el)[0].querySelector<HTMLElement>(".ui-mrt__target")!;
+    expect(model.dataset.kind).toBe("model");
+    expect(model.querySelector(".ui-mrt__kind")).toBeNull();
+    // Add a fallback names the kind of agents and people
+    expect([...el.querySelectorAll(".ui-mrt__select option")].map((o) => o.textContent)).toContain("Contracts team · Person");
+  });
+
+  test("escalation: its own path with the threshold in words; an escalated test lights it", async () => {
+    const el = await mountMixed();
+    const esc = el.querySelector<HTMLElement>(".ui-mrt__escalation")!;
+    expect(esc.getAttribute("role")).toBe("group");
+    expect(document.getElementById(esc.getAttribute("aria-labelledby")!)!.textContent).toBe("If unsure, escalate");
+    expect(esc.querySelector(".ui-mrt__cond")!.textContent).toBe("Confidence is under 70%");
+    expect(esc.querySelector(".ui-mrt__target")!.getAttribute("data-kind")).toBe("person");
+    expect(esc.querySelector(".ui-mrt__esc-note")!.textContent).toBe("Reviewed within 4 working hours");
+    expect(esc.dataset.path).toBe("");
+    el.testResult = { input: "Is this an order form?", rule: null, target: "team", escalated: true, reasons: ["The classifier is 52% sure."] };
+    await settle();
+    expect(esc.dataset.path).toBe("hit");
+    expect(esc.querySelector(".ui-mrt__hit")!.textContent).toBe("Escalated");
+    expect(el.path!.fallbacks).toEqual(["after"]);
+    expect(el.querySelector(".ui-mrt__otherwise")!.getAttribute("data-path")).toBe("after");
+    expect(el.querySelector(".ui-mrt__verdict")!.textContent!.replace(/\s+/g, " ")).toBe("No rule matched, but confidence was under 70%, so it escalates to Contracts team.");
+    el.testResult = { input: "short", rule: "r2", target: "mini", reasons: [] };
+    await settle();
+    expect(esc.dataset.path).toBe("after");
+    // Reordering keeps the escalation in the value
+    let sent: ModelRoutingValue | undefined;
+    on(el, "tc-value-change", (e) => (sent = e.detail.value as ModelRoutingValue));
+    key(handle(el, "rules", 0), "ArrowDown");
+    await settle();
+    expect(sent!.escalation).toEqual(ESCALATING.escalation);
+  });
+
+  test("traffic: one row per target, most first, by volume, cost or quality", async () => {
+    const el = await mountMixed();
+    const section = el.querySelector<HTMLElement>(".ui-mrt__traffic")!;
+    expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent).toBe("Recent traffic");
+    // Volume: shares worked out from requests
+    expect(shares(el)).toEqual([
+      ["mini", "60% · 600 requests"],
+      ["main", "30% · 300 requests"],
+      ["clause", "10% · 100 requests"],
+    ]);
+    expect(el.querySelector(".ui-mrt__shares")!.getAttribute("aria-label")).toBe("Recent traffic, by volume");
+    expect([...el.querySelectorAll<HTMLElement>(".ui-mrt__seg")].map((x) => x.style.flexGrow)).toEqual(["0.6", "0.3", "0.1"]);
+    expect(el.querySelector(".ui-mrt__share .ui-mrt__share-name")!.textContent).toBe("Swift Mini");
+    expect(el.querySelector('.ui-mrt__share[data-id="clause"] .ui-mrt__kind')!.textContent).toBe("Agent");
+    // A target keeps its colour whatever the order
+    const colour = (id: string) => el.querySelector<HTMLElement>(`.ui-mrt__share[data-id="${id}"] .ui-mrt__swatch`)!.style.background;
+    const mini = colour("mini");
+    el.view = "cost";
+    await settle();
+    expect(shares(el)).toEqual([
+      ["clause", "$15.00 · 50% of spend"],
+      ["main", "$12.00 · 40% of spend"],
+      ["mini", "$3.00 · 10% of spend"],
+    ]);
+    expect(colour("mini")).toBe(mini);
+    el.view = "quality";
+    await settle();
+    expect(shares(el)).toEqual([
+      ["clause", "95% quality"],
+      ["main", "90% quality"],
+      ["mini", "80% quality"],
+    ]);
+    // Quality doesn't add up: no stacked split, each bar against 100%
+    expect(el.querySelector(".ui-mrt__split")).toBeNull();
+    expect(el.querySelector<HTMLElement>('.ui-mrt__share[data-id="mini"] .ui-mrt__share-bar > span')!.style.width).toBe("80%");
+  });
+
+  test("the view switch: a radio group with one tab stop; cancelable tc-view-change; views without data are left out", async () => {
+    const el = await mountMixed();
+    const seen: RouteViewChange[] = [];
+    on(el, "tc-view-change", (e) => seen.push(e.detail as RouteViewChange));
+    const group = el.querySelector(".ui-mrt__views")!;
+    expect(group.getAttribute("role")).toBe("radiogroup");
+    expect(group.getAttribute("aria-label")).toBe("Show traffic by");
+    const radios = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-mrt__view")];
+    expect(radios().map((r) => [r.textContent, r.getAttribute("aria-checked"), r.tabIndex])).toEqual([
+      ["Volume", "true", 0],
+      ["Cost", "false", -1],
+      ["Quality", "false", -1],
+    ]);
+    radios()[0].focus();
+    key(radios()[0], "ArrowRight");
+    await settle();
+    expect(seen).toEqual([{ view: "cost" }]);
+    expect(el.view).toBe("cost");
+    expect(el.getAttribute("view")).toBe("cost");
+    expect(document.activeElement!.textContent).toBe("Cost");
+    key(document.activeElement!, "End");
+    await settle();
+    expect(el.view).toBe("quality");
+    key(document.activeElement!, "ArrowRight");
+    await settle();
+    expect(el.view).toBe("volume");
+    // Prevented: reported, not applied
+    on(el, "tc-view-change", (e) => e.preventDefault());
+    radios()[1].click();
+    await settle();
+    expect(seen.at(-1)).toEqual({ view: "cost" });
+    expect(el.view).toBe("volume");
+    // Only volume data: no switch; a view with no data falls back to one that has it
+    el.traffic = { main: { share: 0.7 }, mini: { share: 0.3 } };
+    el.view = "cost";
+    await settle();
+    expect(el.querySelector(".ui-mrt__views")).toBeNull();
+    // The numbers roll to the new split
+    await expect.poll(() => shares(el), { timeout: 3000 }).toEqual([
+      ["main", "70%"],
+      ["mini", "30%"],
+    ]);
+    // No traffic: no section
+    el.traffic = {};
+    await settle();
+    expect(el.querySelector(".ui-mrt__traffic")).toBeNull();
+  });
+
+  test("traffic numbers roll to new values when the page raises them", async () => {
+    const el = await mountMixed();
+    el.traffic = { ...TRAFFIC, mini: { ...TRAFFIC.mini, requests: 900 } };
+    await settle();
+    await expect.poll(() => el.querySelector('.ui-mrt__share[data-id="mini"] .ui-mrt__share-figure')!.textContent, { timeout: 3000 }).toBe("69% · 900 requests");
+  });
+
+  test("React wrapper: view uncontrolled with onViewChange; controlled view is reported, not applied", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const onViewChange = vi.fn();
+    await act(async () => root.render(React.createElement(ModelRouting, { targets: MIXED, defaultValue: ESCALATING, traffic: TRAFFIC, defaultView: "cost", onViewChange })));
+    await settle();
+    const el = host.querySelector<TcModelRouting>("tc-model-routing")!;
+    expect(el.view).toBe("cost");
+    await act(async () => el.querySelectorAll<HTMLButtonElement>(".ui-mrt__view")[2].click());
+    await settle();
+    expect(onViewChange).toHaveBeenCalledWith("quality");
+    expect(el.view).toBe("quality");
+    await act(async () => root.render(React.createElement(ModelRouting, { targets: MIXED, defaultValue: ESCALATING, traffic: TRAFFIC, view: "volume", onViewChange })));
+    await settle();
+    await act(async () => el.querySelectorAll<HTMLButtonElement>(".ui-mrt__view")[1].click());
+    await settle();
+    expect(onViewChange).toHaveBeenLastCalledWith("cost");
+    expect(el.view).toBe("volume");
+    await act(async () => root.unmount());
+  });
+
+  for (const theme of ["light", "dark"] as const)
+    test(`axe: agents, escalation and traffic in both looks (${theme})`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme}>
+        <tc-model-routing heading="Mixed" .targets=${MIXED} .value=${ESCALATING} .traffic=${TRAFFIC} .testResult=${{ input: "a", rule: null, target: "team", escalated: true, reasons: [] }}></tc-model-routing>
+        <tc-model-routing look="clean" heading="Mixed clean" view="cost" .targets=${MIXED} .value=${ESCALATING} .traffic=${TRAFFIC}></tc-model-routing>
+        <tc-model-routing look="clean" heading="Quality" view="quality" .targets=${MIXED} .value=${ESCALATING} .traffic=${TRAFFIC} .testResult=${{ input: "b", rule: "r1", target: "long", reasons: [] }}></tc-model-routing>
+      </div>`);
+      await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });

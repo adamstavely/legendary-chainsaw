@@ -19,6 +19,10 @@ import { AriaForwardController } from "./internal/controllers";
  * aria-label / aria-labelledby on the host name the radiogroup (or tablist) inside. Every pick fires a cancelable
  * `tc-value-change` ({ value }): call preventDefault() to keep control of `value` yourself. With `name`, a hidden input
  * submits the value with the surrounding form.
+ *
+ * `multiple` turns it into a row of toggles: any number of options can be on at once (`values`), each a toggle button
+ * (aria-pressed) in a group, its own chip filled while it's on. ← → Home End move between them, Space or Enter toggles
+ * one, and `min` keeps that many on. Every toggle fires a cancelable `tc-values-change` ({ values }) with the full list.
  */
 
 export type SegmentOption = {
@@ -40,6 +44,8 @@ export type SegmentOption = {
 
 export type SegmentValueChange = { value: string };
 export type SegmentValueChangeEvent = CustomEvent<SegmentValueChange>;
+/** tc-values-change, with `multiple`: the options that would be on, in the options' order */
+export type SegmentValuesChange = { values: string[] };
 
 type Press = { id: number; touch: boolean; drag: boolean; x: number; moved: boolean };
 
@@ -49,6 +55,7 @@ const show = (v: string | Element) => (typeof v === "string" ? v : v.cloneNode(t
  * Switch between two to six options, with a sliding indicator.
  * @tag tc-segmented-control
  * @fires tc-value-change - The user picked an option ({ value }: SegmentValueChange); cancelable
+ * @fires tc-values-change - With `multiple`, the user turned an option on or off ({ values }: SegmentValuesChange); cancelable – prevented, `values` stays as it was
  */
 export class TcSegmentedControl extends TcElement {
   static override ui = "seg";
@@ -72,6 +79,12 @@ export class TcSegmentedControl extends TcElement {
   @property() accessor name: string | undefined = undefined;
   /** The id of the form the hidden input belongs to, when the control sits outside it */
   @property() accessor form: string | undefined = undefined;
+  /** Several options can be on at once: a group of toggle buttons, read from and written to `values` */
+  @property({ type: Boolean, reflect: true }) accessor multiple = false;
+  /** With `multiple`: the options that are on. Changed by the user unless a tc-values-change listener calls preventDefault() */
+  @property({ attribute: false }) accessor values: string[] = [];
+  /** With `multiple`: how many options must stay on – the last ones can't be turned off */
+  @property({ type: Number }) accessor min = 0;
 
   /** Latest value without waiting for a render – dragging picks several options in one frame */
   private latest: string | undefined = undefined;
@@ -83,6 +96,8 @@ export class TcSegmentedControl extends TcElement {
   private ro?: ResizeObserver;
   private roFrame = 0;
   private readyFrame = 0;
+  /** With `multiple`: the option that takes Tab (roving focus), as an index into `options` */
+  private focusAt = -1;
 
   constructor() {
     super();
@@ -210,7 +225,8 @@ export class TcSegmentedControl extends TcElement {
     const p = this.pill;
     if (!t || !p) return;
     const btn = t.querySelector<HTMLElement>(":scope > .ui-seg__opt[data-active]");
-    if (!btn || !btn.offsetWidth) {
+    // Several on at once: each chip is filled on its own, so there's no indicator to slide
+    if (this.multiple || !btn || !btn.offsetWidth) {
       p.style.opacity = "0";
       return;
     }
@@ -255,12 +271,26 @@ export class TcSegmentedControl extends TcElement {
     const s = this.scroller;
     const t = this.track;
     const btn = t?.querySelector<HTMLElement>(":scope > .ui-seg__opt[data-active]");
-    if (!s || !t || !btn || s.scrollWidth <= s.clientWidth + 1) return;
+    if (this.multiple || !s || !t || !btn || s.scrollWidth <= s.clientWidth + 1) return;
     const left = t.offsetLeft + btn.offsetLeft - (s.clientWidth - btn.offsetWidth) / 2;
     s.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
   }
 
+  /** With `multiple`: turns an option on or off, keeping at least `min` on */
+  private toggle(v: string) {
+    const opt = this.options.find((o) => o.value === v);
+    if (!opt || opt.disabled || this.disabled) return;
+    const on = new Set(this.values);
+    if (on.has(v)) {
+      if (on.size <= Math.max(0, this.min)) return;
+      on.delete(v);
+    } else on.add(v);
+    const values = this.options.map((o) => o.value).filter((x) => on.has(x));
+    if (this.emit<SegmentValuesChange>("tc-values-change", { values }, { cancelable: true })) this.values = values;
+  }
+
   private select(v: string) {
+    if (this.multiple) return this.toggle(v);
     const opt = this.options.find((o) => o.value === v);
     if (!opt || opt.disabled || this.disabled || v === this.latest) return;
     this.latest = v;
@@ -273,6 +303,22 @@ export class TcSegmentedControl extends TcElement {
     if (e.isComposing) return;
     const enabled = this.options.filter((o) => !o.disabled);
     if (!enabled.length || this.disabled) return;
+    if (this.multiple) {
+      // Arrows only move: Space and Enter press the button, which toggles it
+      const from = this.buttons().indexOf(e.target as HTMLElement);
+      const at = enabled.indexOf(this.options[from]);
+      let to: SegmentOption | undefined;
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = enabled[(at - 1 + enabled.length) % enabled.length];
+      else if (e.key === "ArrowRight" || e.key === "ArrowDown") to = enabled[(at + 1) % enabled.length];
+      else if (e.key === "Home") to = enabled[0];
+      else if (e.key === "End") to = enabled[enabled.length - 1];
+      if (!to) return;
+      e.preventDefault();
+      this.focusAt = this.options.indexOf(to);
+      this.requestUpdate();
+      this.buttons()[this.focusAt]?.focus();
+      return;
+    }
     const radio = this.kind === "radio";
     const prevKeys = radio ? ["ArrowLeft", "ArrowUp"] : ["ArrowLeft"];
     const nextKeys = radio ? ["ArrowRight", "ArrowDown"] : ["ArrowRight"];
@@ -313,7 +359,8 @@ export class TcSegmentedControl extends TcElement {
   };
 
   private onPointerDown = (e: PointerEvent) => {
-    if (this.disabled || e.button !== 0) return;
+    // Toggles have no pill to drag: a click toggles
+    if (this.disabled || this.multiple || e.button !== 0) return;
     const opt = this.optionAt(e.clientX);
     if (!opt || opt.disabled) return;
     const touch = e.pointerType === "touch";
@@ -358,14 +405,18 @@ export class TcSegmentedControl extends TcElement {
     const isTabs = this.kind === "tabs";
     const current = this.current;
     const activeIndex = this.options.findIndex((o) => o.value === current);
-    const tabbable = activeIndex >= 0 ? activeIndex : this.options.findIndex((o) => !o.disabled);
+    const multi = this.multiple;
+    const on = new Set(this.values);
+    const firstEnabled = this.options.findIndex((o) => !o.disabled);
+    const roving = this.focusAt >= 0 && this.options[this.focusAt] && !this.options[this.focusAt].disabled ? this.focusAt : this.options.findIndex((o) => !o.disabled && on.has(o.value));
+    const tabbable = multi ? (roving >= 0 ? roving : firstEnabled) : activeIndex >= 0 ? activeIndex : firstEnabled;
     return html`
       <div class="ui-seg__scroller" @scroll=${() => this.fades()}>
         <div
           class="ui-seg__track"
-          role=${isTabs ? "tablist" : "radiogroup"}
+          role=${multi ? "group" : isTabs ? "tablist" : "radiogroup"}
           aria-disabled=${ifDefined(this.disabled ? "true" : undefined)}
-          aria-orientation=${ifDefined(isTabs ? "horizontal" : undefined)}
+          aria-orientation=${ifDefined(isTabs && !multi ? "horizontal" : undefined)}
           @keydown=${this.onKeyDown}
           @pointerdown=${this.onPointerDown}
           @pointermove=${this.onPointerMove}
@@ -378,19 +429,23 @@ export class TcSegmentedControl extends TcElement {
             this.options,
             (o) => o.value,
             (o, i) => {
-              const active = i === activeIndex;
+              const active = multi ? on.has(o.value) : i === activeIndex;
               return html`<button
                 type="button"
                 class="ui-seg__opt"
-                role=${isTabs ? "tab" : "radio"}
-                aria-checked=${ifDefined(isTabs ? undefined : (active ? "true" : "false"))}
-                aria-selected=${ifDefined(isTabs ? (active ? "true" : "false") : undefined)}
-                aria-controls=${ifDefined(isTabs ? o.controls : undefined)}
+                role=${ifDefined(multi ? undefined : isTabs ? "tab" : "radio")}
+                aria-pressed=${ifDefined(multi ? (active ? "true" : "false") : undefined)}
+                aria-checked=${ifDefined(multi || isTabs ? undefined : (active ? "true" : "false"))}
+                aria-selected=${ifDefined(!multi && isTabs ? (active ? "true" : "false") : undefined)}
+                aria-controls=${ifDefined(!multi && isTabs ? o.controls : undefined)}
                 aria-label=${ifDefined(o.ariaLabel)}
                 ?data-active=${active}
                 ?disabled=${!!o.disabled || this.disabled}
                 tabindex=${i === tabbable ? 0 : -1}
-                @click=${() => this.select(o.value)}
+                @click=${() => {
+                  if (multi) this.focusAt = i;
+                  this.select(o.value);
+                }}
               ><span class="ui-seg__content">${o.icon ? html`<span class="ui-seg__icon">${o.icon.cloneNode(true)}</span>` : nothing}${o.label != null
                 ? clean
                   ? html`<span class="ui-seg__label">${show(o.label)}</span>`
@@ -402,7 +457,11 @@ export class TcSegmentedControl extends TcElement {
           )}
         </div>
       </div>
-      ${this.name !== undefined ? html`<input type="hidden" name=${this.name} form=${ifDefined(this.form)} .value=${current ?? ""} ?disabled=${this.disabled} />` : nothing}
+      ${this.name === undefined
+        ? nothing
+        : multi
+          ? this.values.map((v) => html`<input type="hidden" name=${this.name!} form=${ifDefined(this.form)} .value=${v} ?disabled=${this.disabled} />`)
+          : html`<input type="hidden" name=${this.name} form=${ifDefined(this.form)} .value=${current ?? ""} ?disabled=${this.disabled} />`}
     `;
   }
 
@@ -660,6 +719,11 @@ export class TcSegmentedControl extends TcElement {
 }
 :where([data-look="clean"], [data-look="clean"] *).ui-seg__pill[data-dir="right"] { transition-duration: var(--tc-duration-base), var(--tc-duration-fast), var(--tc-duration-quick), var(--tc-duration-quick); }
 :where([data-look="clean"], [data-look="clean"] *).ui-seg__pill[data-dir="left"] { transition-duration: var(--tc-duration-fast), var(--tc-duration-base), var(--tc-duration-quick), var(--tc-duration-quick); }
+/* Multiple: no sliding indicator – each option that's on is filled on its own, as the pill would fill it */
+:where([data-look="standard"], [data-look="standard"] *)[data-ui="seg"][multiple]:not([data-variant="underline"]) .ui-seg__opt[data-active] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); }
+:where([data-look="clean"], [data-look="clean"] *)[data-ui="seg"][multiple][data-variant="buttons"] .ui-seg__opt[data-active] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
+:where([data-look="clean"], [data-look="clean"] *)[data-ui="seg"][multiple][data-variant="tray"] .ui-seg__opt[data-active] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); }
+[data-ui="seg"][multiple][data-variant="underline"] .ui-seg__opt[data-active] { box-shadow: inset 0 -2px 0 var(--tc-text-primary); }
 /* Press feedback: the pill gives a little while held or dragged */
 [data-ui="seg"][data-pressed]:not([data-variant="underline"]) .ui-seg__pill { scale: 0.97; }
 /* Underline variant: text tabs on a hairline */

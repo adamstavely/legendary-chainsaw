@@ -4,10 +4,14 @@
  */
 import { html } from "lit";
 import axe from "axe-core";
+import * as React from "react";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/trace-waterfall";
-import type { TcTraceWaterfall, TraceOpenChange, TraceSpan } from "../../src/elements/trace-waterfall";
-import { cleanup, fixture, settle } from "./helpers";
+import type { TcTraceWaterfall, TraceOpenChange, TraceSortChange, TraceSpan } from "../../src/elements/trace-waterfall";
+import { TraceWaterfall, type TraceSpan as ReactSpan } from "../../src/elements/react/trace-waterfall";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -318,4 +322,143 @@ describe("tc-trace-waterfall", () => {
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
+
+  /* ---------- The critical path and the cost list ---------- */
+
+  // plan → slow (s1 → s2) → write is the chain the run waited on; fast ran alongside slow for free
+  const branchy: TraceSpan = {
+    id: "run",
+    name: "Review run",
+    kind: "agent",
+    status: "done",
+    start: 0,
+    end: 10000,
+    children: [
+      { id: "plan", name: "Plan the review", kind: "llm", status: "done", start: 0, end: 1000, cost: 0.05 },
+      { id: "fast", name: "list_files", kind: "tool", status: "done", start: 1000, end: 3000 },
+      {
+        id: "slow",
+        name: "Reader",
+        kind: "subagent",
+        status: "done",
+        start: 1000,
+        end: 7000,
+        children: [
+          { id: "s1", name: "fetch_doc", kind: "tool", status: "done", start: 1100, end: 4000 },
+          { id: "s2", name: "Summarize", kind: "llm", status: "done", start: 4100, end: 6900, cost: 0.2 },
+        ],
+      },
+      { id: "write", name: "Write the findings", kind: "llm", status: "done", start: 7000, end: 10000, cost: 0.25 },
+    ],
+  };
+  const critical = (el: Element) => Object.fromEntries(rows(el).map((r) => [r.dataset.id, r.dataset.critical]));
+
+  test("critical-path: worked out from the timings, the rest dimmed, the path in words", async () => {
+    const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall .root=${branchy} elapsed="10000"></tc-trace-waterfall>`);
+    expect(el.querySelector(".ui-tw__critical")).toBeNull();
+    expect(rows(el)[0].dataset.critical).toBeUndefined();
+    el.criticalPath = true;
+    await settle();
+    expect(el.hasAttribute("critical-path")).toBe(true);
+    expect(critical(el)).toEqual({ run: "on", plan: "on", fast: "off", slow: "on", s1: "on", s2: "on", write: "on" });
+    expect(el.querySelector(".ui-tw__critical")!.textContent).toBe("Critical path: 4 spans, 9.7s of 10s");
+    expect(el.criticalSummary).toBe("Critical path: 4 spans, 9.7s of 10s");
+    // Dimmed with token colours, not opacity; the path's bars get the accent edge
+    const fast = el.querySelector<HTMLElement>('.ui-tw__row[data-id="fast"] .ui-tw__bar')!;
+    const write = el.querySelector<HTMLElement>('.ui-tw__row[data-id="write"] .ui-tw__bar')!;
+    await finish(el);
+    expect(getComputedStyle(fast).opacity).toBe("1");
+    expect(getComputedStyle(fast).backgroundColor).not.toBe(getComputedStyle(el.querySelector<HTMLElement>('.ui-tw__row[data-id="plan"] .ui-tw__bar')!).backgroundColor);
+    expect(getComputedStyle(write).boxShadow).not.toBe("none");
+    // Screen readers hear it on each span of the path
+    expect(el.querySelector('.ui-tw__row[data-id="write"] .ui-tw__sr')!.textContent).toContain("on the critical path");
+    expect(el.querySelector('.ui-tw__row[data-id="fast"] .ui-tw__sr')!.textContent).not.toContain("critical");
+  });
+
+  test("criticalSpans: the app's own path overrides the worked-out one", async () => {
+    const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall critical-path .criticalSpans=${["run", "fast"]} .root=${branchy} elapsed="10000"></tc-trace-waterfall>`);
+    expect(critical(el)).toEqual({ run: "on", plan: "off", fast: "on", slow: "off", s1: "off", s2: "off", write: "off" });
+    expect(el.querySelector(".ui-tw__critical")!.textContent).toBe("Critical path: 1 span, 2.0s of 10s");
+  });
+
+  test("Order by Cost lists the calls most expensive first, with bars and shares; the keyboard moves between orders", async () => {
+    const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall .root=${branchy} elapsed="10000"></tc-trace-waterfall>`);
+    const seen: TraceSortChange[] = [];
+    el.addEventListener("tc-sort-change", (e) => seen.push((e as unknown as CustomEvent<TraceSortChange>).detail));
+    const radios = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-tw__sort")];
+    expect(el.querySelector('.ui-tw__sorts[role="radiogroup"]')!.getAttribute("aria-label")).toBe("Order by");
+    expect(radios().map((r) => [r.textContent, r.getAttribute("aria-checked"), r.tabIndex])).toEqual([
+      ["Timeline", "true", 0],
+      ["Cost", "false", -1],
+    ]);
+    expect(el.querySelector(".ui-tw__costs")).toBeNull();
+    radios()[1].click();
+    await settle();
+    expect(seen).toEqual([{ sort: "cost" }]);
+    expect(el.sort).toBe("cost");
+    expect(el.getAttribute("sort")).toBe("cost");
+    expect(el.querySelector<HTMLElement>(".ui-tw__body")!.hidden).toBe(true);
+    const list = el.querySelector(".ui-tw__costs")!;
+    expect(list.tagName).toBe("OL");
+    expect(list.getAttribute("aria-label")).toBe("Calls by cost, most expensive first");
+    const items = [...list.querySelectorAll<HTMLElement>(".ui-tw__cost")];
+    expect(items.map((i) => i.querySelector(".ui-tw__title")!.textContent)).toEqual(["Write the findings", "Summarize", "Plan the review"]);
+    expect(items.map((i) => i.querySelector(".ui-tw__cost-amount")!.textContent!.replace(/\s+/g, " "))).toEqual(["$0.25 · 50% of the run's cost", "$0.20 · 40% of the run's cost", "$0.05 · 10% of the run's cost"]);
+    expect(items.map((i) => i.querySelector<HTMLElement>(".ui-tw__cost-bar > span")!.style.width)).toEqual(["100%", "80%", "20%"]);
+    // Arrows move the choice and the focus; prevented, the order stays
+    const checked = el.querySelector<HTMLButtonElement>('.ui-tw__sort[aria-checked="true"]')!;
+    checked.focus();
+    key(checked, "ArrowLeft");
+    await settle();
+    expect(el.sort).toBe("time");
+    expect(document.activeElement!.textContent).toBe("Timeline");
+    expect(el.querySelector(".ui-tw__costs")).toBeNull();
+    el.addEventListener("tc-sort-change", (e) => e.preventDefault());
+    key(document.activeElement!, "End");
+    await settle();
+    expect(seen.at(-1)).toEqual({ sort: "cost" });
+    expect(el.sort).toBe("time");
+  });
+
+  test("without costs there is no Order by, and sort=cost shows the timeline", async () => {
+    const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall sort="cost" .root=${done} elapsed="3000"></tc-trace-waterfall>`);
+    expect(el.querySelector(".ui-tw__sorts")).toBeNull();
+    expect(el.querySelector(".ui-tw__costs")).toBeNull();
+    expect(el.querySelector<HTMLElement>(".ui-tw__body")!.hidden).toBe(false);
+  });
+
+  test("React wrapper: defaultSort and onSortChange uncontrolled; controlled sort is reported, not applied", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const onSortChange = vi.fn();
+    await act(async () => root.render(React.createElement(TraceWaterfall, { root: branchy as ReactSpan, elapsed: 10000, defaultSort: "cost", onSortChange, criticalPath: true })));
+    await settle();
+    const el = host.querySelector<TcTraceWaterfall>("tc-trace-waterfall")!;
+    expect(el.sort).toBe("cost");
+    expect(el.criticalPath).toBe(true);
+    await act(async () => el.querySelectorAll<HTMLButtonElement>(".ui-tw__sort")[0].click());
+    await settle();
+    expect(onSortChange).toHaveBeenCalledWith("time");
+    expect(el.sort).toBe("time");
+    await act(async () => root.render(React.createElement(TraceWaterfall, { root: branchy as ReactSpan, elapsed: 10000, sort: "time", onSortChange })));
+    await settle();
+    await act(async () => el.querySelectorAll<HTMLButtonElement>(".ui-tw__sort")[1].click());
+    await settle();
+    expect(onSortChange).toHaveBeenLastCalledWith("cost");
+    expect(el.sort).toBe("time");
+    await act(async () => root.unmount());
+  });
+
+  for (const theme of ["light", "dark"] as const)
+    test(`axe: the critical path and the cost list in both looks (${theme})`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme}>
+        <tc-trace-waterfall critical-path .root=${branchy} elapsed="10000" heading="Critical"></tc-trace-waterfall>
+        <tc-trace-waterfall look="clean" critical-path .root=${branchy} elapsed="10000" heading="Critical clean"></tc-trace-waterfall>
+        <tc-trace-waterfall sort="cost" critical-path .root=${branchy} elapsed="10000" heading="Costs"></tc-trace-waterfall>
+        <tc-trace-waterfall look="clean" sort="cost" .root=${branchy} elapsed="10000" heading="Costs clean"></tc-trace-waterfall>
+      </div>`);
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
 });

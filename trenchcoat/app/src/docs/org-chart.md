@@ -15,6 +15,11 @@ the next one. Pick a person and a strip under the chart shows their manager, the
 that moves there. The drawing scrolls inside the card – drag empty space to pan, and zoom with − / + / Fit. In a
 narrow container, or with `layout="list"`, it becomes an indented outline.
 
+Agents can sit in the same tree as the people they work beside: `kind: "agent"` draws a rounded-square agent mark
+instead of a picture, an "Agent" tag and who owns it (`owner`). `escalations` draw where a case goes when it's beyond
+someone – a dashed arrow from one card to another, apart from the reporting lines – with a legend under the chart and
+the paths in words.
+
 ## When to use
 
 - Showing a team, a department or a whole organisation's reporting lines.
@@ -34,12 +39,17 @@ narrow container, or with `layout="list"`, it becomes an indented outline.
 4. **Reports** `.ui-org__fold` – how many report to them; folds or opens the branch
 5. **Lines** `.ui-org__group` – from a manager to a bar over their reports
 6. **Strip** `.ui-org__strip` – the picked person's manager, them, and their reports
+7. **Agent** `.ui-org__card[data-agent]` – the agent mark, `.ui-org__kind` ("Agent") and `.ui-org__owner`
+8. **Escalations** `.ui-org__wire` – dashed arrows between cards; `.ui-org__legend` tells them from reporting lines, and
+   `.ui-org__esc-list` says each in words
 
 ## Looks
 
 Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
 People's cards are raised; a vacant role is a dashed outline with a plus where the picture would be; the picked person
-is tinted; search matches get an amber ring. A page can set `--tc-org-card-w` (196px), `--tc-org-gap` (the space a
+is tinted; search matches get an amber ring. An agent's mark is a rounded square (people are circles) with a blue
+"Agent" tag. Escalation arrows are dashed, in `--tc-org-escalation` (the warning colour), and are drawn only while both
+ends show – in the outline, the paths are listed in words instead. A page can set `--tc-org-card-w` (196px), `--tc-org-gap` (the space a
 reporting line crosses), `--tc-org-line` (its colour) and `--tc-org-view-h` (how tall the drawing grows before it
 scrolls).
 
@@ -59,23 +69,30 @@ scrolls).
 ## Screen readers
 
 - The chart is a `tree` named by the heading. Each person is a `treeitem` with their level, place among siblings,
-  open or folded state and whether they're picked. Each is named by name and title, plus "vacant" or "away".
+  open or folded state and whether they're picked. Each is named by name and title, plus "vacant", "agent" or "away",
+  and an agent's owner.
 - One person is in the tab order at a time; the reports buttons are for the pointer, as → and ← do the same.
 - The search's count is the field's description. Opening, folding, picking, matches and zoom are announced in a
   polite status line.
 - The strip is a group named after the picked person, and its people are buttons.
+- Escalations are a list named "Escalation paths" – "Grant intake escalates to Noah Fischer: Budgets over €250,000".
+  The arrows and the legend are hidden from screen readers.
 
 ## Content
 
 - List people in the order their manager would; reports are drawn in that order.
 - Keep titles short ("Head of Data", not "Head of the Data and Analytics Function").
 - Name vacant roles for the role ("Postdoctoral fellow"), with `status: "vacant"`.
+- Name an agent for its job ("Grant intake"), give it a `title` for what it does and an `owner` – the person who
+  answers for it.
+- Give each escalation a short `reason`: when it happens ("Budgets over €250,000").
 
 ## Do
 
 - Open the branches people came for with `expanded`, and pick the person with `selected`, when you link to the chart
   from someone's profile.
 - Let the outline take over on phones – it reads better than a pinched tree.
+- Open the branches at both ends of an escalation, so its arrow shows.
 
 ## Don't
 

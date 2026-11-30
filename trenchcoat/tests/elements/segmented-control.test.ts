@@ -1,10 +1,16 @@
 /*
- * <tc-segmented-control> in real browsers – the React component's contract and regression checks, ported.
+ * <tc-segmented-control> in real browsers – the React component's contract and regression checks, ported; and
+ * `multiple`: toggle buttons, `values`, `min`, the keyboard, the form and the React wrapper.
  */
 import { html } from "lit";
 import axe from "axe-core";
+import * as React from "react";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { userEvent } from "vitest/browser";
 import "../../src/elements/segmented-control";
+import { SegmentedControl } from "../../src/elements/react/segmented-control";
 import type { SegmentOption, SegmentValueChange, TcSegmentedControl } from "../../src/elements/segmented-control";
 import { cleanup, fixture, settle } from "./helpers";
 
@@ -214,4 +220,141 @@ test("axe: no violations in either look, radio and tabs", async () => {
   await Promise.all(document.getAnimations().map((a) => a.finished));
   const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
   expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+});
+
+describe("tc-segmented-control multiple", () => {
+  const tools: SegmentOption[] = [
+    { value: "spec", label: "Spectrometer" },
+    { value: "micro", label: "Microscope" },
+    { value: "seq", label: "Sequencer" },
+    { value: "off", label: "Offline", disabled: true },
+  ];
+  const toggles = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-seg__opt")];
+  const pressed = (el: Element) => toggles(el).map((b) => b.getAttribute("aria-pressed"));
+  const make = (o: { look?: "standard" | "clean"; values?: string[]; min?: number; variant?: string } = {}) =>
+    fixture<TcSegmentedControl>(
+      html`<tc-segmented-control look=${o.look ?? "standard"} variant=${o.variant ?? (undefined as never)} multiple aria-label="Instruments" .min=${o.min ?? 0} .values=${o.values ?? ["spec"]} .options=${tools}></tc-segmented-control>`,
+    );
+
+  test("a group of toggle buttons with aria-pressed; no radios, no pill", async () => {
+    const el = await make({ values: ["spec", "seq"] });
+    const group = el.querySelector('[role="group"]')!;
+    expect(group.getAttribute("aria-label")).toBe("Instruments");
+    expect(el.querySelector('[role="radio"], [role="radiogroup"]')).toBeNull();
+    expect(pressed(el)).toEqual(["true", "false", "true", "false"]);
+    expect(toggles(el).every((b) => !b.hasAttribute("aria-checked"))).toBe(true);
+    expect(el.querySelector<HTMLElement>(".ui-seg__pill")!.style.opacity).toBe("0");
+    // Each one that's on is filled on its own
+    expect(getComputedStyle(toggles(el)[0]).backgroundColor).not.toBe(getComputedStyle(toggles(el)[1]).backgroundColor);
+  });
+
+  test("a click toggles; the change carries the full list in the options' order; cancelable", async () => {
+    const el = await make({ values: ["seq"] });
+    const seen: string[][] = [];
+    el.addEventListener("tc-values-change", (e) => seen.push((e as CustomEvent).detail.values));
+    toggles(el)[0].click();
+    await settle();
+    expect(seen).toEqual([["spec", "seq"]]);
+    expect(el.values).toEqual(["spec", "seq"]);
+    toggles(el)[2].click();
+    await settle();
+    expect(el.values).toEqual(["spec"]);
+    const stop = (e: Event) => e.preventDefault();
+    el.addEventListener("tc-values-change", stop);
+    toggles(el)[1].click();
+    await settle();
+    expect(seen.at(-1)).toEqual(["spec", "micro"]);
+    expect(el.values).toEqual(["spec"]);
+    expect(pressed(el)).toEqual(["true", "false", "false", "false"]);
+    // A disabled option doesn't toggle
+    el.removeEventListener("tc-values-change", stop);
+    toggles(el)[3].click();
+    await settle();
+    expect(el.values).toEqual(["spec"]);
+  });
+
+  test("min keeps that many on", async () => {
+    const el = await make({ values: ["spec", "micro"], min: 1 });
+    toggles(el)[0].click();
+    await settle();
+    expect(el.values).toEqual(["micro"]);
+    const seen = vi.fn();
+    el.addEventListener("tc-values-change", seen);
+    toggles(el)[1].click();
+    await settle();
+    expect(seen).not.toHaveBeenCalled();
+    expect(el.values).toEqual(["micro"]);
+  });
+
+  test("keyboard: one tab stop; arrows, Home and End move without toggling, skipping disabled; Space and Enter toggle", async () => {
+    const el = await make({ values: ["micro"] });
+    expect(toggles(el).map((b) => b.tabIndex)).toEqual([-1, 0, -1, -1]);
+    toggles(el)[1].focus();
+    key(toggles(el)[1], "ArrowRight");
+    await settle();
+    expect(document.activeElement).toBe(toggles(el)[2]);
+    expect(el.values).toEqual(["micro"]);
+    expect(toggles(el).map((b) => b.tabIndex)).toEqual([-1, -1, 0, -1]);
+    key(toggles(el)[2], "ArrowRight");
+    await settle();
+    expect(document.activeElement).toBe(toggles(el)[0]);
+    key(toggles(el)[0], "End");
+    await settle();
+    expect(document.activeElement).toBe(toggles(el)[2]);
+    key(toggles(el)[2], "Home");
+    await settle();
+    expect(document.activeElement).toBe(toggles(el)[0]);
+    // Space and Enter press the button – a native button turns them into a click
+    await userEvent.keyboard(" ");
+    await settle();
+    expect(el.values).toEqual(["spec", "micro"]);
+    await userEvent.keyboard("{Enter}");
+    await settle();
+    expect(el.values).toEqual(["micro"]);
+  });
+
+  test("name submits a hidden input per option that's on", async () => {
+    const form = await fixture<HTMLFormElement>(html`<form><tc-segmented-control multiple name="tool" aria-label="Instruments" .values=${["spec", "seq"]} .options=${tools}></tc-segmented-control></form>`);
+    await settle();
+    expect(new FormData(form).getAll("tool")).toEqual(["spec", "seq"]);
+  });
+
+  test("React wrapper: values are controllable, and uncontrolled ones kept", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const changes: string[][] = [];
+    const props = { "aria-label": "Instruments", multiple: true, options: tools.map(({ value, label, disabled }) => ({ value, label: label as string, disabled })), onValuesChange: (v: string[]) => changes.push(v) };
+    await act(async () => root.render(React.createElement(SegmentedControl, { ...props, values: ["micro"] })));
+    await settle();
+    const el = host.querySelector<TcSegmentedControl>("tc-segmented-control")!;
+    toggles(el)[0].click();
+    await settle();
+    expect(changes).toEqual([["spec", "micro"]]);
+    expect(el.values).toEqual(["micro"]);
+    await act(async () => root.render(React.createElement(SegmentedControl, { ...props, key: "own", defaultValues: ["seq"] })));
+    await settle();
+    const own = host.querySelector<TcSegmentedControl>("tc-segmented-control")!;
+    expect(own.values).toEqual(["seq"]);
+    toggles(own)[1].click();
+    await settle();
+    expect(own.values).toEqual(["micro", "seq"]);
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  test("axe: both looks, every variant, light and dark", async () => {
+    for (const scheme of ["light", "dark"]) {
+      const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${scheme} style="padding: 16px; display: grid; gap: 12px; background: var(--tc-surface-base)">
+        <tc-segmented-control multiple aria-label="Standard" .values=${["spec"]} .options=${tools}></tc-segmented-control>
+        <tc-segmented-control multiple variant="underline" aria-label="Standard underline" .values=${["spec"]} .options=${tools}></tc-segmented-control>
+        <tc-segmented-control look="clean" multiple aria-label="Clean" .values=${["spec", "seq"]} .options=${tools}></tc-segmented-control>
+        <tc-segmented-control look="clean" multiple variant="tray" aria-label="Clean tray" .values=${["micro"]} .options=${tools}></tc-segmented-control>
+        <tc-segmented-control look="clean" multiple variant="underline" aria-label="Clean underline" .values=${["micro"]} .options=${tools}></tc-segmented-control>
+      </div>`);
+      await Promise.all(document.getAnimations().map((a) => a.finished));
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${scheme} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      wrap.remove();
+    }
+  });
 });

@@ -3,6 +3,8 @@ import * as React from "react";
 import { TcThinkingState, type ThinkingSource as ThinkingSourceData, type ThinkingStep as ThinkingStepData } from "../thinking-state";
 import { h, isNode, useControlled, useStaged } from "./internal";
 
+export type { ThinkingSection, ThinkingSectionState } from "../thinking-state";
+
 /** A source: the icon may be a React node */
 export type ThinkingSource = Omit<ThinkingSourceData, "icon"> & { icon?: React.ReactNode };
 export type ThinkingStep =

@@ -6,7 +6,7 @@ import axe from "axe-core";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/agent-lanes";
 import type { LaneTask, TcAgentLanes } from "../../src/elements/agent-lanes";
-import { cleanup, fixture, settle } from "./helpers";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -295,5 +295,64 @@ describe("tc-agent-lanes", () => {
     }
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});
+
+describe("tc-agent-lanes: people and tools", () => {
+  const mixed = [
+    { id: "ada", name: "Ada", model: "Opus 5.5" },
+    { id: "dana", name: "Dana Ortiz", kind: "person" as const, model: "Maintainer" },
+    { id: "ci", name: "CI", kind: "tool" as const, model: "Build runner" },
+  ];
+  const tasks: LaneTask[] = [
+    { ...done, handoffTo: "p" },
+    { id: "p", agentId: "dana", title: "Approve release", status: "waiting", start: NOW - 120_000, ask: "Ship it?", handoffTo: "t" },
+    { id: "t", agentId: "ci", title: "Build", status: "done", start: NOW - 900_000, end: NOW - 700_000 },
+  ];
+
+  test("a lane without a kind is an agent, drawn as before: initials, no kind in words", async () => {
+    const el = await fixture<TcAgentLanes>(html`<tc-agent-lanes .agents=${[mixed[0]]} .tasks=${[done]} .now=${NOW}></tc-agent-lanes>`);
+    const lane = el.querySelector(".ui-al__agent")!;
+    expect(lane.getAttribute("data-kind")).toBe("agent");
+    expect(lane.getAttribute("title")).toBe("Ada");
+    expect(lane.querySelector(".ui-al__kind")).toBeNull();
+    expect(lane.querySelector(".ui-al__avatar")!.textContent!.trim()).toBe("A");
+  });
+
+  test("a person is a circle and a tool a wrench, each named in words before the model", async () => {
+    const el = await fixture<TcAgentLanes>(html`<tc-agent-lanes .agents=${mixed} .tasks=${tasks} .now=${NOW}></tc-agent-lanes>`);
+    const [agent, person, tool] = [...el.querySelectorAll<HTMLElement>(".ui-al__agent")];
+    expect(person.getAttribute("data-kind")).toBe("person");
+    expect(person.querySelector(".ui-al__kind")!.textContent).toBe("Person");
+    expect(person.querySelector(".ui-al__model")!.textContent!.replace(/\s+/g, " ").trim()).toBe("PersonMaintainer");
+    expect(person.getAttribute("title")).toBe("Dana Ortiz – Person");
+    expect(person.querySelector(".ui-al__avatar")!.textContent!.trim()).toBe("DO");
+    expect(getComputedStyle(person.querySelector(".ui-al__avatar")!).borderRadius).toBe("50%");
+    expect(getComputedStyle(agent.querySelector(".ui-al__avatar")!).borderRadius).not.toBe("50%");
+    expect(tool.querySelector(".ui-al__kind")!.textContent).toBe("Tool");
+    expect(tool.querySelector(".ui-al__avatar svg")).toBeTruthy();
+    // The person's waiting step is a decision like an agent's, named for the person
+    const block = el.querySelector<HTMLButtonElement>('[data-task="p"]')!;
+    expect(block.getAttribute("aria-label")).toContain("Dana Ortiz: Approve release – Needs you");
+    expect(el.querySelector('.ui-al__lane[aria-label="CI\'s tasks"]')).toBeTruthy();
+  });
+
+  test("a tool's own logo replaces the wrench", async () => {
+    const logo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    logo.setAttribute("data-mine", "");
+    const el = await fixture<TcAgentLanes>(html`<tc-agent-lanes .agents=${[{ ...mixed[2], avatar: logo }]} .tasks=${[]} .now=${NOW}></tc-agent-lanes>`);
+    expect(el.querySelector('.ui-al__avatar[data-kind="tool"][data-logo] svg[data-mine]')).toBeTruthy();
+  });
+
+  test("axe: agents, people and tools in both looks and themes", async () => {
+    for (const look of ["standard", "clean"]) {
+      for (const scheme of ["light", "dark"]) {
+        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-lanes .agents=${mixed} .tasks=${tasks} .now=${NOW}></tc-agent-lanes></div>`);
+        await finish(wrap);
+        const { violations } = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+        expect(violations.map((v) => `${look} ${scheme} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+        wrap.remove();
+      }
+    }
   });
 });

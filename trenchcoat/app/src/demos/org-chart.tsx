@@ -1,10 +1,11 @@
 import { useState } from "react";
 import type * as UI from "../../../src/elements/react";
-import type { OrgChartPerson } from "../../../src/elements/react";
+import type { OrgChartEscalation, OrgChartPerson } from "../../../src/elements/react";
 import { caption, textButton } from "../demo-kit";
 
 /* A fictional research institute: a director, three departments (Research, Operations, Data) and their teams, two
-   open roles and someone away. Fold a branch with its "reports" button, search for a team, pick a person to see their
+   open roles, someone away, and two agents that work beside the teams – each with an owner and a path to escalate
+   what's beyond it, drawn as dashed arrows. Fold a branch with its "reports" button, search for a team, pick a person to see their
    manager and reports, or narrow the stage for the outline. */
 
 const PEOPLE: OrgChartPerson[] = [
@@ -24,6 +25,7 @@ const PEOPLE: OrgChartPerson[] = [
   { id: "o3", name: "Diego Ramos", title: "Technician", team: "Facilities", manager: "o1" },
   { id: "o4", name: "Grace Liu", title: "Grants manager", team: "Finance", manager: "ops" },
   { id: "o5", name: "Noah Fischer", title: "Finance officer", team: "Finance", manager: "o4" },
+  { id: "a1", name: "Grant intake", kind: "agent", title: "Screens new applications", team: "Finance", manager: "o4", owner: "o4" },
   { id: "o6", name: "Amara Obi", title: "People partner", team: "People", manager: "ops", status: "away" },
   { id: "d1", name: "Yusuf Kaya", title: "Data platform lead", team: "Platform", manager: "dat" },
   { id: "d2", name: "Sofia Rossi", title: "Data engineer", team: "Platform", manager: "d1" },
@@ -32,6 +34,13 @@ const PEOPLE: OrgChartPerson[] = [
   { id: "d5", name: "Mei Chen", title: "Data scientist", team: "Analytics", manager: "d4" },
   { id: "d6", name: "Omar Said", title: "Data scientist", team: "Analytics", manager: "d4" },
   { id: "d7", name: "Isla MacLeod", title: "Data steward", team: "Analytics", manager: "d4" },
+  { id: "a2", name: "Data checks", kind: "agent", title: "Validates new records", team: "Analytics", manager: "d4", owner: "d7" },
+];
+
+const ESCALATIONS: OrgChartEscalation[] = [
+  { from: "a1", to: "o5", reason: "Budgets over €250,000" },
+  { from: "a2", to: "d7", reason: "Records that fail a check twice" },
+  { from: "o4", to: "ops", reason: "Disputed awards" },
 ];
 
 export default function Demo({ ui }: { ui: typeof UI }) {
@@ -39,9 +48,9 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const [layout, setLayout] = useState<"auto" | "list">("auto");
   return (
     <div style={{ width: "100%", display: "grid", gap: 10 }}>
-      <OrgChart title="Northfield Research Institute" people={PEOPLE} defaultSelected="r1" layout={layout} />
+      <OrgChart title="Northfield Research Institute" people={PEOPLE} escalations={ESCALATIONS} defaultExpanded={["dir", "ops", "o4", "dat", "d4"]} defaultSelected="a1" layout={layout} />
       <div style={{ ...caption, textAlign: "center" }}>
-        Fold a branch, search “data”, or pick a person.{" "}
+        Fold a branch, search “data”, or pick a person or agent.{" "}
         <button type="button" style={textButton} onClick={() => setLayout((l) => (l === "list" ? "auto" : "list"))}>
           {layout === "list" ? "Show the chart" : "Show as a list"}
         </button>

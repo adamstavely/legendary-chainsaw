@@ -13,11 +13,20 @@ goes on, running bars grow, a “now” line moves across and the axis rescales 
 finished call is marked, branches fold into their parent as small marks, and any span opens a small window with its
 model, tokens, cost, input, output and error.
 
+`critical-path` highlights the chain of spans the run's length waited on – under each span, the child that ended
+last, then the one that ended last before it started, and so on – and dims the rest to neutral colours, with the
+path in words above the timeline: “Critical path: 4 spans, 12.3s of 14.1s”. Pass `criticalSpans` when the app works
+the path out itself. When spans carry a `cost`, Order by switches between the timeline and the calls by cost: the
+most expensive first, each with a bar against the priciest and its share of the run's cost (`sort`,
+`tc-sort-change`).
+
 ## When to use
 
 - Debugging why a run was slow, expensive or failed – which call took the time, which tool errored.
 - Watching a live run's steps arrive, with what they cost so far.
 - Developer and operator views of agent runs, where timing and overlap matter.
+- Finding what to speed up: the critical path shows which spans the run waited on, and which ran alongside for free.
+- Finding what to make cheaper: the cost list ranks the calls by what they cost.
 
 ## When not to use
 
@@ -34,6 +43,8 @@ model, tokens, cost, input, output and error.
 4. **Span** `.ui-tw__row` – one span: its name, detail, duration and cost on the left, its bar on the right
 5. **Bar** `.ui-tw__bar` – when the span ran, tinted by kind; red when it failed
 6. **Slowest** `.ui-tw__slow` – the mark on the slowest finished LLM or tool call
+7. **Tools** `.ui-tw__tools` – the critical path in words, and Order by (Timeline or Cost) when spans have costs
+8. **Cost list** `.ui-tw__costs` – with Order by Cost: each call's rank, name, cost bar, cost and share of the run
 
 ## Looks
 
@@ -57,6 +68,8 @@ One span is in the tab order at a time; the arrow keys move between spans.
 
 Moving to another span closes the open details, so they never cover the rows being read.
 
+Order by is a radio group with one tab stop: ← / → (or ↑ / ↓) pick Timeline or Cost, Home and End the first or last.
+
 ## Screen readers
 
 The spans are a `tree` named by the heading (“Trace”), each a `treeitem` with its level, position, `aria-expanded`
@@ -65,6 +78,10 @@ then its duration and cost (“Plan the research claude-opus, LLM call, Done, 2.
 many spans it hides (“+5 folded”), and the slowest call says “Slowest”. The run's status in the header is a polite
 live region, so “Done” or “Failed” is read when the run ends. The details are a `dialog` named “Plan the research
 details”, with the stats as a description list and a “Close details” button.
+
+With `critical-path`, a span on the path adds “on the critical path”, and the path in words is plain text above the
+tree. Order by is a `radiogroup` named “Order by”. The cost list is an ordered list named “Calls by cost, most
+expensive first”; each call reads its name, detail and kind, then its cost and its share “of the run's cost”.
 
 ## Content
 

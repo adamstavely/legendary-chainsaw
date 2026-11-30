@@ -9,7 +9,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/agent-handoff";
-import { agentHandoffId, type AgentHandoffItemSelectedChange, type AgentHandoffLink, type AgentHandoffQueue, type AgentHandoffSelectedChange, type AgentHandoffStep, type TcAgentHandoff } from "../../src/elements/agent-handoff";
+import { agentHandoffId, type AgentHandoffItemSelectedChange, type AgentHandoffLink, type AgentHandoffLogEntry, type AgentHandoffLogExpandedChange, type AgentHandoffQueue, type AgentHandoffSelectedChange, type AgentHandoffStep, type TcAgentHandoff } from "../../src/elements/agent-handoff";
 import { AgentHandoff } from "../../src/elements/react/agent-handoff";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
@@ -351,4 +351,111 @@ describe("accessibility", () => {
       });
     }
   }
+});
+
+describe("tc-agent-handoff: the run log", () => {
+  const T = Date.UTC(2026, 2, 10, 9);
+  // Out of order on purpose: the log sorts, oldest first
+  const LOG: AgentHandoffLogEntry[] = [
+    { who: "Reader", what: "Handed over to Writer", at: new Date(T + 30 * 60_000), handoff: true, detail: "Results and the brief" },
+    { who: "Scout", what: "Started the search", at: T },
+    { who: "Scout", what: "Handed over to Reader", at: new Date(T + 6 * 60_000).toISOString(), handoff: true },
+    { who: "Writer", what: "Started drafting", at: T + 31 * 60_000 },
+  ];
+  const logged = () => fixture<TcAgentHandoff>(html`<tc-agent-handoff .steps=${STEPS} .handoffs=${HANDOFFS} .log=${LOG} locale="en-US"></tc-agent-handoff>`);
+  const toggle = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-agh__log-toggle")!;
+
+  test("no log, no toggle", async () => {
+    const el = await chain();
+    expect(el.querySelector(".ui-agh__log")).toBeNull();
+  });
+
+  test("closed at first: a toggle with the count; opening shows every line oldest first, handoffs marked", async () => {
+    const el = await logged();
+    const t = toggle(el);
+    expect(text(t)).toBe("Run log 4 entries");
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    expect(el.querySelector(".ui-agh__log-list")).toBeNull();
+    const seen: AgentHandoffLogExpandedChange[] = [];
+    el.addEventListener("tc-log-expanded-change", (e) => seen.push((e as CustomEvent<AgentHandoffLogExpandedChange>).detail));
+    t.click();
+    await el.updateComplete;
+    expect(seen).toEqual([{ logExpanded: true }]);
+    expect(el.logExpanded).toBe(true);
+    expect(el.hasAttribute("log-expanded")).toBe(true);
+    const list = el.querySelector<HTMLOListElement>(".ui-agh__log-list")!;
+    expect(t.getAttribute("aria-controls")).toBe(list.id);
+    expect(list.getAttribute("aria-label")).toBe("Run log");
+    const rows = [...list.querySelectorAll(".ui-agh__entry")];
+    expect(rows.map((r) => text(r.querySelector(".ui-agh__entry-line")))).toEqual(["Scout Started the search", "Scout Handed over to Reader Handoff", "Reader Handed over to Writer Handoff", "Writer Started drafting"]);
+    expect(rows.map((r) => r.hasAttribute("data-handoff"))).toEqual([false, true, true, false]);
+    expect(rows[0]!.querySelector("time")!.getAttribute("datetime")).toBe(new Date(T).toISOString());
+    expect(text(rows[2]!.querySelector(".ui-agh__entry-detail"))).toBe("Results and the brief");
+    t.click();
+    await el.updateComplete;
+    expect(el.querySelector(".ui-agh__log-list")).toBeNull();
+  });
+
+  test("one entry says so; the words can be renamed", async () => {
+    const el = await fixture<TcAgentHandoff>(html`<tc-agent-handoff .steps=${STEPS} .handoffs=${HANDOFFS} .log=${[LOG[1]]} .labels=${{ runLog: "Activity" }}></tc-agent-handoff>`);
+    expect(text(toggle(el))).toBe("Activity 1 entry");
+  });
+
+  test("controlled: a prevented change leaves it closed; log-expanded opens it", async () => {
+    const el = await logged();
+    el.addEventListener("tc-log-expanded-change", (e) => e.preventDefault());
+    toggle(el).click();
+    await el.updateComplete;
+    expect(el.logExpanded).toBe(false);
+    el.logExpanded = true;
+    await el.updateComplete;
+    expect(el.querySelectorAll(".ui-agh__entry")).toHaveLength(4);
+  });
+
+  test("the toggle works by keyboard as a plain button, in the pipeline too", async () => {
+    const el = await fixture<TcAgentHandoff>(html`<tc-agent-handoff view="pipeline" .steps=${STEPS} .handoffs=${HANDOFFS} .log=${LOG}></tc-agent-handoff>`);
+    const t = toggle(el);
+    expect(t.tagName).toBe("BUTTON");
+    expect(t.type).toBe("button");
+    t.focus();
+    t.click();
+    await el.updateComplete;
+    expect(el.querySelector(".ui-agh__log-list")).toBeTruthy();
+    expect(document.activeElement).toBe(t);
+  });
+
+  test("axe: the open log, in both looks and themes", async () => {
+    for (const look of ["standard", "clean"]) {
+      for (const scheme of ["light", "dark"]) {
+        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-handoff .steps=${STEPS} .handoffs=${HANDOFFS} .log=${LOG} log-expanded></tc-agent-handoff></div>`);
+        await finish(wrap);
+        const { violations } = await axe.run(wrap);
+        expect(violations.map((v) => `${look} ${scheme} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+        wrap.remove();
+      }
+    }
+  });
+
+  test("React: uncontrolled survives re-rendering; controlled stays until the parent changes it", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const node = () => React.createElement(AgentHandoff, { steps: STEPS, handoffs: HANDOFFS, log: LOG });
+    await act(async () => root.render(node()));
+    await settle();
+    const el = host.querySelector<TcAgentHandoff>("tc-agent-handoff")!;
+    await act(async () => toggle(el).click());
+    await act(async () => root.render(node()));
+    await settle();
+    expect(el.logExpanded).toBe(true);
+    const seen: boolean[] = [];
+    await act(async () => root.render(React.createElement(AgentHandoff, { steps: STEPS, handoffs: HANDOFFS, log: LOG, logExpanded: false, onLogExpandedChange: (v: boolean) => seen.push(v) })));
+    await settle();
+    expect(el.logExpanded).toBe(false);
+    await act(async () => toggle(el).click());
+    await settle();
+    expect(seen).toEqual([true]);
+    expect(el.logExpanded).toBe(false);
+    await act(async () => root.unmount());
+    host.remove();
+  });
 });

@@ -12,6 +12,9 @@ me?” – the running task grows into now and shimmers, a task waiting for a pe
 flag, and a click on it opens Approve and Reject in place. Hand-offs between agents are drawn as thin curves, and
 any other block opens a short summary of what got done.
 
+Lanes can be people and tools as well as agents: give a lane `kind: "person"` or `kind: "tool"` and it says so, so a
+run that passes from an agent to a person for approval and on to a tool reads in one view.
+
 ## When to use
 
 - Supervising several agents that work in parallel and hand work to each other.
@@ -29,7 +32,8 @@ any other block opens a short summary of what got done.
 
 1. **Header** – the shared card header: a boxed icon, the title, and at the right how many tasks run and need you,
    the window (“Last 30m”) and Pause
-2. **Agent** `.ui-al__agent` – the lane's avatar, name, model and current state
+2. **Agent** `.ui-al__agent` – the lane's avatar, name, model and current state; with a `kind`, `.ui-al__kind` says
+   "Agent", "Person" or "Tool" before the model
 3. **Block** `.ui-al__block` – one task across the time it took; opens its details or decision
 4. **Time scale** `.ui-al__grid` – minutes ago, along the top and down the lanes
 5. **Hand-offs** `.ui-al__curves` – curves from the end of one task to the next agent's task
@@ -39,7 +43,8 @@ any other block opens a short summary of what got done.
 ## Looks
 
 Standard puts the header on the gray tray above a white card with the lanes. Clean is one white card with the
-header as its first row. Both slide the same timeline, use the same colours for running, waiting and failed tasks,
+header as its first row. An agent's avatar is a rounded square, a person's a circle, and a tool's a wrench on an outlined tile (or its own
+logo). Both slide the same timeline, use the same colours for running, waiting and failed tasks,
 and open the same decision and details.
 
 ## Keyboard
@@ -55,7 +60,8 @@ press outside closes the decision or details.
 
 ## Screen readers
 
-Each lane is a list named “Coder's tasks”; each block is a button named with the agent, the task, its state and its
+Each lane is a list named “Coder's tasks”; a person or tool lane's kind is read with its name and model (“Person ·
+Maintainer”). Each block is a button named with the agent, the task, its state and its
 time – “Coder: Implement theme tokens – Done, took 15m” – with `aria-expanded`. A decision is a `dialog` named
 “Decide: Ship v3.8”; if the handler fails, an alert says “Didn't go through – try again”. Details are a group named
 “Implement theme tokens – details”. A polite live region keeps the count current: “3 running”, or “2 tasks need you”
@@ -65,6 +71,8 @@ moves.
 ## Content
 
 - Name agents by their job (“Planner”, “Reviewer”) and put the model in `model`.
+- Name a person lane by the person, with their role in `model` (“Dana Ortiz” · “Maintainer”), and a tool lane by the
+  tool (“CI” · “GitHub Actions”).
 - Title tasks as short actions: “Implement theme tokens”, “Ship v3.8” – they are cut to the block's width.
 - Write `ask` as the exact question: “Deploy v3.8 to production and post the release notes in #releases?”.
 - Keep `summary` to two or three short lines of what got done: “Added 48 tokens”.
