@@ -7,6 +7,7 @@ import { FocusRescueController, OffScreenController } from "./internal/controlle
 import type { Look } from "./internal/look";
 import "./message-actions";
 import type { MessageActionKey } from "./message-actions";
+import { plural } from "./internal/util";
 
 /*
  * <tc-conversation-branches> – edit a past message and the conversation forks. The messages are a tree (each one
@@ -69,7 +70,6 @@ const grow = (el: HTMLTextAreaElement | null) => {
   el.style.height = "auto";
   el.style.height = `${el.scrollHeight}px`;
 };
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /* ---------- Icons: message-actions' sets – Standard 24-unit outlines at 16px, Clean thin or solid 16px glyphs ---------- */
 

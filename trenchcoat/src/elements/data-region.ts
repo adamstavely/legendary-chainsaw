@@ -2,6 +2,7 @@ import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-data-region> – where a workspace's data lives, and moving it safely. The top says which region holds the data
@@ -115,8 +116,6 @@ const fill = (text: string, values: Record<string, string>) => text.replace(/\{(
 
 /* Globe, check, cloud-off, alert and loader marks: Lucide (ISC, lucide.dev) */
 const globe = svg`<circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const MARK = {
   done: () => lucide(14, svg`<path d="M20 6 9 17l-5-5"></path>`),
   active: () => lucide(14, svg`<path d="M21 12a9 9 0 1 1-6.219-8.56"></path>`),

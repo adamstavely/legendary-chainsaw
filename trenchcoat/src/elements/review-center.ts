@@ -10,6 +10,7 @@ import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController } from "./internal/controllers";
 import { CONFIRM_KEYS, isConfirmKey } from "./internal/decision-bar";
 import { safeUrl } from "./internal/safe-url";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-review-center> – the Lit port of src/components/review-center.tsx: a focused workspace for what your agents
@@ -124,7 +125,6 @@ const STAMP = 180;
 const EXIT = 300;
 const UNDO_FOR = 6000;
 
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const toMs = (d: number | Date) => (typeof d === "number" ? d : d.getTime());
 const waited = (ms: number) => {
   const m = Math.floor(Math.max(0, ms) / 60_000);

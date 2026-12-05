@@ -6,6 +6,7 @@ import { cardHead } from "./internal/card-head";
 import { duration } from "./internal/format";
 import { hushTip, unhushTip } from "./internal/trigger-tip";
 import { formatDate, pick } from "./internal/util";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-schedule-card> – a recurring agent task at a glance: its name, the schedule in words ("Every weekday at 09:00,
@@ -84,8 +85,6 @@ export function scheduleCountdown(ms: number) {
 
 /* Calendar clock, play, pause, pencil and the status marks: Lucide (ISC, lucide.dev) */
 const calendarClock = svg`<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const playIcon = () => lucide(14, svg`<polygon points="6 3 20 12 6 21 6 3"></polygon>`);
 const pauseIcon = () => lucide(14, svg`<rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect>`);
 const pencilIcon = () =>

@@ -8,6 +8,7 @@ import { PopoverController } from "./internal/popover";
 import { segments, SelectionController, trimRange, type TextSelection } from "./internal/selection";
 import { SelectionToolbarController } from "./internal/selection-toolbar";
 import { diffWords } from "./inline-diff";
+import { plural } from "./internal/util";
 
 /*
  * <tc-response-selection> – act on part of a model's answer. Select a passage with the pointer, or with the keyboard
@@ -73,7 +74,6 @@ export const RESPONSE_EDIT_PRESETS: ResponseEditPreset[] = [
 ];
 const ALL_ACTIONS: ResponseAction[] = ["reply", "why", "edit"];
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const shorten = (t: string, n = 48) => {
   const s = t.replace(/\s+/g, " ").trim();
   return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s;

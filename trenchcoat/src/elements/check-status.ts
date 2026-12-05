@@ -4,6 +4,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { FocusRescueController } from "./internal/controllers";
 import { cardHead } from "./internal/card-head";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-check-status> – the automated checks on a change, from any system that runs them. The summary says how it went in
@@ -58,8 +59,6 @@ export function overallCheckState(counts: CheckCounts): CheckState | null {
 }
 
 /* Marks and the header's icon: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const MARK: Record<CheckState, ReturnType<typeof svg>> = {
   passing: svg`<path d="M20 6 9 17l-5-5"></path>`,
   failing: svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`,
