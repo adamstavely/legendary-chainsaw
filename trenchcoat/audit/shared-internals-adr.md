@@ -55,6 +55,7 @@ An existing one can shrink but not grow; a shrink is locked in with `--update`.
 | Module | Covers | Used by |
 |---|---|---|
 | `summary-shell.ts` | Summary lifecycle: idle and error blocks, skeleton, streaming caret, Copy, Regenerate | `ai-summary`, `file-summary` |
+| `decision-bar.ts` | ⌘ / Ctrl + Enter to confirm and Escape to cancel (`decisionKey`), the ⌘↵ / Ctrl ↵ hint, the platform's modifier, the optional reason field | `approval-card`, `decision-card` |
 
 New modules are added to this table as they land.
 
