@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcResponseExamples, type ResponseExamplesMediaTypeChange, type ResponseExamplesStatusChange } from "../response-examples";
+import { type ResponseExamplesMediaTypeChange, type ResponseExamplesStatusChange } from "../response-examples";
 import { h, useControlled } from "./internal";
+import { RawResponseExamples } from "./raw/response-examples";
 
 export type { ResponseExample, ResponseExampleBody, ResponseExamplesLabels, ResponseExamplesMediaTypeChange, ResponseExamplesStatusChange, ResponseStatusClass } from "../response-examples";
 export { defaultResponseExamplesLabels, responseBodies, responseBodyText, responseReason, responseStatusClass } from "../response-examples";
 
-const RawResponseExamples = createComponent({
-  tagName: "tc-response-examples",
-  elementClass: TcResponseExamples,
-  react: React,
-  events: {
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<ResponseExamplesStatusChange>>,
-    onTcMediaTypeChange: "tc-media-type-change" as EventName<CustomEvent<ResponseExamplesMediaTypeChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawResponseExamples>;
 export type ResponseExamplesProps = Omit<RawProps, "heading" | "status" | "mediaType" | "onTcStatusChange" | "onTcMediaTypeChange" | "children"> & {
   /** The heading – often the endpoint, "GET /records/{id}" */

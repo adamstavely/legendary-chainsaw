@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcVerificationQueue,
   type VerificationClaim,
   type VerificationClaimsChange,
   type VerificationExportDetail,
@@ -12,6 +10,7 @@ import {
   type VerificationVerdict,
 } from "../verification-queue";
 import { h, useControlled } from "./internal";
+import { RawVerificationQueue } from "./raw/verification-queue";
 
 export type {
   VerificationClaim,
@@ -27,17 +26,6 @@ export type {
 
 const NONE: VerificationClaim[] = [];
 
-const RawVerificationQueue = createComponent({
-  tagName: "tc-verification-queue",
-  elementClass: TcVerificationQueue,
-  react: React,
-  events: {
-    onTcClaimsChange: "tc-claims-change" as EventName<CustomEvent<VerificationClaimsChange>>,
-    onTcReview: "tc-review" as EventName<CustomEvent<VerificationReviewDetail>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<VerificationFilterChange>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<VerificationExportDetail>>,
-  },
-});
 type RawVerificationQueueProps = React.ComponentProps<typeof RawVerificationQueue>;
 export type VerificationQueueProps = Omit<RawVerificationQueueProps, "claims" | "filter" | "heading" | "onTcClaimsChange" | "onTcReview" | "onTcFilterChange" | "onTcExport"> & {
   /** The heading, and the region's name */

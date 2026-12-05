@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAttestationCheck, type AttestationInput, type AttestationResult, type AttestationResultChange, type AttestationVerifyStart } from "../attestation-check";
+import { type AttestationInput, type AttestationResult, type AttestationResultChange, type AttestationVerifyStart } from "../attestation-check";
 import { h, useControlled } from "./internal";
+import { RawAttestationCheck } from "./raw/attestation-check";
 
 export type { AttestationCheckItem, AttestationInput, AttestationResult, AttestationVerify } from "../attestation-check";
 
-const RawAttestationCheck = createComponent({
-  tagName: "tc-attestation-check",
-  elementClass: TcAttestationCheck,
-  react: React,
-  events: {
-    onTcVerify: "tc-verify" as EventName<CustomEvent<AttestationVerifyStart>>,
-    onTcResultChange: "tc-result-change" as EventName<CustomEvent<AttestationResultChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAttestationCheck>;
 type Wrapped = "heading" | "result" | "onTcVerify" | "onTcResultChange";
 export type AttestationCheckProps = Omit<RawProps, Wrapped> & {

@@ -9,7 +9,7 @@
 Where a session runs, as rows of machine, folders, repository and branch, each with an optional small action or a switch.
 
 - **Element:** `<tc-environment-list>`
-- **Size:** 9.2 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -208,6 +208,7 @@ export class SparklineExample {
 | `--tc-spk-h` | `1.25em` | both |
 | `--tc-spk-ink` | `var(--tc-chart-1)` | both |
 | `--tc-spk-stroke` | `1.5px` | both |
+| `--tc-spk-ref-ink` | `var(--tc-text-muted)` | not set – this fallback applies |
 
 #### Design tokens it reads (28)
 

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcSkillLibrary,
   type LibrarySkill,
   type SkillEnabledChange,
   type SkillLibraryAdd,
@@ -15,6 +13,7 @@ import {
   type SkillLibraryUpdate,
 } from "../skill-library";
 import { h, useControlled } from "./internal";
+import { RawSkillLibrary } from "./raw/skill-library";
 
 export type {
   LibrarySkill,
@@ -31,22 +30,6 @@ export type {
   SkillLibraryUpdate,
 } from "../skill-library";
 export { defaultSkillLibraryLabels, skillGroups } from "../skill-library";
-
-const RawSkillLibrary = createComponent({
-  tagName: "tc-skill-library",
-  elementClass: TcSkillLibrary,
-  react: React,
-  events: {
-    onTcEnabledChange: "tc-enabled-change" as EventName<CustomEvent<SkillEnabledChange>>,
-    onTcSkillsChange: "tc-skills-change" as EventName<CustomEvent<SkillLibrarySkillsChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<SkillLibraryQueryChange>>,
-    onTcGroupChange: "tc-group-change" as EventName<CustomEvent<SkillLibraryGroupChange>>,
-    onTcShowChange: "tc-show-change" as EventName<CustomEvent<SkillLibraryShowChange>>,
-    onTcUpdate: "tc-update" as EventName<CustomEvent<SkillLibraryUpdate>>,
-    onTcAdd: "tc-add" as EventName<CustomEvent<SkillLibraryAdd>>,
-    onTcSkillOpen: "tc-skill-open" as EventName<CustomEvent<SkillLibraryOpen>>,
-  },
-});
 
 type Owned =
   | "heading"

@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcScoreRing, type ScoreRingSubscore, type ScoreRingSubscoreChange } from "../score-ring";
+import { type ScoreRingSubscore, type ScoreRingSubscoreChange } from "../score-ring";
 import { h, useControlled } from "./internal";
+import { RawScoreRing } from "./raw/score-ring";
 
 export type { ScoreRingBand, ScoreRingMetric, ScoreRingSubscore, ScoreRingTone } from "../score-ring";
 export { defaultScoreRingBands } from "../score-ring";
 
-const RawScoreRing = createComponent({
-  tagName: "tc-score-ring",
-  elementClass: TcScoreRing,
-  react: React,
-  events: {
-    onTcSubscoreChange: "tc-subscore-change" as EventName<CustomEvent<ScoreRingSubscoreChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawScoreRing>;
 type Owned = "heading" | "subscore" | "onTcSubscoreChange" | "children";
 export type ScoreRingProps = Omit<RawProps, Owned> & {

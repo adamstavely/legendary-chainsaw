@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcSubprocessorList,
   type Subprocessor,
   type SubprocessorCategoryChange,
   type SubprocessorExport,
@@ -10,6 +8,7 @@ import {
   type SubprocessorSubscribe,
 } from "../subprocessor-list";
 import { h, useControlled } from "./internal";
+import { RawSubprocessorList } from "./raw/subprocessor-list";
 
 export type {
   Subprocessor,
@@ -23,18 +22,6 @@ export type {
 } from "../subprocessor-list";
 export { defaultSubprocessorListLabels, isEmail, subprocessorCsv } from "../subprocessor-list";
 
-const RawSubprocessorList = createComponent({
-  tagName: "tc-subprocessor-list",
-  elementClass: TcSubprocessorList,
-  react: React,
-  events: {
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<SubprocessorQueryChange>>,
-    onTcCategoryChange: "tc-category-change" as EventName<CustomEvent<SubprocessorCategoryChange>>,
-    onTcLocationChange: "tc-location-change" as EventName<CustomEvent<SubprocessorLocationChange>>,
-    onTcSubscribe: "tc-subscribe" as EventName<CustomEvent<SubprocessorSubscribe>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<SubprocessorExport>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSubprocessorList>;
 type Owned = "heading" | "query" | "category" | "location" | "onTcQueryChange" | "onTcCategoryChange" | "onTcLocationChange" | "onTcSubscribe" | "onTcExport" | "children";
 export type SubprocessorListProps = Omit<RawProps, Owned> & {

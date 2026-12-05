@@ -9,7 +9,7 @@
 Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 
 - **Element:** `<tc-agent-steering>`
-- **Size:** 13.0 KB gzip · 49.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 49.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -421,9 +421,9 @@
    "events": {
     "tc-request": "onRequest",
     "tc-status-change": null,
-    "tc-cancel": "onCancelRequest",
     "tc-level-change": null,
-    "tc-duration-change": null
+    "tc-duration-change": null,
+    "tc-cancel": "onCancelRequest"
    }
   }
  ],

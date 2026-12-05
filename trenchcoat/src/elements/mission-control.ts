@@ -19,7 +19,8 @@ import "./agent-tree";
  * bubble from here unchanged.
  */
 
-export type { MissionDecision, MissionEvent, MissionFilter, MissionFilterChange, MissionLabels } from "./internal/mission";
+export type { MissionDecision, MissionEvent, MissionFilter, MissionFilterChange, MissionLabels, RecapKind } from "./internal/mission";
+export type { TreeAgent } from "./agent-tree";
 export { defaultMissionLabels } from "./internal/mission";
 /** An agent of the tree – the Agent Tree's TreeAgent, with element avatars and tool marks */
 export type MissionAgent = TreeAgent;
@@ -39,6 +40,7 @@ export function filterAgentTree(root: TreeAgent, filter: MissionFilter): TreeAge
  * status filter.
  * @tag tc-mission-control
  * @fires tc-filter-change - The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was
+ * @fires tc-select - An agent was picked in the tree, bubbled from tc-agent-tree (detail: { agent: TreeAgent })
  */
 export class TcMissionControl extends TcMissionBase {
   static override ui = "mctl";

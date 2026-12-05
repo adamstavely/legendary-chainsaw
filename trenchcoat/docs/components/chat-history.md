@@ -225,11 +225,11 @@ export class ChatHistoryExample {
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | A chat was opened (click, Enter); detail `{ value: string \| null }`. Cancelable: prevent it to control `value` |
 | `tc-conversations-change` | – | Yes | The list changed (renamed, pinned, moved, deleted, restored); detail `{ conversations }`. Cancelable: prevent it to control `conversations` |
-| `tc-rename` | – | No | A chat was renamed; detail `{ id, title }` |
-| `tc-pin` | – | No | A chat was pinned or unpinned; detail `{ id, pinned }` |
-| `tc-move` | – | No | A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }` |
-| `tc-delete` | – | No | A chat was deleted (Undo may still bring it back); detail `{ id, conversation }` |
-| `tc-restore` | – | No | Undo brought a deleted chat back; detail `{ id, conversation }` |
+| `tc-rename` | – | No | A chat was renamed; detail `{ id, title }: ChatRenameDetail` |
+| `tc-pin` | – | No | A chat was pinned or unpinned; detail `{ id, pinned }: ChatPinDetail` |
+| `tc-move` | – | No | A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }: ChatMoveDetail` |
+| `tc-delete` | – | No | A chat was deleted (Undo may still bring it back); detail `{ id, conversation }: ChatDeleteDetail` |
+| `tc-restore` | – | No | Undo brought a deleted chat back; detail `{ id, conversation }: ChatDeleteDetail` |
 | `tc-new-chat` | – | No | New chat was pressed; detail: null |
 | `tc-context-change` | – | Yes | A chat's summary was loaded as context, or items were removed; detail `{ context, action, chat, items }`: ChatContextChange. Cancelable: prevent it to control `context` |
 

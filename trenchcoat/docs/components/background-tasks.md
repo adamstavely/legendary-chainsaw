@@ -199,10 +199,10 @@ export class BackgroundTasksExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-task-cancel` | – | Yes | Cancel was chosen; detail `{ task, tasks }` (`tasks` without it). Cancelable: preventDefault() and the app cancels it |
-| `tc-task-retry` | – | Yes | Retry was chosen on a failed task; detail `{ task, tasks }` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it |
-| `tc-task-open` | – | Yes | Open was chosen on a done task; detail `{ task, tasks }`. Cancelable: preventDefault() stops a `result.href` link being followed |
-| `tc-clear-finished` | – | Yes | Clear finished was chosen; detail `{ cleared, tasks }` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them |
+| `tc-task-cancel` | – | Yes | Cancel was chosen; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` without it). Cancelable: preventDefault() and the app cancels it |
+| `tc-task-retry` | – | Yes | Retry was chosen on a failed task; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it |
+| `tc-task-open` | – | Yes | Open was chosen on a done task; detail `{ task, tasks }: BackgroundTaskActionDetail`. Cancelable: preventDefault() stops a `result.href` link being followed |
+| `tc-clear-finished` | – | Yes | Clear finished was chosen; detail `{ cleared, tasks }: BackgroundTasksClearDetail` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them |
 | `tc-open-change` | – | Yes | The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is |
 | `tc-notify-change` | – | Yes | The bell or a channel was switched on a task ({ notify, id, on, channels, notifyVia }: BackgroundTasksNotifyChange); cancelable – prevented, nothing changes |
 | `tc-notify` | – | No | A watched task finished ({ id, status, task, channels }: BackgroundTasksNotify) |

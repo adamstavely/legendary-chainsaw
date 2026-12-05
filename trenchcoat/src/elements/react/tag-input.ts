@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTagInput, type TagInputValueChange, type TagInvalid } from "../tag-input";
+import { type TagInputValueChange, type TagInvalid } from "../tag-input";
 import { h, useControlled } from "./internal";
+import { RawTagInput } from "./raw/tag-input";
 
 export type { TagInputValueChange, TagInvalid, TagInvalidReason, TagValidator } from "../tag-input";
 
-const RawTagInput = createComponent({
-  tagName: "tc-tag-input",
-  elementClass: TcTagInput,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<TagInputValueChange>>,
-    onTcInvalidTag: "tc-invalid-tag" as EventName<CustomEvent<TagInvalid>>,
-  },
-});
 export type TagInputProps = Omit<React.ComponentProps<typeof RawTagInput>, "value" | "defaultValue" | "onChange" | "onTcValueChange" | "onTcInvalidTag" | "children"> & {
   /** The tags – controlled when given */
   value?: string[];

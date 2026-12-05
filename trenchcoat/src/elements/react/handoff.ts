@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcHandoff, type HandoffAgent, type HandoffCheckedChange, type HandoffNoteChange, type HandoffReturn, type HandoffStatus, type HandoffStatusChange } from "../handoff";
+import { type HandoffAgent, type HandoffCheckedChange, type HandoffNoteChange, type HandoffReturn, type HandoffStatus, type HandoffStatusChange } from "../handoff";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawHandoff } from "./raw/handoff";
 
 export type { HandoffItem, HandoffReturn, HandoffStatus } from "../handoff";
 
-const RawHandoff = createComponent({
-  tagName: "tc-handoff",
-  elementClass: TcHandoff,
-  react: React,
-  events: {
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<HandoffStatusChange>>,
-    onTcCheckedChange: "tc-checked-change" as EventName<CustomEvent<HandoffCheckedChange>>,
-    onTcNoteChange: "tc-note-change" as EventName<CustomEvent<HandoffNoteChange>>,
-    onTcReturn: "tc-return" as EventName<CustomEvent<HandoffReturn>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawHandoff>;
 type Owned = "agent" | "status" | "checked" | "defaultChecked" | "note" | "onTcStatusChange" | "onTcCheckedChange" | "onTcNoteChange" | "onTcReturn" | "children";
 export type HandoffProps = Omit<RawProps, Owned> & {

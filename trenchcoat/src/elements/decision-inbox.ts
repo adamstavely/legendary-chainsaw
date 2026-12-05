@@ -53,7 +53,7 @@ let instances = 0;
  * Open decisions with two quick answers each; answered ones confirm, then fold away.
  * @tag tc-decision-inbox
  * @fires tc-answers-change - An answer was given ({ answers }: DecisionAnswersChange, every answer by decision id); cancelable
- * @fires tc-decide - A decision was answered ({ decision, answer }), after `decide` settled
+ * @fires tc-decide - A decision was answered ({ decision: InboxDecision; answer: DecisionAnswer }), after `decide` settled
  */
 export class TcDecisionInbox extends TcElement {
   static override ui = "di";

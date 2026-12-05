@@ -229,9 +229,7 @@ export class MetricsDashboardExample {
 | `tc-metric-change` | Yes | `el.addEventListener("tc-metric-change", (e) => …)` | `onMetricChange={…}` | `@tc-metric-change="…"` | `(tc-metric-change)="…($event)"` | `el.addEventListener("tc-metric-change", …)` |
 | `tc-chart-change` | Yes | `el.addEventListener("tc-chart-change", (e) => …)` | `onChartChange={…}` | `@tc-chart-change="…"` | `(tc-chart-change)="…($event)"` | `el.addEventListener("tc-chart-change", …)` |
 | `tc-compare-change` | Yes | `el.addEventListener("tc-compare-change", (e) => …)` | `onCompareChange={…}` | `@tc-compare-change="…"` | `(tc-compare-change)="…($event)"` | `el.addEventListener("tc-compare-change", …)` |
-| `tc-export` | No | `el.addEventListener("tc-export", (e) => …)` | `ref.current.addEventListener("tc-export", …)` | `@tc-export="…"` | `(tc-export)="…($event)"` | `el.addEventListener("tc-export", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-export` | No | `el.addEventListener("tc-export", (e) => …)` | `onTcExport={…}` | `@tc-export="…"` | `(tc-export)="…($event)"` | `el.addEventListener("tc-export", …)` |
 
 ### Controlled
 

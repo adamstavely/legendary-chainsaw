@@ -9,7 +9,7 @@
 An endpoint's example responses, one tab per status – the code, its reason and its class as a mark, a colour and a word, what the response means, its headers folded behind a disclosure, and the body pretty-printed with syntax colours and Copy, with a media-type pick when there are several
 
 - **Element:** `<tc-response-examples>`
-- **Size:** 26.5 KB gzip · 99.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.6 KB gzip · 99.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

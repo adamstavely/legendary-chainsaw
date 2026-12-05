@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcHandoffBrief,
   type HandoffBriefAccept,
   type HandoffBriefAccess,
   type HandoffBriefAccessRequest,
@@ -15,6 +13,7 @@ import {
   type HandoffBriefSection,
 } from "../handoff-brief";
 import { h, useControlled } from "./internal";
+import { RawHandoffBrief } from "./raw/handoff-brief";
 
 export type {
   HandoffBriefAccess,
@@ -31,20 +30,6 @@ export type {
 } from "../handoff-brief";
 export { defaultHandoffTakesOver } from "../handoff-brief";
 
-const RawHandoffBrief = createComponent({
-  tagName: "tc-handoff-brief",
-  elementClass: TcHandoffBrief,
-  react: React,
-  events: {
-    onTcAcknowledgedChange: "tc-acknowledged-change" as EventName<CustomEvent<HandoffBriefAcknowledgedChange>>,
-    onTcAccessRequest: "tc-access-request" as EventName<CustomEvent<HandoffBriefAccessRequest>>,
-    onTcAccept: "tc-accept" as EventName<CustomEvent<HandoffBriefAccept>>,
-    onTcHandoffToChange: "tc-handoff-to-change" as EventName<CustomEvent<HandoffBriefHandoffToChange>>,
-    onTcPauseUntilAcceptedChange: "tc-pause-until-accepted-change" as EventName<CustomEvent<HandoffBriefPauseChange>>,
-    onTcHandoff: "tc-handoff" as EventName<CustomEvent<HandoffBriefHandoff>>,
-    onTcHandoffCancel: "tc-handoff-cancel" as EventName<CustomEvent<HandoffBriefHandoffCancel>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawHandoffBrief>;
 type Owned =
   | "heading"

@@ -1,9 +1,8 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcTextReveal } from "../text-reveal";
 import { h } from "./internal";
+import { RawTextReveal } from "./raw/text-reveal";
 
-const RawTextReveal = createComponent({ tagName: "tc-text-reveal", elementClass: TcTextReveal, react: React });
 type RawTextRevealProps = React.ComponentProps<typeof RawTextReveal>;
 
 export type TextRevealOwnProps = {

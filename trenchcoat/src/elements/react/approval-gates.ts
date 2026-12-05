@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcApprovalGates, type ApprovalGate, type GateDecide, type GatesChange, type GatesExpandedChange } from "../approval-gates";
+import { type ApprovalGate, type GatesChange, type GatesExpandedChange } from "../approval-gates";
 import { h, useControlled } from "./internal";
+import { RawApprovalGates } from "./raw/approval-gates";
 
 export type { ApprovalGate, ApprovalGatesLabels, GateDecide, GateDecision, GateStatus, GatesChange } from "../approval-gates";
 export { defaultApprovalGatesLabels } from "../approval-gates";
 
-const RawApprovalGates = createComponent({
-  tagName: "tc-approval-gates",
-  elementClass: TcApprovalGates,
-  react: React,
-  events: {
-    onTcDecide: "tc-decide" as EventName<CustomEvent<GateDecide>>,
-    onTcGatesChange: "tc-gates-change" as EventName<CustomEvent<GatesChange>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<GatesExpandedChange>>,
-  },
-});
 type RawApprovalGatesProps = React.ComponentProps<typeof RawApprovalGates>;
 export type ApprovalGatesProps = Omit<RawApprovalGatesProps, "heading" | "gates" | "expanded" | "onTcDecide" | "onTcGatesChange" | "onTcExpandedChange" | "children"> & {
   /** The heading – "Approvals" by default */

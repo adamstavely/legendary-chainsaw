@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcStageBars, type StageBarsRangeChange, type StageBarsStage, type StageBarsStageChange, type StageBarsView, type StageBarsViewChange } from "../stage-bars";
+import { type StageBarsRangeChange, type StageBarsStage, type StageBarsStageChange, type StageBarsView, type StageBarsViewChange } from "../stage-bars";
 import { h, useControlled } from "./internal";
+import { RawStageBars } from "./raw/stage-bars";
 
 export type { StageBarsLabels, StageBarsRange, StageBarsRangeChange, StageBarsStage, StageBarsStageChange, StageBarsView, StageBarsViewChange } from "../stage-bars";
 export { defaultStageBarsLabels } from "../stage-bars";
 
-const RawStageBars = createComponent({
-  tagName: "tc-stage-bars",
-  elementClass: TcStageBars,
-  react: React,
-  events: {
-    onTcRangeChange: "tc-range-change" as EventName<CustomEvent<StageBarsRangeChange>>,
-    onTcStageChange: "tc-stage-change" as EventName<CustomEvent<StageBarsStageChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<StageBarsViewChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawStageBars>;
 type Owned = "heading" | "range" | "stage" | "view" | "onTcRangeChange" | "onTcStageChange" | "onTcViewChange" | "children";
 export type StageBarsProps = Omit<RawProps, Owned> & {

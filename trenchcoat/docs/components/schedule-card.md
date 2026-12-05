@@ -9,7 +9,7 @@
 A recurring agent task at a glance – the schedule in words, a live countdown to the next run, the last runs as marks in words with when and how long, and Run now, Pause / Resume and Edit
 
 - **Element:** `<tc-schedule-card>`
-- **Size:** 8.6 KB gzip · 25.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcThreadHeader, type ThreadHeaderActionEvent, type ThreadHeaderPanelsChange, type ThreadHeaderTitleChange } from "../thread-header";
+import { type ThreadHeaderPanelsChange, type ThreadHeaderTitleChange } from "../thread-header";
 import { h, useControlled } from "./internal";
+import { RawThreadHeader } from "./raw/thread-header";
 
 export type { ThreadHeaderAction, ThreadHeaderActionEvent, ThreadHeaderLabels, ThreadHeaderPanelsChange, ThreadHeaderTitleChange, ThreadHeaderToggle } from "../thread-header";
 export { defaultThreadHeaderActions, defaultThreadHeaderLabels } from "../thread-header";
 
-const RawThreadHeader = createComponent({
-  tagName: "tc-thread-header",
-  elementClass: TcThreadHeader,
-  react: React,
-  events: {
-    onTcTitleChange: "tc-title-change" as EventName<CustomEvent<ThreadHeaderTitleChange>>,
-    onTcPanelsChange: "tc-panels-change" as EventName<CustomEvent<ThreadHeaderPanelsChange>>,
-    onTcShare: "tc-share" as EventName<CustomEvent<Record<string, never>>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<ThreadHeaderActionEvent>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawThreadHeader>;
 type Owned = "heading" | "panels" | "onTcTitleChange" | "onTcPanelsChange" | "children";
 export type ThreadHeaderProps = Omit<RawProps, Owned> & {

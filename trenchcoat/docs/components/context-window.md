@@ -9,7 +9,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - **Element:** `<tc-context-window>`
-- **Size:** 14.0 KB gzip · 55.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 55.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -253,10 +253,8 @@ export class ContextWindowExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-remove-item` | No | `el.addEventListener("tc-remove-item", (e) => …)` | `onRemoveItem={…}` | `@tc-remove-item="…"` | `(tc-remove-item)="…($event)"` | `el.addEventListener("tc-remove-item", …)` |
-| `tc-compact` | No | `el.addEventListener("tc-compact", (e) => …)` | `ref.current.addEventListener("tc-compact", …)` | `@tc-compact="…"` | `(tc-compact)="…($event)"` | `el.addEventListener("tc-compact", …)` |
+| `tc-compact` | No | `el.addEventListener("tc-compact", (e) => …)` | `onTcCompact={…}` | `@tc-compact="…"` | `(tc-compact)="…($event)"` | `el.addEventListener("tc-compact", …)` |
 | `tc-action` | No | `el.addEventListener("tc-action", (e) => …)` | `onClick={…}` | `@tc-action="…"` | `(tc-action)="…($event)"` | `el.addEventListener("tc-action", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 

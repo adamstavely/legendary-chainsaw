@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcWorkItem, type WorkOpen } from "../work-item";
+import { type WorkOpen } from "../work-item";
 import { h } from "./internal";
+import { RawWorkItem } from "./raw/work-item";
 
 export type { WorkPerson, WorkStatus } from "../work-item";
 export { defaultWorkStatusLabels } from "../work-item";
 
-const RawWorkItem = createComponent({
-  tagName: "tc-work-item",
-  elementClass: TcWorkItem,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<WorkOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawWorkItem>;
 type Owned = "heading" | "onTcOpen" | "children";
 export type WorkItemProps = Omit<RawProps, Owned> & {

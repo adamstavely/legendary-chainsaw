@@ -1,22 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcMissionTimeline } from "../mission-timeline";
 import type { MissionFilter, MissionFilterChange } from "../internal/mission";
 import type { LanesOpen, LaneTask } from "../agent-lanes";
 import { h, useControlled } from "./internal";
+import { RawMissionTimeline } from "./raw/mission-timeline";
 
 export type { MissionLaneAgent, MissionLaneTask } from "../mission-timeline";
 export { laneAgentStatuses } from "../mission-timeline";
 
-const RawMissionTimeline = createComponent({
-  tagName: "tc-mission-timeline",
-  elementClass: TcMissionTimeline,
-  react: React,
-  events: {
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<MissionFilterChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<LanesOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawMissionTimeline>;
 type Owned = "heading" | "filter" | "decide" | "openable" | "onTcFilterChange" | "onTcOpen" | "children";
 export type MissionTimelineProps = Omit<RawProps, Owned> & {

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcMentionPicker,
   type MentionPickerGroup,
   type MentionPickerItem,
   type MentionPickerOpenChange,
@@ -10,6 +8,7 @@ import {
   type MentionPickerTrigger,
 } from "../mention-picker";
 import { h, isNode, useStaged } from "./internal";
+import { RawMentionPicker } from "./raw/mention-picker";
 
 export type { MentionPickerArg, MentionPickerPick, MentionPickerRenderChip, MentionPickerSearch } from "../mention-picker";
 
@@ -18,16 +17,6 @@ export type MentionItem = Omit<MentionPickerItem, "icon"> & { icon?: React.React
 export type MentionGroup = { id: string; label: string; items: MentionItem[] };
 export type MentionTrigger = Omit<MentionPickerTrigger, "groups"> & { groups: MentionGroup[] };
 
-const RawMentionPicker = createComponent({
-  tagName: "tc-mention-picker",
-  elementClass: TcMentionPicker,
-  react: React,
-  events: {
-    onTcPick: "tc-pick" as EventName<CustomEvent<MentionPickerPick>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<MentionPickerOpenChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<MentionPickerQueryChange>>,
-  },
-});
 type RawMentionPickerProps = React.ComponentProps<typeof RawMentionPicker>;
 export type MentionPickerOwnProps = {
   /** The field to attach to: an element or a ref to one (a <textarea>, an <input> or a contenteditable element) */

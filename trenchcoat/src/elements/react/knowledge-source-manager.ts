@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcKnowledgeSourceManager,
   type KnowledgePauseEvent,
   type KnowledgeSelectedChange,
   type KnowledgeShow,
@@ -12,25 +10,10 @@ import {
   type KnowledgeSourcesChange,
 } from "../knowledge-source-manager";
 import { h, useControlled } from "./internal";
+import { RawKnowledgeSourceManager } from "./raw/knowledge-source-manager";
 
 export type { KnowledgeCrawlDepth, KnowledgeSchedule, KnowledgeShow, KnowledgeSource, KnowledgeSourcesAdd, KnowledgeSourceState, KnowledgeText } from "../knowledge-source-manager";
 export { KNOWLEDGE_SCHEDULES, knowledgeUrl } from "../knowledge-source-manager";
-
-const RawKnowledgeSourceManager = createComponent({
-  tagName: "tc-knowledge-source-manager",
-  elementClass: TcKnowledgeSourceManager,
-  react: React,
-  events: {
-    onTcSourcesChange: "tc-sources-change" as EventName<CustomEvent<KnowledgeSourcesChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<KnowledgeSelectedChange>>,
-    onTcShowChange: "tc-show-change" as EventName<CustomEvent<KnowledgeShowChange>>,
-    onTcAdd: "tc-add" as EventName<CustomEvent<null>>,
-    onTcResync: "tc-resync" as EventName<CustomEvent<KnowledgeSourceEvent>>,
-    onTcPause: "tc-pause" as EventName<CustomEvent<KnowledgePauseEvent>>,
-    onTcReviewChunks: "tc-review-chunks" as EventName<CustomEvent<KnowledgeSourceEvent>>,
-    onTcSourcesAdd: "tc-sources-add" as EventName<CustomEvent<KnowledgeSourcesAdd>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawKnowledgeSourceManager>;
 type Owned = "heading" | "sources" | "selected" | "show" | "noAdd" | "noReview" | "addInline" | "onTcSourcesChange" | "onTcSelectedChange" | "onTcShowChange" | "onTcAdd" | "onTcResync" | "onTcPause" | "onTcReviewChunks" | "onTcSourcesAdd" | "children";

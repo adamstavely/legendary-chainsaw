@@ -9,7 +9,7 @@
 one pull request at a glance: branches, review, checks, whether it can merge, and the button its state calls for.
 
 - **Element:** `<tc-pull-request>`
-- **Size:** 13.4 KB gzip · 50.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.5 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

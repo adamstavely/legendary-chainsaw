@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBreakpointOverlay, type BreakpointOverlayBreakpointChange, type BreakpointOverlayOpenChange } from "../breakpoint-overlay";
+import { type BreakpointOverlayBreakpointChange, type BreakpointOverlayOpenChange } from "../breakpoint-overlay";
 import { h, useControlled } from "./internal";
+import { RawBreakpointOverlay } from "./raw/breakpoint-overlay";
 
 export type { BreakpointOverlayBreakpoint, BreakpointOverlayBreakpointChange, BreakpointOverlayCorner } from "../breakpoint-overlay";
 
-const RawBreakpointOverlay = createComponent({
-  tagName: "tc-breakpoint-overlay",
-  elementClass: TcBreakpointOverlay,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<BreakpointOverlayOpenChange>>,
-    onTcBreakpointChange: "tc-breakpoint-change" as EventName<CustomEvent<BreakpointOverlayBreakpointChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawBreakpointOverlay>;
 type Owned = "heading" | "open" | "onTcOpenChange" | "onTcBreakpointChange" | "children";
 export type BreakpointOverlayProps = Omit<RawProps, Owned> & {

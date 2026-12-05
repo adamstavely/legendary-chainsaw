@@ -1,24 +1,14 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import type { ChartMarkClick, ChartMarkHover } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
-import { TcSmallMultiples, type SmallMultiplesCheck } from "../small-multiples";
+import { type SmallMultiplesCheck } from "../small-multiples";
 import { h } from "./internal";
+import { RawSmallMultiples } from "./raw/small-multiples";
 
 export type { SmallMultiplesCheck, SmallMultiplesLabels, SmallMultiplesShared, SmallMultiplesSort } from "../small-multiples";
 export type { ChartSpec, SpecData, SpecIssue } from "../internal/chart/spec";
 export type { ChartEvent } from "../internal/chart/types";
 
-const RawSmallMultiples = createComponent({
-  tagName: "tc-small-multiples",
-  elementClass: TcSmallMultiples,
-  react: React,
-  events: {
-    onTcSpecCheck: "tc-spec-check" as EventName<CustomEvent<SmallMultiplesCheck>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSmallMultiples>;
 type Owned = "heading" | "onTcSpecCheck" | "onTcMarkHover" | "onTcMarkClick" | "children";
 export type SmallMultiplesProps = Omit<RawProps, Owned> & {

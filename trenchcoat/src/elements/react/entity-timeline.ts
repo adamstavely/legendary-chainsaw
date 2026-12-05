@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEntityTimeline, type TimelineEvent, type TimelineFilterChange, type TimelineSelectedChange } from "../entity-timeline";
+import { type TimelineEvent, type TimelineFilterChange, type TimelineSelectedChange } from "../entity-timeline";
 import { h, useControlled } from "./internal";
+import { RawEntityTimeline } from "./raw/entity-timeline";
 
 export type { TimelineCategory, TimelineEvent, TimelineFilterChange, TimelineLink, TimelineSelectedChange, TimelineSource, TimelineTone } from "../entity-timeline";
 
-const RawEntityTimeline = createComponent({
-  tagName: "tc-entity-timeline",
-  elementClass: TcEntityTimeline,
-  react: React,
-  events: {
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<TimelineFilterChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<TimelineSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEntityTimeline>;
 type Owned = "heading" | "filter" | "selected" | "onTcFilterChange" | "onTcSelectedChange" | "children";
 export type EntityTimelineProps = Omit<RawProps, Owned> & {

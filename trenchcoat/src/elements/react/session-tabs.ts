@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSessionTabs, type SessionTab, type SessionTabsActiveChange, type SessionTabsClose, type SessionTabsOrderChange } from "../session-tabs";
+import { type SessionTab, type SessionTabsActiveChange, type SessionTabsOrderChange } from "../session-tabs";
 import { h, useControlled } from "./internal";
+import { RawSessionTabs } from "./raw/session-tabs";
 
 export type { SessionTab, SessionTabStatus, SessionTabsActiveChange, SessionTabsClose, SessionTabsLabels, SessionTabsOrderChange } from "../session-tabs";
 export { defaultSessionTabsLabels } from "../session-tabs";
 
-const RawSessionTabs = createComponent({
-  tagName: "tc-session-tabs",
-  elementClass: TcSessionTabs,
-  react: React,
-  events: {
-    onTcActiveChange: "tc-active-change" as EventName<CustomEvent<SessionTabsActiveChange>>,
-    onTcOrderChange: "tc-order-change" as EventName<CustomEvent<SessionTabsOrderChange>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<SessionTabsClose>>,
-    onTcNew: "tc-new" as EventName<CustomEvent<Record<string, never>>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSessionTabs>;
 type Owned = "active" | "order" | "onTcActiveChange" | "onTcOrderChange" | "children";
 export type SessionTabsProps = Omit<RawProps, Owned> & {

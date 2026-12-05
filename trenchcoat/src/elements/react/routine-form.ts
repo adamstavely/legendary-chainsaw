@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRoutineForm, emptyRoutine, type RoutineDismiss, type RoutineDraft, type RoutineOpenRoutines, type RoutineSubmit, type RoutineValueChange } from "../routine-form";
+import { emptyRoutine, type RoutineDismiss, type RoutineDraft, type RoutineOpenRoutines, type RoutineSubmit, type RoutineValueChange } from "../routine-form";
 import { h, useControlled } from "./internal";
+import { RawRoutineForm } from "./raw/routine-form";
 
 export type { RoutineDraft, RoutineFirstRun, RoutineFrequency, RoutineLabels, RoutineNotify, RoutineSchedule, RoutineSubmit } from "../routine-form";
 export { defaultRoutineLabels, emptyRoutine, nextRoutineRun, nextRoutineRuns } from "../routine-form";
 
-const RawRoutineForm = createComponent({
-  tagName: "tc-routine-form",
-  elementClass: TcRoutineForm,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<RoutineValueChange>>,
-    onTcSubmit: "tc-submit" as EventName<CustomEvent<RoutineSubmit>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<RoutineDismiss>>,
-    onTcOpenRoutines: "tc-open-routines" as EventName<CustomEvent<RoutineOpenRoutines>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRoutineForm>;
 type Owned = "heading" | "value" | "defaultValue" | "onTcValueChange" | "onTcSubmit" | "onTcDismiss" | "onTcOpenRoutines" | "children";
 export type RoutineFormProps = Omit<RawProps, Owned> & {

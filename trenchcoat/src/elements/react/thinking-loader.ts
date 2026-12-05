@@ -1,14 +1,8 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcThinkingLoader, type ThinkingLoaderPhaseChange } from "../thinking-loader";
+import { type ThinkingLoaderPhaseChange } from "../thinking-loader";
 import { h } from "./internal";
+import { RawThinkingLoader } from "./raw/thinking-loader";
 
-const RawThinkingLoader = createComponent({
-  tagName: "tc-thinking-loader",
-  elementClass: TcThinkingLoader,
-  react: React,
-  events: { onTcPhaseChange: "tc-phase-change" as EventName<CustomEvent<ThinkingLoaderPhaseChange>> },
-});
 type RawThinkingLoaderProps = React.ComponentProps<typeof RawThinkingLoader>;
 export type ThinkingLoaderProps = Omit<RawThinkingLoaderProps, "phase" | "manual" | "onTcPhaseChange"> & {
   /** Show a specific phase instead of advancing on a timer – e.g. from your stream events (controlled when defined) */

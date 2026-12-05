@@ -253,7 +253,9 @@
     "onAnswer"
    ],
    "events": {
-    "tc-open-change": null
+    "tc-open-change": null,
+    "tc-answer": "onTcAnswer",
+    "tc-resolve": "onTcResolve"
    }
   }
  ],

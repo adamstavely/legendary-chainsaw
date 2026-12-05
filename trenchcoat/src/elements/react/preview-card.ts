@@ -1,16 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPreviewCard } from "../preview-card";
 import { h } from "./internal";
+import { RawPreviewCard } from "./raw/preview-card";
 
 export type { PreviewCardFit, PreviewCardOrientation } from "../preview-card";
 
-const RawPreviewCard = createComponent({
-  tagName: "tc-preview-card",
-  elementClass: TcPreviewCard,
-  react: React,
-  events: { onTcOpen: "tc-open" as EventName<CustomEvent<{ href: string | null }>> },
-});
 type RawProps = React.ComponentProps<typeof RawPreviewCard>;
 export type PreviewCardProps = Omit<RawProps, "heading"> & {
   /** The title, on one line */

@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 16.0 KB gzip · 71.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.0 KB gzip · 71.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -259,11 +259,9 @@ export class AgentPlanExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-steps-change` | Yes | `el.addEventListener("tc-steps-change", (e) => …)` | `onChange={…}` | `@tc-steps-change="…"` | `(tc-steps-change)="…($event)"` | `el.addEventListener("tc-steps-change", …)` |
-| `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `ref.current.addEventListener("tc-run", …)` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
-| `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `ref.current.addEventListener("tc-retry", …)` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
+| `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `onTcRun={…}` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
+| `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `onTcRetry={…}` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
 | `tc-cancel` | No | `el.addEventListener("tc-cancel", (e) => …)` | `onCancel={…}` | `@tc-cancel="…"` | `(tc-cancel)="…($event)"` | `el.addEventListener("tc-cancel", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 

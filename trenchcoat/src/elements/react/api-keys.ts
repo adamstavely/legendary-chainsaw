@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcApiKeys, type ApiKey, type ApiKeyCopy, type ApiKeyCreate, type ApiKeyReveal, type ApiKeyRevealDismiss, type ApiKeyRevoke } from "../api-keys";
+import { type ApiKey, type ApiKeyCopy, type ApiKeyCreate, type ApiKeyReveal, type ApiKeyRevealDismiss, type ApiKeyRevoke } from "../api-keys";
 import { h, useControlled } from "./internal";
+import { RawApiKeys } from "./raw/api-keys";
 
 export type { ApiKey, ApiKeyCopy, ApiKeyCreate, ApiKeyExpiryOption, ApiKeyReveal, ApiKeyRevealDismiss, ApiKeyRevoke, ApiKeyScope, ApiKeysLabels, ApiKeyStatus } from "../api-keys";
 export { apiKeyRelative, apiKeyStatus, defaultApiKeyExpiryOptions, defaultApiKeysLabels } from "../api-keys";
 
-const RawApiKeys = createComponent({
-  tagName: "tc-api-keys",
-  elementClass: TcApiKeys,
-  react: React,
-  events: {
-    onTcKeyCreate: "tc-key-create" as EventName<CustomEvent<ApiKeyCreate>>,
-    onTcKeyRevoke: "tc-key-revoke" as EventName<CustomEvent<ApiKeyRevoke>>,
-    onTcRevealDismiss: "tc-reveal-dismiss" as EventName<CustomEvent<ApiKeyRevealDismiss>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<ApiKeyCopy>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawApiKeys>;
 type Owned = "heading" | "keys" | "revealed" | "onTcKeyCreate" | "onTcKeyRevoke" | "onTcRevealDismiss" | "onTcCopy" | "children";
 export type ApiKeysProps = Omit<RawProps, Owned> & {

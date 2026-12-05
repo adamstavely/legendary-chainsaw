@@ -9,7 +9,7 @@
 A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, Approve, Edit, Reject and Skip on single keys, a stamp as each one leaves and the next one rising in
 
 - **Element:** `<tc-review-center>`
-- **Size:** 25.1 KB gzip · 112.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.2 KB gzip · 112.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,8 +202,8 @@ export class ReviewCenterExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-filter-change` | – | Yes | The filter changes; detail `{ filter }`. Cancelable: preventDefault() keeps the current one |
-| `tc-undo` | – | No | A decision was taken back; detail `{ item, result }` – put the item back if you dropped it |
-| `tc-skip` | – | No | An item was skipped; detail `{ item }` |
+| `tc-undo` | – | No | A decision was taken back; detail `{ item: ReviewItem; result: ReviewResult }` – put the item back if you dropped it |
+| `tc-skip` | – | No | An item was skipped; detail `{ item: ReviewItem }` |
 
 #### Methods
 

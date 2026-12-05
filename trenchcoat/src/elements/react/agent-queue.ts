@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentQueue, type QueueJob as ElementJob, type QueueWorker as ElementWorker } from "../agent-queue";
+import { type QueueJob as ElementJob, type QueueWorker as ElementWorker } from "../agent-queue";
 import { h, isNode, useStaged } from "./internal";
+import { RawAgentQueue } from "./raw/agent-queue";
 
 export type { QueueJobKind, QueueJobPriority, QueueJobStatus, QueueRateLimit } from "../agent-queue";
 /** A job, its icon a React node */
@@ -24,18 +24,6 @@ function useOwned<T>(value: T | undefined, defaultValue: T, onChange: ((next: T)
   return { value: controlled ? value : own, handler };
 }
 
-const RawAgentQueue = createComponent({
-  tagName: "tc-agent-queue",
-  elementClass: TcAgentQueue,
-  react: React,
-  events: {
-    onTcPausedChange: "tc-paused-change" as EventName<CustomEvent<{ paused: boolean }>>,
-    onTcConcurrencyChange: "tc-concurrency-change" as EventName<CustomEvent<{ workers: number }>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ id: string | null; job?: ElementJob }>>,
-    onTcPromote: "tc-promote" as EventName<CustomEvent<{ job: ElementJob }>>,
-    onTcCancel: "tc-cancel" as EventName<CustomEvent<{ job: ElementJob }>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentQueue>;
 export type AgentQueueProps = Omit<
   RawProps,

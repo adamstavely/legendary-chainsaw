@@ -1,7 +1,7 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcIntegrationFlow, type IntegrationFlowItem } from "../integration-flow";
+import { type IntegrationFlowItem } from "../integration-flow";
 import { h, isNode, useStaged } from "./internal";
+import { RawIntegrationFlow } from "./raw/integration-flow";
 
 export type IntegrationItem = {
   /** Shown as the second line of the pill, e.g. "Slack" */
@@ -14,7 +14,6 @@ export type IntegrationItem = {
   mono?: boolean;
 };
 
-const RawIntegrationFlow = createComponent({ tagName: "tc-integration-flow", elementClass: TcIntegrationFlow, react: React });
 type RawIntegrationFlowProps = React.ComponentProps<typeof RawIntegrationFlow>;
 export type IntegrationFlowProps = Omit<RawIntegrationFlowProps, "items" | "children"> & {
   /** Integrations that rotate through the pills (5 or more look best) */

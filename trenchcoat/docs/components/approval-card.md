@@ -9,7 +9,7 @@
 An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 
 - **Element:** `<tc-approval-card>`
-- **Size:** 18.9 KB gzip · 68.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.0 KB gzip · 68.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -300,8 +300,8 @@ export class ApprovalCardExample {
 | `tc-deny` | – | No | Denied by the user or by the countdown; detail `{ reason: "user" \| "timeout" }` |
 | `tc-expire` | – | No | The countdown ran out (tc-deny fires too); detail: null |
 | `tc-edit` | – | No | Edit was pressed (shown with `editable`); detail: null |
-| `tc-details-change` | – | Yes | An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }`. Cancelable: preventDefault() keeps the rows (controlled use) |
-| `tc-evidence-select` | – | No | An evidence chip without `href` was pressed; detail `{ evidence, index }` |
+| `tc-details-change` | – | Yes | An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }: ApprovalDetailsChange`. Cancelable: preventDefault() keeps the rows (controlled use) |
+| `tc-evidence-select` | – | No | An evidence chip without `href` was pressed; detail `{ evidence, index }: ApprovalEvidenceSelect` |
 
 #### Component tokens
 

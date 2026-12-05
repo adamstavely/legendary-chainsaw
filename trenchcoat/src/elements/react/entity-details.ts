@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEntityDetails, type EntityCopyDetail, type EntityKind, type EntityLookupDetail, type EntityMatch, type EntityOpenChange, type EntityOpenDetail } from "../entity-details";
+import { type EntityCopyDetail, type EntityKind, type EntityLookupDetail, type EntityMatch, type EntityOpenChange, type EntityOpenDetail } from "../entity-details";
 import { h } from "./internal";
+import { RawEntityDetails } from "./raw/entity-details";
 
 export type { EntityCopyDetail, EntityInfo, EntityKind, EntityLookupDetail, EntityMatch, EntityOpenChange, EntityOpenDetail, EntityResolver, EntityTrigger } from "../entity-details";
 export { defaultEntityKindLabels, entityKinds, findEntities, phoneCountry } from "../entity-details";
 
-const RawEntityDetails = createComponent({
-  tagName: "tc-entity-details",
-  elementClass: TcEntityDetails,
-  react: React,
-  events: {
-    onTcEntityLookup: "tc-entity-lookup" as EventName<CustomEvent<EntityLookupDetail>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<EntityCopyDetail>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<EntityOpenDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<EntityOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEntityDetails>;
 type Wrapped = "onTcEntityLookup" | "onTcCopy" | "onTcOpen" | "onTcOpenChange" | "onCopy" | "children";
 export type EntityDetailsProps = Omit<RawProps, Wrapped> & {

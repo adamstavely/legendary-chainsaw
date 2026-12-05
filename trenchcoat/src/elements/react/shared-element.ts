@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSharedElement, type SharedElementOpenChange } from "../shared-element";
+import { type SharedElementOpenChange } from "../shared-element";
 import { h, useControlled } from "./internal";
+import { RawSharedElement } from "./raw/shared-element";
 
 export type { SharedElementOpenChange } from "../shared-element";
 
-const RawSharedElement = createComponent({
-  tagName: "tc-shared-element",
-  elementClass: TcSharedElement,
-  react: React,
-  events: { onTcOpenChange: "tc-open-change" as EventName<CustomEvent<SharedElementOpenChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawSharedElement>;
 export type SharedElementProps = Omit<RawProps, "open" | "onTcOpenChange"> & {
   /** Whether the detail shows – controlled when given */

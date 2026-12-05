@@ -1,21 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcWritingAssistant, type ChatDraftChange, type ChatMessage, type ChatMessagesChange } from "../writing-assistant";
+import { type ChatDraftChange, type ChatMessage, type ChatMessagesChange } from "../writing-assistant";
 import { h, useControlled } from "./internal";
+import { RawWritingAssistant } from "./raw/writing-assistant";
 
 export type { ChatMessage } from "../writing-assistant";
 
 const NO_MESSAGES: ChatMessage[] = [];
 
-const RawWritingAssistant = createComponent({
-  tagName: "tc-writing-assistant",
-  elementClass: TcWritingAssistant,
-  react: React,
-  events: {
-    onTcMessagesChange: "tc-messages-change" as EventName<CustomEvent<ChatMessagesChange>>,
-    onTcDraftChange: "tc-draft-change" as EventName<CustomEvent<ChatDraftChange>>,
-  },
-});
 type RawWritingAssistantProps = React.ComponentProps<typeof RawWritingAssistant>;
 export type WritingAssistantProps = Omit<RawWritingAssistantProps, "messages" | "draft" | "onTcMessagesChange" | "onTcDraftChange"> & {
   /** The conversation (controlled) – read it, seed it or restore it; new messages are asked for through `onMessagesChange` */

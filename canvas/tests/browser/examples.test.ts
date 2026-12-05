@@ -6,7 +6,6 @@ import "../../src/elements";
 // Docs snippets that lean on something the page around them provides (a variable, a template elsewhere on the page),
 // or open a modal dialog that would block the canvas: on the canvas these cards show their thumbnail instead
 const NEEDS_THE_PAGE: Record<string, string> = {
-  "agent-recap": "uses the app's lastSeenAt",
   "header-brand": "reads a <template> defined elsewhere on the page",
   "image-generation": "drives the app's own generation job",
   stories: "uses the app's own story data",

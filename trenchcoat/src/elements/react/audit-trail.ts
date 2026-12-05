@@ -1,17 +1,14 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcAuditTrail,
   type AuditActionChange,
   type AuditActorChange,
-  type AuditExport,
   type AuditOutcomeChange,
   type AuditOutcomeFilter,
-  type AuditQueryChange,
   type AuditRange,
   type AuditRangeChange,
 } from "../audit-trail";
 import { h, useControlled } from "./internal";
+import { RawAuditTrail } from "./raw/audit-trail";
 
 export type {
   AuditActionChange,
@@ -29,19 +26,6 @@ export type {
 } from "../audit-trail";
 export { auditChanges, auditCsv, auditCsvCell, defaultAuditTrailLabels } from "../audit-trail";
 
-const RawAuditTrail = createComponent({
-  tagName: "tc-audit-trail",
-  elementClass: TcAuditTrail,
-  react: React,
-  events: {
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<AuditQueryChange>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<AuditExport>>,
-    onTcActorChange: "tc-actor-change" as EventName<CustomEvent<AuditActorChange>>,
-    onTcActionChange: "tc-action-change" as EventName<CustomEvent<AuditActionChange>>,
-    onTcRangeChange: "tc-range-change" as EventName<CustomEvent<AuditRangeChange>>,
-    onTcOutcomeChange: "tc-outcome-change" as EventName<CustomEvent<AuditOutcomeChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAuditTrail>;
 type Owned = "heading" | "actor" | "action" | "range" | "outcome" | "onTcActorChange" | "onTcActionChange" | "onTcRangeChange" | "onTcOutcomeChange" | "children";
 export type AuditTrailProps = Omit<RawProps, Owned> & {

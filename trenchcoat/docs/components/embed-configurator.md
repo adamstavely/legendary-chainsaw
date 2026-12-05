@@ -9,7 +9,7 @@
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 
 - **Element:** `<tc-embed-configurator>`
-- **Size:** 51.9 KB gzip · 202.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 51.9 KB gzip · 203.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,7 +204,7 @@ export class EmbedConfiguratorExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | A setting changed ({ value, field }: EmbedConfigChange); cancelable – prevented, `value` stays as it was |
-| `tc-copy` | – | No | The snippet was copied ({ text }), from its code block |
+| `tc-copy` | – | No | The snippet was copied ({ text: string }), from its code block |
 
 #### Component tokens
 

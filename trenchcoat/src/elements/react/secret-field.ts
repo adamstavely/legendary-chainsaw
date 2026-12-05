@@ -1,18 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSecretField } from "../secret-field";
 import { h, useControlled } from "./internal";
+import { RawSecretField as Raw } from "./raw/secret-field";
 
-const Raw = createComponent({
-  tagName: "tc-secret-field",
-  elementClass: TcSecretField,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<
-      CustomEvent<{ value: string }>
-    >,
-  },
-});
 export type SecretFieldProps = Omit<
   React.ComponentProps<typeof Raw>,
   "value" | "defaultValue" | "onChange" | "onTcValueChange"

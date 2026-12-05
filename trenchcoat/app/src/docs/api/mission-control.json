@@ -52,6 +52,12 @@
      "detail": "",
      "description": "The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was",
      "cancelable": true
+    },
+    {
+     "name": "tc-select",
+     "detail": "",
+     "description": "An agent was picked in the tree, bubbled from tc-agent-tree (detail: { agent: TreeAgent })",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -152,6 +158,10 @@
     {
      "name": "tc-filter-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-select",
+     "cancelable": false
     }
    ],
    "controlled": [],
@@ -253,8 +263,7 @@
     "via": [
      "agent-tree",
      "internal/mission",
-     "decision-inbox",
-     "agent-recap"
+     "decision-inbox"
     ]
    },
    {
@@ -293,8 +302,7 @@
      "agent-tree",
      "internal/kit",
      "decision-inbox",
-     "segmented-control",
-     "agent-recap"
+     "segmented-control"
     ]
    },
    {
@@ -312,22 +320,6 @@
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
      "agent-tree"
-    ]
-   },
-   {
-    "id": "inset",
-    "name": "inset",
-    "bcd": "css.properties.inset",
-    "versions": {
-     "chrome": "87",
-     "edge": "87",
-     "firefox": "66",
-     "safari": "14.1",
-     "safari_ios": "14.1"
-    },
-    "progressive": false,
-    "via": [
-     "agent-recap"
     ]
    },
    {
@@ -366,7 +358,6 @@
      "internal/mission",
      "decision-inbox",
      "segmented-control",
-     "agent-recap",
      "tokens.css"
     ]
    },
@@ -400,8 +391,7 @@
     },
     "progressive": false,
     "via": [
-     "internal/controllers",
-     "agent-recap"
+     "internal/controllers"
     ]
    },
    {
@@ -489,7 +479,6 @@
      "internal/card-head",
      "internal/kit",
      "internal/mission",
-     "agent-recap",
      "tokens.css"
     ]
    },
@@ -521,9 +510,7 @@
   ],
   "frames": [
    "requestAnimationFrame, cancelled (agent-tree)",
-   "requestAnimationFrame, cancelled (segmented-control)",
-   "requestAnimationFrame (internal/chart/motion › subscribeTick)",
-   "requestAnimationFrame (internal/chart/motion › loop)"
+   "requestAnimationFrame, cancelled (segmented-control)"
   ],
   "animations": 1,
   "observers": [
@@ -532,14 +519,11 @@
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)",
    "IntersectionObserver (internal/controllers › OnScreenController)",
-   "ResizeObserver (segmented-control)",
-   "IntersectionObserver (agent-recap)"
+   "ResizeObserver (segmented-control)"
   ],
   "clock": [
    "Date.now() (agent-tree)",
-   "performance.now() (agent-tree)",
-   "Date.now() (agent-recap)",
-   "performance.now() (internal/chart/motion-controller › clock)"
+   "performance.now() (agent-tree)"
   ],
   "listeners": [
    "document visibilitychange (agent-tree)",
@@ -549,8 +533,7 @@
   "pauses": {
    "offscreen": [
     "agent-tree",
-    "internal/controllers › OnScreenController",
-    "agent-recap"
+    "internal/controllers › OnScreenController"
    ],
    "hidden": [
     "agent-tree",
@@ -560,14 +543,13 @@
     "CSS (agent-tree)",
     "CSS (internal/kit › kitCss)",
     "CSS (decision-inbox)",
-    "CSS (segmented-control)",
-    "CSS (agent-recap)"
+    "CSS (segmented-control)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 151670,
-  "gzip": 38217
+  "min": 121751,
+  "gzip": 29756
  }
 }

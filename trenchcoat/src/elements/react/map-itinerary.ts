@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcMapItinerary, type ItineraryDay, type ItineraryDayChange, type ItineraryStop, type ItineraryStopSelect } from "../map-itinerary";
+import { type ItineraryDay, type ItineraryDayChange, type ItineraryStop, type ItineraryStopSelect } from "../map-itinerary";
 import { h, useControlled } from "./internal";
+import { RawMapItinerary } from "./raw/map-itinerary";
 
 export type { ItineraryDay, ItineraryDayChange, ItineraryKindIcon, ItineraryStop, ItineraryStopSelect } from "../map-itinerary";
 export { defaultItineraryKinds, mercator } from "../map-itinerary";
 
-const RawMapItinerary = createComponent({
-  tagName: "tc-map-itinerary",
-  elementClass: TcMapItinerary,
-  react: React,
-  events: {
-    onTcDayChange: "tc-day-change" as EventName<CustomEvent<ItineraryDayChange>>,
-    onTcStopSelect: "tc-stop-select" as EventName<CustomEvent<ItineraryStopSelect>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawMapItinerary>;
 type Owned = "heading" | "day" | "stop" | "onTcDayChange" | "onTcStopSelect" | "children";
 export type MapItineraryProps = Omit<RawProps, Owned> & {
