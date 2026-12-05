@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLayerStack, type LayerStackIndexChange } from "../layer-stack";
+import { type LayerStackIndexChange } from "../layer-stack";
 import { h, useControlled } from "./internal";
+import { RawLayerStack } from "./raw/layer-stack";
 
 export type { LayerIcon, LayerStackItem } from "../layer-stack";
 
-const RawLayerStack = createComponent({
-  tagName: "tc-layer-stack",
-  elementClass: TcLayerStack,
-  react: React,
-  events: { onTcIndexChange: "tc-index-change" as EventName<CustomEvent<LayerStackIndexChange>> },
-});
 type RawLayerStackProps = React.ComponentProps<typeof RawLayerStack>;
 export type LayerStackProps = Omit<RawLayerStackProps, "index" | "onTcIndexChange" | "onChange"> & {
   /** The chosen entry (controlled when defined: it doesn't step on its own then) */

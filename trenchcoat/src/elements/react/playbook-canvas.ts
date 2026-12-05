@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcPlaybookCanvas,
   type Playbook,
   type PlaybookDryRunRequest,
   type PlaybookSelectedChange,
@@ -10,6 +8,7 @@ import {
   type PlaybookVersionOpen,
 } from "../playbook-canvas";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawPlaybookCanvas } from "./raw/playbook-canvas";
 
 export type { Playbook, PlaybookDryRun, PlaybookDryRunOutcome, PlaybookFailure, PlaybookPhase, PlaybookStep, PlaybookVersion } from "../playbook-canvas";
 export { PLAYBOOK_PHASES, PLAYBOOK_STEP_TYPES } from "../playbook-canvas";
@@ -17,19 +16,6 @@ export { PLAYBOOK_PHASES, PLAYBOOK_STEP_TYPES } from "../playbook-canvas";
 /** React nodes in place of elements: step type icons */
 export type PlaybookStepTypeNode = Omit<PlaybookStepType, "icon"> & { icon?: React.ReactNode };
 export type { PlaybookStepTypeNode as PlaybookStepType };
-
-const RawPlaybookCanvas = createComponent({
-  tagName: "tc-playbook-canvas",
-  elementClass: TcPlaybookCanvas,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<PlaybookValueChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<PlaybookSelectedChange>>,
-    onTcDryRun: "tc-dry-run" as EventName<CustomEvent<PlaybookDryRunRequest>>,
-    onTcDryRunClear: "tc-dry-run-clear" as EventName<CustomEvent<Record<string, never>>>,
-    onTcVersionOpen: "tc-version-open" as EventName<CustomEvent<PlaybookVersionOpen>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawPlaybookCanvas>;
 export type PlaybookCanvasProps = Omit<

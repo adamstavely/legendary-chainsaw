@@ -94,7 +94,7 @@ export function frictionChanges(safeguards: FrictionSafeguard[], from: string, t
  * A mode switch – standard, elevated, deadline – that previews how each safeguard changes (on, shortened, deferred,
  * tightened or off) against the mode in force before it is applied.
  * @tag tc-friction-profile
- * @fires tc-mode-change - Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }); cancelable – prevent it to keep `mode` yourself
+ * @fires tc-mode-change - Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }: FrictionModeChange); cancelable – prevent it to keep `mode` yourself
  */
 export class TcFrictionProfile extends TcElement {
   static override ui = "frp";

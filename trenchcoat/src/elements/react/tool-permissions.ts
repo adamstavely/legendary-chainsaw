@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcToolPermissions,
   type ToolPermissionAgent as ElementAgent,
   type ToolPermissionChange,
   type ToolPermissionMatrix,
@@ -10,6 +8,7 @@ import {
   type ToolPermissionValueChange,
 } from "../tool-permissions";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawToolPermissions } from "./raw/tool-permissions";
 
 export type {
   ToolPermissionCause,
@@ -26,15 +25,6 @@ export type ToolPermissionAgent = Omit<ElementAgent, "avatar"> & { avatar?: Reac
 /** A tool and its scopes, its mark a React node */
 export type ToolPermissionTool = Omit<ElementTool, "icon"> & { icon?: React.ReactNode };
 
-const RawToolPermissions = createComponent({
-  tagName: "tc-tool-permissions",
-  elementClass: TcToolPermissions,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ToolPermissionValueChange>>,
-    onTcSave: "tc-save" as EventName<CustomEvent<ToolPermissionSave>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawToolPermissions>;
 type Owned = "heading" | "agents" | "tools" | "value" | "saved" | "onTcValueChange" | "onTcSave" | "onChange" | "defaultValue" | "children";
 export type ToolPermissionsProps = Omit<RawProps, Owned> & {

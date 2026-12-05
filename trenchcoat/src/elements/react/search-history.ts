@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcSearchHistory,
   type SearchHistoryEntry,
   type SearchHistoryRemove,
   type SearchHistorySavedChange,
@@ -11,22 +9,10 @@ import {
   type SearchHistoryTabChange,
 } from "../search-history";
 import { h, useControlled } from "./internal";
+import { RawSearchHistory } from "./raw/search-history";
 
 export type { SearchHistoryEntry, SearchHistorySchedule, SearchHistoryTab } from "../search-history";
 
-const RawSearchHistory = createComponent({
-  tagName: "tc-search-history",
-  elementClass: TcSearchHistory,
-  react: React,
-  events: {
-    onTcSelect: "tc-select" as EventName<CustomEvent<SearchHistorySelect>>,
-    onTcSavedChange: "tc-saved-change" as EventName<CustomEvent<SearchHistorySavedChange>>,
-    onTcRemove: "tc-remove" as EventName<CustomEvent<SearchHistoryRemove>>,
-    onTcRestore: "tc-restore" as EventName<CustomEvent<SearchHistoryRemove>>,
-    onTcTabChange: "tc-tab-change" as EventName<CustomEvent<SearchHistoryTabChange>>,
-    onTcSchedule: "tc-schedule" as EventName<CustomEvent<SearchHistorySchedule>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSearchHistory>;
 type Owned = "heading" | "searches" | "tab" | "onTcSelect" | "onTcSavedChange" | "onTcRemove" | "onTcRestore" | "onTcTabChange" | "onTcSchedule" | "children";
 export type SearchHistoryProps = Omit<RawProps, Owned> & {

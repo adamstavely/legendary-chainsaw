@@ -1,18 +1,8 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { TcDialog } from "../dialog";
 import { h, useControlled } from "./internal";
-const Raw = createComponent({
-  tagName: "tc-dialog",
-  elementClass: TcDialog,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<
-      CustomEvent<{ open: boolean }>
-    >,
-  },
-});
+import { RawDialog as Raw } from "./raw/dialog";
 export type DialogProps = Omit<
   React.ComponentProps<typeof Raw>,
   "open" | "children" | "content" | "actions" | "onTcOpenChange"

@@ -201,7 +201,7 @@ export class ParallelAttemptsExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-picked-change` | – | Yes | The attempt in use changed; detail `{ picked, attempt, auto }`. Cancelable when picked by hand (`auto: false`): preventDefault() keeps the current pick (controlled use). `auto: true` reports the best one taken on its own once all are through. |
+| `tc-picked-change` | – | Yes | The attempt in use changed; detail `{ picked, attempt, auto }: ParallelAttemptPick`. Cancelable when picked by hand (`auto: false`): preventDefault() keeps the current pick (controlled use). `auto: true` reports the best one taken on its own once all are through. |
 
 #### Component tokens
 

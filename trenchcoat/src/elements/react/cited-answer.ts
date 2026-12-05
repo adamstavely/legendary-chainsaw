@@ -1,23 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCitedAnswer, type CitedSource as ElementSource, type CitedSourceOpen } from "../cited-answer";
+import { type CitedSource as ElementSource, type CitedSourceOpen } from "../cited-answer";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawCitedAnswer } from "./raw/cited-answer";
 
 export type { CitedSegment, CitedDocumentLoader, CitedSourceOpen } from "../cited-answer";
 /** The favicon or logo may be a React node */
 export type CitedSource = Omit<ElementSource, "icon"> & { icon?: React.ReactNode };
 
-const RawCitedAnswer = createComponent({
-  tagName: "tc-cited-answer",
-  elementClass: TcCitedAnswer,
-  react: React,
-  events: {
-    onTcPreviewChange: "tc-preview-change" as EventName<CustomEvent<{ preview: string | null }>>,
-    onTcOpenSource: "tc-open-source" as EventName<CustomEvent<{ source: ElementSource }>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<null>>,
-    onTcSourceOpen: "tc-source-open" as EventName<CustomEvent<CitedSourceOpen>>,
-  },
-});
 type RawCitedAnswerProps = React.ComponentProps<typeof RawCitedAnswer>;
 export type CitedAnswerProps = Omit<RawCitedAnswerProps, "sources" | "preview" | "openHandled" | "actionLabel" | "onTcPreviewChange" | "onTcOpenSource" | "onTcAction" | "onTcSourceOpen"> & {
   /** The sources, numbered in this order – chips under the answer and the passages their previews quote */

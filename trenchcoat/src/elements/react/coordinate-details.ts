@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCoordinateDetails, type CoordinateCopyDetail, type CoordinateLookupDetail, type CoordinateNotation, type CoordinateOpenChange, type CoordinateOpenDetail } from "../coordinate-details";
+import { type CoordinateCopyDetail, type CoordinateLookupDetail, type CoordinateNotation, type CoordinateOpenChange, type CoordinateOpenDetail } from "../coordinate-details";
 import { h } from "./internal";
+import { RawCoordinateDetails } from "./raw/coordinate-details";
 
 export type {
   Coordinate,
@@ -18,17 +18,6 @@ export type {
 } from "../coordinate-details";
 export { findCoordinates, parseCoordinate } from "../coordinate-details";
 
-const RawCoordinateDetails = createComponent({
-  tagName: "tc-coordinate-details",
-  elementClass: TcCoordinateDetails,
-  react: React,
-  events: {
-    onTcCoordinateLookup: "tc-coordinate-lookup" as EventName<CustomEvent<CoordinateLookupDetail>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<CoordinateCopyDetail>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<CoordinateOpenDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<CoordinateOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCoordinateDetails>;
 type Wrapped = "onTcCoordinateLookup" | "onTcCopy" | "onTcOpen" | "onTcOpenChange" | "onCopy" | "children";
 export type CoordinateDetailsProps = Omit<RawProps, Wrapped> & {

@@ -57,7 +57,7 @@ const icon = (key: ReactionKey, look: Look) => {
 /**
  * Like, comment, repost and share in one pill, with rolling counts.
  * @tag tc-reaction-bar
- * @fires tc-reaction-change - An action was toggled; detail `{ key: ReactionKey, state: { count, active } }`. Cancelable: preventDefault() keeps the tap from applying.
+ * @fires tc-reaction-change - An action was toggled; detail `{ key: ReactionKey, state: { count, active } }: ReactionChange`. Cancelable: preventDefault() keeps the tap from applying.
  */
 export class TcReactionBar extends TcElement {
   static override ui = "rb";

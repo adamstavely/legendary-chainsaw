@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTestimonialWall, type TestimonialPausedChange } from "../testimonial-wall";
+import { type TestimonialPausedChange } from "../testimonial-wall";
 import { h, useControlled } from "./internal";
+import { RawTestimonialWall } from "./raw/testimonial-wall";
 
 export { dealTestimonials, testimonialColumns } from "../testimonial-wall";
 export type { Testimonial } from "../testimonial-wall";
 
-const RawTestimonialWall = createComponent({
-  tagName: "tc-testimonial-wall",
-  elementClass: TcTestimonialWall,
-  react: React,
-  events: {
-    onTcPausedChange: "tc-paused-change" as EventName<CustomEvent<TestimonialPausedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTestimonialWall>;
 
 export type TestimonialWallOwnProps = {

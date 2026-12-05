@@ -1,15 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcSelectionToolbar,
-  type SelectionToolbarClose,
-  type SelectionToolbarCommand,
   type SelectionToolbarPressedChange,
   type SelectionToolbarRewrite,
   type SelectionToolbarRewriteAccept,
   type SelectionToolbarValuesChange,
 } from "../selection-toolbar";
 import { h, useControlled } from "./internal";
+import { RawSelectionToolbar } from "./raw/selection-toolbar";
 
 export type {
   SelectionToolbarClose,
@@ -26,19 +23,6 @@ export type {
 } from "../selection-toolbar";
 export { defaultQuickRewrites, defaultSelectionToolbarItems, defaultSelectionToolbarLabels, selectionRect } from "../selection-toolbar";
 
-const RawSelectionToolbar = createComponent({
-  tagName: "tc-selection-toolbar",
-  elementClass: TcSelectionToolbar,
-  react: React,
-  events: {
-    onTcCommand: "tc-command" as EventName<CustomEvent<SelectionToolbarCommand>>,
-    onTcPressedChange: "tc-pressed-change" as EventName<CustomEvent<SelectionToolbarPressedChange>>,
-    onTcValuesChange: "tc-values-change" as EventName<CustomEvent<SelectionToolbarValuesChange>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<SelectionToolbarClose>>,
-    onTcRewrite: "tc-rewrite" as EventName<CustomEvent<SelectionToolbarRewrite>>,
-    onTcRewriteAccept: "tc-rewrite-accept" as EventName<CustomEvent<SelectionToolbarRewriteAccept>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSelectionToolbar>;
 export type SelectionToolbarProps = Omit<RawProps, "pressed" | "values" | "onTcPressedChange" | "onTcValuesChange" | "children"> & {
   /** The toggles that are on – controlled when given (usually from the editor's state at the selection) */

@@ -35,7 +35,8 @@ export type FrameworkFacts = {
   data: string[];
   attributes: { name: string; attribute: string }[];
   events: { name: string; cancelable: boolean }[];
-  controlled: { property: string; event: string }[];
+  /** `field`: the detail field the new value comes in – the property's own name, unless the event is a part's */
+  controlled: { property: string; event: string; field?: string }[];
   form: { property: string; event: string; formAssociated: boolean } | null;
   slots: string[];
 };
@@ -199,9 +200,10 @@ export function controlledSnippets(slug: string, f: FrameworkFacts, react?: ApiR
   const pair = f.controlled.find((c) => c.property === "value") ?? f.controlled[0];
   if (!pair) return null;
   const { property: p, event } = pair;
+  const d = pair.field ?? p;
   const name = pascal(slug);
   const t = typeOf(f, p);
-  const detail = `CustomEvent<{ ${p}: ${t} }>`;
+  const detail = `CustomEvent<{ ${d}: ${t} }>`;
   const on = handler(event);
   const typeImport = `import type { ${f.className} } from "${f.module}";`;
 
@@ -213,7 +215,7 @@ export function controlledSnippets(slug: string, f: FrameworkFacts, react?: ApiR
   const el = document.querySelector("#${slug}");
   el.addEventListener("${event}", (e) => {
     e.preventDefault(); // the element keeps its ${p}…
-    if (allowed(e.detail.${p})) el.${p} = e.detail.${p}; // …until the app sets it
+    if (allowed(e.detail.${d})) el.${p} = e.detail.${d}; // …until the app sets it
   });
   const allowed = (next) => true; // your rule
 </script>`;
@@ -235,7 +237,7 @@ type Props = Omit<Own, "${p}" | "${ev.prop}"> & { initial: NonNullable<Own["${p}
 // Controlled: passing ${p} makes the wrapper prevent the element's own change; the app sets it
 export function Controlled${name}({ initial, ...props }: Props) {
   const [${p}, set${pascal(p)}] = useState<Own["${p}"]>(initial);
-  return <${component} {...props} ${p}={${p}} ${ev.prop}={${ev.alias ? `(next) => set${pascal(p)}(next)` : `(e) => {\n    e.preventDefault();\n    set${pascal(p)}(e.detail.${p});\n  }`}} />;
+  return <${component} {...props} ${p}={${p}} ${ev.prop}={${ev.alias ? `(next) => set${pascal(p)}(next)` : `(e) => {\n    e.preventDefault();\n    set${pascal(p)}(e.detail.${d});\n  }`}} />;
 }`
     : null;
 
@@ -249,7 +251,7 @@ const ${p} = shallowRef(props.initial);
 // Controlled: the element proposes, the app decides
 const ${on} = (e: ${detail}) => {
   e.preventDefault();
-  ${p}.value = e.detail.${p};
+  ${p}.value = e.detail.${d};
 };
 </script>
 
@@ -272,7 +274,7 @@ export class Controlled${name} {
   // Controlled: the element proposes, the app decides
   ${on}(e: ${detail}) {
     e.preventDefault();
-    this.${p}.set(e.detail.${p});
+    this.${p}.set(e.detail.${d});
   }
 }`;
 
@@ -288,7 +290,7 @@ export class Controlled${name} {
   $effect(() => {
     const on = (e: Event) => {
       e.preventDefault();
-      ${p} = (e as ${detail}).detail.${p};
+      ${p} = (e as ${detail}).detail.${d};
     };
     el.addEventListener("${event}", on);
     return () => el.removeEventListener("${event}", on);

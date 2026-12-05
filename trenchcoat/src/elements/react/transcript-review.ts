@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcTranscriptReview,
   type TranscriptCopyDetail,
   type TranscriptHiddenSpeakersChange,
   type TranscriptQueryChange,
@@ -12,6 +10,7 @@ import {
   type TranscriptVerifyDetail,
 } from "../transcript-review";
 import { h, useControlled } from "./internal";
+import { RawTranscriptReview } from "./raw/transcript-review";
 
 export type {
   TranscriptCopyDetail,
@@ -31,19 +30,6 @@ export { transcriptClock } from "../transcript-review";
 
 const NONE: string[] = [];
 
-const RawTranscriptReview = createComponent({
-  tagName: "tc-transcript-review",
-  elementClass: TcTranscriptReview,
-  react: React,
-  events: {
-    onTcSegmentChange: "tc-segment-change" as EventName<CustomEvent<TranscriptSegmentChange>>,
-    onTcVerify: "tc-verify" as EventName<CustomEvent<TranscriptVerifyDetail>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<TranscriptCopyDetail>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<TranscriptQueryChange>>,
-    onTcHiddenSpeakersChange: "tc-hidden-speakers-change" as EventName<CustomEvent<TranscriptHiddenSpeakersChange>>,
-    onTcTranslationModeChange: "tc-translation-mode-change" as EventName<CustomEvent<TranscriptTranslationModeChange>>,
-  },
-});
 type RawTranscriptReviewProps = React.ComponentProps<typeof RawTranscriptReview>;
 type Owned = "heading" | "query" | "hiddenSpeakers" | "translationMode" | "sent" | `onTc${string}`;
 export type TranscriptReviewProps = Omit<RawTranscriptReviewProps, Owned> & {

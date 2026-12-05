@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcHelpVideo, type HelpVideoOpenChange, type HelpVideoUpdateSeenChange, type HelpVideoWatchedChange } from "../help-video";
+import { type HelpVideoOpenChange, type HelpVideoUpdateSeenChange, type HelpVideoWatchedChange } from "../help-video";
 import { h, useControlled } from "./internal";
+import { RawHelpVideo } from "./raw/help-video";
 
 export type { HelpVideoChapter, HelpVideoCue, HelpVideoLabels, HelpVideoOpenChange, HelpVideoSize, HelpVideoUpdateSeenChange, HelpVideoWatchedChange } from "../help-video";
 export { defaultHelpVideoLabels, helpVideoTime, helpVideoTranscriptText, parseHelpVideoVtt } from "../help-video";
 
-const RawHelpVideo = createComponent({
-  tagName: "tc-help-video",
-  elementClass: TcHelpVideo,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<HelpVideoOpenChange>>,
-    onTcWatchedChange: "tc-watched-change" as EventName<CustomEvent<HelpVideoWatchedChange>>,
-    onTcUpdateSeenChange: "tc-update-seen-change" as EventName<CustomEvent<HelpVideoUpdateSeenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawHelpVideo>;
 type Owned = "heading" | "open" | "watched" | "updateSeen" | "onTcOpenChange" | "onTcWatchedChange" | "onTcUpdateSeenChange" | "children";
 export type HelpVideoProps = Omit<RawProps, Owned> & {

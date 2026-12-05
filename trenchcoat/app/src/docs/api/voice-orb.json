@@ -149,7 +149,9 @@
    "hides": [
     "pressable"
    ],
-   "events": {}
+   "events": {
+    "tc-press": "onTcPress"
+   }
   }
  ],
  "changelog": [

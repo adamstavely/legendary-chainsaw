@@ -1,25 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFileSummary, type FileSummaryCiteOpen, type FileSummaryEntity, type FileSummaryLength, type FileSummaryLengthChange, type FileSummaryRetry } from "../file-summary";
+import { type FileSummaryCiteOpen, type FileSummaryEntity, type FileSummaryLength, type FileSummaryLengthChange, type FileSummaryRetry } from "../file-summary";
 import { h, useControlled } from "./internal";
+import { RawFileSummary } from "./raw/file-summary";
 
 export type { FileSummaryEntity, FileSummaryEntityKind, FileSummaryFile, FileSummaryKind, FileSummaryLength, FileSummaryPoint, FileSummaryRef, FileSummaryStatus } from "../file-summary";
 export { fileSummaryKind } from "../file-summary";
 
-const RawFileSummary = createComponent({
-  tagName: "tc-file-summary",
-  elementClass: TcFileSummary,
-  react: React,
-  events: {
-    onTcSummarise: "tc-summarise" as EventName<CustomEvent<null>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<FileSummaryRetry>>,
-    onTcLengthChange: "tc-length-change" as EventName<CustomEvent<FileSummaryLengthChange>>,
-    onTcCiteOpen: "tc-cite-open" as EventName<CustomEvent<FileSummaryCiteOpen>>,
-    onTcEntitySelect: "tc-entity-select" as EventName<CustomEvent<{ entity: FileSummaryEntity }>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<{ text: string }>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawFileSummary>;
 type Owned = "length" | "onCopy" | "children" | "onTcSummarise" | "onTcRetry" | "onTcLengthChange" | "onTcCiteOpen" | "onTcEntitySelect" | "onTcCopy" | "onTcOpen";
 export type FileSummaryProps = Omit<RawProps, Owned> & {

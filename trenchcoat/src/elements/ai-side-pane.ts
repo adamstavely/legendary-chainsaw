@@ -24,6 +24,9 @@ import "./message-actions";
 import "./prompt-starters";
 import "./reflection-gate";
 
+// The detail types of the events it passes on from the elements it renders
+export type { ChatPromptPick } from "./chat-composer";
+
 /*
  * <tc-ai-side-pane> – the Lit build of blocks/ai-side-pane.tsx: an assistant docked beside a page, holding a
  * conversation about what's on it. ai-answer and claim-answer for the answers, message-actions under every finished
@@ -198,6 +201,9 @@ let uidSeq = 0;
  * @fires tc-open-change - The pane was opened or closed ({ open }: SidePaneOpenChange); cancelable – prevented, `open` stays
  * @fires tc-collapsed-change - The pane was collapsed to the rail or expanded ({ collapsed }: SidePaneCollapsedChange); cancelable – prevented, `collapsed` stays
  * @fires tc-width-change - The pane was resized – once a drag ends, and on every arrow-key step ({ width }: SidePaneWidthChange); cancelable – prevented, `width` stays
+ * @fires tc-prompt-pick - A prompt was picked in the composer's prompt library, bubbled from tc-chat-composer (detail: ChatPromptPick)
+ * @fires tc-attach - The composer's plus button was pressed, bubbled from tc-chat-composer; detail: null
+ * @fires tc-select-project - "Select a project" was pressed in the composer, bubbled from tc-chat-composer; detail: null
  */
 export class TcAiSidePane extends TcElement {
   static override ui = "sp";

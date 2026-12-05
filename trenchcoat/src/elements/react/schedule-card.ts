@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcScheduleCard, type ScheduleRun, type ScheduleRunOpen, type SchedulePausedChange } from "../schedule-card";
+import { type ScheduleRun, type ScheduleRunOpen, type SchedulePausedChange } from "../schedule-card";
 import { h, useControlled } from "./internal";
+import { RawScheduleCard } from "./raw/schedule-card";
 
 export type { ScheduleCardLabels, ScheduleCardLabelsInput, SchedulePausedChange, ScheduleRun, ScheduleRunOpen, ScheduleRunStatus } from "../schedule-card";
 export { defaultScheduleCardLabels, scheduleCountdown } from "../schedule-card";
 
-const RawScheduleCard = createComponent({
-  tagName: "tc-schedule-card",
-  elementClass: TcScheduleCard,
-  react: React,
-  events: {
-    onTcRunNow: "tc-run-now" as EventName<CustomEvent<Record<string, never>>>,
-    onTcPausedChange: "tc-paused-change" as EventName<CustomEvent<SchedulePausedChange>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<Record<string, never>>>,
-    onTcRunOpen: "tc-run-open" as EventName<CustomEvent<ScheduleRunOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawScheduleCard>;
 type Owned = "heading" | "paused" | "onTcRunNow" | "onTcPausedChange" | "onTcEdit" | "onTcRunOpen" | "children";
 export type ScheduleCardProps = Omit<RawProps, Owned> & {

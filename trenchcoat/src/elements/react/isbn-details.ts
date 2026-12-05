@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcIsbnDetails, type IsbnCopyDetail, type IsbnLookupDetail, type IsbnOpenChange } from "../isbn-details";
+import { type IsbnCopyDetail, type IsbnLookupDetail, type IsbnOpenChange } from "../isbn-details";
 import { h } from "./internal";
+import { RawIsbnDetails } from "./raw/isbn-details";
 
 export type { IsbnBook, IsbnCopyDetail, IsbnLookupDetail, IsbnMatch, IsbnParts, IsbnResolver } from "../isbn-details";
 export { findIsbns, isValidIsbn, parseIsbn } from "../isbn-details";
 
-const RawIsbnDetails = createComponent({
-  tagName: "tc-isbn-details",
-  elementClass: TcIsbnDetails,
-  react: React,
-  events: {
-    onTcIsbnLookup: "tc-isbn-lookup" as EventName<CustomEvent<IsbnLookupDetail>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<IsbnCopyDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<IsbnOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawIsbnDetails>;
 type Wrapped = "onTcIsbnLookup" | "onTcCopy" | "onTcOpenChange" | "onCopy" | "children";
 export type IsbnDetailsProps = Omit<RawProps, Wrapped> & {

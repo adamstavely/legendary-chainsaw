@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcColorPicker, type ColorPickerCopy, type ColorPickerFormat, type ColorPickerFormatChange, type ColorPickerValueChange } from "../color-picker";
+import { type ColorPickerCopy, type ColorPickerFormat, type ColorPickerFormatChange, type ColorPickerValueChange } from "../color-picker";
 import { h, useControlled } from "./internal";
+import { RawColorPicker } from "./raw/color-picker";
 
 export type { ColorPickerCmyk, ColorPickerCopy, ColorPickerFormat, ColorPickerLabels, ColorPickerRgb, ColorPickerSwatch, ColorPickerValueChange } from "../color-picker";
 export { colorCmykToRgb, colorRgbToCmyk, colorToHex, defaultColorPickerLabels, parseColorHex } from "../color-picker";
 
-const RawColorPicker = createComponent({
-  tagName: "tc-color-picker",
-  elementClass: TcColorPicker,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ColorPickerValueChange>>,
-    onTcFormatChange: "tc-format-change" as EventName<CustomEvent<ColorPickerFormatChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<ColorPickerCopy>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawColorPicker>;
 type Owned = "heading" | "value" | "defaultValue" | "format" | "onTcValueChange" | "onTcFormatChange" | "onTcCopy" | "children";
 export type ColorPickerProps = Omit<RawProps, Owned> & {

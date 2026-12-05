@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcRiskRegister,
   type Risk,
   type RiskCell,
   type RiskCellChange,
@@ -12,6 +10,7 @@ import {
   type RiskSortKey,
 } from "../risk-register";
 import { h, useControlled } from "./internal";
+import { RawRiskRegister } from "./raw/risk-register";
 
 export type {
   Risk,
@@ -26,21 +25,6 @@ export type {
 } from "../risk-register";
 export { defaultRiskLabels, riskBand, riskScore } from "../risk-register";
 
-const RawRiskRegister = createComponent({
-  tagName: "tc-risk-register",
-  elementClass: TcRiskRegister,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<
-      CustomEvent<RiskSelectedChange>
-    >,
-    onTcCellChange: "tc-cell-change" as EventName<CustomEvent<RiskCellChange>>,
-    onTcSortChange: "tc-sort-change" as EventName<CustomEvent<RiskSortChange>>,
-    onTcRisksChange: "tc-risks-change" as EventName<
-      CustomEvent<RiskRisksChange>
-    >,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRiskRegister>;
 type Owned =
   | "heading"

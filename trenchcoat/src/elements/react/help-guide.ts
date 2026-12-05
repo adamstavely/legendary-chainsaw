@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcHelpGuide, type HelpGuideOpen, type HelpGuideReadChange, type HelpGuideUpdateSeenChange } from "../help-guide";
+import { type HelpGuideOpen, type HelpGuideReadChange, type HelpGuideUpdateSeenChange } from "../help-guide";
 import { h, useControlled } from "./internal";
+import { RawHelpGuide } from "./raw/help-guide";
 
 export type { HelpGuideLabels, HelpGuideOpen, HelpGuideReadChange, HelpGuideSize, HelpGuideUpdateSeenChange } from "../help-guide";
 export { defaultHelpGuideLabels } from "../help-guide";
 
-const RawHelpGuide = createComponent({
-  tagName: "tc-help-guide",
-  elementClass: TcHelpGuide,
-  react: React,
-  events: {
-    onTcGuideOpen: "tc-guide-open" as EventName<CustomEvent<HelpGuideOpen>>,
-    onTcReadChange: "tc-read-change" as EventName<CustomEvent<HelpGuideReadChange>>,
-    onTcUpdateSeenChange: "tc-update-seen-change" as EventName<CustomEvent<HelpGuideUpdateSeenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawHelpGuide>;
 type Owned = "heading" | "read" | "updateSeen" | "onTcGuideOpen" | "onTcReadChange" | "onTcUpdateSeenChange" | "children";
 export type HelpGuideProps = Omit<RawProps, Owned> & {

@@ -1,24 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBackgroundTasks, type BackgroundTasksNotify, type BackgroundTasksNotifyChange, type BackgroundTask, type BackgroundTaskActionDetail, type BackgroundTasksClearDetail, type BackgroundTasksOpenChange } from "../background-tasks";
+import { type BackgroundTasksNotify, type BackgroundTasksNotifyChange, type BackgroundTask, type BackgroundTaskActionDetail, type BackgroundTasksClearDetail, type BackgroundTasksOpenChange } from "../background-tasks";
 import { h, useControlled } from "./internal";
+import { RawBackgroundTasks } from "./raw/background-tasks";
 
 export type { BackgroundTask, BackgroundTaskKind, BackgroundTaskStatus, BackgroundTasksLayout, BackgroundTasksNotify, BackgroundTasksNotifyChange } from "../background-tasks";
 
-const RawBackgroundTasks = createComponent({
-  tagName: "tc-background-tasks",
-  elementClass: TcBackgroundTasks,
-  react: React,
-  events: {
-    onTcTaskCancel: "tc-task-cancel" as EventName<CustomEvent<BackgroundTaskActionDetail>>,
-    onTcTaskRetry: "tc-task-retry" as EventName<CustomEvent<BackgroundTaskActionDetail>>,
-    onTcTaskOpen: "tc-task-open" as EventName<CustomEvent<BackgroundTaskActionDetail>>,
-    onTcClearFinished: "tc-clear-finished" as EventName<CustomEvent<BackgroundTasksClearDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<BackgroundTasksOpenChange>>,
-    onTcNotifyChange: "tc-notify-change" as EventName<CustomEvent<BackgroundTasksNotifyChange>>,
-    onTcNotify: "tc-notify" as EventName<CustomEvent<BackgroundTasksNotify>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawBackgroundTasks>;
 
 /** What changed the list: an action and the task it touched (none for clear) */

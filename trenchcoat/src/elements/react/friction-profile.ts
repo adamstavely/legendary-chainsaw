@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFrictionProfile, type FrictionModeChange } from "../friction-profile";
+import { type FrictionModeChange } from "../friction-profile";
 import { h, useControlled } from "./internal";
+import { RawFrictionProfile } from "./raw/friction-profile";
 
 export type { FrictionChange, FrictionMode, FrictionModeChange, FrictionSafeguard, FrictionState, FrictionTone } from "../friction-profile";
 export { FRICTION_MODES, frictionChanges, frictionStateOf } from "../friction-profile";
 
-const RawFrictionProfile = createComponent({
-  tagName: "tc-friction-profile",
-  elementClass: TcFrictionProfile,
-  react: React,
-  events: {
-    onTcModeChange: "tc-mode-change" as EventName<CustomEvent<FrictionModeChange>>,
-  },
-});
 type RawFrictionProfileProps = React.ComponentProps<typeof RawFrictionProfile>;
 type Wrapped = "heading" | "mode" | "onTcModeChange";
 export type FrictionProfileProps = Omit<RawFrictionProfileProps, Wrapped> & {

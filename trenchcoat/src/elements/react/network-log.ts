@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcNetworkLog, type NetworkRequest, type NetworkSelectedChange, type NetworkType, type NetworkTypesChange } from "../network-log";
+import { type NetworkRequest, type NetworkSelectedChange, type NetworkType, type NetworkTypesChange } from "../network-log";
 import { h, useControlled } from "./internal";
+import { RawNetworkLog } from "./raw/network-log";
 
 export type { NetworkLogLabels, NetworkRequest, NetworkSelectedChange, NetworkType, NetworkTypesChange } from "../network-log";
 export { defaultNetworkLogLabels, networkTypes, requestName } from "../network-log";
 
-const RawNetworkLog = createComponent({
-  tagName: "tc-network-log",
-  elementClass: TcNetworkLog,
-  react: React,
-  events: {
-    onTcTypesChange: "tc-types-change" as EventName<CustomEvent<NetworkTypesChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<NetworkSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawNetworkLog>;
 type Owned = "heading" | "types" | "selected" | "onTcTypesChange" | "onTcSelectedChange" | "children";
 export type NetworkLogProps = Omit<RawProps, Owned> & {

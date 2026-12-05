@@ -1,23 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBranchSwitcher, type BranchCreate, type BranchCurrentChange, type BranchItem, type BranchOpenChange, type BranchQueryChange, type BranchSync } from "../branch-switcher";
+import { type BranchCurrentChange, type BranchItem, type BranchOpenChange, type BranchQueryChange } from "../branch-switcher";
 import { h, useControlled } from "./internal";
+import { RawBranchSwitcher } from "./raw/branch-switcher";
 
 export type { BranchCreate, BranchCurrentChange, BranchItem, BranchKind, BranchOpenChange, BranchQueryChange, BranchSwitcherLabels, BranchSync } from "../branch-switcher";
 export { defaultBranchSwitcherLabels, toBranchName } from "../branch-switcher";
 
-const RawBranchSwitcher = createComponent({
-  tagName: "tc-branch-switcher",
-  elementClass: TcBranchSwitcher,
-  react: React,
-  events: {
-    onTcCurrentChange: "tc-current-change" as EventName<CustomEvent<BranchCurrentChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<BranchQueryChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<BranchOpenChange>>,
-    onTcCreate: "tc-create" as EventName<CustomEvent<BranchCreate>>,
-    onTcSync: "tc-sync" as EventName<CustomEvent<BranchSync>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawBranchSwitcher>;
 type Owned = "heading" | "current" | "query" | "open" | "onTcCurrentChange" | "onTcQueryChange" | "onTcOpenChange" | "children";
 export type BranchSwitcherProps = Omit<RawProps, Owned> & {

@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCoOccurrence, type CoEntity, type CoSelectedChange, type CoSort, type CoSortChange } from "../co-occurrence";
+import { type CoEntity, type CoSelectedChange, type CoSort, type CoSortChange } from "../co-occurrence";
 import { h, useControlled } from "./internal";
+import { RawCoOccurrence } from "./raw/co-occurrence";
 
 export type { CoEntity, CoEvent, CoSort, CoSource, CoStrength } from "../co-occurrence";
 export { defaultCoStrengthLabels } from "../co-occurrence";
 
-const RawCoOccurrence = createComponent({
-  tagName: "tc-co-occurrence",
-  elementClass: TcCoOccurrence,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<CoSelectedChange>>,
-    onTcSortChange: "tc-sort-change" as EventName<CustomEvent<CoSortChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCoOccurrence>;
 type Owned = "heading" | "selected" | "sort" | "onTcSelectedChange" | "onTcSortChange" | "children";
 export type CoOccurrenceProps = Omit<RawProps, Owned> & {

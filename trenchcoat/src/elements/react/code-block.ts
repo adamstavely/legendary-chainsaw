@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCodeBlock, type CodeBlockApply, type CodeBlockCopy, type CodeBlockView, type CodeBlockViewChange } from "../code-block";
+import { type CodeBlockApply, type CodeBlockCopy, type CodeBlockView, type CodeBlockViewChange } from "../code-block";
 import { h, useControlled } from "./internal";
+import { RawCodeBlock } from "./raw/code-block";
 
 export { codeBlockDiff, codeBlockLanguageLabel, codeBlockTokens } from "../code-block";
 export type { CodeBlockApply, CodeBlockDiffLine, CodeBlockToken, CodeBlockTokenType, CodeBlockView } from "../code-block";
 
-const RawCodeBlock = createComponent({
-  tagName: "tc-code-block",
-  elementClass: TcCodeBlock,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<CodeBlockViewChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<CodeBlockCopy>>,
-    onTcApply: "tc-apply" as EventName<CustomEvent<CodeBlockApply>>,
-  },
-});
 type RawCodeBlockProps = React.ComponentProps<typeof RawCodeBlock>;
 export type CodeBlockProps = Omit<RawCodeBlockProps, "view" | "applyable" | "onTcViewChange" | "onTcCopy" | "onTcApply" | "onCopy"> & {
   /** "code" or "diff" (controlled) – Diff shows the changes against `current` */

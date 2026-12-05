@@ -213,7 +213,7 @@ export class StructuredOutputExample {
 | --- | --- | --- | --- |
 | `tc-collapsed-change` | – | Yes | A branch was folded or opened ({ collapsed: string[] } – JSON Pointer paths); cancelable |
 | `tc-copy` | – | No | The value was copied ({ format: "json" \| "ts", text: string }) |
-| `tc-validate` | – | No | The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete }) |
+| `tc-validate` | – | No | The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete }: StructuredOutputValidate) |
 
 #### Component tokens
 

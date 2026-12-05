@@ -1,17 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCitationBadge, type CitationOpen } from "../citation-badge";
+import { type CitationOpen } from "../citation-badge";
 import { h } from "./internal";
+import { RawCitationBadge } from "./raw/citation-badge";
 
 export type { CitationIcon, CitationRow, CitationTone } from "../citation-badge";
 export { defaultCitationRows } from "../citation-badge";
 
-const RawCitationBadge = createComponent({
-  tagName: "tc-citation-badge",
-  elementClass: TcCitationBadge,
-  react: React,
-  events: { onTcOpen: "tc-open" as EventName<CustomEvent<CitationOpen>> },
-});
 type RawProps = React.ComponentProps<typeof RawCitationBadge>;
 export type CitationBadgeProps = Omit<RawProps, "onTcOpen" | "children"> & {
   /** The badge was opened (with `href` or `openable`); return false to stop a link being followed */

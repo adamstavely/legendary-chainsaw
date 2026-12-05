@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTreeSelect, type TreeOption, type TreeSelectOpenChange, type TreeSelectValue, type TreeSelectValueChange } from "../tree-select";
+import { type TreeOption, type TreeSelectOpenChange, type TreeSelectValue, type TreeSelectValueChange } from "../tree-select";
 import { h, useControlled } from "./internal";
+import { RawTreeSelect } from "./raw/tree-select";
 
 export type { TreeOption, TreeSelectValue, TreeSelectValueChange } from "../tree-select";
 
-const RawTreeSelect = createComponent({
-  tagName: "tc-tree-select",
-  elementClass: TcTreeSelect,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<TreeSelectValueChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<TreeSelectOpenChange>>,
-  },
-});
 export type TreeSelectProps = Omit<React.ComponentProps<typeof RawTreeSelect>, "value" | "defaultValue" | "open" | "onChange" | "onTcValueChange" | "onTcOpenChange" | "children"> & {
   /** The picked id (or ids with `multiple`), null for nothing – controlled when given */
   value?: TreeSelectValue;

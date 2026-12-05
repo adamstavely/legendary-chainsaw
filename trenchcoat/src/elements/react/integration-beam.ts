@@ -1,7 +1,7 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcIntegrationBeam, type IntegrationBeamCenter, type IntegrationBeamTool } from "../integration-beam";
+import { type IntegrationBeamCenter, type IntegrationBeamTool } from "../integration-beam";
 import { h, isNode, useStaged } from "./internal";
+import { RawIntegrationBeam } from "./raw/integration-beam";
 
 export type BeamTool = {
   /** Shown in the tooltip and read to screen readers, e.g. "Slack" */
@@ -17,7 +17,6 @@ export type BeamCenter = {
   logo?: React.ReactNode;
 };
 
-const RawIntegrationBeam = createComponent({ tagName: "tc-integration-beam", elementClass: TcIntegrationBeam, react: React });
 type RawIntegrationBeamProps = React.ComponentProps<typeof RawIntegrationBeam>;
 export type IntegrationBeamProps = Omit<RawIntegrationBeamProps, "left" | "right" | "center" | "children"> & {
   /** Tools that send data in (left, or above on narrow widths) – three look best */

@@ -106,7 +106,7 @@
     {
      "name": "tc-open",
      "detail": "",
-     "description": "The card was pressed (detail: { href }); cancelable – prevented, a link isn't followed",
+     "description": "The card was pressed (detail: { href: string | null }); cancelable – prevented, a link isn't followed",
      "cancelable": true
     }
    ],

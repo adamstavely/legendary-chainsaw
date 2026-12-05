@@ -168,8 +168,8 @@ type Cell = { key: string; app: AppPickerApp; row: number; col: number };
  * The app launcher: a grid button that opens a popover of the person's apps, as links, with pinned and recent apps,
  * groups, search and an optional footer link.
  * @tag tc-app-picker
- * @fires tc-app-select - A tile was picked with a plain click or Enter; detail `{ id, app }`. Cancelable: preventDefault() stops the link being followed (route in the app instead)
- * @fires tc-pin-change - A pin was toggled while editing pins; detail `{ id, pinned, pins }` (`pins` as they'd be afterwards). Cancelable: preventDefault() and the app updates `pinned`
+ * @fires tc-app-select - A tile was picked with a plain click or Enter; detail `{ id, app }: AppPickerSelectDetail`. Cancelable: preventDefault() stops the link being followed (route in the app instead)
+ * @fires tc-pin-change - A pin was toggled while editing pins; detail `{ id, pinned, pins }: AppPickerPinDetail` (`pins` as they'd be afterwards). Cancelable: preventDefault() and the app updates `pinned`
  * @fires tc-open-change - The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is
  * @fires tc-retry - Retry was chosen after an error – the app loads the apps again ({})
  */

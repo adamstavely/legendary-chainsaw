@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRunCompare, type RunComparePick, type RunCompareView, type RunCompareViewChange } from "../run-compare";
+import { type RunComparePick, type RunCompareView, type RunCompareViewChange } from "../run-compare";
 import { h, useControlled } from "./internal";
+import { RawRunCompare } from "./raw/run-compare";
 
 export { alignRunSteps } from "../run-compare";
 export type { RunComparePick, RunCompareRun, RunCompareStep, RunCompareStepRow, RunCompareStepStatus, RunCompareView } from "../run-compare";
 
-const RawRunCompare = createComponent({
-  tagName: "tc-run-compare",
-  elementClass: TcRunCompare,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<RunCompareViewChange>>,
-    onTcPick: "tc-pick" as EventName<CustomEvent<RunComparePick>>,
-  },
-});
 type RawRunCompareProps = React.ComponentProps<typeof RawRunCompare>;
 
 export type RunCompareProps = Omit<RawRunCompareProps, "heading" | "view" | "canPick" | "onTcViewChange" | "onTcPick"> & {

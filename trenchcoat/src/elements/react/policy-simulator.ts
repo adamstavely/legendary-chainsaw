@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPolicySimulator, type PolicySimInput, type PolicySimInputChange, type PolicySimResult, type PolicySimResultEvent, type PolicySimRun } from "../policy-simulator";
+import { type PolicySimInput, type PolicySimInputChange, type PolicySimResult, type PolicySimResultEvent, type PolicySimRun } from "../policy-simulator";
 import { h, useControlled } from "./internal";
+import { RawPolicySimulator } from "./raw/policy-simulator";
 
 export type {
   PolicyDecision,
@@ -15,16 +15,6 @@ export type {
 } from "../policy-simulator";
 export { defaultPolicyDecisionLabels, defaultPolicyRuleClasses } from "../policy-simulator";
 
-const RawPolicySimulator = createComponent({
-  tagName: "tc-policy-simulator",
-  elementClass: TcPolicySimulator,
-  react: React,
-  events: {
-    onTcInputChange: "tc-input-change" as EventName<CustomEvent<PolicySimInputChange>>,
-    onTcSimulate: "tc-simulate" as EventName<CustomEvent<PolicySimRun>>,
-    onTcResult: "tc-result" as EventName<CustomEvent<PolicySimResultEvent>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPolicySimulator>;
 type Owned = "heading" | "action" | "ruleClass" | "context" | "result" | "evaluate" | "onTcInputChange" | "onTcSimulate" | "onTcResult" | "onChange" | "defaultValue" | "children";
 export type PolicySimulatorProps = Omit<RawProps, Owned> & {

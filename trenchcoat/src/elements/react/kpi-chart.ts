@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcKpiChart, type KpiIndexChange } from "../kpi-chart";
+import { type KpiIndexChange } from "../kpi-chart";
 import { h } from "./internal";
+import { RawKpiChart } from "./raw/kpi-chart";
 
 /**
  * useControlled, except an uncontrolled value is mirrored here: @lit/react sets every prop on every render, so passing
@@ -21,12 +21,6 @@ function useOwned<T>(value: T | undefined, defaultValue: T, onChange: ((next: T)
 export type { KpiSeries } from "../kpi-chart";
 export { niceRange } from "../kpi-chart";
 
-const RawKpiChart = createComponent({
-  tagName: "tc-kpi-chart",
-  elementClass: TcKpiChart,
-  react: React,
-  events: { onTcIndexChange: "tc-index-change" as EventName<CustomEvent<KpiIndexChange>> },
-});
 type RawKpiChartProps = React.ComponentProps<typeof RawKpiChart>;
 export type KpiChartProps = Omit<RawKpiChartProps, "heading" | "index" | "defaultIndex" | "onTcIndexChange" | "value"> & {
   /** The card's title – it also names the chart for screen readers */

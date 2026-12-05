@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAlertFeed, type AlertActionEvent, type AlertItem, type AlertPausedChange } from "../alert-feed";
+import { type AlertActionEvent, type AlertItem, type AlertPausedChange } from "../alert-feed";
 import { h, useControlled } from "./internal";
+import { RawAlertFeed } from "./raw/alert-feed";
 
 export type { AlertAction, AlertItem, AlertSeverity } from "../alert-feed";
 export { alertTime, defaultAlertActions, defaultAlertSeverityLabels } from "../alert-feed";
 
-const RawAlertFeed = createComponent({
-  tagName: "tc-alert-feed",
-  elementClass: TcAlertFeed,
-  react: React,
-  events: {
-    onTcAction: "tc-action" as EventName<CustomEvent<AlertActionEvent>>,
-    onTcPausedChange: "tc-paused-change" as EventName<CustomEvent<AlertPausedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAlertFeed>;
 type Owned = "heading" | "paused" | "onTcAction" | "onTcPausedChange" | "children";
 export type AlertFeedProps = Omit<RawProps, Owned> & {

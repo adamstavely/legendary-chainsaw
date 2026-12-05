@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFilterMenu, type FilterGroup, type FilterOpenChange, type FilterValue, type FilterValueChange } from "../filter-menu";
+import { type FilterGroup, type FilterOpenChange, type FilterValue, type FilterValueChange } from "../filter-menu";
 import { h } from "./internal";
+import { RawFilterMenu } from "./raw/filter-menu";
 
 /**
  * useControlled, except an uncontrolled value is mirrored here: @lit/react sets every prop on every render, so passing
@@ -22,15 +22,6 @@ export type { FilterGroup, FilterOption, FilterValue } from "../filter-menu";
 
 const NONE: FilterValue = {};
 
-const RawFilterMenu = createComponent({
-  tagName: "tc-filter-menu",
-  elementClass: TcFilterMenu,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<FilterValueChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<FilterOpenChange>>,
-  },
-});
 type RawFilterMenuProps = React.ComponentProps<typeof RawFilterMenu>;
 export type FilterMenuProps = Omit<RawFilterMenuProps, "heading" | "groups" | "value" | "defaultValue" | "open" | "onTcValueChange" | "onTcOpenChange" | "onChange"> & {
   /** The filter groups, in order – each a collapsible list of options that become chips when picked */

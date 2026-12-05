@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLogoMarquee, type MarqueeLogo as ElementLogo, type MarqueePausedChange } from "../logo-marquee";
+import { type MarqueeLogo as ElementLogo, type MarqueePausedChange } from "../logo-marquee";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawLogoMarquee } from "./raw/logo-marquee";
 
 export { marqueeRows } from "../logo-marquee";
 export type { MarqueeLabels } from "../logo-marquee";
 
-const RawLogoMarquee = createComponent({
-  tagName: "tc-logo-marquee",
-  elementClass: TcLogoMarquee,
-  react: React,
-  events: {
-    onTcPausedChange: "tc-paused-change" as EventName<CustomEvent<MarqueePausedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawLogoMarquee>;
 
 /** A logo; its mark may be a React node, as before */

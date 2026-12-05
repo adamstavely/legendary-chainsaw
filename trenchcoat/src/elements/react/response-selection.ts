@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcResponseSelection,
   type ResponseAskDetail,
   type ResponseEdit,
   type ResponseEditReject,
@@ -13,23 +11,10 @@ import {
   type ResponseTextChange,
 } from "../response-selection";
 import { h, useControlled } from "./internal";
+import { RawResponseSelection } from "./raw/response-selection";
 
 export type { ResponseAction, ResponseEdit, ResponseEditPreset, ResponseEditRequest, ResponseQuote, ResponseQuotesChange } from "../response-selection";
 
-const RawResponseSelection = createComponent({
-  tagName: "tc-response-selection",
-  elementClass: TcResponseSelection,
-  react: React,
-  events: {
-    onTcQuote: "tc-quote" as EventName<CustomEvent<ResponseQuoteDetail>>,
-    onTcQuotesChange: "tc-quotes-change" as EventName<CustomEvent<ResponseQuotesChange>>,
-    onTcReply: "tc-reply" as EventName<CustomEvent<ResponseReplyDetail>>,
-    onTcAskWhy: "tc-ask-why" as EventName<CustomEvent<ResponseAskDetail>>,
-    onTcEditRequest: "tc-edit-request" as EventName<CustomEvent<ResponseEditRequest>>,
-    onTcEditReject: "tc-edit-reject" as EventName<CustomEvent<ResponseEditReject>>,
-    onTcTextChange: "tc-text-change" as EventName<CustomEvent<ResponseTextChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawResponseSelection>;
 type Wrapped = "text" | "quotes" | "edit" | "onTcQuote" | "onTcQuotesChange" | "onTcReply" | "onTcAskWhy" | "onTcEditRequest" | "onTcEditReject" | "onTcTextChange" | "children";
 export type ResponseSelectionProps = Omit<RawProps, Wrapped> & {
