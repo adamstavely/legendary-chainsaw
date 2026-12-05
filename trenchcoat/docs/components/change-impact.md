@@ -9,7 +9,7 @@
 Did a change make the agent better or worse – before against after per judge criterion as a dumbbell, the difference and a verdict in words (Better, likely · No clear change · Worse, likely) from the counts, cost and latency, sample sizes, a summing-up line and a segment switch
 
 - **Element:** `<tc-change-impact>`
-- **Size:** 9.0 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A portfolio's topics or projects by priority – a tier badge, owner and team, health in words, momentum as a line with its change, coverage as a bar, what's open and the work in flight, with health filters and groups per priority
 
 - **Element:** `<tc-priority-list>`
-- **Size:** 12.2 KB gzip · 41.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 41.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

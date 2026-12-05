@@ -9,7 +9,7 @@
 Watch the agent's screen as it works – its clicks and typing drawn on top, a caption for each step, and Pause or Take over at any moment
 
 - **Element:** `<tc-live-view>`
-- **Size:** 12.2 KB gzip · 38.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

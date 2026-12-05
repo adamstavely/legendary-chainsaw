@@ -9,7 +9,7 @@
 What's in a file without opening it – an AI summary that streams in, key points citing their pages or times, the people, organisations, dates and amounts it mentions, and Copy, Regenerate and Open file
 
 - **Element:** `<tc-file-summary>`
-- **Size:** 11.8 KB gzip · 38.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

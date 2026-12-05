@@ -9,7 +9,7 @@
 What a coding agent changed in a pull request, edit by edit – lines added and removed so far as two overlaid lines, a row per file in the order it was reached with its edits on one time axis and its own diff bar, an edit's diff on hover, and a scrubber with Play to replay the run
 
 - **Element:** `<tc-diff-timeline>`
-- **Size:** 9.8 KB gzip · 31.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

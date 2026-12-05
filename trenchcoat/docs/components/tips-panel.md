@@ -9,7 +9,7 @@
 Grid of short tips with one action each – taken tips turn into a done state
 
 - **Element:** `<tc-tips-panel>`
-- **Size:** 7.6 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

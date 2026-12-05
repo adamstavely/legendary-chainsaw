@@ -9,7 +9,7 @@
 How well service levels are met – the share on time, a Met / At risk / Breached split in words and marks, a weekly trend, a bar per type of request with a readout, and a period chooser
 
 - **Element:** `<tc-sla-status>`
-- **Size:** 15.1 KB gzip · 59.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.2 KB gzip · 59.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

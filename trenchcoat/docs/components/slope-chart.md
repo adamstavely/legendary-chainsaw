@@ -9,7 +9,7 @@
 How each item changed between two moments, as lines from first value to last, the biggest rise emphasised, names and values nudged apart on both sides, lines that draw themselves in, and a table view
 
 - **Element:** `<tc-slope-chart>`
-- **Size:** 24.3 KB gzip · 70.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.4 KB gzip · 71.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

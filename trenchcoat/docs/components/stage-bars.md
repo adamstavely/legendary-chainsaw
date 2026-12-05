@@ -9,7 +9,7 @@
 A funnel as a list – a rounded pill per stage sized to its share of the first, the count and share beside it, a headline that follows the pointer with the change chip, stat tiles, an optional period switch that re-grows the pills, and a table view
 
 - **Element:** `<tc-stage-bars>`
-- **Size:** 12.6 KB gzip · 40.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.7 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 What a document is made of – how much came from sources, from AI and from its authors, section by section
 
 - **Element:** `<tc-provenance-summary>`
-- **Size:** 8.9 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

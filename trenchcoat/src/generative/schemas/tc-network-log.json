@@ -75,16 +75,16 @@
         "name": {
           "type": "string"
         },
-        "failed": {
-          "type": "string"
-        },
-        "close": {
-          "type": "string"
-        },
         "size": {
           "type": "string"
         },
+        "failed": {
+          "type": "string"
+        },
         "finished": {
+          "type": "string"
+        },
+        "close": {
           "type": "string"
         },
         "url": {

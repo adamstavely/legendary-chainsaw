@@ -9,7 +9,7 @@
 A vendor's security page on one card – certifications and frameworks with their status in words (Certified, In progress, Planned), period and auditor; security documents to view or request, with NDA required noted; the Data Processing Agreement to review and sign, or when and by whom it was signed; and common questions as disclosures
 
 - **Element:** `<tc-trust-center>`
-- **Size:** 9.5 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

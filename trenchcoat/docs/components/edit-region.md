@@ -9,7 +9,7 @@
 Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 
 - **Element:** `<tc-edit-region>`
-- **Size:** 11.6 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

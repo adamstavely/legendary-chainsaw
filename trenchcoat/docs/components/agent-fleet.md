@@ -9,7 +9,7 @@
 Several top-level agents side by side – each card sums up its sub-agents in words, with status, cost and time, and a click opens its tree beside it while the last one folds back into its card
 
 - **Element:** `<tc-agent-fleet>`
-- **Size:** 20.8 KB gzip · 80.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.9 KB gzip · 80.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

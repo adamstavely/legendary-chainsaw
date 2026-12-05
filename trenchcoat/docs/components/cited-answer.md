@@ -9,7 +9,7 @@
 An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
 
 - **Element:** `<tc-cited-answer>`
-- **Size:** 17.0 KB gzip · 73.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

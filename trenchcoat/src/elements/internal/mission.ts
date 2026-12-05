@@ -1,6 +1,5 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { property } from "lit/decorators.js";
-import { recapBins, type RecapEvent, type RecapKind } from "../agent-recap";
 import type { DecisionAnswer, DecisionAnswersChange, InboxDecision } from "../decision-inbox";
 import type { SegmentOption, SegmentValueChange } from "../segmented-control";
 import { TcElement } from "./base";
@@ -17,6 +16,36 @@ import "../segmented-control";
  * Each block names its prefix (`ui`), draws the middle in renderAgents(), and says each agent's status in
  * agentStatuses(); everything else is here, styled by missionCss(prefix).
  */
+
+export type RecapKind = "done" | "failed" | "needs-you";
+
+export type RecapEvent = {
+  /** When it happened, in epoch ms */
+  at: number;
+  kind: RecapKind;
+  /** What happened, in a few words: "Tax ID check timed out" */
+  label?: string;
+  /** Worth calling out – by default failed and needs-you events are, done ones aren't */
+  notable?: boolean;
+};
+
+/** The most bars the chart draws; a longer period gets wider bins */
+const MAX_BINS = 64;
+
+/** Bins over the period: how many of each kind happened in each. 15 minutes a bin for six hours or less, else 30,
+ *  doubled until there are at most 64 */
+export function recapBins(events: RecapEvent[], start: number, end: number, binMinutes?: number) {
+  const span = Math.max(1, end - start);
+  let size = (binMinutes ?? (span <= 6 * 3600_000 ? 15 : 30)) * 60_000;
+  while (span / size > MAX_BINS) size *= 2;
+  const n = Math.max(1, Math.ceil(span / size));
+  const bins = Array.from({ length: n }, () => ({ done: 0, failed: 0, "needs-you": 0 }) as Record<RecapKind, number>);
+  for (const e of events) {
+    if (e.at < start || e.at > end) continue;
+    bins[Math.min(n - 1, Math.floor((e.at - start) / size))][e.kind]++;
+  }
+  return { bins, size };
+}
 
 export type MissionFilter = "all" | "running" | "waiting" | "failed";
 /** Something that happened since you looked; `agentId` ties it to an agent, so the filter can keep or drop it */

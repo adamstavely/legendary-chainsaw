@@ -9,7 +9,7 @@
 The chain from open questions to outcomes – a column per stage from questions and gaps to work, papers and who cites them, linked cards joined by lines, and a card's whole path traced on click with the rest dimmed
 
 - **Element:** `<tc-traceability-spine>`
-- **Size:** 9.8 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

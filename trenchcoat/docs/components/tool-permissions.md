@@ -9,7 +9,7 @@
 Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 
 - **Element:** `<tc-tool-permissions>`
-- **Size:** 12.6 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.7 KB gzip · 47.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

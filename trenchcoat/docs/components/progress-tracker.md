@@ -9,7 +9,7 @@
 Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 - **Element:** `<tc-progress-tracker>`
-- **Size:** 9.5 KB gzip · 32.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

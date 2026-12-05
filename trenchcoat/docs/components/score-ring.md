@@ -9,7 +9,7 @@
 One overall score from weighted sub-scores – a ring with a segment per part as long as its weight and filled to its score, the score and its band in the middle, a row per part that isolates its segment, and the metrics behind the score
 
 - **Element:** `<tc-score-ring>`
-- **Size:** 11.5 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

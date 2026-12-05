@@ -9,7 +9,7 @@
 Recorded audio or video with a transcript that follows playback – speakers, timestamps, recognition confidence and low-confidence segments to verify
 
 - **Element:** `<tc-transcript-review>`
-- **Size:** 18.8 KB gzip · 65.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.9 KB gzip · 65.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

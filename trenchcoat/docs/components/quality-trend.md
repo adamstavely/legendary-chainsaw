@@ -9,7 +9,7 @@
 Judge scores on live chats day by day – a line per criterion with a band from its sample size, the changes pinned on the time axis, a sentence saying what moved since the latest one, a 7 / 30 / 90-day switch, criterion toggles and a table view
 
 - **Element:** `<tc-quality-trend>`
-- **Size:** 11.0 KB gzip · 34.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 34.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

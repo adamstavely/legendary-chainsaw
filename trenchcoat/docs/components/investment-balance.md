@@ -9,7 +9,7 @@
 Are dollars and people following priority? – each tier's share of items, budget and people side by side as numbers and bars, over- and under-invested tiers flagged in words, and the biggest mismatch said in one line
 
 - **Element:** `<tc-investment-balance>`
-- **Size:** 8.3 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 26.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

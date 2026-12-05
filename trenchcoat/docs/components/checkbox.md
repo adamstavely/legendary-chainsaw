@@ -9,7 +9,7 @@
 A form-associated boolean choice
 
 - **Element:** `<tc-checkbox>`
-- **Size:** 8.0 KB gzip · 30.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

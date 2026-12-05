@@ -9,7 +9,7 @@
 Drop a spreadsheet and see what was read – the rows and columns found, the delimiter and encoding, a "First row is headers" switch, the first rows with each column's type in words, problems in words (rows of the wrong length, empty columns, a header named twice), and Continue; CSV and TSV read in the browser, Excel through the page
 
 - **Element:** `<tc-file-import>`
-- **Size:** 11.6 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

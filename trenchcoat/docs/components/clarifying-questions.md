@@ -9,7 +9,7 @@
 The agent asks before it starts – two or three quick questions with choices or a short answer, sent back as one reply
 
 - **Element:** `<tc-clarifying-questions>`
-- **Size:** 10.7 KB gzip · 37.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

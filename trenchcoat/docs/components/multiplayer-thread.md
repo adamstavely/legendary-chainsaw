@@ -9,7 +9,7 @@
 One chat thread shared by several people and one model – grouped messages with names, joins and leaves, who's here and typing, @-mentions, a switch for whether the model answers every message or only when mentioned, and "Replying to" on its answers
 
 - **Element:** `<tc-multiplayer-thread>`
-- **Size:** 21.8 KB gzip · 74.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.9 KB gzip · 75.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

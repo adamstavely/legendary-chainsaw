@@ -9,7 +9,7 @@
 A form field for signing – draw with a mouse, pen or finger in ink that follows speed and pressure, or type the name in a script face; undo and clear, the signer, the date and a statement below, submitted with the form, and exported as SVG or an image
 
 - **Element:** `<tc-signature-pad>`
-- **Size:** 10.1 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 30.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

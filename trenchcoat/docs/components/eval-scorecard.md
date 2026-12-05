@@ -9,7 +9,7 @@
 Test cases run against prompt or model versions – pass and fail per case, the score across versions, and a failing case opened beside its expected answer
 
 - **Element:** `<tc-eval-scorecard>`
-- **Size:** 25.4 KB gzip · 103.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.5 KB gzip · 103.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

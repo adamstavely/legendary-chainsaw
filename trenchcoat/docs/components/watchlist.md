@@ -9,7 +9,7 @@
 The people, accounts or entities a team is watching, most at risk first – avatar, reference, case tag and a risk badge in words, with a count, filters by risk and View all
 
 - **Element:** `<tc-watchlist>`
-- **Size:** 7.9 KB gzip · 24.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 24.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

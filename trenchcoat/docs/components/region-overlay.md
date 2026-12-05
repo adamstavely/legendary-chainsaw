@@ -9,7 +9,7 @@
 What a vision model read, drawn on the image – numbered boxes linked to a list with each region's kind, confidence in a word and a percentage and the text it read, filtered by kind and a confidence threshold, with the boxes switched off to see the image plainly
 
 - **Element:** `<tc-region-overlay>`
-- **Size:** 9.8 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 The automated checks on a change – a summary in words and a row for each, failing first, with Re-run, or just a mark and "5/11" for a list row.
 
 - **Element:** `<tc-check-status>`
-- **Size:** 7.8 KB gzip · 22.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.9 KB gzip · 23.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

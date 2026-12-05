@@ -9,7 +9,7 @@
 How an amount flows between stages – nodes in columns by step, flows as bands as wide as their value, one node and its flows in the accent, a node's or flow's path lit on hover, and a table view
 
 - **Element:** `<tc-sankey-chart>`
-- **Size:** 25.1 KB gzip · 73.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.2 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

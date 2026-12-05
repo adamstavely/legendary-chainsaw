@@ -9,7 +9,7 @@
 Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
 
 - **Element:** `<tc-image-grid>`
-- **Size:** 15.7 KB gzip · 56.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.8 KB gzip · 56.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 - **Element:** `<tc-data-table>`
-- **Size:** 17.1 KB gzip · 65.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 65.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

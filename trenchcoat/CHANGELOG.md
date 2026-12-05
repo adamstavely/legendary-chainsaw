@@ -27,13 +27,38 @@
 - **Terms Dialog: `acknowledger`.** Set it to the reader's name and the header reads "I, {name}, Acknowledge & Agree that:" under the title, with the version and date under the close button on the same line (they sit there without a name too). `acknowledgeLabel` changes the words. The Header Nav demo's Terms and Conditions passes the signed-in name.
 - **Internals, within the 30 KB element budget:** the card header gains `meta` (a quiet line under the aside, level with the subtitle) and `iconSize: "lg"`, which the Terms dialog now uses; Priority List's gap-aware momentum line moves to `internal/trend-line.ts`; shield-check joins a shared `internal/icons.ts`. Clean's see-through status fills in Co-occurrence, Conversation Annotation, Evaluation Dataset Editor and Evidence List now always sit on the card surface. Terms Dialog's version and date are `.tc-head__meta`, no longer `.ui-tdlg__meta`.
 
-## Unreleased – Screens removed; shared internals and a size budget; a React prop for every event
+## Unreleased – Screens, Agent Recap and Agent Crew removed; shared internals and a size budget; a React prop for every event
 
 ### Screens removed; shared internals and a size budget
 
 - **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
 - **`hide-icon` on every component with a header icon.** `hide-icon` (`hideIcon`) turns off the boxed icon in a component's card header – all 331 components that draw one, charts included – and the header closes up around the title. A header picture (an avatar) stays, and an element nested inside keeps its own icon unless it sets `hide-icon` too.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
+
+### Two agent elements removed
+
+**Breaking:** `tc-agent-recap` and `tc-agent-crew` are removed. Each repeated an element that stays.
+
+- **Agent Recap is removed** – use [Agent Inbox](#/agent-inbox) with `view="recap"`, which shows what changed since `since` as a chart of the period and Needs you, Failed and Done, acted on in place (and Undo on undoable done tasks). The inbox draws its chart from the tasks, so there are no separate `events`; Clear done, `bin-minutes`, `still` and `labels` have no counterpart. `recapBins` is no longer exported; `RecapKind` comes from Mission Control.
+
+  | Agent Recap | Agent Inbox |
+  |---|---|
+  | `<tc-agent-recap .since=${t} .items=${items}>` | `<tc-agent-inbox view="recap" .since=${t} .tasks=${tasks}>` |
+  | item `status: "needs-you"` | task `status: "waiting"` |
+  | item `detail`, `at` | task `description`, `finishedAt` (`agent` is required) |
+  | `tc-item-action` with `approve` / `retry` | `onApprove` / `onRetry` – may return a promise |
+  | Open on an item with `href` | `openable` and `tc-open` |
+
+- **Agent Crew is removed** – use [Agent Tree](#/agent-tree) for the crew, and [Agent Steering](#/agent-steering) for the agent picked in it: with `selectable` each agent can be picked, and the steering card holds the note, Pause and Resume. The light along a connector on each handoff, the context bar and the project tabs have no counterpart.
+
+  | Agent Crew | Agent Tree + Agent Steering |
+  |---|---|
+  | `projects[n].lead` (a `CrewAgent` with `children`) | `root` (a `TreeAgent` with `children`) |
+  | agent `doing` / `task` | `task` |
+  | status `working` / `resting` / `paused` | `running` / `queued` / `stopped` |
+  | `opened`, `tc-opened-change` | `selectable`, `tc-select` – the page shows Agent Steering for the agent |
+  | `tc-steer` | Agent Steering's `onQueue` (or `onInterrupt` to apply it now) |
+  | `tc-pause` / `tc-resume` | Agent Steering's `pausable` / `resumable` and its `tc-pause` / `tc-resume` |
 
 ### React: a prop for every event
 

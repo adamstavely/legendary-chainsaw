@@ -9,7 +9,7 @@
 Grade real outputs one at a time from the keyboard – the input, output and reference, pass or fail and 1–5 grades per criterion, a note and a suggested verdict, P / F / 1–5 / Enter / J / K / S / U shortcuts with a list on ?, progress with skipped ones counted, and Undo
 
 - **Element:** `<tc-review-queue>`
-- **Size:** 12.7 KB gzip · 42.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.8 KB gzip · 43.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

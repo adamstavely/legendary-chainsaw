@@ -9,7 +9,7 @@
 An accessible on/off setting
 
 - **Element:** `<tc-switch>`
-- **Size:** 7.4 KB gzip · 27.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

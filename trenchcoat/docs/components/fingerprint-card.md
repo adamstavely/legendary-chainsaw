@@ -9,7 +9,7 @@
 A ten-print card – each finger's print and status in ANSI/NIST positions, captured with its NFIQ quality, poor, not captured, unable to print or bandaged, and a finger's detail
 
 - **Element:** `<tc-fingerprint-card>`
-- **Size:** 10.4 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 33.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

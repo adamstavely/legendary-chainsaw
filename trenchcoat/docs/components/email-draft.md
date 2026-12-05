@@ -9,7 +9,7 @@
 Agent-written email for review – switch recipient and tone, edit inline, remove the attachment, send or discard with undo
 
 - **Element:** `<tc-email-draft>`
-- **Size:** 14.5 KB gzip · 60.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 60.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

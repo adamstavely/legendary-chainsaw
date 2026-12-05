@@ -9,7 +9,7 @@
 Reads a passage aloud with the browser's voices – the sentence and the spoken word marked as it goes, click a sentence to read from there, play, pause, skip and stop, and a voice, speed and pitch picker
 
 - **Element:** `<tc-text-to-speech>`
-- **Size:** 10.7 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 35.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

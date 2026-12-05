@@ -9,7 +9,7 @@
 A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
 
 - **Element:** `<tc-project-card>`
-- **Size:** 11.8 KB gzip · 45.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

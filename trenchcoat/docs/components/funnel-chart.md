@@ -9,7 +9,7 @@
 How many are left at each step of a process as centred bars narrowing down the page, joined by curved necks, each step's rate against the one before or the first, the biggest drop emphasised, and a table view
 
 - **Element:** `<tc-funnel-chart>`
-- **Size:** 23.4 KB gzip · 68.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.5 KB gzip · 68.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

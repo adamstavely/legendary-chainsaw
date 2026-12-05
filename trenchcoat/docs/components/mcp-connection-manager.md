@@ -9,7 +9,7 @@
 MCP servers at a glance – status and what each exposes; add one (transport, auth, test), inspect its tools, resources and prompts, connect, retry and remove
 
 - **Element:** `<tc-mcp-connection-manager>`
-- **Size:** 21.4 KB gzip · 87.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 87.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

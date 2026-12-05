@@ -9,7 +9,7 @@
 An agent workflow as a node graph – step cards with their kind, status in a mark and a word, and curved labelled connectors; pan and zoom, drag steps and connect them from their ports or the keyboard (M moves, C connects, A adds), a flowing connector into the running step, and the same graph as a list
 
 - **Element:** `<tc-workflow-canvas>`
-- **Size:** 14.9 KB gzip · 50.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 50.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

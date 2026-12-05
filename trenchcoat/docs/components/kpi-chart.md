@@ -9,7 +9,7 @@
 Metric card with a multi-line chart and a tooltip that follows the pointer
 
 - **Element:** `<tc-kpi-chart>`
-- **Size:** 10.4 KB gzip · 36.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

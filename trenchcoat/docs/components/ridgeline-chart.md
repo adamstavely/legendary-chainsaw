@@ -9,7 +9,7 @@
 How values spread across many groups as overlapping density ridges, each with a tick at its median – the highest median emphasised, sortable by median, ridges that rise and reshape when the data changes, and a table view
 
 - **Element:** `<tc-ridgeline-chart>`
-- **Size:** 24.7 KB gzip · 71.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.8 KB gzip · 71.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

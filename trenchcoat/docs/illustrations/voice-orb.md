@@ -9,7 +9,7 @@
 The face of a voice assistant – a sphere of dots that breathes, catches sound, collapses into a spinning ring while thinking and ripples when it speaks
 
 - **Element:** `<tc-voice-orb>`
-- **Size:** 10.1 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

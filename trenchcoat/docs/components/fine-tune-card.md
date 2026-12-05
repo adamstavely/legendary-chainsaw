@@ -9,7 +9,7 @@
 An inspector where an agent tunes a design and the person takes over – numbers you drag or type, a percentage, a choice and swatches over a live preview, the agent's changes counted in and marked, and a revert
 
 - **Element:** `<tc-fine-tune-card>`
-- **Size:** 9.7 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

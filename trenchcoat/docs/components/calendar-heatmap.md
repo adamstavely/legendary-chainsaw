@@ -9,7 +9,7 @@
 An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 
 - **Element:** `<tc-calendar-heatmap>`
-- **Size:** 26.8 KB gzip · 78.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.9 KB gzip · 78.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

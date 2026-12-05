@@ -9,7 +9,7 @@
 The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour
 
 - **Element:** `<tc-version-history>`
-- **Size:** 13.8 KB gzip · 48.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 49.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

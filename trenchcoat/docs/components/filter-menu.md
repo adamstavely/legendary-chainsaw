@@ -9,7 +9,7 @@
 Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
 
 - **Element:** `<tc-filter-menu>`
-- **Size:** 12.4 KB gzip · 46.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.5 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 What the model can see, as chips – files, @-mentions and sources, each with its token weight; pin or remove them and watch the total against the window
 
 - **Element:** `<tc-context-tray>`
-- **Size:** 11.6 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 38.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

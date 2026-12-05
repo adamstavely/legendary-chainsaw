@@ -9,7 +9,7 @@
 What it takes to reproduce a run – model, settings, instruction hash, sources, intent and the verification summary, ready to export
 
 - **Element:** `<tc-run-manifest>`
-- **Size:** 10.2 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

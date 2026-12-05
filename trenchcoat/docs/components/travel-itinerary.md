@@ -9,7 +9,7 @@
 Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
 
 - **Element:** `<tc-travel-itinerary>`
-- **Size:** 13.0 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 How an LLM judge picks the best of several attempts, as a tournament – matches that fill as verdicts stream in, the winner moving on along its connector and the loser stepping back, any match's two answers with the judge's reason and confidence, and the champion to use
 
 - **Element:** `<tc-judge-bracket>`
-- **Size:** 11.3 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 37.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

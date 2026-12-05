@@ -9,7 +9,7 @@
 A recipe ready to cook from – servings that scale every quantity (½, 1⅓), metric or imperial with oven temperatures converted, ingredients to tick off, and numbered steps with the current one marked and timers on the steps that name a time
 
 - **Element:** `<tc-recipe-card>`
-- **Size:** 10.6 KB gzip · 34.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

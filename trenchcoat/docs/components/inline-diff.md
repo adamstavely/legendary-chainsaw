@@ -9,7 +9,7 @@
 AI edits to prose shown inline – struck and added words you accept or reject one by one, with keys, a popover and undo
 
 - **Element:** `<tc-inline-diff>`
-- **Size:** 13.2 KB gzip · 52.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 52.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

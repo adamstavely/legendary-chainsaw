@@ -9,7 +9,7 @@
 Keeps content unloaded until someone chooses to see it – a picture, the reason and Show, with the content cloned in only on reveal and removed again on Hide
 
 - **Element:** `<tc-content-shield>`
-- **Size:** 7.0 KB gzip · 20.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 20.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

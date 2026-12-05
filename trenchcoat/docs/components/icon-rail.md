@@ -9,7 +9,7 @@
 A row of icon buttons for a panel – one chosen, a tooltip on each, one tab stop, and an optional More menu.
 
 - **Element:** `<tc-icon-rail>`
-- **Size:** 6.4 KB gzip · 18.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 19.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

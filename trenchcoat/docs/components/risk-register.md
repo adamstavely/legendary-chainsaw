@@ -9,7 +9,7 @@
 A 5 × 5 likelihood × impact heat grid with counts and moves since the last review, beside a sortable register whose risks open with their mitigation and can be rescored
 
 - **Element:** `<tc-risk-register>`
-- **Size:** 11.9 KB gzip · 40.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 41.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

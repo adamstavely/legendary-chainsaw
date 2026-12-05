@@ -9,7 +9,7 @@
 Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter, images they resize, code they fix and comments beside the page
 
 - **Element:** `<tc-agent-cursors>`
-- **Size:** 22.8 KB gzip · 86.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.9 KB gzip · 86.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

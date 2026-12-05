@@ -9,7 +9,7 @@
 Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
 
 - **Element:** `<tc-coverage-matrix>`
-- **Size:** 10.4 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 35.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 An agent's plan against what really happens – every step's bar grows over its dashed planned ghost, overruns turn amber, the steps after it slide right, and the expected finish moves away from the planned one
 
 - **Element:** `<tc-plan-vs-actual>`
-- **Size:** 13.0 KB gzip · 46.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 47.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

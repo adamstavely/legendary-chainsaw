@@ -9,7 +9,7 @@
 Why one AI-filled cell says what it says – the value with its confidence in a word and a percentage, the model and when, the column's prompt with the row's values marked, the reasoning folded away, sources with their site and quoted passage, tokens and cost, and earlier values with who set them; Accept, Edit value, Re-run this cell and Mark as wrong
 
 - **Element:** `<tc-cell-inspector>`
-- **Size:** 11.0 KB gzip · 38.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

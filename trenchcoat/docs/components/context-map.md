@@ -9,7 +9,7 @@
 What fills an agent's context window, as a living treemap – system prompt, tools, memory, every file, the chat and tool results as tiles that glide as it grows, the free space dashed, and compaction squeezing old turns into a summary
 
 - **Element:** `<tc-context-map>`
-- **Size:** 16.7 KB gzip · 70.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.8 KB gzip · 70.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 What happened to a person, account or case, in order – events under month headers, each with a category, its source and Admiralty grade tinted by confidence, an optional flag and a detail that opens in place, filtered by category chips with counts
 
 - **Element:** `<tc-entity-timeline>`
-- **Size:** 12.7 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.7 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

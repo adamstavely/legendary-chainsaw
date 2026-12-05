@@ -9,7 +9,7 @@
 How raw numbers spread, as touching bars on round bin edges, with the tallest bin emphasised, a running total, a density curve and mean and median lines if wanted.
 
 - **Element:** `<tc-histogram>`
-- **Size:** 26.4 KB gzip · 75.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.5 KB gzip · 76.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

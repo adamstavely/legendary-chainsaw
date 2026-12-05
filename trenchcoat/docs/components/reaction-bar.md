@@ -9,7 +9,7 @@
 Like, comment, repost and share in one pill – icons pop and fill, counts roll in digit by digit
 
 - **Element:** `<tc-reaction-bar>`
-- **Size:** 7.0 KB gzip · 21.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 21.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

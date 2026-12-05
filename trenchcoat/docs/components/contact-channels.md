@@ -9,7 +9,7 @@
 The ways to reach a person or an account, grouped as Email, Phone, Messaging and Address – each masked until shown, with its role, when it was last used, how far it's verified, Copy and the page's own actions
 
 - **Element:** `<tc-contact-channels>`
-- **Size:** 9.5 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

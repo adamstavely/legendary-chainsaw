@@ -9,7 +9,7 @@
 An agent stuck on a decision lays out its options as a tree – the consequences of each branch, the risky ones marked, its own pick highlighted – and you choose a path or write your own
 
 - **Element:** `<tc-decision-tree>`
-- **Size:** 17.8 KB gzip · 67.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.9 KB gzip · 67.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

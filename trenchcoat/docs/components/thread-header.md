@@ -9,7 +9,7 @@
 The bar at the top of a chat thread – the title renamed in place, model and project chips, Share, side-panel toggles and a menu of actions, folding into the menu when narrow
 
 - **Element:** `<tc-thread-header>`
-- **Size:** 8.0 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

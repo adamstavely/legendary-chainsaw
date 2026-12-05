@@ -1,7 +1,7 @@
 ---
 pattern: radio
 status: new
-related: agent-lanes, decision-inbox, agent-recap, mission-control, agent-tree
+related: agent-lanes, decision-inbox, agent-inbox, mission-control, agent-tree
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ that status, and the events and decisions whose `agentId` it kept. Narrow, it st
 - When who started whom matters more than when – use `mission-control`.
 - The lanes on their own, without the period or the decisions – use `agent-lanes`.
 - Only the decisions – use `decision-inbox`.
-- Only what happened while you were away – use `agent-recap`.
+- Only what happened while you were away – use `agent-inbox` with `view="recap"`.
 
 ## Anatomy
 

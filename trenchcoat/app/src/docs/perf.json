@@ -922,104 +922,6 @@
     "errors": []
    }
   },
-  "agent-crew": {
-   "measuredAt": "2026-11-16",
-   "hash": "79e696bc230563e3",
-   "bundle": {
-    "own": {
-     "min": 29464,
-     "gzip": 9005
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 21925
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 3113
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1868
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/look",
-      "kind": "internal",
-      "min": 444
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 436
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 132
-     }
-    ],
-    "withoutLit": {
-     "min": 37102,
-     "gzip": 11112
-    },
-    "withLit": {
-     "min": 60266,
-     "gzip": 18797
-    }
-   },
-   "render": {
-    "tag": "tc-agent-crew",
-    "source": "demo",
-    "runs": 7,
-    "cold": 16.5,
-    "first": 1.8,
-    "update": 0.3,
-    "updateKind": "one item of projects replaced",
-    "nodes": 156,
-    "scale": {
-     "property": "projects",
-     "demoItems": 2,
-     "points": [
-      {
-       "items": 100,
-       "first": 6.9,
-       "update": 0.2,
-       "nodes": 254
-      },
-      {
-       "items": 1000,
-       "first": 11.5,
-       "update": 1.2,
-       "nodes": 1154
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
   "agent-cursors": {
    "measuredAt": "2026-11-11",
    "hash": "1532715ad91b8ffc",
@@ -2462,129 +2364,6 @@
      },
      "reducedMotion": {
       "frames": 60,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
-  "agent-recap": {
-   "measuredAt": "2026-11-11",
-   "hash": "60f4fe632e548810",
-   "bundle": {
-    "own": {
-     "min": 24918,
-     "gzip": 8149
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 21926
-     },
-     {
-      "name": "internal/chart/motion",
-      "kind": "internal",
-      "min": 5203
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 3113
-     },
-     {
-      "name": "internal/chart/motion-controller",
-      "kind": "internal",
-      "min": 1897
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1868
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 1166
-     },
-     {
-      "name": "internal/look",
-      "kind": "internal",
-      "min": 444
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 436
-     },
-     {
-      "name": "internal/safe-url",
-      "kind": "internal",
-      "min": 329
-     },
-     {
-      "name": "internal/util",
-      "kind": "internal",
-      "min": 141
-     },
-     {
-      "name": "src/internal/reduced-motion.ts",
-      "kind": "other",
-      "min": 96
-     }
-    ],
-    "withoutLit": {
-     "min": 40976,
-     "gzip": 13320
-    },
-    "withLit": {
-     "min": 64141,
-     "gzip": 20912
-    }
-   },
-   "render": {
-    "tag": "tc-agent-recap",
-    "source": "demo",
-    "runs": 7,
-    "cold": 39.6,
-    "first": 4.6,
-    "update": 0.5,
-    "updateKind": "one item of events replaced",
-    "nodes": 233,
-    "scale": {
-     "property": "events",
-     "demoItems": 67,
-     "points": [
-      {
-       "items": 100,
-       "first": 3.3,
-       "update": 0.4,
-       "nodes": 233
-      },
-      {
-       "items": 1000,
-       "first": 4.1,
-       "update": 0.8,
-       "nodes": 389
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 48,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
       "timers": 0
      }
     },
@@ -22689,8 +22468,8 @@
    }
   },
   "generated-ui": {
-   "measuredAt": "2026-11-30",
-   "hash": "c6dea7cd8b8988d2",
+   "measuredAt": "2026-12-05",
+   "hash": "156291241e4035cb",
    "bundle": {
     "own": {
      "min": 34126,
@@ -22740,7 +22519,7 @@
      {
       "name": "internal/mission",
       "kind": "internal",
-      "min": 8562
+      "min": 8860
      },
      {
       "name": "internal/chart/pie",
@@ -23595,7 +23374,7 @@
      {
       "name": "attestation-check",
       "kind": "element",
-      "min": 28803
+      "min": 28738
      },
      {
       "name": "decision-card",
@@ -23631,11 +23410,6 @@
       "name": "budget-guard",
       "kind": "element",
       "min": 27807
-     },
-     {
-      "name": "agent-crew",
-      "kind": "element",
-      "min": 27382
      },
      {
       "name": "color-picker",
@@ -23981,11 +23755,6 @@
       "name": "enrichment-grid",
       "kind": "element",
       "min": 22677
-     },
-     {
-      "name": "agent-recap",
-      "kind": "element",
-      "min": 22618
      },
      {
       "name": "conflict-radar",
@@ -24515,7 +24284,7 @@
      {
       "name": "assignee-picker",
       "kind": "element",
-      "min": 16619
+      "min": 16607
      },
      {
       "name": "file-tree",
@@ -24598,14 +24367,14 @@
       "min": 15755
      },
      {
-      "name": "atomic-design",
+      "name": "thread-header",
       "kind": "element",
       "min": 15669
      },
      {
-      "name": "thread-header",
+      "name": "atomic-design",
       "kind": "element",
-      "min": 15669
+      "min": 15635
      },
      {
       "name": "run-inspector",
@@ -24848,11 +24617,6 @@
       "min": 12428
      },
      {
-      "name": "audience-mix",
-      "kind": "element",
-      "min": 12374
-     },
-     {
       "name": "pr-link",
       "kind": "element",
       "min": 12345
@@ -24861,6 +24625,11 @@
       "name": "digest",
       "kind": "element",
       "min": 12339
+     },
+     {
+      "name": "audience-mix",
+      "kind": "element",
+      "min": 12338
      },
      {
       "name": "redaction-review",
@@ -25345,7 +25114,7 @@
      {
       "name": "attention-pulse",
       "kind": "element",
-      "min": 1797
+      "min": 1793
      },
      {
       "name": "number-field",
@@ -25400,7 +25169,7 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 81442
+      "min": 81088
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
@@ -25490,7 +25259,7 @@
      {
       "name": "src/generative/schemas/tc-mission-timeline.json",
       "kind": "other",
-      "min": 5564
+      "min": 5555
      },
      {
       "name": "src/generative/schemas/tc-file-details.json",
@@ -25560,7 +25329,7 @@
      {
       "name": "src/generative/schemas/tc-mission-control.json",
       "kind": "other",
-      "min": 4855
+      "min": 4846
      },
      {
       "name": "src/vendor/agent-face/engine/engine.ts",
@@ -25613,11 +25382,6 @@
       "min": 4592
      },
      {
-      "name": "src/generative/schemas/tc-flow-builder.json",
-      "kind": "other",
-      "min": 4586
-     },
-     {
       "name": "src/generative/schemas/tc-pull-request.json",
       "kind": "other",
       "min": 4518
@@ -25638,14 +25402,14 @@
       "min": 4495
      },
      {
+      "name": "src/generative/schemas/tc-flow-builder.json",
+      "kind": "other",
+      "min": 4490
+     },
+     {
       "name": "src/generative/schemas/tc-handoff-brief.json",
       "kind": "other",
       "min": 4476
-     },
-     {
-      "name": "src/generative/schemas/tc-step-inspector.json",
-      "kind": "other",
-      "min": 4474
      },
      {
       "name": "src/generative/schemas/tc-waterfall-chart.json",
@@ -25656,6 +25420,11 @@
       "name": "src/generative/schemas/tc-channel-setup.json",
       "kind": "other",
       "min": 4400
+     },
+     {
+      "name": "src/generative/schemas/tc-step-inspector.json",
+      "kind": "other",
+      "min": 4378
      },
      {
       "name": "src/generative/schemas/tc-mcp-connection-manager.json",
@@ -25691,11 +25460,6 @@
       "name": "src/generative/schemas/tc-box-plot.json",
       "kind": "other",
       "min": 4294
-     },
-     {
-      "name": "src/generative/schemas/tc-step-picker.json",
-      "kind": "other",
-      "min": 4293
      },
      {
       "name": "src/generative/schemas/tc-radial-bar-chart.json",
@@ -25753,6 +25517,11 @@
       "min": 4217
      },
      {
+      "name": "src/generative/schemas/tc-step-picker.json",
+      "kind": "other",
+      "min": 4197
+     },
+     {
       "name": "src/generative/schemas/tc-reflection-gate.json",
       "kind": "other",
       "min": 4184
@@ -25803,11 +25572,6 @@
       "min": 4083
      },
      {
-      "name": "src/generative/schemas/tc-workflow-canvas.json",
-      "kind": "other",
-      "min": 4067
-     },
-     {
       "name": "src/generative/schemas/tc-request-log.json",
       "kind": "other",
       "min": 4065
@@ -25826,6 +25590,11 @@
       "name": "src/generative/schemas/tc-funnel-chart.json",
       "kind": "other",
       "min": 3982
+     },
+     {
+      "name": "src/generative/schemas/tc-workflow-canvas.json",
+      "kind": "other",
+      "min": 3971
      },
      {
       "name": "src/generative/schemas/tc-chord-chart.json",
@@ -26018,11 +25787,6 @@
       "min": 3450
      },
      {
-      "name": "src/generative/schemas/tc-app-directory.json",
-      "kind": "other",
-      "min": 3416
-     },
-     {
       "name": "src/generative/schemas/tc-cell-inspector.json",
       "kind": "other",
       "min": 3398
@@ -26048,9 +25812,9 @@
       "min": 3368
      },
      {
-      "name": "src/generative/schemas/tc-agent-crew.json",
+      "name": "src/generative/schemas/tc-app-directory.json",
       "kind": "other",
-      "min": 3321
+      "min": 3320
      },
      {
       "name": "src/generative/schemas/tc-prompt-starters.json",
@@ -26631,11 +26395,6 @@
       "name": "src/generative/schemas/tc-segmented-control.json",
       "kind": "other",
       "min": 2559
-     },
-     {
-      "name": "src/generative/schemas/tc-agent-recap.json",
-      "kind": "other",
-      "min": 2555
      },
      {
       "name": "src/generative/schemas/tc-trigger-list.json",
@@ -27854,21 +27613,21 @@
      }
     ],
     "withoutLit": {
-     "min": 12878022,
-     "gzip": 3220175
+     "min": 12820856,
+     "gzip": 3206005
     },
     "withLit": {
-     "min": 12789976,
-     "gzip": 3187290
+     "min": 12733395,
+     "gzip": 3174322
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 9.8,
-    "first": 1,
-    "update": 0.2,
+    "cold": 44.4,
+    "first": 0.7,
+    "update": 0.1,
     "updateKind": "re-render with the same data",
     "nodes": 9,
     "scale": null,
@@ -35213,8 +34972,8 @@
    }
   },
   "mission-control": {
-   "measuredAt": "2026-11-30",
-   "hash": "8bf9cf9294ac882e",
+   "measuredAt": "2026-12-05",
+   "hash": "3a74c136d8d2fe10",
    "bundle": {
     "own": {
      "min": 3689,
@@ -35224,17 +34983,12 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 22167
+      "min": 22157
      },
      {
       "name": "internal/mission",
       "kind": "internal",
-      "min": 8377
-     },
-     {
-      "name": "internal/chart/motion",
-      "kind": "internal",
-      "min": 5210
+      "min": 8676
      },
      {
       "name": "internal/card-head",
@@ -35245,11 +34999,6 @@
       "name": "internal/controllers",
       "kind": "internal",
       "min": 2637
-     },
-     {
-      "name": "internal/chart/motion-controller",
-      "kind": "internal",
-      "min": 1897
      },
      {
       "name": "internal/base",
@@ -35272,16 +35021,6 @@
       "min": 436
      },
      {
-      "name": "internal/safe-url",
-      "kind": "internal",
-      "min": 329
-     },
-     {
-      "name": "internal/util",
-      "kind": "internal",
-      "min": 141
-     },
-     {
       "name": "internal/format",
       "kind": "internal",
       "min": 127
@@ -35289,7 +35028,7 @@
      {
       "name": "agent-tree",
       "kind": "element",
-      "min": 48255
+      "min": 48248
      },
      {
       "name": "segmented-control",
@@ -35297,37 +35036,27 @@
       "min": 33077
      },
      {
-      "name": "agent-recap",
-      "kind": "element",
-      "min": 22272
-     },
-     {
       "name": "decision-inbox",
       "kind": "element",
       "min": 16553
-     },
-     {
-      "name": "src/internal/reduced-motion.ts",
-      "kind": "other",
-      "min": 96
      }
     ],
     "withoutLit": {
-     "min": 151285,
-     "gzip": 38240
+     "min": 121367,
+     "gzip": 29749
     },
     "withLit": {
-     "min": 173653,
-     "gzip": 45550
+     "min": 143990,
+     "gzip": 37409
     }
    },
    "render": {
     "tag": "tc-mission-control",
     "source": "defaults",
     "runs": 7,
-    "cold": 31.5,
-    "first": 2.9,
-    "update": 0.3,
+    "cold": 56,
+    "first": 4.6,
+    "update": 0.4,
     "updateKind": "re-render with the same data",
     "nodes": 92,
     "scale": null,
@@ -35349,8 +35078,8 @@
    }
   },
   "mission-timeline": {
-   "measuredAt": "2026-11-30",
-   "hash": "00724d5a934697e0",
+   "measuredAt": "2026-12-05",
+   "hash": "6d7c7153095eae27",
    "bundle": {
     "own": {
      "min": 4103,
@@ -35360,17 +35089,12 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 22173
+      "min": 22157
      },
      {
       "name": "internal/mission",
       "kind": "internal",
-      "min": 8377
-     },
-     {
-      "name": "internal/chart/motion",
-      "kind": "internal",
-      "min": 5210
+      "min": 8676
      },
      {
       "name": "internal/card-head",
@@ -35381,11 +35105,6 @@
       "name": "internal/controllers",
       "kind": "internal",
       "min": 2077
-     },
-     {
-      "name": "internal/chart/motion-controller",
-      "kind": "internal",
-      "min": 1897
      },
      {
       "name": "internal/base",
@@ -35408,19 +35127,9 @@
       "min": 436
      },
      {
-      "name": "internal/safe-url",
-      "kind": "internal",
-      "min": 329
-     },
-     {
-      "name": "internal/util",
-      "kind": "internal",
-      "min": 141
-     },
-     {
       "name": "agent-lanes",
       "kind": "element",
-      "min": 36420
+      "min": 36417
      },
      {
       "name": "segmented-control",
@@ -35428,37 +35137,27 @@
       "min": 33077
      },
      {
-      "name": "agent-recap",
-      "kind": "element",
-      "min": 22270
-     },
-     {
       "name": "decision-inbox",
       "kind": "element",
       "min": 16553
-     },
-     {
-      "name": "src/internal/reduced-motion.ts",
-      "kind": "other",
-      "min": 96
      }
     ],
     "withoutLit": {
-     "min": 139293,
-     "gzip": 36300
+     "min": 109377,
+     "gzip": 27752
     },
     "withLit": {
-     "min": 161663,
-     "gzip": 43578
+     "min": 132000,
+     "gzip": 35413
     }
    },
    "render": {
     "tag": "tc-mission-timeline",
     "source": "defaults",
     "runs": 7,
-    "cold": 29.5,
-    "first": 2.5,
-    "update": 0.4,
+    "cold": 79.2,
+    "first": 3.1,
+    "update": 0.5,
     "updateKind": "re-render with the same data",
     "nodes": 93,
     "scale": null,

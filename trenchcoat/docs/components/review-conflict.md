@@ -9,7 +9,7 @@
 Two reviewers disagree – both verdicts with who gave them, resolved by a third person with a reason, or kept blind
 
 - **Element:** `<tc-review-conflict>`
-- **Size:** 10.1 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

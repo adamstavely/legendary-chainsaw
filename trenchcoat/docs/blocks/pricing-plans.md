@@ -9,7 +9,7 @@
 Pricing section with a monthly / yearly switch, three plan cards and collapsible details (uses `segmented-control` and `button`)
 
 - **Element:** `<tc-pricing-plans>`
-- **Size:** 21.4 KB gzip · 79.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 80.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

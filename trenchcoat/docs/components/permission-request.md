@@ -9,7 +9,7 @@
 An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 
 - **Element:** `<tc-permission-request>`
-- **Size:** 14.5 KB gzip · 56.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.6 KB gzip · 57.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

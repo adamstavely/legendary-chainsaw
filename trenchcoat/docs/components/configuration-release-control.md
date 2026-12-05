@@ -9,7 +9,7 @@
 A configuration version moving through environments: the pipeline, a gate on evidence and approvals, confirmed promote and rollback
 
 - **Element:** `<tc-configuration-release-control>`
-- **Size:** 16.4 KB gzip · 67.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.5 KB gzip · 67.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
