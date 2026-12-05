@@ -1,16 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLikeBurst, type LikeBurstPressedChange } from "../like-burst";
+import { type LikeBurstPressedChange } from "../like-burst";
 import { h, useControlled } from "./internal";
+import { RawLikeBurst as Raw } from "./raw/like-burst";
 
 export type { LikeBurstPressedChange } from "../like-burst";
-
-const Raw = createComponent({
-  tagName: "tc-like-burst",
-  elementClass: TcLikeBurst,
-  react: React,
-  events: { onTcPressedChange: "tc-pressed-change" as EventName<CustomEvent<LikeBurstPressedChange>> },
-});
 
 export type LikeBurstProps = Omit<React.ComponentProps<typeof Raw>, "pressed" | "onTcPressedChange"> & {
   /** On or off – controlled when given; then pass the matching `count` too */

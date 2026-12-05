@@ -53,7 +53,7 @@ let nextId = 0;
 /**
  * A card that introduces a collection – previews, counts, a description, what's inside – and links into it.
  * @tag tc-collection-card
- * @fires tc-open - The card or its link was pressed (detail: { href }); cancelable – prevented, a link isn't followed
+ * @fires tc-open - The card or its link was pressed (detail: { href: string | null }); cancelable – prevented, a link isn't followed
  */
 export class TcCollectionCard extends TcElement {
   static override ui = "clc";

@@ -487,7 +487,8 @@
     "tc-view-change": null,
     "tc-mark-hover": "onMarkHover",
     "tc-mark-click": "onMarkClick",
-    "tc-groups-change": null
+    "tc-groups-change": null,
+    "tc-export": "onTcExport"
    }
   }
  ],

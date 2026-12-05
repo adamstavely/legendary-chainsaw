@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLoupe, type LoupeActiveChange, type LoupeFeatureChange, type LoupeSelect } from "../loupe";
+import { type LoupeActiveChange, type LoupeFeatureChange, type LoupeSelect } from "../loupe";
 import { h, useControlled } from "./internal";
+import { RawLoupe } from "./raw/loupe";
 
 export type { LoupeBreakpoint, LoupeComponentInfo, LoupeComponentMeta, LoupeFeature, LoupeLink, LoupeSelect } from "../loupe";
 
-const RawLoupe = createComponent({
-  tagName: "tc-loupe",
-  elementClass: TcLoupe,
-  react: React,
-  events: {
-    onTcActiveChange: "tc-active-change" as EventName<CustomEvent<LoupeActiveChange>>,
-    onTcFeatureChange: "tc-feature-change" as EventName<CustomEvent<LoupeFeatureChange>>,
-    onTcSelect: "tc-select" as EventName<CustomEvent<LoupeSelect>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawLoupe>;
 type Owned = "heading" | "active" | "showComponents" | "showRuler" | "showLayouts" | "onTcActiveChange" | "onTcFeatureChange" | "onTcSelect" | "children";
 export type LoupeProps = Omit<RawProps, Owned> & {

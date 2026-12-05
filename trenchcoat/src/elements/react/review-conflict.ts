@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcReviewConflict, type ReviewResolution, type ReviewResolveDetail } from "../review-conflict";
+import { type ReviewResolution, type ReviewResolveDetail } from "../review-conflict";
 import { h, useControlled } from "./internal";
+import { RawReviewConflict } from "./raw/review-conflict";
 
 export type { ReviewResolution, ReviewResolveDetail, ReviewTone, ReviewVerdict } from "../review-conflict";
 
-const RawReviewConflict = createComponent({
-  tagName: "tc-review-conflict",
-  elementClass: TcReviewConflict,
-  react: React,
-  events: {
-    onTcResolve: "tc-resolve" as EventName<CustomEvent<ReviewResolveDetail>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawReviewConflict>;
 type Owned = "heading" | "resolution" | "onTcResolve" | "children";
 export type ReviewConflictProps = Omit<RawProps, Owned> & {

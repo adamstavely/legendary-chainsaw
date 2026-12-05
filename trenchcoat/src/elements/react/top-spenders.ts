@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTopSpenders, type Spender, type SpenderFilter, type TopSpenderOpen, type TopSpendersKindChange } from "../top-spenders";
+import { type Spender, type SpenderFilter, type TopSpenderOpen, type TopSpendersKindChange } from "../top-spenders";
 import { h, useControlled } from "./internal";
+import { RawTopSpenders } from "./raw/top-spenders";
 
 export type { Spender, SpenderFilter, SpenderKind, TopSpenderOpen, TopSpendersKindChange } from "../top-spenders";
 
-const RawTopSpenders = createComponent({
-  tagName: "tc-top-spenders",
-  elementClass: TcTopSpenders,
-  react: React,
-  events: {
-    onTcKindChange: "tc-kind-change" as EventName<CustomEvent<TopSpendersKindChange>>,
-    onTcSpenderOpen: "tc-spender-open" as EventName<CustomEvent<TopSpenderOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTopSpenders>;
 type Owned = "heading" | "kind" | "onTcKindChange" | "onTcSpenderOpen" | "children";
 export type TopSpendersProps = Omit<RawProps, Owned> & {

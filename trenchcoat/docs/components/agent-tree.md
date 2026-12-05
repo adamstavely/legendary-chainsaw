@@ -260,9 +260,7 @@ export class AgentTreeExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `onCollapsedChange={…}` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
 | `tc-select` | No | `el.addEventListener("tc-select", (e) => …)` | `onSelect={…}` | `@tc-select="…"` | `(tc-select)="…($event)"` | `el.addEventListener("tc-select", …)` |
-| `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `ref.current.addEventListener("tc-resolve", …)` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `onTcResolve={…}` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
 
 ### Controlled
 

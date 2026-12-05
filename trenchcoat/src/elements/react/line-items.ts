@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLineItems, type LineItem, type LineItemsAction, type LineItemsChange, type LineItemsConfirm } from "../line-items";
+import { type LineItem, type LineItemsAction, type LineItemsChange, type LineItemsConfirm } from "../line-items";
 import { h, useControlled } from "./internal";
+import { RawLineItems } from "./raw/line-items";
 
 export type { LineItem, LineItemField, LineItemsAction, LineItemsChange, LineItemsConfirm, LineItemTotals } from "../line-items";
 export { lineAmount, lineTotals, parseLocaleNumber } from "../line-items";
 
-const RawLineItems = createComponent({
-  tagName: "tc-line-items",
-  elementClass: TcLineItems,
-  react: React,
-  events: {
-    onTcItemsChange: "tc-items-change" as EventName<CustomEvent<LineItemsChange>>,
-    onTcConfirm: "tc-confirm" as EventName<CustomEvent<LineItemsConfirm>>,
-  },
-});
 type RawLineItemsProps = React.ComponentProps<typeof RawLineItems>;
 
 export type LineItemsOwnProps = {

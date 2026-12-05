@@ -1,11 +1,9 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcPageSlide } from "../page-slide";
 import { h } from "./internal";
+import { RawPageSlide } from "./raw/page-slide";
 
 export type { PageSlideDirection } from "../page-slide";
 
-const RawPageSlide = createComponent({ tagName: "tc-page-slide", elementClass: TcPageSlide, react: React });
 type RawProps = React.ComponentProps<typeof RawPageSlide>;
 
 export type PageSlideOwnProps = {

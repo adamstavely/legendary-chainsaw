@@ -255,9 +255,7 @@ export class CollaborationStreamExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-filter-change` | Yes | `el.addEventListener("tc-filter-change", (e) => …)` | `onFilterChange={…}` | `@tc-filter-change="…"` | `(tc-filter-change)="…($event)"` | `el.addEventListener("tc-filter-change", …)` |
-| `tc-send` | Yes | `el.addEventListener("tc-send", (e) => …)` | `ref.current.addEventListener("tc-send", …)` | `@tc-send="…"` | `(tc-send)="…($event)"` | `el.addEventListener("tc-send", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-send` | Yes | `el.addEventListener("tc-send", (e) => …)` | `onTcSend={…}` | `@tc-send="…"` | `(tc-send)="…($event)"` | `el.addEventListener("tc-send", …)` |
 
 ### Controlled
 

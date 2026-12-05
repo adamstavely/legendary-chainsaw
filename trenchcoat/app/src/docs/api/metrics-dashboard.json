@@ -322,7 +322,8 @@
     "tc-range-change": "onRangeChange",
     "tc-metric-change": "onMetricChange",
     "tc-chart-change": "onChartChange",
-    "tc-compare-change": "onCompareChange"
+    "tc-compare-change": "onCompareChange",
+    "tc-export": "onTcExport"
    }
   }
  ],

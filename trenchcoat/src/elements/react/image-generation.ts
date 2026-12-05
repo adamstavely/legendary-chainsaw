@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcImageGeneration,
   type ImageGenerationCancel,
   type ImageGenerationDownload,
   type ImageGenerationExpandedChange,
@@ -9,23 +7,11 @@ import {
   type ImageGenerationStatus,
 } from "../image-generation";
 import { h, useControlled } from "./internal";
+import { RawImageGeneration } from "./raw/image-generation";
 
 export type { ImageGenerationCancel, ImageGenerationDownload, ImageGenerationLabels, ImageGenerationRequest, ImageGenerationStatus } from "../image-generation";
 export { defaultImageGenerationLabels, formatEta, parseAspectRatio } from "../image-generation";
 
-const RawImageGeneration = createComponent({
-  tagName: "tc-image-generation",
-  elementClass: TcImageGeneration,
-  react: React,
-  events: {
-    onTcCancel: "tc-cancel" as EventName<CustomEvent<ImageGenerationCancel>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<ImageGenerationRequest>>,
-    onTcRegenerate: "tc-regenerate" as EventName<CustomEvent<ImageGenerationRequest>>,
-    onTcDownload: "tc-download" as EventName<CustomEvent<ImageGenerationDownload>>,
-    onTcCopyPrompt: "tc-copy-prompt" as EventName<CustomEvent<ImageGenerationRequest>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<ImageGenerationExpandedChange>>,
-  },
-});
 type RawImageGenerationProps = React.ComponentProps<typeof RawImageGeneration>;
 
 export type ImageGenerationOwnProps = {

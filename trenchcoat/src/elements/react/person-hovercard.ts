@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPersonHovercard, type HovercardActionDetail, type HovercardLookupDetail, type HovercardOpenChange, type HovercardOpenDetail, type HovercardPerson } from "../person-hovercard";
+import { type HovercardActionDetail, type HovercardLookupDetail, type HovercardOpenChange, type HovercardOpenDetail, type HovercardPerson } from "../person-hovercard";
 import { h } from "./internal";
+import { RawPersonHovercard } from "./raw/person-hovercard";
 
 export type { HovercardAction, HovercardPerson, HovercardResolver, HovercardStatus } from "../person-hovercard";
 
-const RawPersonHovercard = createComponent({
-  tagName: "tc-person-hovercard",
-  elementClass: TcPersonHovercard,
-  react: React,
-  events: {
-    onTcPersonLookup: "tc-person-lookup" as EventName<CustomEvent<HovercardLookupDetail>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<HovercardActionDetail>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<HovercardOpenDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<HovercardOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPersonHovercard>;
 type Owned = "onTcPersonLookup" | "onTcAction" | "onTcOpen" | "onTcOpenChange";
 export type PersonHovercardProps = Omit<RawProps, Owned> & {

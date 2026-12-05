@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCoverageMatrix, type CoverageCell, type CoverageCellRef, type CoverageOpenChange } from "../coverage-matrix";
+import { type CoverageCell, type CoverageCellRef, type CoverageOpenChange } from "../coverage-matrix";
 import { h, useControlled } from "./internal";
+import { RawCoverageMatrix } from "./raw/coverage-matrix";
 
 export type { CoverageCell, CoverageCellRef, CoverageCheck, CoverageMap, CoveragePart, CoverageStatus } from "../coverage-matrix";
 export { defaultCoverageStatusLabels } from "../coverage-matrix";
 
-const RawCoverageMatrix = createComponent({
-  tagName: "tc-coverage-matrix",
-  elementClass: TcCoverageMatrix,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<CoverageOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCoverageMatrix>;
 type Owned = "heading" | "open" | "onTcOpenChange" | "children";
 export type CoverageMatrixProps = Omit<RawProps, Owned> & {

@@ -1,23 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCopyPageMenu, type CopyPageAssistantOpen, type CopyPageCopy, type CopyPageDownload, type CopyPageOpenChange, type CopyPageView } from "../copy-page-menu";
+import { type CopyPageAssistantOpen, type CopyPageCopy, type CopyPageDownload, type CopyPageOpenChange, type CopyPageView } from "../copy-page-menu";
 import { h, useControlled } from "./internal";
+import { RawCopyPageMenu } from "./raw/copy-page-menu";
 
 export type { CopyPageAssistant, CopyPageAssistantOpen, CopyPageCopy, CopyPageDownload, CopyPageLabels, CopyPageOpenChange, CopyPageView } from "../copy-page-menu";
 export { assistantHref, defaultCopyPageLabels, markdownFilename } from "../copy-page-menu";
 
-const RawCopyPageMenu = createComponent({
-  tagName: "tc-copy-page-menu",
-  elementClass: TcCopyPageMenu,
-  react: React,
-  events: {
-    onTcPageCopy: "tc-page-copy" as EventName<CustomEvent<CopyPageCopy>>,
-    onTcPageView: "tc-page-view" as EventName<CustomEvent<CopyPageView>>,
-    onTcAssistantOpen: "tc-assistant-open" as EventName<CustomEvent<CopyPageAssistantOpen>>,
-    onTcPageDownload: "tc-page-download" as EventName<CustomEvent<CopyPageDownload>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<CopyPageOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCopyPageMenu>;
 export type CopyPageMenuProps = Omit<RawProps, "open" | "onTcPageCopy" | "onTcPageView" | "onTcAssistantOpen" | "onTcPageDownload" | "onTcOpenChange"> & {
   /** The menu is open – controlled when given */

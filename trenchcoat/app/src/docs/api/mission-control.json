@@ -52,6 +52,12 @@
      "detail": "",
      "description": "The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was",
      "cancelable": true
+    },
+    {
+     "name": "tc-select",
+     "detail": "",
+     "description": "An agent was picked in the tree, bubbled from tc-agent-tree (detail: { agent: TreeAgent })",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -152,6 +158,10 @@
     {
      "name": "tc-filter-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-select",
+     "cancelable": false
     }
    ],
    "controlled": [],

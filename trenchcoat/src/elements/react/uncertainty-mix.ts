@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcUncertaintyMix, type UncertaintyHiddenChange } from "../uncertainty-mix";
+import { type UncertaintyHiddenChange } from "../uncertainty-mix";
 import { h, useControlled } from "./internal";
+import { RawUncertaintyMix } from "./raw/uncertainty-mix";
 
 export type { UncertaintyHiddenChange, UncertaintyKind, UncertaintySource } from "../uncertainty-mix";
 export { defaultUncertaintyKinds } from "../uncertainty-mix";
 
-const RawUncertaintyMix = createComponent({
-  tagName: "tc-uncertainty-mix",
-  elementClass: TcUncertaintyMix,
-  react: React,
-  events: {
-    onTcHiddenChange: "tc-hidden-change" as EventName<CustomEvent<UncertaintyHiddenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawUncertaintyMix>;
 type Owned = "heading" | "hidden" | "hiddenKinds" | "onTcHiddenChange" | "children";
 export type UncertaintyMixProps = Omit<RawProps, Owned> & {

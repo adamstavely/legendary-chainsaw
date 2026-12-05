@@ -1,17 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcGateConfig, type GateConfigValue, type GateValueChange } from "../gate-config";
+import { type GateConfigValue, type GateValueChange } from "../gate-config";
 import { h, useControlled } from "./internal";
+import { RawGateConfig } from "./raw/gate-config";
 
 export type { GateActionOption, GateCondition, GateConfigValue, GateReviewer, GateView } from "../gate-config";
 export { describeGate, GATE_ACTIONS, GATE_CONDITIONS, GATE_REVIEWERS, GATE_VIEWS } from "../gate-config";
-
-const RawGateConfig = createComponent({
-  tagName: "tc-gate-config",
-  elementClass: TcGateConfig,
-  react: React,
-  events: { onTcValueChange: "tc-value-change" as EventName<CustomEvent<GateValueChange>> },
-});
 
 type RawProps = React.ComponentProps<typeof RawGateConfig>;
 export type GateConfigProps = Omit<RawProps, "value" | "defaultValue" | "heading" | "onTcValueChange" | "onChange"> & {

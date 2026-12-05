@@ -1,24 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSessionList, type SessionArchive, type SessionItem, type SessionListAction, type SessionPin, type SessionQueryChange, type SessionSelectedChange } from "../session-list";
+import { type SessionItem, type SessionQueryChange, type SessionSelectedChange } from "../session-list";
 import { h, useControlled } from "./internal";
+import { RawSessionList } from "./raw/session-list";
 
 export type { SessionArchive, SessionGroupBy, SessionItem, SessionListAction, SessionListActionItem, SessionListLabels, SessionPin, SessionQueryChange, SessionSelectedChange, SessionStatus } from "../session-list";
 export { defaultSessionListLabels } from "../session-list";
 
-const RawSessionList = createComponent({
-  tagName: "tc-session-list",
-  elementClass: TcSessionList,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<SessionSelectedChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<SessionQueryChange>>,
-    onTcPin: "tc-pin" as EventName<CustomEvent<SessionPin>>,
-    onTcArchive: "tc-archive" as EventName<CustomEvent<SessionArchive>>,
-    onTcCreate: "tc-create" as EventName<CustomEvent<Record<string, never>>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<SessionListAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSessionList>;
 type Owned = "heading" | "selected" | "query" | "onTcSelectedChange" | "onTcQueryChange" | "children";
 export type SessionListProps = Omit<RawProps, Owned> & {

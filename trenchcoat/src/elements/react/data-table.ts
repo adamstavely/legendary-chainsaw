@@ -1,23 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDataTable, type DataColumn as ElementColumn, type DataRow as ElementRow, type DataSort } from "../data-table";
+import { type DataColumn as ElementColumn, type DataRow as ElementRow, type DataSort } from "../data-table";
 import type { Look } from "../internal/look";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawDataTable } from "./raw/data-table";
 
 export type DataColumn = Omit<ElementColumn, "icon"> & { icon?: React.ReactNode };
 export type DataRow = { id: string; logo?: React.ReactNode | string; [key: string]: React.ReactNode | string | number | undefined };
 export type { DataSort, TagTone } from "../data-table";
 
-const RawDataTable = createComponent({
-  tagName: "tc-data-table",
-  elementClass: TcDataTable,
-  react: React,
-  events: {
-    onTcRowsChange: "tc-rows-change" as EventName<CustomEvent<{ rows: ElementRow[] }>>,
-    onTcSelectionChange: "tc-selection-change" as EventName<CustomEvent<{ selection: string[] }>>,
-    onTcSortChange: "tc-sort-change" as EventName<CustomEvent<{ sort: DataSort }>>,
-  },
-});
 type RawDataTableProps = React.ComponentProps<typeof RawDataTable>;
 export type DataTableProps = Omit<RawDataTableProps, "rows" | "selection" | "sort" | "heading" | "readonly" | "onTcRowsChange" | "onTcSelectionChange" | "onTcSortChange" | "columns" | "icon" | "renderCell"> & {
   /** Draws a cell itself: a DOM node or a string; undefined leaves the cell to the table. Gets the row as the app gave it */

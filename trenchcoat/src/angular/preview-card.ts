@@ -64,8 +64,8 @@ export class PreviewCard {
     this.#el.look = v;
   }
   /**
-   * The card was pressed (detail: { href }); cancelable – prevented, a link isn't followed
+   * The card was pressed (detail: { href: string | null }); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-open") readonly tcOpen = new EventEmitter<CustomEvent<{ href: TcPreviewCard["href"] }>>();
+  @Output("tc-open") readonly tcOpen = new EventEmitter<CustomEvent<{ href: string | null }>>();
 }

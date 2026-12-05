@@ -76,6 +76,12 @@
      "detail": "",
      "description": "The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was",
      "cancelable": true
+    },
+    {
+     "name": "tc-open",
+     "detail": "",
+     "description": "A task was opened in the lanes, bubbled from tc-agent-lanes (detail: LanesOpen)",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -177,6 +183,10 @@
     {
      "name": "tc-filter-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-open",
+     "cancelable": false
     }
    ],
    "controlled": [],

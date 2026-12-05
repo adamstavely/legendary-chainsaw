@@ -66,7 +66,7 @@
     {
      "name": "tc-action",
      "detail": "",
-     "description": "A form was submitted or an action pressed ({ kind: \"submit\" | \"action\", action, block, values? })",
+     "description": "A form was submitted or an action pressed ({ kind: \"submit\" | \"action\", action, block, values? }: GeneratedUiActionDetail)",
      "cancelable": false
     },
     {
@@ -598,7 +598,7 @@
   "windowed": false
  },
  "size": {
-  "min": 12962549,
-  "gzip": 3207517
+  "min": 12962694,
+  "gzip": 3207557
  }
 }

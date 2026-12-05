@@ -520,6 +520,7 @@
    "events": {
     "tc-version-change": "onVersionChange",
     "tc-copy": "onCopy",
+    "tc-feedback": "onTcFeedback",
     "tc-speak": "onSpeak",
     "tc-report": "onReport",
     "tc-report-undo": "onReportUndo",
@@ -551,6 +552,7 @@
    "events": {
     "tc-version-change": "onTcVersionChange",
     "tc-copy": "onTcCopy",
+    "tc-feedback": "onTcFeedback",
     "tc-speak": "onTcSpeak",
     "tc-report": "onTcReport",
     "tc-report-undo": "onTcReportUndo",

@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcColumnMapper, type ColumnMapperContinue, type ColumnMapping, type ColumnMappingChange } from "../column-mapper";
+import { type ColumnMapperContinue, type ColumnMapping, type ColumnMappingChange } from "../column-mapper";
 import { h, useControlled } from "./internal";
+import { RawColumnMapper } from "./raw/column-mapper";
 
 export type { ColumnMapperColumn, ColumnMapperField, ColumnMapperLabels, ColumnMapperSuggestion, ColumnMapping, ColumnMappingChange } from "../column-mapper";
 
-const RawColumnMapper = createComponent({
-  tagName: "tc-column-mapper",
-  elementClass: TcColumnMapper,
-  react: React,
-  events: {
-    onTcMappingChange: "tc-mapping-change" as EventName<CustomEvent<ColumnMappingChange>>,
-    onTcContinue: "tc-continue" as EventName<CustomEvent<ColumnMapperContinue>>,
-  },
-});
 type RawColumnMapperProps = React.ComponentProps<typeof RawColumnMapper>;
 
 export type ColumnMapperOwnProps = {

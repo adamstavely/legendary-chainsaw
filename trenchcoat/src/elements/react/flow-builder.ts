@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFlowBuilder, type FlowChange, type FlowStep, type FlowTestRun } from "../flow-builder";
+import { type FlowChange, type FlowStep, type FlowTestRun } from "../flow-builder";
 import { h, useControlled } from "./internal";
+import { RawFlowBuilder } from "./raw/flow-builder";
 
 export type { FlowBranch, FlowChange, FlowPlace, FlowStep, FlowStepOption, FlowStepStatus, FlowTestRun, FlowTrigger } from "../flow-builder";
 export { defaultFlowKinds, defaultFlowOptions, flowCount, flowInsert, flowMove, flowPlaceOf, flowRemove, flowRename, flowStep } from "../flow-builder";
 
-const RawFlowBuilder = createComponent({
-  tagName: "tc-flow-builder",
-  elementClass: TcFlowBuilder,
-  react: React,
-  events: {
-    onTcFlowChange: "tc-flow-change" as EventName<CustomEvent<FlowChange>>,
-    onTcTestRun: "tc-test-run" as EventName<CustomEvent<FlowTestRun>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawFlowBuilder>;
 type Owned = "heading" | "flow" | "onTcFlowChange" | "onTcTestRun" | "children";
 export type FlowBuilderProps = Omit<RawProps, Owned> & {

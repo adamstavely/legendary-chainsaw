@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSignaturePad, type SignatureValue, type SignatureValueChange } from "../signature-pad";
+import { type SignatureValue, type SignatureValueChange } from "../signature-pad";
 import { h, useControlled } from "./internal";
+import { RawSignaturePad } from "./raw/signature-pad";
 
 export type { SignatureLabels, SignaturePoint, SignatureStroke, SignatureValue, SignatureValueChange } from "../signature-pad";
 export { defaultSignatureLabels } from "../signature-pad";
 
-const RawSignaturePad = createComponent({
-  tagName: "tc-signature-pad",
-  elementClass: TcSignaturePad,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<SignatureValueChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSignaturePad>;
 type Owned = "heading" | "value" | "defaultValue" | "onTcValueChange" | "onChange" | "children";
 export type SignaturePadProps = Omit<RawProps, Owned> & {

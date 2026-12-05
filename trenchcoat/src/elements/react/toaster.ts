@@ -1,7 +1,5 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import {
-  TcToaster,
   resetToasts,
   toast as elementToast,
   type ToastId,
@@ -9,6 +7,7 @@ import {
   type ToastText,
 } from "../toaster";
 import { h } from "./internal";
+import { RawToaster } from "./raw/toaster";
 
 export type { ToastAction, ToastId, ToastPosition, ToastType } from "../toaster";
 export { resetToasts };
@@ -88,7 +87,6 @@ export const toast = Object.assign((title: React.ReactNode, options?: ToastOptio
   dismiss: (id?: ToastId) => elementToast.dismiss(id),
 });
 
-const RawToaster = createComponent({ tagName: "tc-toaster", elementClass: TcToaster, react: React });
 type RawToasterProps = React.ComponentProps<typeof RawToaster>;
 export type ToasterProps = Omit<RawToasterProps, "stack" | "id"> & {
   /** Only shows toasts sent with { toaster: id } – for a second, separate stack. Not the element's DOM id */

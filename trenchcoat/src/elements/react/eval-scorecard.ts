@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcEvalScorecard,
   type EvalScorecardBaselineChange,
   type EvalScorecardCaseOpen,
   type EvalScorecardOpen,
@@ -11,6 +9,7 @@ import {
   type EvalScorecardTagsChange,
 } from "../eval-scorecard";
 import { h, useControlled } from "./internal";
+import { RawEvalScorecard } from "./raw/eval-scorecard";
 
 export { evalBaselineRun, evalDeltaText, evalRegressed, evalRunDelta, evalStats } from "../eval-scorecard";
 export type {
@@ -27,18 +26,6 @@ export type {
   EvalVersionStats,
 } from "../eval-scorecard";
 
-const RawEvalScorecard = createComponent({
-  tagName: "tc-eval-scorecard",
-  elementClass: TcEvalScorecard,
-  react: React,
-  events: {
-    onTcTagsChange: "tc-tags-change" as EventName<CustomEvent<EvalScorecardTagsChange>>,
-    onTcShowChange: "tc-show-change" as EventName<CustomEvent<EvalScorecardShowChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<EvalScorecardOpenChange>>,
-    onTcBaselineChange: "tc-baseline-change" as EventName<CustomEvent<EvalScorecardBaselineChange>>,
-    onTcCaseOpen: "tc-case-open" as EventName<CustomEvent<EvalScorecardCaseOpen>>,
-  },
-});
 type RawEvalScorecardProps = React.ComponentProps<typeof RawEvalScorecard>;
 
 export type EvalScorecardProps = Omit<

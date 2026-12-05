@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcWebhooks,
   type WebhookDeliveryRetry,
   type WebhookEndpoint,
   type WebhookEndpointCreate,
@@ -11,6 +9,7 @@ import {
   type WebhookEndpointUpdate,
 } from "../webhooks";
 import { h, useControlled } from "./internal";
+import { RawWebhooks } from "./raw/webhooks";
 
 export type {
   WebhookDelivery,
@@ -26,19 +25,6 @@ export type {
 } from "../webhooks";
 export { defaultWebhooksLabels, webhookHealth, webhookUrlOk } from "../webhooks";
 
-const RawWebhooks = createComponent({
-  tagName: "tc-webhooks",
-  elementClass: TcWebhooks,
-  react: React,
-  events: {
-    onTcEndpointToggle: "tc-endpoint-toggle" as EventName<CustomEvent<WebhookEndpointToggle>>,
-    onTcEndpointCreate: "tc-endpoint-create" as EventName<CustomEvent<WebhookEndpointCreate>>,
-    onTcEndpointUpdate: "tc-endpoint-update" as EventName<CustomEvent<WebhookEndpointUpdate>>,
-    onTcEndpointDelete: "tc-endpoint-delete" as EventName<CustomEvent<WebhookEndpointDelete>>,
-    onTcEndpointTest: "tc-endpoint-test" as EventName<CustomEvent<WebhookEndpointTest>>,
-    onTcDeliveryRetry: "tc-delivery-retry" as EventName<CustomEvent<WebhookDeliveryRetry>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawWebhooks>;
 type Owned =
   | "heading"

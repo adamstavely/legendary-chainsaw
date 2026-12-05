@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentRecap, type RecapClearDone, type RecapItem, type RecapItemAction } from "../agent-recap";
+import { type RecapClearDone, type RecapItem, type RecapItemAction } from "../agent-recap";
 import { h } from "./internal";
+import { RawAgentRecap } from "./raw/agent-recap";
 
 export type { AgentRecapLabels, RecapClearDone, RecapEvent, RecapItem, RecapItemAction, RecapKind } from "../agent-recap";
 export { defaultAgentRecapLabels, recapBins } from "../agent-recap";
 
-const RawAgentRecap = createComponent({
-  tagName: "tc-agent-recap",
-  elementClass: TcAgentRecap,
-  react: React,
-  events: {
-    onTcItemAction: "tc-item-action" as EventName<CustomEvent<RecapItemAction>>,
-    onTcClearDone: "tc-clear-done" as EventName<CustomEvent<RecapClearDone>>,
-  },
-});
 type RawAgentRecapProps = React.ComponentProps<typeof RawAgentRecap>;
 
 export type AgentRecapOwnProps = {

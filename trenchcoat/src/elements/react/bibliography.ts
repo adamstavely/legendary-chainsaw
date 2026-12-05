@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcBibliography,
   type BibliographyCitationStyleChange,
   type BibliographyCopy,
   type BibliographyExport,
@@ -11,6 +9,7 @@ import {
   type CitationStyle,
 } from "../bibliography";
 import { h, useControlled } from "./internal";
+import { RawBibliography } from "./raw/bibliography";
 
 export type {
   BibliographyCopy,
@@ -29,24 +28,6 @@ export {
   toRIS,
 } from "../bibliography";
 
-const RawBibliography = createComponent({
-  tagName: "tc-bibliography",
-  elementClass: TcBibliography,
-  react: React,
-  events: {
-    onTcCitationStyleChange: "tc-citation-style-change" as EventName<
-      CustomEvent<BibliographyCitationStyleChange>
-    >,
-    onTcSelectedChange: "tc-selected-change" as EventName<
-      CustomEvent<BibliographySelectedChange>
-    >,
-    onTcSortChange: "tc-sort-change" as EventName<
-      CustomEvent<BibliographySortChange>
-    >,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<BibliographyCopy>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<BibliographyExport>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawBibliography>;
 type Owned =
   | "heading"

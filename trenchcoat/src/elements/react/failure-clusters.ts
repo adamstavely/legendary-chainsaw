@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcFailureClusters,
   type FailureCluster,
   type FailureClusterAction,
   type FailureClusterCriterionChange,
@@ -11,23 +9,11 @@ import {
   type FailureClusterViewChange,
 } from "../failure-clusters";
 import { h, useControlled } from "./internal";
+import { RawFailureClusters } from "./raw/failure-clusters";
 
 export type { ClusterExample, ClusterTrend, FailureCluster, FailureClustersLabels, FailureClustersView } from "../failure-clusters";
 export { clusterTrendWords, defaultFailureClustersLabels } from "../failure-clusters";
 
-const RawFailureClusters = createComponent({
-  tagName: "tc-failure-clusters",
-  elementClass: TcFailureClusters,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<FailureClusterOpenChange>>,
-    onTcKnownChange: "tc-known-change" as EventName<CustomEvent<FailureClusterKnownChange>>,
-    onTcCriterionChange: "tc-criterion-change" as EventName<CustomEvent<FailureClusterCriterionChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<FailureClusterViewChange>>,
-    onTcClusterOpen: "tc-cluster-open" as EventName<CustomEvent<FailureClusterAction>>,
-    onTcAddToDataset: "tc-add-to-dataset" as EventName<CustomEvent<FailureClusterAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawFailureClusters>;
 type Owned =
   | "heading"

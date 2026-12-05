@@ -65,8 +65,8 @@ export class SessionContextBar {
    */
   @Output("tc-term-edit") readonly tcTermEdit = new EventEmitter<CustomEvent<SessionTermEditDetail>>();
   /**
-   * `terms` changed one or more values; detail `{ changes }` (SessionTermChange[]) – after the flash and announcement start
+   * `terms` changed one or more values; detail `{ changes: SessionTermChange[] }` – after the flash and announcement start
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-terms-changed") readonly tcTermsChanged = new EventEmitter<CustomEvent<SessionTermChange>>();
+  @Output("tc-terms-changed") readonly tcTermsChanged = new EventEmitter<CustomEvent<{ changes: SessionTermChange[] }>>();
 }

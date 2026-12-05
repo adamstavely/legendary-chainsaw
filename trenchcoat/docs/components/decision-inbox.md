@@ -189,7 +189,7 @@ export class DecisionInboxExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-answers-change` | – | Yes | An answer was given ({ answers }: DecisionAnswersChange, every answer by decision id); cancelable |
-| `tc-decide` | – | No | A decision was answered ({ decision, answer }), after `decide` settled |
+| `tc-decide` | – | No | A decision was answered ({ decision: InboxDecision; answer: DecisionAnswer }), after `decide` settled |
 
 #### Design tokens it reads (60)
 

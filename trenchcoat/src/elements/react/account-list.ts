@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAccountList, type AccountOpen, type AccountRecord, type AccountRevealedChange } from "../account-list";
+import { type AccountOpen, type AccountRecord, type AccountRevealedChange } from "../account-list";
 import { h, useControlled } from "./internal";
+import { RawAccountList } from "./raw/account-list";
 
 export type { AccountOpen, AccountRecord, AccountRevealedChange, AccountStat, AccountTone } from "../account-list";
 export { defaultAccountStatuses } from "../account-list";
 
-const RawAccountList = createComponent({
-  tagName: "tc-account-list",
-  elementClass: TcAccountList,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<AccountOpen>>,
-    onTcRevealedChange: "tc-revealed-change" as EventName<CustomEvent<AccountRevealedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAccountList>;
 type Owned = "heading" | "revealed" | "onTcOpen" | "onTcRevealedChange" | "children";
 export type AccountListProps = Omit<RawProps, Owned> & {

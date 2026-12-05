@@ -216,8 +216,8 @@ export class AppPickerExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-app-select` | – | Yes | A tile was picked with a plain click or Enter; detail `{ id, app }`. Cancelable: preventDefault() stops the link being followed (route in the app instead) |
-| `tc-pin-change` | – | Yes | A pin was toggled while editing pins; detail `{ id, pinned, pins }` (`pins` as they'd be afterwards). Cancelable: preventDefault() and the app updates `pinned` |
+| `tc-app-select` | – | Yes | A tile was picked with a plain click or Enter; detail `{ id, app }: AppPickerSelectDetail`. Cancelable: preventDefault() stops the link being followed (route in the app instead) |
+| `tc-pin-change` | – | Yes | A pin was toggled while editing pins; detail `{ id, pinned, pins }: AppPickerPinDetail` (`pins` as they'd be afterwards). Cancelable: preventDefault() and the app updates `pinned` |
 | `tc-open-change` | – | Yes | The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is |
 | `tc-retry` | – | No | Retry was chosen after an error – the app loads the apps again ({}) |
 

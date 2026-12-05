@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPointAndAsk, type PointAsk, type PointMark, type PointMarksChange, type PointQuestionChange } from "../point-and-ask";
+import { type PointAsk, type PointMark, type PointMarksChange, type PointQuestionChange } from "../point-and-ask";
 import { h, useControlled } from "./internal";
+import { RawPointAndAsk } from "./raw/point-and-ask";
 
 export type { PointAndAskLabels, PointAsk, PointMark, PointMarksChange, PointQuestionChange } from "../point-and-ask";
 export { defaultPointAndAskLabels } from "../point-and-ask";
 
-const RawPointAndAsk = createComponent({
-  tagName: "tc-point-and-ask",
-  elementClass: TcPointAndAsk,
-  react: React,
-  events: {
-    onTcMarksChange: "tc-marks-change" as EventName<CustomEvent<PointMarksChange>>,
-    onTcQuestionChange: "tc-question-change" as EventName<CustomEvent<PointQuestionChange>>,
-    onTcAsk: "tc-ask" as EventName<CustomEvent<PointAsk>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPointAndAsk>;
 
 export type PointAndAskOwnProps = {

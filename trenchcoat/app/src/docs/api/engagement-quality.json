@@ -130,7 +130,7 @@
     {
      "name": "tc-signal-open",
      "detail": "",
-     "description": "\"Show these reviews\" was pressed inside a signal's example, with `browsable` set (detail: { id })",
+     "description": "\"Show these reviews\" was pressed inside a signal's example, with `browsable` set (detail: { id }: EngagementSignalOpen)",
      "cancelable": false
     }
    ],

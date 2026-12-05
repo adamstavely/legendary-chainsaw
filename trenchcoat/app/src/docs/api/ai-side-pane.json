@@ -368,6 +368,24 @@
      "detail": "",
      "description": "The pane was resized – once a drag ends, and on every arrow-key step ({ width }: SidePaneWidthChange); cancelable – prevented, `width` stays",
      "cancelable": true
+    },
+    {
+     "name": "tc-prompt-pick",
+     "detail": "",
+     "description": "A prompt was picked in the composer's prompt library, bubbled from tc-chat-composer (detail: ChatPromptPick)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-attach",
+     "detail": "",
+     "description": "The composer's plus button was pressed, bubbled from tc-chat-composer; detail: null",
+     "cancelable": false
+    },
+    {
+     "name": "tc-select-project",
+     "detail": "",
+     "description": "\"Select a project\" was pressed in the composer, bubbled from tc-chat-composer; detail: null",
+     "cancelable": false
     }
    ],
    "slots": [
@@ -725,7 +743,9 @@
     "onRegenerate"
    ],
    "events": {
+    "tc-send": null,
     "tc-stop": "onStop",
+    "tc-regenerate": null,
     "tc-feedback": "onFeedback",
     "tc-verify": "onVerify",
     "tc-reflect": "onReflect",
@@ -906,6 +926,18 @@
     {
      "name": "tc-width-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-prompt-pick",
+     "cancelable": false
+    },
+    {
+     "name": "tc-attach",
+     "cancelable": false
+    },
+    {
+     "name": "tc-select-project",
+     "cancelable": false
     }
    ],
    "controlled": [

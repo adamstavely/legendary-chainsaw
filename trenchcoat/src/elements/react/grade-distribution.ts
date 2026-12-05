@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcGradeDistribution, type Grade, type GradeSelectedChange } from "../grade-distribution";
+import { type Grade, type GradeSelectedChange } from "../grade-distribution";
 import { h, useControlled } from "./internal";
+import { RawGradeDistribution } from "./raw/grade-distribution";
 
 export type { Grade, GradeTone } from "../grade-distribution";
 export { defaultGrades } from "../grade-distribution";
 
-const RawGradeDistribution = createComponent({
-  tagName: "tc-grade-distribution",
-  elementClass: TcGradeDistribution,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<GradeSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawGradeDistribution>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type GradeDistributionProps = Omit<RawProps, Owned> & {

@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcNotificationStack, type Notice } from "../notification-stack";
+import { type Notice } from "../notification-stack";
 import { h } from "./internal";
+import { RawNotificationStack } from "./raw/notification-stack";
 
 export type { Notice, NoticePattern } from "../notification-stack";
 
-const RawNotificationStack = createComponent({
-  tagName: "tc-notification-stack",
-  elementClass: TcNotificationStack,
-  react: React,
-  events: { onTcDismiss: "tc-dismiss" as EventName<CustomEvent<Notice>> },
-});
 type RawNotificationStackProps = React.ComponentProps<typeof RawNotificationStack>;
 export type NotificationStackProps = Omit<RawNotificationStackProps, "onTcDismiss" | "notices"> & {
   /** The notices to show, front first */

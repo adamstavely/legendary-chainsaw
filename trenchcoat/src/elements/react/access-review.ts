@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAccessReview, type AccessReviewDecisions, type AccessReviewDecisionsChange, type AccessReviewFilter, type AccessReviewSubmit } from "../access-review";
+import { type AccessReviewDecisions, type AccessReviewDecisionsChange } from "../access-review";
 import { h, useControlled } from "./internal";
+import { RawAccessReview } from "./raw/access-review";
 
 export type { AccessReviewChoice, AccessReviewDecision, AccessReviewDecisions, AccessReviewDecisionsChange, AccessReviewFilter, AccessReviewItem, AccessReviewLabels, AccessReviewStatus, AccessReviewSubmit } from "../access-review";
 export { defaultAccessReviewLabels } from "../access-review";
 
-const RawAccessReview = createComponent({
-  tagName: "tc-access-review",
-  elementClass: TcAccessReview,
-  react: React,
-  events: {
-    onTcDecisionsChange: "tc-decisions-change" as EventName<CustomEvent<AccessReviewDecisionsChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<{ filter: AccessReviewFilter }>>,
-    onTcReviewSubmit: "tc-review-submit" as EventName<CustomEvent<AccessReviewSubmit>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAccessReview>;
 type Owned = "heading" | "decisions" | "onTcDecisionsChange" | "children";
 export type AccessReviewProps = Omit<RawProps, Owned> & {

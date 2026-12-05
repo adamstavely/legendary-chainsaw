@@ -1,18 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSliderField } from "../slider-field";
 import { h, useControlled } from "./internal";
+import { RawSliderField as Raw } from "./raw/slider-field";
 
-const Raw = createComponent({
-  tagName: "tc-slider-field",
-  elementClass: TcSliderField,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<
-      CustomEvent<{ value: number | null }>
-    >,
-  },
-});
 export type SliderFieldProps = Omit<
   React.ComponentProps<typeof Raw>,
   "value" | "defaultValue" | "onChange" | "onTcValueChange"

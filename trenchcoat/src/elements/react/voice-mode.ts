@@ -1,21 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcVoiceMode } from "../voice-mode";
 import { h, useControlled } from "./internal";
+import { RawVoiceMode } from "./raw/voice-mode";
 
 export type { VoiceModeLabels, VoiceModeState, VoiceTurn } from "../voice-mode";
 
-const RawVoiceMode = createComponent({
-  tagName: "tc-voice-mode",
-  elementClass: TcVoiceMode,
-  react: React,
-  events: {
-    onTcMutedChange: "tc-muted-change" as EventName<CustomEvent<{ muted: boolean }>>,
-    onTcCaptionsChange: "tc-captions-change" as EventName<CustomEvent<{ captions: boolean }>>,
-    onTcInterrupt: "tc-interrupt" as EventName<CustomEvent<null>>,
-    onTcEnd: "tc-end" as EventName<CustomEvent<null>>,
-  },
-});
 type RawVoiceModeProps = React.ComponentProps<typeof RawVoiceMode>;
 type Own = "muted" | "captions" | "title" | "onTcMutedChange" | "onTcCaptionsChange" | "onTcInterrupt" | "onTcEnd";
 export type VoiceModeProps = Omit<RawVoiceModeProps, Own> & {

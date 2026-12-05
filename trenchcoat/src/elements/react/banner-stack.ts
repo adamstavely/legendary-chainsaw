@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBannerStack, type BannerStackDismiss, type BannerStackExpandedChange } from "../banner-stack";
+import { type BannerStackDismiss, type BannerStackExpandedChange } from "../banner-stack";
 import { h, useControlled } from "./internal";
+import { RawBannerStack } from "./raw/banner-stack";
 
 export type { BannerStackDismiss, BannerStackExpandedChange } from "../banner-stack";
 
-const RawBannerStack = createComponent({
-  tagName: "tc-banner-stack",
-  elementClass: TcBannerStack,
-  react: React,
-  events: {
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<BannerStackDismiss>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<BannerStackExpandedChange>>,
-  },
-});
 type RawBannerStackProps = React.ComponentProps<typeof RawBannerStack>;
 
 export type BannerStackProps = Omit<RawBannerStackProps, "expanded" | "onTcDismiss" | "onTcExpandedChange"> & {

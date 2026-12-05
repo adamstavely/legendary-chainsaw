@@ -1,7 +1,6 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcContentHidden } from "../content-hidden";
+import { RawContentHidden } from "./raw/content-hidden";
 
 /** Content Hidden illustration, with its words as real text. The ref receives the element */
-export const ContentHidden = createComponent({ tagName: "tc-content-hidden", elementClass: TcContentHidden, react: React });
+export const ContentHidden = RawContentHidden;
 export type ContentHiddenProps = React.ComponentProps<typeof ContentHidden>;

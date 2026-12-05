@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAwaySummary, type AwayExpandedChange, type AwayItem, type AwayItemAction, type AwaySeen } from "../away-summary";
+import { type AwayExpandedChange, type AwayItem, type AwayItemAction, type AwaySeen } from "../away-summary";
 import { h, useControlled } from "./internal";
+import { RawAwaySummary } from "./raw/away-summary";
 
 export type { AwayExpandedChange, AwayItem, AwayItemAction, AwayItemStatus, AwaySeen, AwaySummaryLabels } from "../away-summary";
 export { awayFor, defaultAwaySummaryLabels } from "../away-summary";
 
-const RawAwaySummary = createComponent({
-  tagName: "tc-away-summary",
-  elementClass: TcAwaySummary,
-  react: React,
-  events: {
-    onTcItemAction: "tc-item-action" as EventName<CustomEvent<AwayItemAction>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<AwayExpandedChange>>,
-    onTcSeen: "tc-seen" as EventName<CustomEvent<AwaySeen>>,
-  },
-});
 type RawAwaySummaryProps = React.ComponentProps<typeof RawAwaySummary>;
 
 export type AwaySummaryOwnProps = {

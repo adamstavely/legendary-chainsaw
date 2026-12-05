@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEmbedWidget, type EmbedOpenChange, type EmbedSend, type EmbedStarter } from "../embed-widget";
+import { type EmbedOpenChange, type EmbedSend, type EmbedStarter } from "../embed-widget";
 import { h, useControlled } from "./internal";
+import { RawEmbedWidget } from "./raw/embed-widget";
 
 export type { EmbedMessage, EmbedMessageFrom, EmbedOpenChange, EmbedPosition, EmbedSend, EmbedStarter, EmbedTheme, EmbedWidgetLabels } from "../embed-widget";
 export { defaultEmbedWidgetLabels, embedAccentText, embedContrast, parseEmbedHex } from "../embed-widget";
 
-const RawEmbedWidget = createComponent({
-  tagName: "tc-embed-widget",
-  elementClass: TcEmbedWidget,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<EmbedOpenChange>>,
-    onTcSend: "tc-send" as EventName<CustomEvent<EmbedSend>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEmbedWidget>;
 type Owned = "heading" | "open" | "onTcOpenChange" | "onTcSend" | "children";
 export type EmbedWidgetProps = Omit<RawProps, Owned> & {

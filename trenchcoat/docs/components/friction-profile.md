@@ -198,7 +198,7 @@ export class FrictionProfileExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-mode-change` | – | Yes | Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }); cancelable – prevent it to keep `mode` yourself |
+| `tc-mode-change` | – | Yes | Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }: FrictionModeChange); cancelable – prevent it to keep `mode` yourself |
 
 #### Design tokens it reads (84)
 

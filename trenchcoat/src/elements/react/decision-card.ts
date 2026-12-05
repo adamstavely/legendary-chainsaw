@@ -1,23 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDecisionCard, type DecisionCardMade, type DecisionCardPositionChange, type DecisionCardUndo, type DecisionCardValueChange } from "../decision-card";
+import { type DecisionCardMade, type DecisionCardPositionChange, type DecisionCardUndo, type DecisionCardValueChange } from "../decision-card";
 import { h, useControlled } from "./internal";
+import { RawDecisionCard } from "./raw/decision-card";
 
 export type { DecisionCardKind, DecisionCardLabels, DecisionCardMade, DecisionCardOption, DecisionCardPositionChange, DecisionCardUndo, DecisionCardValueChange } from "../decision-card";
 export { DECISION_CARD_OTHER, defaultDecisionCardLabels, waitedFor } from "../decision-card";
 
-const RawDecisionCard = createComponent({
-  tagName: "tc-decision-card",
-  elementClass: TcDecisionCard,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<DecisionCardValueChange>>,
-    onTcDecision: "tc-decision" as EventName<CustomEvent<DecisionCardMade>>,
-    onTcDefer: "tc-defer" as EventName<CustomEvent<Record<string, never>>>,
-    onTcUndo: "tc-undo" as EventName<CustomEvent<DecisionCardUndo>>,
-    onTcPositionChange: "tc-position-change" as EventName<CustomEvent<DecisionCardPositionChange>>,
-  },
-});
 type RawDecisionCardProps = React.ComponentProps<typeof RawDecisionCard>;
 
 export type DecisionCardOwnProps = {

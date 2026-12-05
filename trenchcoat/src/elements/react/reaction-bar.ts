@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcReactionBar, type ReactionChange, type ReactionKey, type ReactionState } from "../reaction-bar";
+import { type ReactionChange, type ReactionKey, type ReactionState } from "../reaction-bar";
 import { h } from "./internal";
+import { RawReactionBar } from "./raw/reaction-bar";
 
 export type { ReactionKey, ReactionState } from "../reaction-bar";
 
-const RawReactionBar = createComponent({
-  tagName: "tc-reaction-bar",
-  elementClass: TcReactionBar,
-  react: React,
-  events: { onTcReactionChange: "tc-reaction-change" as EventName<CustomEvent<ReactionChange>> },
-});
 type RawReactionBarProps = React.ComponentProps<typeof RawReactionBar>;
 export type ReactionBarProps = Omit<RawReactionBarProps, "reactions" | "actions" | "onTcReactionChange"> & {
   /**

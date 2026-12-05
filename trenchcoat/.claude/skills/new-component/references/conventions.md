@@ -110,9 +110,13 @@ declare global {
 
 ## 5. The React wrapper
 
+`node scripts/gen-react.mjs` writes `src/elements/react/raw/<slug>.ts` from the element's JSDoc: `RawExample`, the
+element as React sees it, with an `onTc…` prop for every `@fires` line, its detail typed from that line. Never edit
+it, and never call `createComponent` in the wrapper – `npm run check:react` fails on both. If the element has no
+wrapper yet, the script also writes a starting one (`RawExample` as it is); make it yours from there:
+
 ```ts
-const RawExample = createComponent({ tagName: "tc-example", elementClass: TcExample, react: React,
-  events: { onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ExampleSelectedChange>> } });
+import { RawExample } from "./raw/example";
 export type ExampleProps = Omit<React.ComponentProps<typeof RawExample>, "heading" | "selected" | "onTcSelectedChange" | "children"> & {
   /** The heading */ title?: string;
   /** Controlled when given */ selected?: string | null;
@@ -128,6 +132,11 @@ export function Example({ title, selected, defaultSelected = null, onSelectedCha
 
 - **The heading prop is `title`.** On the element it's `heading`, because `title` is a tooltip there.
 - **Re-export the types** the page needs from the wrapper module.
+- **Name each event's detail type in its `@fires` line** – `({ selected, item }: ExampleSelectedChange)`, or
+  `(detail: null)` – or the raw prop's event, and the Angular `$event`, are typed field by field or `unknown`.
+- **An `onTc…` prop you take away comes back as something** – a callback the wrapper calls from it. If it's offered
+  another way (an element callback property the wrapper passes on), list it in `WITHHELD` in scripts/gen-react.mjs
+  with the reason; `check:react` fails otherwise.
 - **Name callbacks apart from React's DOM props.** Avoid `onSelect`, `onCopy`, `onChange`.
 
 ## 6. The demo

@@ -126,7 +126,7 @@
     {
      "name": "tc-validate",
      "detail": "",
-     "description": "The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete })",
+     "description": "The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete }: StructuredOutputValidate)",
      "cancelable": false
     }
    ],

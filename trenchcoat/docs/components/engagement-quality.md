@@ -208,7 +208,7 @@ export class EngagementQualityExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-signal-open` | – | No | "Show these reviews" was pressed inside a signal's example, with `browsable` set (detail: { id }) |
+| `tc-signal-open` | – | No | "Show these reviews" was pressed inside a signal's example, with `browsable` set (detail: { id }: EngagementSignalOpen) |
 
 #### Design tokens it reads (85)
 

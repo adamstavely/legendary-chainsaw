@@ -78,7 +78,7 @@
     {
      "name": "tc-prompt-copy",
      "detail": "",
-     "description": "The judge prompt was copied ({ prompt }); cancelable – prevented, nothing is copied",
+     "description": "The judge prompt was copied ({ prompt: string }); cancelable – prevented, nothing is copied",
      "cancelable": true
     }
    ],

@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRouteMap, type RouteItem, type RouteOpen, type RouteSelectedChange, type RouteStatus, type RouteStatusesChange } from "../route-map";
+import { type RouteItem, type RouteSelectedChange, type RouteStatus, type RouteStatusesChange } from "../route-map";
 import { h, useControlled } from "./internal";
+import { RawRouteMap } from "./raw/route-map";
 
 export type { RouteItem, RouteMapLabels, RouteOpen, RouteSelectedChange, RouteStatus, RouteStatusesChange } from "../route-map";
 export { defaultRouteMapLabels } from "../route-map";
 
-const RawRouteMap = createComponent({
-  tagName: "tc-route-map",
-  elementClass: TcRouteMap,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RouteSelectedChange>>,
-    onTcStatusesChange: "tc-statuses-change" as EventName<CustomEvent<RouteStatusesChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<RouteOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRouteMap>;
 export type RouteMapProps = Omit<RawProps, "heading" | "selected" | "statuses" | "onTcSelectedChange" | "onTcStatusesChange" | "children"> & {
   /** The heading; "" leaves the header out */

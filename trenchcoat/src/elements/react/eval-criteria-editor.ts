@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEvalCriteriaEditor, type EvalCriteriaChange, type EvalCriteriaTry, type JudgeCriterion } from "../eval-criteria-editor";
+import { type EvalCriteriaChange, type EvalCriteriaTry, type JudgeCriterion } from "../eval-criteria-editor";
 import { h, useControlled } from "./internal";
+import { RawEvalCriteriaEditor } from "./raw/eval-criteria-editor";
 
 export { criteriaProblems, judgePrompt, weightShares } from "../eval-criteria-editor";
 export type { EvalCriteriaProblem, EvalCriteriaTry, JudgeCriterion, JudgeCriterionType, JudgeExample } from "../eval-criteria-editor";
 
-const RawEvalCriteriaEditor = createComponent({
-  tagName: "tc-eval-criteria-editor",
-  elementClass: TcEvalCriteriaEditor,
-  react: React,
-  events: {
-    onTcCriteriaChange: "tc-criteria-change" as EventName<CustomEvent<EvalCriteriaChange>>,
-    onTcTry: "tc-try" as EventName<CustomEvent<EvalCriteriaTry>>,
-    onTcPromptCopy: "tc-prompt-copy" as EventName<CustomEvent<{ prompt: string }>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEvalCriteriaEditor>;
 
 export type EvalCriteriaEditorProps = Omit<RawProps, "heading" | "criteria" | "onTcCriteriaChange" | "onTcTry" | "onTcPromptCopy"> & {

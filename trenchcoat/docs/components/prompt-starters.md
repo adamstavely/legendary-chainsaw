@@ -196,8 +196,8 @@ export class PromptStartersExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-send` | – | No | A suggestion was chosen to send as it is ({ text, item, group }) |
-| `tc-fill` | – | No | A suggestion was chosen to put in the composer and edit first ({ text, item, group }) |
+| `tc-send` | – | No | A suggestion was chosen to send as it is ({ text, item, group }: PromptStarterPick) |
+| `tc-fill` | – | No | A suggestion was chosen to put in the composer and edit first ({ text, item, group }: PromptStarterPick) |
 
 #### Design tokens it reads (76)
 

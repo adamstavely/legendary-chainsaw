@@ -1,23 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcReviewQueue, type ReviewQueueItem, type ReviewQueueGrade, type ReviewQueueIndexChange, type ReviewQueueResultsChange, type ReviewQueueResult } from "../review-queue";
+import { type ReviewQueueItem, type ReviewQueueGrade, type ReviewQueueIndexChange, type ReviewQueueResultsChange, type ReviewQueueResult } from "../review-queue";
 import { h, useControlled } from "./internal";
+import { RawReviewQueue } from "./raw/review-queue";
 
 export { REVIEW_CRITERIA, suggestVerdict } from "../review-queue";
 export type { ReviewQueueCriterion, ReviewQueueGradeValue, ReviewQueueItem, ReviewQueueGrade, ReviewQueueResult, ReviewQueueVerdict } from "../review-queue";
 
-const RawReviewQueue = createComponent({
-  tagName: "tc-review-queue",
-  elementClass: TcReviewQueue,
-  react: React,
-  events: {
-    onTcGrade: "tc-grade" as EventName<CustomEvent<ReviewQueueGrade>>,
-    onTcSkip: "tc-skip" as EventName<CustomEvent<{ id: string }>>,
-    onTcUndo: "tc-undo" as EventName<CustomEvent<{ id: string }>>,
-    onTcIndexChange: "tc-index-change" as EventName<CustomEvent<ReviewQueueIndexChange>>,
-    onTcResultsChange: "tc-results-change" as EventName<CustomEvent<ReviewQueueResultsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawReviewQueue>;
 
 export type ReviewQueueProps = Omit<RawProps, "heading" | "index" | "results" | "onTcGrade" | "onTcSkip" | "onTcUndo" | "onTcIndexChange" | "onTcResultsChange"> & {

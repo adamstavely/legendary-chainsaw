@@ -114,7 +114,7 @@ export function engagementIndex(signals: EngagementSignal[]): number | undefined
  * Whether reviews are genuine: an index with its band and trend, the signals it is built from – each with its value,
  * what was observed, an explanation and an example – and an optional note on who else sees it.
  * @tag tc-engagement-quality
- * @fires tc-signal-open - "Show these reviews" was pressed inside a signal's example, with `browsable` set (detail: { id })
+ * @fires tc-signal-open - "Show these reviews" was pressed inside a signal's example, with `browsable` set (detail: { id }: EngagementSignalOpen)
  */
 export class TcEngagementQuality extends TcElement {
   static override ui = "egq";

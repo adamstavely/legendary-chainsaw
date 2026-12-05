@@ -1,18 +1,14 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcProblemList,
   type ProblemExpandedChange,
   type ProblemFilter,
   type ProblemFilterChange,
-  type ProblemFix,
   type ProblemItem,
-  type ProblemListAction,
-  type ProblemOpen,
   type ProblemQueryChange,
   type ProblemSelectedChange,
 } from "../problem-list";
 import { h, useControlled } from "./internal";
+import { RawProblemList } from "./raw/problem-list";
 
 export type {
   ProblemExpandedChange,
@@ -31,20 +27,6 @@ export type {
 } from "../problem-list";
 export { defaultProblemListLabels, problemKey } from "../problem-list";
 
-const RawProblemList = createComponent({
-  tagName: "tc-problem-list",
-  elementClass: TcProblemList,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ProblemSelectedChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<ProblemFilterChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<ProblemQueryChange>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<ProblemExpandedChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<ProblemOpen>>,
-    onTcFix: "tc-fix" as EventName<CustomEvent<ProblemFix>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<ProblemListAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawProblemList>;
 type Owned = "heading" | "selected" | "filter" | "query" | "expanded" | "onTcSelectedChange" | "onTcFilterChange" | "onTcQueryChange" | "onTcExpandedChange" | "children";
 export type ProblemListProps = Omit<RawProps, Owned> & {

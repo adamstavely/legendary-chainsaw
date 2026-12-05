@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcClientContext,
   defaultContextClients,
   type ClientContextAdd,
   type ClientContextClientChange,
@@ -12,6 +10,7 @@ import {
   type ContextTab,
 } from "../client-context";
 import { h, useControlled } from "./internal";
+import { RawClientContext } from "./raw/client-context";
 
 export type {
   ContextClient,
@@ -25,17 +24,6 @@ export type {
 } from "../client-context";
 export { defaultContextClients } from "../client-context";
 
-const RawClientContext = createComponent({
-  tagName: "tc-client-context",
-  elementClass: TcClientContext,
-  react: React,
-  events: {
-    onTcClientChange: "tc-client-change" as EventName<CustomEvent<ClientContextClientChange>>,
-    onTcAddContext: "tc-add-context" as EventName<CustomEvent<ClientContextAdd>>,
-    onTcCreateClient: "tc-create-client" as EventName<CustomEvent<ClientContextCreate>>,
-    onTcTabChange: "tc-tab-change" as EventName<CustomEvent<ClientContextTabChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawClientContext>;
 type Owned = "client" | "clients" | "tab" | "onTcClientChange" | "onTcAddContext" | "onTcCreateClient" | "onTcTabChange" | "children";
 export type ClientContextProps = Omit<RawProps, Owned> & {

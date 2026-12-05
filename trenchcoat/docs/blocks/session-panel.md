@@ -189,6 +189,10 @@ export class SessionPanelExample {
 | `tc-sections-change` | – | Yes | A section folded open or shut ({ sections, section, expanded }: SessionPanelSectionsChange); cancelable – prevented, `sections` stays as it was |
 | `tc-section-open` | – | No | A row that opens details elsewhere was pressed ({ section }: SessionPanelSectionOpen) |
 | `tc-subagent-change` | – | Yes | A subagent was chosen ({ subagent, agent }: SessionPanelSubagentChange); cancelable – prevented, `subagent` stays as it was |
+| `tc-selected-change` | – | No | The icon rail's selection changed, bubbled from tc-icon-rail ({ selected, item }: IconRailSelectedChange) |
+| `tc-toggles-change` | – | No | An environment toggle changed, bubbled from tc-environment-list (detail: EnvironmentTogglesChange) |
+| `tc-action` | – | No | An action in the icon rail, the change list or the environment list, bubbled from them (detail: IconRailAction \| ChangeAction \| EnvironmentAction) |
+| `tc-open` | – | No | A change was opened, bubbled from tc-change-list (detail: ChangeOpen) |
 
 #### Design tokens it reads (5)
 
@@ -231,12 +235,16 @@ export class SessionPanelExample {
 | `tc-sections-change` | Yes | `el.addEventListener("tc-sections-change", (e) => …)` | `ref.current.addEventListener("tc-sections-change", …)` | `@tc-sections-change="…"` | `(tc-sections-change)="…($event)"` | `el.addEventListener("tc-sections-change", …)` |
 | `tc-section-open` | No | `el.addEventListener("tc-section-open", (e) => …)` | `onTcSectionOpen={…}` | `@tc-section-open="…"` | `(tc-section-open)="…($event)"` | `el.addEventListener("tc-section-open", …)` |
 | `tc-subagent-change` | Yes | `el.addEventListener("tc-subagent-change", (e) => …)` | `ref.current.addEventListener("tc-subagent-change", …)` | `@tc-subagent-change="…"` | `(tc-subagent-change)="…($event)"` | `el.addEventListener("tc-subagent-change", …)` |
+| `tc-selected-change` | No | `el.addEventListener("tc-selected-change", (e) => …)` | `ref.current.addEventListener("tc-selected-change", …)` | `@tc-selected-change="…"` | `(tc-selected-change)="…($event)"` | `el.addEventListener("tc-selected-change", …)` |
+| `tc-toggles-change` | No | `el.addEventListener("tc-toggles-change", (e) => …)` | `ref.current.addEventListener("tc-toggles-change", …)` | `@tc-toggles-change="…"` | `(tc-toggles-change)="…($event)"` | `el.addEventListener("tc-toggles-change", …)` |
+| `tc-action` | No | `el.addEventListener("tc-action", (e) => …)` | `onTcAction={…}` | `@tc-action="…"` | `(tc-action)="…($event)"` | `el.addEventListener("tc-action", …)` |
+| `tc-open` | No | `el.addEventListener("tc-open", (e) => …)` | `onTcOpen={…}` | `@tc-open="…"` | `(tc-open)="…($event)"` | `el.addEventListener("tc-open", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `subagent` and `sections` itself unless a listener calls `preventDefault()` on `tc-subagent-change` or `tc-sections-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `tool`, `toggles`, `subagent` and `sections` itself unless a listener calls `preventDefault()` on `tc-selected-change`, `tc-toggles-change`, `tc-subagent-change` or `tc-sections-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -247,9 +255,9 @@ The element changes `subagent` and `sections` itself unless a listener calls `pr
   import "@adamstavely/trenchcoat/session-panel";
 
   const el = document.querySelector("#session-panel");
-  el.addEventListener("tc-subagent-change", (e) => {
-    e.preventDefault(); // the element keeps its subagent…
-    if (allowed(e.detail.subagent)) el.subagent = e.detail.subagent; // …until the app sets it
+  el.addEventListener("tc-selected-change", (e) => {
+    e.preventDefault(); // the element keeps its tool…
+    if (allowed(e.detail.selected)) el.tool = e.detail.selected; // …until the app sets it
   });
   const allowed = (next) => true; // your rule
 </script>
@@ -267,17 +275,17 @@ import { shallowRef } from "vue";
 import "@adamstavely/trenchcoat/session-panel";
 import type { TcSessionPanel } from "@adamstavely/trenchcoat/session-panel";
 
-const props = defineProps<{ initial: TcSessionPanel["subagent"] }>();
-const subagent = shallowRef(props.initial);
+const props = defineProps<{ initial: TcSessionPanel["tool"] }>();
+const tool = shallowRef(props.initial);
 // Controlled: the element proposes, the app decides
-const onSubagentChange = (e: CustomEvent<{ subagent: TcSessionPanel["subagent"] }>) => {
+const onSelectedChange = (e: CustomEvent<{ selected: TcSessionPanel["tool"] }>) => {
   e.preventDefault();
-  subagent.value = e.detail.subagent;
+  tool.value = e.detail.selected;
 };
 </script>
 
 <template>
-  <tc-session-panel :subagent="subagent" @tc-subagent-change="onSubagentChange"></tc-session-panel>
+  <tc-session-panel :tool="tool" @tc-selected-change="onSelectedChange"></tc-session-panel>
 </template>
 ```
 
@@ -291,15 +299,15 @@ import type { TcSessionPanel } from "@adamstavely/trenchcoat/session-panel";
 @Component({
   selector: "app-controlled-session-panel",
   imports: [SessionPanel],
-  template: `<tc-session-panel [subagent]="subagent()" (tc-subagent-change)="onSubagentChange($event)"></tc-session-panel>`,
+  template: `<tc-session-panel [tool]="tool()" (tc-selected-change)="onSelectedChange($event)"></tc-session-panel>`,
 })
 export class ControlledSessionPanel {
-  readonly initial = input.required<TcSessionPanel["subagent"]>();
-  readonly subagent = linkedSignal(() => this.initial());
+  readonly initial = input.required<TcSessionPanel["tool"]>();
+  readonly tool = linkedSignal(() => this.initial());
   // Controlled: the element proposes, the app decides
-  onSubagentChange(e: CustomEvent<{ subagent: TcSessionPanel["subagent"] }>) {
+  onSelectedChange(e: CustomEvent<{ selected: TcSessionPanel["tool"] }>) {
     e.preventDefault();
-    this.subagent.set(e.detail.subagent);
+    this.tool.set(e.detail.selected);
   }
 }
 ```
@@ -311,22 +319,22 @@ export class ControlledSessionPanel {
   import "@adamstavely/trenchcoat/session-panel";
   import type { TcSessionPanel } from "@adamstavely/trenchcoat/session-panel";
 
-  let { initial }: { initial: TcSessionPanel["subagent"] } = $props();
+  let { initial }: { initial: TcSessionPanel["tool"] } = $props();
   // A derived the handler can overwrite: it follows initial, and holds the app's value between changes
-  let subagent = $derived(initial);
+  let tool = $derived(initial);
   let el: TcSessionPanel;
   // Controlled: the element proposes, the app decides
   $effect(() => {
     const on = (e: Event) => {
       e.preventDefault();
-      subagent = (e as CustomEvent<{ subagent: TcSessionPanel["subagent"] }>).detail.subagent;
+      tool = (e as CustomEvent<{ selected: TcSessionPanel["tool"] }>).detail.selected;
     };
-    el.addEventListener("tc-subagent-change", on);
-    return () => el.removeEventListener("tc-subagent-change", on);
+    el.addEventListener("tc-selected-change", on);
+    return () => el.removeEventListener("tc-selected-change", on);
   });
 </script>
 
-<tc-session-panel bind:this={el} {subagent}></tc-session-panel>
+<tc-session-panel bind:this={el} {tool}></tc-session-panel>
 ```
 
 ### Slots and children

@@ -1,20 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcSandboxLog, type SandboxLogCopy, type SandboxLogOpenChange, type SandboxLogQueryChange } from "../sandbox-log";
 import { h, useControlled } from "./internal";
+import { RawSandboxLog } from "./raw/sandbox-log";
 
 export type { SandboxLogStatus, SandboxLogStep, SandboxLogLine } from "../sandbox-log";
-
-const RawSandboxLog = createComponent({
-  tagName: "tc-sandbox-log",
-  elementClass: TcSandboxLog,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<SandboxLogOpenChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<SandboxLogQueryChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<SandboxLogCopy>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawSandboxLog>;
 export type SandboxLogProps = Omit<RawProps, "open" | "query" | "heading" | "onTcOpenChange" | "onTcQueryChange" | "onTcCopy" | "steps" | "onCopy"> & {

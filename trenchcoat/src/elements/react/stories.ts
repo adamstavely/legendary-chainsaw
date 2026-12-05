@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcStories,
   type StoryActionEvent,
   type StoryEntry,
   type StoryLinkUpdate,
@@ -13,6 +11,7 @@ import {
   type StoryUpdate,
 } from "../stories";
 import { h, useControlled } from "./internal";
+import { RawStories } from "./raw/stories";
 
 export type {
   StoryEntry,
@@ -31,18 +30,6 @@ export type {
   StoryUpdate,
 } from "../stories";
 
-const RawStories = createComponent({
-  tagName: "tc-stories",
-  elementClass: TcStories,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<StoryOpenChangeEvent>>,
-    onTcSeenChange: "tc-seen-change" as EventName<CustomEvent<StorySeenChangeEvent>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<StoryActionEvent>>,
-    onTcReply: "tc-reply" as EventName<CustomEvent<StoryReplyEvent>>,
-    onTcAdd: "tc-add" as EventName<CustomEvent<undefined>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawStories>;
 type Owned = "seen" | "open" | "addable" | "replyable" | "onTcOpenChange" | "onTcSeenChange" | "onTcAction" | "onTcReply" | "onTcAdd" | "children";
 export type StoriesProps = Omit<RawProps, Owned> & {

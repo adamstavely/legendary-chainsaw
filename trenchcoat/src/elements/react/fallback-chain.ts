@@ -1,17 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFallbackChain, type FallbackAttempt, type FallbackSelectedChange } from "../fallback-chain";
+import { type FallbackAttempt, type FallbackSelectedChange } from "../fallback-chain";
 import { h, useControlled } from "./internal";
+import { RawFallbackChain } from "./raw/fallback-chain";
 
 export type { FallbackAttempt, FallbackChainLabels, FallbackSelectedChange, FallbackState } from "../fallback-chain";
 export { defaultFallbackChainLabels } from "../fallback-chain";
 
-const RawFallbackChain = createComponent({
-  tagName: "tc-fallback-chain",
-  elementClass: TcFallbackChain,
-  react: React,
-  events: { onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<FallbackSelectedChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawFallbackChain>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type FallbackChainProps = Omit<RawProps, Owned> & {

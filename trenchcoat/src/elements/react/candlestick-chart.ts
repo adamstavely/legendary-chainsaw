@@ -1,26 +1,15 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCandlestickChart, type CandlestickBrushChange } from "../candlestick-chart";
+import { type CandlestickBrushChange } from "../candlestick-chart";
 import type { XRange } from "../internal/chart/brush";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
+import { RawCandlestickChart } from "./raw/candlestick-chart";
 
 export type { CandlestickBrushChange, CandlestickLabels } from "../candlestick-chart";
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 
-const RawCandlestickChart = createComponent({
-  tagName: "tc-candlestick-chart",
-  elementClass: TcCandlestickChart,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-    onTcBrush: "tc-brush" as EventName<CustomEvent<CandlestickBrushChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCandlestickChart>;
 type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcBrush" | "children";
 export type CandlestickChartProps = Omit<RawProps, Owned> & {

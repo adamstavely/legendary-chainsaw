@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcContextMap,
   type ContextAgent as ElementAgent,
   type ContextAgentChange,
   type ContextBlock as ElementBlock,
@@ -10,6 +8,7 @@ import {
   type ContextViewChange,
 } from "../context-map";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawContextMap } from "./raw/context-map";
 
 export type { ContextFate, ContextKind } from "../context-map";
 
@@ -18,16 +17,6 @@ export type ContextBlock = Omit<ElementBlock, "icon" | "items"> & { icon?: React
 export type ContextAgent = Omit<ElementAgent, "icon"> & { icon?: React.ReactNode };
 export type ContextCompaction = Omit<ElementCompaction, "before"> & { before: ContextBlock[] };
 
-const RawContextMap = createComponent({
-  tagName: "tc-context-map",
-  elementClass: TcContextMap,
-  react: React,
-  events: {
-    onTcAgentChange: "tc-agent-change" as EventName<CustomEvent<ContextAgentChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ContextViewChange>>,
-    onTcSelect: "tc-select" as EventName<CustomEvent<ElementBlock | null>>,
-  },
-});
 type RawContextMapProps = React.ComponentProps<typeof RawContextMap>;
 export type ContextMapProps = Omit<
   RawContextMapProps,

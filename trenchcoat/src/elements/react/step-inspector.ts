@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcStepInspector, type InspectorStep, type StepChange, type StepTest } from "../step-inspector";
+import { type InspectorStep, type StepChange, type StepTest } from "../step-inspector";
 import { h, useControlled } from "./internal";
+import { RawStepInspector } from "./raw/step-inspector";
 
 export type { InspectorStep, StepChange, StepInput, StepInputSource, StepRun, UpstreamOutput, UpstreamStep } from "../step-inspector";
 export { resolveRef, stepInputMissing } from "../step-inspector";
 
-const RawStepInspector = createComponent({
-  tagName: "tc-step-inspector",
-  elementClass: TcStepInspector,
-  react: React,
-  events: {
-    onTcStepChange: "tc-step-change" as EventName<CustomEvent<StepChange>>,
-    onTcTest: "tc-test" as EventName<CustomEvent<StepTest>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawStepInspector>;
 type Owned = "heading" | "step" | "onTcStepChange" | "onTcTest" | "children";
 export type StepInspectorProps = Omit<RawProps, Owned> & {

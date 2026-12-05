@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDataHandlingPolicy, type DataHandlingPolicyValue, type DataPolicyChange, type DataPolicyDeletionEvent, type DataPolicyField, type DataPolicyOption } from "../data-handling-policy";
+import { type DataHandlingPolicyValue, type DataPolicyChange, type DataPolicyDeletionEvent, type DataPolicyField, type DataPolicyOption } from "../data-handling-policy";
 import { h, useControlled } from "./internal";
+import { RawDataHandlingPolicy } from "./raw/data-handling-policy";
 
 export type {
   DataHandlingPolicyValue,
@@ -15,15 +15,6 @@ export type {
 } from "../data-handling-policy";
 export { DATA_POLICY_CATEGORIES, DATA_POLICY_DELETION_SCOPES, DATA_POLICY_LOGGING, DATA_POLICY_MEMORY, DATA_POLICY_RETENTION } from "../data-handling-policy";
 
-const RawDataHandlingPolicy = createComponent({
-  tagName: "tc-data-handling-policy",
-  elementClass: TcDataHandlingPolicy,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<DataPolicyChange>>,
-    onTcDeletionRequest: "tc-deletion-request" as EventName<CustomEvent<DataPolicyDeletionEvent>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawDataHandlingPolicy>;
 type Owned = "value" | "defaultValue" | "heading" | "onTcValueChange" | "onTcDeletionRequest" | "onChange" | "children";
 export type DataHandlingPolicyProps = Omit<RawProps, Owned> & {

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcBillingSchedule,
   type BillingCatalogItem,
   type BillingDuration,
   type BillingRepeat,
@@ -10,6 +8,7 @@ import {
   type BillingTiming,
 } from "../billing-schedule";
 import { h, useControlled } from "./internal";
+import { RawBillingSchedule } from "./raw/billing-schedule";
 
 /* The React module's names */
 export type Repeat = BillingRepeat;
@@ -21,18 +20,6 @@ export type Duration = BillingDuration;
 
 const defaultSeedLines: ScheduleLine[] = [{ id: "seed-1", kind: "product", name: "Set-up fee", repeat: "once", price: 4999, timing: "advance" }];
 
-const RawBillingSchedule = createComponent({
-  tagName: "tc-billing-schedule",
-  elementClass: TcBillingSchedule,
-  react: React,
-  events: {
-    onTcPhaseChange: "tc-phase-change" as EventName<CustomEvent<{ phase: string }>>,
-    onTcStartChange: "tc-start-change" as EventName<CustomEvent<{ start: string }>>,
-    onTcDurationChange: "tc-duration-change" as EventName<CustomEvent<{ duration: Duration }>>,
-    onTcLinesChange: "tc-lines-change" as EventName<CustomEvent<{ lines: ScheduleLine[] }>>,
-    onTcScheduleChange: "tc-schedule-change" as EventName<CustomEvent<Schedule>>,
-  },
-});
 type RawBillingScheduleProps = React.ComponentProps<typeof RawBillingSchedule>;
 type OwnProps = {
   /** The heading */

@@ -353,6 +353,8 @@ export class ChatComposerExample {
 | `tc-trial-action` | – | No | The trial-ended notice's action was pressed (`ChatLimitAction`: `{ limit }`) |
 | `tc-active-tools-change` | – | Yes | A tool was switched on or off in the Tools menu or by its chip (`ChatActiveToolsChange`: `{ activeTools, tool, active }`); cancelable – prevent it to control `activeTools` |
 | `tc-temporary-change` | – | Yes | The temporary-chat toggle was pressed (`ChatTemporaryChange`: `{ temporary }`); cancelable – prevent it to control `temporary` |
+| `tc-items-change` | – | No | The context tray's items are about to change, bubbled from tc-context-tray (detail: ContextTrayItemsChange) |
+| `tc-pick` | – | No | Something was picked in the @-mention picker, bubbled from tc-mention-picker (detail: MentionPickerPick) |
 
 #### Component tokens
 
@@ -426,11 +428,11 @@ export class ChatComposerExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-value-change` | Yes | `el.addEventListener("tc-value-change", (e) => …)` | `onValueChange={…}` | `@tc-value-change="…"` | `(tc-value-change)="…($event)"` | `el.addEventListener("tc-value-change", …)` |
 | `tc-model-change` | Yes | `el.addEventListener("tc-model-change", (e) => …)` | `onModelChange={…}` | `@tc-model-change="…"` | `(tc-model-change)="…($event)"` | `el.addEventListener("tc-model-change", …)` |
-| `tc-send` | No | `el.addEventListener("tc-send", (e) => …)` | `ref.current.addEventListener("tc-send", …)` | `@tc-send="…"` | `(tc-send)="…($event)"` | `el.addEventListener("tc-send", …)` |
+| `tc-send` | No | `el.addEventListener("tc-send", (e) => …)` | `onTcSend={…}` | `@tc-send="…"` | `(tc-send)="…($event)"` | `el.addEventListener("tc-send", …)` |
 | `tc-skill-change` | Yes | `el.addEventListener("tc-skill-change", (e) => …)` | `ref.current.addEventListener("tc-skill-change", …)` | `@tc-skill-change="…"` | `(tc-skill-change)="…($event)"` | `el.addEventListener("tc-skill-change", …)` |
 | `tc-attach` | No | `el.addEventListener("tc-attach", (e) => …)` | `onAttach={…}` | `@tc-attach="…"` | `(tc-attach)="…($event)"` | `el.addEventListener("tc-attach", …)` |
-| `tc-connect-apps` | No | `el.addEventListener("tc-connect-apps", (e) => …)` | `ref.current.addEventListener("tc-connect-apps", …)` | `@tc-connect-apps="…"` | `(tc-connect-apps)="…($event)"` | `el.addEventListener("tc-connect-apps", …)` |
-| `tc-request-approval` | No | `el.addEventListener("tc-request-approval", (e) => …)` | `ref.current.addEventListener("tc-request-approval", …)` | `@tc-request-approval="…"` | `(tc-request-approval)="…($event)"` | `el.addEventListener("tc-request-approval", …)` |
+| `tc-connect-apps` | No | `el.addEventListener("tc-connect-apps", (e) => …)` | `onTcConnectApps={…}` | `@tc-connect-apps="…"` | `(tc-connect-apps)="…($event)"` | `el.addEventListener("tc-connect-apps", …)` |
+| `tc-request-approval` | No | `el.addEventListener("tc-request-approval", (e) => …)` | `onTcRequestApproval={…}` | `@tc-request-approval="…"` | `(tc-request-approval)="…($event)"` | `el.addEventListener("tc-request-approval", …)` |
 | `tc-select-project` | No | `el.addEventListener("tc-select-project", (e) => …)` | `onSelectProject={…}` | `@tc-select-project="…"` | `(tc-select-project)="…($event)"` | `el.addEventListener("tc-select-project", …)` |
 | `tc-settings-change` | Yes | `el.addEventListener("tc-settings-change", (e) => …)` | `ref.current.addEventListener("tc-settings-change", …)` | `@tc-settings-change="…"` | `(tc-settings-change)="…($event)"` | `el.addEventListener("tc-settings-change", …)` |
 | `tc-prompt-pick` | Yes | `el.addEventListener("tc-prompt-pick", (e) => …)` | `onPromptPick={…}` | `@tc-prompt-pick="…"` | `(tc-prompt-pick)="…($event)"` | `el.addEventListener("tc-prompt-pick", …)` |
@@ -439,6 +441,8 @@ export class ChatComposerExample {
 | `tc-trial-action` | No | `el.addEventListener("tc-trial-action", (e) => …)` | `onTrialAction={…}` | `@tc-trial-action="…"` | `(tc-trial-action)="…($event)"` | `el.addEventListener("tc-trial-action", …)` |
 | `tc-active-tools-change` | Yes | `el.addEventListener("tc-active-tools-change", (e) => …)` | `ref.current.addEventListener("tc-active-tools-change", …)` | `@tc-active-tools-change="…"` | `(tc-active-tools-change)="…($event)"` | `el.addEventListener("tc-active-tools-change", …)` |
 | `tc-temporary-change` | Yes | `el.addEventListener("tc-temporary-change", (e) => …)` | `ref.current.addEventListener("tc-temporary-change", …)` | `@tc-temporary-change="…"` | `(tc-temporary-change)="…($event)"` | `el.addEventListener("tc-temporary-change", …)` |
+| `tc-items-change` | No | `el.addEventListener("tc-items-change", (e) => …)` | `ref.current.addEventListener("tc-items-change", …)` | `@tc-items-change="…"` | `(tc-items-change)="…($event)"` | `el.addEventListener("tc-items-change", …)` |
+| `tc-pick` | No | `el.addEventListener("tc-pick", (e) => …)` | `onMentionPick={…}` | `@tc-pick="…"` | `(tc-pick)="…($event)"` | `el.addEventListener("tc-pick", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 

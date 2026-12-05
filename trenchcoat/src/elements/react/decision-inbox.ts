@@ -1,21 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDecisionInbox, type InboxDecision, type DecisionAnswer, type DecisionAnswersChange } from "../decision-inbox";
+import { type InboxDecision, type DecisionAnswer, type DecisionAnswersChange } from "../decision-inbox";
 import { h, useControlled } from "./internal";
+import { RawDecisionInbox } from "./raw/decision-inbox";
 
 export type { InboxDecision, DecisionAnswer } from "../decision-inbox";
 
 const NO_ANSWERS: Record<string, DecisionAnswer> = {};
 
-const RawDecisionInbox = createComponent({
-  tagName: "tc-decision-inbox",
-  elementClass: TcDecisionInbox,
-  react: React,
-  events: {
-    onTcAnswersChange: "tc-answers-change" as EventName<CustomEvent<DecisionAnswersChange>>,
-    onTcDecide: "tc-decide" as EventName<CustomEvent<{ decision: InboxDecision; answer: DecisionAnswer }>>,
-  },
-});
 type RawDecisionInboxProps = React.ComponentProps<typeof RawDecisionInbox>;
 export type DecisionInboxProps = Omit<RawDecisionInboxProps, "title" | "heading" | "answers" | "decide" | "onTcAnswersChange" | "onTcDecide"> & {
   /** The inbox's name, in the header (default "Decisions") */
