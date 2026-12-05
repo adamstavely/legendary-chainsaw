@@ -29,7 +29,7 @@ const anchors = (md) =>
 
 describe("export:docs-md", () => {
   test("writes the overview, each library's index, every piece and the foundations", () => {
-    assert.equal(pages.size, 1 + 5 + mod.PIECES.length + mod.FOUNDATION_PAGES.length);
+    assert.equal(pages.size, 1 + 4 + mod.PIECES.length + mod.FOUNDATION_PAGES.length);
     for (const p of mod.PIECES) assert.ok(pages.has(`${p.library}/${p.slug}.md`), p.id);
     assert.ok(mod.PIECES.length > 400);
   });

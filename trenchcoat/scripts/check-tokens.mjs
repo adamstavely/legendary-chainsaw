@@ -1,7 +1,7 @@
 // Token hygiene for the library files:
 //   · no legacy custom properties (--ui-…) and no bare ones outside the --tc- namespace, except short
 //     per-element values set from JS (--i, --x, --w …), which aren't design tokens
-//   · in the hand-written libraries (blocks, screens, illustrations, motion), every reference to a dictionary token
+//   · in the hand-written libraries (blocks, illustrations, motion), every reference to a dictionary token
 //     carries a fallback, and that fallback is exactly the dictionary's value for the file's look – so a lone copied
 //     file renders like it does with tokens.css. Components in src/components rely on tokens.css and have none.
 //   node scripts/check-tokens.mjs [file…]
@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { fallbacks } from "./tokens.mjs";
 
 // src/elements: the Lit ports – their CSS sits in the same /* css */ template strings
-const LIBRARIES = ["src/components", "src/elements", "blocks", "screens", "illustrations", "motion"];
+const LIBRARIES = ["src/components", "src/elements", "blocks", "illustrations", "motion"];
 const FB = fallbacks();
 const FIX = process.argv.includes("--fix");
 const named = process.argv.slice(2).filter((a) => !a.startsWith("--"));
@@ -58,8 +58,8 @@ for (const file of files) {
     writeFileSync(file, source);
   }
   for (const m of source.matchAll(/--ui-[\w-]+/g)) problems.push(`${file}:${lineOf(source, m.index)} legacy token ${m[0]}`);
-  // Deprecated half-step sizes (decision B) – only blocks and screens may still use them, until they move
-  if (!/^(blocks|screens)\//.test(file))
+  // Deprecated half-step sizes (decision B) – only blocks may still use them, until they move
+  if (!/^blocks\//.test(file))
     for (const m of source.matchAll(/--tc-font-size-(?:xs|sm|md)-plus\b/g))
       problems.push(`${file}:${lineOf(source, m.index)} deprecated ${m[0]} – use ${m[0].replace("-plus", "")}`);
   // Components in src/ read tokens.css (the package requires it), so their references carry no fallbacks to check

@@ -8,11 +8,10 @@ import { fileURLToPath } from "node:url";
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
-// The five libraries. Components have one source in src/components (both looks, `look` picks one)
+// The four libraries. Components have one source in src/components (both looks, `look` picks one)
 export const LIBS = {
   "@components": here("src/components"),
   "@blocks": here("blocks"),
-  "@screens": here("screens"),
   "@illustrations": here("illustrations"),
   "@motion": here("motion"),
 };

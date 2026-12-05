@@ -6,7 +6,7 @@
  *   · a ref receives the root element (or the documented handle)
  *   · look renders data-look on the root, defaulting to the file's look
  *   · controlled state follows its value prop after mount, and changes are reported, not applied
- * Single-look libraries (blocks, screens, illustrations, motion) declare specs in tests/contract/<lib>/<slug>.contract.tsx
+ * Single-look libraries (blocks, illustrations, motion) declare specs in tests/contract/<lib>/<slug>.contract.tsx
  * and get the same checks without the look ones.
  */
 import { createRef, type ComponentType } from "react";
@@ -35,8 +35,8 @@ export type ContractSpec = {
 };
 
 const specs = import.meta.glob<{ spec: ContractSpec }>("./contract/*.contract.tsx", { eager: true });
-const libSpecs = import.meta.glob<{ spec: ContractSpec }>("./contract/{blocks,screens,illustrations,motion}/*.contract.tsx", { eager: true });
-const modules = import.meta.glob<Record<string, unknown>>("../{src/components,blocks,screens,illustrations,motion}/*.tsx");
+const libSpecs = import.meta.glob<{ spec: ContractSpec }>("./contract/{blocks,illustrations,motion}/*.contract.tsx", { eager: true });
+const modules = import.meta.glob<Record<string, unknown>>("../{src/components,blocks,illustrations,motion}/*.tsx");
 
 const cases = Object.entries(specs).map(([path, mod]) => ({ slug: path.match(/contract\/(.+)\.contract\.tsx$/)![1], spec: mod.spec }));
 const libCases = Object.entries(libSpecs).map(([path, mod]) => ({ slug: path.match(/contract\/(.+)\.contract\.tsx$/)![1], spec: mod.spec }));
@@ -49,7 +49,7 @@ describe("contract", () => {
   });
 
   test("every block, screen, illustration and motion file declares a contract", () => {
-    const files = Object.keys(import.meta.glob("../{blocks,screens,illustrations,motion}/*.tsx")).map((p) => p.match(/\.\.\/(.+)\.tsx$/)![1]);
+    const files = Object.keys(import.meta.glob("../{blocks,illustrations,motion}/*.tsx")).map((p) => p.match(/\.\.\/(.+)\.tsx$/)![1]);
     const declared = new Set(libCases.map((c) => c.slug));
     expect(files.filter((f) => !declared.has(f))).toEqual([]);
   });

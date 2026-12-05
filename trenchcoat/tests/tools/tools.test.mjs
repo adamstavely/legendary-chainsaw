@@ -139,24 +139,23 @@ describe("trenchcoat CLI", () => {
     assert.match(missing.stderr, /no entry/);
   });
 
-  test("add copies a screen with what it needs, and refuses to overwrite", () => {
-    const first = run("add", "case-file", "--dir", "ui");
+  test("add copies a block with what it needs, and refuses to overwrite", () => {
+    const first = run("add", "metrics-dashboard", "--dir", "ui");
     assert.equal(first.status, 0, first.stderr);
-    assert.ok(existsSync(join(dir, "ui/case-file.tsx")));
-    assert.ok(existsSync(join(dir, "ui/app-shell.tsx")));
-    assert.match(first.stdout, /npm install lucide-react\n/);
+    assert.ok(existsSync(join(dir, "ui/metrics-dashboard.tsx")));
+    assert.match(first.stdout, /import "@adamstavely\/trenchcoat\/tokens.css"/);
     assert.match(first.stdout, /alias/);
-    writeFileSync(join(dir, "ui/case-file.tsx"), "mine");
-    const again = run("add", "case-file", "--dir", "ui");
+    writeFileSync(join(dir, "ui/metrics-dashboard.tsx"), "mine");
+    const again = run("add", "metrics-dashboard", "--dir", "ui");
     assert.equal(again.status, 1);
     assert.match(again.stderr, /nothing copied/);
-    assert.equal(readFileSync(join(dir, "ui/case-file.tsx"), "utf8"), "mine");
-    assert.equal(run("add", "case-file", "--dir", "ui", "--overwrite").status, 0);
-    assert.notEqual(readFileSync(join(dir, "ui/case-file.tsx"), "utf8"), "mine");
+    assert.equal(readFileSync(join(dir, "ui/metrics-dashboard.tsx"), "utf8"), "mine");
+    assert.equal(run("add", "metrics-dashboard", "--dir", "ui", "--overwrite").status, 0);
+    assert.notEqual(readFileSync(join(dir, "ui/metrics-dashboard.tsx"), "utf8"), "mine");
   });
 
   test("add stays inside the project, and dry run writes nothing", () => {
-    const out = run("add", "case-file", "--dir", "../escape");
+    const out = run("add", "metrics-dashboard", "--dir", "../escape");
     assert.equal(out.status, 1);
     assert.match(out.stderr, /inside this project/);
     const dry = run("add", "file-details", "--dir", "dry", "--dry-run");

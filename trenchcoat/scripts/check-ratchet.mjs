@@ -7,8 +7,9 @@ import { join } from "node:path";
 import { TOKEN_RULES } from "./css-literals.mjs";
 
 // src/elements: the Lit ports – their CSS sits in the same /* css */ template strings
-const LIBRARIES = ["src/components", "src/elements", "blocks", "screens", "illustrations", "motion"];
+const LIBRARIES = ["src/components", "src/elements", "blocks", "illustrations", "motion"];
 const BASELINE = "scripts/ratchet-baseline.json";
+const ELEMENT_BUDGET_KB = 30;
 
 const PATTERNS = {
   // A suppression must say why: `// eslint-disable-line react-hooks/exhaustive-deps -- runs once per id`
@@ -21,6 +22,11 @@ const PATTERNS = {
   "dangerouslySetInnerHTML": /dangerouslySetInnerHTML/g,
   // Token guard rails – see css-literals.mjs for exactly what each one counts
   ...TOKEN_RULES,
+  // Size budget (audit/shared-internals-adr.md): an element module should stay under 30 KB, with what it shares in
+  // src/elements/internal/. Counts the KB over that, so a new element over budget fails and one already over can shrink
+  // but not grow
+  "KB over the 30 KB element budget": (source, file) =>
+    file.startsWith("src/elements/") ? Math.max(0, Math.ceil(Buffer.byteLength(source) / 1024) - ELEMENT_BUDGET_KB) : 0,
 };
 
 const counts = {};
@@ -29,7 +35,7 @@ for (const lib of LIBRARIES) {
     const file = join(lib, name);
     const source = readFileSync(file, "utf8");
     for (const [label, re] of Object.entries(PATTERNS)) {
-      const n = typeof re === "function" ? re(source) : (source.match(re)?.length ?? 0);
+      const n = typeof re === "function" ? re(source, file) : (source.match(re)?.length ?? 0);
       if (n) (counts[file] ??= {})[label] = n;
     }
   }
