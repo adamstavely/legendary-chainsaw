@@ -8,6 +8,7 @@ import { TcApprovalCard, renderApprovalArgs, renderApprovalDiff, type ApprovalAr
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
+import { decisionKey } from "./internal/decision-bar";
 import { adoptStyles } from "./internal/styles";
 
 /*
@@ -529,16 +530,7 @@ export class TcApprovalGates extends TcElement {
               .value=${live(this.noteText)}
               ?disabled=${!!busy}
               @input=${(e: Event) => (this.noteText = (e.target as HTMLTextAreaElement).value)}
-              @keydown=${(e: KeyboardEvent) => {
-                if (e.isComposing) return;
-                if (e.key === "Escape") {
-                  e.preventDefault();
-                  this.closeNote();
-                } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                  e.preventDefault();
-                  void this.decide(gate, "changes-requested");
-                }
-              }}
+              @keydown=${(e: KeyboardEvent) => decisionKey(e, { confirm: () => void this.decide(gate, "changes-requested"), cancel: () => this.closeNote() })}
             ></textarea>
             <div class="ui-apg__note-actions">
               <button type="button" class="ui-apg__btn ui-apg__btn--ghost" aria-disabled=${ifDefined(busy ? "true" : undefined)} @click=${() => !this.busy && this.closeNote()}>${w.cancel}</button>
@@ -574,16 +566,7 @@ export class TcApprovalGates extends TcElement {
   private renderEditor(gate: ApprovalGate, id: string) {
     const w = this.words;
     const busy = !!this.busy;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.isComposing) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        this.closeEdit();
-      } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        this.approveEdited(gate);
-      }
-    };
+    const onKey = (e: KeyboardEvent) => decisionKey(e, { confirm: () => this.approveEdited(gate), cancel: () => this.closeEdit() });
     const set = (k: string, v: string) => {
       this.editDraft = { ...this.editDraft, [k]: v };
       if (this.editErrors[k]) {

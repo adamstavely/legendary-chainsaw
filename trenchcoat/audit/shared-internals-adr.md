@@ -55,9 +55,19 @@ An existing one can shrink but not grow; a shrink is locked in with `--update`.
 | Module | Covers | Used by |
 |---|---|---|
 | `summary-shell.ts` | Summary lifecycle: idle and error blocks, skeleton, streaming caret, Copy, Regenerate | `ai-summary`, `file-summary` |
-| `decision-bar.ts` | ⌘ / Ctrl + Enter to confirm and Escape to cancel (`decisionKey`), the ⌘↵ / Ctrl ↵ hint, the platform's modifier, the optional reason field | `approval-card`, `decision-card` |
+| `decision-bar.ts` | ⌘ / Ctrl + Enter to confirm and Escape to cancel (`decisionKey`), the ⌘↵ / Ctrl ↵ hint, the platform's modifier, the optional reason field | `approval-card`, `decision-card`, `approval-gates` (`decisionKey`), `review-center` (`isConfirmKey`, `CONFIRM_KEYS`) |
 
 New modules are added to this table as they land.
+
+### Checked and left alone
+
+Elements whose decision code looked shared but isn't; converting them would change what users see:
+
+- `permission-request`: confirms on plain Enter; its justification is required and validated.
+- `access-request`, `approval-chain`: no confirm / cancel keys; their justification or note is required and validated.
+- `extraction-review`: saves a correction on plain Enter.
+- `redaction-review`, `agent-trail`: no confirm / cancel keys.
+- `agent-inbox`: Escape collapses a card without preventing the default, and there's nothing to confirm.
 
 ## Consequences
 
