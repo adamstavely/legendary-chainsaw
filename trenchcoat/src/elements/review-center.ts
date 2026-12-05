@@ -8,6 +8,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController } from "./internal/controllers";
+import { CONFIRM_KEYS, isConfirmKey } from "./internal/decision-bar";
 import { safeUrl } from "./internal/safe-url";
 
 /*
@@ -235,7 +236,7 @@ const editedText = (before: string, after: string) => {
 };
 
 /** aria-keyshortcuts for the keys shown on buttons that aren't a single letter */
-const KEYS: Record<string, string> = { Esc: "Escape", "⌘↵": "Meta+Enter Control+Enter" };
+const KEYS: Record<string, string> = { Esc: "Escape", "⌘↵": CONFIRM_KEYS };
 const FILTERS: { id: ReviewFilter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "high", label: "High risk" },
@@ -915,7 +916,7 @@ export class TcReviewCenter extends TcElement implements ReviewCenterHandle {
       e.preventDefault();
       fn();
     };
-    if (mode === "edit" && mod && e.key === "Enter") return run(() => this.save());
+    if (mode === "edit" && isConfirmKey(e)) return run(() => this.save());
     if (e.key === "Escape") {
       if (mode !== "view") return run(() => this.cancel());
       if (this.peekAt !== null) return run(() => (this.peekAt = null));
