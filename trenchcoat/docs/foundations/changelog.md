@@ -2,7 +2,7 @@
 
 # Changelog
 
-## Unreleased – Screens removed; shared internals and a size budget; a React prop for every event
+## Unreleased – Screens, Agent Recap and Agent Crew removed; shared internals and a size budget; a React prop for every event
 
 ### Screens removed; shared internals and a size budget
 
@@ -10,6 +10,31 @@
 - **[Flow Builder](../components/flow-builder.md) uses the step picker.** The + on every line now opens a [Step Picker](../components/step-picker.md) by it – searchable, grouped, with what was added recently first – in place of its own short menu, and the step kinds' labels and icons are shared with [Workflow Canvas](../components/workflow-canvas.md) and the step picker. `options` keeps its shape, with optional `group`, `keywords` and `tool`; a new `groups` property sets the picker's groups (an option without a known group goes under "Other steps"). Two visible changes: Output and Condition steps now read "Output" and "Condition" rather than "Message" and "If / else" (pass `kinds={{ output: { label: "Message" } }}` to keep the old words), and `defaultFlowKinds` is deprecated and empty, as Wait is now one of the shared `defaultWorkflowKinds`. The + is `aria-haspopup="dialog"` rather than `"menu"`, and the `.ui-flb__menu*` classes are gone. Both docs pages now say when to use which.
 - **`hide-icon` on every component with a header icon.** `hide-icon` (`hideIcon`) turns off the boxed icon in a component's card header – all 331 components that draw one, charts included – and the header closes up around the title. A header picture (an avatar) stays, and an element nested inside keeps its own icon unless it sets `hide-icon` too.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
+
+### Two agent elements removed
+
+**Breaking:** `tc-agent-recap` and `tc-agent-crew` are removed. Each repeated an element that stays.
+
+- **Agent Recap is removed** – use [Agent Inbox](../components/agent-inbox.md) with `view="recap"`, which shows what changed since `since` as a chart of the period and Needs you, Failed and Done, acted on in place (and Undo on undoable done tasks). The inbox draws its chart from the tasks, so there are no separate `events`; Clear done, `bin-minutes`, `still` and `labels` have no counterpart. `recapBins` is no longer exported; `RecapKind` comes from Mission Control.
+
+  | Agent Recap | Agent Inbox |
+  |---|---|
+  | `<tc-agent-recap .since=${t} .items=${items}>` | `<tc-agent-inbox view="recap" .since=${t} .tasks=${tasks}>` |
+  | item `status: "needs-you"` | task `status: "waiting"` |
+  | item `detail`, `at` | task `description`, `finishedAt` (`agent` is required) |
+  | `tc-item-action` with `approve` / `retry` | `onApprove` / `onRetry` – may return a promise |
+  | Open on an item with `href` | `openable` and `tc-open` |
+
+- **Agent Crew is removed** – use [Agent Tree](../components/agent-tree.md) for the crew, and [Agent Steering](../components/agent-steering.md) for the agent picked in it: with `selectable` each agent can be picked, and the steering card holds the note, Pause and Resume. The light along a connector on each handoff, the context bar and the project tabs have no counterpart.
+
+  | Agent Crew | Agent Tree + Agent Steering |
+  |---|---|
+  | `projects[n].lead` (a `CrewAgent` with `children`) | `root` (a `TreeAgent` with `children`) |
+  | agent `doing` / `task` | `task` |
+  | status `working` / `resting` / `paused` | `running` / `queued` / `stopped` |
+  | `opened`, `tc-opened-change` | `selectable`, `tc-select` – the page shows Agent Steering for the agent |
+  | `tc-steer` | Agent Steering's `onQueue` (or `onInterrupt` to apply it now) |
+  | `tc-pause` / `tc-resume` | Agent Steering's `pausable` / `resumable` and its `tc-pause` / `tc-resume` |
 
 ### React: a prop for every event
 

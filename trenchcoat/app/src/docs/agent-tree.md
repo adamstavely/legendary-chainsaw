@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: agent-graph, agent-lanes, trace-waterfall, fan-out-grid
+related: agent-graph, agent-lanes, agent-steering, trace-waterfall, fan-out-grid
 ---
 
 ## Overview
@@ -73,6 +73,8 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 - Set `started` and `ended` so the cards show how long each agent took; pass `now` to drive the clock yourself.
 - Return a promise from `resolver` (`onResolve` in React) so the buttons wait and a failure is shown.
 - Set `selectable` (`onSelect` in React) when a card can open the agent's log.
+- To steer one agent of the run, pair it with `agent-steering`: on `tc-select`, show an Agent Steering for that agent
+  beside or under the tree – its plan, a note box, and Pause and Resume (`pausable`, `resumable`).
 
 ## Don't
 

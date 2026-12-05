@@ -85,10 +85,10 @@
         "model": {
           "type": "string"
         },
-        "close": {
+        "cost": {
           "type": "string"
         },
-        "cost": {
+        "close": {
           "type": "string"
         },
         "tokens": {

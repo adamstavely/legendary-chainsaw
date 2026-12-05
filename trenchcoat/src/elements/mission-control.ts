@@ -19,7 +19,7 @@ import "./agent-tree";
  * bubble from here unchanged.
  */
 
-export type { MissionDecision, MissionEvent, MissionFilter, MissionFilterChange, MissionLabels } from "./internal/mission";
+export type { MissionDecision, MissionEvent, MissionFilter, MissionFilterChange, MissionLabels, RecapKind } from "./internal/mission";
 export type { TreeAgent } from "./agent-tree";
 export { defaultMissionLabels } from "./internal/mission";
 /** An agent of the tree – the Agent Tree's TreeAgent, with element avatars and tool marks */

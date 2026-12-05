@@ -1,7 +1,7 @@
 ---
 pattern: radio
 status: new
-related: agent-tree, decision-inbox, agent-recap, mission-timeline, agent-lanes
+related: agent-tree, decision-inbox, agent-inbox, mission-timeline, agent-lanes
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ them, and the events and decisions keep the ones whose `agentId` it kept. Narrow
 - When each agent was busy over time matters more than who started whom – use `mission-timeline`.
 - One run's tree on its own, without the period or the decisions – use `agent-tree`.
 - Only the decisions – use `decision-inbox`.
-- Only what happened while you were away – use `agent-recap`.
+- Only what happened while you were away – use `agent-inbox` with `view="recap"`.
 
 ## Anatomy
 
