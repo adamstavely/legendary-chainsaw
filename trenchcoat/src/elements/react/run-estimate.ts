@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRunEstimate, type RunEstimateResult, type RunEstimateCapChange, type RunEstimateSampleChange, type RunEstimateStart } from "../run-estimate";
+import { type RunEstimateResult, type RunEstimateCapChange, type RunEstimateSampleChange, type RunEstimateStart } from "../run-estimate";
 import { h, useControlled } from "./internal";
+import { RawRunEstimate } from "./raw/run-estimate";
 
 export type { RunEstimateResult, RunEstimateBudgetState, RunEstimateColumn, RunEstimateInput, RunEstimateModel, RunEstimateStart } from "../run-estimate";
 export { estimateRun, runTime } from "../run-estimate";
 
-const RawRunEstimate = createComponent({
-  tagName: "tc-run-estimate",
-  elementClass: TcRunEstimate,
-  react: React,
-  events: {
-    onTcSampleChange: "tc-sample-change" as EventName<CustomEvent<RunEstimateSampleChange>>,
-    onTcCapChange: "tc-cap-change" as EventName<CustomEvent<RunEstimateCapChange>>,
-    onTcStart: "tc-start" as EventName<CustomEvent<RunEstimateStart>>,
-  },
-});
 type RawRunEstimateProps = React.ComponentProps<typeof RawRunEstimate>;
 type Wrapped = "heading" | "sample" | "cap" | "onTcSampleChange" | "onTcCapChange" | "onTcStart" | "children";
 export type RunEstimateProps = Omit<RawRunEstimateProps, Wrapped> & {

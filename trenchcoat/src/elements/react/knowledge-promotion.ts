@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcKnowledgePromotion, type KnowledgeDispute, type KnowledgeFact, type KnowledgePromote, type KnowledgeStatus } from "../knowledge-promotion";
+import { type KnowledgeDispute, type KnowledgeFact, type KnowledgePromote, type KnowledgeStatus } from "../knowledge-promotion";
 import { h, useControlled } from "./internal";
+import { RawKnowledgePromotion } from "./raw/knowledge-promotion";
 
 export type { KnowledgeCondition, KnowledgeFact, KnowledgeStatus, KnowledgeVersion } from "../knowledge-promotion";
 
-const RawKnowledgePromotion = createComponent({
-  tagName: "tc-knowledge-promotion",
-  elementClass: TcKnowledgePromotion,
-  react: React,
-  events: {
-    onTcPromote: "tc-promote" as EventName<CustomEvent<KnowledgePromote>>,
-    onTcDispute: "tc-dispute" as EventName<CustomEvent<KnowledgeDispute>>,
-  },
-});
 type RawKnowledgePromotionProps = React.ComponentProps<typeof RawKnowledgePromotion>;
 type Wrapped = "heading" | "status" | "noDispute" | "onTcPromote" | "onTcDispute";
 export type KnowledgePromotionProps = Omit<RawKnowledgePromotionProps, Wrapped> & {

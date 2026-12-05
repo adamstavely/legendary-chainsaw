@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcPublishReadiness,
   type ReadinessBlocker,
   type ReadinessCheck,
   type ReadinessConfirmedChange,
@@ -9,20 +7,10 @@ import {
   type ReadinessOpenChange,
 } from "../publish-readiness";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawPublishReadiness } from "./raw/publish-readiness";
 
 export type { ReadinessBlocker, ReadinessCheck, ReadinessConfirmedChange, ReadinessOpenBlocker, ReadinessOpenChange, ReadinessState } from "../publish-readiness";
 
-const RawPublishReadiness = createComponent({
-  tagName: "tc-publish-readiness",
-  elementClass: TcPublishReadiness,
-  react: React,
-  events: {
-    onTcConfirmedChange: "tc-confirmed-change" as EventName<CustomEvent<ReadinessConfirmedChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<ReadinessOpenChange>>,
-    onTcOpenBlocker: "tc-open-blocker" as EventName<CustomEvent<ReadinessOpenBlocker>>,
-    onTcPublish: "tc-publish" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPublishReadiness>;
 type Owned =
   | "heading"

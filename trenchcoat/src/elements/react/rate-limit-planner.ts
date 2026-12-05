@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRateLimitPlanner, type PlannedRun, type RateLimitRunsChange } from "../rate-limit-planner";
+import { type PlannedRun, type RateLimitRunsChange } from "../rate-limit-planner";
 import { h, useControlled } from "./internal";
+import { RawRateLimitPlanner } from "./raw/rate-limit-planner";
 
 export type { PlannedRun, RateLimitRunsChange } from "../rate-limit-planner";
 export { rateLoad, spreadRuns } from "../rate-limit-planner";
 
-const RawRateLimitPlanner = createComponent({
-  tagName: "tc-rate-limit-planner",
-  elementClass: TcRateLimitPlanner,
-  react: React,
-  events: {
-    onTcRunsChange: "tc-runs-change" as EventName<CustomEvent<RateLimitRunsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRateLimitPlanner>;
 type Owned = "heading" | "runs" | "onTcRunsChange" | "children";
 export type RateLimitPlannerProps = Omit<RawProps, Owned> & {

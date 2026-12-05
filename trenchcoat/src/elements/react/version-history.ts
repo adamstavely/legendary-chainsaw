@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcVersionHistory,
   type VersionActivateDetail,
   type VersionCompareDetail,
   type VersionEntry,
@@ -9,6 +7,7 @@ import {
   type VersionSelectDetail,
 } from "../version-history";
 import { h, useControlled } from "./internal";
+import { RawVersionHistory } from "./raw/version-history";
 
 export type {
   VersionActivateDetail,
@@ -24,17 +23,6 @@ export type {
 
 const NONE: VersionEntry[] = [];
 
-const RawVersionHistory = createComponent({
-  tagName: "tc-version-history",
-  elementClass: TcVersionHistory,
-  react: React,
-  events: {
-    onTcSelectChange: "tc-select-change" as EventName<CustomEvent<VersionSelectDetail>>,
-    onTcCompare: "tc-compare" as EventName<CustomEvent<VersionCompareDetail>>,
-    onTcRestore: "tc-restore" as EventName<CustomEvent<VersionRestoreDetail>>,
-    onTcActivate: "tc-activate" as EventName<CustomEvent<VersionActivateDetail>>,
-  },
-});
 type RawVersionHistoryProps = React.ComponentProps<typeof RawVersionHistory>;
 export type VersionHistoryProps = Omit<
   RawVersionHistoryProps,

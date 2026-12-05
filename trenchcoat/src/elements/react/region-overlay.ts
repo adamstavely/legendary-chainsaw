@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcRegionOverlay,
   type OverlayRegion,
   type RegionKindsChange,
   type RegionSelectedChange,
@@ -9,21 +7,11 @@ import {
   type RegionThresholdChange,
 } from "../region-overlay";
 import { h, useControlled } from "./internal";
+import { RawRegionOverlay } from "./raw/region-overlay";
 
 export type { OverlayRegion, RegionBox, RegionConfidenceWords, RegionKind, RegionOverlayLabels, RegionOverlayLabelsInput } from "../region-overlay";
 export { defaultRegionOverlayLabels } from "../region-overlay";
 
-const RawRegionOverlay = createComponent({
-  tagName: "tc-region-overlay",
-  elementClass: TcRegionOverlay,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RegionSelectedChange>>,
-    onTcThresholdChange: "tc-threshold-change" as EventName<CustomEvent<RegionThresholdChange>>,
-    onTcKindsChange: "tc-kinds-change" as EventName<CustomEvent<RegionKindsChange>>,
-    onTcShowBoxesChange: "tc-show-boxes-change" as EventName<CustomEvent<RegionShowBoxesChange>>,
-  },
-});
 type RawRegionOverlayProps = React.ComponentProps<typeof RawRegionOverlay>;
 
 export type RegionOverlayOwnProps = {

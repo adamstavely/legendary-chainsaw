@@ -1,24 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcModelPicker, type ModelEffort, type PickerModel as ElementModel } from "../model-picker";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawModelPicker } from "./raw/model-picker";
 
 /** A glyph may be a React node, as before */
 export type PickerModel = Omit<ElementModel, "icon"> & { icon?: React.ReactNode };
 export type { ModelEffort } from "../model-picker";
 
-const RawModelPicker = createComponent({
-  tagName: "tc-model-picker",
-  elementClass: TcModelPicker,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<{ value: string }>>,
-    onTcThinkingChange: "tc-thinking-change" as EventName<CustomEvent<{ thinking: boolean }>>,
-    onTcWebSearchChange: "tc-web-search-change" as EventName<CustomEvent<{ webSearch: boolean }>>,
-    onTcEffortChange: "tc-effort-change" as EventName<CustomEvent<{ effort: ModelEffort }>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ open: boolean }>>,
-  },
-});
 type RawModelPickerProps = React.ComponentProps<typeof RawModelPicker>;
 type Own = "models" | "value" | "onChange" | "thinking" | "webSearch" | "effort" | "open" | "onTcValueChange" | "onTcThinkingChange" | "onTcWebSearchChange" | "onTcEffortChange" | "onTcOpenChange";
 export type ModelPickerProps = Omit<RawModelPickerProps, Own> & {

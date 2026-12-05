@@ -224,6 +224,7 @@ export class MissionControlExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-filter-change` | – | Yes | The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was |
+| `tc-select` | – | No | An agent was picked in the tree, bubbled from tc-agent-tree (detail: { agent: TreeAgent }) |
 
 #### Functions
 
@@ -262,6 +263,7 @@ export class MissionControlExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-filter-change` | Yes | `el.addEventListener("tc-filter-change", (e) => …)` | `onFilterChange={…}` | `@tc-filter-change="…"` | `(tc-filter-change)="…($event)"` | `el.addEventListener("tc-filter-change", …)` |
+| `tc-select` | No | `el.addEventListener("tc-select", (e) => …)` | `onSelectAgent={…}` | `@tc-select="…"` | `(tc-select)="…($event)"` | `el.addEventListener("tc-select", …)` |
 
 ### Controlled
 

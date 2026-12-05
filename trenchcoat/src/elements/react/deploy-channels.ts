@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDeployChannels, type DeployChannel, type DeployChannelActionDetail, type DeployChannelsChange } from "../deploy-channels";
+import { type DeployChannel, type DeployChannelActionDetail, type DeployChannelsChange } from "../deploy-channels";
 import { h, useControlled } from "./internal";
+import { RawDeployChannels } from "./raw/deploy-channels";
 
 export type {
   DeployChannel,
@@ -14,15 +14,6 @@ export type {
   DeployChannelsLabelsInput,
 } from "../deploy-channels";
 
-const RawDeployChannels = createComponent({
-  tagName: "tc-deploy-channels",
-  elementClass: TcDeployChannels,
-  react: React,
-  events: {
-    onTcChannelAction: "tc-channel-action" as EventName<CustomEvent<DeployChannelActionDetail>>,
-    onTcChannelsChange: "tc-channels-change" as EventName<CustomEvent<DeployChannelsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawDeployChannels>;
 type Owned = "heading" | "channels" | "onTcChannelAction" | "onTcChannelsChange" | "children";
 export type DeployChannelsProps = Omit<RawProps, Owned> & {

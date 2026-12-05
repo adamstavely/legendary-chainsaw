@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcContentShield, type ContentShieldReveal, type ContentShieldRevealedChange } from "../content-shield";
+import { type ContentShieldRevealedChange } from "../content-shield";
 import { h, useControlled } from "./internal";
+import { RawContentShield } from "./raw/content-shield";
 
 export type { ContentShieldLabels, ContentShieldReveal, ContentShieldRevealedChange } from "../content-shield";
 export { defaultContentShieldLabels } from "../content-shield";
 
-const RawContentShield = createComponent({
-  tagName: "tc-content-shield",
-  elementClass: TcContentShield,
-  react: React,
-  events: {
-    onTcRevealedChange: "tc-revealed-change" as EventName<CustomEvent<ContentShieldRevealedChange>>,
-    onTcReveal: "tc-reveal" as EventName<CustomEvent<ContentShieldReveal>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawContentShield>;
 type Owned = "revealed" | "onTcRevealedChange" | "children";
 export type ContentShieldProps = Omit<RawProps, Owned> & {

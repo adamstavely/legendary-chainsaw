@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTraceabilitySpine, type SpineAction, type SpineSelectedChange } from "../traceability-spine";
+import { type SpineAction, type SpineSelectedChange } from "../traceability-spine";
 import { h, useControlled } from "./internal";
+import { RawTraceabilitySpine } from "./raw/traceability-spine";
 
 export type { SpineNode, SpineStage, SpineTone } from "../traceability-spine";
 export { defaultSpineStages } from "../traceability-spine";
 
-const RawTraceabilitySpine = createComponent({
-  tagName: "tc-traceability-spine",
-  elementClass: TcTraceabilitySpine,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<SpineSelectedChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<SpineAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTraceabilitySpine>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "onTcAction" | "children";
 export type TraceabilitySpineProps = Omit<RawProps, Owned> & {

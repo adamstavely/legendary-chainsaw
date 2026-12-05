@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPriorityList, type PriorityFilter, type PriorityFilterChange, type PriorityItem, type PriorityOpen } from "../priority-list";
+import { type PriorityFilter, type PriorityFilterChange, type PriorityItem, type PriorityOpen } from "../priority-list";
 import { h, useControlled } from "./internal";
+import { RawPriorityList } from "./raw/priority-list";
 
 export type { PriorityFigureColumn, PriorityFilter, PriorityHealth, PriorityItem } from "../priority-list";
 export { defaultPriorityHealthLabels, defaultPriorityTiers } from "../priority-list";
 
-const RawPriorityList = createComponent({
-  tagName: "tc-priority-list",
-  elementClass: TcPriorityList,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<PriorityOpen>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<PriorityFilterChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPriorityList>;
 type Owned = "heading" | "filter" | "onTcOpen" | "onTcFilterChange" | "children";
 export type PriorityListProps = Omit<RawProps, Owned> & {

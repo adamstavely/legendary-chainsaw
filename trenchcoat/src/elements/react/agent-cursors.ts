@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentCursors, type AgentFollowingChange, type AgentTabChange, type CursorAgent as ElementAgent, type DocComment, type DocSuggestion } from "../agent-cursors";
+import { type AgentFollowingChange, type AgentTabChange, type CursorAgent as ElementAgent, type DocComment, type DocSuggestion } from "../agent-cursors";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAgentCursors } from "./raw/agent-cursors";
 
 export { acceptSuggestion } from "../agent-cursors";
 export type { AgentCursor, DocBlock, DocComment, DocSuggestion, DocTab } from "../agent-cursors";
@@ -9,19 +9,6 @@ export type { AgentCursor, DocBlock, DocComment, DocSuggestion, DocTab } from ".
 /** React nodes in place of elements: the avatar */
 export type CursorAgent = Omit<ElementAgent, "avatar"> & { avatar?: React.ReactNode };
 
-const RawAgentCursors = createComponent({
-  tagName: "tc-agent-cursors",
-  elementClass: TcAgentCursors,
-  react: React,
-  events: {
-    onTcFollowingChange: "tc-following-change" as EventName<CustomEvent<AgentFollowingChange>>,
-    onTcTabChange: "tc-tab-change" as EventName<CustomEvent<AgentTabChange>>,
-    onTcAccept: "tc-accept" as EventName<CustomEvent<DocSuggestion>>,
-    onTcReject: "tc-reject" as EventName<CustomEvent<DocSuggestion>>,
-    onTcAcceptAll: "tc-accept-all" as EventName<CustomEvent<null>>,
-    onTcResolve: "tc-resolve" as EventName<CustomEvent<DocComment>>,
-  },
-});
 type RawAgentCursorsProps = React.ComponentProps<typeof RawAgentCursors>;
 export type AgentCursorsProps = Omit<
   RawAgentCursorsProps,

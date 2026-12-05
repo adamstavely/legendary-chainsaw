@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcStatusTracker, type StatusTrackerSelectedChange, type StatusTrackerStep } from "../status-tracker";
+import { type StatusTrackerSelectedChange, type StatusTrackerStep } from "../status-tracker";
 import { h, useControlled } from "./internal";
+import { RawStatusTracker } from "./raw/status-tracker";
 
 export type { StatusTone, StatusTrackerItem, StatusTrackerStatus, StatusTrackerStep } from "../status-tracker";
 export { defaultTrackerStatuses } from "../status-tracker";
 
-const RawStatusTracker = createComponent({
-  tagName: "tc-status-tracker",
-  elementClass: TcStatusTracker,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<StatusTrackerSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawStatusTracker>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type StatusTrackerProps = Omit<RawProps, Owned> & {

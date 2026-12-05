@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBudgetAlerts, type BudgetAlert, type BudgetAlertsChange } from "../budget-alerts";
+import { type BudgetAlert, type BudgetAlertsChange } from "../budget-alerts";
 import { h, useControlled } from "./internal";
+import { RawBudgetAlerts } from "./raw/budget-alerts";
 
 export type { BudgetAlert, BudgetAlertChannel, BudgetAlertsChange } from "../budget-alerts";
 
-const RawBudgetAlerts = createComponent({
-  tagName: "tc-budget-alerts",
-  elementClass: TcBudgetAlerts,
-  react: React,
-  events: {
-    onTcAlertsChange: "tc-alerts-change" as EventName<CustomEvent<BudgetAlertsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawBudgetAlerts>;
 type Owned = "heading" | "alerts" | "onTcAlertsChange" | "children";
 export type BudgetAlertsProps = Omit<RawProps, Owned> & {

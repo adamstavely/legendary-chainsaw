@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBiometricStatus, type BiometricModality, type BiometricSelectedChange } from "../biometric-status";
+import { type BiometricModality, type BiometricSelectedChange } from "../biometric-status";
 import { h, useControlled } from "./internal";
+import { RawBiometricStatus } from "./raw/biometric-status";
 
 export type { BiometricKind, BiometricMatch, BiometricModality, BiometricState } from "../biometric-status";
 export { defaultBiometricStatusLabels } from "../biometric-status";
 
-const RawBiometricStatus = createComponent({
-  tagName: "tc-biometric-status",
-  elementClass: TcBiometricStatus,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<BiometricSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawBiometricStatus>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type BiometricStatusProps = Omit<RawProps, Owned> & {

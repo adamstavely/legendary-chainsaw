@@ -1,18 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcNumberField } from "../number-field";
 import { h, useControlled } from "./internal";
+import { RawNumberField as Raw } from "./raw/number-field";
 
-const Raw = createComponent({
-  tagName: "tc-number-field",
-  elementClass: TcNumberField,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<
-      CustomEvent<{ value: number | null }>
-    >,
-  },
-});
 export type NumberFieldProps = Omit<
   React.ComponentProps<typeof Raw>,
   "value" | "defaultValue" | "onChange" | "onTcValueChange"

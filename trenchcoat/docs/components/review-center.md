@@ -202,8 +202,8 @@ export class ReviewCenterExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-filter-change` | – | Yes | The filter changes; detail `{ filter }`. Cancelable: preventDefault() keeps the current one |
-| `tc-undo` | – | No | A decision was taken back; detail `{ item, result }` – put the item back if you dropped it |
-| `tc-skip` | – | No | An item was skipped; detail `{ item }` |
+| `tc-undo` | – | No | A decision was taken back; detail `{ item: ReviewItem; result: ReviewResult }` – put the item back if you dropped it |
+| `tc-skip` | – | No | An item was skipped; detail `{ item: ReviewItem }` |
 
 #### Methods
 

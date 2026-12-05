@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcExportDialog,
   type ExportDialogOpenChange,
   type ExportEmailMeChange,
   type ExportFormat,
@@ -12,6 +10,7 @@ import {
   type ExportSelectedColumnsChange,
 } from "../export-dialog";
 import { h, useControlled } from "./internal";
+import { RawExportDialog } from "./raw/export-dialog";
 
 export type {
   ExportColumn,
@@ -29,20 +28,6 @@ export type {
 } from "../export-dialog";
 export { defaultExportDialogLabels, exportFileSize } from "../export-dialog";
 
-const RawExportDialog = createComponent({
-  tagName: "tc-export-dialog",
-  elementClass: TcExportDialog,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<ExportDialogOpenChange>>,
-    onTcFormatChange: "tc-format-change" as EventName<CustomEvent<ExportFormatChange>>,
-    onTcRowsChange: "tc-rows-change" as EventName<CustomEvent<ExportRowsChange>>,
-    onTcSelectedColumnsChange: "tc-selected-columns-change" as EventName<CustomEvent<ExportSelectedColumnsChange>>,
-    onTcEmailMeChange: "tc-email-me-change" as EventName<CustomEvent<ExportEmailMeChange>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<ExportRequest>>,
-    onTcExportCancel: "tc-export-cancel" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawExportDialog>;
 type Owned =
   | "heading"

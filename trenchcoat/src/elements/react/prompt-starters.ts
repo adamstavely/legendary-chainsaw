@@ -1,13 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcPromptStarters,
   type PromptStarter as ElementStarter,
   type PromptStarterGroup as ElementGroup,
   type PromptStarterIconName,
   type PromptStarterPick,
 } from "../prompt-starters";
 import { h, isNode, useStaged } from "./internal";
+import { RawPromptStarters } from "./raw/prompt-starters";
 
 export type { PromptStarterIconName, PromptStarterMode, PromptStarterPick, PromptStarterTone } from "../prompt-starters";
 
@@ -16,15 +15,6 @@ export type PromptStarter = Omit<ElementStarter, "icon"> & { icon?: PromptStarte
 /** A group of suggestions – its icon may be a built-in icon's name or a React node */
 export type PromptStarterGroup = Omit<ElementGroup, "icon" | "items"> & { icon?: PromptStarterIconName | React.ReactNode; items: PromptStarter[] };
 
-const RawPromptStarters = createComponent({
-  tagName: "tc-prompt-starters",
-  elementClass: TcPromptStarters,
-  react: React,
-  events: {
-    onTcSend: "tc-send" as EventName<CustomEvent<PromptStarterPick>>,
-    onTcFill: "tc-fill" as EventName<CustomEvent<PromptStarterPick>>,
-  },
-});
 type RawPromptStartersProps = React.ComponentProps<typeof RawPromptStarters>;
 export type PromptStartersProps = Omit<RawPromptStartersProps, "heading" | "groups" | "items" | "onTcSend" | "onTcFill"> & {
   /** The heading above the list, and the list's accessible name */

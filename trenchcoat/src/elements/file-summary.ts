@@ -149,8 +149,8 @@ const bytes = (n: number, locale?: string) => {
  * @fires tc-retry - Regenerate, or Retry after an error ({ reason: "regenerate" | "error" }: FileSummaryRetry)
  * @fires tc-length-change - Short or Detailed was picked ({ length }: FileSummaryLengthChange); cancelable – prevented, `length` stays as it was
  * @fires tc-cite-open - A citation chip was used ({ pointId, page, time }: FileSummaryCiteOpen); cancelable – prevented, a link to the file doesn't open
- * @fires tc-entity-select - A person, organisation, date or amount was picked ({ entity }: { entity: FileSummaryEntity })
- * @fires tc-copy - The summary is on the clipboard ({ text })
+ * @fires tc-entity-select - A person, organisation, date or amount was picked ({ entity: FileSummaryEntity })
+ * @fires tc-copy - The summary is on the clipboard ({ text: string })
  * @fires tc-open - Open file was used; cancelable – prevented, a link to the file doesn't open; detail: null
  */
 export class TcFileSummary extends TcElement {

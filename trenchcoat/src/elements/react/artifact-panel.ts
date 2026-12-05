@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcArtifactPanel,
   type Artifact,
   type ArtifactDownload,
   type ArtifactPanelView,
@@ -11,21 +9,11 @@ import {
   type ArtifactViewChange,
 } from "../artifact-panel";
 import { h, useControlled } from "./internal";
+import { RawArtifactPanel } from "./raw/artifact-panel";
 
 export { artifactTableFromCsv, artifactTableToCsv, saveArtifact } from "../artifact-panel";
 export type { Artifact, ArtifactKind, ArtifactPanelView, ArtifactTable, ArtifactVersion } from "../artifact-panel";
 
-const RawArtifactPanel = createComponent({
-  tagName: "tc-artifact-panel",
-  elementClass: TcArtifactPanel,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ArtifactSelectedChange>>,
-    onTcVersionChange: "tc-version-change" as EventName<CustomEvent<ArtifactVersionChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ArtifactViewChange>>,
-    onTcDownload: "tc-download" as EventName<CustomEvent<ArtifactDownload>>,
-  },
-});
 type RawArtifactPanelProps = React.ComponentProps<typeof RawArtifactPanel>;
 export type ArtifactPanelProps = Omit<
   RawArtifactPanelProps,

@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAccessGrants, type AccessGrant, type AccessGrantDriftReview, type AccessGrantRenew, type AccessGrantRevoke, type AccessGrantsFilter, type AccessGrantsFilterChange } from "../access-grants";
+import { type AccessGrant, type AccessGrantDriftReview, type AccessGrantRenew, type AccessGrantRevoke, type AccessGrantsFilter, type AccessGrantsFilterChange } from "../access-grants";
 import { h, useControlled } from "./internal";
+import { RawAccessGrants } from "./raw/access-grants";
 
 export type {
   AccessGrant,
@@ -15,17 +15,6 @@ export type {
 } from "../access-grants";
 export { defaultAccessGrantsLabels } from "../access-grants";
 
-const RawAccessGrants = createComponent({
-  tagName: "tc-access-grants",
-  elementClass: TcAccessGrants,
-  react: React,
-  events: {
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<AccessGrantsFilterChange>>,
-    onTcRevoke: "tc-revoke" as EventName<CustomEvent<AccessGrantRevoke>>,
-    onTcRenew: "tc-renew" as EventName<CustomEvent<AccessGrantRenew>>,
-    onTcDriftReview: "tc-drift-review" as EventName<CustomEvent<AccessGrantDriftReview>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAccessGrants>;
 type Owned = "heading" | "grants" | "filter" | "onTcFilterChange" | "onTcRevoke" | "onTcRenew" | "onTcDriftReview" | "children";
 export type AccessGrantsProps = Omit<RawProps, Owned> & {

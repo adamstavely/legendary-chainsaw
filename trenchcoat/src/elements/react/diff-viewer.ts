@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDiffViewer, type DiffViewerExpandedChange, type DiffViewerStepChange } from "../diff-viewer";
+import { type DiffViewerExpandedChange, type DiffViewerStepChange } from "../diff-viewer";
 import { h, useControlled } from "./internal";
+import { RawDiffViewer } from "./raw/diff-viewer";
 
 export type { DiffFile, DiffFileStatus, DiffStep, DiffViewerExpandedChange, DiffViewerLabels, DiffViewerStepChange } from "../diff-viewer";
 export { defaultDiffViewerLabels, diffFileCounts, diffFileStatus } from "../diff-viewer";
 
-const RawDiffViewer = createComponent({
-  tagName: "tc-diff-viewer",
-  elementClass: TcDiffViewer,
-  react: React,
-  events: {
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<DiffViewerExpandedChange>>,
-    onTcStepChange: "tc-step-change" as EventName<CustomEvent<DiffViewerStepChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawDiffViewer>;
 export type DiffViewerProps = Omit<RawProps, "heading" | "expanded" | "step" | "onTcExpandedChange" | "onTcStepChange" | "children"> & {
   /** The heading; "" leaves the header out */

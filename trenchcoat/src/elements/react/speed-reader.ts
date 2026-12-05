@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSpeedReader, type SpeedReaderChunkChange, type SpeedReaderFinish, type SpeedReaderPositionChange, type SpeedReaderWpmChange } from "../speed-reader";
+import { type SpeedReaderChunkChange, type SpeedReaderFinish, type SpeedReaderPositionChange, type SpeedReaderWpmChange } from "../speed-reader";
 import { h, useControlled } from "./internal";
+import { RawSpeedReader } from "./raw/speed-reader";
 
 export type { SpeedReaderChunkChange, SpeedReaderFinish, SpeedReaderPositionChange, SpeedReaderScheduler, SpeedReaderWpmChange } from "../speed-reader";
 export { readerWords, recognitionPoint, wordWeight } from "../speed-reader";
 
-const RawSpeedReader = createComponent({
-  tagName: "tc-speed-reader",
-  elementClass: TcSpeedReader,
-  react: React,
-  events: {
-    onTcWpmChange: "tc-wpm-change" as EventName<CustomEvent<SpeedReaderWpmChange>>,
-    onTcChunkChange: "tc-chunk-change" as EventName<CustomEvent<SpeedReaderChunkChange>>,
-    onTcPositionChange: "tc-position-change" as EventName<CustomEvent<SpeedReaderPositionChange>>,
-    onTcFinish: "tc-finish" as EventName<CustomEvent<SpeedReaderFinish>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSpeedReader>;
 type Owned = "heading" | "wpm" | "chunk" | "position" | "onTcWpmChange" | "onTcChunkChange" | "onTcPositionChange" | "onTcFinish" | "children";
 export type SpeedReaderProps = Omit<RawProps, Owned> & {

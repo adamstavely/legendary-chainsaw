@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcInstructionEditor, type InstructionEditorChange, type InstructionEditorValue, type InstructionSaveEvent, type InstructionVersion } from "../instruction-editor";
+import { type InstructionEditorChange, type InstructionEditorValue, type InstructionSaveEvent, type InstructionVersion } from "../instruction-editor";
 import { h, useControlled } from "./internal";
+import { RawInstructionEditor } from "./raw/instruction-editor";
 
 export type { InstructionEditorValue, InstructionRole, InstructionVariable, InstructionVersion } from "../instruction-editor";
 export { defaultInstructionRoles, instructionVariables } from "../instruction-editor";
-
-const RawInstructionEditor = createComponent({
-  tagName: "tc-instruction-editor",
-  elementClass: TcInstructionEditor,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<InstructionEditorChange>>,
-    onTcSave: "tc-save" as EventName<CustomEvent<InstructionSaveEvent>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawInstructionEditor>;
 type Owned = "value" | "defaultValue" | "heading" | "versions" | "onTcValueChange" | "onTcSave" | "onChange";

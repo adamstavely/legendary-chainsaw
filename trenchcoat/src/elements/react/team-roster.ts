@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcTeamRoster,
   type RosterAction,
   type RosterFilterChange,
   type RosterGroup,
@@ -12,21 +10,10 @@ import {
   type RosterViewChange,
 } from "../team-roster";
 import { h, useControlled } from "./internal";
+import { RawTeamRoster } from "./raw/team-roster";
 
 export type { RosterGroup, RosterMember, RosterStatus, RosterView } from "../team-roster";
 
-const RawTeamRoster = createComponent({
-  tagName: "tc-team-roster",
-  elementClass: TcTeamRoster,
-  react: React,
-  events: {
-    onTcGroupChange: "tc-group-change" as EventName<CustomEvent<RosterGroupChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<RosterFilterChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<RosterViewChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RosterSelectedChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<RosterAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTeamRoster>;
 type Owned = "heading" | "groupBy" | "filter" | "view" | "selected" | "onTcGroupChange" | "onTcFilterChange" | "onTcViewChange" | "onTcSelectedChange" | "onTcAction" | "children";
 export type TeamRosterProps = Omit<RawProps, Owned> & {

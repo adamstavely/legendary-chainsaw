@@ -154,13 +154,13 @@
     {
      "name": "tc-entity-select",
      "detail": "",
-     "description": "A person, organisation, date or amount was picked ({ entity }: { entity: FileSummaryEntity })",
+     "description": "A person, organisation, date or amount was picked ({ entity: FileSummaryEntity })",
      "cancelable": false
     },
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "The summary is on the clipboard ({ text })",
+     "description": "The summary is on the clipboard ({ text: string })",
      "cancelable": false
     },
     {

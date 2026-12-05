@@ -20,7 +20,7 @@ export type PreviewCardOrientation = "vertical" | "horizontal";
 /**
  * A gallery tile: a large preview above a title and a short description, which opens what it previews.
  * @tag tc-preview-card
- * @fires tc-open - The card was pressed (detail: { href }); cancelable – prevented, a link isn't followed
+ * @fires tc-open - The card was pressed (detail: { href: string | null }); cancelable – prevented, a link isn't followed
  */
 export class TcPreviewCard extends TcElement {
   static override ui = "pvc";

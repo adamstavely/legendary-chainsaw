@@ -220,8 +220,8 @@ export class FileSummaryExample {
 | `tc-retry` | – | No | Regenerate, or Retry after an error ({ reason: "regenerate" \| "error" }: FileSummaryRetry) |
 | `tc-length-change` | – | Yes | Short or Detailed was picked ({ length }: FileSummaryLengthChange); cancelable – prevented, `length` stays as it was |
 | `tc-cite-open` | – | Yes | A citation chip was used ({ pointId, page, time }: FileSummaryCiteOpen); cancelable – prevented, a link to the file doesn't open |
-| `tc-entity-select` | – | No | A person, organisation, date or amount was picked ({ entity }: { entity: FileSummaryEntity }) |
-| `tc-copy` | – | No | The summary is on the clipboard ({ text }) |
+| `tc-entity-select` | – | No | A person, organisation, date or amount was picked ({ entity: FileSummaryEntity }) |
+| `tc-copy` | – | No | The summary is on the clipboard ({ text: string }) |
 | `tc-open` | – | Yes | Open file was used; cancelable – prevented, a link to the file doesn't open; detail: null |
 
 #### Design tokens it reads (81)

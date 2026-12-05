@@ -136,13 +136,13 @@
     {
      "name": "tc-undo",
      "detail": "",
-     "description": "A decision was taken back; detail `{ item, result }` – put the item back if you dropped it",
+     "description": "A decision was taken back; detail `{ item: ReviewItem; result: ReviewResult }` – put the item back if you dropped it",
      "cancelable": false
     },
     {
      "name": "tc-skip",
      "detail": "",
-     "description": "An item was skipped; detail `{ item }`",
+     "description": "An item was skipped; detail `{ item: ReviewItem }`",
      "cancelable": false
     }
    ],

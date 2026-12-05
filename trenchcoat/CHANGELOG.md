@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased – Screens, Agent Recap and Agent Crew removed; shared internals and a size budget
+## Unreleased – Screens, Agent Recap and Agent Crew removed; shared internals and a size budget; a React prop for every event
+
+### Screens removed; shared internals and a size budget
 
 - **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
 - **`hide-icon` on every component with a header icon.** `hide-icon` (`hideIcon`) turns off the boxed icon in a component's card header – all 331 components that draw one, charts included – and the header closes up around the title. A header picture (an avatar) stays, and an element nested inside keeps its own icon unless it sets `hide-icon` too.
@@ -30,6 +32,23 @@
   | `opened`, `tc-opened-change` | `selectable`, `tc-select` – the page shows Agent Steering for the agent |
   | `tc-steer` | Agent Steering's `onQueue` (or `onInterrupt` to apply it now) |
   | `tc-pause` / `tc-resume` | Agent Steering's `pausable` / `resumable` and its `tc-pause` / `tc-resume` |
+
+### React: a prop for every event
+
+Each React wrapper now takes an `onTc…` prop for every event its element fires, generated from the element, so an event added to an element reaches React with no change to its wrapper. Sixteen events that React apps could only hear through a ref and `addEventListener` are now props:
+
+- **[Agent Fleet](#/agent-fleet):** `onTcAnswer` – Answer was pressed on a card (cancelable: prevented, the card's tree doesn't open) – and `onTcResolve`, an answer from an open tree's "needs you" or "failed" window.
+- **[Agent Ledger](#/agent-ledger):** `onTcUndo` and `onTcRedo`, with the ids of the changes undone or redone.
+- **[Agent Plan](#/agent-plan):** `onTcRun` – "Run plan" or "Run again", with the steps in their final order – and `onTcRetry`, "Retry from here" on a failed step.
+- **[Agent Tree](#/agent-tree):** `onTcResolve`, an answer from the "needs you" or "failed" window.
+- **[Chat Composer](#/chat-composer):** `onTcSend`, `onTcConnectApps` and `onTcRequestApproval`, alongside the `onSend`, `onConnectApps` and `onRequestApproval` callbacks, which can still return a promise to wait for.
+- **[Collaboration Stream](#/collaboration-stream):** `onTcSend`, a message or an answer was sent (cancelable).
+- **[Context Window](#/context-window):** `onTcCompact`, Compact was pressed on a part.
+- **[Facet Sidebar](#/facet-sidebar):** `onTcQueryChange`, the search text on every keystroke and on Clear.
+- **[Message Actions](#/message-actions):** `onTcFeedback`, a thumb pressed or taken back, or the feedback row sent (`{ feedback, reason? }`). The wrapper used to hide this event and offer nothing in its place.
+- **[Metrics Dashboard](#/metrics-dashboard):** `onTcExport`, Export was pressed (`{ range, metric }`).
+- **[Voice Orb](#/voice-orb):** `onTcPress`, the orb was pressed (with `pressable`).
+- **[Integration Picker](#/integration-picker):** `onTcBack` and `onTcClose` now carry `CustomEvent<Record<string, never>>` rather than `CustomEvent<object>`; handlers written for the old type still type-check.
 
 ## 0.37.1 – Lanes, routing, critical paths and more; settings controls enabled again
 

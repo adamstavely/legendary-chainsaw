@@ -186,7 +186,7 @@ let uid = 0;
 /**
  * Connect one channel and set when the agent replies there – Connect, Where, When it replies, Test and Go live, each checked in words before the next.
  * @tag tc-channel-setup
- * @fires tc-connect - Connect was pressed; the page authorizes, then sets `account` ({ step }: { step: "connect" })
+ * @fires tc-connect - Connect was pressed; the page authorizes, then sets `account` ({ step: "connect" })
  * @fires tc-step-change - The step is changing ({ step, previous }: ChannelStepChange); cancelable – prevented, the step stays
  * @fires tc-value-change - The settings changed ({ value }: ChannelValueChange); cancelable – prevented, `value` stays as it was
  * @fires tc-test - Send test was pressed ({ message, value }: ChannelTest); cancelable – not prevented, `testing` turns on until the page sets `testResult`

@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcContactChannels, type ContactActionEvent, type ContactChannel, type ContactCopy, type ContactRevealedChange } from "../contact-channels";
+import { type ContactActionEvent, type ContactChannel, type ContactCopy, type ContactRevealedChange } from "../contact-channels";
 import { h, useControlled } from "./internal";
+import { RawContactChannels } from "./raw/contact-channels";
 
 export type { ContactAction, ContactActionEvent, ContactChannel, ContactCopy, ContactKind, ContactRevealedChange, ContactTone } from "../contact-channels";
 export { defaultContactKindLabels, defaultContactStates, maskContact } from "../contact-channels";
 
-const RawContactChannels = createComponent({
-  tagName: "tc-contact-channels",
-  elementClass: TcContactChannels,
-  react: React,
-  events: {
-    onTcRevealedChange: "tc-revealed-change" as EventName<CustomEvent<ContactRevealedChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<ContactCopy>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<ContactActionEvent>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawContactChannels>;
 type Owned = "heading" | "revealed" | "onTcRevealedChange" | "onTcCopy" | "onTcAction" | "onCopy" | "children";
 export type ContactChannelsProps = Omit<RawProps, Owned> & {

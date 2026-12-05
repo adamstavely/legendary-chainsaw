@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSubagentList, type Subagent, type SubagentSelectedChange } from "../subagent-list";
+import { type Subagent, type SubagentSelectedChange } from "../subagent-list";
 import { h, useControlled } from "./internal";
+import { RawSubagentList } from "./raw/subagent-list";
 
 export type { Subagent, SubagentListLabels, SubagentSelectedChange, SubagentShape, SubagentStatus, SubagentTone } from "../subagent-list";
 export { defaultSubagentListLabels, subagentClock, subagentMark, subagentShapes, subagentTones } from "../subagent-list";
 
-const RawSubagentList = createComponent({
-  tagName: "tc-subagent-list",
-  elementClass: TcSubagentList,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<SubagentSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSubagentList>;
 export type SubagentListProps = Omit<RawProps, "heading" | "selected" | "onTcSelectedChange" | "children"> & {
   /** The heading; "" leaves the header out (default "Subagents") */

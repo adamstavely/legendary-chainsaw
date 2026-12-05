@@ -183,7 +183,7 @@ export class GeneratedUiExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-action` | – | No | A form was submitted or an action pressed ({ kind: "submit" \| "action", action, block, values? }) |
+| `tc-action` | – | No | A form was submitted or an action pressed ({ kind: "submit" \| "action", action, block, values? }: GeneratedUiActionDetail) |
 | `tc-spec-check` | – | No | The spec settled (not streaming) and what fell back to text, or a component's props it left out, changed ({ issues }) |
 | `tc-component-event` | – | Yes | A component the model placed fired one of its events ({ block, tag, event, detail }: GeneratedUiComponentEvent); cancelable when the component's event is – preventing it prevents that |
 

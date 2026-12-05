@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcDecisionTree, type DecisionTreeChange, type DecisionRisk, type DecisionText, type TreeDecision, type TreeDecisionChoice, type TreeDecisionOption } from "../decision-tree";
 import { h, useStaged } from "./internal";
+import { RawDecisionTree } from "./raw/decision-tree";
 
 /**
  * useControlled, except an uncontrolled value is mirrored here: @lit/react sets every prop on every render, so passing
@@ -59,12 +59,6 @@ export type DecisionChoice = { index: number; option: DecisionOption; then?: { i
 /** Drive it from outside – e.g. your own shortcuts, or a demo */
 export type DecisionTreeHandle = Pick<TcDecisionTree, "hover" | "choose" | "setOther" | "send" | "next" | "previous" | "peek">;
 
-const RawDecisionTree = createComponent({
-  tagName: "tc-decision-tree",
-  elementClass: TcDecisionTree,
-  react: React,
-  events: { onTcDecisionChange: "tc-decision-change" as EventName<CustomEvent<DecisionTreeChange>> },
-});
 type RawDecisionTreeProps = React.ComponentProps<typeof RawDecisionTree>;
 export type DecisionTreeProps = Omit<RawDecisionTreeProps, "ref" | "decisions" | "decision" | "onChoose" | "heading" | "onTcDecisionChange"> & {
   /** Everything waiting for a call – decided ones leave on their own, new ids join at the end */

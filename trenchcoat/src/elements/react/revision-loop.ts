@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRevisionLoop, type RevisionLoopAccept, type RevisionLoopExpandedChange, type RevisionLoopExtend, type RevisionLoopRound, type RevisionLoopStop } from "../revision-loop";
+import { type RevisionLoopExpandedChange, type RevisionLoopRound } from "../revision-loop";
 import { h, useControlled } from "./internal";
+import { RawRevisionLoop } from "./raw/revision-loop";
 
 export type { RevisionLoopAccept, RevisionLoopBar, RevisionLoopExpandedChange, RevisionLoopExtend, RevisionLoopLabels, RevisionLoopOutcome, RevisionLoopRound, RevisionLoopRoundStatus, RevisionLoopStop } from "../revision-loop";
 export { defaultRevisionLoopLabels } from "../revision-loop";
 
-const RawRevisionLoop = createComponent({
-  tagName: "tc-revision-loop",
-  elementClass: TcRevisionLoop,
-  react: React,
-  events: {
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<RevisionLoopExpandedChange>>,
-    onTcStop: "tc-stop" as EventName<CustomEvent<RevisionLoopStop>>,
-    onTcAccept: "tc-accept" as EventName<CustomEvent<RevisionLoopAccept>>,
-    onTcExtend: "tc-extend" as EventName<CustomEvent<RevisionLoopExtend>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRevisionLoop>;
 type Owned = "heading" | "expanded" | "onTcExpandedChange" | "children";
 export type RevisionLoopProps = Omit<RawProps, Owned> & {

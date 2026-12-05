@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRateLimitStatus, type RateLimitSort, type RateLimitSortChange } from "../rate-limit-status";
+import { type RateLimitSort, type RateLimitSortChange } from "../rate-limit-status";
 import { h, useControlled } from "./internal";
+import { RawRateLimitStatus } from "./raw/rate-limit-status";
 
 export type {
   RateLimitHeadroom,
@@ -15,12 +15,6 @@ export type {
 } from "../rate-limit-status";
 export { defaultRateLimitStatusLabels, rateLimitCountdown, rateLimitHeadroom, rateLimitShare } from "../rate-limit-status";
 
-const RawRateLimitStatus = createComponent({
-  tagName: "tc-rate-limit-status",
-  elementClass: TcRateLimitStatus,
-  react: React,
-  events: { onTcSortChange: "tc-sort-change" as EventName<CustomEvent<RateLimitSortChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawRateLimitStatus>;
 export type RateLimitStatusProps = Omit<RawProps, "heading" | "sort" | "onTcSortChange" | "children"> & {
   /** The heading */

@@ -4,6 +4,9 @@ import type { LaneAgent, LaneTask, LaneTaskHandler } from "./agent-lanes";
 import { TcMissionBase, missionCss, type MissionFilter } from "./internal/mission";
 import "./agent-lanes";
 
+// The detail types of the events it passes on from the elements it renders
+export type { LanesOpen } from "./agent-lanes";
+
 /** How much time the timeline shows when `span` isn't set, in ms */
 const SPAN = 30 * 60_000;
 
@@ -49,6 +52,7 @@ export function laneAgentStatuses(agents: LaneAgent[], tasks: LaneTask[]) {
  * needs you, under one status filter.
  * @tag tc-mission-timeline
  * @fires tc-filter-change - The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was
+ * @fires tc-open - A task was opened in the lanes, bubbled from tc-agent-lanes (detail: LanesOpen)
  */
 export class TcMissionTimeline extends TcMissionBase {
   static override ui = "mtl";

@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcWebVitals, type WebVitalDevice, type WebVitalsDeviceChange } from "../web-vitals";
+import { type WebVitalDevice, type WebVitalsDeviceChange } from "../web-vitals";
 import { h, useControlled } from "./internal";
+import { RawWebVitals } from "./raw/web-vitals";
 
 export type { WebVital, WebVitalDevice, WebVitalId, WebVitalRating, WebVitalsDeviceChange, WebVitalsLabels, WebVitalUnit } from "../web-vitals";
 export { defaultWebVitalsLabels, rateWebVital, webVitalDefaults } from "../web-vitals";
 
-const RawWebVitals = createComponent({
-  tagName: "tc-web-vitals",
-  elementClass: TcWebVitals,
-  react: React,
-  events: {
-    onTcDeviceChange: "tc-device-change" as EventName<CustomEvent<WebVitalsDeviceChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawWebVitals>;
 export type WebVitalsProps = Omit<RawProps, "heading" | "device" | "onTcDeviceChange" | "children"> & {
   /** The heading; "" leaves the header out */

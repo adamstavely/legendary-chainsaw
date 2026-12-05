@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentCreate, type AgentCreateCreate, type AgentCreateDraftChange, type AgentCreateGenerate, type AgentCreatePromptChange, type AgentDraft } from "../agent-create";
+import { type AgentCreateCreate, type AgentCreateDraftChange, type AgentCreateGenerate, type AgentCreatePromptChange, type AgentDraft } from "../agent-create";
 import { h, useControlled } from "./internal";
+import { RawAgentCreate } from "./raw/agent-create";
 
 export type {
   AgentCreateCreate,
@@ -18,18 +18,6 @@ export type {
 } from "../agent-create";
 export { defaultAgentCreateLabels } from "../agent-create";
 
-const RawAgentCreate = createComponent({
-  tagName: "tc-agent-create",
-  elementClass: TcAgentCreate,
-  react: React,
-  events: {
-    onTcPromptChange: "tc-prompt-change" as EventName<CustomEvent<AgentCreatePromptChange>>,
-    onTcGenerate: "tc-generate" as EventName<CustomEvent<AgentCreateGenerate>>,
-    onTcDraftChange: "tc-draft-change" as EventName<CustomEvent<AgentCreateDraftChange>>,
-    onTcCreate: "tc-create" as EventName<CustomEvent<AgentCreateCreate>>,
-    onTcReset: "tc-reset" as EventName<CustomEvent<Record<string, never>>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentCreate>;
 type Owned = "heading" | "prompt" | "draft" | "onTcPromptChange" | "onTcDraftChange" | "onTcGenerate" | "onTcCreate" | "children";
 export type AgentCreateProps = Omit<RawProps, Owned> & {
