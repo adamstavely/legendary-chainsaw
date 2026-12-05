@@ -49,7 +49,7 @@ analytical, predictive or opinion – so people know how much uncertainty to exp
 
 ### When not to use
 
-- Every sentence comes from a retrieved source and you only need to show which – use [Cited Answer](cited-answer.md).
+- Every sentence comes from a retrieved source and you only need to show which – use [AI Answer](ai-answer.md) (its passages show what each sentence rests on).
 - Chat replies that are conversation, not claims – use [AI Answer](ai-answer.md).
 - Reviewing claims collected across a session – use [Verification Queue](verification-queue.md).
 - Showing only how fresh a source is – use [Validity Badge](validity-badge.md).
@@ -565,10 +565,9 @@ Each source's freshness badge says, for example, “Aging source, observed 5 mon
 
 ## Related
 
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Verification Queue](verification-queue.md) – Every claim worth checking from a session in one queue – verified, can't verify, incorrect or dismissed, with its source, before anything is exported
 - [Validity Badge](validity-badge.md) – How fresh a piece of evidence is – a band from high to stale that ages over time, contested and superseded marks, and a margin strip for a document
-- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 ## Changelog
 

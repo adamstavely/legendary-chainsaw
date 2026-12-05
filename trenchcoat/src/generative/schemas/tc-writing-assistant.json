@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "@adamstavely/trenchcoat/generative/schemas/tc-writing-assistant.json",
   "title": "tc-writing-assistant",
-  "description": "A compact AI chat card with suggestions, a growing prompt field and dictation.",
+  "description": "A compact AI chat card with suggestions, the chat composer and dictation.",
   "type": "object",
   "properties": {
     "name": {
@@ -22,11 +22,11 @@
       "items": {
         "type": "string"
       },
-      "description": "Chips on the welcome screen; picking one sends it as a message"
+      "description": "Suggestions on the welcome screen (tc-prompt-starters); choosing one sends it, → puts it in the composer to edit first"
     },
     "placeholder": {
       "type": "string",
-      "description": "Text in the empty prompt field"
+      "description": "Text in the empty composer"
     },
     "messages": {
       "type": "array",
@@ -37,7 +37,7 @@
     },
     "draft": {
       "type": "string",
-      "description": "Text in the prompt field. Changed by the element unless a tc-draft-change listener calls preventDefault()"
+      "description": "Text in the composer. Changed by the element unless a tc-draft-change listener calls preventDefault()"
     },
     "speech": {
       "type": "string",

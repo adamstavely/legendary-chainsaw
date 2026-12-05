@@ -4,7 +4,7 @@ import type { TcWritingAssistant, ChatMessagesChange, ChatDraftChange } from "@a
 import "@adamstavely/trenchcoat/writing-assistant";
 
 /**
- * <tc-writing-assistant> for Angular: A compact AI chat card with suggestions, a growing prompt field and dictation.
+ * <tc-writing-assistant> for Angular: A compact AI chat card with suggestions, the chat composer and dictation.
  * 
  * imports: [WritingAssistant] in a standalone component – no CUSTOM_ELEMENTS_SCHEMA, and bindings are type-checked.
  */
@@ -27,11 +27,11 @@ export class WritingAssistant {
   @Input() set greeting(v: TcWritingAssistant["greeting"]) {
     this.#el.greeting = v;
   }
-  /** Chips on the welcome screen; picking one sends it as a message */
+  /** Suggestions on the welcome screen (tc-prompt-starters); choosing one sends it, → puts it in the composer to edit first */
   @Input() set suggestions(v: TcWritingAssistant["suggestions"]) {
     this.#el.suggestions = v;
   }
-  /** Text in the empty prompt field */
+  /** Text in the empty composer */
   @Input() set placeholder(v: TcWritingAssistant["placeholder"]) {
     this.#el.placeholder = v;
   }
@@ -47,7 +47,7 @@ export class WritingAssistant {
   @Input() set messages(v: TcWritingAssistant["messages"]) {
     this.#el.messages = v;
   }
-  /** Text in the prompt field. Changed by the element unless a tc-draft-change listener calls preventDefault() */
+  /** Text in the composer. Changed by the element unless a tc-draft-change listener calls preventDefault() */
   @Input() set draft(v: TcWritingAssistant["draft"]) {
     this.#el.draft = v;
   }
@@ -79,7 +79,7 @@ export class WritingAssistant {
    */
   @Output("tc-messages-change") readonly tcMessagesChange = new EventEmitter<CustomEvent<ChatMessagesChange>>();
   /**
-   * The text in the prompt field changed ({ draft }: ChatDraftChange); cancelable
+   * The text in the composer changed ({ draft }: ChatDraftChange); cancelable
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-draft-change") readonly tcDraftChange = new EventEmitter<CustomEvent<ChatDraftChange>>();

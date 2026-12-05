@@ -42,7 +42,7 @@ the best match – and it stays fast with 10,000 chunks.
 
 ### When not to use
 
-- Showing people the sources behind an answer as they read it – use [Cited Answer](cited-answer.md).
+- Showing people the sources behind an answer as they read it – use [AI Answer](ai-answer.md).
 - Where a whole agent run spent its time and money – use [Trace Waterfall](trace-waterfall.md).
 - One source's freshness on its own – use [Validity Badge](validity-badge.md).
 - Pass and fail across many test cases – use [Eval Scorecard](eval-scorecard.md).
@@ -444,7 +444,7 @@ source; the query's words in its text are `<mark>` elements. The misses are a re
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -460,8 +460,8 @@ source; the query's words in its text are `<mark>` elements. The misses are a re
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | [validity-badge](validity-badge.md) · Element it renders | 17.8 KB | – |
-| **Added to a page that already has Lit** | **60.5 KB** | **17.1 KB** |
-| With Lit – the first component on a page | 82.9 KB | 24.4 KB |
+| **Added to a page that already has Lit** | **60.5 KB** | **17.2 KB** |
+| With Lit – the first component on a page | 82.9 KB | 24.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,12 +469,12 @@ source; the query's words in its text are `<mark>` elements. The misses are a re
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **9.7 ms** | the gallery demo's data, 1,336 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of chunks replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 12 ms | chunks: first render, 1,336 nodes; update 1.6 ms |
+| First render | **9.0 ms** | the gallery demo's data, 1,336 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of chunks replaced |
+| First on the page | 245 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 11 ms | chunks: first render, 1,336 nodes; update 1.8 ms |
 
-Windowed: 10,000 items of chunks render 1,336 nodes in 12 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of chunks render 1,336 nodes in 11 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -513,7 +513,7 @@ Windowed: 10,000 items of chunks render 1,336 nodes in 12 ms – only the rows n
 
 ## Related
 
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 - [Validity Badge](validity-badge.md) – How fresh a piece of evidence is – a band from high to stale that ages over time, contested and superseded marks, and a margin strip for a document
 - [Eval Scorecard](eval-scorecard.md) – Test cases run against prompt or model versions – pass and fail per case, the score across versions, and a failing case opened beside its expected answer

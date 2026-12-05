@@ -429,13 +429,13 @@ The trail is an ordered list named after the task, and each step's status is in 
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.3 KB | 5.0 KB |
+| **This component alone** | 15.3 KB | 5.1 KB |
 | Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -444,8 +444,8 @@ The trail is an ordered list named after the task, and each step's status is in 
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **23.3 KB** | **7.5 KB** |
-| With Lit – the first component on a page | 43.0 KB | 13.8 KB |
+| **Added to a page that already has Lit** | **23.3 KB** | **7.6 KB** |
+| With Lit – the first component on a page | 43.0 KB | 13.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -453,13 +453,13 @@ The trail is an ordered list named after the task, and each step's status is in 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of steps replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.1 ms | steps: first render, 1,398 nodes; update 0.5 ms |
-| 1,000 items | 53 ms | steps: first render, 13,818 nodes; update 4.9 ms |
+| First render | **1.2 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
+| First on the page | 108 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | steps: first render, 1,398 nodes; update 0.9 ms |
+| 1,000 items | 180 ms | steps: first render, 13,818 nodes; update 6.8 ms |
 
-1,000 items of steps: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 940 items – page or filter longer lists.
+1,000 items of steps: 180 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

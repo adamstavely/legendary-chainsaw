@@ -479,7 +479,7 @@ the moving labels and the time are hidden from assistive technology.
 
 What it renders doesn't grow with phases (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 5 React commits (clean), 5 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -520,3 +520,7 @@ What it renders doesn't grow with phases (tested to 1,000 items).
 - [Thinking State](thinking-state.md) – AI working panel with a live timer, searched sources and thinking steps that appear one by one
 - [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Chat Composer](chat-composer.md) – Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
+
+## Changelog
+
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.

@@ -1368,12 +1368,12 @@
    }
   },
   "agent-fleet": {
-   "measuredAt": "2026-11-11",
-   "hash": "8f2a2136a7c28f8d",
+   "measuredAt": "2026-12-05",
+   "hash": "933579ed208cca13",
    "bundle": {
     "own": {
      "min": 22520,
-     "gzip": 7010
+     "gzip": 7026
     },
     "shared": [
      {
@@ -1434,19 +1434,19 @@
     ],
     "withoutLit": {
      "min": 80555,
-     "gzip": 20838
+     "gzip": 20919
     },
     "withLit": {
      "min": 103583,
-     "gzip": 28445
+     "gzip": 28530
     }
    },
    "render": {
     "tag": "tc-agent-fleet",
     "source": "demo",
     "runs": 7,
-    "cold": 12.5,
-    "first": 4.5,
+    "cold": 252.8,
+    "first": 7.8,
     "update": 0.3,
     "updateKind": "one item of agents replaced",
     "nodes": 230,
@@ -1456,14 +1456,14 @@
      "points": [
       {
        "items": 100,
-       "first": 20.7,
-       "update": 1.8,
+       "first": 47.9,
+       "update": 8,
        "nodes": 2174
       },
       {
        "items": 1000,
-       "first": 161.8,
-       "update": 7.9,
+       "first": 378.4,
+       "update": 32.7,
        "nodes": 20399
       }
      ]
@@ -1478,7 +1478,7 @@
       "timers": 0
      },
      "reducedMotion": {
-      "frames": 56,
+      "frames": 55,
       "timers": 4.33
      }
     },
@@ -2170,12 +2170,12 @@
    }
   },
   "agent-monitor": {
-   "measuredAt": "2026-11-11",
-   "hash": "365bb198ddd34490",
+   "measuredAt": "2026-12-05",
+   "hash": "c6acc657cca20713",
    "bundle": {
     "own": {
      "min": 18189,
-     "gzip": 5934
+     "gzip": 5970
     },
     "shared": [
      {
@@ -2221,20 +2221,20 @@
     ],
     "withoutLit": {
      "min": 27496,
-     "gzip": 8763
+     "gzip": 8815
     },
     "withLit": {
      "min": 48714,
-     "gzip": 15710
+     "gzip": 15785
     }
    },
    "render": {
     "tag": "tc-agent-monitor",
     "source": "demo",
     "runs": 7,
-    "cold": 21.8,
-    "first": 2.8,
-    "update": 0.5,
+    "cold": 406.8,
+    "first": 1,
+    "update": 0.3,
     "updateKind": "one item of steps replaced",
     "nodes": 55,
     "scale": {
@@ -2243,14 +2243,14 @@
      "points": [
       {
        "items": 100,
-       "first": 11.8,
-       "update": 1.3,
+       "first": 23.6,
+       "update": 0.7,
        "nodes": 679
       },
       {
        "items": 1000,
-       "first": 42.5,
-       "update": 4.7,
+       "first": 35.8,
+       "update": 5,
        "nodes": 6529
       }
      ]
@@ -2728,12 +2728,12 @@
    }
   },
   "agent-sequence": {
-   "measuredAt": "2026-11-16",
-   "hash": "341d6b1a255e385c",
+   "measuredAt": "2026-12-05",
+   "hash": "ab88ff7203696899",
    "bundle": {
     "own": {
      "min": 27864,
-     "gzip": 8118
+     "gzip": 8174
     },
     "shared": [
      {
@@ -2784,19 +2784,19 @@
     ],
     "withoutLit": {
      "min": 35699,
-     "gzip": 10487
+     "gzip": 10550
     },
     "withLit": {
      "min": 56924,
-     "gzip": 17448
+     "gzip": 17543
     }
    },
    "render": {
     "tag": "tc-agent-sequence",
     "source": "demo",
     "runs": 7,
-    "cold": 8.8,
-    "first": 1.6,
+    "cold": 76.6,
+    "first": 3.7,
     "update": 0.3,
     "updateKind": "one item of messages replaced",
     "nodes": 213,
@@ -2806,14 +2806,14 @@
      "points": [
       {
        "items": 100,
-       "first": 5,
-       "update": 0.6,
+       "first": 18.4,
+       "update": 1.4,
        "nodes": 782
       },
       {
        "items": 1000,
-       "first": 37.3,
-       "update": 6.4,
+       "first": 74.5,
+       "update": 7.5,
        "nodes": 6782
       }
      ]
@@ -2836,18 +2836,18 @@
    }
   },
   "agent-steering": {
-   "measuredAt": "2026-11-11",
-   "hash": "18182718264fdd53",
+   "measuredAt": "2026-12-05",
+   "hash": "00f8df4178d55d1d",
    "bundle": {
     "own": {
-     "min": 40584,
-     "gzip": 10557
+     "min": 40122,
+     "gzip": 10606
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19966
+      "min": 21678
      },
      {
       "name": "internal/card-head",
@@ -2870,6 +2870,11 @@
       "min": 1348
      },
      {
+      "name": "internal/queued-notes",
+      "kind": "internal",
+      "min": 1045
+     },
+     {
       "name": "internal/look",
       "kind": "internal",
       "min": 444
@@ -2881,21 +2886,21 @@
      }
     ],
     "withoutLit": {
-     "min": 49864,
-     "gzip": 13218
+     "min": 50570,
+     "gzip": 13674
     },
     "withLit": {
-     "min": 71038,
-     "gzip": 20070
+     "min": 73324,
+     "gzip": 21165
     }
    },
    "render": {
     "tag": "tc-agent-steering",
     "source": "demo",
     "runs": 7,
-    "cold": 25.6,
-    "first": 4.1,
-    "update": 0.7,
+    "cold": 212.9,
+    "first": 5.2,
+    "update": 0.8,
     "updateKind": "one item of steps replaced",
     "nodes": 91,
     "scale": {
@@ -2904,14 +2909,14 @@
      "points": [
       {
        "items": 100,
-       "first": 14.6,
-       "update": 1.3,
+       "first": 26,
+       "update": 1.5,
        "nodes": 927
       },
       {
        "items": 1000,
-       "first": 65.7,
-       "update": 11.3,
+       "first": 545.3,
+       "update": 121.6,
        "nodes": 8847
       }
      ]
@@ -2919,7 +2924,7 @@
     "idle": {
      "visible": {
       "frames": 0,
-      "timers": 9.33
+      "timers": 8.33
      },
      "away": {
       "frames": 0,
@@ -3145,12 +3150,12 @@
    }
   },
   "agent-trail": {
-   "measuredAt": "2026-11-16",
-   "hash": "5740534c49dbfea3",
+   "measuredAt": "2026-12-05",
+   "hash": "82bb90bed5073361",
    "bundle": {
     "own": {
      "min": 15616,
-     "gzip": 5171
+     "gzip": 5195
     },
     "shared": [
      {
@@ -3196,20 +3201,20 @@
     ],
     "withoutLit": {
      "min": 23905,
-     "gzip": 7716
+     "gzip": 7756
     },
     "withLit": {
      "min": 43990,
-     "gzip": 14143
+     "gzip": 14230
     }
    },
    "render": {
     "tag": "tc-agent-trail",
     "source": "demo",
     "runs": 7,
-    "cold": 8.3,
-    "first": 0.8,
-    "update": 0.2,
+    "cold": 108.3,
+    "first": 1.2,
+    "update": 0.3,
     "updateKind": "one item of steps replaced",
     "nodes": 87,
     "scale": {
@@ -3218,14 +3223,14 @@
      "points": [
       {
        "items": 100,
-       "first": 6.1,
-       "update": 0.5,
+       "first": 18.2,
+       "update": 0.9,
        "nodes": 1398
       },
       {
        "items": 1000,
-       "first": 53,
-       "update": 4.9,
+       "first": 179.9,
+       "update": 6.8,
        "nodes": 13818
       }
      ]
@@ -3427,18 +3432,28 @@
    }
   },
   "ai-answer": {
-   "measuredAt": "2026-11-13",
-   "hash": "2ec99b0f6abc9cef",
+   "measuredAt": "2026-12-05",
+   "hash": "d02f1b054565a4f3",
    "bundle": {
     "own": {
-     "min": 67106,
-     "gzip": 15729
+     "min": 62078,
+     "gzip": 15124
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 20387
+      "min": 22134
+     },
+     {
+      "name": "internal/answer-passage",
+      "kind": "internal",
+      "min": 28502
+     },
+     {
+      "name": "internal/answer-mark",
+      "kind": "internal",
+      "min": 3878
      },
      {
       "name": "internal/card-head",
@@ -3446,14 +3461,24 @@
       "min": 3110
      },
      {
+      "name": "internal/answer-text",
+      "kind": "internal",
+      "min": 2338
+     },
+     {
       "name": "internal/controllers",
       "kind": "internal",
-      "min": 1877
+      "min": 1876
      },
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 1868
+      "min": 1873
+     },
+     {
+      "name": "internal/modal",
+      "kind": "internal",
+      "min": 1573
      },
      {
       "name": "internal/kit",
@@ -3468,47 +3493,57 @@
      {
       "name": "internal/styles",
       "kind": "internal",
-      "min": 436
+      "min": 435
      },
      {
       "name": "internal/safe-url",
       "kind": "internal",
       "min": 329
+     },
+     {
+      "name": "message-actions",
+      "kind": "element",
+      "min": 57820
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
      }
     ],
     "withoutLit": {
-     "min": 76667,
-     "gzip": 18824
+     "min": 165910,
+     "gzip": 40135
     },
     "withLit": {
-     "min": 98232,
-     "gzip": 25898
+     "min": 188785,
+     "gzip": 47958
     }
    },
    "render": {
     "tag": "tc-ai-answer",
     "source": "demo",
     "runs": 7,
-    "cold": 38.3,
-    "first": 3.2,
-    "update": 0.8,
+    "cold": 315.9,
+    "first": 2.4,
+    "update": 0.7,
     "updateKind": "one item of feedbackReasons replaced",
-    "nodes": 102,
+    "nodes": 96,
     "scale": {
      "property": "feedbackReasons",
      "demoItems": 4,
      "points": [
       {
        "items": 100,
-       "first": 2.1,
-       "update": 0.3,
-       "nodes": 198
+       "first": 2,
+       "update": 0.4,
+       "nodes": 96
       },
       {
        "items": 1000,
-       "first": 11.6,
-       "update": 1.3,
-       "nodes": 1098
+       "first": 1.7,
+       "update": 0.4,
+       "nodes": 96
       }
      ]
     },
@@ -3827,8 +3862,8 @@
    }
   },
   "ai-side-pane": {
-   "measuredAt": "2026-11-30",
-   "hash": "12cee5f8732089a5",
+   "measuredAt": "2026-12-05",
+   "hash": "a4fb1ab49e85fc73",
    "bundle": {
     "own": {
      "min": 37023,
@@ -3841,6 +3876,11 @@
       "min": 22788
      },
      {
+      "name": "internal/answer-passage",
+      "kind": "internal",
+      "min": 28509
+     },
+     {
       "name": "internal/popover",
       "kind": "internal",
       "min": 9307
@@ -3851,14 +3891,29 @@
       "min": 6667
      },
      {
+      "name": "internal/answer-mark",
+      "kind": "internal",
+      "min": 3878
+     },
+     {
       "name": "internal/card-head",
       "kind": "internal",
       "min": 3110
      },
      {
+      "name": "internal/answer-text",
+      "kind": "internal",
+      "min": 2338
+     },
+     {
       "name": "internal/base",
       "kind": "internal",
       "min": 1878
+     },
+     {
+      "name": "internal/modal",
+      "kind": "internal",
+      "min": 1573
      },
      {
       "name": "internal/kit",
@@ -3891,6 +3946,11 @@
       "min": 329
      },
      {
+      "name": "internal/format",
+      "kind": "internal",
+      "min": 276
+     },
+     {
       "name": "internal/trigger-tip",
       "kind": "internal",
       "min": 141
@@ -3901,19 +3961,14 @@
       "min": 120
      },
      {
-      "name": "internal/format",
-      "kind": "internal",
-      "min": 93
-     },
-     {
       "name": "chat-composer",
       "kind": "element",
-      "min": 151755
+      "min": 151929
      },
      {
       "name": "ai-answer",
       "kind": "element",
-      "min": 64605
+      "min": 59124
      },
      {
       "name": "message-actions",
@@ -3958,12 +4013,12 @@
      {
       "name": "model-settings",
       "kind": "element",
-      "min": 31477
+      "min": 31513
      },
      {
       "name": "context-tray",
       "kind": "element",
-      "min": 25784
+      "min": 25624
      },
      {
       "name": "validity-badge",
@@ -3992,21 +4047,21 @@
      }
     ],
     "withoutLit": {
-     "min": 722183,
-     "gzip": 172212
+     "min": 753444,
+     "gzip": 179890
     },
     "withLit": {
-     "min": 741333,
-     "gzip": 178636
+     "min": 772383,
+     "gzip": 186406
     }
    },
    "render": {
     "tag": "tc-ai-side-pane",
     "source": "defaults",
     "runs": 7,
-    "cold": 45.6,
-    "first": 3.8,
-    "update": 0.4,
+    "cold": 206.4,
+    "first": 6,
+    "update": 0.5,
     "updateKind": "re-render with the same data",
     "nodes": 198,
     "scale": null,
@@ -4141,8 +4196,8 @@
    }
   },
   "ai-workspace": {
-   "measuredAt": "2026-11-30",
-   "hash": "8fc9ea3e814e8ac4",
+   "measuredAt": "2026-12-05",
+   "hash": "70516744463b88de",
    "bundle": {
     "own": {
      "min": 51402,
@@ -4200,6 +4255,11 @@
       "min": 329
      },
      {
+      "name": "internal/format",
+      "kind": "internal",
+      "min": 276
+     },
+     {
       "name": "internal/trigger-tip",
       "kind": "internal",
       "min": 141
@@ -4210,14 +4270,9 @@
       "min": 120
      },
      {
-      "name": "internal/format",
-      "kind": "internal",
-      "min": 93
-     },
-     {
       "name": "chat-composer",
       "kind": "element",
-      "min": 151755
+      "min": 151929
      },
      {
       "name": "prompt-library",
@@ -4247,7 +4302,7 @@
      {
       "name": "context-tray",
       "kind": "element",
-      "min": 25767
+      "min": 25607
      },
      {
       "name": "button",
@@ -4266,21 +4321,21 @@
      }
     ],
     "withoutLit": {
-     "min": 459130,
-     "gzip": 108000
+     "min": 459327,
+     "gzip": 108049
     },
     "withLit": {
-     "min": 480406,
-     "gzip": 115195
+     "min": 480603,
+     "gzip": 115233
     }
    },
    "render": {
     "tag": "tc-ai-workspace",
     "source": "defaults",
     "runs": 7,
-    "cold": 40.8,
-    "first": 5,
-    "update": 0.3,
+    "cold": 227.9,
+    "first": 6.3,
+    "update": 0.7,
     "updateKind": "re-render with the same data",
     "nodes": 265,
     "scale": null,
@@ -4938,18 +4993,18 @@
    }
   },
   "approval-card": {
-   "measuredAt": "2026-11-16",
-   "hash": "0653b1a2ee408175",
+   "measuredAt": "2026-12-05",
+   "hash": "a0f8ef560e0ef5bf",
    "bundle": {
     "own": {
-     "min": 60788,
-     "gzip": 16207
+     "min": 60611,
+     "gzip": 16243
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19992
+      "min": 19993
      },
      {
       "name": "internal/card-head",
@@ -4972,6 +5027,11 @@
       "min": 1317
      },
      {
+      "name": "internal/decision-bar",
+      "kind": "internal",
+      "min": 509
+     },
+     {
       "name": "internal/look",
       "kind": "internal",
       "min": 444
@@ -4988,21 +5048,21 @@
      }
     ],
     "withoutLit": {
-     "min": 69813,
-     "gzip": 19203
+     "min": 70111,
+     "gzip": 19450
     },
     "withLit": {
-     "min": 91008,
-     "gzip": 26078
+     "min": 91233,
+     "gzip": 26208
     }
    },
    "render": {
     "tag": "tc-approval-card",
     "source": "demo",
     "runs": 7,
-    "cold": 13.7,
-    "first": 0.6,
-    "update": 0.2,
+    "cold": 1963.4,
+    "first": 1.5,
+    "update": 0.5,
     "updateKind": "one item of details replaced",
     "nodes": 59,
     "scale": {
@@ -5011,14 +5071,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.1,
-       "update": 0.2,
+       "first": 17.6,
+       "update": 0.6,
        "nodes": 350
       },
       {
        "items": 1000,
-       "first": 11.7,
-       "update": 1,
+       "first": 18.6,
+       "update": 2,
        "nodes": 3050
       }
      ]
@@ -5144,12 +5204,12 @@
    }
   },
   "approval-gates": {
-   "measuredAt": "2026-11-16",
-   "hash": "b7f251e45a81763b",
+   "measuredAt": "2026-12-05",
+   "hash": "a9325164579f83ce",
    "bundle": {
     "own": {
      "min": 40713,
-     "gzip": 11467
+     "gzip": 11518
     },
     "shared": [
      {
@@ -5178,6 +5238,11 @@
       "min": 1317
      },
      {
+      "name": "internal/decision-bar",
+      "kind": "internal",
+      "min": 509
+     },
+     {
       "name": "internal/look",
       "kind": "internal",
       "min": 444
@@ -5195,25 +5260,25 @@
      {
       "name": "approval-card",
       "kind": "element",
-      "min": 58297
+      "min": 58010
      }
     ],
     "withoutLit": {
-     "min": 108194,
-     "gzip": 28693
+     "min": 108492,
+     "gzip": 29018
     },
     "withLit": {
-     "min": 130980,
-     "gzip": 36177
+     "min": 131202,
+     "gzip": 36451
     }
    },
    "render": {
     "tag": "tc-approval-gates",
     "source": "demo",
     "runs": 7,
-    "cold": 22.1,
-    "first": 2.7,
-    "update": 0.4,
+    "cold": 45.8,
+    "first": 1.8,
+    "update": 0.3,
     "updateKind": "one item of gates replaced",
     "nodes": 126,
     "scale": {
@@ -5222,14 +5287,14 @@
      "points": [
       {
        "items": 100,
-       "first": 8.3,
+       "first": 9.2,
        "update": 0.3,
        "nodes": 510
       },
       {
        "items": 1000,
-       "first": 24.2,
-       "update": 2.8,
+       "first": 35.3,
+       "update": 3.3,
        "nodes": 4110
       }
      ]
@@ -10770,12 +10835,12 @@
    }
   },
   "chat-composer": {
-   "measuredAt": "2026-11-30",
-   "hash": "c7fe28fc140c9a4c",
+   "measuredAt": "2026-12-05",
+   "hash": "c2e9744e4e53bf65",
    "bundle": {
     "own": {
-     "min": 154554,
-     "gzip": 35091
+     "min": 154728,
+     "gzip": 35132
     },
     "shared": [
      {
@@ -10829,6 +10894,11 @@
       "min": 329
      },
      {
+      "name": "internal/format",
+      "kind": "internal",
+      "min": 276
+     },
+     {
       "name": "internal/trigger-tip",
       "kind": "internal",
       "min": 141
@@ -10837,11 +10907,6 @@
       "name": "internal/safe-media",
       "kind": "internal",
       "min": 120
-     },
-     {
-      "name": "internal/format",
-      "kind": "internal",
-      "min": 93
      },
      {
       "name": "prompt-library",
@@ -10871,7 +10936,7 @@
      {
       "name": "context-tray",
       "kind": "element",
-      "min": 25767
+      "min": 25607
      },
      {
       "name": "src/internal/reduced-motion.ts",
@@ -10885,21 +10950,21 @@
      }
     ],
     "withoutLit": {
-     "min": 395901,
-     "gzip": 92370
+     "min": 396098,
+     "gzip": 92419
     },
     "withLit": {
-     "min": 417792,
-     "gzip": 99723
+     "min": 417989,
+     "gzip": 99764
     }
    },
    "render": {
     "tag": "tc-chat-composer",
     "source": "demo",
     "runs": 7,
-    "cold": 31.3,
-    "first": 6.8,
-    "update": 0.5,
+    "cold": 559.5,
+    "first": 5.5,
+    "update": 0.6,
     "updateKind": "one item of skills replaced",
     "nodes": 304,
     "scale": {
@@ -10908,14 +10973,14 @@
      "points": [
       {
        "items": 100,
-       "first": 6.4,
-       "update": 0.3,
+       "first": 5,
+       "update": 0.4,
        "nodes": 304
       },
       {
        "items": 1000,
-       "first": 5.5,
-       "update": 0.3,
+       "first": 6.5,
+       "update": 0.4,
        "nodes": 304
       }
      ]
@@ -11669,114 +11734,6 @@
        "first": 66,
        "update": 34.8,
        "nodes": 6014
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
-  "cited-answer": {
-   "measuredAt": "2026-11-13",
-   "hash": "c22a47d19eff18dc",
-   "bundle": {
-    "own": {
-     "min": 63664,
-     "gzip": 14082
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 19487
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 2359
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1868
-     },
-     {
-      "name": "internal/modal",
-      "kind": "internal",
-      "min": 1573
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 1317
-     },
-     {
-      "name": "internal/look",
-      "kind": "internal",
-      "min": 444
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 436
-     },
-     {
-      "name": "internal/safe-url",
-      "kind": "internal",
-      "min": 329
-     }
-    ],
-    "withoutLit": {
-     "min": 73501,
-     "gzip": 17061
-    },
-    "withLit": {
-     "min": 94192,
-     "gzip": 23694
-    }
-   },
-   "render": {
-    "tag": "tc-cited-answer",
-    "source": "demo",
-    "runs": 7,
-    "cold": 20.2,
-    "first": 1,
-    "update": 0.2,
-    "updateKind": "one item of segments replaced",
-    "nodes": 68,
-    "scale": {
-     "property": "segments",
-     "demoItems": 5,
-     "points": [
-      {
-       "items": 100,
-       "first": 6.5,
-       "update": 0.7,
-       "nodes": 562
-      },
-      {
-       "items": 1000,
-       "first": 51.6,
-       "update": 4.5,
-       "nodes": 5242
       }
      ]
     },
@@ -13205,18 +13162,23 @@
    }
   },
   "comment-thread": {
-   "measuredAt": "2026-11-13",
-   "hash": "e8f32f6546fce527",
+   "measuredAt": "2026-12-05",
+   "hash": "dcc8a525d6b40f58",
    "bundle": {
     "own": {
-     "min": 31559,
-     "gzip": 9320
+     "min": 27350,
+     "gzip": 8355
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 20087
+      "min": 20091
+     },
+     {
+      "name": "internal/comment",
+      "kind": "internal",
+      "min": 4392
      },
      {
       "name": "internal/card-head",
@@ -13226,7 +13188,7 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 1868
+      "min": 1864
      },
      {
       "name": "internal/controllers",
@@ -13246,7 +13208,7 @@
      {
       "name": "internal/styles",
       "kind": "internal",
-      "min": 436
+      "min": 435
      },
      {
       "name": "internal/safe-url",
@@ -13260,21 +13222,21 @@
      }
     ],
     "withoutLit": {
-     "min": 41137,
-     "gzip": 12221
+     "min": 41387,
+     "gzip": 12366
     },
     "withLit": {
-     "min": 62300,
-     "gzip": 19104
+     "min": 62502,
+     "gzip": 19300
     }
    },
    "render": {
     "tag": "tc-comment-thread",
     "source": "demo",
     "runs": 7,
-    "cold": 22.2,
-    "first": 1.9,
-    "update": 0.5,
+    "cold": 23.9,
+    "first": 2.7,
+    "update": 0.8,
     "updateKind": "one item of messages replaced",
     "nodes": 59,
     "scale": {
@@ -13283,14 +13245,14 @@
      "points": [
       {
        "items": 100,
-       "first": 15.1,
-       "update": 2.5,
+       "first": 35.5,
+       "update": 2.8,
        "nodes": 1281
       },
       {
        "items": 1000,
-       "first": 117,
-       "update": 17.8,
+       "first": 263.6,
+       "update": 35.6,
        "nodes": 12681
       }
      ]
@@ -13313,18 +13275,23 @@
    }
   },
   "comments-panel": {
-   "measuredAt": "2026-11-11",
-   "hash": "75ac8cefaf7aa35a",
+   "measuredAt": "2026-12-05",
+   "hash": "65ee297ac1a447df",
    "bundle": {
     "own": {
-     "min": 44173,
-     "gzip": 11051
+     "min": 40705,
+     "gzip": 10583
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 21256
+      "min": 21262
+     },
+     {
+      "name": "internal/comment",
+      "kind": "internal",
+      "min": 4392
      },
      {
       "name": "internal/card-head",
@@ -13334,7 +13301,7 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 1868
+      "min": 1864
      },
      {
       "name": "internal/controllers",
@@ -13354,7 +13321,7 @@
      {
       "name": "internal/styles",
       "kind": "internal",
-      "min": 436
+      "min": 435
      },
      {
       "name": "internal/safe-url",
@@ -13368,21 +13335,21 @@
      }
     ],
     "withoutLit": {
-     "min": 53755,
-     "gzip": 14018
+     "min": 54696,
+     "gzip": 14617
     },
     "withLit": {
-     "min": 76194,
-     "gzip": 21336
+     "min": 77030,
+     "gzip": 21988
     }
    },
    "render": {
     "tag": "tc-comments-panel",
     "source": "demo",
     "runs": 7,
-    "cold": 24.1,
-    "first": 3.6,
-    "update": 0.7,
+    "cold": 164.1,
+    "first": 1.3,
+    "update": 0.3,
     "updateKind": "one item of comments replaced",
     "nodes": 85,
     "scale": {
@@ -13391,14 +13358,14 @@
      "points": [
       {
        "items": 100,
-       "first": 16.2,
-       "update": 1.6,
+       "first": 7.4,
+       "update": 1,
        "nodes": 1054
       },
       {
        "items": 1000,
-       "first": 78.4,
-       "update": 6.1,
+       "first": 73.3,
+       "update": 7.8,
        "nodes": 10234
       }
      ]
@@ -14407,12 +14374,12 @@
    }
   },
   "context-tray": {
-   "measuredAt": "2026-11-11",
-   "hash": "5970612313e926a8",
+   "measuredAt": "2026-12-05",
+   "hash": "154a79ded281090e",
    "bundle": {
     "own": {
-     "min": 28357,
-     "gzip": 8665
+     "min": 28250,
+     "gzip": 8644
     },
     "shared": [
      {
@@ -14451,27 +14418,32 @@
       "min": 436
      },
      {
+      "name": "internal/format",
+      "kind": "internal",
+      "min": 182
+     },
+     {
       "name": "src/internal/reduced-motion.ts",
       "kind": "other",
       "min": 96
      }
     ],
     "withoutLit": {
-     "min": 37943,
-     "gzip": 11463
+     "min": 37966,
+     "gzip": 11535
     },
     "withLit": {
-     "min": 61195,
-     "gzip": 19110
+     "min": 61218,
+     "gzip": 19199
     }
    },
    "render": {
     "tag": "tc-context-tray",
     "source": "demo",
     "runs": 7,
-    "cold": 19.8,
-    "first": 4,
-    "update": 0.6,
+    "cold": 667.2,
+    "first": 1.6,
+    "update": 0.4,
     "updateKind": "one item of items replaced",
     "nodes": 78,
     "scale": {
@@ -14480,14 +14452,14 @@
      "points": [
       {
        "items": 100,
-       "first": 22.1,
-       "update": 2.5,
+       "first": 16.1,
+       "update": 4.2,
        "nodes": 1423
       },
       {
        "items": 1000,
-       "first": 97.3,
-       "update": 12.1,
+       "first": 102,
+       "update": 16.8,
        "nodes": 14023
       }
      ]
@@ -14510,18 +14482,18 @@
    }
   },
   "context-window": {
-   "measuredAt": "2026-11-11",
-   "hash": "5c6e4ccd73bb7509",
+   "measuredAt": "2026-12-05",
+   "hash": "5107caf374eebe45",
    "bundle": {
     "own": {
-     "min": 47548,
-     "gzip": 11511
+     "min": 47498,
+     "gzip": 11494
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 22095
+      "min": 22097
      },
      {
       "name": "internal/card-head",
@@ -14552,23 +14524,38 @@
       "name": "internal/styles",
       "kind": "internal",
       "min": 436
+     },
+     {
+      "name": "internal/format",
+      "kind": "internal",
+      "min": 181
+     },
+     {
+      "name": "internal/meter",
+      "kind": "internal",
+      "min": 64
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
      }
     ],
     "withoutLit": {
-     "min": 56828,
-     "gzip": 14217
+     "min": 57029,
+     "gzip": 14344
     },
     "withLit": {
-     "min": 80073,
-     "gzip": 21875
+     "min": 80191,
+     "gzip": 22015
     }
    },
    "render": {
     "tag": "tc-context-window",
     "source": "demo",
     "runs": 7,
-    "cold": 27.4,
-    "first": 4.6,
+    "cold": 616.1,
+    "first": 3.8,
     "update": 1.3,
     "updateKind": "one item of parts replaced",
     "nodes": 359,
@@ -14578,14 +14565,14 @@
      "points": [
       {
        "items": 100,
-       "first": 16.2,
-       "update": 2.2,
+       "first": 15.1,
+       "update": 2.4,
        "nodes": 2468
       },
       {
        "items": 1000,
-       "first": 116.9,
-       "update": 8.8,
+       "first": 125.4,
+       "update": 12,
        "nodes": 22448
       }
      ]
@@ -15261,12 +15248,12 @@
    }
   },
   "cost-waterfall": {
-   "measuredAt": "2026-11-16",
-   "hash": "ea32f0baa9e1e1bd",
+   "measuredAt": "2026-12-05",
+   "hash": "866c3db8f3826602",
    "bundle": {
     "own": {
      "min": 20451,
-     "gzip": 6747
+     "gzip": 6792
     },
     "shared": [
      {
@@ -15317,20 +15304,20 @@
     ],
     "withoutLit": {
      "min": 28279,
-     "gzip": 9100
+     "gzip": 9158
     },
     "withLit": {
      "min": 49503,
-     "gzip": 16037
+     "gzip": 16131
     }
    },
    "render": {
     "tag": "tc-cost-waterfall",
     "source": "demo",
     "runs": 7,
-    "cold": 15.9,
-    "first": 4,
-    "update": 0.8,
+    "cold": 675.9,
+    "first": 2.8,
+    "update": 0.6,
     "updateKind": "one item of steps replaced",
     "nodes": 161,
     "scale": {
@@ -15339,14 +15326,14 @@
      "points": [
       {
        "items": 100,
-       "first": 14.1,
-       "update": 1.9,
+       "first": 21.7,
+       "update": 8.5,
        "nodes": 1556
       },
       {
        "items": 1000,
-       "first": 76.2,
-       "update": 17.3,
+       "first": 283.4,
+       "update": 19,
        "nodes": 15056
       }
      ]
@@ -16273,12 +16260,12 @@
    }
   },
   "decision-card": {
-   "measuredAt": "2026-11-16",
-   "hash": "f6b763fe30450a2a",
+   "measuredAt": "2026-12-05",
+   "hash": "28ac6cb69b3e7769",
    "bundle": {
     "own": {
-     "min": 30569,
-     "gzip": 8709
+     "min": 30173,
+     "gzip": 8687
     },
     "shared": [
      {
@@ -16307,6 +16294,11 @@
       "min": 1166
      },
      {
+      "name": "internal/decision-bar",
+      "kind": "internal",
+      "min": 778
+     },
+     {
       "name": "internal/look",
       "kind": "internal",
       "min": 444
@@ -16328,21 +16320,21 @@
      }
     ],
     "withoutLit": {
-     "min": 39548,
-     "gzip": 11383
+     "min": 39883,
+     "gzip": 11643
     },
     "withLit": {
-     "min": 62476,
-     "gzip": 18897
+     "min": 62733,
+     "gzip": 19163
     }
    },
    "render": {
     "tag": "tc-decision-card",
     "source": "demo",
     "runs": 7,
-    "cold": 37.2,
-    "first": 2.9,
-    "update": 0.4,
+    "cold": 280.5,
+    "first": 1.3,
+    "update": 0.2,
     "updateKind": "one item of options replaced",
     "nodes": 61,
     "scale": {
@@ -16351,14 +16343,14 @@
      "points": [
       {
        "items": 100,
-       "first": 4.9,
+       "first": 7.6,
        "update": 0.4,
        "nodes": 806
       },
       {
        "items": 1000,
-       "first": 30.5,
-       "update": 3.1,
+       "first": 33.7,
+       "update": 30.8,
        "nodes": 7706
       }
      ]
@@ -19711,12 +19703,12 @@
    }
   },
   "eval-scorecard": {
-   "measuredAt": "2026-11-13",
-   "hash": "1e68aea4c618a06f",
+   "measuredAt": "2026-12-05",
+   "hash": "0b5fe9719ba2921f",
    "bundle": {
     "own": {
      "min": 48934,
-     "gzip": 12417
+     "gzip": 12497
     },
     "shared": [
      {
@@ -19767,20 +19759,20 @@
     ],
     "withoutLit": {
      "min": 103793,
-     "gzip": 25492
+     "gzip": 25591
     },
     "withLit": {
      "min": 126718,
-     "gzip": 33025
+     "gzip": 33245
     }
    },
    "render": {
     "tag": "tc-eval-scorecard",
     "source": "demo",
     "runs": 7,
-    "cold": 11.1,
-    "first": 9.4,
-    "update": 1.6,
+    "cold": 505.8,
+    "first": 25.6,
+    "update": 2.1,
     "updateKind": "one item of cases replaced",
     "nodes": 2074,
     "scale": {
@@ -19789,8 +19781,8 @@
      "points": [
       {
        "items": 10000,
-       "first": 11.1,
-       "update": 3.2,
+       "first": 30.6,
+       "update": 4,
        "nodes": 2074
       }
      ]
@@ -20933,12 +20925,12 @@
    }
   },
   "fan-out-grid": {
-   "measuredAt": "2026-11-11",
-   "hash": "b89361ad10cb1e1a",
+   "measuredAt": "2026-12-05",
+   "hash": "b71426e0e47dacf3",
    "bundle": {
     "own": {
      "min": 32980,
-     "gzip": 9664
+     "gzip": 9709
     },
     "shared": [
      {
@@ -20984,20 +20976,20 @@
     ],
     "withoutLit": {
      "min": 42401,
-     "gzip": 12402
+     "gzip": 12460
     },
     "withLit": {
      "min": 65645,
-     "gzip": 20066
+     "gzip": 20154
     }
    },
    "render": {
     "tag": "tc-fan-out-grid",
     "source": "demo",
     "runs": 7,
-    "cold": 22.6,
-    "first": 6.6,
-    "update": 0.7,
+    "cold": 47.1,
+    "first": 6.1,
+    "update": 2.1,
     "updateKind": "one item of tasks replaced",
     "nodes": 176,
     "scale": {
@@ -21006,14 +20998,14 @@
      "points": [
       {
        "items": 100,
-       "first": 4.5,
+       "first": 3.8,
        "update": 0.4,
        "nodes": 136
       },
       {
        "items": 1000,
-       "first": 34.6,
-       "update": 2.5,
+       "first": 34,
+       "update": 3.2,
        "nodes": 1036
       }
      ]
@@ -22689,8 +22681,8 @@
    }
   },
   "generated-ui": {
-   "measuredAt": "2026-11-30",
-   "hash": "c6dea7cd8b8988d2",
+   "measuredAt": "2026-12-05",
+   "hash": "4bd391c5baa96b11",
    "bundle": {
     "own": {
      "min": 34126,
@@ -22701,6 +22693,11 @@
       "name": "Lit",
       "kind": "lit",
       "min": 27004
+     },
+     {
+      "name": "internal/answer-passage",
+      "kind": "internal",
+      "min": 28598
      },
      {
       "name": "internal/chart/element",
@@ -22763,9 +22760,19 @@
       "min": 4597
      },
      {
+      "name": "internal/comment",
+      "kind": "internal",
+      "min": 4446
+     },
+     {
       "name": "internal/chart/brush",
       "kind": "internal",
       "min": 4442
+     },
+     {
+      "name": "internal/answer-mark",
+      "kind": "internal",
+      "min": 3906
      },
      {
       "name": "internal/chart/stats",
@@ -22833,6 +22840,11 @@
       "min": 2443
      },
      {
+      "name": "internal/answer-text",
+      "kind": "internal",
+      "min": 2359
+     },
+     {
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 2174
@@ -22880,7 +22892,7 @@
      {
       "name": "internal/modal",
       "kind": "internal",
-      "min": 1599
+      "min": 1594
      },
      {
       "name": "internal/selection-toolbar",
@@ -22918,9 +22930,19 @@
       "min": 1088
      },
      {
+      "name": "internal/queued-notes",
+      "kind": "internal",
+      "min": 1081
+     },
+     {
       "name": "internal/chart/hexbin",
       "kind": "internal",
       "min": 943
+     },
+     {
+      "name": "internal/decision-bar",
+      "kind": "internal",
+      "min": 936
      },
      {
       "name": "internal/breakpoints",
@@ -22935,12 +22957,17 @@
      {
       "name": "internal/meter",
       "kind": "internal",
-      "min": 727
+      "min": 789
      },
      {
       "name": "internal/chart/canvas",
       "kind": "internal",
       "min": 666
+     },
+     {
+      "name": "internal/format",
+      "kind": "internal",
+      "min": 626
      },
      {
       "name": "internal/chart/highlight",
@@ -22961,11 +22988,6 @@
       "name": "internal/styles",
       "kind": "internal",
       "min": 466
-     },
-     {
-      "name": "internal/format",
-      "kind": "internal",
-      "min": 443
      },
      {
       "name": "internal/chart/lazy",
@@ -23000,7 +23022,7 @@
      {
       "name": "chat-composer",
       "kind": "element",
-      "min": 152557
+      "min": 152738
      },
      {
       "name": "review-center",
@@ -23053,19 +23075,9 @@
       "min": 65177
      },
      {
-      "name": "ai-answer",
-      "kind": "element",
-      "min": 64952
-     },
-     {
       "name": "client-context",
       "kind": "element",
       "min": 61692
-     },
-     {
-      "name": "cited-answer",
-      "kind": "element",
-      "min": 61584
      },
      {
       "name": "agent-plan",
@@ -23078,9 +23090,14 @@
       "min": 60097
      },
      {
+      "name": "ai-answer",
+      "kind": "element",
+      "min": 59577
+     },
+     {
       "name": "approval-card",
       "kind": "element",
-      "min": 58972
+      "min": 58691
      },
      {
       "name": "message-actions",
@@ -23210,7 +23227,7 @@
      {
       "name": "context-window",
       "kind": "element",
-      "min": 45439
+      "min": 45213
      },
      {
       "name": "data-handling-policy",
@@ -23273,16 +23290,6 @@
       "min": 42499
      },
      {
-      "name": "writing-assistant",
-      "kind": "element",
-      "min": 42066
-     },
-     {
-      "name": "comments-panel",
-      "kind": "element",
-      "min": 42049
-     },
-     {
       "name": "trigger-builder",
       "kind": "element",
       "min": 41007
@@ -23333,14 +23340,19 @@
       "min": 38815
      },
      {
-      "name": "agent-steering",
+      "name": "comments-panel",
       "kind": "element",
-      "min": 38476
+      "min": 38488
      },
      {
       "name": "approval-gates",
       "kind": "element",
       "min": 38425
+     },
+     {
+      "name": "agent-steering",
+      "kind": "element",
+      "min": 37982
      },
      {
       "name": "model-picker",
@@ -23473,14 +23485,14 @@
       "min": 31925
      },
      {
+      "name": "artifact-panel",
+      "kind": "element",
+      "min": 31834
+     },
+     {
       "name": "model-settings",
       "kind": "element",
       "min": 31821
-     },
-     {
-      "name": "artifact-panel",
-      "kind": "element",
-      "min": 31816
      },
      {
       "name": "handoff-brief",
@@ -23508,14 +23520,14 @@
       "min": 31004
      },
      {
+      "name": "retrieval-inspector",
+      "kind": "element",
+      "min": 30733
+     },
+     {
       "name": "fan-out-grid",
       "kind": "element",
       "min": 30729
-     },
-     {
-      "name": "retrieval-inspector",
-      "kind": "element",
-      "min": 30700
      },
      {
       "name": "bibliography",
@@ -23573,11 +23585,6 @@
       "min": 29371
      },
      {
-      "name": "comment-thread",
-      "kind": "element",
-      "min": 29341
-     },
-     {
       "name": "eval-criteria-editor",
       "kind": "element",
       "min": 29270
@@ -23598,11 +23605,6 @@
       "min": 28803
      },
      {
-      "name": "decision-card",
-      "kind": "element",
-      "min": 28525
-     },
-     {
       "name": "doc-status",
       "kind": "element",
       "min": 28314
@@ -23611,6 +23613,11 @@
       "name": "answer-arena",
       "kind": "element",
       "min": 28251
+     },
+     {
+      "name": "decision-card",
+      "kind": "element",
+      "min": 28011
      },
      {
       "name": "cell-inspector",
@@ -23666,6 +23673,11 @@
       "name": "run-compare",
       "kind": "element",
       "min": 27156
+     },
+     {
+      "name": "writing-assistant",
+      "kind": "element",
+      "min": 27115
      },
      {
       "name": "selection-toolbar",
@@ -23738,11 +23750,6 @@
       "min": 26058
      },
      {
-      "name": "context-tray",
-      "kind": "element",
-      "min": 26020
-     },
-     {
       "name": "agent-handoff",
       "kind": "element",
       "min": 25995
@@ -23751,6 +23758,11 @@
       "name": "invoice-credit",
       "kind": "element",
       "min": 25898
+     },
+     {
+      "name": "context-tray",
+      "kind": "element",
+      "min": 25856
      },
      {
       "name": "line-items",
@@ -23786,6 +23798,11 @@
       "name": "edit-region",
       "kind": "element",
       "min": 25164
+     },
+     {
+      "name": "comment-thread",
+      "kind": "element",
+      "min": 25147
      },
      {
       "name": "image-generation",
@@ -24048,11 +24065,6 @@
       "min": 21700
      },
      {
-      "name": "run-controls",
-      "kind": "element",
-      "min": 21699
-     },
-     {
       "name": "progress-tracker",
       "kind": "element",
       "min": 21631
@@ -24071,6 +24083,11 @@
       "name": "autonomy-dial",
       "kind": "element",
       "min": 21355
+     },
+     {
+      "name": "run-controls",
+      "kind": "element",
+      "min": 21353
      },
      {
       "name": "root-cause-tree",
@@ -24283,11 +24300,6 @@
       "min": 18969
      },
      {
-      "name": "session-context-bar",
-      "kind": "element",
-      "min": 18943
-     },
-     {
       "name": "person-hovercard",
       "kind": "element",
       "min": 18918
@@ -24296,6 +24308,11 @@
       "name": "test-run-result",
       "kind": "element",
       "min": 18845
+     },
+     {
+      "name": "session-context-bar",
+      "kind": "element",
+      "min": 18841
      },
      {
       "name": "branch-switcher",
@@ -24515,7 +24532,7 @@
      {
       "name": "assignee-picker",
       "kind": "element",
-      "min": 16619
+      "min": 16651
      },
      {
       "name": "file-tree",
@@ -24635,7 +24652,7 @@
      {
       "name": "asset-list",
       "kind": "element",
-      "min": 15229
+      "min": 15265
      },
      {
       "name": "legal-hold-manager",
@@ -24795,7 +24812,7 @@
      {
       "name": "session-state",
       "kind": "element",
-      "min": 13201
+      "min": 13191
      },
      {
       "name": "button",
@@ -25400,12 +25417,12 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 81442
+      "min": 81316
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
       "kind": "other",
-      "min": 14564
+      "min": 15322
      },
      {
       "name": "src/generative/schemas/tc-verification-queue.json",
@@ -25501,6 +25518,11 @@
       "name": "src/generative/schemas/tc-network-graph.json",
       "kind": "other",
       "min": 5398
+     },
+     {
+      "name": "src/generative/schemas/tc-ai-answer.json",
+      "kind": "other",
+      "min": 5282
      },
      {
       "name": "src/generative/schemas/tc-org-unit-card.json",
@@ -25613,11 +25635,6 @@
       "min": 4592
      },
      {
-      "name": "src/generative/schemas/tc-flow-builder.json",
-      "kind": "other",
-      "min": 4586
-     },
-     {
       "name": "src/generative/schemas/tc-pull-request.json",
       "kind": "other",
       "min": 4518
@@ -25638,14 +25655,14 @@
       "min": 4495
      },
      {
+      "name": "src/generative/schemas/tc-flow-builder.json",
+      "kind": "other",
+      "min": 4490
+     },
+     {
       "name": "src/generative/schemas/tc-handoff-brief.json",
       "kind": "other",
       "min": 4476
-     },
-     {
-      "name": "src/generative/schemas/tc-step-inspector.json",
-      "kind": "other",
-      "min": 4474
      },
      {
       "name": "src/generative/schemas/tc-waterfall-chart.json",
@@ -25656,6 +25673,11 @@
       "name": "src/generative/schemas/tc-channel-setup.json",
       "kind": "other",
       "min": 4400
+     },
+     {
+      "name": "src/generative/schemas/tc-step-inspector.json",
+      "kind": "other",
+      "min": 4378
      },
      {
       "name": "src/generative/schemas/tc-mcp-connection-manager.json",
@@ -25691,11 +25713,6 @@
       "name": "src/generative/schemas/tc-box-plot.json",
       "kind": "other",
       "min": 4294
-     },
-     {
-      "name": "src/generative/schemas/tc-step-picker.json",
-      "kind": "other",
-      "min": 4293
      },
      {
       "name": "src/generative/schemas/tc-radial-bar-chart.json",
@@ -25753,6 +25770,11 @@
       "min": 4217
      },
      {
+      "name": "src/generative/schemas/tc-step-picker.json",
+      "kind": "other",
+      "min": 4197
+     },
+     {
       "name": "src/generative/schemas/tc-reflection-gate.json",
       "kind": "other",
       "min": 4184
@@ -25803,11 +25825,6 @@
       "min": 4083
      },
      {
-      "name": "src/generative/schemas/tc-workflow-canvas.json",
-      "kind": "other",
-      "min": 4067
-     },
-     {
       "name": "src/generative/schemas/tc-request-log.json",
       "kind": "other",
       "min": 4065
@@ -25826,6 +25843,11 @@
       "name": "src/generative/schemas/tc-funnel-chart.json",
       "kind": "other",
       "min": 3982
+     },
+     {
+      "name": "src/generative/schemas/tc-workflow-canvas.json",
+      "kind": "other",
+      "min": 3971
      },
      {
       "name": "src/generative/schemas/tc-chord-chart.json",
@@ -26018,11 +26040,6 @@
       "min": 3450
      },
      {
-      "name": "src/generative/schemas/tc-app-directory.json",
-      "kind": "other",
-      "min": 3416
-     },
-     {
       "name": "src/generative/schemas/tc-cell-inspector.json",
       "kind": "other",
       "min": 3398
@@ -26051,6 +26068,11 @@
       "name": "src/generative/schemas/tc-agent-crew.json",
       "kind": "other",
       "min": 3321
+     },
+     {
+      "name": "src/generative/schemas/tc-app-directory.json",
+      "kind": "other",
+      "min": 3320
      },
      {
       "name": "src/generative/schemas/tc-prompt-starters.json",
@@ -26211,11 +26233,6 @@
       "name": "src/generative/schemas/tc-usage-meter.json",
       "kind": "other",
       "min": 3021
-     },
-     {
-      "name": "src/generative/schemas/tc-ai-answer.json",
-      "kind": "other",
-      "min": 3009
      },
      {
       "name": "src/generative/schemas/tc-edit-region.json",
@@ -26581,11 +26598,6 @@
       "name": "src/generative/schemas/tc-review-queue.json",
       "kind": "other",
       "min": 2628
-     },
-     {
-      "name": "src/generative/schemas/tc-cited-answer.json",
-      "kind": "other",
-      "min": 2621
      },
      {
       "name": "src/generative/schemas/tc-judge-sampling.json",
@@ -27078,11 +27090,6 @@
       "min": 2040
      },
      {
-      "name": "src/generative/schemas/tc-comment-thread.json",
-      "kind": "other",
-      "min": 2039
-     },
-     {
       "name": "src/generative/schemas/tc-score-survey.json",
       "kind": "other",
       "min": 2032
@@ -27158,6 +27165,11 @@
       "min": 1892
      },
      {
+      "name": "src/generative/schemas/tc-comment-thread.json",
+      "kind": "other",
+      "min": 1889
+     },
+     {
       "name": "src/generative/schemas/tc-activity-clock.json",
       "kind": "other",
       "min": 1881
@@ -27193,6 +27205,11 @@
       "min": 1842
      },
      {
+      "name": "src/generative/schemas/tc-writing-assistant.json",
+      "kind": "other",
+      "min": 1833
+     },
+     {
       "name": "src/generative/schemas/tc-evidence-gallery.json",
       "kind": "other",
       "min": 1830
@@ -27221,11 +27238,6 @@
       "name": "src/generative/schemas/tc-agent-fleet.json",
       "kind": "other",
       "min": 1786
-     },
-     {
-      "name": "src/generative/schemas/tc-writing-assistant.json",
-      "kind": "other",
-      "min": 1785
      },
      {
       "name": "src/generative/schemas/tc-search-history.json",
@@ -27265,7 +27277,7 @@
      {
       "name": "src/generative/schemas/tc-comments-panel.json",
       "kind": "other",
-      "min": 1709
+      "min": 1710
      },
      {
       "name": "src/generative/schemas/tc-check-status.json",
@@ -27854,21 +27866,21 @@
      }
     ],
     "withoutLit": {
-     "min": 12878022,
-     "gzip": 3220175
+     "min": 12827851,
+     "gzip": 3213387
     },
     "withLit": {
-     "min": 12789976,
-     "gzip": 3187290
+     "min": 12739743,
+     "gzip": 3179977
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 9.8,
-    "first": 1,
-    "update": 0.2,
+    "cold": 10.8,
+    "first": 0.7,
+    "update": 0.1,
     "updateKind": "re-render with the same data",
     "nodes": 9,
     "scale": null,
@@ -33026,12 +33038,12 @@
    }
   },
   "lineage-graph": {
-   "measuredAt": "2026-11-11",
-   "hash": "a8ed89daf1dc2cc5",
+   "measuredAt": "2026-12-05",
+   "hash": "307b9fb0cda73207",
    "bundle": {
     "own": {
      "min": 41076,
-     "gzip": 10710
+     "gzip": 10747
     },
     "shared": [
      {
@@ -33082,20 +33094,20 @@
     ],
     "withoutLit": {
      "min": 51160,
-     "gzip": 13932
+     "gzip": 14003
     },
     "withLit": {
      "min": 74324,
-     "gzip": 21603
+     "gzip": 21701
     }
    },
    "render": {
     "tag": "tc-lineage-graph",
     "source": "demo",
     "runs": 7,
-    "cold": 20.5,
-    "first": 3.2,
-    "update": 0.5,
+    "cold": 117.4,
+    "first": 1.2,
+    "update": 0.4,
     "updateKind": "one item of columns replaced",
     "nodes": 83,
     "scale": {
@@ -33104,14 +33116,14 @@
      "points": [
       {
        "items": 100,
-       "first": 0.8,
-       "update": 0.3,
+       "first": 1.2,
+       "update": 0.1,
        "nodes": 83
       },
       {
        "items": 1000,
-       "first": 1.3,
-       "update": 0.2,
+       "first": 1.5,
+       "update": 0.3,
        "nodes": 83
       }
      ]
@@ -33220,8 +33232,8 @@
    }
   },
   "live-session": {
-   "measuredAt": "2026-11-30",
-   "hash": "d0db6052d0ba1665",
+   "measuredAt": "2026-12-05",
+   "hash": "f89e322a0f06a9cf",
    "bundle": {
     "own": {
      "min": 13127,
@@ -33261,7 +33273,7 @@
      {
       "name": "internal/meter",
       "kind": "internal",
-      "min": 702
+      "min": 764
      },
      {
       "name": "internal/look",
@@ -33310,21 +33322,21 @@
      }
     ],
     "withoutLit": {
-     "min": 141320,
-     "gzip": 36634
+     "min": 141384,
+     "gzip": 36646
     },
     "withLit": {
-     "min": 163697,
-     "gzip": 44034
+     "min": 163759,
+     "gzip": 44044
     }
    },
    "render": {
     "tag": "tc-live-session",
     "source": "defaults",
     "runs": 7,
-    "cold": 27.7,
-    "first": 1.4,
-    "update": 0.1,
+    "cold": 76.4,
+    "first": 1.6,
+    "update": 0.2,
     "updateKind": "re-render with the same data",
     "nodes": 67,
     "scale": null,
@@ -35031,8 +35043,8 @@
    }
   },
   "meter-row": {
-   "measuredAt": "2026-11-22",
-   "hash": "a4c115ac862dcaa1",
+   "measuredAt": "2026-12-05",
+   "hash": "775ba02e61fa90af",
    "bundle": {
     "own": {
      "min": 8550,
@@ -35062,7 +35074,7 @@
      {
       "name": "internal/meter",
       "kind": "internal",
-      "min": 702
+      "min": 764
      },
      {
       "name": "internal/look",
@@ -35081,21 +35093,21 @@
      }
     ],
     "withoutLit": {
-     "min": 16198,
-     "gzip": 5796
+     "min": 16260,
+     "gzip": 5803
     },
     "withLit": {
-     "min": 37297,
-     "gzip": 12813
+     "min": 37359,
+     "gzip": 12820
     }
    },
    "render": {
     "tag": "tc-meter-row",
     "source": "demo",
     "runs": 7,
-    "cold": 5,
-    "first": 0.3,
-    "update": 0.1,
+    "cold": 13.8,
+    "first": 1,
+    "update": 0.2,
     "updateKind": "re-render with the same data",
     "nodes": 7,
     "scale": null,
@@ -36314,12 +36326,12 @@
    }
   },
   "multimodal-input": {
-   "measuredAt": "2026-11-11",
-   "hash": "08204226d3d15952",
+   "measuredAt": "2026-12-05",
+   "hash": "2678bfc8d621974f",
    "bundle": {
     "own": {
      "min": 29243,
-     "gzip": 9332
+     "gzip": 9399
     },
     "shared": [
      {
@@ -36375,20 +36387,20 @@
     ],
     "withoutLit": {
      "min": 37526,
-     "gzip": 11774
+     "gzip": 11859
     },
     "withLit": {
      "min": 61217,
-     "gzip": 19567
+     "gzip": 19684
     }
    },
    "render": {
     "tag": "tc-multimodal-input",
     "source": "demo",
     "runs": 7,
-    "cold": 17.8,
-    "first": 1.6,
-    "update": 0.3,
+    "cold": 28.1,
+    "first": 0.9,
+    "update": 0.2,
     "updateKind": "one item of accept replaced",
     "nodes": 14,
     "scale": {
@@ -36397,13 +36409,13 @@
      "points": [
       {
        "items": 100,
-       "first": 1.7,
-       "update": 0.2,
+       "first": 0.7,
+       "update": 0,
        "nodes": 14
       },
       {
        "items": 1000,
-       "first": 1.2,
+       "first": 0.7,
        "update": 0.1,
        "nodes": 14
       }
@@ -38397,12 +38409,12 @@
    }
   },
   "parallel-attempts": {
-   "measuredAt": "2026-11-11",
-   "hash": "0cb2bd18821d0d86",
+   "measuredAt": "2026-12-05",
+   "hash": "b6784ecb34375822",
    "bundle": {
     "own": {
      "min": 30126,
-     "gzip": 7137
+     "gzip": 7152
     },
     "shared": [
      {
@@ -38448,20 +38460,20 @@
     ],
     "withoutLit": {
      "min": 38414,
-     "gzip": 9647
+     "gzip": 9688
     },
     "withLit": {
      "min": 59929,
-     "gzip": 16695
+     "gzip": 16788
     }
    },
    "render": {
     "tag": "tc-parallel-attempts",
     "source": "demo",
     "runs": 7,
-    "cold": 20.4,
-    "first": 2.4,
-    "update": 0.4,
+    "cold": 44.9,
+    "first": 3.2,
+    "update": 0.5,
     "updateKind": "one item of attempts replaced",
     "nodes": 82,
     "scale": {
@@ -38470,14 +38482,14 @@
      "points": [
       {
        "items": 100,
-       "first": 28.9,
+       "first": 21,
        "update": 2.9,
        "nodes": 1618
       },
       {
        "items": 1000,
-       "first": 201.1,
-       "update": 22.5,
+       "first": 261,
+       "update": 33.8,
        "nodes": 16018
       }
      ]
@@ -39837,12 +39849,12 @@
    }
   },
   "policy-simulator": {
-   "measuredAt": "2026-11-11",
-   "hash": "78dbd7b81024bc94",
+   "measuredAt": "2026-12-05",
+   "hash": "8a3b041c47e6413d",
    "bundle": {
     "own": {
      "min": 34457,
-     "gzip": 9266
+     "gzip": 9304
     },
     "shared": [
      {
@@ -39888,20 +39900,20 @@
     ],
     "withoutLit": {
      "min": 44175,
-     "gzip": 12189
+     "gzip": 12248
     },
     "withLit": {
      "min": 65350,
-     "gzip": 19044
+     "gzip": 19140
     }
    },
    "render": {
     "tag": "tc-policy-simulator",
     "source": "demo",
     "runs": 7,
-    "cold": 24.9,
-    "first": 3.6,
-    "update": 0.4,
+    "cold": 74.1,
+    "first": 2.9,
+    "update": 0.3,
     "updateKind": "one item of ruleClasses replaced",
     "nodes": 132,
     "scale": {
@@ -39910,14 +39922,14 @@
      "points": [
       {
        "items": 100,
-       "first": 5.8,
-       "update": 0.4,
+       "first": 5.1,
+       "update": 0.2,
        "nodes": 227
       },
       {
        "items": 1000,
-       "first": 15.1,
-       "update": 1.5,
+       "first": 13.9,
+       "update": 0.9,
        "nodes": 1127
       }
      ]
@@ -43028,8 +43040,8 @@
    }
   },
   "rate-limit-status": {
-   "measuredAt": "2026-11-22",
-   "hash": "e634a1087a1c1d22",
+   "measuredAt": "2026-12-05",
+   "hash": "53666cc663899597",
    "bundle": {
     "own": {
      "min": 17123,
@@ -43059,7 +43071,7 @@
      {
       "name": "internal/meter",
       "kind": "internal",
-      "min": 702
+      "min": 764
      },
      {
       "name": "internal/look",
@@ -43088,21 +43100,21 @@
      }
     ],
     "withoutLit": {
-     "min": 25574,
-     "gzip": 8351
+     "min": 25636,
+     "gzip": 8361
     },
     "withLit": {
-     "min": 47836,
-     "gzip": 15767
+     "min": 47898,
+     "gzip": 15778
     }
    },
    "render": {
     "tag": "tc-rate-limit-status",
     "source": "demo",
     "runs": 7,
-    "cold": 12.7,
-    "first": 3.3,
-    "update": 1,
+    "cold": 481,
+    "first": 4.6,
+    "update": 2,
     "updateKind": "one item of rows replaced",
     "nodes": 121,
     "scale": {
@@ -43111,14 +43123,14 @@
      "points": [
       {
        "items": 100,
-       "first": 38.1,
-       "update": 9.4,
+       "first": 52,
+       "update": 11.2,
        "nodes": 3419
       },
       {
        "items": 1000,
-       "first": 197.4,
-       "update": 69.6,
+       "first": 695.8,
+       "update": 70.1,
        "nodes": 34019
       }
      ]
@@ -44562,12 +44574,12 @@
    }
   },
   "retrieval-inspector": {
-   "measuredAt": "2026-11-11",
-   "hash": "bfd896563c56c33f",
+   "measuredAt": "2026-12-05",
+   "hash": "68b96c9965be0b5f",
    "bundle": {
     "own": {
-     "min": 32869,
-     "gzip": 9303
+     "min": 32902,
+     "gzip": 9369
     },
     "shared": [
      {
@@ -44617,31 +44629,31 @@
      }
     ],
     "withoutLit": {
-     "min": 61952,
-     "gzip": 17485
+     "min": 61985,
+     "gzip": 17566
     },
     "withLit": {
-     "min": 84877,
-     "gzip": 25019
+     "min": 84910,
+     "gzip": 25080
     }
    },
    "render": {
     "tag": "tc-retrieval-inspector",
     "source": "demo",
     "runs": 7,
-    "cold": 22.7,
-    "first": 9.7,
-    "update": 0.6,
+    "cold": 245.4,
+    "first": 9,
+    "update": 0.7,
     "updateKind": "one item of chunks replaced",
     "nodes": 1336,
     "scale": {
      "property": "chunks",
-     "demoItems": 400,
+     "demoItems": 800,
      "points": [
       {
        "items": 10000,
-       "first": 11.6,
-       "update": 1.6,
+       "first": 10.9,
+       "update": 1.8,
        "nodes": 1336
       }
      ]
@@ -46193,12 +46205,12 @@
    }
   },
   "run-compare": {
-   "measuredAt": "2026-11-11",
-   "hash": "33a762bcf264c99d",
+   "measuredAt": "2026-12-05",
+   "hash": "0935423e476cd97a",
    "bundle": {
     "own": {
      "min": 29316,
-     "gzip": 8773
+     "gzip": 8832
     },
     "shared": [
      {
@@ -46249,19 +46261,19 @@
     ],
     "withoutLit": {
      "min": 80781,
-     "gzip": 20320
+     "gzip": 20472
     },
     "withLit": {
      "min": 100645,
-     "gzip": 26759
+     "gzip": 26930
     }
    },
    "render": {
     "tag": "tc-run-compare",
     "source": "demo",
     "runs": 7,
-    "cold": 21.9,
-    "first": 3.4,
+    "cold": 56.4,
+    "first": 2.5,
     "update": 0.3,
     "updateKind": "re-render with the same data",
     "nodes": 106,
@@ -46284,23 +46296,23 @@
    }
   },
   "run-controls": {
-   "measuredAt": "2026-11-16",
-   "hash": "cd286b6f9c01b329",
+   "measuredAt": "2026-12-05",
+   "hash": "bd217fe059e5caf4",
    "bundle": {
     "own": {
-     "min": 23734,
-     "gzip": 6973
+     "min": 23385,
+     "gzip": 7005
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 21927
+      "min": 21926
      },
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 3113
+      "min": 3110
      },
      {
       "name": "internal/base",
@@ -46311,6 +46323,11 @@
       "name": "internal/kit",
       "kind": "internal",
       "min": 1348
+     },
+     {
+      "name": "internal/queued-notes",
+      "kind": "internal",
+      "min": 1045
      },
      {
       "name": "internal/look",
@@ -46325,60 +46342,20 @@
      {
       "name": "internal/controllers",
       "kind": "internal",
-      "min": 132
+      "min": 383
      }
     ],
     "withoutLit": {
-     "min": 31370,
-     "gzip": 9079
+     "min": 32422,
+     "gzip": 9666
     },
     "withLit": {
-     "min": 54534,
-     "gzip": 16792
+     "min": 55479,
+     "gzip": 17395
     }
    },
    "render": {
-    "tag": "tc-run-controls",
-    "source": "demo",
-    "runs": 7,
-    "cold": 16.5,
-    "first": 2.7,
-    "update": 0.5,
-    "updateKind": "one item of queue replaced",
-    "nodes": 37,
-    "scale": {
-     "property": "queue",
-     "demoItems": 1,
-     "points": [
-      {
-       "items": 100,
-       "first": 10.3,
-       "update": 0.4,
-       "nodes": 730
-      },
-      {
-       "items": 1000,
-       "first": 27,
-       "update": 2.5,
-       "nodes": 7030
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
+    "error": "page.waitForSelector: Timeout 60000ms exceeded."
    }
   },
   "run-estimate": {
@@ -46480,12 +46457,12 @@
    }
   },
   "run-inspector": {
-   "measuredAt": "2026-11-16",
-   "hash": "85dd9e02492049fc",
+   "measuredAt": "2026-12-05",
+   "hash": "94a6d720798749e3",
    "bundle": {
     "own": {
      "min": 17773,
-     "gzip": 6141
+     "gzip": 6179
     },
     "shared": [
      {
@@ -46541,20 +46518,20 @@
     ],
     "withoutLit": {
      "min": 71435,
-     "gzip": 18324
+     "gzip": 18422
     },
     "withLit": {
      "min": 94451,
-     "gzip": 25944
+     "gzip": 26082
     }
    },
    "render": {
     "tag": "tc-run-inspector",
     "source": "defaults",
     "runs": 7,
-    "cold": 19,
-    "first": 0.9,
-    "update": 0.2,
+    "cold": 265.3,
+    "first": 2.4,
+    "update": 0.4,
     "updateKind": "re-render with the same data",
     "nodes": 45,
     "scale": null,
@@ -47564,12 +47541,12 @@
    }
   },
   "schedule-card": {
-   "measuredAt": "2026-11-13",
-   "hash": "75a5e5514df509bd",
+   "measuredAt": "2026-12-05",
+   "hash": "1ced3f36db81bd64",
    "bundle": {
     "own": {
      "min": 17879,
-     "gzip": 6239
+     "gzip": 6276
     },
     "shared": [
      {
@@ -47625,20 +47602,20 @@
     ],
     "withoutLit": {
      "min": 26001,
-     "gzip": 8624
+     "gzip": 8678
     },
     "withLit": {
      "min": 48350,
-     "gzip": 16024
+     "gzip": 16123
     }
    },
    "render": {
     "tag": "tc-schedule-card",
     "source": "demo",
     "runs": 7,
-    "cold": 8.8,
-    "first": 1.8,
-    "update": 0.8,
+    "cold": 967,
+    "first": 2.2,
+    "update": 1,
     "updateKind": "one item of runs replaced",
     "nodes": 139,
     "scale": {
@@ -47647,14 +47624,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2,
-       "update": 0.7,
+       "first": 2.4,
+       "update": 0.8,
        "nodes": 157
       },
       {
        "items": 1000,
-       "first": 1.9,
-       "update": 0.7,
+       "first": 2.1,
+       "update": 0.8,
        "nodes": 157
       }
      ]
@@ -49360,12 +49337,12 @@
    }
   },
   "session-context-bar": {
-   "measuredAt": "2026-11-16",
-   "hash": "e66338fa52951840",
+   "measuredAt": "2026-12-05",
+   "hash": "5ccbac9920983a80",
    "bundle": {
     "own": {
-     "min": 21152,
-     "gzip": 6965
+     "min": 21106,
+     "gzip": 7037
     },
     "shared": [
      {
@@ -49399,6 +49376,11 @@
       "min": 1101
      },
      {
+      "name": "internal/meter",
+      "kind": "internal",
+      "min": 764
+     },
+     {
       "name": "internal/look",
       "kind": "internal",
       "min": 444
@@ -49415,21 +49397,21 @@
      }
     ],
     "withoutLit": {
-     "min": 38320,
-     "gzip": 12159
+     "min": 39068,
+     "gzip": 12440
     },
     "withLit": {
-     "min": 61427,
-     "gzip": 19708
+     "min": 62084,
+     "gzip": 19999
     }
    },
    "render": {
     "tag": "tc-session-context-bar",
     "source": "demo",
     "runs": 7,
-    "cold": 14.1,
-    "first": 1,
-    "update": 0.4,
+    "cold": 152.6,
+    "first": 1.6,
+    "update": 0.5,
     "updateKind": "one item of terms replaced",
     "nodes": 66,
     "scale": {
@@ -49438,14 +49420,14 @@
      "points": [
       {
        "items": 100,
-       "first": 6.7,
-       "update": 1.5,
+       "first": 9.6,
+       "update": 2,
        "nodes": 1238
       },
       {
        "items": 1000,
-       "first": 64.4,
-       "update": 16.7,
+       "first": 109.6,
+       "update": 41.9,
        "nodes": 12590
       }
      ]
@@ -49571,8 +49553,8 @@
    }
   },
   "session-panel": {
-   "measuredAt": "2026-11-30",
-   "hash": "a5f69ceaf7822f70",
+   "measuredAt": "2026-12-05",
+   "hash": "f89860572fc481ec",
    "bundle": {
     "own": {
      "min": 8430,
@@ -49582,7 +49564,7 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 22602
+      "min": 22601
      },
      {
       "name": "internal/settings",
@@ -49592,12 +49574,12 @@
      {
       "name": "internal/popover",
       "kind": "internal",
-      "min": 9302
+      "min": 9308
      },
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 3113
+      "min": 3110
      },
      {
       "name": "internal/base",
@@ -49617,7 +49599,7 @@
      {
       "name": "internal/meter",
       "kind": "internal",
-      "min": 706
+      "min": 764
      },
      {
       "name": "internal/look",
@@ -49676,20 +49658,20 @@
      }
     ],
     "withoutLit": {
-     "min": 111038,
-     "gzip": 28192
+     "min": 111102,
+     "gzip": 28210
     },
     "withLit": {
-     "min": 133559,
-     "gzip": 35777
+     "min": 133623,
+     "gzip": 35790
     }
    },
    "render": {
     "tag": "tc-session-panel",
     "source": "defaults",
     "runs": 7,
-    "cold": 3.9,
-    "first": 0.3,
+    "cold": 3,
+    "first": 0.2,
     "update": 0.1,
     "updateKind": "re-render with the same data",
     "nodes": 1,
@@ -49712,28 +49694,28 @@
    }
   },
   "session-state": {
-   "measuredAt": "2026-11-11",
-   "hash": "8cd9bc3b076f4365",
+   "measuredAt": "2026-12-05",
+   "hash": "5eaf46195584466d",
    "bundle": {
     "own": {
-     "min": 15131,
-     "gzip": 5136
+     "min": 15162,
+     "gzip": 5178
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 18956
+      "min": 18955
      },
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 3113
+      "min": 3110
      },
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 1864
+      "min": 1868
      },
      {
       "name": "internal/kit",
@@ -49748,30 +49730,35 @@
      {
       "name": "internal/styles",
       "kind": "internal",
-      "min": 435
+      "min": 436
      },
      {
       "name": "internal/controllers",
       "kind": "internal",
       "min": 132
+     },
+     {
+      "name": "internal/meter",
+      "kind": "internal",
+      "min": 64
      }
     ],
     "withoutLit": {
-     "min": 22765,
-     "gzip": 7337
+     "min": 22900,
+     "gzip": 7413
     },
     "withLit": {
-     "min": 42854,
-     "gzip": 13829
+     "min": 42904,
+     "gzip": 13952
     }
    },
    "render": {
     "tag": "tc-session-state",
     "source": "demo",
     "runs": 7,
-    "cold": 19.7,
-    "first": 1.4,
-    "update": 0.5,
+    "cold": 175,
+    "first": 1.1,
+    "update": 0.3,
     "updateKind": "one item of chips replaced",
     "nodes": 46,
     "scale": {
@@ -49780,14 +49767,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.7,
+       "first": 4.9,
        "update": 0.3,
        "nodes": 238
       },
       {
        "items": 1000,
-       "first": 19.2,
-       "update": 2.2,
+       "first": 11.3,
+       "update": 1.5,
        "nodes": 2038
       }
      ]
@@ -56933,8 +56920,8 @@
    }
   },
   "trace-waterfall": {
-   "measuredAt": "2026-11-30",
-   "hash": "a85029642143d68e",
+   "measuredAt": "2026-12-05",
+   "hash": "1d59d94dbb08a375",
    "bundle": {
     "own": {
      "min": 67194,
@@ -56989,20 +56976,20 @@
     ],
     "withoutLit": {
      "min": 78442,
-     "gzip": 20699
+     "gzip": 20696
     },
     "withLit": {
      "min": 101563,
-     "gzip": 28149
+     "gzip": 28159
     }
    },
    "render": {
     "tag": "tc-trace-waterfall",
     "source": "demo",
     "runs": 7,
-    "cold": 28.1,
-    "first": 2.4,
-    "update": 0.9,
+    "cold": 441.7,
+    "first": 1.8,
+    "update": 1,
     "updateKind": "re-render with the same data",
     "nodes": 95,
     "scale": null,
@@ -58123,8 +58110,8 @@
    }
   },
   "usage-meter": {
-   "measuredAt": "2026-11-22",
-   "hash": "2877d20c19222cad",
+   "measuredAt": "2026-12-05",
+   "hash": "59d5bd66850dc9c4",
    "bundle": {
     "own": {
      "min": 48232,
@@ -58154,7 +58141,7 @@
      {
       "name": "internal/meter",
       "kind": "internal",
-      "min": 702
+      "min": 764
      },
      {
       "name": "internal/look",
@@ -58183,21 +58170,21 @@
      }
     ],
     "withoutLit": {
-     "min": 56618,
-     "gzip": 15197
+     "min": 56680,
+     "gzip": 15209
     },
     "withLit": {
-     "min": 79775,
-     "gzip": 22948
+     "min": 79837,
+     "gzip": 22961
     }
    },
    "render": {
     "tag": "tc-usage-meter",
     "source": "demo",
     "runs": 7,
-    "cold": 17.4,
-    "first": 1.8,
-    "update": 0.2,
+    "cold": 28.5,
+    "first": 2.9,
+    "update": 0.5,
     "updateKind": "one item of daily replaced",
     "nodes": 149,
     "scale": {
@@ -58206,21 +58193,21 @@
      "points": [
       {
        "items": 100,
-       "first": 2.5,
-       "update": 0.2,
+       "first": 6.1,
+       "update": 0.5,
        "nodes": 289
       },
       {
        "items": 1000,
-       "first": 14.6,
-       "update": 1.7,
+       "first": 39.6,
+       "update": 4.1,
        "nodes": 2089
       }
      ]
     },
     "idle": {
      "visible": {
-      "frames": 60,
+      "frames": 59,
       "timers": 0
      },
      "away": {
@@ -59892,28 +59879,38 @@
    }
   },
   "writing-assistant": {
-   "measuredAt": "2026-11-11",
-   "hash": "38ab9065fb8e641f",
+   "measuredAt": "2026-12-05",
+   "hash": "e503d358bf1dcadf",
    "bundle": {
     "own": {
-     "min": 44102,
-     "gzip": 10925
+     "min": 29159,
+     "gzip": 8780
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 21680
+      "min": 22788
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9307
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 4325
      },
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 3113
+      "min": 3110
      },
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 1868
+      "min": 1878
      },
      {
       "name": "internal/kit",
@@ -59921,54 +59918,124 @@
       "min": 1348
      },
      {
-      "name": "internal/controllers",
+      "name": "internal/util",
       "kind": "internal",
-      "min": 582
+      "min": 1149
      },
      {
       "name": "internal/look",
       "kind": "internal",
-      "min": 444
+      "min": 445
      },
      {
       "name": "internal/styles",
       "kind": "internal",
       "min": 436
+     },
+     {
+      "name": "internal/safe-url",
+      "kind": "internal",
+      "min": 329
+     },
+     {
+      "name": "internal/format",
+      "kind": "internal",
+      "min": 276
+     },
+     {
+      "name": "internal/trigger-tip",
+      "kind": "internal",
+      "min": 141
+     },
+     {
+      "name": "internal/safe-media",
+      "kind": "internal",
+      "min": 120
+     },
+     {
+      "name": "chat-composer",
+      "kind": "element",
+      "min": 151929
+     },
+     {
+      "name": "prompt-library",
+      "kind": "element",
+      "min": 48823
+     },
+     {
+      "name": "mention-picker",
+      "kind": "element",
+      "min": 40712
+     },
+     {
+      "name": "model-picker",
+      "kind": "element",
+      "min": 37133
+     },
+     {
+      "name": "segmented-control",
+      "kind": "element",
+      "min": 33077
+     },
+     {
+      "name": "model-settings",
+      "kind": "element",
+      "min": 31460
+     },
+     {
+      "name": "context-tray",
+      "kind": "element",
+      "min": 25607
+     },
+     {
+      "name": "prompt-starters",
+      "kind": "element",
+      "min": 15883
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
+     },
+     {
+      "name": "src/internal/ease.ts",
+      "kind": "other",
+      "min": 28
      }
     ],
     "withoutLit": {
-     "min": 52130,
-     "gzip": 13200
+     "min": 439684,
+     "gzip": 103559
     },
     "withLit": {
-     "min": 75057,
-     "gzip": 20735
+     "min": 461105,
+     "gzip": 110727
     }
    },
    "render": {
     "tag": "tc-writing-assistant",
     "source": "demo",
     "runs": 7,
-    "cold": 24.4,
-    "first": 1,
-    "update": 0.2,
+    "cold": 86.1,
+    "first": 2.4,
+    "update": 0.4,
     "updateKind": "one item of suggestions replaced",
-    "nodes": 33,
+    "nodes": 115,
     "scale": {
      "property": "suggestions",
      "demoItems": 3,
      "points": [
       {
        "items": 100,
-       "first": 2.5,
-       "update": 0.3,
-       "nodes": 130
+       "first": 12.2,
+       "update": 0.8,
+       "nodes": 1279
       },
       {
        "items": 1000,
-       "first": 11.9,
-       "update": 1.2,
-       "nodes": 1030
+       "first": 94.8,
+       "update": 7.3,
+       "nodes": 12079
       }
      ]
     },

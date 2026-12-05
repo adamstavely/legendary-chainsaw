@@ -4,7 +4,7 @@
 
 # JSON Viewer
 
-**AI & chat** · New
+**Workspace & sessions** · New
 
 A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog
 

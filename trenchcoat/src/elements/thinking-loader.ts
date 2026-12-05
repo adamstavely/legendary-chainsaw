@@ -10,7 +10,7 @@ import { formatElapsed, pixelGrid, pixelMarkCss, type PixelPattern } from "./int
 export { formatElapsed } from "./internal/pixel-mark";
 
 /*
- * <tc-thinking-loader> – the Lit port of src/components/thinking-loader.tsx: a small "the model is working" pill.
+ * <tc-thinking-loader> – the Lit port of the former React thinking-loader component: a small "the model is working" pill.
  * A mark and a label with a light sweeping over it. The label walks through phases (Thinking → Searching the web →
  * …): the old one rolls up and blurs out, the new one rolls in, and the pill glides to its new width. When done, the
  * mark turns into a check and the label settles on "Thought for 6s".

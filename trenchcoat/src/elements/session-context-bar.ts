@@ -6,6 +6,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { ToolbarController } from "./internal/controllers";
 import type { Look } from "./internal/look";
+import { meterBar, meterTone } from "./internal/meter";
 import { PopoverController } from "./internal/popover";
 import { tokenMs } from "./internal/util";
 
@@ -283,23 +284,25 @@ export class TcSessionContextBar extends TcElement {
 
   /* ---------- Parts ---------- */
 
-  private meterTone(t: SessionTerm): SessionTermTone {
+  private toneOf(t: SessionTerm): SessionTermTone {
     if (t.tone) return t.tone;
-    const m = t.meter ?? 0;
-    return m >= this.meterDanger ? "danger" : m >= this.meterWarn ? "warning" : "neutral";
+    const tone = meterTone(t.meter ?? 0, this.meterWarn, this.meterDanger);
+    return tone === "normal" ? "neutral" : tone;
   }
 
+  /** The budget's small meter – inside a button it's hidden, the button's words say it */
   private meter(t: SessionTerm, inButton: boolean) {
     if (t.meter === undefined) return nothing;
     const pct = Math.round(Math.max(0, Math.min(1, t.meter)) * 100);
+    const tone = this.toneOf(t);
     const bar = html`<span class="ui-scxb__meter-fill" style=${styleMap({ width: `${pct}%` })}></span>`;
     return inButton
-      ? html`<span class="ui-scxb__meter" data-tone=${this.meterTone(t)} aria-hidden="true">${bar}</span>`
-      : html`<span class="ui-scxb__meter" data-tone=${this.meterTone(t)} .role=${"meter"} aria-label=${this.labelOf(t)} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${pct} aria-valuetext=${t.value}>${bar}</span>`;
+      ? html`<span class="ui-scxb__meter" data-tone=${tone} aria-hidden="true">${bar}</span>`
+      : meterBar({ cls: "ui-scxb__meter", tag: "span", tone, label: this.labelOf(t), max: 100, now: pct, valueText: t.value, content: bar });
   }
 
   private body(t: SessionTerm, inButton: boolean): TemplateResult {
-    const tone = t.meter !== undefined ? this.meterTone(t) : (t.tone ?? "neutral");
+    const tone = t.meter !== undefined ? this.toneOf(t) : (t.tone ?? "neutral");
     return html`<span class="ui-scxb__label">${this.labelOf(t)}</span><span class="ui-scxb__sr">: </span>${tone !== "neutral" && t.meter === undefined
         ? html`<span class="ui-scxb__dot" data-tone=${tone} aria-hidden="true"></span>`
         : nothing}<span class="ui-scxb__value">${t.value}</span>${this.meter(t, inButton)}`;

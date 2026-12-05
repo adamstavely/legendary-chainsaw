@@ -4,7 +4,7 @@
 
 # Agent Face
 
-**AI & chat** · New
+**Agents** · New
 
 Donovan's animated face, which shows what the agent is doing – nine states that blend on springs, blinks and glances, a nod or a hop, sharp from 16 to 256 px and resting when it isn't busy
 

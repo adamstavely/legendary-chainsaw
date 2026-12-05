@@ -27,6 +27,10 @@ export class ChatComposer {
   @Input() set hideApproval(v: TcChatComposer["hideApproval"] | "" | "true" | "false") {
     this.#el.hideApproval = typeof v === "string" ? v !== "false" : v;
   }
+  /** Leave out the plus button that adds an attachment (tc-attach) */
+  @Input() set hideAttach(v: TcChatComposer["hideAttach"] | "" | "true" | "false") {
+    this.#el.hideAttach = typeof v === "string" ? v !== "false" : v;
+  }
   /** Placeholder of the message field */
   @Input() set placeholder(v: TcChatComposer["placeholder"]) {
     this.#el.placeholder = v;
@@ -121,7 +125,10 @@ export class ChatComposer {
   @Input() set contextLimit(v: TcChatComposer["contextLimit"] | `${number}`) {
     this.#el.contextLimit = typeof v === "string" ? Number(v) : v;
   }
-  /** Where the model switch is: in the card (the default), or in the toolbar row as tc-model-picker's menu */
+  /**
+   * Where the model switch is: in the card (the default), in the toolbar row as tc-model-picker's menu, or "none" – left
+   * out, for a composer that talks to one model
+   */
   @Input() set modelSwitcher(v: TcChatComposer["modelSwitcher"]) {
     this.#el.modelSwitcher = v;
   }

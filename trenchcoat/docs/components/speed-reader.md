@@ -4,7 +4,7 @@
 
 # Speed Reader
 
-**AI & chat** · New
+**Utilities** · New
 
 Speed reading one word at a time in a fixed frame – the recognition point on a guide mark, longer pauses at sentence ends, 100–1000 words a minute, 1–3 words at a time, a scrubber with the time left, and the sentence around the word when paused
 

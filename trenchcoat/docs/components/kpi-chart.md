@@ -487,7 +487,7 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 What it renders doesn't grow with labels (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 4 React commits (clean), 4 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -542,5 +542,6 @@ What it renders doesn't grow with labels (tested to 1,000 items).
 
 ## Changelog
 
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
 - kpi-chart, progress-tracker, setup-guide and writing-assistant now sit on the Standard tray.
 - kpi-chart `fill`, inline-diff `fill`, usage-meter `layout="wide"` – what screens used to force by overriding internals.

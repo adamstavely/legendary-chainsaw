@@ -47,7 +47,7 @@ winning answer as `winnerId` – its `id`, or its model's name.
 ### When not to use
 
 - Comparing two whole runs – steps, cost and time, not only the final text – use [Run Compare](run-compare.md).
-- A single answer with its sources – use [Cited Answer](cited-answer.md).
+- A single answer with its sources – use [AI Answer](ai-answer.md).
 - Letting people choose which model to use from now on – use [Model Picker](model-picker.md).
 
 ## Anatomy
@@ -586,7 +586,7 @@ What it renders doesn't grow with reasons (tested to 1,000 items).
 ## Related
 
 - [Run Compare](run-compare.md) – Two runs or two prompt versions side by side – outputs, steps, cost and time, with every difference highlighted
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Model Picker](model-picker.md) – The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, while the tray rolls the first-token time and price
 
 ## Changelog

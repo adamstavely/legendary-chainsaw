@@ -9,7 +9,7 @@
 The approval requests of one agent run as a stack of cards – the one to decide now on top with who asks, the diff or arguments and the steps it holds; approve, reject or ask for changes with a note, and it drops into the decided list while the next rises
 
 - **Element:** `<tc-approval-gates>`
-- **Size:** 28.0 KB gzip · 105.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.2 KB gzip · 105.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -477,7 +477,7 @@ and focus goes to it. A decision with changes is announced as “Approved with c
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -489,12 +489,13 @@ and focus goes to it. A decision with changes is announced as “Approved with c
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/decision-bar` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| [approval-card](approval-card.md) · Element it renders | 56.9 KB | – |
-| **Added to a page that already has Lit** | **105.7 KB** | **28.0 KB** |
-| With Lit – the first component on a page | 127.9 KB | 35.3 KB |
+| [approval-card](approval-card.md) · Element it renders | 56.7 KB | – |
+| **Added to a page that already has Lit** | **105.9 KB** | **28.3 KB** |
+| With Lit – the first component on a page | 128.1 KB | 35.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,13 +503,13 @@ and focus goes to it. A decision with changes is announced as “Approved with c
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of gates replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.3 ms | gates: first render, 510 nodes; update 0.3 ms |
-| 1,000 items | 24 ms | gates: first render, 4,110 nodes; update 2.8 ms |
+| First render | **1.8 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of gates replaced |
+| First on the page | 46 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.2 ms | gates: first render, 510 nodes; update 0.3 ms |
+| 1,000 items | 35 ms | gates: first render, 4,110 nodes; update 3.3 ms |
 
-1,000 items of gates: 24 ms, 4,110 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of gates: 35 ms, 4,110 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

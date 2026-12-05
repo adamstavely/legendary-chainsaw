@@ -4,7 +4,7 @@
 
 # Before After
 
-**AI & chat** · New
+**Workspace & sessions** · New
 
 An original and its edit in one frame with a divider to drag between them – labelled sides, arrow keys on the divider, vertical stacking, and a switch to side by side
 

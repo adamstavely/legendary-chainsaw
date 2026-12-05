@@ -43,7 +43,7 @@ logo on top; there is no brand line otherwise. The whole badge is one control: a
 
 - Where in citing papers a work is cited – use [Citation Sections](citation-sections.md).
 - A paper's whole impact – use [Publication Impact](publication-impact.md).
-- The sources behind an AI answer – use [Cited Answer](cited-answer.md).
+- The sources behind an AI answer – use [AI Answer](ai-answer.md).
 
 ## Anatomy
 
@@ -375,7 +375,7 @@ or `openable` it's an image, focusable so the description can be read. The marks
 
 - [Citation Sections](citation-sections.md) – Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
 - [Publication Impact](publication-impact.md) – One paper's impact on one card – venue, topic, grade and authors, downloads, views, citations and attention with a reads sparkline, mentions, who is reading, and peer, reader and sponsor feedback with a sentiment each
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 ## Changelog
 

@@ -19,7 +19,8 @@ what's no longer needed – and undo a removal from the tray or with ⌘Z. The t
 
 ## When not to use
 
-- Only the total against the window, without the individual items – use `context-window`.
+- Use `context-window` instead when the whole window should show – system prompt, tools, files, the conversation –
+  part by part, with compaction. This one is the composer's strip of attachments, each a chip with its weight.
 - Adding files, people or sources while typing – use `mention-picker`, then show the result here.
 - Long-term facts the assistant remembers across conversations – use `memory-panel`.
 

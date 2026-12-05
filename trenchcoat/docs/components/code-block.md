@@ -4,7 +4,7 @@
 
 # Code Block
 
-**AI & chat** · New
+**Workspace & sessions** · New
 
 Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
 

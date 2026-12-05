@@ -457,13 +457,13 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.0 KB | 6.8 KB |
+| **This component alone** | 22.0 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
@@ -475,8 +475,8 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | [agent-tree](agent-tree.md) · Element it renders | 47.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **78.7 KB** | **20.3 KB** |
-| With Lit – the first component on a page | 101.2 KB | 27.8 KB |
+| **Added to a page that already has Lit** | **78.7 KB** | **20.4 KB** |
+| With Lit – the first component on a page | 101.2 KB | 27.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -484,19 +484,19 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.5 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
+| First render | **7.8 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of agents replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | agents: first render, 2,174 nodes; update 1.8 ms |
-| 1,000 items | 162 ms | agents: first render, 20,399 nodes; update 7.9 ms |
+| First on the page | 253 ms | default properties; includes adding its CSS to the document |
+| 100 items | 48 ms | agents: first render, 2,174 nodes; update 8.0 ms |
+| 1,000 items | 378 ms | agents: first render, 20,399 nodes; update 33 ms |
 
-1,000 items of agents: 162 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
+1,000 items of agents: 378 ms. It renders every item, so a first render passes 50 ms (a long task) at about 130 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
-- At rest with the demo's data: **56 frames/s, 4 timer callbacks/s** on screen, **nothing** scrolled away, **56 frames/s, 4 timer callbacks/s** under reduced motion (measured).
+- At rest with the demo's data: **56 frames/s, 4 timer callbacks/s** on screen, **nothing** scrolled away, **55 frames/s, 4 timer callbacks/s** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled` (agent-tree).
 - Timers: `setInterval, cleared`, `setInterval, cleared` (agent-tree), `setTimeout` (agent-tree).
 - 2 infinite CSS animations.

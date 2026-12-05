@@ -456,7 +456,7 @@ step. The bars are drawn and hidden – the value in words says the same.
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -473,7 +473,7 @@ step. The bars are drawn and hidden – the value in words says the same.
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | **Added to a page that already has Lit** | **27.6 KB** | **8.9 KB** |
-| With Lit – the first component on a page | 48.3 KB | 15.7 KB |
+| With Lit – the first component on a page | 48.3 KB | 15.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -481,13 +481,13 @@ step. The bars are drawn and hidden – the value in words says the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of steps replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | steps: first render, 1,556 nodes; update 1.9 ms |
-| 1,000 items | 76 ms | steps: first render, 15,056 nodes; update 17 ms |
+| First render | **2.8 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of steps replaced |
+| First on the page | 676 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | steps: first render, 1,556 nodes; update 8.5 ms |
+| 1,000 items | 283 ms | steps: first render, 15,056 nodes; update 19 ms |
 
-1,000 items of steps: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of steps: 283 ms. It renders every item, so a first render passes 50 ms (a long task) at about 180 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

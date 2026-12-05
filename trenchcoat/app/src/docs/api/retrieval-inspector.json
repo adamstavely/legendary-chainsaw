@@ -708,7 +708,7 @@
   "windowed": true
  },
  "size": {
-  "min": 61952,
-  "gzip": 17485
+  "min": 61985,
+  "gzip": 17504
  }
 }

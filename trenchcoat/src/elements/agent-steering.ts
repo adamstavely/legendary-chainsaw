@@ -4,7 +4,8 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
-import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
+import { FocusRescueController, OnScreenController } from "./internal/controllers";
+import { queuedNotes } from "./internal/queued-notes";
 
 /*
  * <tc-agent-steering> – the Lit port of src/components/agent-steering.tsx: steer an agent while it works, without
@@ -364,38 +365,29 @@ export class TcAgentSteering extends TcElement {
       ${this.queue.length > 0
         ? html`<div class="ui-st__queue" data-track="queue:box">
             <div class="ui-st__label">Queued for the next step <span>${this.queue.length}</span></div>
-            <ul class="ui-st__queued">
-              ${this.queue.map(
-                (n) => html`<li data-track=${`queued:${n.id}`} class="ui-st__chip">
-                  <span class="ui-st__chip-text">${n.text}</span>
-                  ${this.onInterrupt && open
-                    ? html`<button
-                        type="button"
-                        class="ui-st__chip-btn"
-                        data-focus-key=${`now:${n.id}`}
-                        aria-label=${`Apply now: “${n.text}”`}
-                        title=${`Apply now (${mod}↵)`}
-                        @click=${() => this.watch(n.text, this.onInterrupt?.(n.text, n.id), false)}
-                      >${boltIcon}Now</button>`
-                    : nothing}
-                  ${this.removable
-                    ? html`<button
-                        type="button"
-                        class="ui-st__chip-x"
-                        data-focus-key=${`x:${n.id}`}
-                        aria-label=${`Remove “${n.text}”`}
-                        @click=${(e: Event) => {
-                          // Focus first goes to the next note's ✕ (or the one before, or the field) – then the note goes
-                          const li = (e.currentTarget as HTMLElement).closest("li");
-                          const near = (el: Element | null | undefined) => el?.querySelector(".ui-st__chip-x");
-                          rescueFocus(li, [near(li?.nextElementSibling), near(li?.previousElementSibling), this.field]);
-                          this.emit("tc-remove", { id: n.id });
-                        }}
-                      >${closeIcon}</button>`
-                    : nothing}
-                </li>`,
-              )}
-            </ul>
+            ${queuedNotes({
+              ui: "st",
+              listClass: "ui-st__queued",
+              notes: this.queue,
+              key: (n) => n.id,
+              text: (n) => n.text,
+              track: (n) => `queued:${n.id}`,
+              actions: (n) =>
+                this.onInterrupt && open
+                  ? html`<button
+                      type="button"
+                      class="ui-st__chip-btn"
+                      data-focus-key=${`now:${n.id}`}
+                      aria-label=${`Apply now: “${n.text}”`}
+                      title=${`Apply now (${mod}↵)`}
+                      @click=${() => this.watch(n.text, this.onInterrupt?.(n.text, n.id), false)}
+                    >${boltIcon}Now</button>`
+                  : nothing,
+              // Focus first goes to the next note's ✕ (or the one before, or the field) – then the note goes
+              remove: this.removable
+                ? { label: (n) => `Remove “${n.text}”`, icon: closeIcon, focusKey: (n) => `x:${n.id}`, fallback: () => [this.field], onRemove: (n) => this.emit("tc-remove", { id: n.id }) }
+                : undefined,
+            })}
           </div>`
         : nothing}
       <div class="ui-st__compose" data-track="compose:box" ?data-disabled=${!open}>
@@ -539,7 +531,7 @@ export class TcAgentSteering extends TcElement {
 [data-ui="st"] *, [data-ui="st"] *::before, [data-ui="st"] *::after { box-sizing: border-box; }
 :where([data-ui="st"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="st"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-[data-ui="st"] ol, [data-ui="st"] ul { margin: 0; padding: 0; list-style: none; }
+[data-ui="st"] ol { margin: 0; padding: 0; list-style: none; }
 [data-ui="st"] svg { display: block; flex: none; }
 .ui-st__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The white card holds the run and its plan – the card recipe */

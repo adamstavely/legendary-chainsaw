@@ -20,7 +20,9 @@ knows in a glance whether it's on track and what's still open.
 
 ## When not to use
 
-- The session's declared terms – intent, scope, limits, budget – use `session-context-bar`.
+- Use `session-context-bar` instead when the point is the terms the session was declared with – intent, scope,
+  review, limits, deadline, budget – kept in a sticky strip. This one says where the work stands; that one says
+  what it was set up to do.
 - What fills the context, part by part – use `context-map` or `context-window`.
 - The agent's steps and their progress – use `agent-plan`.
 

@@ -23,9 +23,7 @@
           "type": "string"
         },
         "avatar": {
-          "type": "string",
-          "format": "uri-reference",
-          "contentMediaType": "image/*"
+          "type": "string"
         }
       },
       "required": [
@@ -102,8 +100,7 @@
         },
         "avatar": {
           "type": "string",
-          "format": "uri-reference",
-          "contentMediaType": "image/*"
+          "description": "An image URL, or an element (cloned) – as in comment-thread; unset shows initials"
         }
       },
       "required": [

@@ -4,7 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { TcElement } from "./internal/base";
 
 /*
- * <tc-inline-diff> – the Lit port of src/components/inline-diff.tsx: review an AI's edits to a piece of prose. The
+ * <tc-inline-diff> – the Lit port of the former React inline-diff component: review an AI's edits to a piece of prose. The
  * original and the suggested text are diffed word by word and shown as one flowing paragraph: removed words struck
  * through on a soft red tint, new words underlined on a soft green one. Hover or focus a change and a small popover
  * offers Accept and Reject. Tab moves between changes, Y / Enter / Space accepts, N / Backspace rejects, Esc hides

@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "@adamstavely/trenchcoat/generative/schemas/tc-ai-answer.json",
   "title": "tc-ai-answer",
-  "description": "An assistant's answer with its sources, citation chips, actions, feedback and follow-up questions.",
+  "description": "An assistant's answer with its sources, citation chips, the quoted passages behind them, actions, feedback and follow-up questions.",
   "type": "object",
   "properties": {
     "question": {
@@ -19,6 +19,13 @@
     "answer": {
       "type": "string",
       "description": "The answer text – may grow while `streaming` is set"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AnswerSegment"
+      },
+      "description": "The answer as sentences that name the sources they rely on (by `id`) – used instead of `answer` when given"
     },
     "streaming": {
       "type": "boolean",
@@ -115,6 +122,29 @@
     "now": {
       "type": "number",
       "description": "The time for the retry countdown, epoch ms – the element keeps its own clock when unset"
+    },
+    "pagesRead": {
+      "type": "number",
+      "description": "Pages the model read while searching – shown beside the source count once the answer is done"
+    },
+    "preview": {
+      "type": "string",
+      "description": "The source whose passage is unfolded (its `id`, else its number; null: closed)"
+    },
+    "openHandled": {
+      "type": "boolean",
+      "description": "The app opens sources itself (it listens to tc-open-source): links don't navigate, and passages without a link get Open source too"
+    },
+    "actionLabel": {
+      "type": "string",
+      "description": "A button at the end of the last row that fires tc-action, e.g. \"Follow up\""
+    },
+    "documents": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Full text of the sources' documents, by document id (a source's `document`, else its id) – turns on View in document"
     }
   },
   "additionalProperties": false,
@@ -122,6 +152,10 @@
     "AnswerSource": {
       "type": "object",
       "properties": {
+        "id": {
+          "type": "string",
+          "description": "Names the source for `segments`, `preview`, `documents` and the events – defaults to its number (\"1\" for the first)"
+        },
         "title": {
           "type": "string",
           "description": "Headline of the page, message or document"
@@ -137,7 +171,26 @@
         },
         "snippet": {
           "type": "string",
-          "description": "The passage the answer relies on – shown in the preview"
+          "description": "A line about the source – shown in the hover preview"
+        },
+        "date": {
+          "type": "string",
+          "description": "Ready-to-show date, e.g. \"Sep 12, 2026\" – shown with the passage"
+        },
+        "quote": {
+          "type": "string",
+          "description": "The passage the answer relies on: its chips then unfold it in place, with the words that back the answer marked"
+        },
+        "highlight": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Words or phrases of the quote to mark. Without it, words the quote shares with the citing sentences are marked"
+        },
+        "document": {
+          "type": "string",
+          "description": "Id of the full document the quote comes from, for View in document – sources that share one are its passages. Defaults to the source's id"
         }
       },
       "required": [
@@ -145,6 +198,31 @@
         "name"
       ],
       "additionalProperties": false
+    },
+    "AnswerSegment": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The text. Spaces at the start or end are kept outside the highlight"
+        },
+        "cite": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of the sources this text relies on (a source's `id`, else its number) – one chip after the text"
+        },
+        "paragraph": {
+          "type": "boolean",
+          "description": "Starts a new paragraph"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "description": "A sentence (or part of one) of the answer, naming the sources it relies on – the alternative to [1] in `answer`"
     },
     "AnswerInterruptReason": {
       "type": "string",

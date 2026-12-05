@@ -4,9 +4,12 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
+import { reducedMotion } from "../internal/reduced-motion";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
+import { tokenCount as tokens, tokenCountPlain as plain } from "./internal/format";
+import { meterTone } from "./internal/meter";
 
 /*
  * <tc-context-window> – the Lit port of src/components/context-window.tsx: what fills an AI model's context right now,
@@ -62,15 +65,6 @@ const PALETTE = [
   "var(--tc-context-window-series-5)",
   "var(--tc-context-window-series-6)",
 ];
-const tokens = (n: number) => {
-  const v = Math.max(0, n);
-  if (v >= 999_950) return `${(v / 1_000_000).toFixed(1)}M`;
-  if (v >= 1000) return `${(v / 1000).toFixed(1)}K`;
-  return `${Math.round(v)}`;
-};
-/** For numbers that stand still: 200K instead of 200.0K */
-const plain = (n: number) => tokens(n).replace(/\.0(?=[KM]$)/, "");
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /* ---------- Icons: Standard draws 12px icons with 1.4px strokes, Clean 16px ones with 1.1px strokes ---------- */
@@ -351,7 +345,7 @@ export class TcContextWindow extends TcElement {
     }
     const used = this.list.reduce((sum, p) => sum + p.tokens, 0);
     const share = this.limit > 0 ? used / this.limit : 0;
-    this.dataset.level = share >= 0.95 ? "full" : share >= this.warnAt ? "warn" : "ok";
+    this.dataset.level = { normal: "ok", warning: "warn", danger: "full" }[meterTone(share, this.warnAt, 0.95)];
   }
 
   protected override updated() {

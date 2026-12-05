@@ -42,7 +42,7 @@ works without a pointer.
 ### When not to use
 
 - Changing part of an image – use [Edit Region](edit-region.md).
-- Asking about text with citations to sources – use [Cited Answer](cited-answer.md).
+- Asking about text with citations to sources – use [AI Answer](ai-answer.md).
 - Leaving notes on a design for people, not a model – use [Comment Thread](comment-thread.md).
 
 ## Anatomy
@@ -553,5 +553,5 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 - [Edit Region](edit-region.md) – Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 - [Image Grid](image-grid.md) – Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Comment Thread](comment-thread.md) – One comment with replies – an assistant reports what it did, folds open details and answers @mentions

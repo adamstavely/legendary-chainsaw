@@ -26,12 +26,15 @@ for (const name of readdirSync(DIR).filter((f) => f.endsWith(".ts") && f !== "in
   // A shared template in internal/ that builds classes from the element's own prefix (`ui-${p}__idle`, as
   // internal/summary-shell does) renders them for every element that imports it: count them under this element's prefix
   const ui = source.match(/static (?:override )?ui = "([a-z0-9-]+)"/)?.[1];
-  if (ui)
-    for (const m of source.matchAll(/from "\.\/internal\/([a-z0-9-]+)"/g)) {
-      const helper = join(DIR, "internal", `${m[1]}.ts`);
-      if (!existsSync(helper)) continue;
-      for (const c of readFileSync(helper, "utf8").matchAll(/ui-\$\{[a-zA-Z]+\}(__[a-z0-9-]+)?/g)) code += ` ui-${ui}${c[1] ?? ""}`;
-    }
+  for (const m of source.matchAll(/from "\.\/internal\/([a-z0-9-]+)"/g)) {
+    const helper = join(DIR, "internal", `${m[1]}.ts`);
+    if (!existsSync(helper)) continue;
+    const text = readFileSync(helper, "utf8");
+    if (ui) for (const c of text.matchAll(/ui-\$\{[a-zA-Z]+\}(__[a-z0-9-]+)?/g)) code += ` ui-${ui}${c[1] ?? ""}`;
+    // A helper that renders literal classes (internal/answer-mark draws `ui-ans__mark`) renders them for the element
+    // too – outside the helper's own CSS, so a rule there doesn't count as a use
+    code += ` ${text.replace(/\/\* css \*\/ `[\s\S]*?`/g, "")}`;
+  }
   const used = new Set(code.match(/\bui-[a-z0-9-]+(?:__[a-z0-9-]+)?/g) ?? []);
   // Pieces like `ui-x__${…}` or "ui-x__" + … make every class with that prefix possible
   const prefixes = [...code.matchAll(/\b(ui-[a-z0-9_-]+)\$\{|\b(ui-[a-z0-9_-]+)["'`]\s*\+/g)].map((m) => m[1] ?? m[2]);
