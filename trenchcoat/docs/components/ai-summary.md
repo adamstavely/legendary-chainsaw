@@ -9,7 +9,7 @@
 The gist of a thread, meeting or set of documents – a TL;DR, a summary that streams in, key points citing their sources as numbered chips, open questions, a note when the sources have moved on, and feedback, Sources, Copy and Regenerate
 
 - **Element:** `<tc-ai-summary>`
-- **Size:** 15.3 KB gzip · 53.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.5 KB gzip · 53.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -247,6 +247,7 @@ export class AiSummaryExample {
 | `messages` | – | `AiSummaryMessage[]` | `[]` | The follow-up conversation, oldest first: questions ("user") and answers ("assistant") |
 | `disclaimer` | `disclaimer` | `string` | `""` | One quiet line under the ask box, above the footer – "AI can make mistakes. Check important info." – unset, none |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -257,7 +258,7 @@ export class AiSummaryExample {
 | `tc-length-change` | – | Yes | Short or Detailed was picked ({ length }: AiSummaryLengthChange); cancelable – prevented, `length` stays as it was |
 | `tc-cite-open` | – | Yes | A citation chip was used ({ sourceId, pointId }: AiSummaryCiteOpen); cancelable – prevented, a link to the source doesn't open |
 | `tc-feedback` | – | Yes | Helpful or not helpful was pressed, or pressed again to take it back ({ value }: AiSummaryFeedback); cancelable – prevented, `feedback` stays as it was |
-| `tc-copy` | – | No | The summary is on the clipboard ({ text }) |
+| `tc-copy` | – | No | The summary is on the clipboard ({ text: string }) |
 | `tc-ask` | – | Yes | A follow-up question was sent with Enter or Send ({ question }: AiSummaryAsk), trimmed; cancelable – prevented, the question stays in the box |
 
 #### Component tokens
@@ -309,7 +310,7 @@ export class AiSummaryExample {
 | `icon` | `el.icon = …;` | `<… icon={…} />` | `<tc-ai-summary :icon="…">` | `<tc-ai-summary [icon]="…">` | `<tc-ai-summary {icon}>` |
 | `messages` | `el.messages = …;` | `<… messages={…} />` | `<tc-ai-summary :messages="…">` | `<tc-ai-summary [messages]="…">` | `<tc-ai-summary {messages}>` |
 
-*Also attributes: `heading`, `subject`, `status`, `tldr`, `summary`, `length`, `model`, `generated-at` and 8 more – see the API table.*
+*Also attributes: `heading`, `subject`, `status`, `tldr`, `summary`, `length`, `model`, `generated-at` and 9 more – see the API table.*
 
 ### Events
 
@@ -538,7 +539,7 @@ its placeholder.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -546,17 +547,17 @@ its placeholder.
 | --- | --- | --- |
 | **This component alone** | 41.6 KB | 11.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/summary-shell` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **53.4 KB** | **15.4 KB** |
-| With Lit – the first component on a page | 75.7 KB | 22.7 KB |
+| **Added to a page that already has Lit** | **53.8 KB** | **15.5 KB** |
+| With Lit – the first component on a page | 76.0 KB | 22.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -564,11 +565,11 @@ its placeholder.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of sources replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.9 ms | sources: first render, 114 nodes; update 0.4 ms |
-| 1,000 items | 3.0 ms | sources: first render, 114 nodes; update 0.6 ms |
+| First render | **3.4 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of sources replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | sources: first render, 114 nodes; update 0.7 ms |
+| 1,000 items | 3.5 ms | sources: first render, 114 nodes; update 0.7 ms |
 
 What it renders doesn't grow with sources (tested to 1,000 items).
 

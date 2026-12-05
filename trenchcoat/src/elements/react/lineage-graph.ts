@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLineageGraph, type LineageAction, type LineageNode, type LineageSelectedChange, type LineageView, type LineageViewChange } from "../lineage-graph";
+import { type LineageAction, type LineageNode, type LineageSelectedChange, type LineageView, type LineageViewChange } from "../lineage-graph";
 import { h, useControlled } from "./internal";
+import { RawLineageGraph } from "./raw/lineage-graph";
 
 export type { LineageAction, LineageColumn, LineageEdge, LineageField, LineageNode, LineageTone, LineageView } from "../lineage-graph";
 
-const RawLineageGraph = createComponent({
-  tagName: "tc-lineage-graph",
-  elementClass: TcLineageGraph,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<LineageSelectedChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<LineageViewChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<LineageAction>>,
-  },
-});
 type RawLineageGraphProps = React.ComponentProps<typeof RawLineageGraph>;
 type Wrapped = "heading" | "selected" | "view" | "onTcSelectedChange" | "onTcViewChange" | "onTcAction";
 export type LineageGraphProps = Omit<RawLineageGraphProps, Wrapped> & {

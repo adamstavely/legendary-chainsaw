@@ -9,7 +9,7 @@
 Edit a past message and the conversation forks – a 2 / 3 switcher on the edited message, and each branch's replies below it
 
 - **Element:** `<tc-conversation-branches>`
-- **Size:** 22.6 KB gzip · 91.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.7 KB gzip · 91.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,9 +192,9 @@ export class ConversationBranchesExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-selected-change` | – | Yes | A branch was picked in a switcher, or a new branch was made; detail `{ selected, messageId, index, count }`. Cancelable: prevent it to control `selected` |
+| `tc-selected-change` | – | Yes | A branch was picked in a switcher, or a new branch was made ({ selected, messageId, index, count }: BranchSelectedChange). Cancelable: prevent it to control `selected` |
 | `tc-messages-change` | – | Yes | Messages were added (a new branch, its replies); detail `{ messages: BranchMessage[] }`. Cancelable: prevent it to control `messages` |
-| `tc-edit` | – | Yes | Send was pressed on an edited message; detail `{ messageId, text, message, respondWith }`. Cancelable: prevent it to drop the edit. Call `respondWith(replies \| promise)` to answer the new branch |
+| `tc-edit` | – | Yes | Send was pressed on an edited message ({ messageId, text, message, respondWith }: BranchEditDetail). Cancelable: prevent it to drop the edit. Call `respondWith(replies \| promise)` to answer the new branch |
 
 #### Design tokens it reads (66)
 
@@ -443,7 +443,7 @@ ready” and “Couldn't write a reply”.
 
 ## Performance
 
-*Measured 2026-11-23 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -451,16 +451,17 @@ ready” and “Couldn't write a reply”.
 | --- | --- | --- |
 | **This component alone** | 25.9 KB | 7.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [message-actions](message-actions.md) · Element it renders | 56.5 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **91.0 KB** | **22.8 KB** |
-| With Lit – the first component on a page | 112.7 KB | 30.0 KB |
+| **Added to a page that already has Lit** | **91.3 KB** | **22.9 KB** |
+| With Lit – the first component on a page | 113.0 KB | 30.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,13 +469,13 @@ ready” and “Couldn't write a reply”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.9 ms** | the gallery demo's data, 140 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | messages: first render, 24 nodes; update 0.3 ms |
-| 1,000 items | 2.3 ms | messages: first render, 24 nodes; update 0.3 ms |
+| First render | **2.0 ms** | the gallery demo's data, 140 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of messages replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | messages: first render, 24 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | messages: first render, 24 nodes; update 0.1 ms |
 
-1,000 items of messages: 2.3 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of messages: 0.9 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

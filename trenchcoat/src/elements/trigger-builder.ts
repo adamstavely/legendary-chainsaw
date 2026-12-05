@@ -4,7 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
-import { copyText } from "./internal/util";
+import { copyText, clamp } from "./internal/util";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
 import type { Look } from "./internal/look";
@@ -124,7 +124,6 @@ const dayOf = (t: number) => {
 };
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const daysIn = (y: number, m: number) => new Date(y, m + 1, 0).getDate();
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 /** [hours, minutes] from "HH:MM" – 9:00 when it can't be read */
 function parseTime(t: string | undefined): [number, number] {
   const m = /^(\d{1,2}):(\d{2})/.exec(t ?? "");
@@ -302,7 +301,7 @@ let instances = 0;
  * @tag tc-trigger-builder
  * @fires tc-value-change - The trigger changed ({ value: TriggerValue }); cancelable – prevent it to control `value`
  * @fires tc-webhook-test - Send test request was pressed ({ url, method, secretHeader, payload }: TriggerWebhookTest); cancelable – prevented, the button doesn't wait for `webhookLast`
- * @fires tc-copy - Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard
+ * @fires tc-copy - Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard
  */
 export class TcTriggerBuilder extends TcElement {
   static override ui = "tgb";

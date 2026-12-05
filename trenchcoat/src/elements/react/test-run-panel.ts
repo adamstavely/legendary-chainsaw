@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcTestRunPanel,
   type TestRunSaveCase,
   type TestRunSend,
   type TestRunTurn,
@@ -10,21 +8,11 @@ import {
   type TestRunVariablesChange,
 } from "../test-run-panel";
 import { h, useControlled } from "./internal";
+import { RawTestRunPanel } from "./raw/test-run-panel";
 
 export { defaultTestRunPanelLabels } from "../test-run-panel";
 export type { TestRunPanelLabels, TestRunSaveCase, TestRunSend, TestRunTarget, TestRunToolCall, TestRunTurn, TestRunVariable } from "../test-run-panel";
 
-const RawTestRunPanel = createComponent({
-  tagName: "tc-test-run-panel",
-  elementClass: TcTestRunPanel,
-  react: React,
-  events: {
-    onTcSend: "tc-send" as EventName<CustomEvent<TestRunSend>>,
-    onTcTurnsChange: "tc-turns-change" as EventName<CustomEvent<TestRunTurnsChange>>,
-    onTcVariablesChange: "tc-variables-change" as EventName<CustomEvent<TestRunVariablesChange>>,
-    onTcSaveCase: "tc-save-case" as EventName<CustomEvent<TestRunSaveCase>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTestRunPanel>;
 
 export type TestRunPanelProps = Omit<RawProps, "heading" | "turns" | "variables" | "onTcSend" | "onTcTurnsChange" | "onTcVariablesChange" | "onTcSaveCase"> & {

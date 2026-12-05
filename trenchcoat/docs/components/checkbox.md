@@ -9,7 +9,7 @@
 A form-associated boolean choice
 
 - **Element:** `<tc-checkbox>`
-- **Size:** 7.6 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -482,7 +482,7 @@ A native checkbox named by its label (`aria-labelledby`) and described by its se
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -491,14 +491,14 @@ A native checkbox named by its label (`aria-labelledby`) and described by its se
 | **This component alone** | 7.8 KB | 2.9 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.0 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 49.6 KB | 14.4 KB |
+| **Added to a page that already has Lit** | **29.3 KB** | **7.7 KB** |
+| With Lit – the first component on a page | 49.9 KB | 14.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -506,9 +506,9 @@ A native checkbox named by its label (`aria-labelledby`) and described by its se
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
+| First render | **1.1 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

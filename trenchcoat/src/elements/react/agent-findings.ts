@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentFindings, type AgentFinding, type AgentFindingsAgentFilterChange, type AgentFindingsSelectedChange, type AgentFindingsSeverityFilterChange } from "../agent-findings";
+import { type AgentFinding, type AgentFindingsSelectedChange } from "../agent-findings";
 import { h, useControlled } from "./internal";
+import { RawAgentFindings } from "./raw/agent-findings";
 
 export type { AgentFinding, AgentFindingSeverity, AgentFindingsAgent, AgentFindingsAgentFilterChange, AgentFindingsLabels, AgentFindingsLayout, AgentFindingsSelectedChange, AgentFindingsSeverityFilter, AgentFindingsSeverityFilterChange, AgentFindingsStatus } from "../agent-findings";
 export { defaultAgentFindingsLabels } from "../agent-findings";
 
-const RawAgentFindings = createComponent({
-  tagName: "tc-agent-findings",
-  elementClass: TcAgentFindings,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<AgentFindingsSelectedChange>>,
-    onTcAgentFilterChange: "tc-agent-filter-change" as EventName<CustomEvent<AgentFindingsAgentFilterChange>>,
-    onTcSeverityFilterChange: "tc-severity-filter-change" as EventName<CustomEvent<AgentFindingsSeverityFilterChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentFindings>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type AgentFindingsProps = Omit<RawProps, Owned> & {

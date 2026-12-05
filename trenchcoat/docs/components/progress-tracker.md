@@ -9,7 +9,7 @@
 Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 - **Element:** `<tc-progress-tracker>`
-- **Size:** 12.5 KB gzip · 44.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 44.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -227,15 +227,16 @@ export class ProgressTrackerExample {
 | `minimized` | `minimized` | `boolean` | `false` | The body is folded away under the header |
 | `closable` | `closable` | `boolean` | `false` | Shows a Close button in the header (fires tc-close) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-done-change` | – | Yes | A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use) |
-| `tc-step-action` | – | Yes | A step's action button was pressed; detail `{ id, step }`. Cancelable: preventDefault() leaves the step open |
-| `tc-open-groups-change` | – | Yes | A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }`. Cancelable |
-| `tc-minimized-change` | – | Yes | Minimize or Expand was pressed; detail `{ minimized: boolean }`. Cancelable |
+| `tc-done-change` | – | Yes | A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }: ProgressDoneChange` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use) |
+| `tc-step-action` | – | Yes | A step's action button was pressed; detail `{ id, step }: ProgressStepAction`. Cancelable: preventDefault() leaves the step open |
+| `tc-open-groups-change` | – | Yes | A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }: ProgressOpenGroupsChange`. Cancelable |
+| `tc-minimized-change` | – | Yes | Minimize or Expand was pressed; detail `{ minimized: boolean }: ProgressMinimizedChange`. Cancelable |
 | `tc-close` | – | No | The Close button was pressed (with `closable`); detail: null |
 
 ## Frameworks
@@ -262,7 +263,7 @@ export class ProgressTrackerExample {
 | `groups` | `el.groups = …;` | `<… groups={…} />` | `<tc-progress-tracker :groups="…">` | `<tc-progress-tracker [groups]="…">` | `<tc-progress-tracker {groups}>` |
 | `openGroups` | `el.openGroups = …;` | `<… openGroups={…} />` | `<tc-progress-tracker :openGroups="…">` | `<tc-progress-tracker [openGroups]="…">` | `<tc-progress-tracker {openGroups}>` |
 
-*Also attributes: `heading`, `auto-play`, `interval`, `readonly`, `done-style`, `fit`, `sequential`, `minimizable` and 2 more – see the API table.*
+*Also attributes: `heading`, `auto-play`, `interval`, `readonly`, `done-style`, `fit`, `sequential`, `minimizable` and 3 more – see the API table.*
 
 ### Events
 
@@ -507,14 +508,15 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
 | `internal/progress-css` · Shared Trenchcoat code | 13.8 KB | – |
 | `internal/progress-steps` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **44.0 KB** | **12.6 KB** |
-| With Lit – the first component on a page | 64.9 KB | 19.5 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **44.4 KB** | **12.7 KB** |
+| With Lit – the first component on a page | 65.2 KB | 19.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -522,13 +524,13 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of steps replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.2 ms | steps: first render, 923 nodes; update 1.8 ms |
-| 1,000 items | 53 ms | steps: first render, 9,023 nodes; update 20 ms |
+| First render | **3.2 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of steps replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | steps: first render, 923 nodes; update 2.6 ms |
+| 1,000 items | 69 ms | steps: first render, 9,023 nodes; update 18 ms |
 
-1,000 items of steps: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 950 items – page or filter longer lists.
+1,000 items of steps: 69 ms. It renders every item, so a first render passes 50 ms (a long task) at about 720 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

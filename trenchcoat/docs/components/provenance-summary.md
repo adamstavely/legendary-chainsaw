@@ -9,7 +9,7 @@
 What a document is made of – how much came from sources, from AI and from its authors, section by section
 
 - **Element:** `<tc-provenance-summary>`
-- **Size:** 8.5 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class ProvenanceSummaryExample {
 | `totalOnly` | `total-only` | `boolean` | `false` | Hide the per-section rows and show the total only |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class ProvenanceSummaryExample {
 | `sections` | `el.sections = …;` | `<… sections={…} />` | `<tc-provenance-summary :sections="…">` | `<tc-provenance-summary [sections]="…">` | `<tc-provenance-summary {sections}>` |
 | `kindLabels` | `el.kindLabels = …;` | `<… kindLabels={…} />` | `<tc-provenance-summary :kindLabels="…">` | `<tc-provenance-summary [kindLabels]="…">` | `<tc-provenance-summary {kindLabels}>` |
 
-*Also attributes: `heading`, `scope`, `unit`, `total-label`, `total-only`, `locale` – see the API table.*
+*Also attributes: `heading`, `scope`, `unit`, `total-label`, `total-only`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -338,7 +339,7 @@ a list named “In total”.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -346,14 +347,14 @@ a list named “In total”.
 | --- | --- | --- |
 | **This component alone** | 19.1 KB | 6.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.6 KB** | **8.5 KB** |
-| With Lit – the first component on a page | 49.1 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **26.9 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 49.4 KB | 16.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -361,13 +362,13 @@ a list named “In total”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of sections replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | sections: first render, 1,140 nodes; update 2.7 ms |
-| 1,000 items | 69 ms | sections: first render, 11,040 nodes; update 12 ms |
+| First render | **1.5 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of sections replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.0 ms | sections: first render, 1,140 nodes; update 1.6 ms |
+| 1,000 items | 50 ms | sections: first render, 11,040 nodes; update 13 ms |
 
-1,000 items of sections: 69 ms. It renders every item, so a first render passes 50 ms (a long task) at about 730 items – page or filter longer lists.
+1,000 items of sections: 50 ms. It renders every item, so a first render passes 50 ms (a long task) at about 1,000 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

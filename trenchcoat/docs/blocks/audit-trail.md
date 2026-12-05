@@ -9,7 +9,7 @@
 Who did what and when, for the record – grouped by day, with search, a filter by outcome, details on demand and a safe CSV export
 
 - **Element:** `<tc-audit-trail>`
-- **Size:** 8.6 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class AuditTrailExample {
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone for dates and times; by default the browser's |
 | `labels` | – | `Partial<AuditTrailLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -225,7 +226,7 @@ export class AuditTrailExample {
 | `events` | `el.events = …;` | `<… events={…} />` | `<tc-audit-trail :events="…">` | `<tc-audit-trail [events]="…">` | `<tc-audit-trail {events}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-audit-trail :labels="…">` | `<tc-audit-trail [labels]="…">` | `<tc-audit-trail {labels}>` |
 
-*Also attributes: `heading`, `description`, `query`, `outcome`, `actor`, `action`, `range`, `now` and 3 more – see the API table.*
+*Also attributes: `heading`, `description`, `query`, `outcome`, `actor`, `action`, `range`, `now` and 4 more – see the API table.*
 
 ### Events
 
@@ -433,7 +434,7 @@ searching or filtering.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -441,15 +442,15 @@ searching or filtering.
 | --- | --- | --- |
 | **This piece alone** | 18.6 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [collapse](../motion/collapse.md) · Element it renders | 0.8 KB | – |
-| **Added to a page that already has Lit** | **26.9 KB** | **8.6 KB** |
-| With Lit – the first component on a page | 47.6 KB | 15.5 KB |
+| **Added to a page that already has Lit** | **27.3 KB** | **8.8 KB** |
+| With Lit – the first component on a page | 47.9 KB | 15.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -457,9 +458,9 @@ searching or filtering.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | default properties, 33 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | default properties, 33 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

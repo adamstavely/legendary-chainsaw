@@ -9,7 +9,7 @@
 Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 
 - **Element:** `<tc-chat-history>`
-- **Size:** 18.0 KB gzip · 63.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.1 KB gzip · 64.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -229,6 +229,7 @@ export class ChatHistoryExample {
 | `groupBy` | `group-by` | `ChatGroupBy` | `"date"` | How the chats under Pinned are grouped: "date" (the folders, then by date), "folder", "project" or "status" |
 | `archivable` | `archivable` | `boolean` | `false` | Adds Archive to each chat's menu and hover actions: a cancelable tc-archive, then the chat leaves the list |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -236,12 +237,12 @@ export class ChatHistoryExample {
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | A chat was opened (click, Enter); detail `{ value: string \| null }`. Cancelable: prevent it to control `value` |
 | `tc-conversations-change` | – | Yes | The list changed (renamed, pinned, moved, deleted, restored); detail `{ conversations }`. Cancelable: prevent it to control `conversations` |
-| `tc-rename` | – | No | A chat was renamed; detail `{ id, title }` |
-| `tc-pin` | – | No | A chat was pinned or unpinned; detail `{ id, pinned }` |
-| `tc-move` | – | No | A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }` |
-| `tc-delete` | – | No | A chat was deleted (Undo may still bring it back); detail `{ id, conversation }` |
-| `tc-restore` | – | No | Undo brought a deleted chat back; detail `{ id, conversation }` |
-| `tc-archive` | – | Yes | Archive was pressed (`archivable`); detail `{ id, conversation }`: ChatArchiveDetail. Cancelable: prevented, the chat stays in the list |
+| `tc-rename` | – | No | A chat was renamed; detail `{ id, title }: ChatRenameDetail` |
+| `tc-pin` | – | No | A chat was pinned or unpinned; detail `{ id, pinned }: ChatPinDetail` |
+| `tc-move` | – | No | A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }: ChatMoveDetail` |
+| `tc-delete` | – | No | A chat was deleted (Undo may still bring it back); detail `{ id, conversation }: ChatDeleteDetail` |
+| `tc-restore` | – | No | Undo brought a deleted chat back; detail `{ id, conversation }: ChatDeleteDetail` |
+| `tc-archive` | – | Yes | Archive was pressed (`archivable`); detail `{ id, conversation }: ChatArchiveDetail`. Cancelable: prevented, the chat stays in the list |
 | `tc-new-chat` | – | No | New chat was pressed; detail: null |
 | `tc-context-change` | – | Yes | A chat's summary was loaded as context, or items were removed; detail `{ context, action, chat, items }`: ChatContextChange. Cancelable: prevent it to control `context` |
 
@@ -280,7 +281,7 @@ export class ChatHistoryExample {
 | `now` | `el.now = …;` | `<… now={…} />` | `<tc-chat-history :now="…">` | `<tc-chat-history [now]="…">` | `<tc-chat-history {now}>` |
 | `context` | `el.context = …;` | `<… context={…} />` | `<tc-chat-history :context="…">` | `<tc-chat-history [context]="…">` | `<tc-chat-history {context}>` |
 
-*Also attributes: `value`, `heading`, `max-height`, `undo-for`, `hints`, `locale`, `group-by`, `archivable` – see the API table.*
+*Also attributes: `value`, `heading`, `max-height`, `undo-for`, `hints`, `locale`, `group-by`, `archivable` and 1 more – see the API table.*
 
 ### Events
 
@@ -594,16 +595,16 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 | **This component alone** | 45.1 KB | 11.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **63.6 KB** | **18.1 KB** |
-| With Lit – the first component on a page | 86.3 KB | 25.5 KB |
+| **Added to a page that already has Lit** | **64.0 KB** | **18.2 KB** |
+| With Lit – the first component on a page | 86.6 KB | 25.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -611,12 +612,12 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 372 DOM nodes – to layout, median of 7 |
+| First render | **3.2 ms** | the gallery demo's data, 372 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of conversations replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 11 ms | conversations: first render, 611 nodes; update 5.6 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 12 ms | conversations: first render, 611 nodes; update 6.0 ms |
 
-Windowed: 10,000 items of conversations render 611 nodes in 11 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of conversations render 611 nodes in 12 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

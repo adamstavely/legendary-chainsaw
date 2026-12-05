@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcAnomalyCard,
   type AnomalyAction,
   type AnomalyActionEvent,
   type AnomalyCause,
@@ -12,6 +10,7 @@ import {
   type AnomalyTarget,
 } from "../anomaly-card";
 import { h, useControlled } from "./internal";
+import { RawAnomalyCard } from "./raw/anomaly-card";
 
 export type {
   AnomalyAction,
@@ -28,17 +27,6 @@ export type {
   AnomalyTarget,
 } from "../anomaly-card";
 
-const RawAnomalyCard = createComponent({
-  tagName: "tc-anomaly-card",
-  elementClass: TcAnomalyCard,
-  react: React,
-  events: {
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<AnomalyStatusChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<AnomalyActionEvent>>,
-    onTcInvestigate: "tc-investigate" as EventName<CustomEvent<AnomalyTarget>>,
-    onTcEvidenceOpen: "tc-evidence-open" as EventName<CustomEvent<AnomalyEvidenceOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAnomalyCard>;
 type Owned = "heading" | "status" | "onTcStatusChange" | "onTcAction" | "onTcInvestigate" | "onTcEvidenceOpen" | "children";
 export type AnomalyCardProps = Omit<RawProps, Owned> & {

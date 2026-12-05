@@ -190,8 +190,8 @@ let uid = 0;
  * @tag tc-mention-picker
  * @fires tc-pick - A row was picked (`MentionPickerPick`: `{ item, trigger, query, token }`). Cancelable:
  *   preventDefault() leaves the field as it is – the app inserts the mention itself
- * @fires tc-open-change - The list opened or closed (`{ open, trigger, query }`)
- * @fires tc-query-change - The text after the trigger changed while open (`{ query, trigger }`)
+ * @fires tc-open-change - The list opened or closed (`{ open, trigger, query }: MentionPickerOpenChange`)
+ * @fires tc-query-change - The text after the trigger changed while open (`{ query, trigger }: MentionPickerQueryChange`)
  */
 export class TcMentionPicker extends TcElement {
   static override ui = "mnp";

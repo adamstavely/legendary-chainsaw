@@ -103,12 +103,12 @@ const historyIcon = svg`<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3
  * @tag tc-chat-history
  * @fires tc-value-change - A chat was opened (click, Enter); detail `{ value: string | null }`. Cancelable: prevent it to control `value`
  * @fires tc-conversations-change - The list changed (renamed, pinned, moved, deleted, restored); detail `{ conversations }`. Cancelable: prevent it to control `conversations`
- * @fires tc-rename - A chat was renamed; detail `{ id, title }`
- * @fires tc-pin - A chat was pinned or unpinned; detail `{ id, pinned }`
- * @fires tc-move - A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }`
- * @fires tc-delete - A chat was deleted (Undo may still bring it back); detail `{ id, conversation }`
- * @fires tc-restore - Undo brought a deleted chat back; detail `{ id, conversation }`
- * @fires tc-archive - Archive was pressed (`archivable`); detail `{ id, conversation }`: ChatArchiveDetail. Cancelable: prevented, the chat stays in the list
+ * @fires tc-rename - A chat was renamed; detail `{ id, title }: ChatRenameDetail`
+ * @fires tc-pin - A chat was pinned or unpinned; detail `{ id, pinned }: ChatPinDetail`
+ * @fires tc-move - A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }: ChatMoveDetail`
+ * @fires tc-delete - A chat was deleted (Undo may still bring it back); detail `{ id, conversation }: ChatDeleteDetail`
+ * @fires tc-restore - Undo brought a deleted chat back; detail `{ id, conversation }: ChatDeleteDetail`
+ * @fires tc-archive - Archive was pressed (`archivable`); detail `{ id, conversation }: ChatArchiveDetail`. Cancelable: prevented, the chat stays in the list
  * @fires tc-new-chat - New chat was pressed; detail: null
  * @fires tc-context-change - A chat's summary was loaded as context, or items were removed; detail `{ context, action, chat, items }`: ChatContextChange. Cancelable: prevent it to control `context`
  */

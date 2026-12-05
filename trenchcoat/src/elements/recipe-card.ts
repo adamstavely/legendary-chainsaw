@@ -4,6 +4,7 @@ import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-recipe-card> – a recipe an assistant wrote, ready to cook from: the title, a line about it, prep and cook time,
@@ -204,8 +205,6 @@ let uidCount = 0;
 
 /* chef-hat, clock, minus, plus, timer, play, pause, rotate-ccw, chevron-left, chevron-right: Lucide (ISC, lucide.dev) */
 const hatIcon = svg`<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const clockIcon = () => lucide(14, svg`<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>`);
 const minusIcon = () => lucide(16, svg`<path d="M5 12h14"></path>`);
 const plusIcon = () => lucide(16, svg`<path d="M5 12h14"></path><path d="M12 5v14"></path>`);

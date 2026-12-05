@@ -59,6 +59,10 @@ export class TestRunPanel {
   @Input() set look(v: TcTestRunPanel["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTestRunPanel["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Send was pressed with text ({ text, variables }: TestRunSend); cancelable – prevented, the text stays in the field
    * Types $event; the element dispatches the event itself.

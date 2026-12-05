@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSelect, type SelectOpenChange, type SelectOption, type SelectValueChange } from "../select";
+import { type SelectOpenChange, type SelectOption, type SelectValueChange } from "../select";
 import { h, useControlled } from "./internal";
+import { RawSelect } from "./raw/select";
 
 export type { SelectOption, SelectValueChange, SelectOpenChange } from "../select";
 
-const RawSelect = createComponent({
-  tagName: "tc-select",
-  elementClass: TcSelect,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<SelectValueChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<SelectOpenChange>>,
-  },
-});
 type RawSelectProps = React.ComponentProps<typeof RawSelect>;
 type Own = "options" | "value" | "defaultValue" | "onChange" | "open" | "onTcValueChange" | "onTcOpenChange";
 export type SelectProps = Omit<RawSelectProps, Own> & {

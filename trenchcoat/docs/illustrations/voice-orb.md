@@ -9,7 +9,7 @@
 The face of a voice assistant – a sphere of dots that breathes, catches sound, collapses into a spinning ring while thinking and ripples when it speaks
 
 - **Element:** `<tc-voice-orb>`
-- **Size:** 9.7 KB gzip · 25.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -226,9 +226,7 @@ export class VoiceOrbExample {
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
-| `tc-press` | No | `el.addEventListener("tc-press", (e) => …)` | `ref.current.addEventListener("tc-press", …)` | `@tc-press="…"` | `(tc-press)="…($event)"` | `el.addEventListener("tc-press", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-press` | No | `el.addEventListener("tc-press", (e) => …)` | `onTcPress={…}` | `@tc-press="…"` | `(tc-press)="…($event)"` | `el.addEventListener("tc-press", …)` |
 
 ### Controlled
 
@@ -323,7 +321,7 @@ with each new state. The canvas is hidden from assistive tech.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -332,14 +330,14 @@ with each new state. The canvas is hidden from assistive tech.
 | **This piece alone** | 14.2 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
 | `internal/voice-orb-painters` · Shared Trenchcoat code | 3.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **25.2 KB** | **9.7 KB** |
-| With Lit – the first component on a page | 45.4 KB | 16.3 KB |
+| **Added to a page that already has Lit** | **25.5 KB** | **9.9 KB** |
+| With Lit – the first component on a page | 45.7 KB | 16.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -347,9 +345,9 @@ with each new state. The canvas is hidden from assistive tech.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

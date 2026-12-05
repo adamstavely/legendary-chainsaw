@@ -9,7 +9,7 @@
 An API reference's side navigation – endpoints grouped by resource, each a link with its method as a badge in a colour and a word, its name or (with the Paths switch) its path, deprecated ones struck through; a filter by name, path or method, the current page in view, and tree keys with type-ahead
 
 - **Element:** `<tc-api-reference-nav>`
-- **Size:** 8.8 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -211,6 +211,7 @@ export class ApiReferenceNavExample {
 | `hideFilter` | `hide-filter` | `boolean` | `false` | Hide the filter field (for a short reference) |
 | `labels` | – | `Partial<ApiNavLabels>` | `{}` | The words, merged over defaultApiNavLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -266,7 +267,7 @@ export class ApiReferenceNavExample {
 | `collapsed` | `el.collapsed = …;` | `<… collapsed={…} />` | `<tc-api-reference-nav :collapsed="…">` | `<tc-api-reference-nav [collapsed]="…">` | `<tc-api-reference-nav {collapsed}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-api-reference-nav :labels="…">` | `<tc-api-reference-nav [labels]="…">` | `<tc-api-reference-nav {labels}>` |
 
-*Also attributes: `heading`, `description`, `current`, `query`, `show-paths`, `hide-filter` – see the API table.*
+*Also attributes: `heading`, `description`, `current`, `query`, `show-paths`, `hide-filter`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -485,23 +486,23 @@ the path as their description – or the other way round with Paths on. The curr
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.9 KB | 6.5 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 19.9 KB | 6.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.6 KB** | **8.8 KB** |
-| With Lit – the first component on a page | 47.2 KB | 15.1 KB |
+| **Added to a page that already has Lit** | **28.0 KB** | **9.0 KB** |
+| With Lit – the first component on a page | 47.7 KB | 15.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -509,13 +510,13 @@ the path as their description – or the other way round with Paths on. The curr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of groups replaced |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | groups: first render, 1,848 nodes; update 2.2 ms |
-| 1,000 items | 105 ms | groups: first render, 18,273 nodes; update 11 ms |
+| First render | **2.4 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of groups replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | groups: first render, 1,848 nodes; update 2.9 ms |
+| 1,000 items | 102 ms | groups: first render, 18,273 nodes; update 11 ms |
 
-1,000 items of groups: 105 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
+1,000 items of groups: 102 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

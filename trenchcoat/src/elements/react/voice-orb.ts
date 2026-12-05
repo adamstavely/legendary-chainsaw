@@ -1,11 +1,10 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcVoiceOrb } from "../voice-orb";
 import { h } from "./internal";
+import { RawVoiceOrb } from "./raw/voice-orb";
 
 export type { VoiceOrbState, VoiceOrbVariant } from "../voice-orb";
 
-const RawVoiceOrb = createComponent({ tagName: "tc-voice-orb", elementClass: TcVoiceOrb, react: React });
 type RawVoiceOrbProps = React.ComponentProps<typeof RawVoiceOrb>;
 export type VoiceOrbProps = Omit<RawVoiceOrbProps, "pressable"> & {
   /** Makes the orb a button, e.g. to start and stop listening */

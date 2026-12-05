@@ -1,26 +1,14 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCalendarHeatmap, type CalendarCategoriesChange, type CalendarSelectedChange } from "../calendar-heatmap";
+import { type CalendarCategoriesChange, type CalendarSelectedChange } from "../calendar-heatmap";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
+import { RawCalendarHeatmap } from "./raw/calendar-heatmap";
 
 export type { CalendarCategoriesChange, CalendarColorBy, CalendarDay, CalendarLayout, CalendarSelectedChange } from "../calendar-heatmap";
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 
-const RawCalendarHeatmap = createComponent({
-  tagName: "tc-calendar-heatmap",
-  elementClass: TcCalendarHeatmap,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-    onTcCategoriesChange: "tc-categories-change" as EventName<CustomEvent<CalendarCategoriesChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<CalendarSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCalendarHeatmap>;
 type Owned = "heading" | "view" | "categories" | "selected" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcCategoriesChange" | "onTcSelectedChange" | "children";
 export type CalendarHeatmapProps = Omit<RawProps, Owned> & {

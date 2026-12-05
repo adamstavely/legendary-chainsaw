@@ -101,6 +101,10 @@
     "open": {
       "type": "boolean",
       "description": "With `modal`: whether the dialog is showing. Escape and Close ask to close (tc-open-change)"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

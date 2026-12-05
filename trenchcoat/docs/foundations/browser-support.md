@@ -10,11 +10,11 @@ features that set those versions, and the features it uses only where they exist
 
 | Browser | Works fully from | Set by | At that version |
 | --- | --- | --- | --- |
-| Chrome | **123** | light-dark() | 467 components |
-| Edge | **123** | light-dark() | 467 components |
-| Firefox | **121** | :has() | 109 components |
-| Safari (macOS) | **17.5** | light-dark() | 467 components |
-| Safari (iOS, iPadOS) | **17.5** | light-dark() | 467 components |
+| Chrome | **123** | light-dark() | 465 components |
+| Edge | **123** | light-dark() | 465 components |
+| Firefox | **121** | :has() | 108 components |
+| Safari (macOS) | **17.5** | light-dark() | 465 components |
+| Safari (iOS, iPadOS) | **17.5** | light-dark() | 465 components |
 
 *Tested in Chromium 156, Firefox 157 and WebKit 27.2 (Playwright 1.64.0).*
 
@@ -22,16 +22,16 @@ features that set those versions, and the features it uses only where they exist
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Components | Kind |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | 467 | Needed |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | 467 | Needed |
-| :is() and :where() | 88 | 78 | 14 | 14 | 467 | Needed |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | 466 | Needed |
-| Container size queries | 105 | 110 | 16 | 16 | 352 | Needed |
-| inset | 87 | 66 | 14.1 | 14.1 | 207 | Needed |
-| ResizeObserver | 64 | 69 | 13.1 | 13.4 | 191 | Needed |
-| inert | 102 | 112 | 15.5 | 15.5 | 168 | Needed |
-| IntersectionObserver | 51 | 55 | 12.1 | 12.2 | 144 | Needed |
-| :has() | 105 | 121 | 15.4 | 15.4 | 109 | Needed |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | 465 | Needed |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | 465 | Needed |
+| :is() and :where() | 88 | 78 | 14 | 14 | 465 | Needed |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | 464 | Needed |
+| Container size queries | 105 | 110 | 16 | 16 | 351 | Needed |
+| inset | 87 | 66 | 14.1 | 14.1 | 205 | Needed |
+| ResizeObserver | 64 | 69 | 13.1 | 13.4 | 190 | Needed |
+| inert | 102 | 112 | 15.5 | 15.5 | 167 | Needed |
+| IntersectionObserver | 51 | 55 | 12.1 | 12.2 | 143 | Needed |
+| :has() | 105 | 121 | 15.4 | 15.4 | 108 | Needed |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | 72 | Needed |
 | Async Clipboard (writeText) | 66 | 63 | 13.1 | 13.4 | 59 | Needed |
 | CSS masks | 1 | 53 | 4 | 3.2 | 56 | Needed |
@@ -45,8 +45,8 @@ features that set those versions, and the features it uses only where they exist
 | structuredClone() | 98 | 94 | 15.4 | 15.4 | 11 | Needed |
 | conic-gradient() | 69 | 83 | 12.1 | 12.1 | 4 | Needed |
 | ARIA reflection (element.ariaBusy…) | 81 | 119 | 12.1 | 12.1 | 2 | Needed |
-| forced-colors media query | 89 | 89 | 16 | 16 | 467 | Progressive – In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
-| adoptedStyleSheets | 73 | 101 | 16.4 | 16.4 | 466 | Progressive – Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same. |
+| forced-colors media query | 89 | 89 | 16 | 16 | 465 | Progressive – In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| adoptedStyleSheets | 73 | 101 | 16.4 | 16.4 | 464 | Progressive – Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same. |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | 118 | Progressive – Scrollbars keep the browser's default width. |
 | overscroll-behavior: contain | 63 | 59 | 16 | 16 | 86 | Progressive – Scrolling past the end of a list carries on scrolling the page. |
 | Popover API | 114 | 125 | 17 | 18.3 | 38 | Progressive – Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |

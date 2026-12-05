@@ -1,21 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentSequence, type AgentSequenceOpenChange, type SequenceMessage, type SequenceParticipant as SequenceParticipantData } from "../agent-sequence";
+import { type AgentSequenceOpenChange, type SequenceMessage, type SequenceParticipant as SequenceParticipantData } from "../agent-sequence";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAgentSequence } from "./raw/agent-sequence";
 
 export type { AgentSequenceLabels, AgentSequenceOpenChange, SequenceActivation, SequenceGroup, SequenceGroupKind, SequenceMessage, SequenceMessageKind, SequenceParticipantKind } from "../agent-sequence";
 export { defaultAgentSequenceLabels, sequenceActivations } from "../agent-sequence";
 /** A participant's icon may be a React node as well as an element */
 export type SequenceParticipant = Omit<SequenceParticipantData, "icon"> & { icon?: React.ReactNode | Element };
 
-const RawAgentSequence = createComponent({
-  tagName: "tc-agent-sequence",
-  elementClass: TcAgentSequence,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<AgentSequenceOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentSequence>;
 type Owned = "heading" | "participants" | "openId" | "onTcOpenChange" | "children";
 export type AgentSequenceProps = Omit<RawProps, Owned> & {

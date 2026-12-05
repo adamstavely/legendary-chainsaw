@@ -9,7 +9,7 @@
 What a vision model read, drawn on the image – numbered boxes linked to a list with each region's kind, confidence in a word and a percentage and the text it read, filtered by kind and a confidence threshold, with the boxes switched off to see the image plainly
 
 - **Element:** `<tc-region-overlay>`
-- **Size:** 9.3 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 31.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,6 +194,7 @@ export class RegionOverlayExample {
 | `showBoxes` | `show-boxes` | `boolean` | `true` | Whether the boxes are drawn on the image |
 | `labels` | – | `RegionOverlayLabelsInput` | `{}` | Names the page can change, merged over defaultRegionOverlayLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -239,7 +240,7 @@ export class RegionOverlayExample {
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-region-overlay :kinds="…">` | `<tc-region-overlay [kinds]="…">` | `<tc-region-overlay {kinds}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-region-overlay :labels="…">` | `<tc-region-overlay [labels]="…">` | `<tc-region-overlay {labels}>` |
 
-*Also attributes: `heading`, `description`, `src`, `alt`, `selected`, `threshold`, `show-boxes` – see the API table.*
+*Also attributes: `heading`, `description`, `src`, `alt`, `selected`, `threshold`, `show-boxes`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -466,24 +467,25 @@ regions are shown (“6 of 9 regions”).
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.6 KB | 7.0 KB |
+| **This component alone** | 23.6 KB | 7.1 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.5 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 54.6 KB | 17.0 KB |
+| `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
+| **Added to a page that already has Lit** | **31.8 KB** | **9.5 KB** |
+| With Lit – the first component on a page | 54.9 KB | 17.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -493,11 +495,11 @@ regions are shown (“6 of 9 regions”).
 | --- | --- | --- |
 | First render | **1.6 ms** | the gallery demo's data, 168 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of regions replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.5 ms | regions: first render, 1,331 nodes; update 1.1 ms |
-| 1,000 items | 68 ms | regions: first render, 12,831 nodes; update 7.1 ms |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.3 ms | regions: first render, 1,331 nodes; update 1.0 ms |
+| 1,000 items | 67 ms | regions: first render, 12,831 nodes; update 10 ms |
 
-1,000 items of regions: 68 ms. It renders every item, so a first render passes 50 ms (a long task) at about 740 items – page or filter longer lists.
+1,000 items of regions: 67 ms. It renders every item, so a first render passes 50 ms (a long task) at about 740 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

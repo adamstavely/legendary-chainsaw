@@ -9,7 +9,7 @@
 diagnostics from a build, type check or linter, grouped by file, with a severity filter with counts, a text filter, severity marks that aren't colour alone, and quick fixes.
 
 - **Element:** `<tc-problem-list>`
-- **Size:** 9.6 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class ProblemListExample {
 | `actions` | – | `ProblemListActionItem[]` | `[]` | Buttons in the header |
 | `labels` | – | `Partial<ProblemListLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class ProblemListExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-problem-list :actions="…">` | `<tc-problem-list [actions]="…">` | `<tc-problem-list {actions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-problem-list :labels="…">` | `<tc-problem-list [labels]="…">` | `<tc-problem-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `filter`, `query`, `group-by`, `selected`, `status`, `hide-filter` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `filter`, `query`, `group-by`, `selected`, `status`, `hide-filter` and 2 more – see the API table.*
 
 ### Events
 
@@ -453,7 +454,7 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -461,14 +462,14 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 | --- | --- | --- |
 | **This component alone** | 23.5 KB | 7.4 KB |
 | Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.0 KB** | **9.6 KB** |
-| With Lit – the first component on a page | 52.5 KB | 16.6 KB |
+| **Added to a page that already has Lit** | **31.3 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 52.8 KB | 16.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -476,13 +477,13 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 201 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of problems replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | problems: first render, 1,857 nodes; update 2.3 ms |
-| 1,000 items | 77 ms | problems: first render, 17,607 nodes; update 7.5 ms |
+| First render | **2.9 ms** | the gallery demo's data, 201 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of problems replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | problems: first render, 1,857 nodes; update 2.1 ms |
+| 1,000 items | 90 ms | problems: first render, 17,607 nodes; update 7.6 ms |
 
-1,000 items of problems: 77 ms. It renders every item, so a first render passes 50 ms (a long task) at about 650 items – page or filter longer lists.
+1,000 items of problems: 90 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

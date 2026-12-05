@@ -10,6 +10,7 @@ import { FocusRescueController, ToolbarController } from "./internal/controllers
 import "./code-block";
 import "./segmented-control";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
+import { plural } from "./internal/util";
 
 /*
  * <tc-output-schema-builder> – the shape a model's answer must take: a tree of fields on one side and, beside it, what
@@ -73,7 +74,6 @@ const TYPES: OutputFieldType[] = ["string", "number", "integer", "boolean", "obj
 const GLYPH: Record<OutputFieldType, string> = { string: "abc", number: "1.0", integer: "123", boolean: "y/n", object: "{ }", array: "[ ]" };
 const isContainer = (f: OutputSchemaField) => f.type === "object" || (f.type === "array" && f.itemType === "object");
 const takesEnum = (f: OutputSchemaField) => f.type === "string" || (f.type === "array" && (f.itemType ?? "string") === "string");
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Every problem in the tree, depth first: missing or repeated names, empty or repeated allowed values, empty objects */
 export function schemaIssues(fields: OutputSchemaField[], parent: number[] = []): OutputSchemaIssue[] {

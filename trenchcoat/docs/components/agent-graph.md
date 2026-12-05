@@ -9,7 +9,7 @@
 Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 
 - **Element:** `<tc-agent-graph>`
-- **Size:** 22.6 KB gzip · 89.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.8 KB gzip · 90.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -218,6 +218,7 @@ export class AgentGraphExample {
 | `paused` | `paused` | `boolean` | `false` | Stops the moving parts, as the bar's Pause button does. Changed by the user unless a tc-paused-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `"Agent graph"` | The heading in the bar, and the start of the graph's name |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -280,7 +281,7 @@ export class AgentGraphExample {
 | `edges` | `el.edges = …;` | `<… edges={…} />` | `<tc-agent-graph :edges="…">` | `<tc-agent-graph [edges]="…">` | `<tc-agent-graph {edges}>` |
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-agent-graph :formatCost="…">` | `<tc-agent-graph [formatCost]="…">` | `<tc-agent-graph {formatCost}>` |
 
-*Also attributes: `now`, `heat-window`, `selected`, `height`, `paused`, `heading` – see the API table.*
+*Also attributes: `now`, `heat-window`, `selected`, `height`, `paused`, `heading`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -493,22 +494,22 @@ attention – “Writer needs you. Browser failed” – as it changes. Pause is
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 80.8 KB | 19.8 KB |
+| **This component alone** | 80.8 KB | 19.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **89.8 KB** | **22.6 KB** |
-| With Lit – the first component on a page | 112.4 KB | 30.0 KB |
+| **Added to a page that already has Lit** | **90.2 KB** | **22.9 KB** |
+| With Lit – the first component on a page | 112.7 KB | 30.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -518,11 +519,11 @@ attention – “Writer needs you. Browser failed” – as it changes. Pause is
 | --- | --- | --- |
 | First render | **3.5 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of nodes replaced |
-| First on the page | 29 ms | default properties; includes adding its CSS to the document |
-| 100 items | 32 ms | nodes: first render, 1,115 nodes; update 2.5 ms |
-| 1,000 items | 508 ms | nodes: first render, 10,655 nodes; update 8.2 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 30 ms | nodes: first render, 1,115 nodes; update 1.6 ms |
+| 1,000 items | 517 ms | nodes: first render, 10,655 nodes; update 8.8 ms |
 
-1,000 items of nodes: 508 ms. It renders every item, so a first render passes 50 ms (a long task) at about 100 items – page or filter longer lists.
+1,000 items of nodes: 517 ms. It renders every item, so a first render passes 50 ms (a long task) at about 100 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 20 React commits (clean), 19 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

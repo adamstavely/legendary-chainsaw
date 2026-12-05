@@ -9,7 +9,7 @@
 A task passed along a chain of agents – at each handoff how much carried over and, in words, what got lost, with the total in the header
 
 - **Element:** `<tc-agent-handoff>`
-- **Size:** 10.1 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,6 +179,7 @@ export class AgentHandoffExample {
 | `log` | – | `AgentHandoffLogEntry[]` | `[]` | The run log: who did what and when, shown under the handoffs as a list that opens and closes, oldest first, with handoffs marked. Nothing is shown without it |
 | `logExpanded` | `log-expanded` | `boolean` | `false` | Whether the run log is open. Changed by the user unless a tc-log-expanded-change listener calls preventDefault() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class AgentHandoffExample {
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-handoff :labels="…">` | `<tc-agent-handoff [labels]="…">` | `<tc-agent-handoff {labels}>` |
 | `log` | `el.log = …;` | `<… log={…} />` | `<tc-agent-handoff :log="…">` | `<tc-agent-handoff [log]="…">` | `<tc-agent-handoff {log}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `view`, `item-selected`, `currency`, `locale`, `log-expanded` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `view`, `item-selected`, `currency`, `locale`, `log-expanded` and 1 more – see the API table.*
 
 ### Events
 
@@ -451,7 +452,7 @@ The chain is an ordered list named by the heading. The handoffs are one tab stop
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -459,14 +460,14 @@ The chain is an ordered list named by the heading. The handoffs are one tab stop
 | --- | --- | --- |
 | **This component alone** | 27.4 KB | 7.5 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **35.8 KB** | **10.1 KB** |
-| With Lit – the first component on a page | 56.6 KB | 16.9 KB |
+| **Added to a page that already has Lit** | **36.2 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 56.9 KB | 17.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -474,13 +475,13 @@ The chain is an ordered list named by the heading. The handoffs are one tab stop
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 144 DOM nodes – to layout, median of 7 |
+| First render | **2.5 ms** | the gallery demo's data, 144 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of log replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | log: first render, 781 nodes; update 4.3 ms |
-| 1,000 items | 64 ms | log: first render, 6,954 nodes; update 23 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | log: first render, 781 nodes; update 3.7 ms |
+| 1,000 items | 59 ms | log: first render, 6,954 nodes; update 22 ms |
 
-1,000 items of log: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 780 items – page or filter longer lists.
+1,000 items of log: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 850 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

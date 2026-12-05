@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRunManifest, type RunManifestCopy, type RunManifestCopyField, type RunManifestExport, type RunManifestRecord } from "../run-manifest";
+import { type RunManifestCopy, type RunManifestCopyField, type RunManifestExport, type RunManifestRecord } from "../run-manifest";
 import { h } from "./internal";
+import { RawRunManifest } from "./raw/run-manifest";
 
 export type { RunManifestCopyField, RunManifestRecord, RunManifestSetting, RunManifestSource, RunVerification, RunVerificationState } from "../run-manifest";
 
-const RawRunManifest = createComponent({
-  tagName: "tc-run-manifest",
-  elementClass: TcRunManifest,
-  react: React,
-  events: {
-    onTcCopy: "tc-copy" as EventName<CustomEvent<RunManifestCopy>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<RunManifestExport>>,
-  },
-});
 type RawRunManifestProps = React.ComponentProps<typeof RawRunManifest>;
 type Wrapped = "heading" | "modelIcon" | "onCopy" | "onTcCopy" | "onTcExport";
 export type RunManifestProps = Omit<RawRunManifestProps, Wrapped> & {

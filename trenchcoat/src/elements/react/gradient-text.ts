@@ -1,9 +1,8 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcGradientText } from "../gradient-text";
 import { h, isNode, useStaged } from "./internal";
+import { RawGradientText } from "./raw/gradient-text";
 
-const RawGradientText = createComponent({ tagName: "tc-gradient-text", elementClass: TcGradientText, react: React });
 type RawGradientTextProps = React.ComponentProps<typeof RawGradientText>;
 
 export type GradientTextOwnProps = {

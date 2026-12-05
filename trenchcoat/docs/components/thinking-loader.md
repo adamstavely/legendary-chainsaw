@@ -9,7 +9,7 @@
 A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 
 - **Element:** `<tc-thinking-loader>`
-- **Size:** 9.3 KB gzip · 29.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -447,7 +447,7 @@ the moving labels and the time are hidden from assistive technology.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -456,14 +456,14 @@ the moving labels and the time are hidden from assistive technology.
 | **This component alone** | 19.3 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
 | `internal/pixel-mark` · Shared Trenchcoat code | 3.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **29.9 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 50.1 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **30.2 KB** | **9.4 KB** |
+| With Lit – the first component on a page | 50.3 KB | 16.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -471,11 +471,11 @@ the moving labels and the time are hidden from assistive technology.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 19 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of phases replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | phases: first render, 19 nodes; update 0.1 ms |
-| 1,000 items | 0.5 ms | phases: first render, 19 nodes; update 0.0 ms |
+| First render | **1.6 ms** | the gallery demo's data, 19 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of phases replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | phases: first render, 19 nodes; update 0.3 ms |
+| 1,000 items | 1.9 ms | phases: first render, 19 nodes; update 0.2 ms |
 
 What it renders doesn't grow with phases (tested to 1,000 items).
 

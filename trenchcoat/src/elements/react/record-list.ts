@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcRecordList,
   type RecordActionEvent,
   type RecordCopy,
   type RecordFilterChange,
@@ -11,6 +9,7 @@ import {
   type RecordSelectedChange,
 } from "../record-list";
 import { h, useControlled } from "./internal";
+import { RawRecordList } from "./raw/record-list";
 
 export type {
   RecordAction,
@@ -31,19 +30,6 @@ export type {
 } from "../record-list";
 export { defaultRecordStatuses, hiddenWords, maskValue } from "../record-list";
 
-const RawRecordList = createComponent({
-  tagName: "tc-record-list",
-  elementClass: TcRecordList,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<RecordOpen>>,
-    onTcRevealedChange: "tc-revealed-change" as EventName<CustomEvent<RecordRevealedChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RecordSelectedChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<RecordFilterChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<RecordCopy>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<RecordActionEvent>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRecordList>;
 type Owned =
   | "heading"

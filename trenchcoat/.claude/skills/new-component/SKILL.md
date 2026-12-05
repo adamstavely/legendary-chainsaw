@@ -49,7 +49,7 @@ Work from `trenchcoat/` (the package root). Paths below are relative to it.
 | File | What it is |
 |---|---|
 | `src/elements/<slug>.ts` | The Lit element: both looks, tokens only, keyboard, cancelable change events |
-| `src/elements/react/<slug>.ts` | The React wrapper (`@lit/react` + `useControlled` for controllable state) |
+| `src/elements/react/<slug>.ts` | The React wrapper: the generated `Raw<Name>` (`node scripts/gen-react.mjs`) + `useControlled` for controllable state |
 | `app/src/demos/<slug>.tsx` | The gallery demo, using the wrapper |
 | `app/src/docs/<slug>.md` | The docs page, with every required section |
 | `tests/elements/<slug>.test.ts` | Browser tests: structure, behaviour, keyboard, controlled use, React, axe |
@@ -87,7 +87,7 @@ When a fork reports back, note:
 
 1. **Register in the gallery.** `node .claude/skills/new-component/scripts/add-to-gallery.mjs` adds the README line in
    alphabetical order and the slug to its category – in alphabetical place when the category is alphabetical, at the
-   end when it's kept in a deliberate order ("AI configuration"); run it with `--help` for the arguments. Then add a changelog
+   end when it's kept in a deliberate order; run it with `--help` for the arguments. Then add a changelog
    entry at the top of `CHANGELOG.md`: an `## Unreleased – …` section listing what was added.
 2. **Run the integration pass.**
    `node .claude/skills/new-component/scripts/integrate.mjs --slugs <slug,slug,…>`. It:

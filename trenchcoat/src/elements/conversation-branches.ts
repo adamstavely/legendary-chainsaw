@@ -7,6 +7,7 @@ import { FocusRescueController, OffScreenController } from "./internal/controlle
 import type { Look } from "./internal/look";
 import "./message-actions";
 import type { MessageActionKey } from "./message-actions";
+import { plural } from "./internal/util";
 
 /*
  * <tc-conversation-branches> – edit a past message and the conversation forks. The messages are a tree (each one
@@ -69,7 +70,6 @@ const grow = (el: HTMLTextAreaElement | null) => {
   el.style.height = "auto";
   el.style.height = `${el.scrollHeight}px`;
 };
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /* ---------- Icons: message-actions' sets – Standard 24-unit outlines at 16px, Clean thin or solid 16px glyphs ---------- */
 
@@ -96,9 +96,9 @@ type Step = { message: BranchMessage; parent: string; siblings: BranchMessage[];
  * A conversation that forks when a past message is edited: a "‹ 2 / 3 ›" switcher on each message with siblings, and
  * the picked branch's messages below it.
  * @tag tc-conversation-branches
- * @fires tc-selected-change - A branch was picked in a switcher, or a new branch was made; detail `{ selected, messageId, index, count }`. Cancelable: prevent it to control `selected`
+ * @fires tc-selected-change - A branch was picked in a switcher, or a new branch was made ({ selected, messageId, index, count }: BranchSelectedChange). Cancelable: prevent it to control `selected`
  * @fires tc-messages-change - Messages were added (a new branch, its replies); detail `{ messages: BranchMessage[] }`. Cancelable: prevent it to control `messages`
- * @fires tc-edit - Send was pressed on an edited message; detail `{ messageId, text, message, respondWith }`. Cancelable: prevent it to drop the edit. Call `respondWith(replies | promise)` to answer the new branch
+ * @fires tc-edit - Send was pressed on an edited message ({ messageId, text, message, respondWith }: BranchEditDetail). Cancelable: prevent it to drop the edit. Call `respondWith(replies | promise)` to answer the new branch
  */
 export class TcConversationBranches extends TcElement {
   static override ui = "cvb";

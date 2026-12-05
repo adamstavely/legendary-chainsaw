@@ -9,7 +9,7 @@
 One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)
 
 - **Element:** `<tc-file-details>`
-- **Size:** 33.8 KB gzip · 124.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.0 KB gzip · 125.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,6 +188,7 @@ export class FileDetailsExample {
 | --- | --- | --- | --- |
 | `tc-flag-change` | – | Yes | The file's flag was picked or cleared ({ flag, value }: FileDetailsFlagChange); cancelable – prevented, `flag` stays as it was |
 | `tc-open` | – | No | Open was pressed, when there's no `href` (detail: null) |
+| `tc-share` | – | No | The share panel was sent, bubbled from tc-share-panel (detail: ShareSubmit) |
 
 #### Component tokens
 
@@ -238,12 +239,13 @@ export class FileDetailsExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-flag-change` | Yes | `el.addEventListener("tc-flag-change", (e) => …)` | `ref.current.addEventListener("tc-flag-change", …)` | `@tc-flag-change="…"` | `(tc-flag-change)="…($event)"` | `el.addEventListener("tc-flag-change", …)` |
 | `tc-open` | No | `el.addEventListener("tc-open", (e) => …)` | `onTcOpen={…}` | `@tc-open="…"` | `(tc-open)="…($event)"` | `el.addEventListener("tc-open", …)` |
+| `tc-share` | No | `el.addEventListener("tc-share", (e) => …)` | `onTcShare={…}` | `@tc-share="…"` | `(tc-share)="…($event)"` | `el.addEventListener("tc-share", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `flag` itself unless a listener calls `preventDefault()` on `tc-flag-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `flag` and `access` itself unless a listener calls `preventDefault()` on `tc-flag-change` or `tc-share` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -431,7 +433,7 @@ itself, including who isn't authorized in the share panel.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -441,9 +443,9 @@ itself, including who isn't authorized in the share panel.
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/summary-shell` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/team-flag` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.6 KB | – |
@@ -454,8 +456,8 @@ itself, including who isn't authorized in the share panel.
 | [share-panel](../components/share-panel.md) · Element it renders | 25.3 KB | – |
 | [file-summary](../components/file-summary.md) · Element it renders | 21.9 KB | – |
 | [team-flag-picker](../components/team-flag-picker.md) · Element it renders | 7.9 KB | – |
-| **Added to a page that already has Lit** | **124.7 KB** | **34.0 KB** |
-| With Lit – the first component on a page | 146.9 KB | 41.5 KB |
+| **Added to a page that already has Lit** | **125.0 KB** | **34.1 KB** |
+| With Lit – the first component on a page | 147.2 KB | 41.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -463,9 +465,9 @@ itself, including who isn't authorized in the share panel.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | default properties, 43 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First render | **1.0 ms** | default properties, 43 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

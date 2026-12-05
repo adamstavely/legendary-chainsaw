@@ -1,24 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRoseChart } from "../rose-chart";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
+import { RawRoseChart } from "./raw/rose-chart";
 
 export type { RoseLabels } from "../rose-chart";
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 
-const RawRoseChart = createComponent({
-  tagName: "tc-rose-chart",
-  elementClass: TcRoseChart,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRoseChart>;
 type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "children";
 export type RoseChartProps = Omit<RawProps, Owned> & {

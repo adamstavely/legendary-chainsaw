@@ -116,6 +116,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -146,13 +154,13 @@
     {
      "name": "tc-entity-select",
      "detail": "",
-     "description": "A person, organisation, date or amount was picked ({ entity }: { entity: FileSummaryEntity })",
+     "description": "A person, organisation, date or amount was picked ({ entity: FileSummaryEntity })",
      "cancelable": false
     },
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "The summary is on the clipboard ({ text })",
+     "description": "The summary is on the clipboard ({ text: string })",
      "cancelable": false
     },
     {
@@ -387,6 +395,10 @@
     {
      "name": "locale",
      "attribute": "locale"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -676,7 +688,7 @@
   "windowed": false
  },
  "size": {
-  "min": 37324,
-  "gzip": 11666
+  "min": 37684,
+  "gzip": 11798
  }
 }

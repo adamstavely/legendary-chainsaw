@@ -9,7 +9,7 @@
 Connections between people and organisations around one of them – direct and second-hand rings in a fixed layout, relationships drawn by strength, re-centring on click, and a panel and keyboard list of every connection
 
 - **Element:** `<tc-relationship-graph>`
-- **Size:** 10.4 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,6 +175,7 @@ export class RelationshipGraphExample {
 | `kindLabels` | – | `Record<string, string>` | `{}` | Names for the kinds in the legend: { organisation: "Organisation" } |
 | `centre` | – | `RelationNode \| undefined` | – | The node in the middle: `ego`, or the first person, or the first node |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class RelationshipGraphExample {
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-relationship-graph :kinds="…">` | `<tc-relationship-graph [kinds]="…">` | `<tc-relationship-graph {kinds}>` |
 | `kindLabels` | `el.kindLabels = …;` | `<… kindLabels={…} />` | `<tc-relationship-graph :kindLabels="…">` | `<tc-relationship-graph [kindLabels]="…">` | `<tc-relationship-graph {kindLabels}>` |
 
-*Also attributes: `heading`, `description`, `ego`, `depth`, `selected` – see the API table.*
+*Also attributes: `heading`, `description`, `ego`, `depth`, `selected`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -441,7 +442,7 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -449,15 +450,15 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 | --- | --- | --- |
 | **This component alone** | 27.1 KB | 8.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.7 KB** | **10.4 KB** |
-| With Lit – the first component on a page | 56.4 KB | 17.6 KB |
+| **Added to a page that already has Lit** | **35.0 KB** | **10.6 KB** |
+| With Lit – the first component on a page | 56.7 KB | 17.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -465,13 +466,13 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 148 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of edges replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.9 ms | edges: first render, 419 nodes; update 0.6 ms |
-| 1,000 items | 24 ms | edges: first render, 3,245 nodes; update 5.1 ms |
+| First render | **2.7 ms** | the gallery demo's data, 148 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of edges replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | edges: first render, 419 nodes; update 0.5 ms |
+| 1,000 items | 20 ms | edges: first render, 3,245 nodes; update 2.1 ms |
 
-1,000 items of edges: 24 ms, 3,245 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of edges: 20 ms, 3,245 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

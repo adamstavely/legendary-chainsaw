@@ -40,6 +40,10 @@
     "disabled": {
       "type": "boolean",
       "description": "Turns editing off and leaves the schema out of the form; a disabled fieldset does the same"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

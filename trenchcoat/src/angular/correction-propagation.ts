@@ -58,6 +58,10 @@ export class CorrectionPropagation {
   @Input() set look(v: TcCorrectionPropagation["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcCorrectionPropagation["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An item's state changed ({ states, id, state, candidate }: CorrectionStatesChange – states is the whole new map); cancelable – prevent it to keep `states` as it is (controlled use)
    * Types $event; the element dispatches the event itself.

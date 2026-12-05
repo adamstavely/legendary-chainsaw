@@ -73,6 +73,10 @@
     "timeZone": {
       "type": "string",
       "description": "The time zone for dates, e.g. \"Europe/London\"; by default the browser's"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

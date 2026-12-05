@@ -9,7 +9,7 @@
 Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 
 - **Element:** `<tc-lineage-graph>`
-- **Size:** 14.3 KB gzip · 53.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 53.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class LineageGraphExample {
 | `weakLabel` | `weak-label` | `string` | `"Truncated context"` | What a weak link means – in the legend, and in a node's links when the link has no note of its own |
 | `emptyText` | `empty-text` | `string` | `"No lineage recorded yet"` | Shown when there are no nodes |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class LineageGraphExample {
 | `nodes` | `el.nodes = …;` | `<… nodes={…} />` | `<tc-lineage-graph :nodes="…">` | `<tc-lineage-graph [nodes]="…">` | `<tc-lineage-graph {nodes}>` |
 | `edges` | `el.edges = …;` | `<… edges={…} />` | `<tc-lineage-graph :edges="…">` | `<tc-lineage-graph [edges]="…">` | `<tc-lineage-graph {edges}>` |
 
-*Also attributes: `heading`, `selected`, `view`, `weak-label`, `empty-text` – see the API table.*
+*Also attributes: `heading`, `selected`, `view`, `weak-label`, `empty-text`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -469,16 +470,16 @@ column, each named with its column (“+80 more cited by”).
 | **This component alone** | 21.0 KB | 7.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/lineage` · Shared Trenchcoat code | 22.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/layered-graph` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **53.0 KB** | **14.4 KB** |
-| With Lit – the first component on a page | 75.5 KB | 22.0 KB |
+| **Added to a page that already has Lit** | **53.3 KB** | **14.6 KB** |
+| With Lit – the first component on a page | 75.8 KB | 22.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,11 +487,11 @@ column, each named with its column (“+80 more cited by”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
+| First render | **1.0 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of columns replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | columns: first render, 83 nodes; update 0.1 ms |
-| 1,000 items | 1.2 ms | columns: first render, 83 nodes; update 0.2 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | columns: first render, 83 nodes; update 0.2 ms |
+| 1,000 items | 1.4 ms | columns: first render, 83 nodes; update 0.2 ms |
 
 What it renders doesn't grow with columns (tested to 1,000 items).
 

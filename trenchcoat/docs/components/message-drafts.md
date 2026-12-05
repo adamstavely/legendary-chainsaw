@@ -9,7 +9,7 @@
 A short text message drafted in two to four tones – edit in place with its length in characters and SMS messages (GSM or Unicode), then Copy, Send or Open in Messages; sending folds it into a receipt
 
 - **Element:** `<tc-message-drafts>`
-- **Size:** 8.0 KB gzip · 23.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class MessageDraftsExample {
 | `status` | `status` | `"draft" \| "sent"` | `"draft"` | Draft or sent – Send moves it to sent; set it back to "draft" to write again |
 | `labels` | – | `Partial<MessageDraftsLabels>` | `{}` | Words to use instead of the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -222,7 +223,7 @@ export class MessageDraftsExample {
 | `variants` | `el.variants = …;` | `<… variants={…} />` | `<tc-message-drafts :variants="…">` | `<tc-message-drafts [variants]="…">` | `<tc-message-drafts {variants}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-message-drafts :labels="…">` | `<tc-message-drafts [labels]="…">` | `<tc-message-drafts {labels}>` |
 
-*Also attributes: `heading`, `recipient`, `to`, `selected`, `open-link`, `status` – see the API table.*
+*Also attributes: `heading`, `recipient`, `to`, `selected`, `open-link`, `status`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -439,22 +440,23 @@ Follows the WAI-ARIA [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tab
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.3 KB | 5.9 KB |
+| **This component alone** | 16.1 KB | 5.9 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **23.7 KB** | **8.0 KB** |
-| With Lit – the first component on a page | 44.4 KB | 14.7 KB |
+| **Added to a page that already has Lit** | **24.1 KB** | **8.2 KB** |
+| With Lit – the first component on a page | 44.7 KB | 15.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -462,11 +464,11 @@ Follows the WAI-ARIA [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of variants replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | variants: first render, 36 nodes; update 0.0 ms |
-| 1,000 items | 0.7 ms | variants: first render, 36 nodes; update 0.0 ms |
+| First render | **2.1 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of variants replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | variants: first render, 36 nodes; update 0.2 ms |
+| 1,000 items | 0.7 ms | variants: first render, 36 nodes; update 0.1 ms |
 
 1,000 items of variants: 0.7 ms, 36 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

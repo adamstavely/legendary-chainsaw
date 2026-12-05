@@ -1,25 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFileTree, type FileTreeAction, type FileTreeExpandedChange, type FileTreeLoad, type FileTreeNode, type FileTreeOpen, type FileTreeQueryChange, type FileTreeSearch, type FileTreeSelectedChange } from "../file-tree";
+import { type FileTreeExpandedChange, type FileTreeNode, type FileTreeQueryChange, type FileTreeSelectedChange } from "../file-tree";
 import { h, useControlled } from "./internal";
+import { RawFileTree } from "./raw/file-tree";
 
 export type { FileTreeAction, FileTreeActionItem, FileTreeExpandedChange, FileTreeLabels, FileTreeLoad, FileTreeNode, FileTreeOpen, FileTreeQueryChange, FileTreeSearch, FileTreeSelectedChange, FileTreeStatus } from "../file-tree";
 export { defaultFileTreeLabels, fileTreeFromPaths } from "../file-tree";
 
-const RawFileTree = createComponent({
-  tagName: "tc-file-tree",
-  elementClass: TcFileTree,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<FileTreeSelectedChange>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<FileTreeExpandedChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<FileTreeQueryChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<FileTreeOpen>>,
-    onTcLoad: "tc-load" as EventName<CustomEvent<FileTreeLoad>>,
-    onTcSearch: "tc-search" as EventName<CustomEvent<FileTreeSearch>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<FileTreeAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawFileTree>;
 type Owned = "heading" | "selected" | "expanded" | "query" | "onTcSelectedChange" | "onTcExpandedChange" | "onTcQueryChange" | "children";
 export type FileTreeProps = Omit<RawProps, Owned> & {

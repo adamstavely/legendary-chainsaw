@@ -59,6 +59,10 @@ export class FacetSidebar {
   @Input() set look(v: TcFacetSidebar["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcFacetSidebar["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A filter changed ({ value, facet }: FacetValueChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.

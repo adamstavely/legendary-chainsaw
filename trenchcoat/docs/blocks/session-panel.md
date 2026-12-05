@@ -9,7 +9,7 @@
 The side panel of a working session – tools, where it runs, how full its context is, its connectors, outputs, subagents and background tasks, and the changes it has made (uses `tc-panel-card`, `tc-subagent-list`).
 
 - **Element:** `<tc-session-panel>`
-- **Size:** 27.4 KB gzip · 108.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.6 KB gzip · 108.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,6 +189,10 @@ export class SessionPanelExample {
 | `tc-sections-change` | – | Yes | A section folded open or shut ({ sections, section, expanded }: SessionPanelSectionsChange); cancelable – prevented, `sections` stays as it was |
 | `tc-section-open` | – | No | A row that opens details elsewhere was pressed ({ section }: SessionPanelSectionOpen) |
 | `tc-subagent-change` | – | Yes | A subagent was chosen ({ subagent, agent }: SessionPanelSubagentChange); cancelable – prevented, `subagent` stays as it was |
+| `tc-selected-change` | – | No | The icon rail's selection changed, bubbled from tc-icon-rail ({ selected, item }: IconRailSelectedChange) |
+| `tc-toggles-change` | – | No | An environment toggle changed, bubbled from tc-environment-list (detail: EnvironmentTogglesChange) |
+| `tc-action` | – | No | An action in the icon rail, the change list or the environment list, bubbled from them (detail: IconRailAction \| ChangeAction \| EnvironmentAction) |
+| `tc-open` | – | No | A change was opened, bubbled from tc-change-list (detail: ChangeOpen) |
 
 #### Design tokens it reads (5)
 
@@ -231,12 +235,16 @@ export class SessionPanelExample {
 | `tc-sections-change` | Yes | `el.addEventListener("tc-sections-change", (e) => …)` | `ref.current.addEventListener("tc-sections-change", …)` | `@tc-sections-change="…"` | `(tc-sections-change)="…($event)"` | `el.addEventListener("tc-sections-change", …)` |
 | `tc-section-open` | No | `el.addEventListener("tc-section-open", (e) => …)` | `onTcSectionOpen={…}` | `@tc-section-open="…"` | `(tc-section-open)="…($event)"` | `el.addEventListener("tc-section-open", …)` |
 | `tc-subagent-change` | Yes | `el.addEventListener("tc-subagent-change", (e) => …)` | `ref.current.addEventListener("tc-subagent-change", …)` | `@tc-subagent-change="…"` | `(tc-subagent-change)="…($event)"` | `el.addEventListener("tc-subagent-change", …)` |
+| `tc-selected-change` | No | `el.addEventListener("tc-selected-change", (e) => …)` | `ref.current.addEventListener("tc-selected-change", …)` | `@tc-selected-change="…"` | `(tc-selected-change)="…($event)"` | `el.addEventListener("tc-selected-change", …)` |
+| `tc-toggles-change` | No | `el.addEventListener("tc-toggles-change", (e) => …)` | `ref.current.addEventListener("tc-toggles-change", …)` | `@tc-toggles-change="…"` | `(tc-toggles-change)="…($event)"` | `el.addEventListener("tc-toggles-change", …)` |
+| `tc-action` | No | `el.addEventListener("tc-action", (e) => …)` | `onTcAction={…}` | `@tc-action="…"` | `(tc-action)="…($event)"` | `el.addEventListener("tc-action", …)` |
+| `tc-open` | No | `el.addEventListener("tc-open", (e) => …)` | `onTcOpen={…}` | `@tc-open="…"` | `(tc-open)="…($event)"` | `el.addEventListener("tc-open", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `subagent` and `sections` itself unless a listener calls `preventDefault()` on `tc-subagent-change` or `tc-sections-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `tool`, `toggles`, `subagent` and `sections` itself unless a listener calls `preventDefault()` on `tc-selected-change`, `tc-toggles-change`, `tc-subagent-change` or `tc-sections-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -247,9 +255,9 @@ The element changes `subagent` and `sections` itself unless a listener calls `pr
   import "@adamstavely/trenchcoat/session-panel";
 
   const el = document.querySelector("#session-panel");
-  el.addEventListener("tc-subagent-change", (e) => {
-    e.preventDefault(); // the element keeps its subagent…
-    if (allowed(e.detail.subagent)) el.subagent = e.detail.subagent; // …until the app sets it
+  el.addEventListener("tc-selected-change", (e) => {
+    e.preventDefault(); // the element keeps its tool…
+    if (allowed(e.detail.selected)) el.tool = e.detail.selected; // …until the app sets it
   });
   const allowed = (next) => true; // your rule
 </script>
@@ -267,17 +275,17 @@ import { shallowRef } from "vue";
 import "@adamstavely/trenchcoat/session-panel";
 import type { TcSessionPanel } from "@adamstavely/trenchcoat/session-panel";
 
-const props = defineProps<{ initial: TcSessionPanel["subagent"] }>();
-const subagent = shallowRef(props.initial);
+const props = defineProps<{ initial: TcSessionPanel["tool"] }>();
+const tool = shallowRef(props.initial);
 // Controlled: the element proposes, the app decides
-const onSubagentChange = (e: CustomEvent<{ subagent: TcSessionPanel["subagent"] }>) => {
+const onSelectedChange = (e: CustomEvent<{ selected: TcSessionPanel["tool"] }>) => {
   e.preventDefault();
-  subagent.value = e.detail.subagent;
+  tool.value = e.detail.selected;
 };
 </script>
 
 <template>
-  <tc-session-panel :subagent="subagent" @tc-subagent-change="onSubagentChange"></tc-session-panel>
+  <tc-session-panel :tool="tool" @tc-selected-change="onSelectedChange"></tc-session-panel>
 </template>
 ```
 
@@ -291,15 +299,15 @@ import type { TcSessionPanel } from "@adamstavely/trenchcoat/session-panel";
 @Component({
   selector: "app-controlled-session-panel",
   imports: [SessionPanel],
-  template: `<tc-session-panel [subagent]="subagent()" (tc-subagent-change)="onSubagentChange($event)"></tc-session-panel>`,
+  template: `<tc-session-panel [tool]="tool()" (tc-selected-change)="onSelectedChange($event)"></tc-session-panel>`,
 })
 export class ControlledSessionPanel {
-  readonly initial = input.required<TcSessionPanel["subagent"]>();
-  readonly subagent = linkedSignal(() => this.initial());
+  readonly initial = input.required<TcSessionPanel["tool"]>();
+  readonly tool = linkedSignal(() => this.initial());
   // Controlled: the element proposes, the app decides
-  onSubagentChange(e: CustomEvent<{ subagent: TcSessionPanel["subagent"] }>) {
+  onSelectedChange(e: CustomEvent<{ selected: TcSessionPanel["tool"] }>) {
     e.preventDefault();
-    this.subagent.set(e.detail.subagent);
+    this.tool.set(e.detail.selected);
   }
 }
 ```
@@ -311,22 +319,22 @@ export class ControlledSessionPanel {
   import "@adamstavely/trenchcoat/session-panel";
   import type { TcSessionPanel } from "@adamstavely/trenchcoat/session-panel";
 
-  let { initial }: { initial: TcSessionPanel["subagent"] } = $props();
+  let { initial }: { initial: TcSessionPanel["tool"] } = $props();
   // A derived the handler can overwrite: it follows initial, and holds the app's value between changes
-  let subagent = $derived(initial);
+  let tool = $derived(initial);
   let el: TcSessionPanel;
   // Controlled: the element proposes, the app decides
   $effect(() => {
     const on = (e: Event) => {
       e.preventDefault();
-      subagent = (e as CustomEvent<{ subagent: TcSessionPanel["subagent"] }>).detail.subagent;
+      tool = (e as CustomEvent<{ selected: TcSessionPanel["tool"] }>).detail.selected;
     };
-    el.addEventListener("tc-subagent-change", on);
-    return () => el.removeEventListener("tc-subagent-change", on);
+    el.addEventListener("tc-selected-change", on);
+    return () => el.removeEventListener("tc-selected-change", on);
   });
 </script>
 
-<tc-session-panel bind:this={el} {subagent}></tc-session-panel>
+<tc-session-panel bind:this={el} {tool}></tc-session-panel>
 ```
 
 ### Slots and children
@@ -438,7 +446,7 @@ announced.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -448,24 +456,25 @@ announced.
 | Lit · the library every element is built on, the parts it uses | 22.1 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [subagent-list](../components/subagent-list.md) · Element it renders | 13.1 KB | – |
-| [change-list](../components/change-list.md) · Element it renders | 12.5 KB | – |
-| [check-status](../components/check-status.md) · Element it renders | 10.4 KB | – |
+| [change-list](../components/change-list.md) · Element it renders | 12.3 KB | – |
+| [check-status](../components/check-status.md) · Element it renders | 10.2 KB | – |
 | [icon-rail](../components/icon-rail.md) · Element it renders | 8.8 KB | – |
 | [environment-list](../components/environment-list.md) · Element it renders | 6.4 KB | – |
 | [meter-row](../components/meter-row.md) · Element it renders | 6.1 KB | – |
 | [panel-card](../components/panel-card.md) · Element it renders | 6.1 KB | – |
 | [switch](../components/switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **108.4 KB** | **27.5 KB** |
-| With Lit – the first component on a page | 130.4 KB | 34.9 KB |
+| **Added to a page that already has Lit** | **108.6 KB** | **27.7 KB** |
+| With Lit – the first component on a page | 130.5 KB | 35.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -473,9 +482,9 @@ announced.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | default properties, 1 DOM nodes – to layout, median of 7 |
+| First render | **0.2 ms** | default properties, 1 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.9 ms | default properties; includes adding its CSS to the document |
+| First on the page | 3.4 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

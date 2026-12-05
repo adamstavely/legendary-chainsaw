@@ -9,7 +9,7 @@
 What the model was given to answer with – every retrieved chunk with its score, source, freshness, and whether the answer used it
 
 - **Element:** `<tc-retrieval-inspector>`
-- **Size:** 17.1 KB gzip · 60.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 60.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,6 +181,7 @@ export class RetrievalInspectorExample {
 | `maxHeight` | `max-height` | `number` | `392` | The list's height before it scrolls, in px |
 | `formatScore` | – | `(score: number) => string` | `twoPlaces` | Formats a score – defaults to two decimals, e.g. "0.82" |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -229,7 +230,7 @@ export class RetrievalInspectorExample {
 | `profile` | `el.profile = …;` | `<… profile={…} />` | `<tc-retrieval-inspector :profile="…">` | `<tc-retrieval-inspector [profile]="…">` | `<tc-retrieval-inspector {profile}>` |
 | `formatScore` | `el.formatScore = …;` | `<… formatScore={…} />` | `<tc-retrieval-inspector :formatScore="…">` | `<tc-retrieval-inspector [formatScore]="…">` | `<tc-retrieval-inspector {formatScore}>` |
 
-*Also attributes: `heading`, `query`, `cutoff`, `max-score`, `show`, `selected`, `now`, `open-handled` and 1 more – see the API table.*
+*Also attributes: `heading`, `query`, `cutoff`, `max-score`, `show`, `selected`, `now`, `open-handled` and 2 more – see the API table.*
 
 ### Events
 
@@ -444,7 +445,7 @@ source; the query's words in its text are `<mark>` elements. The misses are a re
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -452,16 +453,16 @@ source; the query's words in its text are `<mark>` elements. The misses are a re
 | --- | --- | --- |
 | **This component alone** | 32.1 KB | 9.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | [validity-badge](validity-badge.md) · Element it renders | 17.8 KB | – |
-| **Added to a page that already has Lit** | **60.5 KB** | **17.1 KB** |
-| With Lit – the first component on a page | 82.9 KB | 24.4 KB |
+| **Added to a page that already has Lit** | **60.9 KB** | **17.3 KB** |
+| With Lit – the first component on a page | 83.2 KB | 24.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,12 +470,12 @@ source; the query's words in its text are `<mark>` elements. The misses are a re
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **9.7 ms** | the gallery demo's data, 1,336 DOM nodes – to layout, median of 7 |
+| First render | **8.6 ms** | the gallery demo's data, 1,336 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of chunks replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 12 ms | chunks: first render, 1,336 nodes; update 1.6 ms |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 11 ms | chunks: first render, 1,336 nodes; update 1.4 ms |
 
-Windowed: 10,000 items of chunks render 1,336 nodes in 12 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of chunks render 1,336 nodes in 11 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

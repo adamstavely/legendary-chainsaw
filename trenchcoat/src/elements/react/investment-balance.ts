@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcInvestmentBalance, type InvestmentSelectedChange, type InvestmentTier } from "../investment-balance";
+import { type InvestmentSelectedChange, type InvestmentTier } from "../investment-balance";
 import { h, useControlled } from "./internal";
+import { RawInvestmentBalance } from "./raw/investment-balance";
 
 export type { InvestmentBalanceMark, InvestmentMeasure, InvestmentTier } from "../investment-balance";
 
-const RawInvestmentBalance = createComponent({
-  tagName: "tc-investment-balance",
-  elementClass: TcInvestmentBalance,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<InvestmentSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawInvestmentBalance>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type InvestmentBalanceProps = Omit<RawProps, Owned> & {

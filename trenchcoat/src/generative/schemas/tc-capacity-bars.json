@@ -39,6 +39,10 @@
     "selected": {
       "type": "string",
       "description": "The selected person's id. Changed by the user unless a tc-selected-change listener calls preventDefault()"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

@@ -503,7 +503,7 @@ let instances = 0;
  * @tag tc-structured-output
  * @fires tc-collapsed-change - A branch was folded or opened ({ collapsed: string[] } – JSON Pointer paths); cancelable
  * @fires tc-copy - The value was copied ({ format: "json" | "ts", text: string })
- * @fires tc-validate - The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete })
+ * @fires tc-validate - The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete }: StructuredOutputValidate)
  */
 export class TcStructuredOutput extends TcElement {
   static override ui = "so";
@@ -831,7 +831,7 @@ export class TcStructuredOutput extends TcElement {
       title=${`Copy as ${label}`}
     ><span class="ui-so__tool-icons">${copyIcon(look)}${checkIcon}</span><span class="ui-so__sr">Copy as ${label}</span><span aria-hidden="true">${format === "json" ? "JSON" : "TS"}</span></button>`;
     const head = html`<div class="ui-so__head">
-      <span class="ui-so__title">${treeIcon(look)}<span class="ui-so__heading" id=${`${this.uid}-h`}>${this.heading}</span></span>
+      <span class="ui-so__title">${this.hideIcon ? nothing : treeIcon(look)}<span class="ui-so__heading" id=${`${this.uid}-h`}>${this.heading}</span></span>
       <span class="ui-so__status" data-tone=${sum.tone}>${this.streaming ? html`<span class="ui-so__dot" aria-hidden="true"></span>` : nothing}${sum.lead ? html`<span class="ui-so__lead">${sum.lead}</span>` : nothing}${sum.text}</span>
       <div class="ui-so__tools" role="toolbar" aria-label="Copy" @keydown=${this.tools.onKeyDown} @focusin=${this.tools.onFocusIn} @click=${(e: Event) => {
         const b = (e.target as Element).closest<HTMLButtonElement>(".ui-so__tool");

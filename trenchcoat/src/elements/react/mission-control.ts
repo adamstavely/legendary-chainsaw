@@ -1,9 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcMissionControl, type MissionFilter, type MissionFilterChange } from "../mission-control";
 import type { TreeAgent } from "../agent-tree";
 import type { LanesOpen, LaneTask } from "../agent-lanes";
 import { h, useControlled } from "./internal";
+import { RawMissionControl } from "./raw/mission-control";
 
 export type {
   MissionAgent,
@@ -15,19 +15,10 @@ export type {
   MissionLaneAgent,
   MissionLaneTask,
   MissionView,
+  RecapKind,
 } from "../mission-control";
 export { defaultMissionLabels, filterAgentTree, laneAgentStatuses } from "../mission-control";
 
-const RawMissionControl = createComponent({
-  tagName: "tc-mission-control",
-  elementClass: TcMissionControl,
-  react: React,
-  events: {
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<MissionFilterChange>>,
-    onTcSelect: "tc-select" as EventName<CustomEvent<{ agent: TreeAgent }>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<LanesOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawMissionControl>;
 type Owned = "heading" | "filter" | "resolver" | "decide" | "selectable" | "openable" | "onTcFilterChange" | "onTcSelect" | "onTcOpen" | "onSelect" | "children";
 export type MissionControlProps = Omit<RawProps, Owned> & {

@@ -9,7 +9,7 @@
 Rows of an import, checked before they land – cell problems in words (missing, not an email, not a date, not a number, or the page's own), duplicates by a key with Keep this and Merge, All / With problems / Duplicates tabs with counts, cells edited in place, skip and restore, and Import held with the reason until nothing's left to fix or problem rows are skipped
 
 - **Element:** `<tc-import-review>`
-- **Size:** 11.5 KB gzip · 36.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class ImportReviewExample {
 | `pageSize` | `page-size` | `number` | `50` | Rows shown at first, and added by Show more rows |
 | `labels` | – | `Partial<ImportReviewLabels>` | `{}` | Words the page can rename, merged over defaultImportReviewLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class ImportReviewExample {
 | `validate` | `el.validate = …;` | `<… validate={…} />` | `<tc-import-review :validate="…">` | `<tc-import-review [validate]="…">` | `<tc-import-review {validate}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-import-review :labels="…">` | `<tc-import-review [labels]="…">` | `<tc-import-review {labels}>` |
 
-*Also attributes: `heading`, `description`, `duplicate-key`, `filter`, `skip-problems`, `page-size` – see the API table.*
+*Also attributes: `heading`, `description`, `duplicate-key`, `filter`, `skip-problems`, `page-size`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -456,22 +457,23 @@ described by why (“To import, fix 3 rows and resolve 1 duplicate, or skip rows
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 29.3 KB | 9.4 KB |
+| **This component alone** | 29.3 KB | 9.5 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.8 KB** | **11.5 KB** |
-| With Lit – the first component on a page | 59.9 KB | 19.2 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **37.1 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 60.2 KB | 19.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -479,13 +481,13 @@ described by why (“To import, fix 3 rows and resolve 1 duplicate, or skip rows
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 283 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of rows replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | rows: first render, 1,365 nodes; update 1.6 ms |
-| 1,000 items | 12 ms | rows: first render, 1,365 nodes; update 2.0 ms |
+| First render | **3.1 ms** | the gallery demo's data, 283 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of rows replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | rows: first render, 1,365 nodes; update 1.6 ms |
+| 1,000 items | 11 ms | rows: first render, 1,365 nodes; update 1.9 ms |
 
-1,000 items of rows: 12 ms, 1,365 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of rows: 11 ms, 1,365 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

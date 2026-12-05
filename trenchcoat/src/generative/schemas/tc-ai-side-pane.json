@@ -194,6 +194,10 @@
     "launcher": {
       "type": "boolean",
       "description": "A floating \"Ask AI\" button while the pane is closed – false if your page has its own"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

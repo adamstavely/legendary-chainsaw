@@ -4,12 +4,12 @@
 
 # Model Routing
 
-**AI configuration** · New
+**Models & providers** · New
 
 Routing rules as a route with a fallback chain, target health, breakers and residency, and a route test that lights up the path taken
 
 - **Element:** `<tc-model-routing>`
-- **Size:** 15.1 KB gzip · 56.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.3 KB gzip · 56.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -216,6 +216,7 @@ export class ModelRoutingExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats costs in the Traffic section – defaults to dollars, e.g. "$12.40" |
 | `path` | – | `{ rules: RoutePathStep[]; fallbacks: RoutePathStep[]; fellBack: boolean } \| null` | – | Where the last test went: each rule's and each fallback's part in it |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -261,7 +262,7 @@ export class ModelRoutingExample {
 | `traffic` | `el.traffic = …;` | `<… traffic={…} />` | `<tc-model-routing :traffic="…">` | `<tc-model-routing [traffic]="…">` | `<tc-model-routing {traffic}>` |
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-model-routing :formatCost="…">` | `<tc-model-routing [formatCost]="…">` | `<tc-model-routing {formatCost}>` |
 
-*Also attributes: `heading`, `test-placeholder`, `readonly`, `view`, `traffic-label` – see the API table.*
+*Also attributes: `heading`, `test-placeholder`, `readonly`, `view`, `traffic-label`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -536,7 +537,7 @@ rows say the same.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -544,15 +545,15 @@ rows say the same.
 | --- | --- | --- |
 | **This component alone** | 47.3 KB | 12.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **56.5 KB** | **15.2 KB** |
-| With Lit – the first component on a page | 79.2 KB | 22.7 KB |
+| **Added to a page that already has Lit** | **56.9 KB** | **15.4 KB** |
+| With Lit – the first component on a page | 79.4 KB | 22.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -560,13 +561,13 @@ rows say the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 312 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of targets replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | targets: first render, 406 nodes; update 0.5 ms |
-| 1,000 items | 21 ms | targets: first render, 1,306 nodes; update 1.4 ms |
+| First render | **3.3 ms** | the gallery demo's data, 312 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of targets replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.9 ms | targets: first render, 406 nodes; update 0.6 ms |
+| 1,000 items | 19 ms | targets: first render, 1,306 nodes; update 1.5 ms |
 
-1,000 items of targets: 21 ms, 1,306 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of targets: 19 ms, 1,306 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

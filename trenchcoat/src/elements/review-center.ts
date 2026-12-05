@@ -8,7 +8,9 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController } from "./internal/controllers";
+import { CONFIRM_KEYS, isConfirmKey } from "./internal/decision-bar";
 import { safeUrl } from "./internal/safe-url";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-review-center> – the Lit port of src/components/review-center.tsx: a focused workspace for what your agents
@@ -123,7 +125,6 @@ const STAMP = 180;
 const EXIT = 300;
 const UNDO_FOR = 6000;
 
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const toMs = (d: number | Date) => (typeof d === "number" ? d : d.getTime());
 const waited = (ms: number) => {
   const m = Math.floor(Math.max(0, ms) / 60_000);
@@ -235,7 +236,7 @@ const editedText = (before: string, after: string) => {
 };
 
 /** aria-keyshortcuts for the keys shown on buttons that aren't a single letter */
-const KEYS: Record<string, string> = { Esc: "Escape", "⌘↵": "Meta+Enter Control+Enter" };
+const KEYS: Record<string, string> = { Esc: "Escape", "⌘↵": CONFIRM_KEYS };
 const FILTERS: { id: ReviewFilter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "high", label: "High risk" },
@@ -248,8 +249,8 @@ let uid = 0;
  * Human in the loop: the queue of what your agents want to do, one item at a time.
  * @tag tc-review-center
  * @fires tc-filter-change - The filter changes; detail `{ filter }`. Cancelable: preventDefault() keeps the current one
- * @fires tc-undo - A decision was taken back; detail `{ item, result }` – put the item back if you dropped it
- * @fires tc-skip - An item was skipped; detail `{ item }`
+ * @fires tc-undo - A decision was taken back; detail `{ item: ReviewItem; result: ReviewResult }` – put the item back if you dropped it
+ * @fires tc-skip - An item was skipped; detail `{ item: ReviewItem }`
  */
 export class TcReviewCenter extends TcElement implements ReviewCenterHandle {
   static override ui = "rvc";
@@ -915,7 +916,7 @@ export class TcReviewCenter extends TcElement implements ReviewCenterHandle {
       e.preventDefault();
       fn();
     };
-    if (mode === "edit" && mod && e.key === "Enter") return run(() => this.save());
+    if (mode === "edit" && isConfirmKey(e)) return run(() => this.save());
     if (e.key === "Escape") {
       if (mode !== "view") return run(() => this.cancel());
       if (this.peekAt !== null) return run(() => (this.peekAt = null));

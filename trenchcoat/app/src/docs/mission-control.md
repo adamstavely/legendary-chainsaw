@@ -1,7 +1,7 @@
 ---
 pattern: radio
 status: new
-related: agent-tree, agent-lanes, decision-inbox, agent-recap
+related: agent-tree, agent-lanes, decision-inbox, agent-inbox
 ---
 
 ## Overview
@@ -37,7 +37,7 @@ needs you first.
 - One run's tree on its own, without the period or the decisions – use `agent-tree`; the lanes on their own – use
   `agent-lanes`.
 - Only the decisions – use `decision-inbox`.
-- Only what happened while you were away – use `agent-recap`.
+- Only what happened while you were away – use `agent-inbox` with `view="recap"`.
 
 ## Anatomy
 

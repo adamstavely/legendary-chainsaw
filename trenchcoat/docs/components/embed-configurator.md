@@ -4,12 +4,12 @@
 
 # Embed Configurator
 
-**AI configuration** · New
+**Deploy & release** · New
 
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 
 - **Element:** `<tc-embed-configurator>`
-- **Size:** 51.7 KB gzip · 202.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 51.9 KB gzip · 203.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,13 +197,14 @@ export class EmbedConfiguratorExample {
 | `swatches` | – | `string[]` | `["#2563eb", "#0f766e", "#7c3aed", "#c2410c", "#be123c", "#18181b"]` | Colours offered under the colour picker |
 | `labels` | – | `Partial<EmbedConfiguratorLabels>` | `{}` | The configurator's words, merged over defaultEmbedConfiguratorLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | A setting changed ({ value, field }: EmbedConfigChange); cancelable – prevented, `value` stays as it was |
-| `tc-copy` | – | No | The snippet was copied ({ text }), from its code block |
+| `tc-copy` | – | No | The snippet was copied ({ text: string }), from its code block |
 
 #### Component tokens
 
@@ -250,7 +251,7 @@ export class EmbedConfiguratorExample {
 | `swatches` | `el.swatches = …;` | `<… swatches={…} />` | `<tc-embed-configurator :swatches="…">` | `<tc-embed-configurator [swatches]="…">` | `<tc-embed-configurator {swatches}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-embed-configurator :labels="…">` | `<tc-embed-configurator [labels]="…">` | `<tc-embed-configurator {labels}>` |
 
-*Also attributes: `heading`, `description`, `script-src`, `widget-id` – see the API table.*
+*Also attributes: `heading`, `description`, `script-src`, `widget-id`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -507,7 +508,7 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -515,23 +516,24 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 | --- | --- | --- |
 | **This component alone** | 22.8 KB | 7.5 KB |
 | Lit · the library every element is built on, the parts it uses | 22.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 42.3 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
 | [code-block](code-block.md) · Element it renders | 32.3 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
 | [color-picker](color-picker.md) · Element it renders | 26.3 KB | – |
 | [embed-widget](embed-widget.md) · Element it renders | 18.9 KB | – |
 | [tag-input](tag-input.md) · Element it renders | 17.1 KB | – |
-| **Added to a page that already has Lit** | **202.6 KB** | **51.9 KB** |
-| With Lit – the first component on a page | 224.9 KB | 59.4 KB |
+| **Added to a page that already has Lit** | **203.0 KB** | **52.1 KB** |
+| With Lit – the first component on a page | 225.3 KB | 59.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -539,11 +541,11 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 274 DOM nodes – to layout, median of 7 |
+| First render | **3.5 ms** | the gallery demo's data, 274 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of swatches replaced |
-| First on the page | 35 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.7 ms | swatches: first render, 274 nodes; update 0.4 ms |
-| 1,000 items | 4.7 ms | swatches: first render, 274 nodes; update 0.2 ms |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.6 ms | swatches: first render, 274 nodes; update 0.3 ms |
+| 1,000 items | 3.4 ms | swatches: first render, 274 nodes; update 0.2 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

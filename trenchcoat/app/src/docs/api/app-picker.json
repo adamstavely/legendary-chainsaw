@@ -156,19 +156,27 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
     {
      "name": "tc-app-select",
      "detail": "",
-     "description": "A tile was picked with a plain click or Enter; detail `{ id, app }`. Cancelable: preventDefault() stops the link being followed (route in the app instead)",
+     "description": "A tile was picked with a plain click or Enter; detail `{ id, app }: AppPickerSelectDetail`. Cancelable: preventDefault() stops the link being followed (route in the app instead)",
      "cancelable": true
     },
     {
      "name": "tc-pin-change",
      "detail": "",
-     "description": "A pin was toggled while editing pins; detail `{ id, pinned, pins }` (`pins` as they'd be afterwards). Cancelable: preventDefault() and the app updates `pinned`",
+     "description": "A pin was toggled while editing pins; detail `{ id, pinned, pins }: AppPickerPinDetail` (`pins` as they'd be afterwards). Cancelable: preventDefault() and the app updates `pinned`",
      "cancelable": true
     },
     {
@@ -530,6 +538,10 @@
     {
      "name": "emptyText",
      "attribute": "empty-text"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -814,7 +826,7 @@
   "windowed": false
  },
  "size": {
-  "min": 55395,
-  "gzip": 16847
+  "min": 55755,
+  "gzip": 17006
  }
 }

@@ -4,12 +4,12 @@
 
 # MCP connection manager
 
-**AI configuration** · New
+**Agent definition** · New
 
 MCP servers at a glance – status and what each exposes; add one (transport, auth, test), inspect its tools, resources and prompts, connect, retry and remove
 
 - **Element:** `<tc-mcp-connection-manager>`
-- **Size:** 21.0 KB gzip · 85.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.1 KB gzip · 86.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class McpConnectionManagerExample {
 | `name` | `name` | `string` | `""` | Submitted with the form: the servers as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the list out of the form; a disabled fieldset does the same |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -240,7 +241,7 @@ export class McpConnectionManagerExample {
 | `credentials` | `el.credentials = …;` | `<… credentials={…} />` | `<tc-mcp-connection-manager :credentials="…">` | `<tc-mcp-connection-manager [credentials]="…">` | `<tc-mcp-connection-manager {credentials}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-mcp-connection-manager :statusLabels="…">` | `<tc-mcp-connection-manager [statusLabels]="…">` | `<tc-mcp-connection-manager {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `note`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `note`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -531,7 +532,7 @@ described by what goes with it. A polite status message says “Connecting to Da
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -539,15 +540,15 @@ described by what goes with it. A polite status message says “Connecting to Da
 | --- | --- | --- |
 | **This component alone** | 44.2 KB | 11.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **85.9 KB** | **21.1 KB** |
-| With Lit – the first component on a page | 108.2 KB | 28.4 KB |
+| **Added to a page that already has Lit** | **86.2 KB** | **21.2 KB** |
+| With Lit – the first component on a page | 108.4 KB | 28.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -555,13 +556,13 @@ described by what goes with it. A polite status message says “Connecting to Da
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 94 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of value replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | value: first render, 1,646 nodes; update 1.4 ms |
-| 1,000 items | 76 ms | value: first render, 16,046 nodes; update 6.0 ms |
+| First render | **1.1 ms** | the gallery demo's data, 94 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of value replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.2 ms | value: first render, 1,646 nodes; update 0.8 ms |
+| 1,000 items | 63 ms | value: first render, 16,046 nodes; update 6.1 ms |
 
-1,000 items of value: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of value: 63 ms. It renders every item, so a first render passes 50 ms (a long task) at about 800 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

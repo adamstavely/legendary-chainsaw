@@ -1,13 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcGlowKeyboard, type GlowKeyboardSubmit } from "../glow-keyboard";
+import { type GlowKeyboardSubmit } from "../glow-keyboard";
+import { RawGlowKeyboard } from "./raw/glow-keyboard";
 
-const RawGlowKeyboard = createComponent({
-  tagName: "tc-glow-keyboard",
-  elementClass: TcGlowKeyboard,
-  react: React,
-  events: { onTcSubmit: "tc-submit" as EventName<CustomEvent<GlowKeyboardSubmit>> },
-});
 export type GlowKeyboardProps = Omit<React.ComponentProps<typeof RawGlowKeyboard>, "children" | "look" | "onTcSubmit" | "onSubmit"> & {
   /** Called when a prompt is sent with Enter – by the demo or by the user */
   onSubmit?: (text: string) => void;

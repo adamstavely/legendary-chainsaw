@@ -9,7 +9,7 @@
 A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
 
 - **Element:** `<tc-heatmap>`
-- **Size:** 13.7 KB gzip · 45.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 46.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -232,6 +232,7 @@ export class HeatmapExample {
 | `canvasThreshold` | `canvas-threshold` | `number` | `2500` | Above this many cells (rows × columns) they're painted on a canvas; the focused cell stays in the DOM |
 | `layout` | `layout` | `HeatmapLayout` | `"grid"` | "grid", or "clock": a clock per row, its 24 columns the hours on an AM and a PM ring |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -284,7 +285,7 @@ export class HeatmapExample {
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-heatmap :selected="…">` | `<tc-heatmap [selected]="…">` | `<tc-heatmap {selected}>` |
 | `legendLabels` | `el.legendLabels = …;` | `<… legendLabels={…} />` | `<tc-heatmap :legendLabels="…">` | `<tc-heatmap [legendLabels]="…">` | `<tc-heatmap {legendLabels}>` |
 
-*Also attributes: `heading`, `description`, `scale`, `midpoint`, `steps`, `min`, `max`, `unit` and 7 more – see the API table.*
+*Also attributes: `heading`, `description`, `scale`, `midpoint`, `steps`, `min`, `max`, `unit` and 8 more – see the API table.*
 
 ### Events
 
@@ -516,16 +517,16 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 | **This component alone** | 31.1 KB | 9.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/heatmap-layouts` · Shared Trenchcoat code | 6.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/canvas` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **45.9 KB** | **13.8 KB** |
-| With Lit – the first component on a page | 67.7 KB | 21.0 KB |
+| **Added to a page that already has Lit** | **46.3 KB** | **13.9 KB** |
+| With Lit – the first component on a page | 68.0 KB | 21.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,13 +534,13 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
-| Typical update | **1.2 ms** | one item of columns replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | columns: first render, 1,659 nodes; update 2.3 ms |
-| 1,000 items | 2.6 ms | columns: first render, 155 nodes; update 0.4 ms |
+| First render | **5.5 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
+| Typical update | **2.1 ms** | one item of columns replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | columns: first render, 1,659 nodes; update 3.4 ms |
+| 1,000 items | 3.8 ms | columns: first render, 155 nodes; update 0.6 ms |
 
-1,000 items of columns: 2.6 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 3.8 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

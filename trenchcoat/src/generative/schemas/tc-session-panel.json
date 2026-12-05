@@ -99,10 +99,10 @@
         "tools": {
           "type": "string"
         },
-        "context": {
+        "changes": {
           "type": "string"
         },
-        "changes": {
+        "context": {
           "type": "string"
         },
         "environment": {

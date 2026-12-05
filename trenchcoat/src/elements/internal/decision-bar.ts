@@ -1,5 +1,6 @@
 import { html } from "lit";
 import { live } from "lit/directives/live.js";
+import { isMac } from "./util";
 
 /*
  * What the decision cards share (audit/shared-internals-adr.md): the confirm / cancel keys, the keyboard hint on the
@@ -43,10 +44,7 @@ export function decisionKey(e: KeyboardEvent, keys: DecisionKeys): boolean {
 }
 
 /** "⌘" on Apple devices, "Ctrl" elsewhere – read when the element connects */
-export function platformMod(): "⌘" | "Ctrl" {
-  const p = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform;
-  return /mac|iphone|ipad|ipod/i.test(p || navigator.userAgent) ? "⌘" : "Ctrl";
-}
+export const platformMod = (): "⌘" | "Ctrl" => (isMac() ? "⌘" : "Ctrl");
 
 /** The confirm shortcut as it's shown on the primary button: ⌘↵ or Ctrl ↵. Decorative – the button names it */
 export const confirmHint = (prefix: string, mod: "⌘" | "Ctrl" = "⌘") =>

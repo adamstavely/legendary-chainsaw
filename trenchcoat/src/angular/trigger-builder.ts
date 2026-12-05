@@ -71,6 +71,10 @@ export class TriggerBuilder {
   @Input() set look(v: TcTriggerBuilder["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTriggerBuilder["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The trigger changed ({ value: TriggerValue }); cancelable – prevent it to control `value`
    * Types $event; the element dispatches the event itself.
@@ -82,8 +86,8 @@ export class TriggerBuilder {
    */
   @Output("tc-webhook-test") readonly tcWebhookTest = new EventEmitter<CustomEvent<TriggerWebhookTest>>();
   /**
-   * Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard
+   * Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: unknown }>>();
+  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: string }>>();
 }

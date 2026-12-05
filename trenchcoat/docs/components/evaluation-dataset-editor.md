@@ -4,12 +4,12 @@
 
 # Evaluation Dataset Editor
 
-**AI configuration** · New
+**Evaluation & quality** · New
 
 Edit an eval set's cases, checks, tags and splits, compare it with an earlier version, and import or export it as JSON Lines
 
 - **Element:** `<tc-evaluation-dataset-editor>`
-- **Size:** 21.7 KB gzip · 84.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.9 KB gzip · 85.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -216,6 +216,7 @@ export class EvaluationDatasetEditorExample {
 | `problems` | – | `EvaluationIssue[]` | – | Every problem in the set, in case order |
 | `comparison` | – | `EvaluationComparison \| null` | – | What changed since the compared version; null when not comparing |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -280,7 +281,7 @@ export class EvaluationDatasetEditorExample {
 | `fromRun` | `el.fromRun = …;` | `<… fromRun={…} />` | `<tc-evaluation-dataset-editor :fromRun="…">` | `<tc-evaluation-dataset-editor [fromRun]="…">` | `<tc-evaluation-dataset-editor {fromRun}>` |
 | `runChecks` | `el.runChecks = …;` | `<… runChecks={…} />` | `<tc-evaluation-dataset-editor :runChecks="…">` | `<tc-evaluation-dataset-editor [runChecks]="…">` | `<tc-evaluation-dataset-editor {runChecks}>` |
 
-*Also attributes: `compare`, `heading`, `description`, `max-height`, `name`, `disabled` – see the API table.*
+*Also attributes: `compare`, `heading`, `description`, `max-height`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -569,7 +570,7 @@ case from run discarded”, and the new case's row starts with its “From run�
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -577,15 +578,15 @@ case from run discarded”, and the new case's row starts with its “From run�
 | --- | --- | --- |
 | **This component alone** | 74.7 KB | 18.4 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **84.9 KB** | **21.7 KB** |
-| With Lit – the first component on a page | 108.0 KB | 29.2 KB |
+| **Added to a page that already has Lit** | **85.3 KB** | **22.0 KB** |
+| With Lit – the first component on a page | 108.3 KB | 29.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -593,12 +594,12 @@ case from run discarded”, and the new case's row starts with its “From run�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **8.1 ms** | the gallery demo's data, 1,049 DOM nodes – to layout, median of 7 |
-| Typical update | **2.4 ms** | one item of assertionTypes replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 9.6 ms | assertionTypes: first render, 1,049 nodes; update 2.7 ms |
+| First render | **6.6 ms** | the gallery demo's data, 1,049 DOM nodes – to layout, median of 7 |
+| Typical update | **1.7 ms** | one item of assertionTypes replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 8.2 ms | assertionTypes: first render, 1,049 nodes; update 2.1 ms |
 
-Windowed: 10,000 items of assertionTypes render 1,049 nodes in 9.6 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of assertionTypes render 1,049 nodes in 8.2 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

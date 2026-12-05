@@ -108,37 +108,45 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
     {
      "name": "tc-task-cancel",
      "detail": "",
-     "description": "Cancel was chosen; detail `{ task, tasks }` (`tasks` without it). Cancelable: preventDefault() and the app cancels it",
+     "description": "Cancel was chosen; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` without it). Cancelable: preventDefault() and the app cancels it",
      "cancelable": true
     },
     {
      "name": "tc-task-retry",
      "detail": "",
-     "description": "Retry was chosen on a failed task; detail `{ task, tasks }` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it",
+     "description": "Retry was chosen on a failed task; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it",
      "cancelable": true
     },
     {
      "name": "tc-task-open",
      "detail": "",
-     "description": "Open was chosen on a done task; detail `{ task, tasks }`. Cancelable: preventDefault() stops a `result.href` link being followed",
+     "description": "Open was chosen on a done task; detail `{ task, tasks }: BackgroundTaskActionDetail`. Cancelable: preventDefault() stops a `result.href` link being followed",
+     "cancelable": true
+    },
+    {
+     "name": "tc-clear-finished",
+     "detail": "",
+     "description": "Clear finished was chosen; detail `{ cleared, tasks }: BackgroundTasksClearDetail` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them",
      "cancelable": true
     },
     {
      "name": "tc-task-action",
      "detail": "",
      "description": "Review, Stop, Pause or Resume was chosen ({ id, action, task, tasks }: BackgroundTaskAgentDetail); cancelable – prevented, the panel stays open and the task keeps its status",
-     "cancelable": true
-    },
-    {
-     "name": "tc-clear-finished",
-     "detail": "",
-     "description": "Clear finished was chosen; detail `{ cleared, tasks }` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them",
      "cancelable": true
     },
     {
@@ -377,8 +385,8 @@
     "tc-task-cancel": "onTcTaskCancel",
     "tc-task-retry": "onTcTaskRetry",
     "tc-task-open": "onTcTaskOpen",
-    "tc-task-action": "onTcTaskAction",
     "tc-clear-finished": "onTcClearFinished",
+    "tc-task-action": "onTcTaskAction",
     "tc-open-change": "onTcOpenChange",
     "tc-notify-change": "onTcNotifyChange",
     "tc-notify": "onTcNotify"
@@ -505,8 +513,8 @@
     "tc-task-cancel": "onCancel",
     "tc-task-retry": "onRetry",
     "tc-task-open": "onOpen",
-    "tc-task-action": "onTaskAction",
     "tc-clear-finished": "onClearFinished",
+    "tc-task-action": "onTaskAction",
     "tc-open-change": "onOpenChange",
     "tc-notify-change": null,
     "tc-notify": "onNotify"
@@ -556,6 +564,10 @@
     {
      "name": "pausable",
      "attribute": "pausable"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -572,11 +584,11 @@
      "cancelable": true
     },
     {
-     "name": "tc-task-action",
+     "name": "tc-clear-finished",
      "cancelable": true
     },
     {
-     "name": "tc-clear-finished",
+     "name": "tc-task-action",
      "cancelable": true
     },
     {
@@ -904,7 +916,7 @@
   "windowed": true
  },
  "size": {
-  "min": 59847,
-  "gzip": 18142
+  "min": 60211,
+  "gzip": 18273
  }
 }

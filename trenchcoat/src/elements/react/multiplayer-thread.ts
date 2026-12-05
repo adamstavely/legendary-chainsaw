@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcMultiplayerThread,
   type MultiplayerMode,
   type MultiplayerModeChange,
   type MultiplayerModel as ElementModel,
@@ -9,6 +7,7 @@ import {
   type MultiplayerSend,
 } from "../multiplayer-thread";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawMultiplayerThread } from "./raw/multiplayer-thread";
 
 export type { MultiplayerItem, MultiplayerMessage, MultiplayerMode, MultiplayerModeChange, MultiplayerPresence, MultiplayerSend, MultiplayerThreadLabels } from "../multiplayer-thread";
 export { MULTIPLAYER_MODEL_ID, defaultMultiplayerThreadLabels, mentionsIn } from "../multiplayer-thread";
@@ -17,15 +16,6 @@ export { MULTIPLAYER_MODEL_ID, defaultMultiplayerThreadLabels, mentionsIn } from
 export type MultiplayerPerson = Omit<ElementPerson, "avatar"> & { avatar?: React.ReactNode | string };
 export type MultiplayerModel = { name: string; avatar?: React.ReactNode };
 
-const RawMultiplayerThread = createComponent({
-  tagName: "tc-multiplayer-thread",
-  elementClass: TcMultiplayerThread,
-  react: React,
-  events: {
-    onTcSend: "tc-send" as EventName<CustomEvent<MultiplayerSend>>,
-    onTcModeChange: "tc-mode-change" as EventName<CustomEvent<MultiplayerModeChange>>,
-  },
-});
 type RawMultiplayerThreadProps = React.ComponentProps<typeof RawMultiplayerThread>;
 
 export type MultiplayerThreadOwnProps = {

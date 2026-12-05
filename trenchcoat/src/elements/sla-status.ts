@@ -5,6 +5,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import "./segmented-control";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-sla-status> – how well service levels are being met: a headline on-time share ("94% on time"), a bar splitting
@@ -40,8 +41,6 @@ const TONE: Record<SlaOutcome, string> = { met: "success", atRisk: "warning", br
 let uidCount = 0;
 
 /* Outcome marks: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const MARK: Record<SlaOutcome, () => ReturnType<typeof lucide>> = {
   met: () => lucide(11, svg`<path d="M20 6 9 17l-5-5"></path>`),
   atRisk: () => lucide(11, svg`<path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>`),

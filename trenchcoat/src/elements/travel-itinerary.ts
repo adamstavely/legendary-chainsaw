@@ -5,6 +5,7 @@ import { factBand, gradeWords, type FactBand } from "./fact-sheet";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { formatDate } from "./internal/util";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-travel-itinerary> – trips as legs, for a travel audit or an expense review: each leg's date, its route as codes
@@ -64,8 +65,6 @@ const DAY = 86_400_000;
 let uidCount = 0;
 
 /* Plane, train, car, ship, map pin, alert, octagon-x and arrow: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const MODE_ICON: Record<TravelMode, () => ReturnType<typeof lucide>> = {
   air: () => lucide(15, svg`<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>`),
   rail: () => lucide(15, svg`<rect width="16" height="16" x="4" y="3" rx="2"></rect><path d="M4 11h16"></path><path d="M12 3v8"></path><path d="m8 19-2 3"></path><path d="m18 22-2-3"></path><path d="M8 15h.01"></path><path d="M16 15h.01"></path>`),

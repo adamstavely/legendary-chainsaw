@@ -9,7 +9,7 @@
 An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 
 - **Element:** `<tc-ai-side-pane>`
-- **Size:** 169.0 KB gzip · 711.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 169.1 KB gzip · 711.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -209,6 +209,7 @@ export class AiSidePaneExample {
 | `side` | `side` | `"left" \| "right"` | `"right"` | Which side it docks on |
 | `launcher` | `launcher` | `boolean` | `true` | A floating "Ask AI" button while the pane is closed – false if your page has its own |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -229,6 +230,9 @@ export class AiSidePaneExample {
 | `tc-open-change` | – | Yes | The pane was opened or closed ({ open }: SidePaneOpenChange); cancelable – prevented, `open` stays |
 | `tc-collapsed-change` | – | Yes | The pane was collapsed to the rail or expanded ({ collapsed }: SidePaneCollapsedChange); cancelable – prevented, `collapsed` stays |
 | `tc-width-change` | – | Yes | The pane was resized – once a drag ends, and on every arrow-key step ({ width }: SidePaneWidthChange); cancelable – prevented, `width` stays |
+| `tc-prompt-pick` | – | No | A prompt was picked in the composer's prompt library, bubbled from tc-chat-composer (detail: ChatPromptPick) |
+| `tc-attach` | – | No | The composer's plus button was pressed, bubbled from tc-chat-composer; detail: null |
+| `tc-select-project` | – | No | "Select a project" was pressed in the composer, bubbled from tc-chat-composer; detail: null |
 
 #### Slots
 
@@ -282,7 +286,7 @@ export class AiSidePaneExample {
 | `onSend` | `el.onSend = …;` | `<… onSend={…} />` | `<tc-ai-side-pane :onSend="…">` | `<tc-ai-side-pane [onSend]="…">` | `<tc-ai-side-pane {onSend}>` |
 | `onRegenerate` | `el.onRegenerate = …;` | `<… onRegenerate={…} />` | `<tc-ai-side-pane :onRegenerate="…">` | `<tc-ai-side-pane [onRegenerate]="…">` | `<tc-ai-side-pane {onRegenerate}>` |
 
-*Also attributes: `heading`, `reflection-skippable`, `starters-title`, `disclaimer`, `placeholder`, `model`, `select-project`, `demo` and 10 more – see the API table.*
+*Also attributes: `heading`, `reflection-skippable`, `starters-title`, `disclaimer`, `placeholder`, `model`, `select-project`, `demo` and 11 more – see the API table.*
 
 ### Events
 
@@ -303,6 +307,9 @@ export class AiSidePaneExample {
 | `tc-open-change` | Yes | `el.addEventListener("tc-open-change", (e) => …)` | `onOpenChange={…}` | `@tc-open-change="…"` | `(tc-open-change)="…($event)"` | `el.addEventListener("tc-open-change", …)` |
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `onCollapsedChange={…}` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
 | `tc-width-change` | Yes | `el.addEventListener("tc-width-change", (e) => …)` | `onWidthChange={…}` | `@tc-width-change="…"` | `(tc-width-change)="…($event)"` | `el.addEventListener("tc-width-change", …)` |
+| `tc-prompt-pick` | No | `el.addEventListener("tc-prompt-pick", (e) => …)` | `onPromptPick={…}` | `@tc-prompt-pick="…"` | `(tc-prompt-pick)="…($event)"` | `el.addEventListener("tc-prompt-pick", …)` |
+| `tc-attach` | No | `el.addEventListener("tc-attach", (e) => …)` | `onAttach={…}` | `@tc-attach="…"` | `(tc-attach)="…($event)"` | `el.addEventListener("tc-attach", …)` |
+| `tc-select-project` | No | `el.addEventListener("tc-select-project", (e) => …)` | `onSelectProject={…}` | `@tc-select-project="…"` | `(tc-select-project)="…($event)"` | `el.addEventListener("tc-select-project", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
@@ -579,10 +586,10 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 6.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
-| `internal/util` · Shared Trenchcoat code | 1.5 KB | – |
+| `internal/util` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/source-line` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -591,8 +598,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](../components/chat-composer.md) · Element it renders | 148.2 KB | – |
-| [ai-answer](../components/ai-answer.md) · Element it renders | 63.1 KB | – |
+| [chat-composer](../components/chat-composer.md) · Element it renders | 148.1 KB | – |
+| [ai-answer](../components/ai-answer.md) · Element it renders | 63.0 KB | – |
 | [message-actions](../components/message-actions.md) · Element it renders | 56.5 KB | – |
 | [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
 | [chat-history](../components/chat-history.md) · Element it renders | 42.5 KB | – |
@@ -608,8 +615,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **711.3 KB** | **170.0 KB** |
-| With Lit – the first component on a page | 729.9 KB | 176.3 KB |
+| **Added to a page that already has Lit** | **711.6 KB** | **170.1 KB** |
+| With Lit – the first component on a page | 730.1 KB | 176.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -617,9 +624,9 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 31 ms | default properties; includes adding its CSS to the document |
+| First render | **4.3 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 40 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

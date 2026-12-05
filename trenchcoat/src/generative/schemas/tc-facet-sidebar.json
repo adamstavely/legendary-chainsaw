@@ -53,6 +53,10 @@
     "hints": {
       "type": "boolean",
       "description": "Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row)"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

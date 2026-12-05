@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTextDetails, type TextDetailsCopyDetail, type TextDetailsKind, type TextDetailsLookupDetail, type TextDetailsMatch, type TextDetailsOpenChange, type TextDetailsOpenDetail } from "../text-details";
+import { type TextDetailsCopyDetail, type TextDetailsKind, type TextDetailsLookupDetail, type TextDetailsMatch, type TextDetailsOpenChange, type TextDetailsOpenDetail } from "../text-details";
 import { h } from "./internal";
+import { RawTextDetails } from "./raw/text-details";
 
 export type {
   Coordinate,
@@ -55,17 +55,6 @@ export {
   timeZoneAbbreviations,
 } from "../text-details";
 
-const RawTextDetails = createComponent({
-  tagName: "tc-text-details",
-  elementClass: TcTextDetails,
-  react: React,
-  events: {
-    onTcLookup: "tc-lookup" as EventName<CustomEvent<TextDetailsLookupDetail>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<TextDetailsCopyDetail>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<TextDetailsOpenDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<TextDetailsOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTextDetails>;
 type Wrapped = "onTcLookup" | "onTcCopy" | "onTcOpen" | "onTcOpenChange" | "onCopy" | "children";
 export type TextDetailsProps = Omit<RawProps, Wrapped> & {

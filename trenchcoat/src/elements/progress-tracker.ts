@@ -8,6 +8,7 @@ import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
 import { progressCss } from "./internal/progress-css";
 import { progressGroup, progressHeadButtons, progressRow, progressStepsCss } from "./internal/progress-steps";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-progress-tracker> – the Lit port of src/components/progress-tracker.tsx: a checklist with a progress bar.
@@ -76,7 +77,6 @@ export type ProgressMinimizedChange = { minimized: boolean };
 const FOLD_DELAY = 420;
 let instances = 0;
 
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const isPlayButton = (target: EventTarget | null) => target instanceof Element && !!target.closest(".ui-progress__play");
 
 /* pause / play: Lucide (ISC, lucide.dev) */
@@ -86,10 +86,10 @@ const playIcon = html`<svg viewBox="0 0 24 24" width="14" height="14" fill="none
 /**
  * A checklist with a progress bar.
  * @tag tc-progress-tracker
- * @fires tc-done-change - A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use)
- * @fires tc-step-action - A step's action button was pressed; detail `{ id, step }`. Cancelable: preventDefault() leaves the step open
- * @fires tc-open-groups-change - A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }`. Cancelable
- * @fires tc-minimized-change - Minimize or Expand was pressed; detail `{ minimized: boolean }`. Cancelable
+ * @fires tc-done-change - A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }: ProgressDoneChange` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use)
+ * @fires tc-step-action - A step's action button was pressed; detail `{ id, step }: ProgressStepAction`. Cancelable: preventDefault() leaves the step open
+ * @fires tc-open-groups-change - A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }: ProgressOpenGroupsChange`. Cancelable
+ * @fires tc-minimized-change - Minimize or Expand was pressed; detail `{ minimized: boolean }: ProgressMinimizedChange`. Cancelable
  * @fires tc-close - The Close button was pressed (with `closable`); detail: null
  */
 export class TcProgressTracker extends TcElement {

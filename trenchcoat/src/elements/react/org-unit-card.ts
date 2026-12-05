@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcOrgUnitCard, type OrgActionEvent, type OrgExpandedChange, type OrgItem, type OrgOpen } from "../org-unit-card";
+import { type OrgActionEvent, type OrgExpandedChange, type OrgItem, type OrgOpen } from "../org-unit-card";
 import { h, useControlled } from "./internal";
+import { RawOrgUnitCard } from "./raw/org-unit-card";
 
 export type { OrgAction, OrgFigure, OrgHealth, OrgHealthCounts, OrgItem, OrgPerson, OrgStat, OrgTeam } from "../org-unit-card";
 export { defaultOrgHealthLabels } from "../org-unit-card";
 
-const RawOrgUnitCard = createComponent({
-  tagName: "tc-org-unit-card",
-  elementClass: TcOrgUnitCard,
-  react: React,
-  events: {
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<OrgExpandedChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<OrgActionEvent>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<OrgOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawOrgUnitCard>;
 type Owned = "heading" | "expanded" | "onTcExpandedChange" | "onTcAction" | "onTcOpen" | "children";
 export type OrgUnitCardProps = Omit<RawProps, Owned> & {

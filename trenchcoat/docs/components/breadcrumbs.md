@@ -9,7 +9,7 @@
 Where you are in a hierarchy as a trail of links: the current page last, the middle folding into "…" when it doesn't fit or passes `max`, a cancelable `tc-navigate` for routing, and Copy path
 
 - **Element:** `<tc-breadcrumbs>`
-- **Size:** 7.6 KB gzip · 22.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 22.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -342,24 +342,24 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 14.8 KB | 5.4 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **22.0 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 41.6 KB | 13.8 KB |
+| **Added to a page that already has Lit** | **22.3 KB** | **7.7 KB** |
+| With Lit – the first component on a page | 42.1 KB | 14.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -367,13 +367,13 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | items: first render, 753 nodes; update 0.8 ms |
-| 1,000 items | 71 ms | items: first render, 7,053 nodes; update 2.2 ms |
+| First render | **3.3 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 6.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | items: first render, 753 nodes; update 0.8 ms |
+| 1,000 items | 83 ms | items: first render, 7,053 nodes; update 2.4 ms |
 
-1,000 items of items: 71 ms. It renders every item, so a first render passes 50 ms (a long task) at about 700 items – page or filter longer lists.
+1,000 items of items: 83 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

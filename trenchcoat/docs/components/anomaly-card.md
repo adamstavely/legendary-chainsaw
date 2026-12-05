@@ -9,7 +9,7 @@
 One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo
 
 - **Element:** `<tc-anomaly-card>`
-- **Size:** 33.2 KB gzip · 100.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 33.4 KB gzip · 100.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -214,6 +214,7 @@ export class AnomalyCardExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone dates are read in |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -255,7 +256,7 @@ export class AnomalyCardExample {
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-anomaly-card :statusLabels="…">` | `<tc-anomaly-card [statusLabels]="…">` | `<tc-anomaly-card {statusLabels}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-anomaly-card :labels="…">` | `<tc-anomaly-card [labels]="…">` | `<tc-anomaly-card {labels}>` |
 
-*Also attributes: `heading`, `description`, `metric`, `at`, `unit`, `status`, `locale`, `time-zone` – see the API table.*
+*Also attributes: `heading`, `description`, `metric`, `at`, `unit`, `status`, `locale`, `time-zone` and 1 more – see the API table.*
 
 ### Events
 
@@ -473,17 +474,17 @@ group named by its question. A status change is confirmed politely with the stat
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 24.6 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 19.2 KB | – |
 | `internal/chart/xy` · Shared Trenchcoat code | 18.3 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 1.4 KB | – |
@@ -501,8 +502,8 @@ group named by its question. A status change is confirmed politely with the stat
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [line-chart](line-chart.md) · Element it renders | 2.0 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **100.4 KB** | **33.4 KB** |
-| With Lit – the first component on a page | 119.5 KB | 39.6 KB |
+| **Added to a page that already has Lit** | **100.8 KB** | **33.6 KB** |
+| With Lit – the first component on a page | 120.0 KB | 39.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -510,11 +511,11 @@ group named by its question. A status change is confirmed politely with the stat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 129 DOM nodes – to layout, median of 7 |
-| Typical update | **1.6 ms** | one item of series replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | series: first render, 129 nodes; update 1.5 ms |
-| 1,000 items | 3.1 ms | series: first render, 129 nodes; update 1.5 ms |
+| First render | **3.2 ms** | the gallery demo's data, 129 DOM nodes – to layout, median of 7 |
+| Typical update | **2.0 ms** | one item of series replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.4 ms | series: first render, 129 nodes; update 1.9 ms |
+| 1,000 items | 3.6 ms | series: first render, 129 nodes; update 2.0 ms |
 
 What it renders doesn't grow with series (tested to 1,000 items).
 

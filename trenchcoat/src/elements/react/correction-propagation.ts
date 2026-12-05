@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCorrectionPropagation, type CorrectionAction, type CorrectionCandidate, type CorrectionState, type CorrectionStatesChange } from "../correction-propagation";
+import { type CorrectionAction, type CorrectionCandidate, type CorrectionState, type CorrectionStatesChange } from "../correction-propagation";
 import { h, useControlled } from "./internal";
+import { RawCorrectionPropagation } from "./raw/correction-propagation";
 
 export type { CorrectionCandidate, CorrectionCandidateKind, CorrectionState } from "../correction-propagation";
 
-const RawCorrectionPropagation = createComponent({
-  tagName: "tc-correction-propagation",
-  elementClass: TcCorrectionPropagation,
-  react: React,
-  events: {
-    onTcStatesChange: "tc-states-change" as EventName<CustomEvent<CorrectionStatesChange>>,
-    onTcReview: "tc-review" as EventName<CustomEvent<CorrectionAction>>,
-    onTcSupersede: "tc-supersede" as EventName<CustomEvent<CorrectionAction>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<CorrectionAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCorrectionPropagation>;
 type Wrapped = "heading" | "states" | "onTcStatesChange" | "onTcReview" | "onTcSupersede" | "onTcDismiss";
 export type CorrectionPropagationProps = Omit<RawProps, Wrapped> & {

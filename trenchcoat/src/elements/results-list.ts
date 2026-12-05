@@ -5,6 +5,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { safeUrl } from "./internal/safe-url";
 import { formatDate, isoDate } from "./internal/util";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-results-list> – what a search found, to read and open. Each result shows an icon and pill for its kind (a
@@ -52,8 +53,6 @@ export type ResultsMore = { shown: number; total: number };
 let uidCount = 0;
 
 /* search, file-text, user, mail, calendar, image, folder, link: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const searchGlyph = svg`<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>`;
 const KIND_ICONS: [RegExp, ReturnType<typeof svg>][] = [
   [/person|people|user|contact|author/i, svg`<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>`],

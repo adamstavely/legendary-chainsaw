@@ -9,7 +9,7 @@
 All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
 
 - **Element:** `<tc-agent-inbox>`
-- **Size:** 14.9 KB gzip · 59.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.1 KB gzip · 59.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class AgentInboxExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, in epoch ms – the recap's period ends here and the clocks of waiting and running tasks hold at it; unset reads the clock |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for the recap's times of day |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -252,7 +253,7 @@ export class AgentInboxExample {
 | `onRetry` | `el.onRetry = …;` | `<… onRetry={…} />` | `<tc-agent-inbox :onRetry="…">` | `<tc-agent-inbox [onRetry]="…">` | `<tc-agent-inbox {onRetry}>` |
 | `onUndo` | `el.onUndo = …;` | `<… onUndo={…} />` | `<tc-agent-inbox :onUndo="…">` | `<tc-agent-inbox [onUndo]="…">` | `<tc-agent-inbox {onUndo}>` |
 
-*Also attributes: `heading`, `view`, `openable`, `since`, `now`, `locale` – see the API table.*
+*Also attributes: `heading`, `view`, `openable`, `since`, `now`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -481,23 +482,23 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 51.0 KB | 12.4 KB |
+| **This component alone** | 51.0 KB | 12.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **59.6 KB** | **14.9 KB** |
-| With Lit – the first component on a page | 82.1 KB | 22.4 KB |
+| **Added to a page that already has Lit** | **59.9 KB** | **15.2 KB** |
+| With Lit – the first component on a page | 82.4 KB | 22.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,13 +506,13 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 272 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of tasks replaced |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 34 ms | tasks: first render, 4,376 nodes; update 3.0 ms |
-| 1,000 items | 229 ms | tasks: first render, 43,256 nodes; update 17 ms |
+| First render | **3.9 ms** | the gallery demo's data, 272 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of tasks replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 34 ms | tasks: first render, 4,376 nodes; update 2.9 ms |
+| 1,000 items | 224 ms | tasks: first render, 43,256 nodes; update 17 ms |
 
-1,000 items of tasks: 229 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
+1,000 items of tasks: 224 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

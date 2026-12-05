@@ -132,31 +132,39 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
     {
      "name": "tc-done-change",
      "detail": "",
-     "description": "A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use)",
+     "description": "A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }: ProgressDoneChange` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use)",
      "cancelable": true
     },
     {
      "name": "tc-step-action",
      "detail": "",
-     "description": "A step's action button was pressed; detail `{ id, step }`. Cancelable: preventDefault() leaves the step open",
+     "description": "A step's action button was pressed; detail `{ id, step }: ProgressStepAction`. Cancelable: preventDefault() leaves the step open",
      "cancelable": true
     },
     {
      "name": "tc-open-groups-change",
      "detail": "",
-     "description": "A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }`. Cancelable",
+     "description": "A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }: ProgressOpenGroupsChange`. Cancelable",
      "cancelable": true
     },
     {
      "name": "tc-minimized-change",
      "detail": "",
-     "description": "Minimize or Expand was pressed; detail `{ minimized: boolean }`. Cancelable",
+     "description": "Minimize or Expand was pressed; detail `{ minimized: boolean }: ProgressMinimizedChange`. Cancelable",
      "cancelable": true
     },
     {
@@ -336,6 +344,10 @@
     {
      "name": "closable",
      "attribute": "closable"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -617,7 +629,7 @@
   "windowed": false
  },
  "size": {
-  "min": 45095,
-  "gzip": 12789
+  "min": 45459,
+  "gzip": 12919
  }
 }

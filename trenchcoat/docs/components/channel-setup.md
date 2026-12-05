@@ -4,12 +4,12 @@
 
 # Channel Setup
 
-**AI configuration** · New
+**Deploy & release** · New
 
 Connect one channel and set when an agent replies there – Connect, Where (a searchable pick of channels or inboxes), When it replies (every message, mentions, direct messages or business hours), Test and Go live, each checked in words before the next
 
 - **Element:** `<tc-channel-setup>`
-- **Size:** 10.4 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 35.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,12 +210,13 @@ export class ChannelSetupExample {
 | `live` | `live` | `boolean` | `false` | The channel is live: the setup shows its done state |
 | `labels` | – | `ChannelSetupLabelsInput` | `{}` | Words the component uses, merged over defaultChannelSetupLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-connect` | – | No | Connect was pressed; the page authorizes, then sets `account` ({ step }: { step: "connect" }) |
+| `tc-connect` | – | No | Connect was pressed; the page authorizes, then sets `account` ({ step: "connect" }) |
 | `tc-step-change` | – | Yes | The step is changing ({ step, previous }: ChannelStepChange); cancelable – prevented, the step stays |
 | `tc-value-change` | – | Yes | The settings changed ({ value }: ChannelValueChange); cancelable – prevented, `value` stays as it was |
 | `tc-test` | – | Yes | Send test was pressed ({ message, value }: ChannelTest); cancelable – not prevented, `testing` turns on until the page sets `testResult` |
@@ -266,7 +267,7 @@ export class ChannelSetupExample {
 | `testResult` | `el.testResult = …;` | `<… testResult={…} />` | `<tc-channel-setup :testResult="…">` | `<tc-channel-setup [testResult]="…">` | `<tc-channel-setup {testResult}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-channel-setup :labels="…">` | `<tc-channel-setup [labels]="…">` | `<tc-channel-setup {labels}>` |
 
-*Also attributes: `heading`, `description`, `channel`, `agent`, `step`, `account`, `connecting`, `test-message` and 2 more – see the API table.*
+*Also attributes: `heading`, `description`, `channel`, `agent`, `step`, `account`, `connecting`, `test-message` and 3 more – see the API table.*
 
 ### Events
 
@@ -520,22 +521,22 @@ going live. The test's result is in a status region.
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 27.5 KB | 8.3 KB |
+| **This component alone** | 27.5 KB | 8.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.0 KB** | **10.4 KB** |
-| With Lit – the first component on a page | 57.3 KB | 17.8 KB |
+| **Added to a page that already has Lit** | **35.3 KB** | **10.6 KB** |
+| With Lit – the first component on a page | 57.6 KB | 18.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -543,11 +544,11 @@ going live. The test's result is in a status region.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of timeZones replaced |
+| First render | **2.5 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of timeZones replaced |
 | First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | timeZones: first render, 69 nodes; update 0.1 ms |
-| 1,000 items | 0.5 ms | timeZones: first render, 69 nodes; update 0.1 ms |
+| 100 items | 2.8 ms | timeZones: first render, 69 nodes; update 0.2 ms |
+| 1,000 items | 1.9 ms | timeZones: first render, 69 nodes; update 0.2 ms |
 
 What it renders doesn't grow with timeZones (tested to 1,000 items).
 

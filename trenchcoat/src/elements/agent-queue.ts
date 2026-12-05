@@ -9,6 +9,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-agent-queue> – the Lit port of src/components/agent-queue.tsx: the work waiting for your agents, and how fast it
@@ -95,7 +96,6 @@ const CLOCK_FINE = 100;
 const CLOCK = 250;
 /** Heights the chart's scale snaps to */
 const SCALES = [4, 6, 8, 10, 12, 16, 20, 24, 30, 40, 50, 60, 80, 100, 120, 160, 200, 300, 400, 500, 600, 800, 1000, 1500, 2000];
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 const took = (ms: number) => {
   const v = Math.max(0, ms);

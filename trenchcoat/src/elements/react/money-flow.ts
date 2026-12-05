@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcMoneyFlow, type FlowNode, type FlowRef, type FlowSelectedChange, type FlowTransfer } from "../money-flow";
+import { type FlowNode, type FlowRef, type FlowSelectedChange, type FlowTransfer } from "../money-flow";
 import { h, useControlled } from "./internal";
+import { RawMoneyFlow } from "./raw/money-flow";
 
 export type { FlowNode, FlowNodeKind, FlowRef, FlowSelectedChange, FlowTransfer } from "../money-flow";
 export { defaultFlowKindLabels } from "../money-flow";
 
-const RawMoneyFlow = createComponent({
-  tagName: "tc-money-flow",
-  elementClass: TcMoneyFlow,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<FlowSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawMoneyFlow>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type MoneyFlowProps = Omit<RawProps, Owned> & {

@@ -116,6 +116,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -128,13 +136,13 @@
     {
      "name": "tc-undo",
      "detail": "",
-     "description": "A decision was taken back; detail `{ item, result }` – put the item back if you dropped it",
+     "description": "A decision was taken back; detail `{ item: ReviewItem; result: ReviewResult }` – put the item back if you dropped it",
      "cancelable": false
     },
     {
      "name": "tc-skip",
      "detail": "",
-     "description": "An item was skipped; detail `{ item }`",
+     "description": "An item was skipped; detail `{ item: ReviewItem }`",
      "cancelable": false
     }
    ],
@@ -684,6 +692,10 @@
     {
      "name": "shortcuts",
      "attribute": "shortcuts"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -1053,7 +1065,7 @@
   "windowed": false
  },
  "size": {
-  "min": 114439,
-  "gzip": 25605
+  "min": 114921,
+  "gzip": 25781
  }
 }

@@ -4,12 +4,12 @@
 
 # Data Region
 
-**AI configuration** · New
+**Governance & spend** · New
 
 Where a workspace's data lives, item by item in words, and a flow to move it – region cards with latency and what isn't available there, the move's impact, a date, time and time zone, a confirmation by typing the workspace's name, and the migration's steps as they happen
 
 - **Element:** `<tc-data-region>`
-- **Size:** 9.5 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 32.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class DataRegionExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for the date in the summary, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `DataRegionLabelsInput` | `{}` | The card's words, merged over defaultDataRegionLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class DataRegionExample {
 | `progress` | `el.progress = …;` | `<… progress={…} />` | `<tc-data-region :progress="…">` | `<tc-data-region [progress]="…">` | `<tc-data-region {progress}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-data-region :labels="…">` | `<tc-data-region [labels]="…">` | `<tc-data-region {labels}>` |
 
-*Also attributes: `heading`, `description`, `workspace`, `current`, `step`, `target`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `workspace`, `current`, `step`, `target`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -452,22 +453,23 @@ stored is said in words, not only by its mark.
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.2 KB | 7.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 24.0 KB | 7.3 KB |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.6 KB** | **9.5 KB** |
-| With Lit – the first component on a page | 51.3 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **32.0 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 51.8 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -475,11 +477,11 @@ stored is said in words, not only by its mark.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of timeZones replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | timeZones: first render, 104 nodes; update 0.2 ms |
-| 1,000 items | 2.4 ms | timeZones: first render, 104 nodes; update 0.3 ms |
+| First render | **1.1 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of timeZones replaced |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | timeZones: first render, 104 nodes; update 0.0 ms |
+| 1,000 items | 1.0 ms | timeZones: first render, 104 nodes; update 0.1 ms |
 
 What it renders doesn't grow with timeZones (tested to 1,000 items).
 

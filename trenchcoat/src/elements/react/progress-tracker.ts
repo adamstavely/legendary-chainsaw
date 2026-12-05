@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcProgressTracker,
   type ProgressDoneChange,
   type ProgressGroup as ProgressGroupData,
   type ProgressMinimizedChange,
@@ -10,6 +8,7 @@ import {
   type ProgressStepAction,
 } from "../progress-tracker";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawProgressTracker } from "./raw/progress-tracker";
 
 /** A step: the icon and the description may be React nodes */
 export type ProgressStep = Omit<ProgressStepData, "icon" | "description"> & {
@@ -21,18 +20,6 @@ export type ProgressStep = Omit<ProgressStepData, "icon" | "description"> & {
 /** A collapsible section of steps with its own count */
 export type ProgressGroup = Omit<ProgressGroupData, "steps"> & { steps: ProgressStep[] };
 
-const RawProgressTracker = createComponent({
-  tagName: "tc-progress-tracker",
-  elementClass: TcProgressTracker,
-  react: React,
-  events: {
-    onTcDoneChange: "tc-done-change" as EventName<CustomEvent<ProgressDoneChange>>,
-    onTcStepAction: "tc-step-action" as EventName<CustomEvent<ProgressStepAction>>,
-    onTcOpenGroupsChange: "tc-open-groups-change" as EventName<CustomEvent<ProgressOpenGroupsChange>>,
-    onTcMinimizedChange: "tc-minimized-change" as EventName<CustomEvent<ProgressMinimizedChange>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProgressTrackerProps = React.ComponentProps<typeof RawProgressTracker>;
 export type ProgressTrackerProps = Omit<
   RawProgressTrackerProps,

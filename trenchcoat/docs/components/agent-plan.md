@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 15.9 KB gzip · 71.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.0 KB gzip · 71.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class AgentPlanExample {
 | `runner` | – | `((steps: AgentPlanStep[]) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on run (as well as tc-run). May return a promise: the button waits, and if it rejects the plan stays in review and says so |
 | `retrier` | – | `((stepId: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on retry (as well as tc-retry). May return a promise: the button waits, and says so if it rejects |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,18 +252,16 @@ export class AgentPlanExample {
 | `runner` | `el.runner = …;` | `<… runner={…} />` | `<tc-agent-plan :runner="…">` | `<tc-agent-plan [runner]="…">` | `<tc-agent-plan {runner}>` |
 | `retrier` | `el.retrier = …;` | `<… retrier={…} />` | `<tc-agent-plan :retrier="…">` | `<tc-agent-plan [retrier]="…">` | `<tc-agent-plan {retrier}>` |
 
-*Also attributes: `status`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable` – see the API table.*
+*Also attributes: `status`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable`, `hide-icon` – see the API table.*
 
 ### Events
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-steps-change` | Yes | `el.addEventListener("tc-steps-change", (e) => …)` | `onChange={…}` | `@tc-steps-change="…"` | `(tc-steps-change)="…($event)"` | `el.addEventListener("tc-steps-change", …)` |
-| `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `ref.current.addEventListener("tc-run", …)` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
-| `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `ref.current.addEventListener("tc-retry", …)` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
+| `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `onTcRun={…}` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
+| `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `onTcRetry={…}` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
 | `tc-cancel` | No | `el.addEventListener("tc-cancel", (e) => …)` | `onCancel={…}` | `@tc-cancel="…"` | `(tc-cancel)="…($event)"` | `el.addEventListener("tc-cancel", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
@@ -478,22 +477,23 @@ After Run plan, focus moves to the run's status line.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 61.9 KB | 13.1 KB |
+| **This component alone** | 61.9 KB | 13.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **71.0 KB** | **15.9 KB** |
-| With Lit – the first component on a page | 92.9 KB | 23.1 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **71.4 KB** | **16.1 KB** |
+| With Lit – the first component on a page | 93.2 KB | 23.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -501,13 +501,13 @@ After Run plan, focus moves to the run's status line.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.2 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 23 ms | steps: first render, 2,829 nodes; update 2.1 ms |
-| 1,000 items | 125 ms | steps: first render, 28,029 nodes; update 9.7 ms |
+| First render | **4.3 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of steps replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | steps: first render, 2,829 nodes; update 2.1 ms |
+| 1,000 items | 128 ms | steps: first render, 28,029 nodes; update 10 ms |
 
-1,000 items of steps: 125 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of steps: 128 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

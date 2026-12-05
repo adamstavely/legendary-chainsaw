@@ -9,7 +9,7 @@
 What happened to a person, account or case, in order – events under month headers, each with a category, its source and Admiralty grade tinted by confidence, an optional flag and a detail that opens in place, filtered by category chips with counts
 
 - **Element:** `<tc-entity-timeline>`
-- **Size:** 12.1 KB gzip · 44.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,6 +182,7 @@ export class EntityTimelineExample {
 | `selected` | – | `string \| null` | `null` | The event whose detail is open. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -224,7 +225,7 @@ export class EntityTimelineExample {
 | `categories` | `el.categories = …;` | `<… categories={…} />` | `<tc-entity-timeline :categories="…">` | `<tc-entity-timeline [categories]="…">` | `<tc-entity-timeline {categories}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-entity-timeline :selected="…">` | `<tc-entity-timeline [selected]="…">` | `<tc-entity-timeline {selected}>` |
 
-*Also attributes: `heading`, `description`, `order`, `filter`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `order`, `filter`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -428,25 +429,26 @@ confirmed in a polite status message, “2 events, Payment”.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.2 KB | 6.5 KB |
+| **This component alone** | 20.0 KB | 6.5 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [fact-sheet](fact-sheet.md) · Element it renders | 16.1 KB | – |
-| **Added to a page that already has Lit** | **44.6 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 66.2 KB | 19.2 KB |
+| **Added to a page that already has Lit** | **45.0 KB** | **12.3 KB** |
+| With Lit – the first component on a page | 66.5 KB | 19.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -454,13 +456,13 @@ confirmed in a polite status message, “2 events, Payment”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 179 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of events replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | events: first render, 2,140 nodes; update 5.4 ms |
-| 1,000 items | 149 ms | events: first render, 20,890 nodes; update 48 ms |
+| First render | **2.0 ms** | the gallery demo's data, 179 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of events replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | events: first render, 2,140 nodes; update 5.0 ms |
+| 1,000 items | 123 ms | events: first render, 20,890 nodes; update 49 ms |
 
-1,000 items of events: 149 ms. It renders every item, so a first render passes 50 ms (a long task) at about 340 items – page or filter longer lists.
+1,000 items of events: 123 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

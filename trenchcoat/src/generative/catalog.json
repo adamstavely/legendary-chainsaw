@@ -41,18 +41,6 @@
     ]
   },
   {
-    "tag": "tc-agent-crew",
-    "name": "AgentCrew",
-    "description": "A lead agent and its sub-agents as one live tree of cards – what each does now, its context, tools and last handoff.",
-    "events": [
-      "tc-project-change",
-      "tc-opened-change",
-      "tc-steer",
-      "tc-pause",
-      "tc-resume"
-    ]
-  },
-  {
     "tag": "tc-agent-face",
     "name": "AgentFace",
     "description": "Donovan's animated face, which shows what the agent is doing.",
@@ -170,15 +158,6 @@
       "tc-open-change",
       "tc-promote",
       "tc-cancel"
-    ]
-  },
-  {
-    "tag": "tc-agent-recap",
-    "name": "AgentRecap",
-    "description": "What your agents did while you were away – a chart of the period with a marker per notable event, then Needs you,",
-    "events": [
-      "tc-item-action",
-      "tc-clear-done"
     ]
   },
   {
@@ -300,7 +279,10 @@
       "tc-page-context-change",
       "tc-open-change",
       "tc-collapsed-change",
-      "tc-width-change"
+      "tc-width-change",
+      "tc-prompt-pick",
+      "tc-attach",
+      "tc-select-project"
     ]
   },
   {
@@ -1607,7 +1589,8 @@
     "description": "One file in one place: its details, the team's flag, a summary, its versions and who it's shared with.",
     "events": [
       "tc-flag-change",
-      "tc-open"
+      "tc-open",
+      "tc-share"
     ]
   },
   {
@@ -2241,7 +2224,9 @@
     "name": "MissionControl",
     "description": "The home of an agent product – what happened since you looked, the agents (as a tree or on lanes of a timeline),",
     "events": [
-      "tc-filter-change"
+      "tc-filter-change",
+      "tc-select",
+      "tc-open"
     ]
   },
   {
@@ -3409,7 +3394,11 @@
     "events": [
       "tc-sections-change",
       "tc-section-open",
-      "tc-subagent-change"
+      "tc-subagent-change",
+      "tc-selected-change",
+      "tc-toggles-change",
+      "tc-action",
+      "tc-open"
     ]
   },
   {

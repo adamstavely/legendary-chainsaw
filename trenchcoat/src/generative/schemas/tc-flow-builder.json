@@ -72,16 +72,16 @@
     "statusLabels": {
       "type": "object",
       "properties": {
-        "failed": {
+        "idle": {
+          "type": "string"
+        },
+        "running": {
           "type": "string"
         },
         "done": {
           "type": "string"
         },
-        "idle": {
-          "type": "string"
-        },
-        "running": {
+        "failed": {
           "type": "string"
         },
         "skipped": {
@@ -94,6 +94,10 @@
     "readonly": {
       "type": "boolean",
       "description": "Leaves out the editing controls: no +, renaming, moving or removing"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

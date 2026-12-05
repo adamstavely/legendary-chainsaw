@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcChatHistory,
   type ChatArchiveDetail,
   type ChatContextChange,
   type ChatContextItem,
@@ -14,29 +12,13 @@ import {
   type ChatValueChange,
 } from "../chat-history";
 import { h, useControlled } from "./internal";
+import { RawChatHistory } from "./raw/chat-history";
 
 export type { ChatArchiveDetail, ChatContextChange, ChatContextItem, ChatConversation, ChatFolder, ChatGroupBy, ChatStatus, ChatSummaryItem } from "../chat-history";
 
 const NO_CHATS: ChatConversation[] = [];
 const NO_CONTEXT: ChatContextItem[] = [];
 
-const RawChatHistory = createComponent({
-  tagName: "tc-chat-history",
-  elementClass: TcChatHistory,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ChatValueChange>>,
-    onTcConversationsChange: "tc-conversations-change" as EventName<CustomEvent<ChatConversationsChange>>,
-    onTcRename: "tc-rename" as EventName<CustomEvent<ChatRenameDetail>>,
-    onTcPin: "tc-pin" as EventName<CustomEvent<ChatPinDetail>>,
-    onTcMove: "tc-move" as EventName<CustomEvent<ChatMoveDetail>>,
-    onTcDelete: "tc-delete" as EventName<CustomEvent<ChatDeleteDetail>>,
-    onTcRestore: "tc-restore" as EventName<CustomEvent<ChatDeleteDetail>>,
-    onTcArchive: "tc-archive" as EventName<CustomEvent<ChatArchiveDetail>>,
-    onTcNewChat: "tc-new-chat" as EventName<CustomEvent<null>>,
-    onTcContextChange: "tc-context-change" as EventName<CustomEvent<ChatContextChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawChatHistory>;
 
 export type ChatHistoryProps = Omit<

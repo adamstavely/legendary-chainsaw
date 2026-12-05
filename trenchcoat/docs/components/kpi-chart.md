@@ -9,7 +9,7 @@
 Metric card with a multi-line chart and a tooltip that follows the pointer
 
 - **Element:** `<tc-kpi-chart>`
-- **Size:** 10.0 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -213,6 +213,7 @@ export class KpiChartExample {
 | `fill` | `fill` | `boolean` | `false` | Fill the container: no max-width, the card stretches and the plot grows with its height |
 | `forecastLabel` | `forecast-label` | `string` | `"Forecast"` | The word for forecast points: the label at the rule where the forecast starts, in the legend and tooltip |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -256,7 +257,7 @@ export class KpiChartExample {
 | `series` | `el.series = …;` | `<… series={…} />` | `<tc-kpi-chart :series="…">` | `<tc-kpi-chart [series]="…">` | `<tc-kpi-chart {series}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-kpi-chart :format="…">` | `<tc-kpi-chart [format]="…">` | `<tc-kpi-chart {format}>` |
 
-*Also attributes: `heading`, `value`, `delta`, `lower-is-better`, `footer`, `legend`, `default-index`, `index` and 2 more – see the API table.*
+*Also attributes: `heading`, `value`, `delta`, `lower-is-better`, `footer`, `legend`, `default-index`, `index` and 3 more – see the API table.*
 
 ### Events
 
@@ -456,7 +457,7 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -464,14 +465,14 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 | --- | --- | --- |
 | **This component alone** | 27.6 KB | 7.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.1 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 57.7 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **35.4 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 57.9 KB | 17.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -479,11 +480,11 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of labels replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | labels: first render, 63 nodes; update 0.6 ms |
-| 1,000 items | 2.5 ms | labels: first render, 63 nodes; update 0.8 ms |
+| First render | **0.9 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of labels replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | labels: first render, 63 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | labels: first render, 63 nodes; update 0.2 ms |
 
 What it renders doesn't grow with labels (tested to 1,000 items).
 

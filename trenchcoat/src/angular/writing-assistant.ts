@@ -73,6 +73,10 @@ export class WritingAssistant {
   @Input() set look(v: TcWritingAssistant["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcWritingAssistant["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A message was added or the chat was reset ({ messages }: ChatMessagesChange, the whole conversation); cancelable
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Comment feed with filters, runnable /edit commands, resolve and a composer
 
 - **Element:** `<tc-comments-panel>`
-- **Size:** 13.7 KB gzip · 52.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 52.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class CommentsPanelExample {
 | `filter` | `filter` | `CommentsFilter` | `"all"` | The filter tab |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button in the header, which fires tc-close |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class CommentsPanelExample {
 | `onAdd` | `el.onAdd = …;` | `<… onAdd={…} />` | `<tc-comments-panel :onAdd="…">` | `<tc-comments-panel [onAdd]="…">` | `<tc-comments-panel {onAdd}>` |
 | `resolved` | `el.resolved = …;` | `<… resolved={…} />` | `<tc-comments-panel :resolved="…">` | `<tc-comments-panel [resolved]="…">` | `<tc-comments-panel {resolved}>` |
 
-*Also attributes: `heading`, `demo`, `filter`, `closable` – see the API table.*
+*Also attributes: `heading`, `demo`, `filter`, `closable`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -461,24 +462,24 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 43.1 KB | 10.8 KB |
+| **This component alone** | 43.1 KB | 10.9 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **52.5 KB** | **13.7 KB** |
-| With Lit – the first component on a page | 74.4 KB | 20.8 KB |
+| **Added to a page that already has Lit** | **52.8 KB** | **13.9 KB** |
+| With Lit – the first component on a page | 74.7 KB | 21.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,13 +487,13 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of comments replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | comments: first render, 1,054 nodes; update 1.6 ms |
-| 1,000 items | 78 ms | comments: first render, 10,234 nodes; update 6.1 ms |
+| First render | **1.3 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of comments replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.2 ms | comments: first render, 1,054 nodes; update 1.1 ms |
+| 1,000 items | 87 ms | comments: first render, 10,234 nodes; update 6.9 ms |
 
-1,000 items of comments: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
+1,000 items of comments: 87 ms. It renders every item, so a first render passes 50 ms (a long task) at about 570 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcQueryBuilder, emptyQuery, type QueryGroup, type QuerySubmit, type QueryValueChange } from "../query-builder";
+import { emptyQuery, type QueryGroup, type QuerySubmit, type QueryValueChange } from "../query-builder";
 import { h, useControlled } from "./internal";
+import { RawQueryBuilder } from "./raw/query-builder";
 
 export type { QueryCondition, QueryField, QueryFieldOption, QueryFieldType, QueryGroup, QueryNode, QueryOperator } from "../query-builder";
 export { defaultQueryOperatorLabels, emptyQuery, queryOperators } from "../query-builder";
 
-const RawQueryBuilder = createComponent({
-  tagName: "tc-query-builder",
-  elementClass: TcQueryBuilder,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<QueryValueChange>>,
-    onTcSubmit: "tc-submit" as EventName<CustomEvent<QuerySubmit>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawQueryBuilder>;
 type Owned = "heading" | "value" | "defaultValue" | "onTcValueChange" | "onTcSubmit" | "children";
 export type QueryBuilderProps = Omit<RawProps, Owned> & {

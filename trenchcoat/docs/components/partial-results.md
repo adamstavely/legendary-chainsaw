@@ -9,7 +9,7 @@
 A bulk run that partly finished – "34 of 40 finished · 6 didn't" over a bar split into finished, failed and skipped, the unfinished grouped by reason with Retry, Retry failed, Continue with what finished and Download the list, or a one-line notice
 
 - **Element:** `<tc-partial-results>`
-- **Size:** 8.7 KB gzip · 27.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,6 +169,7 @@ export class PartialResultsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `labels` | – | `Partial<PartialResultsLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -214,7 +215,7 @@ export class PartialResultsExample {
 | `retrying` | `el.retrying = …;` | `<… retrying={…} />` | `<tc-partial-results :retrying="…">` | `<tc-partial-results [retrying]="…">` | `<tc-partial-results {retrying}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-partial-results :labels="…">` | `<tc-partial-results [labels]="…">` | `<tc-partial-results {labels}>` |
 
-*Also attributes: `heading`, `description`, `total`, `done`, `variant`, `hide-continue`, `hide-download`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `total`, `done`, `variant`, `hide-continue`, `hide-download`, `locale` and 1 more – see the API table.*
 
 ### Events
 
@@ -412,7 +413,7 @@ The bar is an image named with every count in words ("34 finished, 5 failed, 1 s
 
 ## Performance
 
-*Measured 2026-11-23 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -420,14 +421,14 @@ The bar is an image named with every count in words ("34 finished, 5 failed, 1 s
 | --- | --- | --- |
 | **This component alone** | 19.0 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **27.4 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 48.1 KB | 15.5 KB |
+| **Added to a page that already has Lit** | **27.8 KB** | **8.8 KB** |
+| With Lit – the first component on a page | 48.4 KB | 15.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -435,11 +436,11 @@ The bar is an image named with every count in words ("34 finished, 5 failed, 1 s
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of items replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | items: first render, 7 nodes; update 0.5 ms |
-| 1,000 items | 2.2 ms | items: first render, 7 nodes; update 0.9 ms |
+| First render | **0.4 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of items replaced |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.3 ms | items: first render, 7 nodes; update 0.1 ms |
+| 1,000 items | 0.4 ms | items: first render, 7 nodes; update 0.2 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

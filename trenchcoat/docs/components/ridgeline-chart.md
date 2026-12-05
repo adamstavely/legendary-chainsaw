@@ -9,7 +9,7 @@
 How values spread across many groups as overlapping density ridges, each with a tick at its median – the highest median emphasised, sortable by median, ridges that rise and reshape when the data changes, and a table view
 
 - **Element:** `<tc-ridgeline-chart>`
-- **Size:** 17.4 KB gzip · 49.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.5 KB gzip · 49.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class RidgelineChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -253,7 +254,7 @@ export class RidgelineChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-ridgeline-chart :format="…">` | `<tc-ridgeline-chart [format]="…">` | `<tc-ridgeline-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-ridgeline-chart :labels="…">` | `<tc-ridgeline-chart [labels]="…">` | `<tc-ridgeline-chart {labels}>` |
 
-*Also attributes: `overlap`, `bandwidth`, `sort`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `overlap`, `bandwidth`, `sort`, `heading`, `description`, `unit`, `locale`, `height` and 9 more – see the API table.*
 
 ### Events
 
@@ -458,19 +459,19 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 8.6 KB | 4.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 19.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.1 KB | – |
@@ -485,8 +486,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **49.1 KB** | **17.5 KB** |
-| With Lit – the first component on a page | 68.5 KB | 23.7 KB |
+| **Added to a page that already has Lit** | **49.4 KB** | **17.6 KB** |
+| With Lit – the first component on a page | 69.1 KB | 23.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -494,13 +495,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 39 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of data replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | data: first render, 27 nodes; update 0.5 ms |
-| 1,000 items | 3.2 ms | data: first render, 39 nodes; update 2.3 ms |
+| First render | **1.5 ms** | the gallery demo's data, 39 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of data replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | data: first render, 27 nodes; update 0.3 ms |
+| 1,000 items | 1.9 ms | data: first render, 39 nodes; update 1.3 ms |
 
-1,000 items of data: 3.2 ms, 39 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 1.9 ms, 39 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

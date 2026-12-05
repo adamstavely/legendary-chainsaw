@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentMonitor, type AgentMonitorActionDetail, type AgentMonitorSelectedChange, type AgentMonitorStep } from "../agent-monitor";
+import { type AgentMonitorSelectedChange, type AgentMonitorStep } from "../agent-monitor";
 import { h, useControlled } from "./internal";
+import { RawAgentMonitor } from "./raw/agent-monitor";
 
 export type { AgentMonitorAction, AgentMonitorActionDetail, AgentMonitorLabels, AgentMonitorSelectedChange, AgentMonitorStatus, AgentMonitorStep, AgentMonitorStepStatus } from "../agent-monitor";
 export { agentMonitorClock, defaultAgentMonitorLabels } from "../agent-monitor";
 
-const RawAgentMonitor = createComponent({
-  tagName: "tc-agent-monitor",
-  elementClass: TcAgentMonitor,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<AgentMonitorSelectedChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<AgentMonitorActionDetail>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentMonitor>;
 type Owned = "selected" | "onTcSelectedChange" | "children";
 export type AgentMonitorProps = Omit<RawProps, Owned> & {

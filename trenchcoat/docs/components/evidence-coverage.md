@@ -9,7 +9,7 @@
 What an answer could and couldn't see – each source category current, stale or missing, with a request for coverage
 
 - **Element:** `<tc-evidence-coverage>`
-- **Size:** 8.5 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class EvidenceCoverageExample {
 | `open` | `open` | `boolean` | `false` | Inline: whether the rows are folded out |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for joining names into a sentence |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -219,7 +220,7 @@ export class EvidenceCoverageExample {
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-evidence-coverage :statusLabels="…">` | `<tc-evidence-coverage [statusLabels]="…">` | `<tc-evidence-coverage {statusLabels}>` |
 | `requestCoverage` | `el.requestCoverage = …;` | `<… requestCoverage={…} />` | `<tc-evidence-coverage :requestCoverage="…">` | `<tc-evidence-coverage [requestCoverage]="…">` | `<tc-evidence-coverage {requestCoverage}>` |
 
-*Also attributes: `heading`, `scope`, `summary`, `request-label`, `requestable`, `inline`, `open`, `locale` – see the API table.*
+*Also attributes: `heading`, `scope`, `summary`, `request-label`, `requestable`, `inline`, `open`, `locale` and 1 more – see the API table.*
 
 ### Events
 
@@ -429,7 +430,7 @@ for Field reports.”
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -437,14 +438,14 @@ for Field reports.”
 | --- | --- | --- |
 | **This component alone** | 17.7 KB | 6.0 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **26.6 KB** | **8.5 KB** |
-| With Lit – the first component on a page | 48.3 KB | 15.7 KB |
+| **Added to a page that already has Lit** | **26.9 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 48.6 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -452,13 +453,13 @@ for Field reports.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of sources replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | sources: first render, 1,129 nodes; update 1.1 ms |
-| 1,000 items | 63 ms | sources: first render, 11,029 nodes; update 4.2 ms |
+| First render | **0.7 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of sources replaced |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.1 ms | sources: first render, 1,129 nodes; update 0.4 ms |
+| 1,000 items | 42 ms | sources: first render, 11,029 nodes; update 4.0 ms |
 
-1,000 items of sources: 63 ms. It renders every item, so a first render passes 50 ms (a long task) at about 800 items – page or filter longer lists.
+1,000 items of sources: 42 ms, 11,029 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

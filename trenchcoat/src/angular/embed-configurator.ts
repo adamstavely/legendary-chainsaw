@@ -47,14 +47,18 @@ export class EmbedConfigurator {
   @Input() set look(v: TcEmbedConfigurator["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcEmbedConfigurator["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A setting changed ({ value, field }: EmbedConfigChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-value-change") readonly tcValueChange = new EventEmitter<CustomEvent<EmbedConfigChange>>();
   /**
-   * The snippet was copied ({ text }), from its code block
+   * The snippet was copied ({ text: string }), from its code block
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: unknown }>>();
+  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: string }>>();
 }

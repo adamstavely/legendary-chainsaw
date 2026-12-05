@@ -116,6 +116,18 @@
      "detail": "",
      "description": "The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was",
      "cancelable": true
+    },
+    {
+     "name": "tc-select",
+     "detail": "",
+     "description": "An agent was picked in the tree, bubbled from tc-agent-tree (detail: { agent: TreeAgent })",
+     "cancelable": false
+    },
+    {
+     "name": "tc-open",
+     "detail": "",
+     "description": "Lanes view: Open was pressed in a task's details (with `openable`), bubbled from tc-agent-lanes ({ task }: LanesOpen)",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -249,6 +261,14 @@
     {
      "name": "tc-filter-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-select",
+     "cancelable": false
+    },
+    {
+     "name": "tc-open",
+     "cancelable": false
     }
    ],
    "controlled": [],
@@ -353,8 +373,7 @@
      "agent-tree",
      "agent-lanes",
      "internal/mission",
-     "decision-inbox",
-     "agent-recap"
+     "decision-inbox"
     ]
    },
    {
@@ -394,8 +413,7 @@
      "internal/kit",
      "agent-lanes",
      "decision-inbox",
-     "segmented-control",
-     "agent-recap"
+     "segmented-control"
     ]
    },
    {
@@ -429,8 +447,7 @@
     },
     "progressive": false,
     "via": [
-     "agent-lanes",
-     "agent-recap"
+     "agent-lanes"
     ]
    },
    {
@@ -471,7 +488,6 @@
      "internal/mission",
      "decision-inbox",
      "segmented-control",
-     "agent-recap",
      "tokens.css"
     ]
    },
@@ -506,8 +522,7 @@
     "progressive": false,
     "via": [
      "internal/controllers",
-     "agent-lanes",
-     "agent-recap"
+     "agent-lanes"
     ]
    },
    {
@@ -596,7 +611,6 @@
      "internal/card-head",
      "internal/kit",
      "internal/mission",
-     "agent-recap",
      "tokens.css"
     ]
    },
@@ -630,9 +644,7 @@
   "frames": [
    "requestAnimationFrame, cancelled (agent-tree)",
    "requestAnimationFrame, cancelled (agent-lanes)",
-   "requestAnimationFrame, cancelled (segmented-control)",
-   "requestAnimationFrame (internal/chart/motion › subscribeTick)",
-   "requestAnimationFrame (internal/chart/motion › loop)"
+   "requestAnimationFrame, cancelled (segmented-control)"
   ],
   "animations": 4,
   "observers": [
@@ -642,15 +654,12 @@
    "MutationObserver (internal/controllers › FocusRescueController)",
    "IntersectionObserver (internal/controllers › OnScreenController)",
    "IntersectionObserver (agent-lanes)",
-   "ResizeObserver (segmented-control)",
-   "IntersectionObserver (agent-recap)"
+   "ResizeObserver (segmented-control)"
   ],
   "clock": [
    "Date.now() (agent-tree)",
    "performance.now() (agent-tree)",
-   "Date.now() (agent-lanes)",
-   "Date.now() (agent-recap)",
-   "performance.now() (internal/chart/motion-controller › clock)"
+   "Date.now() (agent-lanes)"
   ],
   "listeners": [
    "document visibilitychange (agent-tree)",
@@ -663,8 +672,7 @@
    "offscreen": [
     "agent-tree",
     "internal/controllers › OnScreenController",
-    "agent-lanes",
-    "agent-recap"
+    "agent-lanes"
    ],
    "hidden": [
     "agent-tree",
@@ -676,14 +684,13 @@
     "CSS (internal/kit › kitCss)",
     "CSS (agent-lanes)",
     "CSS (decision-inbox)",
-    "CSS (segmented-control)",
-    "CSS (agent-recap)"
+    "CSS (segmented-control)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 189936,
-  "gzip": 48203
+  "min": 160392,
+  "gzip": 39869
  }
 }

@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPartialResults, type PartialResultsCollapsedChange, type PartialResultsContinue, type PartialResultsExport, type PartialResultsRetry } from "../partial-results";
+import { type PartialResultsCollapsedChange } from "../partial-results";
 import { h, useControlled } from "./internal";
+import { RawPartialResults } from "./raw/partial-results";
 
 export type { PartialResultItem, PartialResultStatus, PartialResultsCollapsedChange, PartialResultsContinue, PartialResultsExport, PartialResultsLabels, PartialResultsRetry, PartialResultsVariant } from "../partial-results";
 export { defaultPartialResultsLabels } from "../partial-results";
 
-const RawPartialResults = createComponent({
-  tagName: "tc-partial-results",
-  elementClass: TcPartialResults,
-  react: React,
-  events: {
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<PartialResultsCollapsedChange>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<PartialResultsRetry>>,
-    onTcContinue: "tc-continue" as EventName<CustomEvent<PartialResultsContinue>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<PartialResultsExport>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPartialResults>;
 type Owned = "heading" | "collapsed" | "onTcCollapsedChange" | "children";
 export type PartialResultsProps = Omit<RawProps, Owned> & {

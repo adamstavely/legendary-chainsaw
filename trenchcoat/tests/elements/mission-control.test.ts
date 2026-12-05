@@ -13,6 +13,7 @@ import "../../src/elements/mission-control";
 import { filterAgentTree, laneAgentStatuses, type MissionDecision, type MissionEvent, type MissionFilterChange, type TcMissionControl } from "../../src/elements/mission-control";
 import type { TreeAgent } from "../../src/elements/agent-tree";
 import type { LaneAgent, LaneTask, TcAgentLanes } from "../../src/elements/agent-lanes";
+import { recapBins, type RecapEvent } from "../../src/elements/internal/mission";
 import type { TcDecisionInbox } from "../../src/elements/decision-inbox";
 import type { TcSegmentedControl } from "../../src/elements/segmented-control";
 import { MissionControl } from "../../src/elements/react/mission-control";
@@ -108,6 +109,24 @@ describe("tc-mission-control", () => {
     expect(failed.id).toBe("lead");
     expect(failed.children!.map((c) => c.id)).toEqual(["translator"]);
     expect(filterAgentTree({ id: "x", name: "X", task: "", status: "done" }, "failed").children).toEqual([]);
+  });
+
+  test("recapBins: 30 minutes over a long night, 15 over a short one, events counted by kind", () => {
+    const since = T - 13 * 60 * MIN;
+    const events: RecapEvent[] = [
+      { at: since + 10 * MIN, kind: "done" },
+      { at: since + 12 * MIN, kind: "done" },
+      { at: since + 95 * MIN, kind: "failed" },
+      { at: since + 250 * MIN, kind: "needs-you" },
+    ];
+    const long = recapBins(events, since, T);
+    expect(long.size).toBe(30 * MIN);
+    expect(long.bins).toHaveLength(26);
+    expect(long.bins[0]).toEqual({ done: 2, failed: 0, "needs-you": 0 });
+    expect(long.bins[3]).toEqual({ done: 0, failed: 1, "needs-you": 0 });
+    expect(recapBins(events, since, since + 3 * 60 * MIN).size).toBe(15 * MIN);
+    // Too many bars: the bins widen
+    expect(recapBins([], since, since + 7 * 24 * 60 * MIN).bins.length).toBeLessThanOrEqual(64);
   });
 
   test("renamed words and an empty block", async () => {

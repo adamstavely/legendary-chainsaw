@@ -9,7 +9,7 @@
 One agent in the middle and every tool it can reach around it – used, failed, running, not used yet or no access, in words – with each tool's calls and a replay
 
 - **Element:** `<tc-tool-access-map>`
-- **Size:** 11.2 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,6 +210,7 @@ export class ToolAccessMapExample {
 | `statusLabels` | – | `Partial<Record<ToolAccessAgentStatus, string>>` | `{}` | The agent's status words, merged over defaultToolAccessAgentLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for call times |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -261,7 +262,7 @@ export class ToolAccessMapExample {
 | `onReplay` | `el.onReplay = …;` | `<… onReplay={…} />` | `<tc-tool-access-map :onReplay="…">` | `<tc-tool-access-map [onReplay]="…">` | `<tc-tool-access-map {onReplay}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-tool-access-map :statusLabels="…">` | `<tc-tool-access-map [statusLabels]="…">` | `<tc-tool-access-map {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `agent-id`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `agent-id`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -478,23 +479,23 @@ links and the pulse are hidden; the words carry them.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.4 KB | 9.0 KB |
+| **This component alone** | 31.4 KB | 9.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.0 KB** | **11.2 KB** |
-| With Lit – the first component on a page | 60.7 KB | 18.3 KB |
+| **Added to a page that already has Lit** | **39.3 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 61.0 KB | 18.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,13 +503,13 @@ links and the pulse are hidden; the words carry them.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 181 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of tools replaced |
+| First render | **2.1 ms** | the gallery demo's data, 181 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of tools replaced |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | tools: first render, 1,344 nodes; update 10 ms |
-| 1,000 items | 77 ms | tools: first render, 12,844 nodes; update 22 ms |
+| 100 items | 15 ms | tools: first render, 1,344 nodes; update 4.5 ms |
+| 1,000 items | 59 ms | tools: first render, 12,844 nodes; update 23 ms |
 
-1,000 items of tools: 77 ms. It renders every item, so a first render passes 50 ms (a long task) at about 650 items – page or filter longer lists.
+1,000 items of tools: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 850 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

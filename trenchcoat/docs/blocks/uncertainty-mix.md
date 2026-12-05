@@ -9,7 +9,7 @@
 Where an answer's uncertainty comes from – the overall mix with what each kind means and a short reading of what to do, and the same mix per part in a breakdown chart (uses `@adamstavely/trenchcoat/react`: `breakdown-chart`)
 
 - **Element:** `<tc-uncertainty-mix>`
-- **Size:** 21.7 KB gzip · 80.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.8 KB gzip · 81.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,6 +180,7 @@ export class UncertaintyMixExample {
 | `subtitle` | `subtitle` | `string \| undefined` | `undefined` | The line under the heading, e.g. the question the answer is to |
 | `chartTitle` | `chart-title` | `string` | `"By part of the answer"` | The chart's heading |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -222,7 +223,7 @@ export class UncertaintyMixExample {
 | `parts` | `el.parts = …;` | `<… parts={…} />` | `<tc-uncertainty-mix :parts="…">` | `<tc-uncertainty-mix [parts]="…">` | `<tc-uncertainty-mix {parts}>` |
 | `hiddenKinds` | `el.hiddenKinds = …;` | `<… hiddenKinds={…} />` | `<tc-uncertainty-mix :hiddenKinds="…">` | `<tc-uncertainty-mix [hiddenKinds]="…">` | `<tc-uncertainty-mix {hiddenKinds}>` |
 
-*Also attributes: `part-label`, `heading`, `subtitle`, `chart-title` – see the API table.*
+*Also attributes: `part-label`, `heading`, `subtitle`, `chart-title`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -335,8 +336,8 @@ a kind announces the new reading. The chart reads as it does on its own.
 | **This piece alone** | 11.5 KB | 4.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
 | `internal/breakdown/ranked` · Shared Trenchcoat code | 8.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/breakdown/status` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
@@ -344,8 +345,8 @@ a kind announces the new reading. The chart reads as it does on its own.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [breakdown-chart](../components/breakdown-chart.md) · Element it renders | 36.8 KB | – |
 | [sparkline](../components/sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **80.7 KB** | **21.7 KB** |
-| With Lit – the first component on a page | 102.8 KB | 29.0 KB |
+| **Added to a page that already has Lit** | **81.1 KB** | **21.9 KB** |
+| With Lit – the first component on a page | 103.1 KB | 29.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -353,9 +354,9 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | default properties, 88 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| First render | **1.5 ms** | default properties, 88 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

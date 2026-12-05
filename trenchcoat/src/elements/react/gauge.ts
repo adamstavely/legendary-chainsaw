@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcGauge, type GaugePartChange, type GaugeValueChange } from "../gauge";
+import { type GaugePartChange, type GaugeValueChange } from "../gauge";
 import type { GaugePart } from "../internal/gauge-parts";
 import { h, useControlled } from "./internal";
+import { RawGauge } from "./raw/gauge";
 
 export type { GaugeBand, GaugeMetric, GaugePart, GaugePartChange, GaugeTone, GaugeValueChange, GaugeVariant } from "../gauge";
 
-const RawGauge = createComponent({
-  tagName: "tc-gauge",
-  elementClass: TcGauge,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<GaugeValueChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<GaugePartChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawGauge>;
 type Owned = "value" | "selected" | "onTcValueChange" | "onTcSelectedChange";
 export type GaugeProps = Omit<RawProps, Owned> & {

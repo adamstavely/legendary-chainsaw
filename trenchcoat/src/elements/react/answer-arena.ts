@@ -1,20 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAnswerArena, type ArenaAnswer as ArenaAnswerData, type ArenaValueChange, type ArenaVote } from "../answer-arena";
+import { type ArenaAnswer as ArenaAnswerData, type ArenaValueChange, type ArenaVote } from "../answer-arena";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAnswerArena } from "./raw/answer-arena";
 
 export type { ArenaValueChange, ArenaVote, ArenaWinner } from "../answer-arena";
 /** One side of the arena: the glyph may be a React node */
 export type ArenaAnswer = Omit<ArenaAnswerData, "icon"> & { icon?: React.ReactNode };
 
-const RawAnswerArena = createComponent({
-  tagName: "tc-answer-arena",
-  elementClass: TcAnswerArena,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ArenaValueChange>>,
-  },
-});
 type RawAnswerArenaProps = React.ComponentProps<typeof RawAnswerArena>;
 type Own = "answers" | "value" | "defaultValue" | "onChange" | "onTcValueChange";
 export type AnswerArenaProps = Omit<RawAnswerArenaProps, Own> & {

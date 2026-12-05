@@ -132,6 +132,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -150,7 +158,7 @@
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard",
+     "description": "Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard",
      "cancelable": true
     }
    ],
@@ -353,6 +361,10 @@
     {
      "name": "disabled",
      "attribute": "disabled"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -773,7 +785,7 @@
   "windowed": false
  },
  "size": {
-  "min": 186592,
-  "gzip": 44081
+  "min": 186959,
+  "gzip": 44225
  }
 }

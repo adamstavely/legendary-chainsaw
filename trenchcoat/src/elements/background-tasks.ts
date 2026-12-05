@@ -12,6 +12,8 @@ import { PopoverController } from "./internal/popover";
 import { safeUrl } from "./internal/safe-url";
 import { agentActs, agentTaskCss, taskActCss, going, spent, TaskClock, TASK_ICONS as I, taskTime, type AgentTaskAction, type AgentTaskFields, type AgentTaskStatus } from "./internal/agent-task";
 
+import { plural } from "./internal/util";
+
 export { taskTime };
 
 /*
@@ -116,7 +118,6 @@ const finished = (t: BackgroundTask) => t.status === "done" || t.status === "fai
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 /** The badge's text: the active count, up to 99+ */
 const badge = (n: number) => (n > 99 ? "99+" : String(n));
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 const icon = (paths: TemplateResult, cls = "") =>
   html`<svg class=${`ui-bgt__svg ${cls}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
@@ -127,11 +128,11 @@ type Counts = Record<BackgroundTaskStatus | "active" | "finished", number>;
  * The person's long-running jobs: a header indicator with overall progress, and a panel of running, queued, done
  * and failed tasks with Cancel, Retry and Open.
  * @tag tc-background-tasks
- * @fires tc-task-cancel - Cancel was chosen; detail `{ task, tasks }` (`tasks` without it). Cancelable: preventDefault() and the app cancels it
- * @fires tc-task-retry - Retry was chosen on a failed task; detail `{ task, tasks }` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it
- * @fires tc-task-open - Open was chosen on a done task; detail `{ task, tasks }`. Cancelable: preventDefault() stops a `result.href` link being followed
+ * @fires tc-task-cancel - Cancel was chosen; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` without it). Cancelable: preventDefault() and the app cancels it
+ * @fires tc-task-retry - Retry was chosen on a failed task; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it
+ * @fires tc-task-open - Open was chosen on a done task; detail `{ task, tasks }: BackgroundTaskActionDetail`. Cancelable: preventDefault() stops a `result.href` link being followed
+ * @fires tc-clear-finished - Clear finished was chosen; detail `{ cleared, tasks }: BackgroundTasksClearDetail` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them
  * @fires tc-task-action - Review, Stop, Pause or Resume was chosen ({ id, action, task, tasks }: BackgroundTaskAgentDetail); cancelable – prevented, the panel stays open and the task keeps its status
- * @fires tc-clear-finished - Clear finished was chosen; detail `{ cleared, tasks }` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them
  * @fires tc-open-change - The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is
  * @fires tc-notify-change - The bell or a channel was switched on a task ({ notify, id, on, channels, notifyVia }: BackgroundTasksNotifyChange); cancelable – prevented, nothing changes
  * @fires tc-notify - A watched task finished ({ id, status, task, channels }: BackgroundTasksNotify)

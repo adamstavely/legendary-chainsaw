@@ -196,6 +196,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -232,7 +240,7 @@
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "The summary is on the clipboard ({ text })",
+     "description": "The summary is on the clipboard ({ text: string })",
      "cancelable": false
     },
     {
@@ -577,6 +585,10 @@
     {
      "name": "disclaimer",
      "attribute": "disclaimer"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -616,7 +628,8 @@
     },
     {
      "property": "feedback",
-     "event": "tc-feedback"
+     "event": "tc-feedback",
+     "field": "value"
     }
    ],
    "form": null,
@@ -907,7 +920,7 @@
   "windowed": false
  },
  "size": {
-  "min": 54699,
-  "gzip": 15684
+  "min": 55059,
+  "gzip": 15826
  }
 }

@@ -9,7 +9,7 @@
 What agents say to each other in a run, as a quiet chat – who to whom on every message, handoffs as slim rows, questions for you with an answer box, files that preview, details with tool calls, filter tabs and an @-composer
 
 - **Element:** `<tc-collaboration-stream>`
-- **Size:** 24.5 KB gzip · 87.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.6 KB gzip · 87.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,6 +203,7 @@ export class CollaborationStreamExample {
 | `hideComposer` | `hide-composer` | `boolean` | `false` | Hides the composer – a read-only stream |
 | `labels` | – | `Partial<CollabLabels>` | `{}` | Words the page can rename, merged over defaultCollabLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -247,16 +248,14 @@ export class CollaborationStreamExample {
 | `onSend` | `el.onSend = …;` | `<… onSend={…} />` | `<tc-collaboration-stream :onSend="…">` | `<tc-collaboration-stream [onSend]="…">` | `<tc-collaboration-stream {onSend}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-collaboration-stream :labels="…">` | `<tc-collaboration-stream [labels]="…">` | `<tc-collaboration-stream {labels}>` |
 
-*Also attributes: `heading`, `description`, `filter`, `you`, `locale`, `time-zone`, `hide-composer` – see the API table.*
+*Also attributes: `heading`, `description`, `filter`, `you`, `locale`, `time-zone`, `hide-composer`, `hide-icon` – see the API table.*
 
 ### Events
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-filter-change` | Yes | `el.addEventListener("tc-filter-change", (e) => …)` | `onFilterChange={…}` | `@tc-filter-change="…"` | `(tc-filter-change)="…($event)"` | `el.addEventListener("tc-filter-change", …)` |
-| `tc-send` | Yes | `el.addEventListener("tc-send", (e) => …)` | `ref.current.addEventListener("tc-send", …)` | `@tc-send="…"` | `(tc-send)="…($event)"` | `el.addEventListener("tc-send", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-send` | Yes | `el.addEventListener("tc-send", (e) => …)` | `onTcSend={…}` | `@tc-send="…"` | `(tc-send)="…($event)"` | `el.addEventListener("tc-send", …)` |
 
 ### Controlled
 
@@ -473,16 +472,16 @@ hidden.
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 36.6 KB | 10.2 KB |
+| **This component alone** | 36.6 KB | 10.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
@@ -492,8 +491,8 @@ hidden.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
-| **Added to a page that already has Lit** | **87.0 KB** | **24.5 KB** |
-| With Lit – the first component on a page | 108.7 KB | 31.5 KB |
+| **Added to a page that already has Lit** | **87.3 KB** | **24.7 KB** |
+| With Lit – the first component on a page | 109.0 KB | 31.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -501,13 +500,13 @@ hidden.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.2 ms** | the gallery demo's data, 256 DOM nodes – to layout, median of 7 |
+| First render | **2.8 ms** | the gallery demo's data, 256 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | messages: first render, 2,149 nodes; update 1.4 ms |
-| 1,000 items | 126 ms | messages: first render, 20,949 nodes; update 6.9 ms |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | messages: first render, 2,149 nodes; update 1.3 ms |
+| 1,000 items | 116 ms | messages: first render, 20,949 nodes; update 11 ms |
 
-1,000 items of messages: 126 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of messages: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

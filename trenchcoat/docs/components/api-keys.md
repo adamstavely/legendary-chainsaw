@@ -9,7 +9,7 @@
 A workspace's API keys: each key's name, masked value, permissions, who made it, last use and status in words (Active, Expires in 5 days, Expired, Revoked), Create key with name, permissions and expiry and the new secret shown once with Copy, Revoke asked in place, and inactive keys folded away
 
 - **Element:** `<tc-api-keys>`
-- **Size:** 11.2 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 38.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class ApiKeysExample {
 | `loadSecret` | – | `((id: string) => Promise<string> \| string) \| undefined` | `undefined` | Fetches a key's full secret, for a service that can show keys again (publishable or test keys, or behind a password check). Given, each active key gets Show / Hide and Copy, and the secret is fetched only when asked for. Unset, keys stay masked – the secret shows once, when it's made |
 | `hideAfter` | `hide-after` | `number` | `30` | Seconds a shown secret stays before it's masked again; 0 keeps it until Hide (default 30) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,7 +252,7 @@ export class ApiKeysExample {
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-api-keys :labels="…">` | `<tc-api-keys [labels]="…">` | `<tc-api-keys {labels}>` |
 | `loadSecret` | `el.loadSecret = …;` | `<… loadSecret={…} />` | `<tc-api-keys :loadSecret="…">` | `<tc-api-keys [loadSecret]="…">` | `<tc-api-keys {loadSecret}>` |
 
-*Also attributes: `heading`, `description`, `warn-days`, `read-only`, `now`, `locale`, `hide-after` – see the API table.*
+*Also attributes: `heading`, `description`, `warn-days`, `read-only`, `now`, `locale`, `hide-after`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -461,7 +462,7 @@ The keys are a list labelled by the heading. Each hidden value is read as "Key h
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -469,16 +470,16 @@ The keys are a list labelled by the heading. Each hidden value is read as "Key h
 | --- | --- | --- |
 | **This component alone** | 30.2 KB | 8.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.2 KB** | **11.2 KB** |
-| With Lit – the first component on a page | 60.6 KB | 18.6 KB |
+| **Added to a page that already has Lit** | **38.5 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 60.9 KB | 18.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,13 +487,13 @@ The keys are a list labelled by the heading. Each hidden value is read as "Key h
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of keys replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | keys: first render, 2,419 nodes; update 4.5 ms |
-| 1,000 items | 125 ms | keys: first render, 24,019 nodes; update 40 ms |
+| First render | **2.7 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of keys replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | keys: first render, 2,419 nodes; update 5.4 ms |
+| 1,000 items | 120 ms | keys: first render, 24,019 nodes; update 38 ms |
 
-1,000 items of keys: 125 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of keys: 120 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

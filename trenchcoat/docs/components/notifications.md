@@ -9,7 +9,7 @@
 The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 
 - **Element:** `<tc-notifications>`
-- **Size:** 18.3 KB gzip · 61.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.4 KB gzip · 62.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,19 +206,20 @@ export class NotificationsExample {
 | `labels` | – | `Partial<NotificationsLabels>` | `{}` | Any of the panel's texts, to change the wording or the language |
 | `announce` | – | `((items: NotificationItem[]) => string) \| undefined` | `undefined` | What's announced when notifications arrive; default “New notification: &lt;actor> &lt;title>” or “3 new notifications” |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-read-change` | – | Yes | A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }`. Cancelable: preventDefault() and the app changes it |
-| `tc-mark-all-read` | – | Yes | Mark all as read was chosen; detail `{ ids, items }`. Cancelable: preventDefault() and the app marks them |
-| `tc-dismiss` | – | Yes | A notification's dismiss button was used; detail `{ id, item, items }` (`items` without it). Cancelable: preventDefault() and the app removes it |
-| `tc-action` | – | Yes | An inline action was chosen; detail `{ id, action, item }`. Cancelable: preventDefault() keeps the notification unread |
-| `tc-item-open` | – | Yes | A notification was opened (clicked, or Enter on it); detail `{ id, item }`. Cancelable: preventDefault() stops its link being followed (route it yourself) |
+| `tc-read-change` | – | Yes | A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }: NotificationsReadChange`. Cancelable: preventDefault() and the app changes it |
+| `tc-mark-all-read` | – | Yes | Mark all as read was chosen; detail `{ ids, items }: NotificationsMarkAllRead`. Cancelable: preventDefault() and the app marks them |
+| `tc-dismiss` | – | Yes | A notification's dismiss button was used; detail `{ id, item, items }: NotificationsDismiss` (`items` without it). Cancelable: preventDefault() and the app removes it |
+| `tc-action` | – | Yes | An inline action was chosen; detail `{ id, action, item }: NotificationsAction`. Cancelable: preventDefault() keeps the notification unread |
+| `tc-item-open` | – | Yes | A notification was opened (clicked, or Enter on it); detail `{ id, item }: NotificationsItemOpen`. Cancelable: preventDefault() stops its link being followed (route it yourself) |
 | `tc-filter-change` | – | Yes | A tab was picked; detail `{ filter }` – "all", "unread" or a category's id. Cancelable: preventDefault() and the app sets `filter` |
 | `tc-open-change` | – | Yes | The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is |
-| `tc-load-more` | – | Yes | Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself |
+| `tc-load-more` | – | Yes | Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }: NotificationsLoadMore`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself |
 | `tc-retry` | – | Yes | Try again was chosen after an error; detail `{}`. Cancelable: preventDefault() and the element doesn't clear `error` and show loading itself |
 | `tc-settings` | – | Yes | The settings link or button was chosen; detail `{}`. Cancelable: preventDefault() stops `settingsHref` being followed |
 
@@ -271,7 +272,7 @@ export class NotificationsExample {
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-notifications :labels="…">` | `<tc-notifications [labels]="…">` | `<tc-notifications {labels}>` |
 | `announce` | `el.announce = …;` | `<… announce={…} />` | `<tc-notifications :announce="…">` | `<tc-notifications [announce]="…">` | `<tc-notifications {announce}>` |
 
-*Also attributes: `filter`, `open`, `inline`, `heading`, `unread-count`, `max`, `dot`, `pulse` and 9 more – see the API table.*
+*Also attributes: `filter`, `open`, `inline`, `heading`, `unread-count`, `max`, `dot`, `pulse` and 10 more – see the API table.*
 
 ### Events
 
@@ -520,17 +521,17 @@ and “Notification dismissed” after those actions.
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 43.6 KB | 12.5 KB |
+| **This component alone** | 43.6 KB | 12.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -539,8 +540,8 @@ and “Notification dismissed” after those actions.
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **61.9 KB** | **18.3 KB** |
-| With Lit – the first component on a page | 83.8 KB | 25.5 KB |
+| **Added to a page that already has Lit** | **62.3 KB** | **18.6 KB** |
+| With Lit – the first component on a page | 84.1 KB | 25.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -548,11 +549,11 @@ and “Notification dismissed” after those actions.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.5 ms | items: first render, 9 nodes; update 0.3 ms |
-| 1,000 items | 3.4 ms | items: first render, 9 nodes; update 0.8 ms |
+| First render | **1.2 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.5 ms | items: first render, 9 nodes; update 0.4 ms |
+| 1,000 items | 3.4 ms | items: first render, 9 nodes; update 0.7 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

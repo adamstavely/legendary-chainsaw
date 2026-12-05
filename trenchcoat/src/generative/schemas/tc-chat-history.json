@@ -75,6 +75,10 @@
     "archivable": {
       "type": "boolean",
       "description": "Adds Archive to each chat's menu and hover actions: a cancelable tc-archive, then the chat leaves the list"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

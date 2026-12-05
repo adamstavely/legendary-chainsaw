@@ -8,6 +8,7 @@ import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
 import type { Look } from "./internal/look";
 import { safeUrl } from "./internal/safe-url";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-ai-answer> – the Lit port of src/components/ai-answer.tsx: an assistant's answer with its sources. The sources
@@ -132,7 +133,6 @@ function plain(text: string, sources: AnswerSource[]) {
   return `${body}\n\nSources:\n${sources.map((s, i) => `[${i + 1}] ${s.title}${s.href ? ` – ${s.href}` : ""}`).join("\n")}`;
 }
 
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 /** The one monotonic clock: how long reading and writing took */
 const elapsed = () => performance.now();
 /** The one wall clock: the retry countdown, when the page gives no `now` */

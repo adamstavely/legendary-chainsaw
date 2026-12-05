@@ -6,6 +6,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { plural, clamp } from "./internal/util";
 
 /*
  * <tc-import-review> – the rows of an import, checked before they land. Every cell is checked against its column –
@@ -132,8 +133,6 @@ const icons = {
   skip: "M5 12h14",
 };
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 let instances = 0;
 

@@ -52,10 +52,10 @@
     "labels": {
       "type": "object",
       "properties": {
-        "failed": {
+        "queued": {
           "type": "string"
         },
-        "queued": {
+        "failed": {
           "type": "string"
         },
         "clean": {
@@ -88,6 +88,10 @@
       },
       "additionalProperties": false,
       "description": "Rename any of the words"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false

@@ -9,7 +9,7 @@
 One chart repeated in a grid, a panel per value of a field – any chart a spec can draw – on a shared scale, with one legend, linked pointing and columns that fit the width.
 
 - **Element:** `<tc-small-multiples>`
-- **Size:** 156.4 KB gzip · 489.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 156.6 KB gzip · 489.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class SmallMultiplesExample {
 | `panelHeight` | `panel-height` | `number \| undefined` | `undefined` | Each panel's chart height, in px; by default the chart's own for its width |
 | `smallMultiplesLabels` | – | `Partial<SmallMultiplesLabels>` | `{}` | The grid's own words, merged over defaultSmallMultiplesLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class SmallMultiplesExample {
 | `options` | `el.options = …;` | `<… options={…} />` | `<tc-small-multiples :options="…">` | `<tc-small-multiples [options]="…">` | `<tc-small-multiples {options}>` |
 | `smallMultiplesLabels` | `el.smallMultiplesLabels = …;` | `<… smallMultiplesLabels={…} />` | `<tc-small-multiples :smallMultiplesLabels="…">` | `<tc-small-multiples [smallMultiplesLabels]="…">` | `<tc-small-multiples {smallMultiplesLabels}>` |
 
-*Also attributes: `heading`, `description`, `facet`, `type`, `columns`, `min-panel-width`, `sort`, `shared` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `facet`, `type`, `columns`, `min-panel-width`, `sort`, `shared` and 2 more – see the API table.*
 
 ### Events
 
@@ -365,15 +366,15 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | `internal/chart/stats` · Shared Trenchcoat code | 3.5 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 3.3 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/sankey` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/hierarchy` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/loaders` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -430,8 +431,8 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | [pie-chart](pie-chart.md) · Element it renders | 1.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **489.2 KB** | **157.4 KB** |
-| With Lit – the first component on a page | 508.0 KB | 163.0 KB |
+| **Added to a page that already has Lit** | **489.6 KB** | **157.5 KB** |
+| With Lit – the first component on a page | 508.3 KB | 163.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -439,9 +440,9 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 16 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | re-render with the same data |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| First render | **0.7 ms** | the gallery demo's data, 16 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | re-render with the same data |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

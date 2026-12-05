@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAppPicker, type AppPickerApp, type AppPickerOpenChange, type AppPickerPinDetail, type AppPickerSelectDetail } from "../app-picker";
+import { type AppPickerApp, type AppPickerOpenChange, type AppPickerPinDetail, type AppPickerSelectDetail } from "../app-picker";
 import { h, useControlled } from "./internal";
+import { RawAppPicker } from "./raw/app-picker";
 
 export type { AppPickerApp, AppPickerLabels, AppPickerLayout, AppPickerSearch, AppTone } from "../app-picker";
 
-const RawAppPicker = createComponent({
-  tagName: "tc-app-picker",
-  elementClass: TcAppPicker,
-  react: React,
-  events: {
-    onTcAppSelect: "tc-app-select" as EventName<CustomEvent<AppPickerSelectDetail>>,
-    onTcPinChange: "tc-pin-change" as EventName<CustomEvent<AppPickerPinDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<AppPickerOpenChange>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<Record<string, never>>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAppPicker>;
 
 export type AppPickerOwnProps = {

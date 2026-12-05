@@ -4,12 +4,12 @@
 
 # Data handling policy
 
-**AI configuration** · New
+**Governance & spend** · New
 
 Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 
 - **Element:** `<tc-data-handling-policy>`
-- **Size:** 21.0 KB gzip · 86.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.1 KB gzip · 86.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,6 +204,7 @@ export class DataHandlingPolicyExample {
 | `name` | `name` | `string` | `""` | Submitted with the form: the policy as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the policy out of the form; a disabled fieldset does the same |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -245,7 +246,7 @@ export class DataHandlingPolicyExample {
 | `deletions` | `el.deletions = …;` | `<… deletions={…} />` | `<tc-data-handling-policy :deletions="…">` | `<tc-data-handling-policy [deletions]="…">` | `<tc-data-handling-policy {deletions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-data-handling-policy :labels="…">` | `<tc-data-handling-policy [labels]="…">` | `<tc-data-handling-policy {labels}>` |
 
-*Also attributes: `heading`, `description`, `deleted-label`, `training-label`, `organization`, `deletion-note`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `deleted-label`, `training-label`, `organization`, `deletion-note`, `name`, `disabled` and 1 more – see the API table.*
 
 ### Events
 
@@ -524,7 +525,7 @@ named “Request deletion?”. A polite status message confirms “Deletion of c
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -532,15 +533,15 @@ named “Request deletion?”. A polite status message confirms “Deletion of c
 | --- | --- | --- |
 | **This component alone** | 45.6 KB | 12.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **86.4 KB** | **21.1 KB** |
-| With Lit – the first component on a page | 108.1 KB | 28.3 KB |
+| **Added to a page that already has Lit** | **86.7 KB** | **21.2 KB** |
+| With Lit – the first component on a page | 108.4 KB | 28.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -548,11 +549,11 @@ named “Request deletion?”. A polite status message confirms “Deletion of c
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of retentionOptions replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | retentionOptions: first render, 104 nodes; update 0.2 ms |
-| 1,000 items | 2.4 ms | retentionOptions: first render, 104 nodes; update 0.3 ms |
+| First render | **1.2 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of retentionOptions replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | retentionOptions: first render, 104 nodes; update 0.1 ms |
+| 1,000 items | 1.2 ms | retentionOptions: first render, 104 nodes; update 0.1 ms |
 
 What it renders doesn't grow with retentionOptions (tested to 1,000 items).
 

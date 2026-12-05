@@ -9,7 +9,7 @@
 AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 
 - **Element:** `<tc-writing-assistant>`
-- **Size:** 12.9 KB gzip · 50.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 51.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,6 +182,7 @@ export class WritingAssistantExample {
 | `demo` | `demo` | `boolean` | `false` | Demo mode: the sample writer answers without a warning, and dictation plays the sample take where the browser has no speech recognition |
 | `dictation` | `dictation` | `string` | `"Write a friendly reminder that the report is due on Friday"` | Sample sentence for simulated dictation |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class WritingAssistantExample {
 | `respond` | `el.respond = …;` | `<… respond={…} />` | `<tc-writing-assistant :respond="…">` | `<tc-writing-assistant [respond]="…">` | `<tc-writing-assistant {respond}>` |
 | `messages` | `el.messages = …;` | `<… messages={…} />` | `<tc-writing-assistant :messages="…">` | `<tc-writing-assistant [messages]="…">` | `<tc-writing-assistant {messages}>` |
 
-*Also attributes: `name`, `tagline`, `greeting`, `placeholder`, `draft`, `speech`, `demo`, `dictation` – see the API table.*
+*Also attributes: `name`, `tagline`, `greeting`, `placeholder`, `draft`, `speech`, `demo`, `dictation` and 1 more – see the API table.*
 
 ### Events
 
@@ -444,7 +445,7 @@ blocked.”, “Dictation isn't supported in this browser.” New chat moves foc
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -452,14 +453,14 @@ blocked.”, “Dictation isn't supported in this browser.” New chat moves foc
 | --- | --- | --- |
 | **This component alone** | 43.1 KB | 10.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **50.9 KB** | **12.9 KB** |
-| With Lit – the first component on a page | 73.3 KB | 20.2 KB |
+| **Added to a page that already has Lit** | **51.3 KB** | **13.1 KB** |
+| With Lit – the first component on a page | 73.6 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -467,13 +468,13 @@ blocked.”, “Dictation isn't supported in this browser.” New chat moves foc
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of suggestions replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | suggestions: first render, 130 nodes; update 0.3 ms |
-| 1,000 items | 12 ms | suggestions: first render, 1,030 nodes; update 1.2 ms |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | suggestions: first render, 130 nodes; update 0.2 ms |
+| 1,000 items | 7.9 ms | suggestions: first render, 1,030 nodes; update 0.8 ms |
 
-1,000 items of suggestions: 12 ms, 1,030 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of suggestions: 7.9 ms, 1,030 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

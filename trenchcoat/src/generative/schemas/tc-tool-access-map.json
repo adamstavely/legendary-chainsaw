@@ -70,19 +70,19 @@
     "statusLabels": {
       "type": "object",
       "properties": {
-        "waiting": {
+        "idle": {
           "type": "string"
         },
-        "failed": {
+        "running": {
           "type": "string"
         },
         "done": {
           "type": "string"
         },
-        "idle": {
+        "failed": {
           "type": "string"
         },
-        "running": {
+        "waiting": {
           "type": "string"
         }
       },
@@ -92,6 +92,10 @@
     "locale": {
       "type": "string",
       "description": "Locale for call times"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

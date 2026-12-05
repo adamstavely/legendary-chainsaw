@@ -1,22 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPromptLibrary, type PromptCopy, type PromptValueChange, type PromptValues, type PromptValuesChange } from "../prompt-library";
+import { type PromptCopy, type PromptValueChange, type PromptValues, type PromptValuesChange } from "../prompt-library";
 import { h, useControlled } from "./internal";
+import { RawPromptLibrary } from "./raw/prompt-library";
 
 export type { PromptTemplate, PromptTone, PromptValues, PromptVariable } from "../prompt-library";
 
 const NO_VALUES: PromptValues = {};
 
-const RawPromptLibrary = createComponent({
-  tagName: "tc-prompt-library",
-  elementClass: TcPromptLibrary,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<PromptValueChange>>,
-    onTcValuesChange: "tc-values-change" as EventName<CustomEvent<PromptValuesChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<PromptCopy>>,
-  },
-});
 type RawPromptLibraryProps = React.ComponentProps<typeof RawPromptLibrary>;
 export type PromptLibraryProps = Omit<RawPromptLibraryProps, "value" | "values" | "heading" | "onTcValueChange" | "onTcValuesChange" | "onTcCopy" | "onSelect" | "onCopy" | "defaultValue"> & {
   /** Id of the chosen template (controlled when defined) */

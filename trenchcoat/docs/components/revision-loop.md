@@ -9,7 +9,7 @@
 An agent improving its own work against a stated bar – "Round 3 of 5", each round's score against the bar up to the cap, the critic's remaining issues, what each round changed, and an end in words ("Met the bar in round 3", "Stopped at the cap – 2 issues remain") with Stop, Accept as is and Run another round
 
 - **Element:** `<tc-revision-loop>`
-- **Size:** 9.5 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -174,6 +174,7 @@ export class RevisionLoopExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `labels` | – | `Partial<RevisionLoopLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -219,7 +220,7 @@ export class RevisionLoopExample {
 | `rounds` | `el.rounds = …;` | `<… rounds={…} />` | `<tc-revision-loop :rounds="…">` | `<tc-revision-loop [rounds]="…">` | `<tc-revision-loop {rounds}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-revision-loop :labels="…">` | `<tc-revision-loop [labels]="…">` | `<tc-revision-loop {labels}>` |
 
-*Also attributes: `heading`, `description`, `cap`, `outcome`, `expanded`, `accepted`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `cap`, `outcome`, `expanded`, `accepted`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -428,22 +429,22 @@ The chart is an image named with every score and the bar ("Score by round: 5.2/1
 
 ## Performance
 
-*Measured 2026-11-23 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 22.3 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **30.7 KB** | **9.6 KB** |
-| With Lit – the first component on a page | 50.3 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **31.1 KB** | **9.8 KB** |
+| With Lit – the first component on a page | 50.9 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -451,13 +452,13 @@ The chart is an image named with every score and the bar ("Score by round: 5.2/1
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of rounds replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | rounds: first render, 1,213 nodes; update 2.7 ms |
-| 1,000 items | 91 ms | rounds: first render, 11,788 nodes; update 48 ms |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | rounds: first render, 1,213 nodes; update 3.6 ms |
+| 1,000 items | 97 ms | rounds: first render, 11,788 nodes; update 46 ms |
 
-1,000 items of rounds: 91 ms. It renders every item, so a first render passes 50 ms (a long task) at about 550 items – page or filter longer lists.
+1,000 items of rounds: 97 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

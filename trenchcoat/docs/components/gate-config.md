@@ -9,7 +9,7 @@
 When a person decides – the conditions that pause a run, who reviews, what they see, and what they're allowed to do
 
 - **Element:** `<tc-gate-config>`
-- **Size:** 16.6 KB gzip · 66.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.7 KB gzip · 67.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class GateConfigExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the config out of the form; a disabled fieldset does the same |
 | `summary` | – | `string` | – | The config in one sentence |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class GateConfigExample {
 | `views` | `el.views = …;` | `<… views={…} />` | `<tc-gate-config :views="…">` | `<tc-gate-config [views]="…">` | `<tc-gate-config {views}>` |
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-gate-config :actions="…">` | `<tc-gate-config [actions]="…">` | `<tc-gate-config {actions}>` |
 
-*Also attributes: `heading`, `description`, `placeholder`, `flat`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `placeholder`, `flat`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -514,15 +515,15 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 | --- | --- | --- |
 | **This component alone** | 25.9 KB | 8.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **66.6 KB** | **16.6 KB** |
-| With Lit – the first component on a page | 88.9 KB | 24.0 KB |
+| **Added to a page that already has Lit** | **67.0 KB** | **16.7 KB** |
+| With Lit – the first component on a page | 89.2 KB | 24.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,13 +531,13 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
+| First render | **2.0 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of conditions replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.1 ms | conditions: first render, 702 nodes; update 0.5 ms |
-| 1,000 items | 32 ms | conditions: first render, 6,102 nodes; update 3.2 ms |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.7 ms | conditions: first render, 702 nodes; update 0.5 ms |
+| 1,000 items | 29 ms | conditions: first render, 6,102 nodes; update 3.0 ms |
 
-1,000 items of conditions: 32 ms, 6,102 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of conditions: 29 ms, 6,102 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcJudgeBracket, type JudgeAccept, type JudgeAttempt, type JudgeMatch, type JudgeMatchChange } from "../judge-bracket";
+import { type JudgeAccept, type JudgeAttempt, type JudgeMatch, type JudgeMatchChange } from "../judge-bracket";
 import { h, useControlled } from "./internal";
+import { RawJudgeBracket } from "./raw/judge-bracket";
 
 export type { JudgeAttempt, JudgeBracketLabels, JudgeMatch, JudgeSlot, JudgeSlotState } from "../judge-bracket";
 
-const RawJudgeBracket = createComponent({
-  tagName: "tc-judge-bracket",
-  elementClass: TcJudgeBracket,
-  react: React,
-  events: {
-    onTcMatchChange: "tc-match-change" as EventName<CustomEvent<JudgeMatchChange>>,
-    onTcAccept: "tc-accept" as EventName<CustomEvent<JudgeAccept>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawJudgeBracket>;
 
 export type JudgeBracketOwnProps = {

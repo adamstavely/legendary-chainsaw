@@ -9,7 +9,7 @@
 Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 
 - **Element:** `<tc-facet-sidebar>`
-- **Size:** 13.1 KB gzip · 43.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 44.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,6 +187,7 @@ export class FacetSidebarExample {
 | `name` | `name` | `string` | `""` | Name for native form submission: hidden inputs named `name[facetId]` (see above); unset, nothing is submitted |
 | `hints` | `hints` | `boolean` | `false` | Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class FacetSidebarExample {
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-facet-sidebar :value="…">` | `<tc-facet-sidebar [value]="…">` | `<tc-facet-sidebar {value}>` |
 | `collapsed` | `el.collapsed = …;` | `<… collapsed={…} />` | `<tc-facet-sidebar :collapsed="…">` | `<tc-facet-sidebar [collapsed]="…">` | `<tc-facet-sidebar {collapsed}>` |
 
-*Also attributes: `heading`, `show-count`, `locale`, `search-label`, `query`, `name`, `hints` – see the API table.*
+*Also attributes: `heading`, `show-count`, `locale`, `search-label`, `query`, `name`, `hints`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -234,7 +235,7 @@ export class FacetSidebarExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-value-change` | Yes | `el.addEventListener("tc-value-change", (e) => …)` | `onValueChange={…}` | `@tc-value-change="…"` | `(tc-value-change)="…($event)"` | `el.addEventListener("tc-value-change", …)` |
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `ref.current.addEventListener("tc-collapsed-change", …)` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
-| `tc-query-change` | No | `el.addEventListener("tc-query-change", (e) => …)` | `ref.current.addEventListener("tc-query-change", …)` | `@tc-query-change="…"` | `(tc-query-change)="…($event)"` | `el.addEventListener("tc-query-change", …)` |
+| `tc-query-change` | No | `el.addEventListener("tc-query-change", (e) => …)` | `onTcQueryChange={…}` | `@tc-query-change="…"` | `(tc-query-change)="…($event)"` | `el.addEventListener("tc-query-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
@@ -506,14 +507,14 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | **This component alone** | 16.5 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.7 KB | – |
 | `internal/facets` · Shared Trenchcoat code | 18.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **43.8 KB** | **13.2 KB** |
-| With Lit – the first component on a page | 64.5 KB | 19.9 KB |
+| **Added to a page that already has Lit** | **44.2 KB** | **13.3 KB** |
+| With Lit – the first component on a page | 64.8 KB | 20.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -521,13 +522,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 277 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of facets replaced |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | facets: first render, 3,745 nodes; update 5.5 ms |
-| 1,000 items | 199 ms | facets: first render, 36,595 nodes; update 47 ms |
+| First render | **3.0 ms** | the gallery demo's data, 277 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of facets replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 25 ms | facets: first render, 3,745 nodes; update 5.7 ms |
+| 1,000 items | 177 ms | facets: first render, 36,595 nodes; update 45 ms |
 
-1,000 items of facets: 199 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
+1,000 items of facets: 177 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

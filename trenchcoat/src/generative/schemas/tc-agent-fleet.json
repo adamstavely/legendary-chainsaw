@@ -23,6 +23,10 @@
     "now": {
       "type": "number",
       "description": "The clock for running times, in epoch ms – unset uses an internal clock"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCapacityBars, type CapacityPerson, type CapacitySelectedChange } from "../capacity-bars";
+import { type CapacityPerson, type CapacitySelectedChange } from "../capacity-bars";
 import { h, useControlled } from "./internal";
+import { RawCapacityBars } from "./raw/capacity-bars";
 
 export type { CapacityAllocation, CapacityPerson } from "../capacity-bars";
 
-const RawCapacityBars = createComponent({
-  tagName: "tc-capacity-bars",
-  elementClass: TcCapacityBars,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<CapacitySelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCapacityBars>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type CapacityBarsProps = Omit<RawProps, Owned> & {

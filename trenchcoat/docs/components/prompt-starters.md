@@ -9,7 +9,7 @@
 Where to begin, and what to ask next – suggestions for an empty chat and follow-ups after an answer, from the conversation's context
 
 - **Element:** `<tc-prompt-starters>`
-- **Size:** 8.7 KB gzip · 26.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,13 +190,14 @@ export class PromptStartersExample {
 | `fillLabel` | `fill-label` | `string` | `"Edit first"` | The word for filling the composer in the key hint and the screen-reader text |
 | `emptyText` | `empty-text` | `string` | `""` | Text when there are no suggestions (and not loading); empty hides the element's list entirely |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-send` | – | No | A suggestion was chosen to send as it is ({ text, item, group }) |
-| `tc-fill` | – | No | A suggestion was chosen to put in the composer and edit first ({ text, item, group }) |
+| `tc-send` | – | No | A suggestion was chosen to send as it is ({ text, item, group }: PromptStarterPick) |
+| `tc-fill` | – | No | A suggestion was chosen to put in the composer and edit first ({ text, item, group }: PromptStarterPick) |
 
 #### Design tokens it reads (76)
 
@@ -223,7 +224,7 @@ export class PromptStartersExample {
 | `groups` | `el.groups = …;` | `<… groups={…} />` | `<tc-prompt-starters :groups="…">` | `<tc-prompt-starters [groups]="…">` | `<tc-prompt-starters {groups}>` |
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-prompt-starters :items="…">` | `<tc-prompt-starters [items]="…">` | `<tc-prompt-starters {items}>` |
 
-*Also attributes: `heading`, `variant`, `mode`, `loading`, `hints`, `send-label`, `fill-label`, `empty-text` – see the API table.*
+*Also attributes: `heading`, `variant`, `mode`, `loading`, `hints`, `send-label`, `fill-label`, `empty-text` and 1 more – see the API table.*
 
 ### Events
 
@@ -334,7 +335,7 @@ pencil are hidden from screen readers; → does the same.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -342,14 +343,14 @@ pencil are hidden from screen readers; → does the same.
 | --- | --- | --- |
 | **This component alone** | 17.8 KB | 6.2 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **26.2 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 46.9 KB | 15.4 KB |
+| **Added to a page that already has Lit** | **26.6 KB** | **8.9 KB** |
+| With Lit – the first component on a page | 47.2 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -357,13 +358,13 @@ pencil are hidden from screen readers; → does the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of groups replaced |
-| First on the page | 5.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 30 ms | groups: first render, 2,292 nodes; update 2.2 ms |
-| 1,000 items | 175 ms | groups: first render, 22,692 nodes; update 17 ms |
+| First render | **1.1 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of groups replaced |
+| First on the page | 4.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | groups: first render, 2,292 nodes; update 1.7 ms |
+| 1,000 items | 159 ms | groups: first render, 22,692 nodes; update 18 ms |
 
-1,000 items of groups: 175 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
+1,000 items of groups: 159 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

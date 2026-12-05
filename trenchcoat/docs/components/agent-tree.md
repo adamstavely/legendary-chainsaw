@@ -9,7 +9,7 @@
 Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 
 - **Element:** `<tc-agent-tree>`
-- **Size:** 15.5 KB gzip · 58.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.7 KB gzip · 59.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class AgentTreeExample {
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with each answer (as well as tc-resolve). May return a promise: the answer's buttons wait, and if it rejects the window stays open and says so |
 | `selectable` | `selectable` | `boolean` | `false` | The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,7 +252,7 @@ export class AgentTreeExample {
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-agent-tree :formatCost="…">` | `<tc-agent-tree [formatCost]="…">` | `<tc-agent-tree {formatCost}>` |
 | `resolver` | `el.resolver = …;` | `<… resolver={…} />` | `<tc-agent-tree :resolver="…">` | `<tc-agent-tree [resolver]="…">` | `<tc-agent-tree {resolver}>` |
 
-*Also attributes: `heading`, `now`, `selectable` – see the API table.*
+*Also attributes: `heading`, `now`, `selectable`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -259,9 +260,7 @@ export class AgentTreeExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `onCollapsedChange={…}` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
 | `tc-select` | No | `el.addEventListener("tc-select", (e) => …)` | `onSelect={…}` | `@tc-select="…"` | `(tc-select)="…($event)"` | `el.addEventListener("tc-select", …)` |
-| `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `ref.current.addEventListener("tc-resolve", …)` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `onTcResolve={…}` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
 
 ### Controlled
 
@@ -471,22 +470,23 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 49.6 KB | 12.9 KB |
+| **This component alone** | 49.5 KB | 13.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **58.6 KB** | **15.5 KB** |
-| With Lit – the first component on a page | 81.2 KB | 23.0 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **59.0 KB** | **15.8 KB** |
+| With Lit – the first component on a page | 81.5 KB | 23.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -494,9 +494,9 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | the gallery demo's data, 48 DOM nodes – to layout, median of 7 |
+| First render | **3.2 ms** | the gallery demo's data, 48 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 32 React commits (clean), 32 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -528,6 +528,8 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 - Set `started` and `ended` so the cards show how long each agent took; pass `now` to drive the clock yourself.
 - Return a promise from `resolver` (`onResolve` in React) so the buttons wait and a failure is shown.
 - Set `selectable` (`onSelect` in React) when a card can open the agent's log.
+- To steer one agent of the run, pair it with `agent-steering`: on `tc-select`, show an Agent Steering for that agent
+  beside or under the tree – its plan, a note box, and Pause and Resume (`pausable`, `resumable`).
 
 ### Don't
 
@@ -539,6 +541,7 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 - [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 - [Agent Lanes](agent-lanes.md) – Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
+- [Agent Steering](agent-steering.md) – Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 - [Fan-out Grid](fan-out-grid.md) – One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 

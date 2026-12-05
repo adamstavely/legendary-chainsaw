@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFingerprintCard, type FingerPosition, type FingerPrint, type FingerprintSelectedChange } from "../fingerprint-card";
+import { type FingerPosition, type FingerPrint, type FingerprintSelectedChange } from "../fingerprint-card";
 import { h, useControlled } from "./internal";
+import { RawFingerprintCard } from "./raw/fingerprint-card";
 
 export type { FingerPattern, FingerPosition, FingerPrint, FingerStatus } from "../fingerprint-card";
 export { defaultFingerStatusLabels } from "../fingerprint-card";
 
-const RawFingerprintCard = createComponent({
-  tagName: "tc-fingerprint-card",
-  elementClass: TcFingerprintCard,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<FingerprintSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawFingerprintCard>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type FingerprintCardProps = Omit<RawProps, Owned> & {

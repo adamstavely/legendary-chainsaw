@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcScheduledRuns, type ScheduledModeChange, type ScheduledPlacement, type ScheduledPlacementsChange, type ScheduledRunsMode } from "../scheduled-runs";
+import { type ScheduledModeChange, type ScheduledPlacement, type ScheduledPlacementsChange, type ScheduledRunsMode } from "../scheduled-runs";
 import { h, useControlled } from "./internal";
+import { RawScheduledRuns } from "./raw/scheduled-runs";
 
 export type { ScheduledModeChange, ScheduledPlacement, ScheduledPlacementsChange, ScheduledRunsLabels, ScheduledRunsLayout, ScheduledRunsMode, ScheduledSession, ScheduledTask } from "../scheduled-runs";
 export { defaultScheduledRunsLabels, movePlacement, planRuns } from "../scheduled-runs";
 
-const RawScheduledRuns = createComponent({
-  tagName: "tc-scheduled-runs",
-  elementClass: TcScheduledRuns,
-  react: React,
-  events: {
-    onTcPlacementsChange: "tc-placements-change" as EventName<CustomEvent<ScheduledPlacementsChange>>,
-    onTcModeChange: "tc-mode-change" as EventName<CustomEvent<ScheduledModeChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawScheduledRuns>;
 type Owned = "heading" | "placements" | "mode" | "onTcPlacementsChange" | "onTcModeChange" | "children";
 export type ScheduledRunsProps = Omit<RawProps, Owned> & {

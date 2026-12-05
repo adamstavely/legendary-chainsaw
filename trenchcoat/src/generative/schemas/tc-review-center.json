@@ -76,6 +76,10 @@
     "shortcuts": {
       "type": "boolean",
       "description": "The single-key shortcuts while focus is inside – false turns them off; Esc and ⌘/Ctrl combinations keep working"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

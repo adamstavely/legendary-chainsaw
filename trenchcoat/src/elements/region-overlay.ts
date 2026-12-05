@@ -7,6 +7,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { safeMediaUrl } from "./internal/safe-media";
+import { clamp } from "./internal/util";
 
 /*
  * <tc-region-overlay> – what a vision model read, drawn on the image it read. Every region the model found (a line of
@@ -87,7 +88,6 @@ export type RegionKindsChange = { kinds: string[] | null };
 /** Detail of tc-show-boxes-change */
 export type RegionShowBoxesChange = { showBoxes: boolean };
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const pct = (c: number) => `${Math.round(clamp(c, 0, 1) * 100)}%`;
 /** Confidence at or above these is High / Medium */
 const HIGH = 0.85;

@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRelianceGauge, type RelianceEpisodeKind, type RelianceEpisodesOpen, type RelianceReviewLevel, type RelianceReviewLevelChange } from "../reliance-gauge";
+import { type RelianceEpisodeKind, type RelianceEpisodesOpen, type RelianceReviewLevel, type RelianceReviewLevelChange } from "../reliance-gauge";
 import { h, useControlled } from "./internal";
+import { RawRelianceGauge } from "./raw/reliance-gauge";
 
 export type { RelianceAgent, RelianceBand, RelianceCalibration, RelianceDirection, RelianceDomain, RelianceEpisodeKind, RelianceReviewLevel, RelianceSignal, RelianceSignalState, RelianceWindow } from "../reliance-gauge";
 
-const RawRelianceGauge = createComponent({
-  tagName: "tc-reliance-gauge",
-  elementClass: TcRelianceGauge,
-  react: React,
-  events: {
-    onTcReviewLevelChange: "tc-review-level-change" as EventName<CustomEvent<RelianceReviewLevelChange>>,
-    onTcEpisodesOpen: "tc-episodes-open" as EventName<CustomEvent<RelianceEpisodesOpen>>,
-  },
-});
 type RawRelianceGaugeProps = React.ComponentProps<typeof RawRelianceGauge>;
 type Wrapped = "heading" | "reviewLevel" | "browsable" | "onTcReviewLevelChange" | "onTcEpisodesOpen";
 export type RelianceGaugeProps = Omit<RawRelianceGaugeProps, Wrapped> & {

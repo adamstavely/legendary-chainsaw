@@ -75,6 +75,10 @@ export class QualityTrend {
   @Input() set look(v: TcQualityTrend["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcQualityTrend["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * 7, 30 or 90 days was picked ({ range }: QualityTrendRangeChange); cancelable – prevented, `range` stays as it was
    * Types $event; the element dispatches the event itself.

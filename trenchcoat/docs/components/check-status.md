@@ -9,7 +9,7 @@
 The automated checks on a change – a summary in words and a row for each, failing first, with Re-run, or just a mark and "5/11" for a list row.
 
 - **Element:** `<tc-check-status>`
-- **Size:** 7.2 KB gzip · 21.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 21.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -174,6 +174,7 @@ export class CheckStatusExample {
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `statusLabels` | – | `Partial<CheckStatusLabels>` | `{}` | Rename any state's word, over the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -218,7 +219,7 @@ export class CheckStatusExample {
 | `counts` | `el.counts = …;` | `<… counts={…} />` | `<tc-check-status :counts="…">` | `<tc-check-status [counts]="…">` | `<tc-check-status {counts}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-check-status :statusLabels="…">` | `<tc-check-status [statusLabels]="…">` | `<tc-check-status {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `compact`, `retryable`, `bare` – see the API table.*
+*Also attributes: `heading`, `description`, `compact`, `retryable`, `bare`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -318,22 +319,23 @@ summary, not "5/11". Pressing Re-run is announced through `role="status"`.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 12.7 KB | 4.7 KB |
+| **This component alone** | 12.6 KB | 4.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **21.1 KB** | **7.2 KB** |
-| With Lit – the first component on a page | 43.0 KB | 14.4 KB |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| **Added to a page that already has Lit** | **21.5 KB** | **7.4 KB** |
+| With Lit – the first component on a page | 43.3 KB | 14.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -343,11 +345,11 @@ summary, not "5/11". Pressing Re-run is announced through `role="status"`.
 | --- | --- | --- |
 | First render | **2.4 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of checks replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | checks: first render, 948 nodes; update 1.0 ms |
-| 1,000 items | 40 ms | checks: first render, 9,348 nodes; update 7.2 ms |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | checks: first render, 948 nodes; update 1.1 ms |
+| 1,000 items | 49 ms | checks: first render, 9,348 nodes; update 7.3 ms |
 
-1,000 items of checks: 40 ms, 9,348 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of checks: 49 ms, 9,348 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

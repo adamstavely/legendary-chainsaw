@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentLanes, type LaneAgent as ElementAgent, type LaneTask as ElementTask, type LanesExpandedChange, type LanesOpen, type LanesPausedChange } from "../agent-lanes";
+import { type LaneAgent as ElementAgent, type LaneTask as ElementTask, type LanesExpandedChange, type LanesOpen, type LanesPausedChange } from "../agent-lanes";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAgentLanes } from "./raw/agent-lanes";
 
 /** React nodes in place of elements: avatars and tool logos */
 export type LaneAgent = Omit<ElementAgent, "avatar"> & { avatar?: React.ReactNode };
@@ -11,16 +11,6 @@ export type { LaneKind, LaneTaskStatus } from "../agent-lanes";
  *  as it was and the decision says so, so you can try again */
 export type LaneTaskHandler = (task: LaneTask) => void | Promise<unknown>;
 
-const RawAgentLanes = createComponent({
-  tagName: "tc-agent-lanes",
-  elementClass: TcAgentLanes,
-  react: React,
-  events: {
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<LanesExpandedChange>>,
-    onTcPausedChange: "tc-paused-change" as EventName<CustomEvent<LanesPausedChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<LanesOpen>>,
-  },
-});
 type RawAgentLanesProps = React.ComponentProps<typeof RawAgentLanes>;
 export type AgentLanesProps = Omit<
   RawAgentLanesProps,

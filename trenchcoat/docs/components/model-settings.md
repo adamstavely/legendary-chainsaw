@@ -4,12 +4,12 @@
 
 # Model Settings
 
-**AI configuration** · New
+**Models & providers** · New
 
 The parameters a model supports, explained, with presets, a value signature, incompatible-setting feedback and what differs from the defaults
 
 - **Element:** `<tc-model-settings>`
-- **Size:** 17.9 KB gzip · 74.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.1 KB gzip · 74.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class ModelSettingsExample {
 | `preset` | – | `string \| null` | – | The preset the shown values match, or null for custom values |
 | `issues` | – | `ModelSettingsIssue[]` | – | What to fix: conflicting changes, then values the model ignores |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class ModelSettingsExample {
 | `presets` | `el.presets = …;` | `<… presets={…} />` | `<tc-model-settings :presets="…">` | `<tc-model-settings [presets]="…">` | `<tc-model-settings {presets}>` |
 | `conflicts` | `el.conflicts = …;` | `<… conflicts={…} />` | `<tc-model-settings :conflicts="…">` | `<tc-model-settings [conflicts]="…">` | `<tc-model-settings {conflicts}>` |
 
-*Also attributes: `heading`, `name`, `disabled`, `signature` – see the API table.*
+*Also attributes: `heading`, `name`, `disabled`, `signature`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -501,7 +502,7 @@ step.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -509,15 +510,15 @@ step.
 | --- | --- | --- |
 | **This component alone** | 33.2 KB | 9.3 KB |
 | Lit · the library every element is built on, the parts it uses | 22.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **74.0 KB** | **18.0 KB** |
-| With Lit – the first component on a page | 97.0 KB | 25.7 KB |
+| **Added to a page that already has Lit** | **74.3 KB** | **18.2 KB** |
+| With Lit – the first component on a page | 97.3 KB | 25.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -525,11 +526,11 @@ step.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | the gallery demo's data, 101 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of parameters replaced |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.7 ms | parameters: first render, 101 nodes; update 0.5 ms |
-| 1,000 items | 6.5 ms | parameters: first render, 101 nodes; update 0.8 ms |
+| First render | **2.8 ms** | the gallery demo's data, 101 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of parameters replaced |
+| First on the page | 27 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | parameters: first render, 101 nodes; update 0.4 ms |
+| 1,000 items | 6.1 ms | parameters: first render, 101 nodes; update 0.7 ms |
 
 What it renders doesn't grow with parameters (tested to 1,000 items).
 

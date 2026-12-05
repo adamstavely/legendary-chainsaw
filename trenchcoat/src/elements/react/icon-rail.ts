@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcIconRail, type IconRailAction, type IconRailItem, type IconRailSelectedChange } from "../icon-rail";
+import { type IconRailItem, type IconRailSelectedChange } from "../icon-rail";
 import { h, useControlled } from "./internal";
+import { RawIconRail } from "./raw/icon-rail";
 
 export type { IconRailAction, IconRailItem, IconRailMoreItem, IconRailSelectedChange } from "../icon-rail";
 
-const RawIconRail = createComponent({
-  tagName: "tc-icon-rail",
-  elementClass: TcIconRail,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<IconRailSelectedChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<IconRailAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawIconRail>;
 export type IconRailProps = Omit<RawProps, "selected" | "onTcSelectedChange" | "children"> & {
   /** The chosen button's id – controlled when given */

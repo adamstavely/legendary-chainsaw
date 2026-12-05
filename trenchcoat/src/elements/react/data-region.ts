@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDataRegion, type DataRegionMigrate, type DataRegionStep, type DataRegionStepChange, type DataRegionTargetChange } from "../data-region";
+import { type DataRegionMigrate, type DataRegionStep, type DataRegionStepChange, type DataRegionTargetChange } from "../data-region";
 import { h, useControlled } from "./internal";
+import { RawDataRegion } from "./raw/data-region";
 
 export type {
   DataRegionOption,
@@ -17,16 +17,6 @@ export type {
 } from "../data-region";
 export { DATA_REGION_STEPS, defaultDataRegionLabels } from "../data-region";
 
-const RawDataRegion = createComponent({
-  tagName: "tc-data-region",
-  elementClass: TcDataRegion,
-  react: React,
-  events: {
-    onTcStepChange: "tc-step-change" as EventName<CustomEvent<DataRegionStepChange>>,
-    onTcTargetChange: "tc-target-change" as EventName<CustomEvent<DataRegionTargetChange>>,
-    onTcMigrate: "tc-migrate" as EventName<CustomEvent<DataRegionMigrate>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawDataRegion>;
 type Owned = "heading" | "step" | "target" | "onTcStepChange" | "onTcTargetChange" | "onTcMigrate" | "children";
 export type DataRegionProps = Omit<RawProps, Owned> & {

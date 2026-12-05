@@ -108,6 +108,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -126,37 +134,37 @@
     {
      "name": "tc-rename",
      "detail": "",
-     "description": "A chat was renamed; detail `{ id, title }`",
+     "description": "A chat was renamed; detail `{ id, title }: ChatRenameDetail`",
      "cancelable": false
     },
     {
      "name": "tc-pin",
      "detail": "",
-     "description": "A chat was pinned or unpinned; detail `{ id, pinned }`",
+     "description": "A chat was pinned or unpinned; detail `{ id, pinned }: ChatPinDetail`",
      "cancelable": false
     },
     {
      "name": "tc-move",
      "detail": "",
-     "description": "A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }`",
+     "description": "A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }: ChatMoveDetail`",
      "cancelable": false
     },
     {
      "name": "tc-delete",
      "detail": "",
-     "description": "A chat was deleted (Undo may still bring it back); detail `{ id, conversation }`",
+     "description": "A chat was deleted (Undo may still bring it back); detail `{ id, conversation }: ChatDeleteDetail`",
      "cancelable": false
     },
     {
      "name": "tc-restore",
      "detail": "",
-     "description": "Undo brought a deleted chat back; detail `{ id, conversation }`",
+     "description": "Undo brought a deleted chat back; detail `{ id, conversation }: ChatDeleteDetail`",
      "cancelable": false
     },
     {
      "name": "tc-archive",
      "detail": "",
-     "description": "Archive was pressed (`archivable`); detail `{ id, conversation }`: ChatArchiveDetail. Cancelable: prevented, the chat stays in the list",
+     "description": "Archive was pressed (`archivable`); detail `{ id, conversation }: ChatArchiveDetail`. Cancelable: prevented, the chat stays in the list",
      "cancelable": true
     },
     {
@@ -476,6 +484,10 @@
     {
      "name": "archivable",
      "attribute": "archivable"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -833,7 +845,7 @@
   "windowed": true
  },
  "size": {
-  "min": 65149,
-  "gzip": 18387
+  "min": 65509,
+  "gzip": 18531
  }
 }

@@ -9,7 +9,7 @@
 The "while you were away" card at the top of a chat thread – how long you were gone, then what needs you with its action, what failed with Retry, and what's done folded to a count, Mark all seen, and one quiet line when nothing happened
 
 - **Element:** `<tc-away-summary>`
-- **Size:** 8.1 KB gzip · 25.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -32,8 +32,8 @@ they were gone and since when; then three short groups – Needs you, each with 
 and Done, folded to a count that opens. When nothing happened it's a single quiet line, and Mark all seen folds it to
 "You're all caught up". It stays a few rows tall, so the thread isn't pushed far down.
 
-Its neighbours do more. Agent Recap is the full overnight picture for a home page – a chart of the period and a board
-acted on in place; Agent Inbox has a recap view inside the inbox; Digest summarises a pile of information for reading.
+Its neighbours do more. Agent Inbox's recap view is the full overnight picture for a home page – a chart of the period
+and a board acted on in place; Digest summarises a pile of information for reading.
 Away Summary is the small catch-up for one thread.
 
 ### When to use
@@ -44,7 +44,7 @@ Away Summary is the small catch-up for one thread.
 
 ### When not to use
 
-- A home page that recaps every agent's night, with a chart – use [Agent Recap](agent-recap.md).
+- A home page that recaps every agent's night, with a chart – use [Agent Inbox](agent-inbox.md) with `view="recap"`.
 - Everything your agents are working on, as a board – use [Agent Inbox](agent-inbox.md).
 - A summary of documents or messages to read – use [Digest](digest.md).
 
@@ -176,6 +176,7 @@ export class AwaySummaryExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times of day |
 | `labels` | – | `Partial<AwaySummaryLabels>` | `{}` | Words the page can change, merged over defaultAwaySummaryLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -218,7 +219,7 @@ export class AwaySummaryExample {
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-away-summary :items="…">` | `<tc-away-summary [items]="…">` | `<tc-away-summary {items}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-away-summary :labels="…">` | `<tc-away-summary [labels]="…">` | `<tc-away-summary {labels}>` |
 
-*Also attributes: `heading`, `since`, `now`, `expanded`, `seen`, `locale` – see the API table.*
+*Also attributes: `heading`, `since`, `now`, `expanded`, `seen`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -430,23 +431,23 @@ moves to the line that replaced the card.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.5 KB | 5.5 KB |
+| **This component alone** | 16.5 KB | 5.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **25.2 KB** | **8.1 KB** |
-| With Lit – the first component on a page | 47.0 KB | 15.3 KB |
+| **Added to a page that already has Lit** | **25.6 KB** | **8.3 KB** |
+| With Lit – the first component on a page | 47.3 KB | 15.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -454,13 +455,13 @@ moves to the line that replaced the card.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.0 ms | items: first render, 970 nodes; update 1.1 ms |
-| 1,000 items | 42 ms | items: first render, 9,370 nodes; update 6.1 ms |
+| First render | **2.9 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of items replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | items: first render, 970 nodes; update 1.3 ms |
+| 1,000 items | 54 ms | items: first render, 9,370 nodes; update 4.9 ms |
 
-1,000 items of items: 42 ms, 9,370 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 54 ms. It renders every item, so a first render passes 50 ms (a long task) at about 930 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -480,7 +481,7 @@ moves to the line that replaced the card.
 - Write each item as what happened, in a few words: "Tax ID check for 3 suppliers", not "Task 4182".
 - Put why or what came of it in `detail`: "The registry timed out".
 - Name the action for what it does when Review is too vague: `action: "Decide"`.
-- Keep Needs you and Failed short – three or four items each. More belongs in `agent-recap` or `agent-inbox`.
+- Keep Needs you and Failed short – three or four items each. More belongs in `agent-inbox`.
 
 ## Do and don't
 
@@ -498,7 +499,6 @@ moves to the line that replaced the card.
 
 ## Related
 
-- [Agent Recap](agent-recap.md) – What your agents did while you were away, for a home page – a small chart of the period with a bar per 15 or 30 minutes stacked by done, failed and needs you and a marker on each notable event, then Needs you, Failed and Done as columns acted on in place, items gliding out as they're handled, and Clear done
-- [Digest](digest.md) – A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 - [Agent Inbox](agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
+- [Digest](digest.md) – A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 - [Decision Card](decision-card.md) – One question an agent needs answered before it carries on, docked above the composer – how long it has waited, numbered options with one recommended (focused, never picked), 1–9 to pick, Something else, or Approve and Decline with a reason, a queue to step through, and a receipt with Undo

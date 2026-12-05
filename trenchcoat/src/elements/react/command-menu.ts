@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCommandMenu, defaultCommandGroups, type CommandMenuCommand, type CommandMenuGroup, type CommandMenuRun } from "../command-menu";
+import { defaultCommandGroups, type CommandMenuCommand, type CommandMenuGroup, type CommandMenuRun } from "../command-menu";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawCommandMenu } from "./raw/command-menu";
 
 /** React nodes (or elements) for the logo and icon */
 export type Command = Omit<CommandMenuCommand, "icon" | "logo"> & { icon?: React.ReactNode | Element; logo?: React.ReactNode | Element };
@@ -9,15 +9,6 @@ export type CommandGroup = { id: string; label: string; commands: Command[] };
 /** Sample commands – replace with your own */
 export const defaultGroups: CommandGroup[] = defaultCommandGroups;
 
-const RawCommandMenu = createComponent({
-  tagName: "tc-command-menu",
-  elementClass: TcCommandMenu,
-  react: React,
-  events: {
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<{ query: string }>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<null>>,
-  },
-});
 type RawCommandMenuProps = React.ComponentProps<typeof RawCommandMenu>;
 export type CommandMenuOwnProps = {
   /** The commands, in titled groups; a group with the id "suggestions" gets ⌘1–⌘5. Defaults to the sample `defaultGroups` */

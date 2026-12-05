@@ -1,17 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCollectionCard } from "../collection-card";
 import { h } from "./internal";
+import { RawCollectionCard } from "./raw/collection-card";
 
 export type { CollectionCardLabels, CollectionPreview } from "../collection-card";
 export { defaultCollectionCardLabels } from "../collection-card";
 
-const RawCollectionCard = createComponent({
-  tagName: "tc-collection-card",
-  elementClass: TcCollectionCard,
-  react: React,
-  events: { onTcOpen: "tc-open" as EventName<CustomEvent<{ href: string | null }>> },
-});
 type RawProps = React.ComponentProps<typeof RawCollectionCard>;
 export type CollectionCardProps = Omit<RawProps, "heading"> & {
   /** The collection's name */

@@ -9,7 +9,7 @@
 The approval requests of one agent run as a stack of cards – the one to decide now on top with who asks, the diff or arguments and the steps it holds; approve, reject or ask for changes with a note, and it drops into the decided list while the next rises
 
 - **Element:** `<tc-approval-gates>`
-- **Size:** 28.2 KB gzip · 105.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.2 KB gzip · 106.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -213,6 +213,7 @@ export class ApprovalGatesExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the time of day |
 | `labels` | – | `Partial<ApprovalGatesLabels>` | `{}` | Words the page can rename, merged over defaultApprovalGatesLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -259,7 +260,7 @@ export class ApprovalGatesExample {
 | `onDecide` | `el.onDecide = …;` | `<… onDecide={…} />` | `<tc-approval-gates :onDecide="…">` | `<tc-approval-gates [onDecide]="…">` | `<tc-approval-gates {onDecide}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-approval-gates :labels="…">` | `<tc-approval-gates [labels]="…">` | `<tc-approval-gates {labels}>` |
 
-*Also attributes: `heading`, `run`, `expanded`, `now`, `locale` – see the API table.*
+*Also attributes: `heading`, `run`, `expanded`, `now`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -483,19 +484,20 @@ and focus goes to it. A decision with changes is announced as “Approved with c
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 39.8 KB | 11.2 KB |
+| **This component alone** | 39.6 KB | 11.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/decision-bar` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/decision-bar` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [approval-card](approval-card.md) · Element it renders | 56.7 KB | – |
-| **Added to a page that already has Lit** | **105.9 KB** | **28.3 KB** |
-| With Lit – the first component on a page | 128.1 KB | 35.6 KB |
+| **Added to a page that already has Lit** | **106.1 KB** | **28.4 KB** |
+| With Lit – the first component on a page | 128.3 KB | 35.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -504,12 +506,12 @@ and focus goes to it. A decision with changes is announced as “Approved with c
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.3 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of gates replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.7 ms | gates: first render, 510 nodes; update 0.2 ms |
-| 1,000 items | 14 ms | gates: first render, 4,110 nodes; update 2.1 ms |
+| Typical update | **0.2 ms** | one item of gates replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | gates: first render, 510 nodes; update 0.3 ms |
+| 1,000 items | 13 ms | gates: first render, 4,110 nodes; update 2.1 ms |
 
-1,000 items of gates: 14 ms, 4,110 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of gates: 13 ms, 4,110 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
