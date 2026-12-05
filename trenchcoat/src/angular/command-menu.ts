@@ -33,7 +33,8 @@ export class CommandMenu {
   }
   /**
    * Window shortcut that focuses the field: "mod+k" (⌘K on Apple devices, Ctrl K elsewhere), any other combination
-   * like "ctrl+shift+p", or false for none. The most recently connected menu takes it
+   * like "ctrl+shift+p", or false for none. The most recently connected element on a combination takes it (an AI
+   * search also defaults to ⌘K); one that doesn't hides its key hint
    */
   @Input() set hotkey(v: TcCommandMenu["hotkey"]) {
     this.#el.hotkey = v;

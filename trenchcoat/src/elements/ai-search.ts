@@ -96,7 +96,8 @@ export class TcAiSearch extends TcElement {
   @property({ attribute: "ai-label" }) accessor aiLabel = "AI mode";
   /** The contents switch's label */
   @property({ attribute: "contents-label" }) accessor contentsLabel = "Search within file contents";
-  /** Focuses the field from anywhere ("mod+k" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off */
+  /** Focuses the field from anywhere ("mod+k" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off.
+   *  The newest element on a combination takes it; the others hide their hint */
   @property({ attribute: false }) accessor hotkey: string | false = "mod+k";
 
   @state() private accessor open = false;
@@ -105,10 +106,11 @@ export class TcAiSearch extends TcElement {
   @state() private accessor announce = "";
 
   private uid = `tc-aisr-${++uidCount}`;
+  private hotkeys: HotkeyController;
 
   constructor() {
     super();
-    new HotkeyController(
+    this.hotkeys = new HotkeyController(
       this,
       () => this.isConnected && this.hotkey,
       () => {
@@ -278,7 +280,7 @@ export class TcAiSearch extends TcElement {
     const id = this.uid;
     const ai = this.mode === "ai";
     const hotkey = this.hotkey;
-    const showKeys = !!hotkey && !this.focused && !this.value;
+    const showKeys = !!hotkey && this.hotkeys.owns && !this.focused && !this.value;
     const active = this.listShown && this.activeIndex >= 0 ? `${id}-opt-${this.activeIndex}` : undefined;
     const onInput = (e: Event) => {
       this.setValue((e.target as HTMLInputElement | HTMLTextAreaElement).value);

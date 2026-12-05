@@ -59,7 +59,10 @@ export class AiSearch {
   @Input() set contentsLabel(v: TcAiSearch["contentsLabel"]) {
     this.#el.contentsLabel = v;
   }
-  /** Focuses the field from anywhere ("mod+k" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off */
+  /**
+   * Focuses the field from anywhere ("mod+k" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off.
+   * The newest element on a combination takes it; the others hide their hint
+   */
   @Input() set hotkey(v: TcAiSearch["hotkey"]) {
     this.#el.hotkey = v;
   }

@@ -42,7 +42,7 @@
      "attribute": null,
      "type": "string | false",
      "default": "\"mod+k\"",
-     "description": "Window shortcut that focuses the field: \"mod+k\" (⌘K on Apple devices, Ctrl K elsewhere), any other combination\nlike \"ctrl+shift+p\", or false for none. The most recently connected menu takes it",
+     "description": "Window shortcut that focuses the field: \"mod+k\" (⌘K on Apple devices, Ctrl K elsewhere), any other combination\nlike \"ctrl+shift+p\", or false for none. The most recently connected element on a combination takes it (an AI\nsearch also defaults to ⌘K); one that doesn't hides its key hint",
      "readonly": false
     },
     {
@@ -755,7 +755,7 @@
   "windowed": false
  },
  "size": {
-  "min": 63401,
-  "gzip": 20244
+  "min": 63825,
+  "gzip": 20386
  }
 }
