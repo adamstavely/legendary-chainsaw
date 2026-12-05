@@ -9,7 +9,7 @@
 A page's elements as a tree written like the markup, beside the chosen element's box model and styles; hovering an element fires an event so the page can outline it in a preview.
 
 - **Element:** `<tc-element-inspector>`
-- **Size:** 8.1 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -174,7 +174,7 @@ export class ElementInspectorExample {
 | `details` | – | `InspectorDetails \| null` | `null` | The chosen element's box model and styles, from the page |
 | `maxHeight` | `max-height` | `number` | `420` | Height in px at which the tree and the details scroll |
 | `labels` | – | `Partial<InspectorLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

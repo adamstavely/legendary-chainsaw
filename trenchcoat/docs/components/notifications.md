@@ -9,7 +9,7 @@
 The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 
 - **Element:** `<tc-notifications>`
-- **Size:** 18.4 KB gzip · 62.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.8 KB gzip · 63.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,7 +205,7 @@ export class NotificationsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates and weekdays; unset uses the browser's |
 | `labels` | – | `Partial<NotificationsLabels>` | `{}` | Any of the panel's texts, to change the wording or the language |
 | `announce` | – | `((items: NotificationItem[]) => string) \| undefined` | `undefined` | What's announced when notifications arrive; default “New notification: &lt;actor> &lt;title>” or “3 new notifications” |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

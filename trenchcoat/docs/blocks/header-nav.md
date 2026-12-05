@@ -9,7 +9,7 @@
 The right end of an app header – notifications bell, app picker and the person's avatar, which opens their account card; one popover at a time, the three as one set of round buttons, and it fits a 320 px header (uses `@adamstavely/trenchcoat/react`: `notifications`, `app-picker`, `profile-menu`)
 
 - **Element:** `<tc-header-nav>`
-- **Size:** 15.4 KB gzip · 52.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.8 KB gzip · 53.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,7 +206,7 @@ export class HeaderNavExample {
 | `panel` | `panel` | `HeaderNavPanel \| null` | `null` | The open popover, or null for none |
 | `separator` | `separator` | `boolean` | `true` | The hairline before the avatar (default true; separator="false" hides it) |
 | `inverse` | `inverse` | `boolean` | `false` | On a dark bar: the triggers take the dark theme's colours whatever the page's theme; the popovers keep it. Set `--tc-hn-ring` to the bar's colour |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -31,7 +31,7 @@ export class TiltCard {
   @Input() set perspective(v: TcTiltCard["perspective"] | `${number}`) {
     this.#el.perspective = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTiltCard["look"]) {
     this.#el.look = v;
   }

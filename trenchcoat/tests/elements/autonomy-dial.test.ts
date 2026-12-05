@@ -28,7 +28,7 @@ const pinnedIds = (el: Element) =>
 
 describe("tc-autonomy-dial", () => {
   test("the host is the root, with the look and the level", async () => {
-    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial .actions=${actions}></tc-autonomy-dial>`);
+    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial look="standard" .actions=${actions}></tc-autonomy-dial>`);
     expect(el.dataset.ui).toBe("ad");
     expect(el.dataset.look).toBe("standard");
     expect(el.dataset.level).toBe("1");

@@ -95,7 +95,7 @@ export class TranscriptReview {
   @Input() set maxHeight(v: TcTranscriptReview["maxHeight"] | `${number}`) {
     this.#el.maxHeight = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTranscriptReview["look"]) {
     this.#el.look = v;
   }

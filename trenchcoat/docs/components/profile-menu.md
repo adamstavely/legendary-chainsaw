@@ -9,7 +9,7 @@
 Account card with the signed-in user, menu actions and profile setup progress
 
 - **Element:** `<tc-profile-menu>`
-- **Size:** 8.3 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 30.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class ProfileMenuExample {
 | `avatar` | – | `Element \| undefined` | `undefined` | Replaces the default avatar (cloned) |
 | `items` | – | `ProfileMenuItem[] \| undefined` | `undefined` | The actions; unset shows Settings, Docs, Apps and Logout |
 | `setup` | – | `ProfileSetup \| undefined` | `undefined` | Profile setup progress under the actions – leave unset to hide |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -390,12 +390,13 @@ export class TcGapExposure extends TcElement {
 .ui-gexp__money { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-gexp__chev { width: 16px; height: 16px; color: var(--tc-icon-muted); }
 .ui-gexp__empty { padding: var(--tc-space-6) var(--tc-space-4) !important; color: var(--tc-text-muted); text-align: center; }
+/* The host is the container, so the narrower columns are set on the rows inside it */
 @container (max-width: 640px) {
-  [data-ui="gexp"] { --tc-gexp-cols: 84px minmax(0, 1fr) 80px 28px 16px; }
+  .ui-gexp__row { --tc-gexp-cols: 84px minmax(0, 1fr) 80px 28px 16px; }
   .ui-gexp__c-money { display: none; }
 }
 @container (max-width: 460px) {
-  [data-ui="gexp"] { --tc-gexp-cols: minmax(0, 1fr) auto; }
+  .ui-gexp__row { --tc-gexp-cols: minmax(0, 1fr) auto; }
   .ui-gexp__row { gap: var(--tc-space-1) var(--tc-space-2); }
   .ui-gexp__c-sev { grid-column: 1; }
   .ui-gexp__what { grid-column: 1 / -1; }

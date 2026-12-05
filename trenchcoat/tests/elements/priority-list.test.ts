@@ -88,6 +88,33 @@ describe("tc-priority-list", () => {
     expect(row(el, "neuro").querySelector<HTMLElement>(".ui-prl__badge")!.dataset.priority).toBe("1");
   });
 
+  test("momentum line: a missing value is a gap, not 0 and not a lost line; a flat trend runs through the middle", async () => {
+    const items: PriorityItem[] = [
+      { id: "gap-null", name: "Null in the middle", priority: 1, health: "watch", trend: [3, null, 4, 7], change: 0.1 },
+      { id: "gap-undef", name: "Undefined in the middle", priority: 1, health: "watch", trend: [3, undefined as unknown as number, 4, 7], change: 0.1 },
+      { id: "flat", name: "Flat", priority: 2, health: "watch", trend: [5, 5, 5], change: 0 },
+      { id: "one-known", name: "One known value", priority: 2, health: "watch", trend: [null, 4, null], change: 0 },
+    ];
+    const el = await fixture<TcPriorityList>(html`<tc-priority-list .items=${items}></tc-priority-list>`);
+    // The shared <tc-sparkline> draws the line: one path per run between gaps, a lone value as a dot
+    const paths = (id: string) => [...row(el, id).querySelectorAll(".ui-prl__spark .ui-spk__line")].map((p) => p.getAttribute("d")!);
+    for (const id of ["gap-null", "gap-undef"]) {
+      // The line breaks at the gap: the first value stands alone, the rest is one line, and nothing is NaN
+      const lines = paths(id);
+      expect(lines).toHaveLength(2);
+      expect(lines.join(" ")).not.toContain("NaN");
+      expect(lines[0]).toMatch(/l 0\.01 0$/);
+      expect(lines[1].split(" L ")).toHaveLength(2);
+    }
+    // Flat: one level, halfway up
+    const ys = paths("flat")[0].replace(/^M /, "").split(" L ").map((p) => p.split(" ")[1]);
+    expect(new Set(ys).size).toBe(1);
+    expect(Number(ys[0])).toBeCloseTo(50, 0);
+    // Fewer than two known values: no line, the line's room kept
+    expect(row(el, "one-known").querySelector("tc-sparkline.ui-prl__spark")).toBeNull();
+    expect(row(el, "one-known").querySelector(".ui-prl__spark[data-none]")).toBeTruthy();
+  });
+
   test("filters count each health; pressing one filters, pressing it again shows all; tc-filter-change fires", async () => {
     const el = await make();
     const seen: PriorityFilter[] = [];

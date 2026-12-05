@@ -91,7 +91,7 @@ export class AiDisclosure {
   @Input() set labels(v: TcAiDisclosure["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAiDisclosure["look"]) {
     this.#el.look = v;
   }

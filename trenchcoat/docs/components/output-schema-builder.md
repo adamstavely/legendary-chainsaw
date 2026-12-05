@@ -9,7 +9,7 @@
 Build a structured-output schema as a tree beside a rendered preview of the answer – types visible, problems flagged on their rows – with raw JSON and the JSON Schema as tabs
 
 - **Element:** `<tc-output-schema-builder>`
-- **Size:** 43.7 KB gzip · 178.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 44.1 KB gzip · 180.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class OutputSchemaBuilderExample {
 | `schema` | – | `OutputJsonSchema` | – | The JSON Schema the fields generate |
 | `sample` | – | `Record<string, unknown>` | – | A sample object of the schema's shape |
 | `issues` | – | `OutputSchemaIssue[]` | – | Every problem with the fields, errors and warnings |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

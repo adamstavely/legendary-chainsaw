@@ -128,6 +128,7 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
   @property({ attribute: false }) accessor categories: string[] | undefined = undefined;
 
   protected override readonly kind = "Calendar heatmap";
+  protected override sums = true;
   protected override readonly icon = calendarIcon;
   protected override defaultDuration = 700;
   protected override modelKeys = ["date", "value", "weekStart", "gap", "canvasThreshold", "category", "colorBy", "categories"];

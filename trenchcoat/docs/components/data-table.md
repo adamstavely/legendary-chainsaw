@@ -9,7 +9,7 @@
 Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 - **Element:** `<tc-data-table>`
-- **Size:** 16.8 KB gzip · 64.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 65.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class DataTableExample {
 | `readonly` | `readonly` | `boolean` | `false` | Read only: no editing, adding or deleting; cell selection and copy still work, and the row checkboxes hide unless `selectable` is set |
 | `selectable` | `selectable` | `boolean \| undefined` | `undefined` | Whether rows have selection checkboxes; unset, they show unless the table is `readonly` |
 | `renderCell` | – | `((row: DataRow, column: DataColumn) => Node \| string \| undefined) \| undefined` | `undefined` | Draw a cell yourself: return a Node or a string, or undefined for the default |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -399,6 +399,8 @@ export class TcRadarChart extends TcElement {
 .ui-rdr__table th, .ui-rdr__table td { padding: var(--tc-space-1-5) var(--tc-space-2); border-bottom: 1px solid var(--tc-border-subtle); text-align: right; white-space: nowrap; }
 .ui-rdr__table th { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
 .ui-rdr__table th[scope="row"], .ui-rdr__table thead th:first-child { text-align: left; color: var(--tc-text-secondary); }
+/* The column headings in bold, like the total at the foot */
+.ui-rdr__table thead th, .ui-rdr__table thead th:first-child { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary);  border-bottom: 2px solid var(--tc-border-strong); }
 .ui-rdr__table td { color: var(--tc-text-primary); }
 .ui-rdr__table td[data-none] { color: var(--tc-text-muted); }
 .ui-rdr__empty { padding: var(--tc-space-6) var(--tc-space-4); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); text-align: center; }

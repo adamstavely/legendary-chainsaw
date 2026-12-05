@@ -48,7 +48,7 @@ async function edit(el: TcConversationBranches, depth: number, text: string) {
 
 describe("tc-conversation-branches", () => {
   test("the host is the root: a named region, both looks", async () => {
-    const el = await fixture<TcConversationBranches>(html`<tc-conversation-branches label="Release note chat" .messages=${MESSAGES}></tc-conversation-branches>`);
+    const el = await fixture<TcConversationBranches>(html`<tc-conversation-branches look="standard" label="Release note chat" .messages=${MESSAGES}></tc-conversation-branches>`);
     expect(el.dataset.ui).toBe("cvb");
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("region");

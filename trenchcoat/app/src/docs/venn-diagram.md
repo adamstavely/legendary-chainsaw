@@ -29,7 +29,7 @@ chart scrolls into view and glide when the data changes.
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Circle** `.ui-vnn__circle` – a set, a translucent fill of its ink; `.ui-vnn__edge` its outline
 3. **Region** `.ui-vnn__region` – one area of the diagram, lit in the accent when it's the active one
 4. **Chip** `.ui-vnn__chip` – the region's own count, on the card's colour
@@ -57,10 +57,15 @@ row; `bare` drops both. Circles take `--tc-plot-ink-1` to `-3` at `--tc-vnn-fill
 ## Screen readers
 
 - The plot is a group named by the heading, described in words: everyone counted, then every region and its count.
-- A table of every region is always there for screen readers; the Table button shows it to everyone. With more than
+- A table of every region is always there for screen readers; View table in the ⋮ menu shows it to everyone. With more than
   three sets the rows not drawn follow, and are read from the keyboard too.
 - Moving with the arrows announces the region ("Genomics and Imaging only: 10 (8%), 4 of 7").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

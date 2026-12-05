@@ -9,7 +9,7 @@
 What the model can see, as chips – files, @-mentions and sources, each with its token weight; pin or remove them and watch the total against the window
 
 - **Element:** `<tc-context-tray>`
-- **Size:** 11.3 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 38.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,7 +176,7 @@ export class ContextTrayExample {
 | `undoTimeout` | `undo-timeout` | `number` | `6000` | How long Undo stays after a removal, in ms (0: no undo) |
 | `emptyText` | `empty-text` | `string` | `"Nothing in context yet – type @ to add files, people or sources"` | What the tray says with no items |
 | `used` | – | `` | – | Tokens in the window: the reserved part plus every item |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -35,7 +35,7 @@ export class IsbnDetails {
   @Input() set errorText(v: TcIsbnDetails["errorText"]) {
     this.#el.errorText = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcIsbnDetails["look"]) {
     this.#el.look = v;
   }

@@ -9,7 +9,7 @@
 A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state
 
 - **Element:** `<tc-stepper-form>`, `<tc-stepper-field>`, `<tc-stepper-input>`, `<tc-stepper-tags>`, `<tc-stepper-choices>`, `<tc-stepper-review>`, `<tc-stepper-success>`
-- **Size:** 19.8 KB gzip · 88.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.2 KB gzip · 89.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,7 +217,7 @@ export class StepperFormExample {
 | `submittingLabel` | `submitting-label` | `string` | `"Creating…"` | Label while onComplete runs |
 | `success` | – | `((values: Values, reset: () => void) => unknown) \| null \| undefined` | `undefined` | What shows once onComplete is done: a render function, unset for a short "All set", or null to leave the pane empty for the app |
 | `panes` | – | `StepperPane[]` | – | The panes shown: the current one, and one sliding out |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -262,7 +262,7 @@ the messages.*
 | `label` | `label` | `string` | `""` | The field's label, tied to its control |
 | `hint` | `hint` | `string \| Element \| undefined` | `undefined` | A hint under the control: text, or an element (cloned) |
 | `optional` | `optional` | `boolean` | `false` | Shows “Optional” after the label |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Design tokens it reads (126)
 
@@ -281,7 +281,7 @@ the messages.*
 | `describedby` | `describedby` | `string` | `""` | More ids that describe the input, after the field's message or hint |
 | `controlId` | `control-id` | `string` | `""` | The input's id when it isn't in a field |
 | `controlInvalid` | `control-invalid` | `boolean` | `false` | Marks the input invalid on its own (the field's verdict wins) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Design tokens it reads (126)
 
@@ -304,7 +304,7 @@ Form-associated: the entries are submitted comma-separated under `name`.*
 | `disabled` | `disabled` | `boolean` | `false` | Turns off typing and removing entries |
 | `required` | `required` | `boolean` | `false` | Marks the field as required for assistive tech – checking it is up to the step's validate |
 | `autocomplete` | `autocomplete` | `string` | `"off"` | The input's autocomplete – "off" by default, since the entries are usually other people's addresses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -332,7 +332,7 @@ chosen value is submitted under `name`.*
 | `name` | `name` | `string` | `""` | Name for form submission |
 | `disabled` | `disabled` | `boolean` | `false` | Turns off choosing |
 | `required` | `required` | `boolean` | `false` | Marks the group as required for assistive tech – checking it is up to the step's validate |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -354,7 +354,7 @@ chosen value is submitted under `name`.*
 | --- | --- | --- | --- | --- |
 | `rows` | – | `StepperReviewRow[]` | `[]` | The rows: a label, the value entered and the step that sets it |
 | `editable` | `editable` | `boolean` | `false` | Shows the Edit links |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -376,7 +376,7 @@ chosen value is submitted under `name`.*
 | --- | --- | --- | --- | --- |
 | `heading` | `heading` | `string` | `""` | The success heading, e.g. “All set” |
 | `description` | `description` | `string \| Element \| undefined` | `undefined` | Text, or an element (cloned) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Design tokens it reads (126)
 

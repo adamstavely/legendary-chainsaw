@@ -71,6 +71,7 @@ export class TcRoseChart<T = Row> extends TcChartElement<Wedge, T> {
   @property({ attribute: false }) accessor roseLabels: Partial<RoseLabels> = {};
 
   protected override readonly kind = "Rose chart";
+  protected override sums = true;
   protected override readonly icon = roseIcon;
   protected override defaultDuration = 900;
   protected override stagger = 45;

@@ -9,7 +9,7 @@
 What an LLM judge asks about each answer – criteria as questions answered pass or fail, on a scale with words at its ends, or with a label, weights shown as each one's share of the score, worked examples, problems in words beside the field, reorder from the keyboard, the assembled judge prompt to copy, and Try on sample
 
 - **Element:** `<tc-eval-criteria-editor>`
-- **Size:** 11.7 KB gzip · 39.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 41.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,7 +177,7 @@ export class EvalCriteriaEditorExample {
 | `open` | – | `string[] \| undefined` | `undefined` | Ids of the criteria shown open; unset, the first is open |
 | `hideTry` | `hide-try` | `boolean` | `false` | Hides "Try on sample" |
 | `trying` | `trying` | `boolean` | `false` | Shows Try as busy while the page runs the judge |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

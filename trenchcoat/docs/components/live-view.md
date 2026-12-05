@@ -9,7 +9,7 @@
 Watch the agent's screen as it works – its clicks and typing drawn on top, a caption for each step, and Pause or Take over at any moment
 
 - **Element:** `<tc-live-view>`
-- **Size:** 11.9 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,7 +201,7 @@ export class LiveViewExample {
 | `paused` | `paused` | `boolean` | `false` | The agent is paused – the screen dims and says so |
 | `control` | `control` | `LiveViewControl` | `"agent"` | Who drives the screen; "user" after Take over |
 | `ended` | `ended` | `boolean` | `false` | The run is over: Finished, no pointer, no Pause or Take over |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 A card that introduces a whole collection and links into it – up to three previews, the title with its counts, a bold line, a description, the names inside as many as fit in two lines, and Browse →; the whole card is one target and its words stay selectable
 
 - **Element:** `<tc-collection-card>`
-- **Size:** 6.6 KB gzip · 18.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.9 KB gzip · 19.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class CollectionCardExample {
 | `actionLabel` | `action-label` | `string` | `""` | The link's words; by default "Browse" and the heading |
 | `labels` | – | `Partial<CollectionCardLabels>` | `{}` | Words the page can change: counts, "and N more", the link |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

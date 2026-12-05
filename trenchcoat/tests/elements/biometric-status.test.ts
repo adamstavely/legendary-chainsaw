@@ -182,8 +182,8 @@ describe("tc-biometric-status", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-biometric-status description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
-        <tc-biometric-status look="clean" .modalities=${MODS}></tc-biometric-status>
+        <tc-biometric-status look="standard" description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
+        <tc-biometric-status look="clean" description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -106,7 +106,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -706,7 +706,7 @@
   "windowed": false
  },
  "size": {
-  "min": 58009,
-  "gzip": 14240
+  "min": 59571,
+  "gzip": 14716
  }
 }

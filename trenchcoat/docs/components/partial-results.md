@@ -9,7 +9,7 @@
 A bulk run that partly finished – "34 of 40 finished · 6 didn't" over a bar split into finished, failed and skipped, the unfinished grouped by reason with Retry, Retry failed, Continue with what finished and Download the list, or a one-line notice
 
 - **Element:** `<tc-partial-results>`
-- **Size:** 8.8 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -168,7 +168,7 @@ export class PartialResultsExample {
 | `hideDownload` | `hide-download` | `boolean` | `false` | Hide Download the list |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `labels` | – | `Partial<PartialResultsLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

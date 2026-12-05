@@ -48,7 +48,7 @@ const mount = () => fixture<TcChatHistory>(html`<tc-chat-history .conversations=
 
 describe("tc-chat-history", () => {
   test("the host is the root; Standard puts the card in the tray, Clean is one card; the list is a named tree", async () => {
-    const el = await mount();
+    const el = await fixture<TcChatHistory>(html`<tc-chat-history look="standard" .conversations=${CHATS} .folders=${FOLDERS} .now=${NOW} value="t1"></tc-chat-history>`);
     expect(el.dataset.ui).toBe("chh");
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(".ui-chh__card .ui-chh__rows")).toBeTruthy();

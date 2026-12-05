@@ -9,7 +9,7 @@
 Content that glides open and shut to its real height, with nothing to measure, and can't be reached while shut
 
 - **Element:** `<tc-collapse>`
-- **Size:** 3.9 KB gzip · 9.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.3 KB gzip · 11.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 What moved since last time – one metric per row with a colored trend
 
 - **Element:** `<tc-change-summary>`
-- **Size:** 6.1 KB gzip · 19.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 21.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class ChangeSummaryExample {
 | `period` | `period` | `string` | `""` | Small text on the right of the heading, e.g. "This week" |
 | `icon` | – | `Element \| undefined` | `undefined` | An icon element in front of the heading (cloned); unset shows the default |
 | `changes` | – | `MetricChange[]` | `[]` | The metrics, one row each, in the order given |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Design tokens it reads (43)

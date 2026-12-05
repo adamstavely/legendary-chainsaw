@@ -11,12 +11,15 @@
  * A chart supplies the model (its marks and events from the data, at the measured size) and the drawing (SVG from the
  * marks' current values); see TcBarChart for the pattern.
  */
-import { html, nothing, svg, type PropertyValues, type SVGTemplateResult, type TemplateResult } from "lit";
+import { html, nothing, render, svg, type PropertyValues, type SVGTemplateResult, type TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { TcElement } from "../base";
 import { cardHead } from "../card-head";
 import { adoptStyles } from "../styles";
+import { exportFileName, saveText, toCsv, type CsvCell } from "../csv";
+import { chartSvg } from "./svg-export";
+import { PopoverController } from "../popover";
 import { reducedMotion } from "../../../internal/reduced-motion";
 import { MotionController } from "./motion-controller";
 import type { EasingName, Mark } from "./motion";
@@ -25,16 +28,21 @@ import { dataSignature } from "./parse";
 import type { ChartEvent, Highlight, Row, TooltipData } from "./types";
 
 export type ChartView = "chart" | "table";
+/** Whether the overall total shows: "auto" where the chart's values add up, "on" always, "off" never */
+export type ChartTotal = "auto" | "on" | "off";
 /** How the active mark was reached; "linked" is another chart's echo (linkActive), "synced" a chart in the same `sync` group */
 export type ActiveVia = "pointer" | "keyboard" | "touch" | "linked" | "synced";
 
 /** Details of the events */
 export type ChartViewChange = { view: ChartView };
+/** A Download button was pressed: the table as CSV, or the drawing as SVG – the file's text and name */
+export type ChartExport = { format: "csv" | "svg"; content: string; filename: string };
 export type ChartMarkHover<T = Row> = { event: ChartEvent<T> | null };
 export type ChartMarkClick<T = Row> = { event: ChartEvent<T> };
 
 /** The words a chart shows or says – rename them through `labels` */
 export type ChartLabels = {
+  /** @deprecated No longer shown: the ⋮ menu says `viewTable` and `viewChart` */
   table: string;
   empty: string;
   value: string;
@@ -45,6 +53,18 @@ export type ChartLabels = {
   /** "{label}: {value}, {n} of {count}" – read when the keyboard moves */
   position: string;
   more: string;
+  /** "Total", the overall total's name above the plot and on the table's last row */
+  total: string;
+  /** "Download as CSV", in the chart's menu – the table's numbers */
+  download: string;
+  /** "Download as SVG", in the chart's menu – the drawing as a file for slides and documents */
+  downloadSvg: string;
+  /** "Chart options", the name of the ⋮ button and its menu */
+  options: string;
+  /** "View table", in the menu while the chart shows */
+  viewTable: string;
+  /** "View as chart", in the menu while the table shows */
+  viewChart: string;
 };
 export const defaultChartLabels: ChartLabels = {
   table: "Table",
@@ -54,6 +74,12 @@ export const defaultChartLabels: ChartLabels = {
   chart: "Chart",
   position: "{label}: {value}, {n} of {count}",
   more: "and {count} more",
+  total: "Total",
+  download: "Download as CSV",
+  downloadSvg: "Download as SVG",
+  options: "Chart options",
+  viewTable: "View table",
+  viewChart: "View as chart",
 };
 
 /** What a chart works out from its data at the measured size */
@@ -109,12 +135,16 @@ const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{
  * @fires tc-view-change - The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was
  * @fires tc-mark-hover - The pointer or keyboard moved to a mark, or off them ({ event }: ChartMarkHover)
  * @fires tc-mark-click - A mark was clicked, or picked with Enter or Space ({ event }: ChartMarkClick)
+ * @fires tc-export - Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads
  */
 export abstract class TcChartElement<M, T = Row> extends TcElement {
   /** The heading, and the chart's name */
   @property() accessor heading = "";
   /** One line under the heading */
   @property() accessor description: string | undefined = undefined;
+  /** Your own words for what the chart shows – the point it makes ("Genomics processed nearly twice as many samples as
+   *  Imaging"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it */
+  @property({ attribute: "alt-text" }) accessor altText = "";
   /** The rows to draw */
   @property({ attribute: false }) accessor data: readonly T[] = [];
   /** What to emphasise: an index, a label, a list of them, "max", "min", "first", "last", "none", or a test */
@@ -145,6 +175,8 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
   @property({ attribute: false }) accessor labels: Partial<ChartLabels> = {};
   /** A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) */
   @property() accessor sync: string | undefined = undefined;
+  /** The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never */
+  @property({ attribute: "overall-total" }) accessor overallTotal: ChartTotal = "auto";
 
   /** @internal The measured plot width; null until measured */
   @state() accessor measured: number | null = null;
@@ -183,6 +215,12 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
   protected stagger = 0;
   /** The format used when `format` isn't set */
   protected defaultFormat: FormatName | undefined = undefined;
+  /** Whether the values are amounts that add up to a meaningful total – what `overallTotal="auto"` follows */
+  protected sums = false;
+  /** Whether this chart's values add up now – `sums`, unless the chart's options change it */
+  protected addsUp() {
+    return this.sums;
+  }
   /** Properties of the subclass that change the model, besides the shared ones */
   protected modelKeys: readonly string[] = [];
 
@@ -456,6 +494,79 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
     if (this.via === "touch" && !this.contains(e.target as Node)) this.setActive(null);
   };
 
+  /** @internal The ⋮ menu is open */
+  @state() accessor menuOpen = false;
+  private readonly menuPop = new PopoverController(this, {
+    popover: () => this.querySelector<HTMLElement>(".tc-chart__menu"),
+    anchor: () => this.querySelector<HTMLElement>(".tc-chart__more"),
+    side: "bottom",
+    align: "end",
+    gap: 4,
+    returnFocus: () => this.querySelector<HTMLElement>(".tc-chart__more"),
+    initialFocus: () => {
+      const items = this.menuItems();
+      return (this.menuFrom === "last" ? items.at(-1) : items[0]) ?? null;
+    },
+    onClose: () => {
+      this.menuOpen = false;
+    },
+  });
+  private menuFrom: "first" | "last" = "first";
+  private menuItems() {
+    return [...this.querySelectorAll<HTMLElement>(".tc-chart__menu [role='menuitem']")].filter((b) => b.getAttribute("aria-disabled") !== "true");
+  }
+  private openMenu(at: "first" | "last" = "first") {
+    this.menuFrom = at;
+    this.menuOpen = true;
+    this.menuPop.show({ focus: true });
+  }
+  private closeMenu(refocus: boolean) {
+    this.menuOpen = false;
+    if (this.menuPop.open) this.menuPop.close("api");
+    if (refocus) void this.updateComplete.then(() => this.querySelector<HTMLElement>(".tc-chart__more")?.focus());
+  }
+  private onMoreKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      this.openMenu(e.key === "ArrowUp" ? "last" : "first");
+    }
+  };
+  private onMenuKey = (e: KeyboardEvent) => {
+    const items = this.menuItems();
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.focus();
+    } else if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      items[e.key === "Home" ? 0 : items.length - 1]?.focus();
+    } else if (e.key === "Escape" || e.key === "Tab") {
+      if (e.key === "Escape") e.preventDefault();
+      e.stopPropagation();
+      this.closeMenu(e.key === "Escape");
+    }
+  };
+  /** A menu item: closes the menu, focus back on ⋮, then does it */
+  private pick(run: () => void) {
+    this.closeMenu(true);
+    run();
+  }
+  private renderMenu(table: boolean) {
+    const w = this.words;
+    const item = (cls: string, text: string, run: () => void, attrs: { format?: string; disabled?: boolean } = {}) =>
+      html`<button type="button" role="menuitem" tabindex="-1" class="tc-chart__menu-item ${cls}" data-format=${ifDefined(attrs.format)} aria-disabled=${ifDefined(attrs.disabled ? "true" : undefined)} @click=${() => !attrs.disabled && this.pick(run)}>${text}</button>`;
+    return html`<button type="button" class="tc-chart__more" aria-label=${w.options} title=${w.options} aria-haspopup="menu" aria-expanded=${this.menuOpen ? "true" : "false"} aria-controls=${`${this.uid}-menu`}
+        @click=${() => (this.menuOpen ? this.closeMenu(true) : this.openMenu())} @keydown=${this.onMoreKey}
+        ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.75"></circle><circle cx="12" cy="12" r="1.75"></circle><circle cx="12" cy="19" r="1.75"></circle></svg></button
+      >${this.menuOpen
+        ? html`<div class="tc-pop tc-chart__menu" id=${`${this.uid}-menu`} role="menu" aria-label=${w.options} @keydown=${this.onMenuKey}>
+            ${item("tc-chart__toggle", table ? w.viewChart : w.viewTable, () => this.setView(table ? "chart" : "table"))}
+            ${item("tc-chart__download", w.download, () => this.download("csv"), { format: "csv" })}
+            ${item("tc-chart__download", w.downloadSvg, () => this.download("svg"), { format: "svg", disabled: this.measured === null })}
+          </div>`
+        : nothing}`;
+  }
+
   private setView(view: ChartView) {
     if (view === this.view) return;
     if (!this.emit<ChartViewChange>("tc-view-change", { view }, { cancelable: true })) return;
@@ -483,10 +594,80 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
     </div>`;
   }
 
+  /** The overall total of the data: by default the sum of the marks' values. Charts whose marks overlap (parents and their children, nodes and their flows) count each amount once */
+  protected totalValue(): number | null {
+    let sum = 0;
+    let any = false;
+    for (const e of this.model.events) {
+      if (typeof e.value === "number" && Number.isFinite(e.value)) {
+        sum += e.value;
+        any = true;
+      }
+    }
+    return any ? sum : null;
+  }
+
+  /** The total as shown, or null when it isn't: `overallTotal` off, or "auto" on a chart whose values don't add up */
+  protected get shownTotal(): string | null {
+    if (this.overallTotal === "off" || !this.model.events.length) return null;
+    if (this.overallTotal === "auto" && (!this.addsUp() || this.format === "percent" || this.unit.trim() === "%")) return null;
+    const t = this.totalValue();
+    return t === null ? null : this.frame.fv(t);
+  }
+
+  /** The table's numbers as rows for CSV: its columns, every row (not only the ones the table shows), the total last, values raw */
+  protected csvRows(): CsvCell[][] {
+    const ev = this.model.events;
+    const series = ev.some((e) => e.series);
+    const rows: CsvCell[][] = [[this.tableHeader(), ...(series ? [this.seriesHeader()] : []), this.words.value]];
+    for (const e of ev) rows.push([e.label, ...(series ? [e.series ?? ""] : []), e.value]);
+    if (this.shownTotal !== null) rows.push([this.words.total, ...(series ? [""] : []), this.totalValue()]);
+    return rows;
+  }
+
+  /** The table's numbers as CSV text – what Download CSV saves */
+  toCsv() {
+    return toCsv(this.csvRows());
+  }
+
+  /** The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn */
+  toSvg() {
+    let plot = this.querySelector<HTMLElement>(".tc-chart__plot");
+    let scratch: HTMLElement | null = null;
+    // The table is showing: draw the chart off screen, where the page's styles still reach it, and copy that
+    if (!plot?.querySelector("svg.tc-chart__svg")) {
+      const card = this.querySelector<HTMLElement>(".tc-chart__card");
+      const f = this.frame;
+      if (!card || this.measured === null || !this.model.events.length) return "";
+      scratch = this.ownerDocument.createElement("div");
+      scratch.className = "tc-chart__plot";
+      scratch.setAttribute("aria-hidden", "true");
+      scratch.style.cssText = `position: absolute; left: -100000px; top: 0; width: ${Math.max(1, f.width)}px`;
+      card.append(scratch);
+      render(html`<svg class="tc-chart__svg" viewBox=${`0 0 ${Math.max(1, f.width)} ${Math.max(1, f.height)}`} height=${f.height}>${this.draw(f)}</svg>`, scratch);
+      plot = scratch;
+    }
+    try {
+      const total = this.shownTotal;
+      return chartSvg({ host: this, plot, heading: this.heading, desc: this.altText.trim(), total: total === null ? null : { label: this.words.total, value: total } });
+    } finally {
+      scratch?.remove();
+    }
+  }
+
+  private download(format: "csv" | "svg") {
+    const content = format === "csv" ? this.toCsv() : this.toSvg();
+    if (!content) return;
+    const filename = exportFileName(this.heading || this.kind, format);
+    if (!this.emit<ChartExport>("tc-export", { format, content, filename }, { cancelable: true })) return;
+    saveText(this.ownerDocument, content, filename, format === "csv" ? "text/csv" : "image/svg+xml");
+  }
+
   private renderTable(visible: boolean) {
     const ev = this.model.events;
     const w = this.words;
     const series = ev.some((e) => e.series);
+    const total = this.shownTotal;
     return html`<div class=${visible ? "tc-chart__scroll" : "tc-sr-only"}>
       <table class="tc-chart__table">
         <caption class="tc-sr-only">${this.heading || this.kind}</caption>
@@ -503,6 +684,9 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
           )}
           ${ev.length > MAX_TABLE_ROWS ? html`<tr><td colspan="3">${fill(w.more, { count: ev.length - MAX_TABLE_ROWS })}</td></tr>` : nothing}
         </tbody>
+        ${total !== null
+          ? html`<tfoot><tr class="tc-chart__total-row"><th scope="row">${w.total}</th>${visible && series ? html`<td data-text></td>` : nothing}<td>${total}</td></tr></tfoot>`
+          : nothing}
       </table>
     </div>`;
   }
@@ -538,7 +722,7 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
           subtitle: this.description,
           id: `${id}-title`,
           aside: has
-            ? html`${legend}<button type="button" class="tc-btn-sm tc-chart__toggle" aria-pressed=${table ? "true" : "false"} @click=${() => this.setView(table ? "chart" : "table")}>${w.table}</button>`
+            ? html`${legend}${this.renderMenu(table)}`
             : legend,
         });
     const plot = html`<div
@@ -566,11 +750,17 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
         ${has && this.measured !== null ? this.overlay(f) : nothing}
         ${this.renderTip(f)}
       </div>
-      <span class="tc-sr-only" id=${`${id}-read`}>${has ? this.model.summary : w.empty}</span>
+      <span class="tc-sr-only" id=${`${id}-read`}>${this.altText.trim() ? `${this.altText.trim()} ` : ""}${has ? this.model.summary : w.empty}</span>
       <span class="tc-sr-only" role="status">${live}</span>
       ${has ? this.renderTable(false) : nothing}`;
     return html`${head}
-      <div class="tc-chart__card">${table ? this.renderTable(true) : html`<div class="tc-chart__body">${plot}</div>`}</div>`;
+      <div class="tc-chart__card">${table ? this.renderTable(true) : html`<div class="tc-chart__body">${this.renderTotal()}${plot}</div>`}</div>`;
+  }
+
+  /** The overall total above the plot – hidden from screen readers, which read it on the table's last row */
+  private renderTotal() {
+    const total = this.shownTotal;
+    return total === null ? nothing : html`<p class="tc-chart__total" aria-hidden="true"><span class="tc-chart__total-label">${this.words.total}</span> <span class="tc-chart__total-value">${total}</span></p>`;
   }
 }
 
@@ -635,7 +825,22 @@ const chartCss = /* css */ `
 [data-chart] p { margin: 0; }
 :where([data-look="standard"], [data-look="standard"] *).tc-chart__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-chart][bare] .tc-chart__card { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
-.tc-chart__toggle[aria-pressed="true"] { background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); box-shadow: none; }
+/* The ⋮ button and its menu: View table / View as chart, Download as CSV, Download as SVG */
+/* ⋮ is pinned to the header's top-right corner, level with the title, whatever the legend does: the header keeps
+   room for it on the right, so the title and a legend that wraps onto its own line never run under it.
+   --tc-chart-more-top / -right are the header's own top and right padding in each look */
+[data-chart] { --tc-chart-more-top: var(--tc-space-2); --tc-chart-more-right: var(--tc-space-2-5); }
+:where([data-look="clean"], [data-look="clean"] *)[data-chart] { --tc-chart-more-top: var(--tc-space-4); --tc-chart-more-right: var(--tc-space-4); }
+[data-chart] > .tc-head:has(.tc-chart__more) { position: relative; padding-right: calc(var(--tc-chart-more-right) + var(--tc-control-h-sm) + var(--tc-space-2)); }
+[data-chart] .tc-chart__more { position: absolute; top: calc(var(--tc-chart-more-top) + (var(--tc-title-line-height) - var(--tc-control-h-sm)) / 2); right: var(--tc-chart-more-right); }
+.tc-chart__more { flex: none; display: inline-grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin: 0; padding: 0; border: 0; border-radius: var(--tc-control-radius-sm); background: none; color: var(--tc-text-secondary); cursor: pointer; }
+.tc-chart__more:hover, .tc-chart__more[aria-expanded="true"] { background: var(--tc-menu-item-hover); color: var(--tc-text-primary); }
+.tc-chart__more:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+.tc-chart__more svg { width: var(--tc-head-glyph); height: var(--tc-head-glyph); }
+.tc-chart__menu { display: grid; gap: var(--tc-space-0-5); min-width: 11rem; }
+.tc-chart__menu-item { display: flex; align-items: center; width: 100%; min-height: var(--tc-menu-item-h); margin: 0; padding: 0 var(--tc-menu-item-px); border: 0; border-radius: var(--tc-menu-item-radius); background: none; color: var(--tc-text-primary); font: inherit; font-size: var(--tc-menu-item-font-size); text-align: left; white-space: nowrap; cursor: pointer; outline: none; }
+.tc-chart__menu-item:hover, .tc-chart__menu-item:focus-visible { background: var(--tc-menu-item-hover); }
+.tc-chart__menu-item[aria-disabled="true"] { color: var(--tc-text-disabled); cursor: default; background: none; }
 .tc-chart__body { padding: var(--tc-space-4); }
 :where([data-look="clean"], [data-look="clean"] *).tc-chart__body { padding-top: var(--tc-space-2); }
 [data-chart][bare] .tc-chart__body { padding: 0; }
@@ -688,8 +893,14 @@ const chartCss = /* css */ `
 .tc-chart__table th, .tc-chart__table td { padding: var(--tc-space-1-5) var(--tc-space-2); border-bottom: 1px solid var(--tc-border-subtle); text-align: right; white-space: nowrap; }
 .tc-chart__table th { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
 .tc-chart__table th[scope="row"], .tc-chart__table thead th:first-child, .tc-chart__table td[data-text] { text-align: left; color: var(--tc-text-secondary); }
+/* The column headings in bold, like the total at the foot */
+.tc-chart__table thead th, .tc-chart__table thead th:first-child { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary);  border-bottom: 2px solid var(--tc-border-strong); }
 .tc-chart__table td { color: var(--tc-text-primary); }
 .tc-chart__table td[data-none] { color: var(--tc-text-muted); }
+.tc-chart__table tfoot th, .tc-chart__table tfoot th[scope="row"], .tc-chart__table tfoot td { border-top: 2px solid var(--tc-border-strong); border-bottom: 0; font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); }
+/* ----- The overall total, above the plot ----- */
+.tc-chart__total { display: flex; align-items: baseline; gap: var(--tc-space-2); margin: 0 0 var(--tc-space-3); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); }
+.tc-chart__total-value { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .tc-chart__empty { padding: var(--tc-space-6) var(--tc-space-4); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); text-align: center; }
 @media (forced-colors: active) {
   .tc-chart__grid { stroke: GrayText; }

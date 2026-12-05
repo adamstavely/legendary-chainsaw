@@ -71,7 +71,7 @@ export class TreeSelect {
   @Input() set invalid(v: TcTreeSelect["invalid"] | "" | "true" | "false") {
     this.#el.invalid = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTreeSelect["look"]) {
     this.#el.look = v;
   }

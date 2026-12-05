@@ -9,7 +9,7 @@
 Avatars for people and accounts with a gradient ring for something new – open one for a "what changed" brief: a bento grid of metric, status, note, list, image and link tiles
 
 - **Element:** `<tc-stories>`
-- **Size:** 18.3 KB gzip · 63.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.7 KB gzip · 65.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -219,7 +219,7 @@ export class StoriesExample {
 | `previousLabel` | `previous-label` | `string` | `"Previous"` | The word over the previous entry's name |
 | `nextLabel` | `next-label` | `string` | `"Next"` | The word over the next entry's name |
 | `people` | – | `StoryEntry[]` | – | The same list as `entries`, by its earlier name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

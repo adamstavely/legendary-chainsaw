@@ -9,7 +9,7 @@
 What a bulk AI run will cost before it starts – the cost as a low–high range, cells, tokens, web lookups and time in words and figures, a table of where the money goes, the budget left with a warning when the run could go over it, Run on 50 rows first, a spend cap, and Start
 
 - **Element:** `<tc-run-estimate>`
-- **Size:** 10.5 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -207,7 +207,7 @@ export class RunEstimateExample {
 | `currency` | `currency` | `string` | `"USD"` | ISO 4217 currency of every price and amount |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers and money |
 | `estimate` | – | `RunEstimateResult \| null` | – | The whole run's estimate, or null without a model (read-only) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

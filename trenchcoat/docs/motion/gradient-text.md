@@ -9,7 +9,7 @@
 Letters cut from a liquid, flowing gradient – the color sweeps across the word the first time it's seen
 
 - **Element:** `<tc-gradient-text>`
-- **Size:** 5.7 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.0 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

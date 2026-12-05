@@ -9,7 +9,7 @@
 Primary, secondary, ghost and destructive buttons with icons, sizes and a shimmering loading state
 
 - **Element:** `<tc-button>`
-- **Size:** 7.4 KB gzip · 23.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 24.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,7 +177,7 @@ export class ButtonExample {
 | `type` | `type` | `"button" \| "submit" \| "reset"` | `"button"` | The inner native button's type: "button" does nothing in a form, "submit" submits it, "reset" resets it |
 | `name` | `name` | `string` | `""` | Submitted with the form when this is its submit button |
 | `value` | `value` | `string` | `""` | Submitted as `name`'s value when this button submits its form |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Slots
 

@@ -9,7 +9,7 @@
 Where an agent can be reached, one row per channel – live first, status as a mark and a word, the version it serves, last week's messages, and Set up, Configure, Pause or Resume
 
 - **Element:** `<tc-deploy-channels>`
-- **Size:** 11.4 KB gzip · 36.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class DeployChannelsExample {
 | `channels` | – | `DeployChannel[]` | `[]` | The channels. Pause and Resume change a row's status here unless a tc-channels-change listener prevents it |
 | `labels` | – | `DeployChannelsLabelsInput` | `{}` | Words the component uses, merged over defaultDeployChannelsLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers; unset follows the page |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

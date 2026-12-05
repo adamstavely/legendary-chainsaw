@@ -9,7 +9,7 @@
 A clear button for a text input – the field empties at once and keeps focus while the old text dissolves letter by letter, with Escape to clear too
 
 - **Element:** `<tc-dissolve-clear>`
-- **Size:** 5.5 KB gzip · 14.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 15.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

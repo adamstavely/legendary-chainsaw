@@ -9,7 +9,7 @@
 MCP servers at a glance – status and what each exposes; add one (transport, auth, test), inspect its tools, resources and prompts, connect, retry and remove
 
 - **Element:** `<tc-mcp-connection-manager>`
-- **Size:** 21.1 KB gzip · 86.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 87.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class McpConnectionManagerExample {
 | `note` | `note` | `string` | `"Which agents may use each tool is set in tool permissions."` | A quiet line beside Add server; empty hides it |
 | `name` | `name` | `string` | `""` | Submitted with the form: the servers as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the list out of the form; a disabled fieldset does the same |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

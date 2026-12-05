@@ -534,6 +534,8 @@ export class TcTextToSpeech extends TcElement {
 .ui-tts__sentence[data-next] { text-decoration: underline; text-decoration-color: var(--tc-border-selected); text-decoration-thickness: 2px; text-underline-offset: var(--tc-space-1); }
 .ui-tts__word { border-radius: var(--tc-radius-2xs); }
 .ui-tts__word[data-current] { background: var(--tc-accent-solid); color: var(--tc-text-on-accent); box-shadow: 0 0 0 2px var(--tc-accent-solid); }
+/* Clean: its solid accent is a touch light for white text, so the word gets a stronger tint of the accent and the accent text */
+:where([data-look="clean"], [data-look="clean"] *).ui-tts__word[data-current] { background: var(--tc-accent-highlight); color: var(--tc-accent-text); box-shadow: 0 0 0 2px var(--tc-accent-highlight); }
 
 .ui-tts__progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); padding: 0 var(--tc-space-5) var(--tc-space-3); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 

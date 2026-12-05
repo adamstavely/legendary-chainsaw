@@ -9,7 +9,7 @@
 One API endpoint on one line – the method as a badge in its colour and its word, the base URL or an environment select, the path with each {param} picked out and described on hover and focus, Deprecated and Beta badges, Copy URL and Try it
 
 - **Element:** `<tc-endpoint-bar>`
-- **Size:** 7.3 KB gzip · 22.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,7 +197,7 @@ export class EndpointBarExample {
 | `labels` | – | `Partial<EndpointBarLabels>` | `{}` | The element's words, merged over defaultEndpointBarLabels |
 | `current` | – | `EndpointEnvironment \| null` | – | The environment in use, or null without environments |
 | `url` | – | `` | – | The full URL: the base and the path, parameters left in braces |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

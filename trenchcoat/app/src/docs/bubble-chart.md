@@ -42,7 +42,7 @@ format and a change in % with its sign.
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Circle** `.ui-bbl__dot` – one per point; the emphasised one in the accent
 3. **Name** `.tc-chart__value` – a point's name beside its circle
 4. **Axis** `.tc-chart__grid` – the y grid lines and their values, the x values below, and the axes' names
@@ -86,13 +86,18 @@ The legend, with `group`, is a toolbar with one tab stop of its own:
 ## Screen readers
 
 - The plot is a group named by the heading, described in words: how many points and the range of x and y.
-- A table of the points is always there for screen readers (the first 60, and how many more); the Table button shows
+- A table of the points is always there for screen readers (the first 60, and how many more); View table in the ⋮ menu shows
   it to everyone.
 - Moving with the arrows announces the point with its values and position ("Genomics: x 24, y 41, size 3.2, 1 of 8").
 - With `group`, the description says how many groups there are and which are shown; the table has a Group column; the
   legend is a toolbar named "Groups" of toggle buttons, each pressed while its group is shown.
 - Stat tiles are a description list: each name a term, its value the definition.
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

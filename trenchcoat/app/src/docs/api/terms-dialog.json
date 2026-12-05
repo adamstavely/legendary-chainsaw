@@ -38,6 +38,22 @@
      "readonly": false
     },
     {
+     "name": "acknowledger",
+     "attribute": "acknowledger",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The reader's name: set, the header says \"I, {name}, Acknowledge & Agree that:\" before the version and date",
+     "readonly": false
+    },
+    {
+     "name": "acknowledgeLabel",
+     "attribute": "acknowledge-label",
+     "type": "string",
+     "default": "\"Acknowledge & Agree that:\"",
+     "description": "The words after the reader's name",
+     "readonly": false
+    },
+    {
      "name": "dateLabel",
      "attribute": "date-label",
      "type": "string",
@@ -242,7 +258,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -539,6 +555,14 @@
     {
      "name": "effectiveDate",
      "attribute": "effective-date"
+    },
+    {
+     "name": "acknowledger",
+     "attribute": "acknowledger"
+    },
+    {
+     "name": "acknowledgeLabel",
+     "attribute": "acknowledge-label"
     },
     {
      "name": "dateLabel",
@@ -933,7 +957,7 @@
   "windowed": false
  },
  "size": {
-  "min": 51669,
-  "gzip": 14366
+  "min": 53749,
+  "gzip": 15014
  }
 }

@@ -50,6 +50,9 @@ describe("tc-before-after", () => {
   test("the host is the root, in both looks; Clean puts the header inside the card", async () => {
     const el = await compare();
     expect(el.dataset.ui).toBe("bfa");
+    expect(el.dataset.look).toBe("clean");
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(":scope > .tc-head")).not.toBeNull();
     el.look = "clean";

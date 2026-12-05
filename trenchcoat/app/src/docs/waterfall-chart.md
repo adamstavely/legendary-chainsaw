@@ -28,7 +28,7 @@ into view and glide when the data changes. Ported from ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the legend and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Step** `.ui-wfl__bar` – one per row; a total, a rise or a fall
 3. **Connector** `.ui-wfl__link` – the dashed line from one step's level to the next step
 4. **Value** `.tc-chart__value` – the change (or a total's level) beside the bar
@@ -56,9 +56,14 @@ reduced-motion setting) draws everything at once.
 ## Screen readers
 
 - The plot is a group named by the heading, with every step described in words ("Awarded 480, Staff −190, …").
-- A table of every step is always there for screen readers; the Table button shows it to everyone.
+- A table of every step is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the step with its change and position ("Staff: −190k, 2 of 7").
 - Rises and falls are written with their sign, so nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

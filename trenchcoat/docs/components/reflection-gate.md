@@ -9,7 +9,7 @@
 A moment to think before relying on AI – state the task and what's at stake, say what you believe, restate the answer, or name what you'll verify
 
 - **Element:** `<tc-reflection-gate>`
-- **Size:** 12.6 KB gzip · 44.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 45.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class ReflectionGateExample {
 | `description` | `description` | `string` | `""` | The line under the heading – defaults to the mode's |
 | `brief` | `brief` | `boolean` | `false` | The short version for deadline situations: one combined field per mode, marked as the short version, still recorded |
 | `labels` | – | `Partial<ReflectionGateLabels>` | `{}` | Any of the gate's texts, to change the wording or the language |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

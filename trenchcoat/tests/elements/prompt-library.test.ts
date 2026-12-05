@@ -34,6 +34,9 @@ describe("tc-prompt-library", () => {
   test("the host is the root and a group named by the heading", async () => {
     const el = await fixture<TcPromptLibrary>(html`<tc-prompt-library .templates=${vars}></tc-prompt-library>`);
     expect(el.dataset.ui).toBe("pli");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Prompts");

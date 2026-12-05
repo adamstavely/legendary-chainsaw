@@ -9,7 +9,7 @@
 The automated checks on a change – a summary in words and a row for each, failing first, with Re-run, or just a mark and "5/11" for a list row.
 
 - **Element:** `<tc-check-status>`
-- **Size:** 7.4 KB gzip · 21.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.9 KB gzip · 23.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,7 +173,7 @@ export class CheckStatusExample {
 | `retryable` | `retryable` | `boolean` | `false` | Offers Re-run on failing checks |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `statusLabels` | – | `Partial<CheckStatusLabels>` | `{}` | Rename any state's word, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

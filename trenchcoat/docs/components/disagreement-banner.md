@@ -9,7 +9,7 @@
 When today's answer contradicts an earlier one on the same question – both side by side, the difference marked
 
 - **Element:** `<tc-disagreement-banner>`
-- **Size:** 17.3 KB gzip · 69.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.7 KB gzip · 71.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,7 +172,7 @@ export class DisagreementBannerExample {
 | `dismissible` | `dismissible` | `boolean` | `false` | Shows Dismiss (fires tc-dismiss) |
 | `canOpen` | `can-open` | `boolean` | `false` | Shows "Open earlier session" (fires tc-open-session) |
 | `dismissed` | `dismissed` | `boolean` | `false` | Dismissed: the banner shows nothing |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

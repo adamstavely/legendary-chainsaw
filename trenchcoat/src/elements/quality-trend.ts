@@ -562,7 +562,7 @@ export class TcQualityTrend extends TcElement {
 .ui-qtr__table-wrap { max-height: 280px; margin: 0 var(--tc-space-1-5); overflow: auto; border-radius: var(--tc-radius-md); }
 .ui-qtr__table { width: 100%; border-collapse: collapse; font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-qtr__table :is(th, td) { padding: var(--tc-space-1-5) var(--tc-space-2); border-bottom: var(--tc-hairline) solid var(--tc-border-subtle); text-align: left; white-space: nowrap; }
-.ui-qtr__table thead th { position: sticky; top: 0; background: var(--tc-surface-on-tray); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
+.ui-qtr__table thead th { position: sticky; top: 0; background: var(--tc-surface-on-tray); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary);  border-bottom: 2px solid var(--tc-border-strong); }
 :where([data-look="clean"], [data-look="clean"] *) .ui-qtr__table thead th { background: var(--tc-surface-raised); }
 .ui-qtr__table tbody th { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-secondary); }
 .ui-qtr__table td { color: var(--tc-text-primary); }

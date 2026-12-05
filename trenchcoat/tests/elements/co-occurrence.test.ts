@@ -198,7 +198,8 @@ describe("tc-co-occurrence", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-co-occurrence description="Accounts in the same events." window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ana"}></tc-co-occurrence>
+        <tc-co-occurrence look="standard" description="Accounts in the same events." window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ana"}></tc-co-occurrence>
+        <tc-co-occurrence look="clean" description="Accounts in the same events." window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ana"}></tc-co-occurrence>
         <tc-co-occurrence look="clean" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ben"}></tc-co-occurrence>
       </div>`);
       await finish(wrap);

@@ -45,7 +45,7 @@ describe("tc-claim-answer", () => {
   test("the host is the root and a named group; claims are marked by source type, plain text isn't", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("cla");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Answer, claim by claim");
     const claims = [...el.querySelectorAll<HTMLElement>(".ui-cla__claim")];

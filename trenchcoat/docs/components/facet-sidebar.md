@@ -9,7 +9,7 @@
 Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 
 - **Element:** `<tc-facet-sidebar>`
-- **Size:** 10.2 KB gzip · 34.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -171,7 +171,7 @@ export class FacetSidebarExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `searchLabel` | `search-label` | `string \| undefined` | `undefined` | Shows a search box above the filters, labelled with this – "Search topics"; unset, there's none |
 | `query` | `query` | `string` | `""` | The search box's text. Changed by the user, firing tc-query-change |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

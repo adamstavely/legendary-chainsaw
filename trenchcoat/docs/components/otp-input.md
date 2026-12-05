@@ -9,7 +9,7 @@
 The verification code field done right – a gliding focus ring, paste and SMS autofill, a calm shake on errors and a morph into Verified
 
 - **Element:** `<tc-otp-input>`
-- **Size:** 12.6 KB gzip · 47.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 48.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class OtpInputExample {
 | `autoFocus` | `auto-focus` | `boolean` | `false` | Focus the input when the field first renders |
 | `label` | `label` | `string` | `"Verification code"` | Accessible name of the field (used when there's no `labelledBy` and no page &lt;label for>) |
 | `labelledBy` | `labelled-by` | `string` | `""` | Id of a visible label (a heading or &lt;label>) that names the field – preferred over `label` (WCAG 2.5.3, 3.3.2) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -9,7 +9,7 @@
 Whether reviews are genuine – an index from reused text, time on the source, batch dismissals and repeated commitments, shown as quality, not a violation
 
 - **Element:** `<tc-engagement-quality>`
-- **Size:** 9.7 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,7 +201,7 @@ export class EngagementQualityExample {
 | `sharedNote` | `shared-note` | `string` | `""` | Overrides the whole shared note |
 | `browsable` | `browsable` | `boolean` | `false` | Each signal's example offers "Show these reviews", which fires tc-signal-open |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

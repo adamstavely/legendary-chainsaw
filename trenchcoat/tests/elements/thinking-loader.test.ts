@@ -24,7 +24,7 @@ describe("tc-thinking-loader", () => {
   test("the host is the root and the status", async () => {
     const el = await fixture<TcThinkingLoader>(html`<tc-thinking-loader size="sm" variant="plain"></tc-thinking-loader>`);
     expect(el.dataset.ui).toBe("tl");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.dataset.size).toBe("sm");
     expect(el.dataset.variant).toBe("plain");
     expect(el.getAttribute("role")).toBe("status");

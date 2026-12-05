@@ -9,7 +9,7 @@
 Drag files in and watch them upload – fanning documents, colored type badges, progress with time left, errors with retry
 
 - **Element:** `<tc-dropzone>`
-- **Size:** 15.2 KB gzip · 56.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.6 KB gzip · 57.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class DropzoneExample {
 | `hint` | `hint` | `string \| undefined` | `undefined` | Text under the title – defaults to the accepted types and size |
 | `autoplay` | `autoplay` | `boolean` | `false` | Plays a sample drop on its own – nice for previews |
 | `demo` | `demo` | `boolean` | `false` | Demo mode: files dropped without onUpload are simulated silently |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -43,7 +43,7 @@ export class CapacityBars {
   @Input() set selected(v: TcCapacityBars["selected"]) {
     this.#el.selected = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcCapacityBars["look"]) {
     this.#el.look = v;
   }

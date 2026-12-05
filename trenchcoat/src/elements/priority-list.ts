@@ -5,6 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { safeMediaUrl } from "./internal/safe-media";
+import { hasTrend, trendValue } from "./internal/trend-line";
 import "./sparkline";
 
 /*
@@ -43,8 +44,8 @@ export type PriorityItem = {
    *  safeMediaUrl); `badge` stays as the screen-reader text. Missing, unsafe or failing to load, the code shows */
   badgeImage?: string;
   health: PriorityHealth;
-  /** Recent values for the momentum line, oldest first */
-  trend?: number[];
+  /** Recent values for the momentum line, oldest first; a null or missing value leaves a gap in the line */
+  trend?: (number | null)[];
   /** The change over the period as a fraction: -0.14 is ▼ 14% */
   change?: number;
   /** The share covered, from 0 to 1 */
@@ -85,6 +86,8 @@ export const defaultPriorityTiers: Record<number, string> = { 1: "Top priority",
 /** The healths' names used when the page gives none */
 export const defaultPriorityHealthLabels: Record<PriorityHealth, string> = { "at-risk": "At risk", watch: "Watch", "on-track": "On track" };
 let uidCount = 0;
+
+
 
 /**
  * Topics or projects by priority – a priority badge, name, owner and team, momentum, coverage, what's open and the
@@ -260,7 +263,7 @@ export class TcPriorityList extends TcElement {
             : html`<span class="ui-prl__sr">. ${this.health(item.health)}</span>`}
         </span>
         ${this.shows("momentum") ? html`<span class="ui-prl__cell ui-prl__momentum" data-dir=${dir}>
-          ${item.trend && item.trend.length > 1 ? html`<tc-sparkline class="ui-prl__spark" aria-hidden="true" .values=${item.trend}></tc-sparkline>` : html`<span class="ui-prl__spark" data-none aria-hidden="true"></span>`}
+          ${hasTrend(item.trend) ? html`<tc-sparkline class="ui-prl__spark" aria-hidden="true" .values=${(item.trend ?? []).map((v) => (Number.isFinite(trendValue(v)) ? trendValue(v) : null))}></tc-sparkline>` : html`<span class="ui-prl__spark" data-none aria-hidden="true"></span>`}
           ${change === undefined
             ? nothing
             : html`<span class="ui-prl__change"><span class="ui-prl__sr">. ${this.momentumLabel} ${sayChange}</span><span aria-hidden="true">${dir === "up" ? "▲" : dir === "down" ? "▼" : "–"}&#8202;${this.pct(Math.abs(change))}</span></span>`}
@@ -340,7 +343,7 @@ export class TcPriorityList extends TcElement {
         keepAside: true,
       })}
       <div class="ui-prl__frame" data-hide=${ifDefined(hidden || undefined)} ?data-figs=${figs > 0}>
-      <div class="ui-prl__card" data-hide=${ifDefined(hidden || undefined)} ?data-figs=${figs > 0} ?data-codes=${this.items.some((i) => i.priority === undefined && (i.badge || i.badgeImage))} ?data-no-lead=${!this.items.some((i) => i.priority !== undefined || i.badge || i.badgeImage)} ?data-sparks=${this.items.some((i) => (i.trend?.length ?? 0) > 1)} ?data-keep-trend-line=${this.keepTrendLine} ?data-name-center=${this.nameAlign === "center"} style=${`--tc-prl-figs: ${this.figures.map(figWidth).join(" ")}`}>
+      <div class="ui-prl__card" data-hide=${ifDefined(hidden || undefined)} ?data-figs=${figs > 0} ?data-codes=${this.items.some((i) => i.priority === undefined && (i.badge || i.badgeImage))} ?data-no-lead=${!this.items.some((i) => i.priority !== undefined || i.badge || i.badgeImage)} ?data-sparks=${this.items.some((i) => hasTrend(i.trend))} ?data-keep-trend-line=${this.keepTrendLine} ?data-name-center=${this.nameAlign === "center"} style=${`--tc-prl-figs: ${this.figures.map(figWidth).join(" ")}`}>
         ${rows.length
           ? html`<div class="ui-prl__columns" aria-hidden="true">
                 <span class="ui-prl__col ui-prl__col--name">${this.nameLabel}</span>

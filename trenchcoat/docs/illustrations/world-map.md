@@ -9,7 +9,7 @@
 World map with one highlighted continent and a pastel band along its coastline, switchable between all six
 
 - **Element:** `<tc-world-map>`
-- **Size:** 21.2 KB gzip · 63.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.6 KB gzip · 65.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

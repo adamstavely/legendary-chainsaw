@@ -55,6 +55,9 @@ describe("tc-otp-input", () => {
   test("the host is the root; one box per character; the separator", async () => {
     const el = await fixture<TcOtpInput>(html`<tc-otp-input separator></tc-otp-input>`);
     expect(el.dataset.ui).toBe("otp");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.dataset.status).toBe("idle");
     expect(el.querySelectorAll(".ui-otp__box")).toHaveLength(6);

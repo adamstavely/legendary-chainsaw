@@ -30,7 +30,7 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 
 describe("tc-breakdown-chart", () => {
   test("the host is the root and the region, named by the heading", async () => {
-    const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${measures}></tc-breakdown-chart>`);
+    const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart look="standard" .records=${records} .dimensions=${dimensions} .measures=${measures}></tc-breakdown-chart>`);
     expect(el.dataset.ui).toBe("bc");
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("region");

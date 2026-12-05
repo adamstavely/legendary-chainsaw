@@ -49,7 +49,7 @@ describe("tc-artifact-panel", () => {
   test("the host is the root and a region named by the heading; a name the page gives stays", async () => {
     const el = await fixture<TcArtifactPanel>(html`<tc-artifact-panel .artifacts=${artifacts()}></tc-artifact-panel>`);
     expect(el.dataset.ui).toBe("artp");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Artifacts");
     el.heading = "Run outputs";

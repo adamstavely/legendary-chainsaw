@@ -26,6 +26,9 @@ describe("tc-profile-menu", () => {
   test("the host is the root; default actions when items is unset", async () => {
     const el = await fixture<TcProfileMenu>(html`<tc-profile-menu name="Ada Lovelace" email="ada@example.com"></tc-profile-menu>`);
     expect(el.dataset.ui).toBe("pm");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect([...el.querySelectorAll(".ui-pm__label")].map((l) => l.textContent)).toEqual(["Settings", "Docs", "Apps", "Logout"]);
     expect(el.querySelector(".ui-pm__badge")!.textContent).toBe("New");

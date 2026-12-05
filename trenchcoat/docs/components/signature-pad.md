@@ -9,7 +9,7 @@
 A form field for signing – draw with a mouse, pen or finger in ink that follows speed and pressure, or type the name in a script face; undo and clear, the signer, the date and a statement below, submitted with the form, and exported as SVG or an image
 
 - **Element:** `<tc-signature-pad>`
-- **Size:** 9.8 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 30.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -211,7 +211,7 @@ export class SignaturePadExample {
 | `name` | `name` | `string` | `""` | The form field's name; the value is submitted as JSON |
 | `labels` | – | `Partial<SignatureLabels>` | `{}` | Words the page can rename (merged over defaultSignatureLabels) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for the date, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

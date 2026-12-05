@@ -9,7 +9,7 @@
 A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
 
 - **Element:** `<tc-loupe>`
-- **Size:** 14.1 KB gzip · 48.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 49.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class LoupeExample {
 | `showLayouts` | `show-layouts` | `boolean` | `false` | Outline and list flex and grid containers. Switched by the user unless tc-feature-change is prevented |
 | `floating` | `floating` | `boolean` | `true` | The panel floats at the window's corner while on; off, it's a card in the page |
 | `launcher` | `launcher` | `boolean` | `false` | Floating and off: show a small button that turns it on |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

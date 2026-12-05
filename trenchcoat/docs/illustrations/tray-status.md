@@ -9,7 +9,7 @@
 A tray scene for where things stand – all done, nothing here yet, no matches, drop files to upload, new items (with a count), importing, import complete, imported with errors, export ready, sync complete, paused, upload failed or storage full – each with its own badge, colour, finite motion and words, which follow the status unless `caption` sets its own
 
 - **Element:** `<tc-tray-status>`
-- **Size:** 7.7 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

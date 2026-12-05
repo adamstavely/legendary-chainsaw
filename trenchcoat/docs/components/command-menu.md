@@ -9,7 +9,7 @@
 Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 
 - **Element:** `<tc-command-menu>`
-- **Size:** 19.8 KB gzip · 61.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.1 KB gzip · 63.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -230,7 +230,7 @@ export class CommandMenuExample {
 | `emptyText` | `empty-text` | `string` | `"Nothing matches “{query}”"` | What shows when the typed text matches nothing; {query} is replaced with it |
 | `label` | `label` | `string` | `"Command"` | The search field's accessible name |
 | `inverse` | `inverse` | `boolean` | `false` | In popover layout, on a dark header bar: the field takes the dark theme's colours, the popover keeps the page's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

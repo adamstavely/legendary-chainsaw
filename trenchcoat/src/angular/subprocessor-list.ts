@@ -55,7 +55,7 @@ export class SubprocessorList {
   @Input() set labels(v: TcSubprocessorList["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcSubprocessorList["look"]) {
     this.#el.look = v;
   }

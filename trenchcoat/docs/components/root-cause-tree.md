@@ -9,7 +9,7 @@
 How an agent finds out why something failed, as a fault tree – hypotheses with their evidence ruled out one by one, OR and AND branches, and the way from the confirmed cause up to the failure lit
 
 - **Element:** `<tc-root-cause-tree>`
-- **Size:** 9.7 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 32.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class RootCauseTreeExample {
 | `gate` | `gate` | `RootCauseGate` | `"or"` | How the top hypotheses combine – "or" by default |
 | `selected` | – | `string \| null` | `null` | The node whose evidence is open. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `statusLabels` | – | `Partial<Record<RootCauseStatus, string>>` | `{}` | The status words, merged over defaultRootCauseLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
