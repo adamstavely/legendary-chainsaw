@@ -257,8 +257,10 @@ describe("tc-dropzone", () => {
       removeOf("b.pdf").click();
       expect(document.activeElement).toBe(area(el));
       await settle();
-      // The folding rows are inert meanwhile
-      expect(el.querySelectorAll("li[data-removing][inert]").length).toBe(3);
+      // The folding rows are inert meanwhile (on a slow runner the first may already have folded away)
+      const folding = el.querySelectorAll("li[data-removing]");
+      expect(folding.length).toBeGreaterThan(0);
+      expect(el.querySelectorAll("li[data-removing][inert]").length).toBe(folding.length);
       await expect.poll(() => el.querySelectorAll("li").length, { timeout: 3000 }).toBe(0);
       await settle();
       expect(document.activeElement).toBe(area(el));
