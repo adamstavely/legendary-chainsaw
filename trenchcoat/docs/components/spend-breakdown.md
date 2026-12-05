@@ -9,7 +9,7 @@
 AI spend split by model, feature, user or team for a period – a ranked list with each slice's cost, share and change on the period before in words, a stacked bar per day, or a table, with picking a slice to filter and the total in the header
 
 - **Element:** `<tc-spend-breakdown>`
-- **Size:** 9.6 KB gzip · 30.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

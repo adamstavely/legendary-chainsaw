@@ -9,7 +9,7 @@
 Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 
 - **Element:** `<tc-facet-sidebar>`
-- **Size:** 10.4 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 35.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

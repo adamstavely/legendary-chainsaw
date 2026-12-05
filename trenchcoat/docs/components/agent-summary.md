@@ -9,7 +9,7 @@
 One agent's profile – status, model, tools, owner, live and draft versions, two weeks of runs as a daily chart that switches to a table, success rate, median run and cost, recent failures with their errors, and Edit, Run test and Pause
 
 - **Element:** `<tc-agent-summary>`
-- **Size:** 8.4 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

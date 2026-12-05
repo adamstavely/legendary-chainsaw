@@ -9,7 +9,7 @@
 An app's routes as an indented list with :params picked out, a status mark and word, load time and last visit; status chips filter it, and pressing a route opens it.
 
 - **Element:** `<tc-route-map>`
-- **Size:** 8.2 KB gzip · 24.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 24.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A daily goal month by month – each day's date in a small ring filled towards the goal, a check when it's met, months running on down with their names sticking, the month's days at goal, best streak and busiest weekday, and any day's value and share of the goal on hover or focus
 
 - **Element:** `<tc-active-days>`
-- **Size:** 9.9 KB gzip · 30.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 30.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

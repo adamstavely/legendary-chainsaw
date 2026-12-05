@@ -9,7 +9,7 @@
 Who keeps turning up alongside a subject – accounts, cards, devices or people ranked by shared events, each with a strength in words and bars, a score, the share of events, a count per source and when last seen, opening onto the shared events themselves
 
 - **Element:** `<tc-co-occurrence>`
-- **Size:** 10.0 KB gzip · 34.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

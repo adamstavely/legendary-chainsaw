@@ -9,7 +9,7 @@
 The assets on record for a person, an account or a company, in groups – each with its kind, name, an identifier masked to its last four characters until shown, a detail line, what it's linked to and a status in words, with Open per row
 
 - **Element:** `<tc-asset-list>`
-- **Size:** 8.9 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

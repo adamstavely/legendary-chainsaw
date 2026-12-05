@@ -9,7 +9,7 @@
 Where a workspace's data lives, item by item in words, and a flow to move it – region cards with latency and what isn't available there, the move's impact, a date, time and time zone, a confirmation by typing the workspace's name, and the migration's steps as they happen
 
 - **Element:** `<tc-data-region>`
-- **Size:** 10.0 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 33.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

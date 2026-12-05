@@ -9,7 +9,7 @@
 Where a team decides what its flags mean – each flag's colour, name, meaning and order, with a check on names and a question before removing a flag that's on files.
 
 - **Element:** `<tc-team-flag-editor>`
-- **Size:** 9.5 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

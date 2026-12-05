@@ -9,7 +9,7 @@
 Who is reading – a sector mix as bars, an internal-versus-external split and the top places, each with its share, and the row under the pointer or focus named in full
 
 - **Element:** `<tc-audience-mix>`
-- **Size:** 7.5 KB gzip · 22.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

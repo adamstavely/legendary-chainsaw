@@ -9,7 +9,7 @@
 Marks AI-made content – an inline "AI-generated" / "AI-assisted" / "Edited by you" badge that opens what made it, its limits and whether a person reviewed it, with Report a problem – or a quiet notice at the top of an assistant panel saying it can be wrong and how to reach a person
 
 - **Element:** `<tc-ai-disclosure>`
-- **Size:** 11.5 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

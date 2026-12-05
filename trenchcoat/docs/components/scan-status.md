@@ -9,7 +9,7 @@
 Where a file stands in malware scanning – queued, scanning, clean, suspicious, quarantined or failed, inline or as a card, with Rescan and Request review
 
 - **Element:** `<tc-scan-status>`
-- **Size:** 14.9 KB gzip · 52.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 52.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Where a long LLM session stands – a health pill, tiles for the primary goal, open loops, pending artifacts and context pressure with a meter that warns as it fills, and status chips, the tiles optionally opening what they count
 
 - **Element:** `<tc-session-state>`
-- **Size:** 7.5 KB gzip · 23.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

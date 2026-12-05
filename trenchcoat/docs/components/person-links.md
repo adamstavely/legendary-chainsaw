@@ -9,7 +9,7 @@
 The people linked to a person or an account – role, an ID or second line, and how strong each link is in words and bars, with a count, a "View network" action and "Show all"
 
 - **Element:** `<tc-person-links>`
-- **Size:** 8.3 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

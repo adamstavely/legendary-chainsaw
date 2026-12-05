@@ -9,7 +9,7 @@
 One request finding a model that answers, as a small flow – each model in fallback order, waiting, trying, failed, answered or skipped, with reasons and timings
 
 - **Element:** `<tc-fallback-chain>`
-- **Size:** 7.3 KB gzip · 23.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 23.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

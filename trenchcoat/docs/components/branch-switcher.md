@@ -9,7 +9,7 @@
 the current branch with ahead/behind counts and a filterable list of worktrees, local and remote branches to switch to or create from.
 
 - **Element:** `<tc-branch-switcher>`
-- **Size:** 12.6 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.7 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

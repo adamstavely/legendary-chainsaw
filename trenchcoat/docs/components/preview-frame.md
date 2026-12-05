@@ -9,7 +9,7 @@
 a browser pane around a page the app supplies: address, back, forward and reload, phone, tablet and desktop widths zoomed to fit, a console count, tabs, and loading, error and empty states.
 
 - **Element:** `<tc-preview-frame>`
-- **Size:** 13.6 KB gzip · 44.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

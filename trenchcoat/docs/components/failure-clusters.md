@@ -9,7 +9,7 @@
 Failing chats grouped by topic, biggest first – a size bar, the count and share, the trend in a word and an arrow, the criteria each fails, and a row that opens to a summary, quotes, Open chats, Add to dataset and Mark as known; filtered by criterion, or as bubbles
 
 - **Element:** `<tc-failure-clusters>`
-- **Size:** 9.6 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Dimmed AI suggestions after the caret as you write – Tab takes them, Ctrl/⌘ + → takes a word, Escape dismisses, and typing the same letters uses them up; asked from the page after typing pauses, aborted when it resumes
 
 - **Element:** `<tc-ghost-completion>`
-- **Size:** 7.3 KB gzip · 21.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 21.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

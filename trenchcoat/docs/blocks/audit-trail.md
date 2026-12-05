@@ -9,7 +9,7 @@
 Who did what and when, for the record – grouped by day, with search, a filter by outcome, details on demand and a safe CSV export
 
 - **Element:** `<tc-audit-trail>`
-- **Size:** 8.9 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

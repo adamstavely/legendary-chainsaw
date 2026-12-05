@@ -9,7 +9,7 @@
 Settings card for a connected service – on/off switch, API key, validated site address, time zone and a save bar
 
 - **Element:** `<tc-integration-settings>`
-- **Size:** 14.2 KB gzip · 55.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 55.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

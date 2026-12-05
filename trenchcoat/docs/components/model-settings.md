@@ -9,7 +9,7 @@
 The parameters a model supports, explained, with presets, a value signature, incompatible-setting feedback and what differs from the defaults
 
 - **Element:** `<tc-model-settings>`
-- **Size:** 18.3 KB gzip · 75.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.4 KB gzip · 75.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 The skills a workspace has added, grouped by who made them – Built-in, your team, each plugin, the community – with a switch each, when it runs and when it was last used, Update when a newer version is out, search and source and on/off filters, and Add skill (Upload, From a URL, Create)
 
 - **Element:** `<tc-skill-library>`
-- **Size:** 10.5 KB gzip · 33.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 34.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

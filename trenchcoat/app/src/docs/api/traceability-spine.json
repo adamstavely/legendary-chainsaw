@@ -553,7 +553,7 @@
   "windowed": false
  },
  "size": {
-  "min": 31857,
-  "gzip": 9901
+  "min": 32075,
+  "gzip": 9984
  }
 }

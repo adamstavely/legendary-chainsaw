@@ -9,7 +9,7 @@
 Which few items make most of a whole – bars from the largest down, the running share as a line across them, a dashed 80% threshold, the bars that reach it emphasised and their share beside the line, with a table view
 
 - **Element:** `<tc-pareto-chart>`
-- **Size:** 24.9 KB gzip · 71.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.0 KB gzip · 72.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

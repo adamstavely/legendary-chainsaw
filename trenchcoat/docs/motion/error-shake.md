@@ -9,7 +9,7 @@
 Wraps a field and shakes it once when it turns invalid, with an error outline that pulses and stays and a message that slides in and is announced, never on first load
 
 - **Element:** `<tc-error-shake>`
-- **Size:** 5.1 KB gzip · 14.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.2 KB gzip · 14.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

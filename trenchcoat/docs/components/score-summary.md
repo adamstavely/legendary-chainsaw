@@ -9,7 +9,7 @@
 NPS or CSAT results – the score in big type, the change since last time with a sparkline, the target, the bands with shares and counts, and a bar per score you can pick to filter comments
 
 - **Element:** `<tc-score-summary>`
-- **Size:** 13.7 KB gzip · 50.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 50.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

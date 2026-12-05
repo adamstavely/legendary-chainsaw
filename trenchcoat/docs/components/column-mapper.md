@@ -9,7 +9,7 @@
 A model matches a file's columns to your fields – a select per column prefilled from its suggestion, "Suggested" with the confidence in a word, Use suggestion once changed, Accept all suggestions, and required fields left out or fields matched twice said in words before Continue
 
 - **Element:** `<tc-column-mapper>`
-- **Size:** 8.5 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 27.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

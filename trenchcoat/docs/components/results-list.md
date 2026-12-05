@@ -9,7 +9,7 @@
 Search results to read and open – kind, title, a snippet with the query's words marked, source and date, grouped by kind with counts, Relevance / Date, “Did you mean” and Show more
 
 - **Element:** `<tc-results-list>`
-- **Size:** 9.8 KB gzip · 29.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 30.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A lead agent and its sub-agents as one live tree of cards, every agent on screen – what each does now, its context in words and a bar, its tools and the last thing it was handed; handoffs run as a light along the connectors and light up the card they reach, a click opens the agent to steer, pause or resume it, and tabs switch between projects
 
 - **Element:** `<tc-agent-crew>`
-- **Size:** 11.2 KB gzip · 37.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 37.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 How money moved between entities – people, companies, shells and banks in columns, transfers as bands sized by amount with flag chips, an entity's or a transfer's flows lit with a readout in words, a list of every transfer and a table view
 
 - **Element:** `<tc-money-flow>`
-- **Size:** 11.5 KB gzip · 37.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 38.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

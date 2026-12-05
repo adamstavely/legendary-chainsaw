@@ -9,7 +9,7 @@
 Your product between the tools it connects – light pulses flow along curved beams, hover to focus a tool, click to pause it; a few sync cycles each time it comes into view
 
 - **Element:** `<tc-integration-beam>`
-- **Size:** 12.5 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 35.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

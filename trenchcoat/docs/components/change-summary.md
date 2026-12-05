@@ -9,7 +9,7 @@
 What moved since last time – one metric per row with a colored trend
 
 - **Element:** `<tc-change-summary>`
-- **Size:** 6.3 KB gzip · 20.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.4 KB gzip · 20.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

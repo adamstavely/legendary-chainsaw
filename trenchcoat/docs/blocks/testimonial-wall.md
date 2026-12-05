@@ -9,7 +9,7 @@
 The landing-page wall of quotes – columns that scroll endlessly in opposite directions, ease to a stop on hover and scrub with inertia, with a Pause / Play button (uses `button`)
 
 - **Element:** `<tc-testimonial-wall>`
-- **Size:** 12.8 KB gzip · 40.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 40.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A masked credential input with an explicit reveal control
 
 - **Element:** `<tc-secret-field>`
-- **Size:** 7.2 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 26.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

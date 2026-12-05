@@ -9,7 +9,7 @@
 How values spread within each group – quartile boxes with medians, whiskers to 1.5 IQR and outlier rings, or violins, or both – the highest median emphasised, boxes that open from their medians, and a table view
 
 - **Element:** `<tc-box-plot>`
-- **Size:** 25.7 KB gzip · 74.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.7 KB gzip · 74.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Everything a run produced in one place – files, code, documents and images with a preview for each, versions you can diff, and download
 
 - **Element:** `<tc-artifact-panel>`
-- **Size:** 30.5 KB gzip · 119.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 30.6 KB gzip · 119.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

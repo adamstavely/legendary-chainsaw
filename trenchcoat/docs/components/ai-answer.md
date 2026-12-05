@@ -9,7 +9,7 @@
 Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 - **Element:** `<tc-ai-answer>`
-- **Size:** 18.7 KB gzip · 76.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.8 KB gzip · 76.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
 
 - **Element:** `<tc-activity-calendar>`
-- **Size:** 9.3 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

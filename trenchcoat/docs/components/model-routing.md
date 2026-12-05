@@ -9,7 +9,7 @@
 Routing rules as a route with a fallback chain, target health, breakers and residency, and a route test that lights up the path taken
 
 - **Element:** `<tc-model-routing>`
-- **Size:** 15.5 KB gzip · 57.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.6 KB gzip · 58.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

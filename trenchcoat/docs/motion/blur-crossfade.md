@@ -9,7 +9,7 @@
 Swaps content with a soft blur while the box glides smoothly to the size of what comes next
 
 - **Element:** `<tc-blur-crossfade>`
-- **Size:** 5.8 KB gzip · 16.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 16.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

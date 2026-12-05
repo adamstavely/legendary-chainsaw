@@ -9,7 +9,7 @@
 The exhibits behind a matter – reference, title, type, source with its grade, date, holder and a status in words, each opening onto its chain of custody with every step's hash, copyable, and whether the hashes agree
 
 - **Element:** `<tc-evidence-list>`
-- **Size:** 10.5 KB gzip · 34.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

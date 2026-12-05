@@ -9,7 +9,7 @@
 A test run that shows only what failed – counts in words over a bar, each failure opening to its message, expected against received, the stack trimmed to the project's own frames and a link to the file and line, passed tests folded into one line, and Re-run failed
 
 - **Element:** `<tc-test-run-result>`
-- **Size:** 9.5 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

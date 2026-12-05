@@ -9,7 +9,7 @@
 Parts of a whole as squarified tiles sized by value, nested under group headers with their shares – the largest emphasised, names and shares on card-coloured chips in tiles big enough, tiles that grow in and glide on change
 
 - **Element:** `<tc-treemap>`
-- **Size:** 24.3 KB gzip · 70.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.4 KB gzip · 70.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

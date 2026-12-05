@@ -9,7 +9,7 @@
 Seats paid for against seats used – "112 of 150 seats used · 34 idle", one bar of active, idle and unassigned seats with their cost, a breakdown by plan or team, and idle members with when each was last active, to tick and reclaim after a confirmation that says who loses access
 
 - **Element:** `<tc-seat-usage>`
-- **Size:** 9.0 KB gzip · 30.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

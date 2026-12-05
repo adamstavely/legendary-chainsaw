@@ -9,7 +9,7 @@
 A polar area (Nightingale rose) chart: equal-angle wedges whose area shows each value, the largest emphasised, stacked by series with a legend if wanted, with round-value rings.
 
 - **Element:** `<tc-rose-chart>`
-- **Size:** 24.5 KB gzip · 70.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.6 KB gzip · 71.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

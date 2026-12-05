@@ -9,7 +9,7 @@
 Animated scene of a client task branching into subtasks, notes and assigned roles; follows the page theme (light or dark scene); `theme` pins one
 
 - **Element:** `<tc-project-flow>`
-- **Size:** 26.7 KB gzip · 95.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.7 KB gzip · 95.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

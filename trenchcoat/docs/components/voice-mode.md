@@ -9,7 +9,7 @@
 A spoken conversation with the model – live transcript, listening and speaking states, interrupt, mute and end, with captions for every turn
 
 - **Element:** `<tc-voice-mode>`
-- **Size:** 14.8 KB gzip · 46.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.9 KB gzip · 46.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

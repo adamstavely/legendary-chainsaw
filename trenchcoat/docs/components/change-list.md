@@ -9,7 +9,7 @@
 Proposed code changes as compact rows – state, title, where it is, lines added and removed, and its checks, with a menu per row and Show more.
 
 - **Element:** `<tc-change-list>`
-- **Size:** 13.1 KB gzip · 44.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.2 KB gzip · 44.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

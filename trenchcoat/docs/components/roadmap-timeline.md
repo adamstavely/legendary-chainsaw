@@ -9,7 +9,7 @@
 Workstreams on a calendar, Gantt style – lanes, bars with progress and status, milestones, a Today line and dependency arrows (red when dates clash), at week, month or quarter scale, with details for the work you select
 
 - **Element:** `<tc-roadmap-timeline>`
-- **Size:** 12.3 KB gzip · 42.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 42.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

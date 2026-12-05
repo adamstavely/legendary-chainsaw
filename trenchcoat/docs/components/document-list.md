@@ -9,7 +9,7 @@
 Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
 
 - **Element:** `<tc-document-list>`
-- **Size:** 8.5 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 What the model was given to answer with – every retrieved chunk with its score, source, freshness, and whether the answer used it
 
 - **Element:** `<tc-retrieval-inspector>`
-- **Size:** 17.4 KB gzip · 61.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.5 KB gzip · 62.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

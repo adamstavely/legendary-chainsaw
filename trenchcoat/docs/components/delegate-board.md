@@ -9,7 +9,7 @@
 Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first
 
 - **Element:** `<tc-delegate-board>`
-- **Size:** 14.2 KB gzip · 50.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 50.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

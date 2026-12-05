@@ -9,7 +9,7 @@
 Where an agent run's money and tokens went – each step a bar stepping up to the total, the costliest in the accent, Cost or Tokens and By cost or In order, a total that rolls up as steps arrive, and details per row
 
 - **Element:** `<tc-cost-waterfall>`
-- **Size:** 9.2 KB gzip · 28.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

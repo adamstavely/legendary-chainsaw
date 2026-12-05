@@ -9,7 +9,7 @@
 The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.
 
 - **Element:** `<tc-network-log>`
-- **Size:** 22.3 KB gzip · 80.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.4 KB gzip · 80.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

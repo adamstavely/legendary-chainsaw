@@ -9,7 +9,7 @@
 Set up a routine: name, frequency and start time in a time zone with the next run worked out, first run now or on schedule, email notifications and instructions, with Dismiss and Create routine
 
 - **Element:** `<tc-routine-form>`
-- **Size:** 17.0 KB gzip · 64.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 65.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

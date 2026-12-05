@@ -9,7 +9,7 @@
 Verify a signed evidence package by its hash or file – signature, chain integrity and what it covers, checked locally
 
 - **Element:** `<tc-attestation-check>`
-- **Size:** 11.2 KB gzip · 40.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 40.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

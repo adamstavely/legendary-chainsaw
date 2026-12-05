@@ -9,7 +9,7 @@
 How full something is on one line – a label, a percentage and a tiny bar, with a mark and a word when it's getting full; can open the details or sit compact beside a value.
 
 - **Element:** `<tc-meter-row>`
-- **Size:** 5.9 KB gzip · 17.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.0 KB gzip · 17.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

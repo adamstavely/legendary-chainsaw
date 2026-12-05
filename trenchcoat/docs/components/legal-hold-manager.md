@@ -9,7 +9,7 @@
 Which items are on legal hold, who placed each hold, why and until when – overdue reviews marked, items added, and Release only with a written reason
 
 - **Element:** `<tc-legal-hold-manager>`
-- **Size:** 8.2 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 26.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

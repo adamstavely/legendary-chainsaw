@@ -9,7 +9,7 @@
 A team directory with everyone's local time – status, role and team, how far ahead or behind you they are, whether they're working, skills – grouped and filtered as a list or a grid, with the team's best hour to meet
 
 - **Element:** `<tc-team-roster>`
-- **Size:** 12.3 KB gzip · 40.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 40.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

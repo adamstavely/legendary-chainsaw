@@ -9,7 +9,7 @@
 Where someone's biometric enrolment stands – face, fingerprints, iris, voice and more, each with its status, detail and quality meter, the count enrolled and an optional match score
 
 - **Element:** `<tc-biometric-status>`
-- **Size:** 8.6 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

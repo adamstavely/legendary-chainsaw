@@ -9,7 +9,7 @@
 Connect one channel and set when an agent replies there – Connect, Where (a searchable pick of channels or inboxes), When it replies (every message, mentions, direct messages or business hours), Test and Go live, each checked in words before the next
 
 - **Element:** `<tc-channel-setup>`
-- **Size:** 10.8 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

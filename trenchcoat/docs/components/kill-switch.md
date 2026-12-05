@@ -9,7 +9,7 @@
 System posture and the emergency stop – what's running, a confirmed Stop that says what it halts, and resume
 
 - **Element:** `<tc-kill-switch>`
-- **Size:** 10.3 KB gzip · 36.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

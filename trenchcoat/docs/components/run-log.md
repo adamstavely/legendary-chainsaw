@@ -9,7 +9,7 @@
 Every agent run on one line – status as a mark and a word, agent, trigger, when, duration, steps, tokens, cost and user; status, agent and trigger chips, search and a time range, failed runs that open to their error, and in live mode new runs held behind "Show 3 new runs" instead of shifting the list
 
 - **Element:** `<tc-run-log>`
-- **Size:** 10.4 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

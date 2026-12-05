@@ -9,7 +9,7 @@
 A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog
 
 - **Element:** `<tc-json-viewer>`
-- **Size:** 17.7 KB gzip · 61.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.8 KB gzip · 61.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

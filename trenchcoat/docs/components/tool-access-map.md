@@ -9,7 +9,7 @@
 One agent in the middle and every tool it can reach around it – used, failed, running, not used yet or no access, in words – with each tool's calls and a replay
 
 - **Element:** `<tc-tool-access-map>`
-- **Size:** 11.5 KB gzip · 40.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 40.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

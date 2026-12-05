@@ -9,7 +9,7 @@
 A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, Approve, Edit, Reject and Skip on single keys, a stamp as each one leaves and the next one rising in
 
 - **Element:** `<tc-review-center>`
-- **Size:** 25.4 KB gzip · 113.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.5 KB gzip · 113.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

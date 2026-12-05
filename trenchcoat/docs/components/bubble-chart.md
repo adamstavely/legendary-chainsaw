@@ -9,7 +9,7 @@
 Points by two values with a third as the circle's area, or a scatter plot without it – the largest emphasised and named where names fit, points by group with a legend that isolates, hides and shows each group, stat tiles under it, and a canvas for thousands of points
 
 - **Element:** `<tc-bubble-chart>`
-- **Size:** 29.4 KB gzip · 84.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.5 KB gzip · 84.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

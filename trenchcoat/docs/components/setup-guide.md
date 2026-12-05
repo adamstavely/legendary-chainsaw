@@ -9,7 +9,7 @@
 Onboarding panel with a progress bar and collapsible task groups that strike through when done
 
 - **Element:** `<tc-setup-guide>`
-- **Size:** 9.5 KB gzip · 37.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 38.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

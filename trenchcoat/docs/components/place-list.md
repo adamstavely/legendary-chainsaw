@@ -9,7 +9,7 @@
 The places on record – type with an icon, Confirmed / Unverified / Vacated in words, address, coordinates and when each applies, with a place picked for a map
 
 - **Element:** `<tc-place-list>`
-- **Size:** 8.1 KB gzip · 23.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

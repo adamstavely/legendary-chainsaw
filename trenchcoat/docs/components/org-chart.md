@@ -9,7 +9,7 @@
 Who reports to whom – people's cards joined by reporting lines, branches that fold, search that opens the way to matches, a picked person's manager and reports, pan and zoom, and an outline when narrow
 
 - **Element:** `<tc-org-chart>`
-- **Size:** 13.6 KB gzip · 47.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 47.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

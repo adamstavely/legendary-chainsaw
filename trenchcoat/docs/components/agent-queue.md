@@ -9,7 +9,7 @@
 The work waiting for your agents, and how fast it moves – jobs drop into a live queue, glide into free worker slots as growing bars and land in Done or Failed, while a depth chart shows the backlog build up when a rate limit pauses the workers and drain when they resume
 
 - **Element:** `<tc-agent-queue>`
-- **Size:** 23.4 KB gzip · 100.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.5 KB gzip · 100.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

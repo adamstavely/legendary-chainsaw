@@ -9,7 +9,7 @@
 How two or three sets overlap, as circles sized by the sets, with each region's own count on a chip and the three largest drawn when there are more.
 
 - **Element:** `<tc-venn-diagram>`
-- **Size:** 24.4 KB gzip · 71.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.5 KB gzip · 71.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

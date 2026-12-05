@@ -9,7 +9,7 @@
 Every control a running agent needs in one composer – Stop, then Resume from where the answer stopped, Retry or Dismiss; steer it mid-answer or queue what's next as numbered chips; Chat or Act, permissions and how full the context is, folding into More when narrow
 
 - **Element:** `<tc-run-controls>`
-- **Size:** 9.2 KB gzip · 32.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 32.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

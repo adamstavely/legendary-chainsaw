@@ -9,7 +9,7 @@
 A group of agents checking something – one row per agent with its progress, beside a feed of what they've found, newest first, with severity in words, filters and new findings announced
 
 - **Element:** `<tc-agent-findings>`
-- **Size:** 10.2 KB gzip · 33.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

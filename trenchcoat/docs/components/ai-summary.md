@@ -9,7 +9,7 @@
 The gist of a thread, meeting or set of documents – a TL;DR, a summary that streams in, key points citing their sources as numbered chips, open questions, a note when the sources have moved on, and feedback, Sources, Copy and Regenerate
 
 - **Element:** `<tc-ai-summary>`
-- **Size:** 15.7 KB gzip · 54.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.8 KB gzip · 54.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

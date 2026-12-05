@@ -9,7 +9,7 @@
 A few measures on axes round a centre, joined into a shape – one series with its value on each axis, or up to three compared – as a cross of axes or a web of rings, with a table view
 
 - **Element:** `<tc-radar-chart>`
-- **Size:** 11.0 KB gzip · 32.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 32.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

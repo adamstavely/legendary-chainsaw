@@ -9,7 +9,7 @@
 Rate an answer the useful way – rubric criteria, what kind of failure it was, and the answer it should have been, ready for training and evals
 
 - **Element:** `<tc-feedback-rubric>`
-- **Size:** 19.7 KB gzip · 78.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.8 KB gzip · 78.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

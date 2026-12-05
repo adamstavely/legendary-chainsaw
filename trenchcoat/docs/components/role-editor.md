@@ -9,7 +9,7 @@
 What each role can do – permissions grouped as Agents, Data, Billing and Admin against roles as a grid of ticks, dependent permissions kept in step with a note saying what else changed, a locked Owner, member counts, custom roles to add, rename and delete, and a summary of unsaved changes with Discard and Save
 
 - **Element:** `<tc-role-editor>`
-- **Size:** 11.9 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 40.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

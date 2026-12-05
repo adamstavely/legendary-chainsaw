@@ -9,7 +9,7 @@
 Reported replies judged one at a time – who reported it or which classifier flagged it with its score in a word, the policy it may break, the conversation with the reported reply marked, and Keep, Remove reply, Restrict user or Escalate from buttons or single keys, a note required to remove or restrict, progress, the next waiting item opening, and Undo
 
 - **Element:** `<tc-moderation-queue>`
-- **Size:** 9.2 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 30.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

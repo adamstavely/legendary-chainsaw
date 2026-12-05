@@ -9,7 +9,7 @@
 A quiet card of caveats and notes under a page's charts – numbered or bulleted, each with an optional link an app's router can take, and nothing at all when there are none
 
 - **Element:** `<tc-footnotes>`
-- **Size:** 5.7 KB gzip · 15.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 15.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

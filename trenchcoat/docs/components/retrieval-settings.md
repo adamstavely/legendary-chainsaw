@@ -9,7 +9,7 @@
 Chunking, top-k, a score threshold, keyword ↔ vector balance, reranking and metadata filters, edited on a picture of the pipeline, with the app's cost and latency
 
 - **Element:** `<tc-retrieval-settings>`
-- **Size:** 13.1 KB gzip · 46.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.2 KB gzip · 46.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

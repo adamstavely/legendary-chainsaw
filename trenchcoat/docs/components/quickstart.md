@@ -9,7 +9,7 @@
 A first API request with the key filled in – cURL, Python, TypeScript and Go tabs over four numbered steps (Install, Set your key, Send a request, See the response), the key in an environment variable shown masked until revealed, Copy that warns when it copies the key, and Run it with the response the page passes back
 
 - **Element:** `<tc-quickstart>`
-- **Size:** 10.2 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 30.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

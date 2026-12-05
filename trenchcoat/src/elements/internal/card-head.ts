@@ -1,5 +1,6 @@
 import { html, nothing, type TemplateResult } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
+import { Directive, directive, type ChildPart } from "lit/directive.js";
 
 /*
  * The card header every component shares: a boxed 28 px icon, the title and the quiet line under it, and anything
@@ -19,6 +20,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
  *   · `picture` puts a picture that fills the box in place of the icon – an avatar (an <img>, or initials): round
  *     for a person, square (the box's own radius) for an account or a workspace
  *   · `keepAside` keeps the aside on the title's line however narrow (a dialog's Close); the title wraps instead
+ *   · the host's `hide-icon` (TcElement.hideIcon) leaves the icon box out; a `picture` (an avatar) is content and stays
  *   · the icon sits in the middle of the title and subtitle; `--tc-head-align: start` from the page puts it by the title
  *     instead – for a card whose subtitle runs to several lines, where the middle is well below the title
  */
@@ -45,19 +47,34 @@ export type CardHead = {
   iconSize?: "lg";
 };
 
+/** Renders the icon box unless the element rendering it has `hideIcon` set – read from the part's host, so the
+ *  toggle reaches every head an element draws (nested elements read their own) without each call passing it */
+class HeadIcon extends Directive {
+  render(box: unknown) {
+    return box;
+  }
+  override update(part: ChildPart, [box]: [unknown]) {
+    return (part.options?.host as { hideIcon?: boolean } | undefined)?.hideIcon ? nothing : box;
+  }
+}
+const headIcon = directive(HeadIcon);
+
 export function cardHead({ icon, picture, pictureShape = "round", title, subtitle, id, level = 3, aside, keepAside = false, meta, iconSize }: CardHead) {
   const heading =
     level === 2
       ? html`<h2 class="tc-head__title" id=${ifDefined(id)}>${title}</h2>`
       : html`<h3 class="tc-head__title" id=${ifDefined(id)}>${title}</h3>`;
   return html`<div class="tc-head" ?data-keep-aside=${keepAside} ?data-meta=${!!meta} data-icon=${ifDefined(iconSize)}>
-    <div class="tc-head__main"><span class="tc-head__icon" aria-hidden="true" data-picture=${ifDefined(picture != null ? pictureShape : undefined)}
+    <div class="tc-head__main">${(() => {
+      const box = html`<span class="tc-head__icon" aria-hidden="true" data-picture=${ifDefined(picture != null ? pictureShape : undefined)}
       >${picture != null
         ? picture
         : icon instanceof Element
           ? icon
           : html`<svg class="tc-head__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>`}</span
-    >
+      >`;
+      return picture != null ? box : headIcon(box);
+    })()}
     <div class="tc-head__text">
       ${heading}${subtitle ? html`<p class="tc-head__sub">${subtitle}</p>` : nothing}
     </div></div>
