@@ -196,8 +196,8 @@ export class DateRangePickerExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-value-change` | – | Yes | Apply; detail `{ value, compare, mode }` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use) |
-| `tc-compare-change` | – | Yes | Apply with another compare mode; detail `{ mode }`. Cancelable: preventDefault() keeps `compareMode` as it is |
+| `tc-value-change` | – | Yes | Apply; detail `{ value, compare, mode }: DateRangeValueChange` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use) |
+| `tc-compare-change` | – | Yes | Apply with another compare mode; detail `{ mode: CompareMode }`. Cancelable: preventDefault() keeps `compareMode` as it is |
 | `tc-open-change` | – | Yes | The panel opens or closes; detail `{ open: boolean }`. Cancelable: preventDefault() keeps `open` as it is |
 
 #### Component tokens

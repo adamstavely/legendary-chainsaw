@@ -172,7 +172,7 @@ export class PreviewCardExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-open` | – | Yes | The card was pressed (detail: { href }); cancelable – prevented, a link isn't followed |
+| `tc-open` | – | Yes | The card was pressed (detail: { href: string \| null }); cancelable – prevented, a link isn't followed |
 
 #### Component tokens
 

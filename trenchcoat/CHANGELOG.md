@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+### React: a prop for every event
+
+Each React wrapper now takes an `onTc…` prop for every event its element fires, generated from the element, so an event added to an element reaches React with no change to its wrapper. Sixteen events that React apps could only hear through a ref and `addEventListener` are now props:
+
+- **[Agent Fleet](#/agent-fleet):** `onTcAnswer` – Answer was pressed on a card (cancelable: prevented, the card's tree doesn't open) – and `onTcResolve`, an answer from an open tree's "needs you" or "failed" window.
+- **[Agent Ledger](#/agent-ledger):** `onTcUndo` and `onTcRedo`, with the ids of the changes undone or redone.
+- **[Agent Plan](#/agent-plan):** `onTcRun` – "Run plan" or "Run again", with the steps in their final order – and `onTcRetry`, "Retry from here" on a failed step.
+- **[Agent Tree](#/agent-tree):** `onTcResolve`, an answer from the "needs you" or "failed" window.
+- **[Chat Composer](#/chat-composer):** `onTcSend`, `onTcConnectApps` and `onTcRequestApproval`, alongside the `onSend`, `onConnectApps` and `onRequestApproval` callbacks, which can still return a promise to wait for.
+- **[Collaboration Stream](#/collaboration-stream):** `onTcSend`, a message or an answer was sent (cancelable).
+- **[Context Window](#/context-window):** `onTcCompact`, Compact was pressed on a part.
+- **[Facet Sidebar](#/facet-sidebar):** `onTcQueryChange`, the search text on every keystroke and on Clear.
+- **[Message Actions](#/message-actions):** `onTcFeedback`, a thumb pressed or taken back, or the feedback row sent (`{ feedback, reason? }`). The wrapper used to hide this event and offer nothing in its place.
+- **[Metrics Dashboard](#/metrics-dashboard):** `onTcExport`, Export was pressed (`{ range, metric }`).
+- **[Voice Orb](#/voice-orb):** `onTcPress`, the orb was pressed (with `pressable`).
+- **[Integration Picker](#/integration-picker):** `onTcBack` and `onTcClose` now carry `CustomEvent<Record<string, never>>` rather than `CustomEvent<object>`; handlers written for the old type still type-check.
+
 ## 0.37.1 – Lanes, routing, critical paths and more; settings controls enabled again
 
 ### More from what agents show: lanes, routing, critical paths and more

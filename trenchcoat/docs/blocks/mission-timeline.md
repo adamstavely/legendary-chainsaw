@@ -222,6 +222,7 @@ export class MissionTimelineExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-filter-change` | – | Yes | The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was |
+| `tc-open` | – | No | A task was opened in the lanes, bubbled from tc-agent-lanes (detail: LanesOpen) |
 
 #### Functions
 
@@ -261,6 +262,7 @@ export class MissionTimelineExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-filter-change` | Yes | `el.addEventListener("tc-filter-change", (e) => …)` | `onFilterChange={…}` | `@tc-filter-change="…"` | `(tc-filter-change)="…($event)"` | `el.addEventListener("tc-filter-change", …)` |
+| `tc-open` | No | `el.addEventListener("tc-open", (e) => …)` | `onOpenTask={…}` | `@tc-open="…"` | `(tc-open)="…($event)"` | `el.addEventListener("tc-open", …)` |
 
 ### Controlled
 

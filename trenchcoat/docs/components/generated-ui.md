@@ -9,7 +9,7 @@
 A model's answer drawn as real components – tables, charts, metrics, forms and callouts from a spec, checked as it arrives, with plain text for anything unknown
 
 - **Element:** `<tc-generated-ui>`
-- **Size:** 3110.9 KB gzip · 12576.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 3110.7 KB gzip · 12575.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class GeneratedUiExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-action` | – | No | A form was submitted or an action pressed ({ kind: "submit" \| "action", action, block, values? }) |
+| `tc-action` | – | No | A form was submitted or an action pressed ({ kind: "submit" \| "action", action, block, values? }: GeneratedUiActionDetail) |
 | `tc-spec-check` | – | No | The spec settled (not streaming) and what fell back to text, or a component's props it left out, changed ({ issues }) |
 | `tc-component-event` | – | Yes | A component the model placed fired one of its events ({ block, tag, event, detail }: GeneratedUiComponentEvent); cancelable when the component's event is – preventing it prevents that |
 
