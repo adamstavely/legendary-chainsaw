@@ -9,7 +9,7 @@
 The approval requests of one agent run as a stack of cards – the one to decide now on top with who asks, the diff or arguments and the steps it holds; approve, reject or ask for changes with a note, and it drops into the decided list while the next rises
 
 - **Element:** `<tc-approval-gates>`
-- **Size:** 28.1 KB gzip · 105.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.2 KB gzip · 106.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

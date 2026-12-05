@@ -14,7 +14,7 @@ import { KNOWN } from "./a11y-known";
 import cleanTwins from "virtual:tc-clean";
 
 const specs = import.meta.glob<{ spec: ContractSpec }>("./contract/**/*.contract.tsx", { eager: true });
-const modules = import.meta.glob<Record<string, unknown>>("../{src/components,blocks,screens,illustrations,motion}/*.tsx");
+const modules = import.meta.glob<Record<string, unknown>>("../{src/components,blocks,illustrations,motion}/*.tsx");
 
 // Rules jsdom can't evaluate (layout, colour) or that only make sense for a whole page
 const OFF = ["color-contrast", "css-orientation-lock", "target-size", "region", "landmark-one-main", "page-has-heading-one", "bypass", "document-title", "html-has-lang", "scrollable-region-focusable"];

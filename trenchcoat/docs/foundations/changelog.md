@@ -28,6 +28,11 @@
 - **[Header Nav](../blocks/header-nav.md) and [Terms Dialog](../components/terms-dialog.md):** the account card's Terms and Conditions item and the Terms dialog's header use Lucide's shield-check instead of the scroll.
 - **Terms Dialog: `acknowledger`.** Set it to the reader's name and the header reads "I, {name}, Acknowledge & Agree that:" under the title, with the version and date under the close button on the same line (they sit there without a name too). `acknowledgeLabel` changes the words. The Header Nav demo's Terms and Conditions passes the signed-in name.
 
+## Unreleased – Screens removed; shared internals and a size budget
+
+- **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
+- **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
+
 ## 0.37.1 – Lanes, routing, critical paths and more; settings controls enabled again
 
 ### More from what agents show: lanes, routing, critical paths and more

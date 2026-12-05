@@ -1,0 +1,67 @@
+# ADR: shared internals behind stable tags
+
+**Status:** accepted · **Date:** 2026-12-05
+
+## Context
+
+Trenchcoat has 514 elements. Many of them implement the same behaviour separately: the approve / deny bar with its
+keyboard, ARIA and reason capture is written about eleven times, two elements compute text diffs separately, and three
+reviews each lay out their own split pane. 216 element modules are over 30 KB, and six are over 100 KB.
+
+An earlier plan was to merge elements into fewer tags with a `mode` or `view` attribute. Checking it against the code
+ruled that out:
+
+- **The merged elements would be monoliths.** The candidate merges add up to 155–345 KB per tag, every mode's code
+  loaded for any one of them.
+- **The candidates mostly don't share a data model.** `citation-badge`, `citation-sections`, `footnotes` and
+  `bibliography` share a word, not a pattern. The five diff elements import nothing in common.
+  `approval-chain` (people signing off in order) and `approval-gates` (an agent run's requests) have different statuses
+  and events.
+- **A merged tag makes the generated surfaces worse.** A `mode` prop unions every mode's props, so the React, Angular
+  and generative-UI schemas allow props that do nothing in the current mode.
+- **The elements render in light DOM (decisions L4 and L6),** so slot-based composition isn't available, and the CSS is
+  already adopted once per element type, not once per instance.
+
+## Decision
+
+Converge the behaviour, not the tags.
+
+1. **No tag changes.** Every element keeps its tag, props, events and markup. Nothing is deprecated, so the React
+   wrappers, the Angular directives, the generative schemas and `registry.json` don't change.
+2. **Shared behaviour lives in `src/elements/internal/<name>.ts`.** A shared module follows the `summary-shell.ts`
+   pattern:
+   - the element passes its own class prefix (its `static ui`), so the markup the module renders, and the CSS keyed on
+     it, stay the element's own;
+   - it exports render helpers and, where there is state, a `ReactiveController`;
+   - it holds no copy, styles or element-specific words; labels are passed in.
+3. **A module's API stays open until a third element uses it.** Extract it from two elements, then adjust it while
+   converting the third, then treat it as settled.
+4. **Promote to `./headless` only when it's stable and useful outside the library.** Anything there is public API under
+   semver.
+
+## Definition of done for each extraction
+
+- The element's browser tests pass without being changed.
+- `node scripts/gen-elements.mjs --check`, `npm run check:angular` and `npm run check:generative` report no differences.
+- The element's module gets smaller, and `scripts/ratchet-baseline.json` records it (`check:ratchet --update`).
+
+## Size budget
+
+`scripts/check-ratchet.mjs` counts the KB each `src/elements/` module is over 30 KB. A new element over budget fails CI.
+An existing one can shrink but not grow; a shrink is locked in with `--update`.
+
+## Shared modules
+
+| Module | Covers | Used by |
+|---|---|---|
+| `summary-shell.ts` | Summary lifecycle: idle and error blocks, skeleton, streaming caret, Copy, Regenerate | `ai-summary`, `file-summary` |
+| `decision-bar.ts` | ⌘ / Ctrl + Enter to confirm and Escape to cancel (`decisionKey`), the ⌘↵ / Ctrl ↵ hint, the platform's modifier, the optional reason field | `approval-card`, `decision-card` |
+
+New modules are added to this table as they land.
+
+## Consequences
+
+- The number of tags stays the same. If a smaller public surface is the goal, that needs a separate decision about
+  which elements to remove.
+- Accessibility fixes to shared behaviour land once instead of in every element.
+- Feature work on an element already over 30 KB has to make room by extracting first.

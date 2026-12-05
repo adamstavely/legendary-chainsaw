@@ -86,61 +86,84 @@
     "literal spacing": 2
   },
   "src/elements/access-grants.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 4
   },
   "src/elements/access-request.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 10
   },
   "src/elements/active-days.ts": {
     "clock/environment read": 1
+  },
+  "src/elements/agent-crew.ts": {
+    "KB over the 30 KB element budget": 8
   },
   "src/elements/agent-cursors.ts": {
     "clock/environment read": 2,
     "literal line-height": 3,
     "literal border-radius": 1,
     "literal blurred shadow": 7,
-    "literal spacing": 18
+    "literal spacing": 18,
+    "KB over the 30 KB element budget": 70
   },
   "src/elements/agent-fleet.ts": {
     "clock/environment read": 1
+  },
+  "src/elements/agent-gallery.ts": {
+    "KB over the 30 KB element budget": 5
   },
   "src/elements/agent-graph.ts": {
     "clock/environment read": 6,
     "literal line-height": 4,
     "literal blurred shadow": 2,
-    "literal spacing": 12
+    "literal spacing": 12,
+    "KB over the 30 KB element budget": 81
+  },
+  "src/elements/agent-handoff.ts": {
+    "KB over the 30 KB element budget": 6
   },
   "src/elements/agent-inbox.ts": {
     "clock/environment read": 1,
-    "literal spacing": 5
+    "literal spacing": 5,
+    "KB over the 30 KB element budget": 35
   },
   "src/elements/agent-lanes.ts": {
     "clock/environment read": 1,
     "literal line-height": 2,
-    "literal spacing": 3
+    "literal spacing": 3,
+    "KB over the 30 KB element budget": 21
   },
   "src/elements/agent-ledger.ts": {
     "clock/environment read": 1,
-    "literal spacing": 3
+    "literal spacing": 3,
+    "KB over the 30 KB element budget": 9
   },
   "src/elements/agent-monitor.ts": {
     "clock/environment read": 1
   },
   "src/elements/agent-plan.ts": {
     "clock/environment read": 5,
-    "literal spacing": 30
+    "literal spacing": 30,
+    "KB over the 30 KB element budget": 44
   },
   "src/elements/agent-queue.ts": {
     "clock/environment read": 2,
     "literal line-height": 7,
-    "literal spacing": 11
+    "literal spacing": 11,
+    "KB over the 30 KB element budget": 86
   },
   "src/elements/agent-recap.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 2
+  },
+  "src/elements/agent-sequence.ts": {
+    "KB over the 30 KB element budget": 4
   },
   "src/elements/agent-steering.ts": {
     "clock/environment read": 3,
-    "literal spacing": 2
+    "literal spacing": 2,
+    "KB over the 30 KB element budget": 18
   },
   "src/elements/agent-team.ts": {
     "literal duration": 2,
@@ -154,7 +177,8 @@
   "src/elements/agent-tree.ts": {
     "clock/environment read": 4,
     "literal spacing": 13,
-    "background-position animation": 1
+    "background-position animation": 1,
+    "KB over the 30 KB element budget": 35
   },
   "src/elements/ai-answer.ts": {
     "clock/environment read": 2,
@@ -162,20 +186,51 @@
     "literal easing": 7,
     "literal line-height": 7,
     "literal border-radius": 1,
-    "literal spacing": 13
+    "literal spacing": 13,
+    "KB over the 30 KB element budget": 51
+  },
+  "src/elements/ai-search.ts": {
+    "KB over the 30 KB element budget": 3
+  },
+  "src/elements/ai-side-pane.ts": {
+    "KB over the 30 KB element budget": 25
   },
   "src/elements/ai-summary.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 25
+  },
+  "src/elements/ai-workspace.ts": {
+    "KB over the 30 KB element budget": 32
   },
   "src/elements/alert-feed.ts": {
     "clock/environment read": 1
   },
+  "src/elements/answer-arena.ts": {
+    "KB over the 30 KB element budget": 7
+  },
   "src/elements/api-keys.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 8
+  },
+  "src/elements/app-directory.ts": {
+    "KB over the 30 KB element budget": 34
+  },
+  "src/elements/app-picker.ts": {
+    "KB over the 30 KB element budget": 19
   },
   "src/elements/approval-card.ts": {
     "clock/environment read": 1,
-    "literal spacing": 1
+    "literal spacing": 1,
+    "KB over the 30 KB element budget": 49
+  },
+  "src/elements/approval-gates.ts": {
+    "KB over the 30 KB element budget": 22
+  },
+  "src/elements/artifact-panel.ts": {
+    "KB over the 30 KB element budget": 14
+  },
+  "src/elements/attestation-check.ts": {
+    "KB over the 30 KB element budget": 5
   },
   "src/elements/audit-trail.ts": {
     "clock/environment read": 1
@@ -186,88 +241,172 @@
   "src/elements/away-summary.ts": {
     "clock/environment read": 1
   },
+  "src/elements/background-tasks.ts": {
+    "KB over the 30 KB element budget": 16
+  },
+  "src/elements/bibliography.ts": {
+    "KB over the 30 KB element budget": 18
+  },
   "src/elements/billing-schedule.ts": {
-    "literal spacing": 19
+    "literal spacing": 19,
+    "KB over the 30 KB element budget": 29
   },
   "src/elements/branch-switcher.ts": {
     "clock/environment read": 1
   },
   "src/elements/breakdown-chart.ts": {
-    "literal spacing": 7
+    "literal spacing": 7,
+    "KB over the 30 KB element budget": 20
+  },
+  "src/elements/bubble-chart.ts": {
+    "KB over the 30 KB element budget": 1
+  },
+  "src/elements/budget-guard.ts": {
+    "KB over the 30 KB element budget": 6
+  },
+  "src/elements/cell-inspector.ts": {
+    "KB over the 30 KB element budget": 6
+  },
+  "src/elements/channel-setup.ts": {
+    "KB over the 30 KB element budget": 6
   },
   "src/elements/chat-composer.ts": {
     "clock/environment read": 1,
     "literal border-radius": 6,
-    "literal spacing": 4
+    "literal spacing": 4,
+    "KB over the 30 KB element budget": 168
   },
   "src/elements/chat-history.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 35
   },
   "src/elements/cited-answer.ts": {
-    "literal spacing": 13
+    "literal spacing": 13,
+    "KB over the 30 KB element budget": 48
+  },
+  "src/elements/claim-answer.ts": {
+    "KB over the 30 KB element budget": 18
+  },
+  "src/elements/clarifying-questions.ts": {
+    "KB over the 30 KB element budget": 4
+  },
+  "src/elements/client-context.ts": {
+    "KB over the 30 KB element budget": 48
+  },
+  "src/elements/code-block.ts": {
+    "KB over the 30 KB element budget": 20
+  },
+  "src/elements/collaboration-stream.ts": {
+    "KB over the 30 KB element budget": 16
+  },
+  "src/elements/color-picker.ts": {
+    "KB over the 30 KB element budget": 12
   },
   "src/elements/combobox.ts": {
     "hard-coded id": 1,
-    "literal spacing": 7
+    "literal spacing": 7,
+    "KB over the 30 KB element budget": 27
   },
   "src/elements/command-menu.ts": {
-    "literal spacing": 1
+    "literal spacing": 1,
+    "KB over the 30 KB element budget": 28
   },
   "src/elements/comment-thread.ts": {
     "clock/environment read": 3,
     "literal spacing": 3,
-    "background-position animation": 1
+    "background-position animation": 1,
+    "KB over the 30 KB element budget": 6
   },
   "src/elements/comments-panel.ts": {
     "clock/environment read": 2,
-    "literal spacing": 9
+    "literal spacing": 9,
+    "KB over the 30 KB element budget": 22
   },
   "src/elements/compact-breakdown.ts": {
     "literal line-height": 1,
-    "literal spacing": 1
+    "literal spacing": 1,
+    "KB over the 30 KB element budget": 4
+  },
+  "src/elements/configuration-release-control.ts": {
+    "KB over the 30 KB element budget": 44
+  },
+  "src/elements/conflict-radar.ts": {
+    "KB over the 30 KB element budget": 1
   },
   "src/elements/context-map.ts": {
     "literal duration": 2,
     "literal border-radius": 3,
     "literal spacing": 17,
-    "background-position animation": 1
+    "background-position animation": 1,
+    "KB over the 30 KB element budget": 46
+  },
+  "src/elements/context-tray.ts": {
+    "KB over the 30 KB element budget": 5
   },
   "src/elements/context-window.ts": {
     "clock/environment read": 1,
     "literal duration": 3,
     "literal border-radius": 1,
     "literal spacing": 6,
-    "background-position animation": 1
+    "background-position animation": 1,
+    "KB over the 30 KB element budget": 28
+  },
+  "src/elements/conversation-annotation.ts": {
+    "KB over the 30 KB element budget": 30
+  },
+  "src/elements/conversation-branches.ts": {
+    "KB over the 30 KB element budget": 4
+  },
+  "src/elements/coordinate-details.ts": {
+    "KB over the 30 KB element budget": 10
   },
   "src/elements/cover-flow.ts": {
     "clock/environment read": 3,
     "literal letter-spacing": 1,
-    "literal line-height": 2
+    "literal line-height": 2,
+    "KB over the 30 KB element budget": 1
+  },
+  "src/elements/data-handling-policy.ts": {
+    "KB over the 30 KB element budget": 29
+  },
+  "src/elements/data-region.ts": {
+    "KB over the 30 KB element budget": 1
   },
   "src/elements/data-table.ts": {
     "clock/environment read": 1,
-    "literal spacing": 1
+    "literal spacing": 1,
+    "KB over the 30 KB element budget": 38
   },
   "src/elements/date-range-picker.ts": {
     "clock/environment read": 1,
     "literal line-height": 3,
-    "literal spacing": 5
+    "literal spacing": 5,
+    "KB over the 30 KB element budget": 39
   },
   "src/elements/decision-card.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 7
   },
   "src/elements/decision-inbox.ts": {
     "literal spacing": 2
   },
   "src/elements/decision-tree.ts": {
-    "literal spacing": 18
+    "literal spacing": 18,
+    "KB over the 30 KB element budget": 45
   },
   "src/elements/delegate-board.ts": {
     "clock/environment read": 1,
-    "literal border-radius": 1
+    "literal border-radius": 1,
+    "KB over the 30 KB element budget": 22
+  },
+  "src/elements/diff-table.ts": {
+    "KB over the 30 KB element budget": 1
   },
   "src/elements/diff-timeline.ts": {
     "clock/environment read": 1
+  },
+  "src/elements/doc-status.ts": {
+    "KB over the 30 KB element budget": 8
   },
   "src/elements/dropzone.ts": {
     "clock/environment read": 1,
@@ -278,21 +417,80 @@
     "literal border-radius": 1,
     "literal blurred shadow": 1,
     "literal spacing": 7,
-    "background-position animation": 1
+    "background-position animation": 1,
+    "KB over the 30 KB element budget": 33
+  },
+  "src/elements/edit-region.ts": {
+    "KB over the 30 KB element budget": 6
   },
   "src/elements/email-draft.ts": {
-    "literal spacing": 10
+    "literal spacing": 10,
+    "KB over the 30 KB element budget": 28
+  },
+  "src/elements/engagement-quality.ts": {
+    "KB over the 30 KB element budget": 2
+  },
+  "src/elements/enrichment-grid.ts": {
+    "KB over the 30 KB element budget": 3
+  },
+  "src/elements/entity-details.ts": {
+    "KB over the 30 KB element budget": 8
+  },
+  "src/elements/eval-criteria-editor.ts": {
+    "KB over the 30 KB element budget": 9
+  },
+  "src/elements/eval-scorecard.ts": {
+    "KB over the 30 KB element budget": 32
+  },
+  "src/elements/evaluation-dataset-editor.ts": {
+    "KB over the 30 KB element budget": 69
+  },
+  "src/elements/evidence-list.ts": {
+    "KB over the 30 KB element budget": 1
   },
   "src/elements/experiment-card.ts": {
-    "literal spacing": 8
+    "literal spacing": 8,
+    "KB over the 30 KB element budget": 21
+  },
+  "src/elements/extraction-review.ts": {
+    "KB over the 30 KB element budget": 12
+  },
+  "src/elements/facet-sidebar.ts": {
+    "KB over the 30 KB element budget": 5
+  },
+  "src/elements/failure-clusters.ts": {
+    "KB over the 30 KB element budget": 1
   },
   "src/elements/fan-out-grid.ts": {
     "clock/environment read": 1,
-    "literal spacing": 7
+    "literal spacing": 7,
+    "KB over the 30 KB element budget": 11
+  },
+  "src/elements/feedback-rubric.ts": {
+    "KB over the 30 KB element budget": 2
+  },
+  "src/elements/file-import.ts": {
+    "KB over the 30 KB element budget": 7
+  },
+  "src/elements/file-summary.ts": {
+    "KB over the 30 KB element budget": 2
   },
   "src/elements/filter-menu.ts": {
     "literal duration": 1,
-    "literal spacing": 7
+    "literal spacing": 7,
+    "KB over the 30 KB element budget": 12
+  },
+  "src/elements/flow-builder.ts": {
+    "KB over the 30 KB element budget": 12
+  },
+  "src/elements/friction-profile.ts": {
+    "KB over the 30 KB element budget": 2
+  },
+  "src/elements/gate-config.ts": {
+    "KB over the 30 KB element budget": 2
+  },
+  "src/elements/generated-ui.ts": {
+    "KB over the 30 KB element budget": 22
   },
   "src/elements/ghosted-chat.ts": {
     "literal letter-spacing": 1,
@@ -305,25 +503,56 @@
   },
   "src/elements/glow-keyboard.ts": {
     "clock/environment read": 3,
-    "literal line-height": 1
+    "literal line-height": 1,
+    "KB over the 30 KB element budget": 11
   },
   "src/elements/gradient-text.ts": {
     "background-position animation": 1
+  },
+  "src/elements/hal-form.ts": {
+    "KB over the 30 KB element budget": 11
+  },
+  "src/elements/handoff-brief.ts": {
+    "KB over the 30 KB element budget": 13
+  },
+  "src/elements/handoff.ts": {
+    "KB over the 30 KB element budget": 10
+  },
+  "src/elements/heatmap.ts": {
+    "KB over the 30 KB element budget": 13
   },
   "src/elements/help-guide.ts": {
     "clock/environment read": 1
   },
   "src/elements/help-video.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 5
+  },
+  "src/elements/identifier-details.ts": {
+    "KB over the 30 KB element budget": 13
+  },
+  "src/elements/image-generation.ts": {
+    "KB over the 30 KB element budget": 4
+  },
+  "src/elements/image-grid.ts": {
+    "KB over the 30 KB element budget": 30
+  },
+  "src/elements/import-review.ts": {
+    "KB over the 30 KB element budget": 10
   },
   "src/elements/inline-diff.ts": {
-    "literal spacing": 3
+    "literal spacing": 3,
+    "KB over the 30 KB element budget": 27
+  },
+  "src/elements/instruction-editor.ts": {
+    "KB over the 30 KB element budget": 15
   },
   "src/elements/integration-beam.ts": {
     "clock/environment read": 2,
     "literal border-radius": 3,
     "literal blurred shadow": 2,
-    "literal spacing": 4
+    "literal spacing": 4,
+    "KB over the 30 KB element budget": 7
   },
   "src/elements/integration-flow.ts": {
     "literal font-weight": 2,
@@ -331,82 +560,188 @@
     "literal line-height": 2,
     "literal border-radius": 2,
     "literal blurred shadow": 1,
-    "literal spacing": 2
+    "literal spacing": 2,
+    "KB over the 30 KB element budget": 30
   },
   "src/elements/integration-grid.ts": {
     "literal border-radius": 2
   },
   "src/elements/integration-picker.ts": {
     "literal border-radius": 1,
-    "literal spacing": 3
+    "literal spacing": 3,
+    "KB over the 30 KB element budget": 30
   },
   "src/elements/integration-settings.ts": {
-    "literal spacing": 2
+    "literal spacing": 2,
+    "KB over the 30 KB element budget": 22
+  },
+  "src/elements/invoice-credit.ts": {
+    "KB over the 30 KB element budget": 2
+  },
+  "src/elements/json-viewer.ts": {
+    "KB over the 30 KB element budget": 39
+  },
+  "src/elements/judge-bracket.ts": {
+    "KB over the 30 KB element budget": 7
+  },
+  "src/elements/kill-switch.ts": {
+    "KB over the 30 KB element budget": 2
+  },
+  "src/elements/knowledge-promotion.ts": {
+    "KB over the 30 KB element budget": 4
+  },
+  "src/elements/knowledge-source-manager.ts": {
+    "KB over the 30 KB element budget": 39
+  },
+  "src/elements/kpi-board.ts": {
+    "KB over the 30 KB element budget": 14
   },
   "src/elements/kpi-chart.ts": {
-    "literal spacing": 8
+    "literal spacing": 8,
+    "KB over the 30 KB element budget": 5
   },
   "src/elements/layer-stack.ts": {
     "literal line-height": 2,
     "literal border-radius": 3
   },
+  "src/elements/line-items.ts": {
+    "KB over the 30 KB element budget": 6
+  },
+  "src/elements/lineage-graph.ts": {
+    "KB over the 30 KB element budget": 22
+  },
+  "src/elements/live-view.ts": {
+    "KB over the 30 KB element budget": 7
+  },
+  "src/elements/logo-cluster.ts": {
+    "KB over the 30 KB element budget": 2
+  },
+  "src/elements/loupe.ts": {
+    "KB over the 30 KB element budget": 19
+  },
+  "src/elements/map-itinerary.ts": {
+    "KB over the 30 KB element budget": 7
+  },
+  "src/elements/mcp-connection-manager.ts": {
+    "KB over the 30 KB element budget": 27
+  },
+  "src/elements/memory-graph.ts": {
+    "KB over the 30 KB element budget": 22
+  },
   "src/elements/memory-panel.ts": {
     "clock/environment read": 3,
     "literal duration": 1,
     "literal border-radius": 1,
-    "literal spacing": 13
+    "literal spacing": 13,
+    "KB over the 30 KB element budget": 64
+  },
+  "src/elements/mention-picker.ts": {
+    "KB over the 30 KB element budget": 36
   },
   "src/elements/message-actions.ts": {
     "literal duration": 1,
-    "literal spacing": 5
+    "literal spacing": 5,
+    "KB over the 30 KB element budget": 47
   },
   "src/elements/message-status.ts": {
     "clock/environment read": 1
   },
   "src/elements/metrics-dashboard.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 17
   },
   "src/elements/model-picker.ts": {
     "literal duration": 6,
     "literal line-height": 2,
     "literal border-radius": 1,
-    "literal spacing": 11
+    "literal spacing": 11,
+    "KB over the 30 KB element budget": 16
+  },
+  "src/elements/model-routing.ts": {
+    "KB over the 30 KB element budget": 33
+  },
+  "src/elements/model-settings.ts": {
+    "KB over the 30 KB element budget": 13
   },
   "src/elements/model-wheel.ts": {
     "clock/environment read": 3,
     "literal font-weight": 1
   },
+  "src/elements/money-flow.ts": {
+    "KB over the 30 KB element budget": 9
+  },
   "src/elements/multi-calendar.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 81
+  },
+  "src/elements/multimodal-input.ts": {
+    "KB over the 30 KB element budget": 9
+  },
+  "src/elements/multiplayer-thread.ts": {
+    "KB over the 30 KB element budget": 2
   },
   "src/elements/notification-stack.ts": {
     "literal spacing": 6
   },
   "src/elements/notifications.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 31
   },
   "src/elements/number-ticker.ts": {
     "literal spacing": 1
   },
+  "src/elements/org-chart.ts": {
+    "KB over the 30 KB element budget": 20
+  },
+  "src/elements/org-unit-card.ts": {
+    "KB over the 30 KB element budget": 3
+  },
   "src/elements/otp-input.ts": {
     "literal duration": 6,
     "literal letter-spacing": 1,
-    "literal border-radius": 6
+    "literal border-radius": 6,
+    "KB over the 30 KB element budget": 19
+  },
+  "src/elements/output-schema-builder.ts": {
+    "KB over the 30 KB element budget": 29
+  },
+  "src/elements/parallel-attempts.ts": {
+    "KB over the 30 KB element budget": 3
   },
   "src/elements/permission-request.ts": {
     "clock/environment read": 1,
     "literal line-height": 1,
-    "literal spacing": 8
+    "literal spacing": 8,
+    "KB over the 30 KB element budget": 27
   },
   "src/elements/person-hovercard.ts": {
     "clock/environment read": 1
   },
   "src/elements/plan-vs-actual.ts": {
     "clock/environment read": 1,
-    "literal spacing": 21
+    "literal spacing": 21,
+    "KB over the 30 KB element budget": 17
+  },
+  "src/elements/playbook-canvas.ts": {
+    "KB over the 30 KB element budget": 34
+  },
+  "src/elements/point-and-ask.ts": {
+    "KB over the 30 KB element budget": 1
+  },
+  "src/elements/policy-simulator.ts": {
+    "KB over the 30 KB element budget": 10
   },
   "src/elements/pr-link.ts": {
     "clock/environment read": 1
+  },
+  "src/elements/preview-frame.ts": {
+    "KB over the 30 KB element budget": 19
+  },
+  "src/elements/priority-list.ts": {
+    "KB over the 30 KB element budget": 9
+  },
+  "src/elements/problem-list.ts": {
+    "KB over the 30 KB element budget": 1
   },
   "src/elements/process-list.ts": {
     "clock/environment read": 1
@@ -416,7 +751,8 @@
   },
   "src/elements/project-card.ts": {
     "literal duration": 1,
-    "literal spacing": 11
+    "literal spacing": 11,
+    "KB over the 30 KB element budget": 11
   },
   "src/elements/project-flow.ts": {
     "hard-coded id": 2,
@@ -427,72 +763,195 @@
     "literal line-height": 5,
     "literal border-radius": 16,
     "literal blurred shadow": 12,
-    "literal spacing": 4
+    "literal spacing": 4,
+    "KB over the 30 KB element budget": 59
   },
   "src/elements/prompt-library.ts": {
     "clock/environment read": 1,
     "literal duration": 6,
     "literal line-height": 5,
     "literal border-radius": 1,
-    "literal spacing": 6
+    "literal spacing": 6,
+    "KB over the 30 KB element budget": 31
+  },
+  "src/elements/provider-connection.ts": {
+    "KB over the 30 KB element budget": 23
   },
   "src/elements/pull-request.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 3
+  },
+  "src/elements/quality-trend.ts": {
+    "KB over the 30 KB element budget": 3
+  },
+  "src/elements/query-builder.ts": {
+    "KB over the 30 KB element budget": 3
   },
   "src/elements/rate-limit-status.ts": {
     "clock/environment read": 1
   },
+  "src/elements/recipe-card.ts": {
+    "KB over the 30 KB element budget": 4
+  },
+  "src/elements/reflection-gate.ts": {
+    "KB over the 30 KB element budget": 18
+  },
   "src/elements/region-dach.ts": {
-    "literal spacing": 4
+    "literal spacing": 4,
+    "KB over the 30 KB element budget": 47
+  },
+  "src/elements/relationship-graph.ts": {
+    "KB over the 30 KB element budget": 5
+  },
+  "src/elements/reliance-gauge.ts": {
+    "KB over the 30 KB element budget": 26
+  },
+  "src/elements/request-log.ts": {
+    "KB over the 30 KB element budget": 5
+  },
+  "src/elements/response-selection.ts": {
+    "KB over the 30 KB element budget": 13
+  },
+  "src/elements/retrieval-inspector.ts": {
+    "KB over the 30 KB element budget": 10
+  },
+  "src/elements/retrieval-settings.ts": {
+    "KB over the 30 KB element budget": 19
   },
   "src/elements/review-center.ts": {
     "clock/environment read": 4,
-    "literal spacing": 28
+    "literal spacing": 28,
+    "KB over the 30 KB element budget": 99
+  },
+  "src/elements/review-queue.ts": {
+    "KB over the 30 KB element budget": 12
+  },
+  "src/elements/risk-register.ts": {
+    "KB over the 30 KB element budget": 11
   },
   "src/elements/roadmap-timeline.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 11
+  },
+  "src/elements/role-editor.ts": {
+    "KB over the 30 KB element budget": 9
   },
   "src/elements/route-map.ts": {
     "clock/environment read": 1
   },
   "src/elements/routine-form.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 3
+  },
+  "src/elements/run-checkpoints.ts": {
+    "KB over the 30 KB element budget": 28
+  },
+  "src/elements/run-compare.ts": {
+    "KB over the 30 KB element budget": 7
+  },
+  "src/elements/run-estimate.ts": {
+    "KB over the 30 KB element budget": 5
+  },
+  "src/elements/run-log.ts": {
+    "KB over the 30 KB element budget": 4
   },
   "src/elements/running-now.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 6
+  },
+  "src/elements/sandbox-log.ts": {
+    "KB over the 30 KB element budget": 16
   },
   "src/elements/saved-search-alerts.ts": {
     "clock/environment read": 1
   },
+  "src/elements/saved-views.ts": {
+    "KB over the 30 KB element budget": 9
+  },
   "src/elements/schedule-card.ts": {
     "clock/environment read": 1
+  },
+  "src/elements/scheduled-runs.ts": {
+    "KB over the 30 KB element budget": 4
+  },
+  "src/elements/schema-fields.ts": {
+    "KB over the 30 KB element budget": 1
   },
   "src/elements/search-history.ts": {
     "clock/environment read": 1
   },
+  "src/elements/search-results.ts": {
+    "KB over the 30 KB element budget": 5
+  },
   "src/elements/segmented-control.ts": {
-    "literal line-height": 1
+    "literal line-height": 1,
+    "KB over the 30 KB element budget": 14
+  },
+  "src/elements/selection-toolbar.ts": {
+    "KB over the 30 KB element budget": 10
+  },
+  "src/elements/selection-translate.ts": {
+    "KB over the 30 KB element budget": 2
   },
   "src/elements/session-list.ts": {
     "clock/environment read": 1
   },
+  "src/elements/setup-guide.ts": {
+    "KB over the 30 KB element budget": 3
+  },
+  "src/elements/share-panel.ts": {
+    "KB over the 30 KB element budget": 8
+  },
   "src/elements/signature-pad.ts": {
     "clock/environment read": 1
   },
+  "src/elements/skill-detail.ts": {
+    "KB over the 30 KB element budget": 5
+  },
+  "src/elements/skill-library.ts": {
+    "KB over the 30 KB element budget": 1
+  },
+  "src/elements/smart-recommendation.ts": {
+    "KB over the 30 KB element budget": 6
+  },
+  "src/elements/step-inspector.ts": {
+    "KB over the 30 KB element budget": 2
+  },
   "src/elements/stepper-form.ts": {
-    "literal spacing": 12
+    "literal spacing": 12,
+    "KB over the 30 KB element budget": 71
+  },
+  "src/elements/stories.ts": {
+    "KB over the 30 KB element budget": 23
+  },
+  "src/elements/structured-output.ts": {
+    "KB over the 30 KB element budget": 21
   },
   "src/elements/subagent-list.ts": {
     "clock/environment read": 1
   },
+  "src/elements/synthesis-notes.ts": {
+    "KB over the 30 KB element budget": 3
+  },
   "src/elements/task-board.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 15
   },
   "src/elements/team-roster.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 11
+  },
+  "src/elements/terms-dialog.ts": {
+    "KB over the 30 KB element budget": 22
+  },
+  "src/elements/text-annotator.ts": {
+    "KB over the 30 KB element budget": 25
   },
   "src/elements/text-reveal.ts": {
     "literal spacing": 1
+  },
+  "src/elements/text-to-speech.ts": {
+    "KB over the 30 KB element budget": 3
   },
   "src/elements/thinking-loader.ts": {
     "clock/environment read": 1
@@ -503,14 +962,19 @@
     "literal easing": 3,
     "literal border-radius": 2,
     "literal spacing": 5,
-    "background-position animation": 1
+    "background-position animation": 1,
+    "KB over the 30 KB element budget": 25
   },
   "src/elements/time-details.ts": {
     "clock/environment read": 2
   },
   "src/elements/toaster.ts": {
     "clock/environment read": 1,
-    "literal spacing": 5
+    "literal spacing": 5,
+    "KB over the 30 KB element budget": 18
+  },
+  "src/elements/tool-access-map.ts": {
+    "KB over the 30 KB element budget": 11
   },
   "src/elements/tool-call-card.ts": {
     "clock/environment read": 1,
@@ -518,21 +982,43 @@
     "literal line-height": 2,
     "literal border-radius": 1,
     "literal spacing": 8,
-    "background-position animation": 1
+    "background-position animation": 1,
+    "KB over the 30 KB element budget": 26
+  },
+  "src/elements/tool-configuration.ts": {
+    "KB over the 30 KB element budget": 35
+  },
+  "src/elements/tool-permissions.ts": {
+    "KB over the 30 KB element budget": 15
   },
   "src/elements/trace-waterfall.ts": {
     "clock/environment read": 2,
-    "literal spacing": 5
+    "literal spacing": 5,
+    "KB over the 30 KB element budget": 56
+  },
+  "src/elements/transcript-review.ts": {
+    "KB over the 30 KB element budget": 41
+  },
+  "src/elements/tree-select.ts": {
+    "KB over the 30 KB element budget": 7
   },
   "src/elements/trigger-builder.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 28
   },
   "src/elements/usage-meter.ts": {
     "clock/environment read": 1,
-    "literal spacing": 2
+    "literal spacing": 2,
+    "KB over the 30 KB element budget": 30
   },
   "src/elements/validity-badge.ts": {
     "clock/environment read": 1
+  },
+  "src/elements/verification-queue.ts": {
+    "KB over the 30 KB element budget": 15
+  },
+  "src/elements/version-history.ts": {
+    "KB over the 30 KB element budget": 18
   },
   "src/elements/voice-orb.ts": {
     "clock/environment read": 3,
@@ -540,13 +1026,18 @@
     "literal spacing": 1
   },
   "src/elements/webhooks.ts": {
-    "clock/environment read": 1
+    "clock/environment read": 1,
+    "KB over the 30 KB element budget": 6
   },
   "src/elements/work-item.ts": {
     "clock/environment read": 1
   },
+  "src/elements/workflow-canvas.ts": {
+    "KB over the 30 KB element budget": 26
+  },
   "src/elements/world-map.ts": {
-    "literal spacing": 4
+    "literal spacing": 4,
+    "KB over the 30 KB element budget": 22
   },
   "src/elements/writing-assistant.ts": {
     "literal duration": 10,
@@ -555,65 +1046,8 @@
     "literal border-radius": 4,
     "literal blurred shadow": 4,
     "literal spacing": 4,
-    "background-position animation": 1
-  },
-  "screens/agent-chat.tsx": {
-    "literal letter-spacing": 1,
-    "literal spacing": 86
-  },
-  "screens/agent-run.tsx": {
-    "clock/environment read": 6,
-    "literal spacing": 40
-  },
-  "screens/analytics.tsx": {
-    "literal font-size": 2,
-    "literal letter-spacing": 1,
-    "literal spacing": 37
-  },
-  "screens/app-shell-flat.tsx": {
-    "literal spacing": 10
-  },
-  "screens/app-shell-workspace.tsx": {
-    "literal spacing": 9
-  },
-  "screens/app-shell.tsx": {
-    "literal letter-spacing": 2,
-    "literal border-radius": 1,
-    "literal blurred shadow": 2,
-    "literal spacing": 135
-  },
-  "screens/assistant-home.tsx": {
-    "clock/environment read": 1,
-    "literal letter-spacing": 1,
-    "literal border-radius": 1,
-    "literal spacing": 53
-  },
-  "screens/crm.tsx": {
-    "literal font-family": 1,
-    "literal spacing": 53
-  },
-  "screens/evals.tsx": {
-    "literal font-family": 2,
-    "literal spacing": 44
-  },
-  "screens/files.tsx": {
-    "literal spacing": 11
-  },
-  "screens/folder.tsx": {
-    "literal spacing": 22
-  },
-  "screens/integrations.tsx": {
-    "literal spacing": 38
-  },
-  "screens/onboarding.tsx": {
-    "literal duration": 4,
-    "literal letter-spacing": 1,
-    "literal spacing": 106
-  },
-  "screens/settings-billing.tsx": {
-    "literal font-family": 1,
-    "literal letter-spacing": 1,
-    "literal spacing": 79
+    "background-position animation": 1,
+    "KB over the 30 KB element budget": 21
   },
   "illustrations/glass-folder.tsx": {
     "literal font-family": 1,

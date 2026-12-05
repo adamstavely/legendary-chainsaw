@@ -75,7 +75,7 @@ describe("tc-terms-dialog", () => {
     const title = el.querySelector("h2.tc-head__title")!;
     expect(title.textContent).toBe("Terms of Service");
     expect(d.getAttribute("aria-labelledby")).toBe(title.id);
-    expect(el.querySelector(".ui-tdlg__meta")!.textContent).toBe("Version 4.0 · Effective 1 November 2026");
+    expect(el.querySelector(".tc-head__meta")!.textContent).toBe("Version 4.0 · Effective 1 November 2026");
     expect(document.activeElement).toBe(doc(el));
     expect(doc(el).getAttribute("role")).toBe("region");
     expect(doc(el).getAttribute("aria-label")).toBe("Terms of Service text");
@@ -97,7 +97,7 @@ describe("tc-terms-dialog", () => {
         await page.viewport(1000, 800);
         const el = await opened({ acknowledger: "Rowan Reyes", look });
         const ack = el.querySelector<HTMLElement>(".tc-head__sub .ui-tdlg__ack")!;
-        const meta = el.querySelector<HTMLElement>(".tc-head__aside .ui-tdlg__meta")!;
+        const meta = el.querySelector<HTMLElement>(".tc-head__aside .tc-head__meta")!;
         const close = el.querySelector<HTMLElement>(".ui-tdlg__close")!;
         expect(ack.textContent!.replace(/\s+/g, " ").trim()).toBe("I, Rowan Reyes, Acknowledge & Agree that:");
         expect(meta.textContent).toBe("Version 4.0 · Effective 1 November 2026");

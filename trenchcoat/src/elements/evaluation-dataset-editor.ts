@@ -1386,13 +1386,9 @@ export class TcEvaluationDatasetEditor extends TcElement {
 .ui-eds__pill[data-tone="pink"] { background: var(--tc-tone-pink-bg); color: var(--tc-tone-pink-fg); }
 .ui-eds__pill[data-tone="rose"] { background: var(--tc-tone-rose-bg); color: var(--tc-tone-rose-fg); }
 .ui-eds__pill[data-tone="none"] { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
-.ui-eds__change[data-kind="new"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-.ui-eds__change[data-kind="edited"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
+.ui-eds__change[data-kind="new"] { background: linear-gradient(var(--tc-status-success-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-success-fg); }
+.ui-eds__change[data-kind="edited"] { background: linear-gradient(var(--tc-status-info-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-info-fg); }
 .ui-eds__change[data-kind="run"] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
-/* Clean's status fills are see-through: on a hovered or open row they'd take on its tint and lose contrast, so they sit
-   on the card's own surface there */
-:where([data-look="clean"], [data-look="clean"] *).ui-eds__row:is(:hover, [data-open]) .ui-eds__change[data-kind="new"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-eds__row:is(:hover, [data-open]) .ui-eds__change[data-kind="edited"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
 /* The case just made from a run: an accent edge on its row */
 .ui-eds__row[data-from-run] { box-shadow: inset 2px 0 0 var(--tc-accent); }
 .ui-eds__flag { display: inline-grid; flex: none; place-items: center; }

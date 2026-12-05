@@ -1,6 +1,6 @@
 // The gallery's text as Markdown: one file per page, written by scripts/export-docs-md.mjs into docs/. Each page
 // follows the site's own, section by section – DocsPage.tsx and DocsSections.tsx for a component, App.tsx's focus view
-// for a block or screen, Foundations.tsx for the foundations – from the same data: the guidance files, the generated
+// for a block, Foundations.tsx for the foundations – from the same data: the guidance files, the generated
 // API, perf.json and the framework snippets. What the site shows behind a tab (each framework) is written out in full.
 // Prose that lives in those .tsx files is repeated here; change it in both places.
 import { posix } from "node:path";
@@ -77,7 +77,7 @@ export const FOUNDATION_PAGES: [string, string][] = [
 
 const pathOf = (p: Piece) => `${p.library}/${p.slug}.md`;
 /** The site gives elements a docs page. Blocks are elements too, with guidance and an API, which the site only searches –
- *  here they get the same page. Screens keep the plain one: their names can be a component's (Search Results). */
+ *  here they get the same page. */
 const hasDocsPage = (p: Piece) => DOCUMENTED.has(p.library) || (p.library === "blocks" && !!(GUIDANCE[p.slug] || API[p.slug]));
 
 /** Every file the export writes: [path under docs/, Markdown] */
@@ -173,12 +173,12 @@ const fileCount = (ps: Piece[]) => ps.reduce((n, p) => n + p.files.length, 0);
 function home() {
   return blocks(
     "# Trenchcoat",
-    "A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework can use, packaged with one stylesheet, `tokens.css`. Blocks and Screens are single React files you can copy.",
+    "A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework can use, packaged with one stylesheet, `tokens.css`. Blocks are single React files you can copy.",
     list(LIBRARY_META.map((lib) => `[${lib.label}](#/library/${lib.key}): ${piecesOf(lib.key).length}`)),
     section(
       "What's inside",
-      "The libraries stack: **Motion** primitives add movement, **Components** are the interactive pieces, **Blocks** combine components into sections, and **Screens** are whole pages in an app shell. **Illustrations** sit alongside for empty states and marketing.",
-      "Motion → Components → Blocks → Screens, + Illustrations",
+      "The libraries stack: **Motion** primitives add movement, **Components** are the interactive pieces, and **Blocks** combine components into sections. **Illustrations** sit alongside for empty states and marketing.",
+      "Motion → Components → Blocks, + Illustrations",
       ...LIBRARY_META.map((lib) => {
         const ps = piecesOf(lib.key);
         return sub(
@@ -192,7 +192,7 @@ function home() {
     ),
     section(
       "Standard and Clean",
-      'Every component comes in two styles, picked with its `look` prop: `"standard"` or `"clean"` (the default). They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same. Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Screens, Illustrations and Motion come in a single style.',
+      'Every component comes in two styles, picked with its `look` prop: `"standard"` or `"clean"` (the default). They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same. Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Illustrations and Motion come in a single style.',
       table(
         ["", "Standard", "Clean"],
         [
@@ -213,8 +213,8 @@ function home() {
       "Using a file",
       [
         "Components need `tokens/tokens.css` on the page – it holds every value they use. While they're ported to Lit, copy `src/components/<name>.tsx` together with `src/internal/`.",
-        "Blocks, Screens, Illustrations and Motion are self-contained: copy the file into your project, e.g. `components/ui/`, and import it from there.",
-        "If it imports another piece as `@/components/ui/<name>`, copy that file alongside – Screens build on App Shell, Blocks on components like Button and Kpi Chart.",
+        "Blocks, Illustrations and Motion are self-contained: copy the file into your project, e.g. `components/ui/`, and import it from there.",
+        "If it imports another piece as `@/components/ui/<name>`, copy that file alongside – Blocks build on components like Button and Kpi Chart.",
         'The styles are injected by the file itself. Theme it by overriding `--tc-` tokens in `tokens/tokens.css` or on any ancestor. Dark mode: `data-tc-theme="dark"` (or `.dark`) on an ancestor, `data-tc-theme="system"` to follow the OS. Reduced motion is respected automatically.',
         "Open any item here to see its file name, and use Replay to restart its animations.",
       ]
@@ -244,7 +244,7 @@ function libraryPage(lib: LibraryMeta) {
   );
 }
 
-// ── A block or screen: the focus view ─────────────────────────────────────────────────────────────────────────────
+// ── A block: the focus view ─────────────────────────────────────────────────────────────────────────────
 function focusPage(p: Piece) {
   const lib = LIBRARY_META.find((l) => l.key === p.library)!;
   const both = p.library === "blocks" && litBlocks.has(p.slug);

@@ -5,6 +5,7 @@ import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { shieldCheck } from "./internal/icons";
 import { RequestController, type RequestState } from "./internal/controllers";
 import type { Look } from "./internal/look";
 import { ModalController } from "./internal/modal";
@@ -64,8 +65,6 @@ export type TermsRecorder = (detail: TermsAcceptDetail, signal: AbortSignal) => 
 /** What's still missing before Accept, for `describeBlocked` */
 export type TermsBlocked = { unread: boolean; missing: TermsConsent[] };
 
-/* After Lucide: shield-check – the header's icon */
-const headIcon = svg`<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>`;
 const printIcon = svg`<path d="M4.5 5.75V2.5h7v3.25"></path><path d="M4.5 11.5H3.25a1.25 1.25 0 0 1-1.25-1.25v-3.25a1.25 1.25 0 0 1 1.25-1.25h9.5a1.25 1.25 0 0 1 1.25 1.25v3.25a1.25 1.25 0 0 1-1.25 1.25H11.5"></path><path d="M4.5 9.25h7v4.25h-7z"></path>`;
 const downloadIcon = svg`<path d="M8 2.5v8"></path><path d="M4.75 7.5 8 10.75l3.25-3.25"></path><path d="M2.75 13.25h10.5"></path>`;
 const closeIcon = svg`<path d="m4.25 4.25 7.5 7.5M11.75 4.25l-7.5 7.5"></path>`;
@@ -500,14 +499,12 @@ export class TcTermsDialog extends TcElement {
       this.printable ? this.tool(look, "ui-tdlg__print", "Print", printIcon, () => this.emit<TermsFileDetail>("tc-print", { version: this.version })) : null,
       this.downloadable ? this.tool(look, "ui-tdlg__download", "Download", downloadIcon, () => this.emit<TermsFileDetail>("tc-download", { version: this.version })) : null,
     ].filter(Boolean);
-    const top = html`${this.reaccept ? html`<span class="ui-tdlg__pill">Updated</span>` : nothing}${tools.length || !this.blocking
+    const aside = html`${this.reaccept ? html`<span class="ui-tdlg__pill">Updated</span>` : nothing}${tools.length || !this.blocking
       ? html`<span class="ui-tdlg__tools">${tools}${this.blocking ? nothing : this.tool(look, "ui-tdlg__close", this.closeLabel, closeIcon, () => this.dismiss(), this.busy)}</span>`
       : nothing}`;
-    // The right column: the tools, and under them the version and date, level with the acknowledgement on the left
-    const aside = html`<span class="ui-tdlg__head-tools">${top}</span>${meta ? html`<span class="ui-tdlg__meta">${meta}</span>` : nothing}`;
     const ack = this.acknowledger.trim();
     const subtitle = ack ? html`<span class="ui-tdlg__ack">I, <strong class="ui-tdlg__who">${ack}</strong>, ${this.acknowledgeLabel}</span>` : "";
-    return cardHead({ icon: headIcon, title: this.heading, subtitle, id: `${this.uid}-title`, level: 2, aside });
+    return cardHead({ icon: shieldCheck, iconSize: "lg", title: this.heading, subtitle, id: `${this.uid}-title`, level: 2, aside, meta });
   }
 
   private toc(look: Look) {
@@ -706,16 +703,8 @@ export class TcTermsDialog extends TcElement {
 
 /* The panel: header, the text card (it takes the room), the foot */
 .ui-tdlg__panel { display: flex; flex-direction: column; height: 100%; min-height: 0; container-type: inline-size; }
-/* The header's bottoms line up: the acknowledgement on the left, the version and date under the tools on the right */
-.ui-tdlg__dialog .tc-head { align-items: flex-end; }
-.ui-tdlg__dialog .tc-head__aside { flex-direction: column; align-items: flex-end; gap: var(--tc-space-1); }
-/* A larger shield beside the title: the box 28 → 40px, the glyph in step (scaled from the header tokens, both looks) */
-.ui-tdlg__dialog .tc-head .tc-head__icon { width: calc(var(--tc-head-icon-size) * 10 / 7); height: calc(var(--tc-head-icon-size) * 10 / 7); }
-.ui-tdlg__dialog .tc-head .tc-head__icon > svg.tc-head__glyph { width: calc(var(--tc-head-glyph) * 1.4); height: calc(var(--tc-head-glyph) * 1.4); }
-.ui-tdlg__head-tools { display: flex; align-items: center; gap: var(--tc-space-2); }
 .ui-tdlg__ack { color: var(--tc-text-primary); }
 .ui-tdlg__who { font-weight: var(--tc-font-weight-semibold); }
-.ui-tdlg__meta { color: var(--tc-subtitle-color); font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); white-space: nowrap; }
 .ui-tdlg__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }
 .ui-tdlg__tools { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); }
 .ui-tdlg__tool { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }

@@ -353,7 +353,6 @@ function CategoryPage({ category, mode }: { category: string; mode: Mode }) {
 const TEASERS: Record<string, string[]> = {
   components: ["agent-plan", "kpi-chart", "chat-composer"],
   blocks: ["kpi-board", "pricing-plans", "task-board"],
-  screens: ["analytics", "crm", "agent-chat"],
   illustrations: ["voice-orb", "world-map", "glass-folder"],
   motion: ["number-ticker", "gradient-text", "tilt-card"],
 };
@@ -363,7 +362,7 @@ const teaser = (library: string) => {
   return [...picked, ...list.filter((e) => !picked.includes(e))].slice(0, 3);
 };
 
-/** The landing page: what Trenchcoat is, the five libraries, and the two component styles */
+/** The landing page: what Trenchcoat is, the four libraries, and the two component styles */
 function Home() {
   const compare = ["button", "change-summary", "segmented-control"].map((slug) => ENTRIES.find((e) => e.id === slug)!);
   useEffect(() => {
@@ -375,7 +374,7 @@ function Home() {
         <h1>Trenchcoat</h1>
         <p className="lede">
           A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework
-          can use, packaged with one stylesheet, <code>tokens.css</code>. Blocks and Screens are single React files you can copy.
+          can use, packaged with one stylesheet, <code>tokens.css</code>. Blocks are single React files you can copy.
         </p>
         <div className="stats">
           {LIBRARY_INFO.map((lib) => (
@@ -390,12 +389,11 @@ function Home() {
       <section>
         <h2 className="cathead">What's inside</h2>
         <p className="intro">
-          The libraries stack: <b>Motion</b> primitives add movement, <b>Components</b> are the interactive pieces, <b>Blocks</b> combine
-          components into sections, and <b>Screens</b> are whole pages in an app shell. <b>Illustrations</b> sit alongside for empty states
-          and marketing.
+          The libraries stack: <b>Motion</b> primitives add movement, <b>Components</b> are the interactive pieces, and <b>Blocks</b> combine
+          components into sections. <b>Illustrations</b> sit alongside for empty states and marketing.
         </p>
         <div className="layers" aria-hidden>
-          <span>Motion</span>→<span>Components</span>→<span>Blocks</span>→<span>Screens</span>
+          <span>Motion</span>→<span>Components</span>→<span>Blocks</span>
           <span className="aside">+ Illustrations</span>
         </div>
         <div className="libgrid">
@@ -435,7 +433,7 @@ function Home() {
         <p className="intro">
           Every component comes in two styles, picked with its <code>look</code> prop: <code>"standard"</code> or <code>"clean"</code> (the default).
           They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same.
-          Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Screens,
+          Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks,
           Illustrations and Motion come in a single style.
         </p>
         <table className="compare">
@@ -503,12 +501,12 @@ function Home() {
             <code>src/components/&lt;name&gt;.tsx</code> together with <code>src/internal/</code>.
           </li>
           <li>
-            Blocks, Screens, Illustrations and Motion are self-contained: copy the file into your project, e.g. <code>components/ui/</code>, and
+            Blocks, Illustrations and Motion are self-contained: copy the file into your project, e.g. <code>components/ui/</code>, and
             import it from there.
           </li>
           <li>
-            If it imports another piece as <code>@/components/ui/&lt;name&gt;</code>, copy that file alongside – Screens build on App Shell,
-            Blocks on components like Button and Kpi Chart.
+            If it imports another piece as <code>@/components/ui/&lt;name&gt;</code>, copy that file alongside – Blocks build on
+            components like Button and Kpi Chart.
           </li>
           <li>
             The styles are injected by the file itself. Theme it by overriding <code>--tc-</code> tokens in <code>tokens/tokens.css</code> or

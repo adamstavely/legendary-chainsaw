@@ -419,12 +419,9 @@ export class TcCoOccurrence extends TcElement {
 .ui-coc__id + .ui-coc__seen::before { content: "·"; margin-right: var(--tc-space-1-5); }
 /* Strength: the words and up to three bars – never colour alone */
 .ui-coc__strength { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; }
-.ui-coc__strength[data-strength="always"] { background: var(--tc-status-danger-bg); box-shadow: none; color: var(--tc-status-danger-fg); }
-.ui-coc__strength[data-strength="frequent"] { background: var(--tc-status-warning-bg); box-shadow: none; color: var(--tc-status-warning-fg); }
-/* Clean's status fills are see-through: on a hovered or open row they'd take on its tint and lose contrast, so they sit
-   on the card's own surface there */
-:where([data-look="clean"], [data-look="clean"] *).ui-coc__row:is(:hover, .ui-coc__item[data-open] *) .ui-coc__strength[data-strength="always"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-coc__row:is(:hover, .ui-coc__item[data-open] *) .ui-coc__strength[data-strength="frequent"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
+/* Status fills sit on the card surface: Clean's are see-through and would take on a row's tint */
+.ui-coc__strength[data-strength="always"] { background: linear-gradient(var(--tc-status-danger-bg) 0 0), var(--tc-surface-raised); box-shadow: none; color: var(--tc-status-danger-fg); }
+.ui-coc__strength[data-strength="frequent"] { background: linear-gradient(var(--tc-status-warning-bg) 0 0), var(--tc-surface-raised); box-shadow: none; color: var(--tc-status-warning-fg); }
 .ui-coc__bars { display: inline-flex; align-items: flex-end; gap: var(--tc-space-0-5); height: 10px; }
 .ui-coc__bar { display: block; width: 3px; border-radius: var(--tc-radius-2xs); background: currentColor; opacity: 0.25; }
 .ui-coc__bar:nth-child(1) { height: 4px; }
