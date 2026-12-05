@@ -108,6 +108,9 @@ export const cardHeadCss = /* css */ `
 /* meta: the aside is a column – the tools, then the meta line, level with the subtitle */
 .tc-head[data-meta] { align-items: flex-end; }
 .tc-head[data-meta] > .tc-head__aside { flex-direction: column; align-items: flex-end; gap: var(--tc-space-1); }
+/* The text keeps to the bottom of its row, so the subtitle's last line and the meta share a bottom edge whatever the
+   fonts make of the text's height beside the icon */
+.tc-head[data-meta] .tc-head__text { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; }
 .tc-head__tools { display: flex; align-items: center; gap: var(--tc-space-2); }
 .tc-head__meta { color: var(--tc-subtitle-color); font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); white-space: nowrap; }
 /* iconSize "lg": the box and the glyph scaled from the header tokens, so both looks keep their proportions */
