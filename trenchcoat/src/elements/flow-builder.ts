@@ -1,19 +1,23 @@
 import { html, nothing, svg, type PropertyValues, type TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import "./step-picker";
+import { defaultStepGroups, type StepPick, type StepPickerGroup, type StepPickerItem, type TcStepPicker } from "./step-picker";
 import { defaultWorkflowStatusLabels, workflowKind, workflowKindIcon, type WorkflowKind, type WorkflowKindInfo, type WorkflowStatus } from "./workflow-canvas";
 
 /*
  * <tc-flow-builder> – an automation drawn as a top-down flow you build in place. The trigger sits at the top and the
- * steps run down a column joined by lines; a + on every line opens a short menu of steps to insert there (AI step,
- * Send message, Wait, If / else, Approval – or the page's own). If / else forks into named paths side by side that
+ * steps run down a column joined by lines; a + on every line opens a <tc-step-picker> of steps to insert there (AI step,
+ * Send message, Wait, If / else, Approval – or the page's own). Kinds share tc-workflow-canvas's labels and icons. If / else forks into named paths side by side that
  * join again below. Steps are renamed in place, moved up and down within their path, and removed; Undo and Redo walk
  * the edits back and forth. Test run asks the page to run the flow, and while it does a light runs down the line into
  * the step that's working, each step with its status in a mark and a word.
  *   · the steps and the + buttons are one tab stop: ↑ / ↓ move through them in reading order, Home / End jump
+ *   · on a +: Enter opens the picker – type to search, ↑ / ↓ and Enter add a step, Escape returns to the +
  *   · on a step: Enter or F2 renames it, Alt + ↑ / ↓ moves it, Delete removes it; ⌘Z / Ctrl+Z undoes, ⇧⌘Z / Ctrl+Y redoes
  *   · narrow, an If / else's paths stack instead of sitting side by side
  * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
@@ -24,7 +28,7 @@ import { defaultWorkflowStatusLabels, workflowKind, workflowKindIcon, type Workf
 export type FlowStepStatus = WorkflowStatus;
 export type FlowStep = {
   id: string;
-  /** Sets the icon: llm, output, wait, condition, approval, tool, or the page's own */
+  /** Sets the label and icon, shared with tc-workflow-canvas: llm, output, wait, condition, approval, tool, or the page's own */
   kind: WorkflowKind;
   title: string;
   /** One quiet line under the title */
@@ -34,13 +38,9 @@ export type FlowStep = {
 };
 export type FlowBranch = { id: string; label: string; steps: FlowStep[] };
 export type FlowTrigger = { title: string; detail?: string; kind?: WorkflowKind };
-/** A step the + menu offers */
-export type FlowStepOption = {
-  id: string;
-  kind: WorkflowKind;
-  label: string;
-  /** One line on what it does */
-  description?: string;
+/** A step the + picker offers: a step picker item whose `group` is optional ("Other steps" without one) */
+export type FlowStepOption = Omit<StepPickerItem, "group"> & {
+  group?: string;
   /** For a step that forks: its paths' names, e.g. ["If", "Else"] */
   branches?: string[];
 };
@@ -51,18 +51,18 @@ export type FlowPlace = { list: string; index: number };
 export type FlowChange = { flow: FlowStep[]; change: "add" | "remove" | "move" | "rename" | "undo" | "redo"; id: string };
 export type FlowTestRun = { flow: FlowStep[] };
 
-/** Clock: Lucide (ISC, lucide.dev) – for Wait, which the workflow kinds lack */
-const waitInfo: WorkflowKindInfo = { label: "Wait", icon: svg`<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>` };
-export const defaultFlowKinds: Record<string, Partial<WorkflowKindInfo>> = { wait: waitInfo, output: { label: "Message" }, condition: { label: "If / else" } };
+/** @deprecated Empty: kinds now share `defaultWorkflowKinds` (which has Wait); pass your own through `kinds` */
+export const defaultFlowKinds: Record<string, Partial<WorkflowKindInfo>> = {};
 
-/** The + menu's steps – replace with your own */
+/** The + picker's steps – replace with your own */
 export const defaultFlowOptions: FlowStepOption[] = [
-  { id: "ai", kind: "llm", label: "AI step", description: "Asks a model to write, sort or pull out" },
-  { id: "message", kind: "output", label: "Send message", description: "Emails or posts to people you choose" },
-  { id: "wait", kind: "wait", label: "Wait", description: "Pauses for a time or until something happens" },
-  { id: "if-else", kind: "condition", label: "If / else", description: "Splits into two paths by a rule", branches: ["If", "Else"] },
-  { id: "approval", kind: "approval", label: "Approval", description: "Waits for a person to approve" },
+  { id: "ai", kind: "llm", group: "ai", label: "AI step", description: "Asks a model to write, sort or pull out", keywords: "llm model classify summarise extract" },
+  { id: "message", kind: "output", group: "output", label: "Send message", description: "Emails or posts to people you choose", keywords: "email notify post" },
+  { id: "wait", kind: "wait", group: "logic", label: "Wait", description: "Pauses for a time or until something happens", keywords: "delay sleep timer" },
+  { id: "if-else", kind: "condition", group: "logic", label: "If / else", description: "Splits into two paths by a rule", branches: ["If", "Else"], keywords: "condition branch" },
+  { id: "approval", kind: "approval", group: "people", label: "Approval", description: "Waits for a person to approve", keywords: "review sign off human" },
 ];
+const OTHER: StepPickerGroup = { id: "flb-other", label: "Other steps" };
 
 /* ---------- Pure helpers on a flow, exported for pages and tests ---------- */
 
@@ -181,9 +181,11 @@ export class TcFlowBuilder extends TcElement {
   @property({ attribute: false }) accessor trigger: FlowTrigger = { title: "When this happens" };
   /** The steps, in order, with If / else paths inside. Changed by the user unless a tc-flow-change listener calls preventDefault() */
   @property({ attribute: false }) accessor flow: FlowStep[] = [];
-  /** The steps the + menu offers */
+  /** The steps the + picker offers */
   @property({ attribute: false }) accessor options: FlowStepOption[] = defaultFlowOptions;
-  /** Labels and icons for kinds, merged over the defaults */
+  /** The picker's groups, in order – the step picker's own by default (Triggers, AI, Tools, Logic, People, Output) */
+  @property({ attribute: false }) accessor groups: StepPickerGroup[] = defaultStepGroups;
+  /** Labels and icons for kinds, merged over the shared workflow kinds (also passed to the picker) */
   @property({ attribute: false }) accessor kinds: Record<string, Partial<WorkflowKindInfo>> = {};
   /** Each step's state in a test run, by step id – a light runs into the one that's "running" */
   @property({ attribute: false }) accessor statuses: Record<string, FlowStepStatus> = {};
@@ -196,8 +198,11 @@ export class TcFlowBuilder extends TcElement {
   @state() private accessor history: { past: FlowStep[][]; future: FlowStep[][] } = { past: [], future: [] };
   /** The nav item that holds the tab stop */
   @state() private accessor active = "";
-  /** The + whose menu is open */
+  /** The + whose picker is open, and the button itself */
   @state() private accessor menuAt: string | null = null;
+  @state() private accessor menuAnchor: HTMLElement | null = null;
+  /** Ids of options added here, newest first – the picker's Recent */
+  @state() private accessor recent: string[] = [];
   /** The step or branch being renamed */
   @state() private accessor renaming: string | null = null;
   /** A polite message for screen readers */
@@ -207,21 +212,12 @@ export class TcFlowBuilder extends TcElement {
   /** The flow this element last set itself; any other new value is the page's and starts the history afresh */
   private own: FlowStep[] | null = null;
 
-  override disconnectedCallback() {
-    super.disconnectedCallback();
-    document.removeEventListener("pointerdown", this.onOutside, true);
-  }
-
   protected override willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
     if (changed.has("flow") && this.flow !== this.own && (this.history.past.length || this.history.future.length)) this.history = { past: [], future: [] };
   }
 
   protected override updated(changed: PropertyValues) {
-    if (changed.has("menuAt")) {
-      if (this.menuAt) document.addEventListener("pointerdown", this.onOutside, true);
-      else document.removeEventListener("pointerdown", this.onOutside, true);
-    }
     if (changed.has("renaming") && this.renaming) {
       const input = this.querySelector<HTMLInputElement>(".ui-flb__rename");
       input?.focus();
@@ -230,10 +226,10 @@ export class TcFlowBuilder extends TcElement {
   }
 
   private kind(kind: string) {
-    return workflowKind(kind, { ...defaultFlowKinds, ...this.kinds });
+    return workflowKind(kind, this.kinds);
   }
   private kindIcon(kind: string) {
-    return workflowKindIcon(kind, { ...defaultFlowKinds, ...this.kinds });
+    return workflowKindIcon(kind, this.kinds);
   }
   private statusWord(s: FlowStepStatus) {
     return this.statusLabels[s] ?? defaultWorkflowStatusLabels[s];
@@ -261,7 +257,10 @@ export class TcFlowBuilder extends TcElement {
   }
   private focusKey(key: string) {
     this.active = key;
-    void this.updateComplete.then(() => this.querySelector<HTMLElement>(`[data-nav="${CSS.escape(key)}"]`)?.focus());
+    // After the picker has closed too, so its own return of focus to the + doesn't win
+    void this.updateComplete
+      .then(() => this.picker?.updateComplete)
+      .then(() => this.querySelector<HTMLElement>(`[data-nav="${CSS.escape(key)}"]`)?.focus());
   }
   private onNavKey(e: KeyboardEvent) {
     const target = e.target as HTMLElement;
@@ -295,14 +294,13 @@ export class TcFlowBuilder extends TcElement {
     const id = `${option.id}-${++stepCount}`;
     const step: FlowStep = { id, kind: option.kind, title: option.label };
     if (option.branches?.length) step.branches = option.branches.map((label, i) => ({ id: `${id}-path-${i + 1}`, label, steps: [] }));
-    const list = at.list === "root" ? this.flow : (flowBranch(this.flow, at.list)?.steps ?? []);
-    const before = list[at.index - 1];
-    const where = before ? `after ${before.title}` : at.list === "root" ? "after the trigger" : `at the start of ${flowBranch(this.flow, at.list)?.label ?? "the path"}`;
+    const where = this.whereOf(at, "after the trigger");
     this.menuAt = null;
     if (!this.commit(flowInsert(this.flow, at, step), "add", id, `Added ${option.label} ${where}`)) {
       this.focusKey(`add:${at.list}:${at.index}`);
       return;
     }
+    this.recent = [option.id, ...this.recent.filter((r) => r !== option.id)].slice(0, 4);
     this.focusKey(`step:${id}`);
   }
   private removeStep(step: FlowStep) {
@@ -364,72 +362,94 @@ export class TcFlowBuilder extends TcElement {
     this.emit<FlowTestRun>("tc-test-run", { flow: this.flow });
   }
 
-  /* ---------- The + menu ---------- */
+  /* ---------- The + picker ---------- */
 
-  private onOutside = (e: Event) => {
-    if (!this.menuAt) return;
-    const wrap = this.querySelector(`[data-menu-wrap="${CSS.escape(this.menuAt)}"]`);
-    if (wrap && e.composedPath().includes(wrap)) return;
-    this.menuAt = null;
-  };
-  private openMenu(key: string) {
+  private get picker() {
+    return this.querySelector<TcStepPicker>(".ui-flb__picker");
+  }
+  private openMenu(key: string, button: HTMLElement) {
     this.active = key;
     this.menuAt = this.menuAt === key ? null : key;
-    if (this.menuAt) void this.updateComplete.then(() => this.querySelector<HTMLElement>(".ui-flb__menu-item")?.focus());
+    this.menuAnchor = this.menuAt ? button : null;
+    // Each + starts with an empty search
+    const picker = this.picker;
+    if (this.menuAt && picker) picker.query = "";
   }
-  private closeMenu() {
-    const key = this.menuAt;
-    this.menuAt = null;
-    if (key) this.focusKey(key);
+  /** The options as the picker's items, each under its group or "Other steps" ("Steps" when none has one) */
+  private pickerItems() {
+    const known = new Set(this.groups.map((g) => g.id));
+    const items: StepPickerItem[] = this.options.map((o) => ({ ...o, group: o.group && known.has(o.group) ? o.group : OTHER.id }));
+    const other = items.filter((i) => i.group === OTHER.id).length;
+    return { items, groups: other ? [...this.groups, other === items.length ? { ...OTHER, label: "Steps" } : OTHER] : this.groups };
   }
-  private onMenuKey(e: KeyboardEvent) {
-    const items = [...this.querySelectorAll<HTMLElement>(".ui-flb__menu-item")];
-    const i = items.indexOf(e.target as HTMLElement);
-    const to = e.key === "ArrowDown" ? (i + 1) % items.length : e.key === "ArrowUp" ? (i - 1 + items.length) % items.length : e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : -1;
-    if (to >= 0) {
-      e.preventDefault();
-      e.stopPropagation();
-      items[to]?.focus();
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      this.closeMenu();
-    } else if (e.key === "Tab") this.menuAt = null;
+  private onPick(e: CustomEvent<StepPick>) {
+    // tc-flow-change is the flow builder's event; the picker's stay inside
+    e.stopPropagation();
+    e.preventDefault();
+    const at = this.placeOf(this.menuAt);
+    const option = this.options.find((o) => o.id === e.detail.id);
+    if (at && option) this.addStep(option, at);
+  }
+  /** "add:<list>:<index>" as a place */
+  private placeOf(key: string | null): FlowPlace | null {
+    const m = key && /^add:(.+):(\d+)$/.exec(key);
+    return m ? { list: m[1], index: Number(m[2]) } : null;
+  }
+  /** Where a place is, in words: "after Sort the request", "at the start of Factual error" */
+  private whereOf(at: FlowPlace, start = "at the start of the flow") {
+    const branch = at.list === "root" ? null : flowBranch(this.flow, at.list);
+    const prev = (branch ? branch.steps : this.flow)[at.index - 1];
+    return prev ? `after ${prev.title}` : branch ? `at the start of ${branch.label}` : start;
+  }
+
+  private renderPicker() {
+    if (this.readonly) return nothing;
+    const { items, groups } = this.pickerItems();
+    const at = this.placeOf(this.menuAt);
+    const where = at ? this.whereOf(at) : "";
+    return html`<tc-step-picker
+      class="ui-flb__picker"
+      id=${`${this.uid}-picker`}
+      layout="popover"
+      heading="Add a step"
+      description=${where ? where.charAt(0).toUpperCase() + where.slice(1) : ""}
+      .items=${items}
+      .groups=${groups}
+      .recent=${this.recent}
+      .kinds=${this.kinds}
+      .anchor=${this.menuAnchor}
+      .open=${!!this.menuAt && !!this.menuAnchor}
+      @tc-pick=${this.onPick}
+      @tc-open-change=${(e: CustomEvent<{ open: boolean }>) => {
+        e.stopPropagation();
+        if (!e.detail.open) this.menuAt = this.menuAnchor = null;
+      }}
+      @tc-query-change=${(e: Event) => e.stopPropagation()}
+    ></tc-step-picker>`;
   }
 
   /* ---------- Rendering ---------- */
 
-  private renderLink(list: string, index: number, steps: FlowStep[], label: string) {
+  private renderLink(list: string, index: number, steps: FlowStep[]) {
     const next = steps[index];
     const flow = next && this.statuses[next.id] === "running";
     const done = next && (this.statuses[next.id] === "done" || this.statuses[next.id] === "failed");
     if (this.readonly) return html`<div class="ui-flb__link" ?data-flow=${flow} ?data-done=${done} aria-hidden="true"></div>`;
     const key = `add:${list}:${index}`;
     const open = this.menuAt === key;
-    const prev = steps[index - 1];
-    const where = prev ? `after ${prev.title}` : `at the start of ${label}`;
-    return html`<div class="ui-flb__link" ?data-flow=${flow} ?data-done=${done} data-menu-wrap=${key}>
+    const where = this.whereOf({ list, index });
+    return html`<div class="ui-flb__link" ?data-flow=${flow} ?data-done=${done}>
       <button
         type="button"
         class="ui-flb__add"
         data-nav=${key}
         tabindex=${this.tabKey === key ? 0 : -1}
-        aria-haspopup="menu"
+        aria-haspopup="dialog"
         aria-expanded=${open ? "true" : "false"}
-        aria-controls=${`${this.uid}-menu`}
-        @click=${() => this.openMenu(key)}
+        aria-controls=${ifDefined(open ? `${this.uid}-picker` : undefined)}
+        @click=${(e: Event) => this.openMenu(key, e.currentTarget as HTMLElement)}
         @focus=${() => (this.active = key)}
       >${icon(icons.add)}<span class="tc-sr-only">Add a step ${where}</span></button>
-      ${open
-        ? html`<div class="ui-flb__menu" id=${`${this.uid}-menu`} role="menu" aria-label=${`Add a step ${where}`} @keydown=${this.onMenuKey}>
-            ${this.options.map(
-              (o) => html`<button type="button" role="menuitem" tabindex="-1" class="ui-flb__menu-item" data-kind=${o.kind} @click=${() => this.addStep(o, { list, index })}>
-                <span class="ui-flb__icon">${this.kindIcon(o.kind)}</span>
-                <span class="ui-flb__menu-text"><span class="ui-flb__menu-label">${o.label}</span>${o.description ? html`<span class="ui-flb__menu-desc">${o.description}</span>` : nothing}</span>
-              </button>`,
-            )}
-          </div>`
-        : nothing}
     </div>`;
   }
 
@@ -514,7 +534,7 @@ export class TcFlowBuilder extends TcElement {
                           }
                         }}
                       ><span class="tc-sr-only">Path: </span>${b.label}</button>`}
-                  ${this.renderList(b.steps, b.id, b.label)}
+                  ${this.renderList(b.steps, b.id)}
                   <div class="ui-flb__fill" aria-hidden="true"></div>
                 </div>`,
               )}
@@ -523,13 +543,13 @@ export class TcFlowBuilder extends TcElement {
     </div>`;
   }
 
-  private renderList(steps: FlowStep[], list: string, label: string): TemplateResult {
+  private renderList(steps: FlowStep[], list: string): TemplateResult {
     return html`<div class="ui-flb__list" data-list=${list}>
-      ${this.renderLink(list, 0, steps, label)}
+      ${this.renderLink(list, 0, steps)}
       ${repeat(
         steps,
         (s) => s.id,
-        (s, i) => html`${this.renderStep(s, i, steps)}${this.renderLink(list, i + 1, steps, label)}`,
+        (s, i) => html`${this.renderStep(s, i, steps)}${this.renderLink(list, i + 1, steps)}`,
       )}
       ${list !== "root" && !steps.length ? html`<span class="ui-flb__none">No steps</span>` : nothing}
     </div>`;
@@ -567,10 +587,11 @@ export class TcFlowBuilder extends TcElement {
               ${this.trigger.detail ? html`<span class="ui-flb__detail">${this.trigger.detail}</span>` : nothing}
             </div>
           </div>
-          ${this.renderList(this.flow, "root", "the flow")}
+          ${this.renderList(this.flow, "root")}
           <div class="ui-flb__end" aria-hidden="true">End</div>
         </div>
       </div>
+      ${this.renderPicker()}
     `;
   }
 
@@ -669,13 +690,6 @@ button.ui-flb__title { cursor: text; }
 .ui-flb__add::after { content: ""; position: absolute; inset: calc(var(--tc-space-1) * -1); }
 .ui-flb__add svg { width: 12px; height: 12px; }
 .ui-flb__add:hover, .ui-flb__add[aria-expanded="true"] { background: var(--tc-accent-solid); box-shadow: none; color: var(--tc-text-on-accent); transform: scale(1.1); }
-.ui-flb__menu { position: absolute; z-index: var(--tc-z-dropdown); top: calc(50% + var(--tc-flb-add) / 2 + var(--tc-space-1)); left: 50%; translate: -50% 0; display: grid; gap: var(--tc-space-0-5); width: max-content; min-width: 220px; max-width: min(300px, 90cqi); padding: var(--tc-menu-padding); border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); }
-.ui-flb__menu-item { display: flex; align-items: center; gap: var(--tc-space-2-5); min-height: var(--tc-menu-item-h); padding: var(--tc-space-1-5) var(--tc-menu-item-px) !important; border-radius: var(--tc-menu-item-radius); color: var(--tc-text-primary); }
-.ui-flb__menu-item:hover, .ui-flb__menu-item:focus-visible { background: var(--tc-menu-item-hover); outline: none; }
-.ui-flb__menu-item .ui-flb__icon { width: 24px; height: 24px; }
-.ui-flb__menu-text { display: grid; min-width: 0; }
-.ui-flb__menu-label { font-size: var(--tc-menu-item-font-size); }
-.ui-flb__menu-desc { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 /* ----- If / else paths ----- */
 .ui-flb__branches { display: flex; align-items: stretch; justify-content: center; width: 100%; }
 .ui-flb__branch { position: relative; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; min-width: 200px; padding: 0 var(--tc-space-2); }
