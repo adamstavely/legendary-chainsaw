@@ -4,7 +4,7 @@
 
 # Tool Configuration
 
-**AI configuration** · New
+**Agent definition** · New
 
 A tool as its API reference entry: name as the title, signature and description, a doc table of parameters edited in place, an example call and the JSON Schema, with the approval it needs
 

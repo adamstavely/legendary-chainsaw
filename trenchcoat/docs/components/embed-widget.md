@@ -4,7 +4,7 @@
 
 # Embed Widget
 
-**AI configuration** · New
+**AI & chat** · New
 
 The chat a visitor opens on a website – a corner launcher with an unread count, and a panel with the agent's name and reply time, a greeting, starter questions, the conversation with a person taking over, a message field and a privacy line, styled by the site's accent, radius and side
 

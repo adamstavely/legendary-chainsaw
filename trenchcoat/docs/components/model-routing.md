@@ -4,7 +4,7 @@
 
 # Model Routing
 
-**AI configuration** · New
+**Models & providers** · New
 
 Routing rules as a route with a fallback chain, target health, breakers and residency, and a route test that lights up the path taken
 

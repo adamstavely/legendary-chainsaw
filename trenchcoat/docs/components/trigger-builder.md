@@ -4,7 +4,7 @@
 
 # Trigger Builder
 
-**Agents** · New
+**Workflows & triggers** · New
 
 “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 

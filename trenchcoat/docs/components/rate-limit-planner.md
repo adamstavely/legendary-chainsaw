@@ -4,7 +4,7 @@
 
 # Rate Limit Planner
 
-**AI configuration** · New
+**Models & providers** · New
 
 Plan when agent runs happen under one API rate limit – the day's load as a stepped area against the limit with the overflow hatched, the peak and time over in words, a bar per run to drag or move with the arrow keys, fixed runs, and Spread out to lower the peak
 

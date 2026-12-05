@@ -4,7 +4,7 @@
 
 # Trigger List
 
-**AI configuration** · New
+**Workflows & triggers** · New
 
 Every way an agent starts, one row each – schedule, webhook, event, email or manual in words, when it last fired and how often this week, errors in words, a switch to turn it off, Edit, and Add trigger by kind
 

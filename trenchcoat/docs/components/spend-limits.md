@@ -4,7 +4,7 @@
 
 # Spend Limits
 
-**AI configuration** · New
+**Governance & spend** · New
 
 Spend caps per member, team or API key – the workspace default on top, each row's spent of its cap in words and a meter, over-limit rows first, the cap edited in place, Block / Warn / Notify at the cap, Remove and Add limit
 
