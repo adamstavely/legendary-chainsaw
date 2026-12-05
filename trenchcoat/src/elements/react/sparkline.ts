@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSparkline, type SparklinePointFocus } from "../sparkline";
+import { type SparklinePointFocus } from "../sparkline";
 import { h } from "./internal";
+import { RawSparkline } from "./raw/sparkline";
 
 export type { SparklinePointFocus, SparklineTone, SparklineType } from "../sparkline";
 
-const RawSparkline = createComponent({
-  tagName: "tc-sparkline",
-  elementClass: TcSparkline,
-  react: React,
-  events: {
-    onTcPointFocus: "tc-point-focus" as EventName<CustomEvent<SparklinePointFocus>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSparkline>;
 type Owned = "onTcPointFocus" | "children";
 export type SparklineProps = Omit<RawProps, Owned> & {

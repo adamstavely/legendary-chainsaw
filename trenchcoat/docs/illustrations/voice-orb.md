@@ -9,7 +9,7 @@
 The face of a voice assistant – a sphere of dots that breathes, catches sound, collapses into a spinning ring while thinking and ripples when it speaks
 
 - **Element:** `<tc-voice-orb>`
-- **Size:** 9.7 KB gzip · 25.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -226,9 +226,7 @@ export class VoiceOrbExample {
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
-| `tc-press` | No | `el.addEventListener("tc-press", (e) => …)` | `ref.current.addEventListener("tc-press", …)` | `@tc-press="…"` | `(tc-press)="…($event)"` | `el.addEventListener("tc-press", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-press` | No | `el.addEventListener("tc-press", (e) => …)` | `onTcPress={…}` | `@tc-press="…"` | `(tc-press)="…($event)"` | `el.addEventListener("tc-press", …)` |
 
 ### Controlled
 

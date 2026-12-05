@@ -116,6 +116,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -312,11 +320,11 @@
    ],
    "events": {
     "tc-query-change": "onTcQueryChange",
-    "tc-export": "onTcExport",
     "tc-actor-change": null,
     "tc-action-change": null,
     "tc-range-change": null,
-    "tc-outcome-change": null
+    "tc-outcome-change": null,
+    "tc-export": "onTcExport"
    }
   }
  ],
@@ -376,6 +384,10 @@
     {
      "name": "timeZone",
      "attribute": "time-zone"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -601,7 +613,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27581,
-  "gzip": 8795
+  "min": 27943,
+  "gzip": 8930
  }
 }

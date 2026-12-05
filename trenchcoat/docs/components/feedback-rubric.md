@@ -9,7 +9,7 @@
 Rate an answer the useful way – rubric criteria, what kind of failure it was, and the answer it should have been, ready for training and evals
 
 - **Element:** `<tc-feedback-rubric>`
-- **Size:** 19.3 KB gzip · 77.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.5 KB gzip · 77.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class FeedbackRubricExample {
 | `submitLabel` | `submit-label` | `string` | `"Send rating"` | The label on the send button |
 | `payload` | – | `FeedbackRubricSubmit` | – | The payload Send fires with tc-submit – the rating, the answer and `meta` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -229,7 +230,7 @@ export class FeedbackRubricExample {
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-feedback-rubric :value="…">` | `<tc-feedback-rubric [value]="…">` | `<tc-feedback-rubric {value}>` |
 | `meta` | `el.meta = …;` | `<… meta={…} />` | `<tc-feedback-rubric :meta="…">` | `<tc-feedback-rubric [meta]="…">` | `<tc-feedback-rubric {meta}>` |
 
-*Also attributes: `heading`, `answer`, `sent`, `sending`, `submit-label` – see the API table.*
+*Also attributes: `heading`, `answer`, `sent`, `sending`, `submit-label`, `hide-icon` – see the API table.*
 
 ### Events
 

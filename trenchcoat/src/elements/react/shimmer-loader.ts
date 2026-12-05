@@ -1,11 +1,8 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcShimmerFade, TcShimmerText, TcSkeleton } from "../shimmer-loader";
 import { h, isNode, useStaged } from "./internal";
+import { RawSkeleton, RawShimmerText, RawShimmerFade } from "./raw/shimmer-loader";
 
-const RawSkeleton = createComponent({ tagName: "tc-skeleton", elementClass: TcSkeleton, react: React });
-const RawShimmerText = createComponent({ tagName: "tc-shimmer-text", elementClass: TcShimmerText, react: React });
-const RawShimmerFade = createComponent({ tagName: "tc-shimmer-fade", elementClass: TcShimmerFade, react: React });
 type RawShimmerFadeProps = React.ComponentProps<typeof RawShimmerFade>;
 
 export type { ShimmerFadePhase } from "../shimmer-loader";

@@ -116,13 +116,21 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
     {
      "name": "tc-promote",
      "detail": "",
-     "description": "Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }); cancelable – prevent it to save first and set `status` yourself",
+     "description": "Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }: KnowledgePromote); cancelable – prevent it to save first and set `status` yourself",
      "cancelable": true
     },
     {
@@ -326,6 +334,10 @@
     {
      "name": "locale",
      "attribute": "locale"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -516,7 +528,7 @@
   "windowed": false
  },
  "size": {
-  "min": 35199,
-  "gzip": 9987
+  "min": 35561,
+  "gzip": 10130
  }
 }

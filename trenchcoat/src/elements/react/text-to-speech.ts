@@ -1,23 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTextToSpeech, type TextToSpeechEnd, type TextToSpeechPitchChange, type TextToSpeechRateChange, type TextToSpeechStart, type TextToSpeechVoiceChange } from "../text-to-speech";
+import { type TextToSpeechEnd, type TextToSpeechPitchChange, type TextToSpeechRateChange, type TextToSpeechStart, type TextToSpeechVoiceChange } from "../text-to-speech";
 import { h, useControlled } from "./internal";
+import { RawTextToSpeech } from "./raw/text-to-speech";
 
 export type { TextToSpeechEnd, TextToSpeechPitchChange, TextToSpeechRateChange, TextToSpeechStart, TextToSpeechState, TextToSpeechVoiceChange } from "../text-to-speech";
 export { splitSentences } from "../text-to-speech";
 
-const RawTextToSpeech = createComponent({
-  tagName: "tc-text-to-speech",
-  elementClass: TcTextToSpeech,
-  react: React,
-  events: {
-    onTcRateChange: "tc-rate-change" as EventName<CustomEvent<TextToSpeechRateChange>>,
-    onTcPitchChange: "tc-pitch-change" as EventName<CustomEvent<TextToSpeechPitchChange>>,
-    onTcVoiceChange: "tc-voice-change" as EventName<CustomEvent<TextToSpeechVoiceChange>>,
-    onTcStart: "tc-start" as EventName<CustomEvent<TextToSpeechStart>>,
-    onTcEnd: "tc-end" as EventName<CustomEvent<TextToSpeechEnd>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTextToSpeech>;
 // onRateChange is also a React media-event prop: left out so ours replaces it
 type Owned = "heading" | "onRateChange" | "rate" | "pitch" | "voice" | "onTcRateChange" | "onTcPitchChange" | "onTcVoiceChange" | "onTcStart" | "onTcEnd" | "children";

@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcConversationAnnotation, type AnnotationExport, type ConversationAnnotationSend, type ConversationAnnotationValue, type ConversationAnnotationValueChange } from "../conversation-annotation";
+import { type AnnotationExport, type ConversationAnnotationSend, type ConversationAnnotationValue, type ConversationAnnotationValueChange } from "../conversation-annotation";
 import { h, useControlled } from "./internal";
+import { RawConversationAnnotation } from "./raw/conversation-annotation";
 
 export type { AnnotationExport, AnnotationLabel, AnnotationMessage, AnnotationSpan, AnnotationTone, ConversationAnnotationValue } from "../conversation-annotation";
 export { ANNOTATION_LABELS, ANNOTATION_RATING_LEVELS, annotationMatchesSource, prepareAnnotationExport } from "../conversation-annotation";
 
-const RawConversationAnnotation = createComponent({
-  tagName: "tc-conversation-annotation",
-  elementClass: TcConversationAnnotation,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ConversationAnnotationValueChange>>,
-    onTcSend: "tc-send" as EventName<CustomEvent<ConversationAnnotationSend>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawConversationAnnotation>;
 type Owned = "heading" | "value" | "defaultValue" | "onTcValueChange" | "onTcSend" | "onChange" | "children";
 export type ConversationAnnotationProps = Omit<RawProps, Owned> & {

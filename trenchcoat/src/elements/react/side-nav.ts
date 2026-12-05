@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSideNav, type SideNavCollapsedChange, type SideNavNavigate } from "../side-nav";
+import { type SideNavCollapsedChange, type SideNavNavigate } from "../side-nav";
 import { h, useControlled } from "./internal";
+import { RawSideNav } from "./raw/side-nav";
 
 export type { SideNavCollapsedChange, SideNavItem, SideNavLabels, SideNavNavigate } from "../side-nav";
 export { defaultSideNavLabels, SIDE_NAV_BRAND_ID } from "../side-nav";
 
-const RawSideNav = createComponent({
-  tagName: "tc-side-nav",
-  elementClass: TcSideNav,
-  react: React,
-  events: {
-    onTcNavigate: "tc-navigate" as EventName<CustomEvent<SideNavNavigate>>,
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<SideNavCollapsedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSideNav>;
 export type SideNavProps = Omit<RawProps, "current" | "collapsed" | "onTcNavigate" | "onTcCollapsedChange"> & {
   /** The current page's item id – controlled when given; your router sets it */

@@ -9,7 +9,7 @@
 Sources a knowledge base answers from – ingestion state and progress, docs and chunks, sync schedule, stale and duplicate warnings, and a handoff to chunk review
 
 - **Element:** `<tc-knowledge-source-manager>`
-- **Size:** 17.6 KB gzip · 62.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.8 KB gzip · 63.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,6 +212,7 @@ export class KnowledgeSourceManagerExample {
 | `accept` | `accept` | `string` | `""` | The files the panel's picker and drop area take, as an input's `accept`: ".pdf,.docx,text/*" |
 | `maxFileSize` | `max-file-size` | `number \| undefined` | `undefined` | The largest file the panel takes, in bytes; larger ones are turned away with a reason |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -268,7 +269,7 @@ export class KnowledgeSourceManagerExample {
 | `sources` | `el.sources = …;` | `<… sources={…} />` | `<tc-knowledge-source-manager :sources="…">` | `<tc-knowledge-source-manager [sources]="…">` | `<tc-knowledge-source-manager {sources}>` |
 | `schedules` | `el.schedules = …;` | `<… schedules={…} />` | `<tc-knowledge-source-manager :schedules="…">` | `<tc-knowledge-source-manager [schedules]="…">` | `<tc-knowledge-source-manager {schedules}>` |
 
-*Also attributes: `heading`, `selected`, `show`, `now`, `add-label`, `no-add`, `no-review`, `max-height` and 3 more – see the API table.*
+*Also attributes: `heading`, `selected`, `show`, `now`, `add-label`, `no-add`, `no-review`, `max-height` and 4 more – see the API table.*
 
 ### Events
 

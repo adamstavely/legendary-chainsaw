@@ -9,7 +9,7 @@
 Label and redact spans in a conversation, rate turns, correct answers as a diff, and send the reviewed example to a dataset
 
 - **Element:** `<tc-conversation-annotation>`
-- **Size:** 25.0 KB gzip · 96.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.1 KB gzip · 96.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class ConversationAnnotationExample {
 | `example` | – | `AnnotationExport` | – | The export copy tc-send carries: redacted text replaced by █ |
 | `staleRedaction` | – | `` | – | A redaction whose message no longer matches it: where it applies isn't known, so nothing is sent |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class ConversationAnnotationExample {
 | `correctRoles` | `el.correctRoles = …;` | `<… correctRoles={…} />` | `<tc-conversation-annotation :correctRoles="…">` | `<tc-conversation-annotation [correctRoles]="…">` | `<tc-conversation-annotation {correctRoles}>` |
 | `roleLabels` | `el.roleLabels = …;` | `<… roleLabels={…} />` | `<tc-conversation-annotation :roleLabels="…">` | `<tc-conversation-annotation [roleLabels]="…">` | `<tc-conversation-annotation {roleLabels}>` |
 
-*Also attributes: `heading`, `description`, `send-label`, `sending`, `sent`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `send-label`, `sending`, `sent`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 

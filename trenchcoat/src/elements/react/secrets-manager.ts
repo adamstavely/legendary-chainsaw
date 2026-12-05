@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSecretsManager, type Secret, type SecretDelete, type SecretSet, type SecretsChange } from "../secrets-manager";
+import { type Secret, type SecretDelete, type SecretSet, type SecretsChange } from "../secrets-manager";
 import { h, useControlled } from "./internal";
+import { RawSecretsManager } from "./raw/secrets-manager";
 
 export type { Secret, SecretDelete, SecretSet, SecretStatus, SecretsChange, SecretsManagerLabels } from "../secrets-manager";
 export { defaultSecretsManagerLabels, isSecretName } from "../secrets-manager";
 
-const RawSecretsManager = createComponent({
-  tagName: "tc-secrets-manager",
-  elementClass: TcSecretsManager,
-  react: React,
-  events: {
-    onTcSecretSet: "tc-secret-set" as EventName<CustomEvent<SecretSet>>,
-    onTcSecretDelete: "tc-secret-delete" as EventName<CustomEvent<SecretDelete>>,
-    onTcSecretsChange: "tc-secrets-change" as EventName<CustomEvent<SecretsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSecretsManager>;
 type Owned = "heading" | "secrets" | "onTcSecretSet" | "onTcSecretDelete" | "onTcSecretsChange" | "children";
 export type SecretsManagerProps = Omit<RawProps, Owned> & {

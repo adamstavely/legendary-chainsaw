@@ -1,9 +1,7 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcButton } from "../button";
 import { h } from "./internal";
+import { RawButton } from "./raw/button";
 
-const RawButton = createComponent({ tagName: "tc-button", elementClass: TcButton, react: React });
 type RawButtonProps = React.ComponentProps<typeof RawButton>;
 export type ButtonProps = Omit<RawButtonProps, "children" | "label"> & {
   /** The label – a string (or set `label`) */

@@ -51,6 +51,10 @@ export class ApprovalGates {
   @Input() set look(v: TcApprovalGates["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcApprovalGates["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Approve, Approve with changes, Reject or Send (Ask for changes) was pressed ({ gate, decision, note, args?, edited? }: GateDecide); cancelable – prevented, nothing is decided and onDecide isn't called
    * Types $event; the element dispatches the event itself.

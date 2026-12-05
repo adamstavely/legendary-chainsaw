@@ -9,7 +9,7 @@
 A card that introduces a whole collection and links into it – up to three previews, the title with its counts, a bold line, a description, the names inside as many as fit in two lines, and Browse →; the whole card is one target and its words stay selectable
 
 - **Element:** `<tc-collection-card>`
-- **Size:** 6.4 KB gzip · 18.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.6 KB gzip · 18.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class CollectionCardExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-open` | – | Yes | The card or its link was pressed (detail: { href }); cancelable – prevented, a link isn't followed |
+| `tc-open` | – | Yes | The card or its link was pressed (detail: { href: string \| null }); cancelable – prevented, a link isn't followed |
 
 #### Component tokens
 

@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEvidenceGallery, type EvidenceAltChange, type EvidenceFilter, type EvidenceFilterChange, type EvidenceItem } from "../evidence-gallery";
+import { type EvidenceAltChange, type EvidenceFilter, type EvidenceFilterChange, type EvidenceItem } from "../evidence-gallery";
 import { h, useControlled } from "./internal";
+import { RawEvidenceGallery } from "./raw/evidence-gallery";
 
 export type { Attestation, EvidenceAltChange, EvidenceFilter, EvidenceFilterChange, EvidenceItem } from "../evidence-gallery";
 export { defaultAttestationLabels } from "../evidence-gallery";
 
-const RawEvidenceGallery = createComponent({
-  tagName: "tc-evidence-gallery",
-  elementClass: TcEvidenceGallery,
-  react: React,
-  events: {
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<EvidenceFilterChange>>,
-    onTcAltChange: "tc-alt-change" as EventName<CustomEvent<EvidenceAltChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEvidenceGallery>;
 type Owned = "heading" | "filter" | "onTcFilterChange" | "onTcAltChange" | "children";
 export type EvidenceGalleryProps = Omit<RawProps, Owned> & {

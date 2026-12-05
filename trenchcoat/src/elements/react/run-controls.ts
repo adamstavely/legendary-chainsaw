@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcRunControls,
   type RunControlsMode,
   type RunControlsModeChange,
   type RunControlsPermission,
@@ -15,6 +13,7 @@ import {
   type RunControlsStop,
 } from "../run-controls";
 import { h, useControlled } from "./internal";
+import { RawRunControls } from "./raw/run-controls";
 
 export type {
   RunControlsLabels,
@@ -32,23 +31,6 @@ export type {
 } from "../run-controls";
 export { defaultRunControlsLabels } from "../run-controls";
 
-const RawRunControls = createComponent({
-  tagName: "tc-run-controls",
-  elementClass: TcRunControls,
-  react: React,
-  events: {
-    onTcSend: "tc-send" as EventName<CustomEvent<RunControlsSend>>,
-    onTcSteer: "tc-steer" as EventName<CustomEvent<RunControlsSteer>>,
-    onTcStop: "tc-stop" as EventName<CustomEvent<RunControlsStop>>,
-    onTcResume: "tc-resume" as EventName<CustomEvent<RunControlsResume>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<Record<string, never>>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<Record<string, never>>>,
-    onTcStateChange: "tc-state-change" as EventName<CustomEvent<RunControlsStateChange>>,
-    onTcModeChange: "tc-mode-change" as EventName<CustomEvent<RunControlsModeChange>>,
-    onTcPermissionChange: "tc-permission-change" as EventName<CustomEvent<RunControlsPermissionChange>>,
-    onTcQueueChange: "tc-queue-change" as EventName<CustomEvent<RunControlsQueueChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRunControls>;
 export type RunControlsProps = Omit<
   RawProps,

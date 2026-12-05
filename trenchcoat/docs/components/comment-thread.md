@@ -9,7 +9,7 @@
 One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 
 - **Element:** `<tc-comment-thread>`
-- **Size:** 11.9 KB gzip · 40.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 40.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class CommentThreadExample {
 | `closable` | `closable` | `boolean` | `false` | Shows a close button, which fires tc-close |
 | `readonly` | `readonly` | `boolean` | `false` | Hides the reply field: for people who may read the thread but not reply |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class CommentThreadExample {
 | `assistant` | `el.assistant = …;` | `<… assistant={…} />` | `<tc-comment-thread :assistant="…">` | `<tc-comment-thread [assistant]="…">` | `<tc-comment-thread {assistant}>` |
 | `onReply` | `el.onReply = …;` | `<… onReply={…} />` | `<tc-comment-thread :onReply="…">` | `<tc-comment-thread [onReply]="…">` | `<tc-comment-thread {onReply}>` |
 
-*Also attributes: `heading`, `closable`, `readonly` – see the API table.*
+*Also attributes: `heading`, `closable`, `readonly`, `hide-icon` – see the API table.*
 
 ### Events
 

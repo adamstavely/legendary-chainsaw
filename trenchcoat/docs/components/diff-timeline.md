@@ -9,7 +9,7 @@
 What a coding agent changed in a pull request, edit by edit – lines added and removed so far as two overlaid lines, a row per file in the order it was reached with its edits on one time axis and its own diff bar, an edit's diff on hover, and a scrubber with Play to replay the run
 
 - **Element:** `<tc-diff-timeline>`
-- **Size:** 9.4 KB gzip · 29.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 30.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,6 +179,7 @@ export class DiffTimelineExample {
 | `ticking` | – | `` | – | Whether the live clock is ticking, for the page and for tests |
 | `range` | – | `[number, number]` | – | The axis: start to end, never zero wide |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -234,7 +235,7 @@ export class DiffTimelineExample {
 | `files` | `el.files = …;` | `<… files={…} />` | `<tc-diff-timeline :files="…">` | `<tc-diff-timeline [files]="…">` | `<tc-diff-timeline {files}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-diff-timeline :labels="…">` | `<tc-diff-timeline [labels]="…">` | `<tc-diff-timeline {labels}>` |
 
-*Also attributes: `heading`, `description`, `start`, `end`, `live`, `now`, `time`, `selected` – see the API table.*
+*Also attributes: `heading`, `description`, `start`, `end`, `live`, `now`, `time`, `selected` and 1 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 The steps an agent works through as one quiet trail – the task and "3/5" on top, done steps with a check and their time, the current one with what it's doing and its sub-steps under a live timer, a waiting step on a dashed ring with Needs your OK, Approve and Decline, and a light running down to where it is
 
 - **Element:** `<tc-agent-trail>`
-- **Size:** 7.5 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 23.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class AgentTrailExample {
 | `current` | – | `AgentTrailStep \| undefined` | – | The step it's on: the first running or waiting one, else the first not done |
 | `ticking` | – | `` | – | Whether the timer is ticking, for the page and for tests |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -237,7 +238,7 @@ export class AgentTrailExample {
 | `steps` | `el.steps = …;` | `<… steps={…} />` | `<tc-agent-trail :steps="…">` | `<tc-agent-trail [steps]="…">` | `<tc-agent-trail {steps}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-trail :labels="…">` | `<tc-agent-trail [labels]="…">` | `<tc-agent-trail {labels}>` |
 
-*Also attributes: `heading`, `description`, `now`, `collapsed` – see the API table.*
+*Also attributes: `heading`, `description`, `now`, `collapsed`, `hide-icon` – see the API table.*
 
 ### Events
 

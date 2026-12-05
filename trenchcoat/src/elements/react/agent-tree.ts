@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentTree, type AgentTreeResolution, type TreeAgent as ElementTreeAgent } from "../agent-tree";
+import { type AgentTreeResolution, type TreeAgent as ElementTreeAgent } from "../agent-tree";
 import { h, isNode, useStaged } from "./internal";
+import { RawAgentTree } from "./raw/agent-tree";
 
 export type { TreeAgentStatus } from "../agent-tree";
 
@@ -14,15 +14,6 @@ export type TreeAgent = Omit<ElementTreeAgent, "avatar" | "tools" | "children"> 
   children?: TreeAgent[];
 };
 
-const RawAgentTree = createComponent({
-  tagName: "tc-agent-tree",
-  elementClass: TcAgentTree,
-  react: React,
-  events: {
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<{ collapsed: string[] }>>,
-    onTcSelect: "tc-select" as EventName<CustomEvent<{ agent: ElementTreeAgent }>>,
-  },
-});
 type RawAgentTreeProps = React.ComponentProps<typeof RawAgentTree>;
 export type AgentTreeProps = Omit<RawAgentTreeProps, "root" | "heading" | "collapsed" | "resolver" | "selectable" | "onTcCollapsedChange" | "onTcSelect" | "onSelect"> & {
   /** The orchestrator, with its sub-agents nested in `children` – the whole run as one tree */

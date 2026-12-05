@@ -9,7 +9,7 @@
 Proposed code changes as compact rows – state, title, where it is, lines added and removed, and its checks, with a menu per row and Show more.
 
 - **Element:** `<tc-change-list>`
-- **Size:** 12.6 KB gzip · 42.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.8 KB gzip · 43.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -170,6 +170,7 @@ export class ChangeListExample {
 | `labels` | – | `Partial<ChangeListLabels>` | `{}` | Rename any of the words, over the defaults |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -213,7 +214,7 @@ export class ChangeListExample {
 | `rowActions` | `el.rowActions = …;` | `<… rowActions={…} />` | `<tc-change-list :rowActions="…">` | `<tc-change-list [rowActions]="…">` | `<tc-change-list {rowActions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-change-list :labels="…">` | `<tc-change-list [labels]="…">` | `<tc-change-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `limit`, `expanded`, `bare`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `limit`, `expanded`, `bare`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

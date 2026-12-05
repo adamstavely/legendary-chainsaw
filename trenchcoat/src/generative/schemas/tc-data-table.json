@@ -65,6 +65,10 @@
     "selectable": {
       "type": "boolean",
       "description": "Whether rows have selection checkboxes; unset, they show unless the table is `readonly`"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

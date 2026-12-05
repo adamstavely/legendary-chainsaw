@@ -9,7 +9,7 @@
 A live status of agents' background tasks for a header or sidebar – one quiet pill, "3 running · 2 need you", opening a panel of tasks under Needs you, Running and Recently done, each with a filling ring, its agent, elapsed time and Review, Stop or Open
 
 - **Element:** `<tc-running-now>`
-- **Size:** 13.8 KB gzip · 44.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 44.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 The changes to a set of files – totals, a row per file with its status and lines added and removed, opening to a line diff
 
 - **Element:** `<tc-diff-viewer>`
-- **Size:** 27.1 KB gzip · 101.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.2 KB gzip · 102.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,6 +181,7 @@ export class DiffViewerExample {
 | `step` | `step` | `number` | `0` | With `steps`, the edit shown – its place in `steps`, from 0 |
 | `playMs` | `play-ms` | `number` | `2500` | With `steps`, how long Play shows each edit, in ms |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -225,7 +226,7 @@ export class DiffViewerExample {
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-diff-viewer :labels="…">` | `<tc-diff-viewer [labels]="…">` | `<tc-diff-viewer {labels}>` |
 | `steps` | `el.steps = …;` | `<… steps={…} />` | `<tc-diff-viewer :steps="…">` | `<tc-diff-viewer [steps]="…">` | `<tc-diff-viewer {steps}>` |
 
-*Also attributes: `heading`, `description`, `auto-expand`, `max-height`, `wrap`, `step`, `play-ms` – see the API table.*
+*Also attributes: `heading`, `description`, `auto-expand`, `max-height`, `wrap`, `step`, `play-ms`, `hide-icon` – see the API table.*
 
 ### Events
 

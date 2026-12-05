@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcThinkingState, type ThinkingSource as ThinkingSourceData, type ThinkingStep as ThinkingStepData } from "../thinking-state";
+import { type ThinkingSource as ThinkingSourceData, type ThinkingStep as ThinkingStepData } from "../thinking-state";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawThinkingState } from "./raw/thinking-state";
 
 export type { ThinkingSection, ThinkingSectionState } from "../thinking-state";
 
@@ -11,16 +11,6 @@ export type ThinkingStep =
   | (Omit<Extract<ThinkingStepData, { kind: "search" }>, "sources" | "moreSources"> & { sources: ThinkingSource[]; moreSources?: ThinkingSource[] })
   | Extract<ThinkingStepData, { kind: "step" }>;
 
-const RawThinkingState = createComponent({
-  tagName: "tc-thinking-state",
-  elementClass: TcThinkingState,
-  react: React,
-  events: {
-    onTcProgressChange: "tc-progress-change" as EventName<CustomEvent<{ progress: number }>>,
-    onTcDone: "tc-done" as EventName<CustomEvent<{ seconds: number }>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ open: boolean }>>,
-  },
-});
 type RawThinkingStateProps = React.ComponentProps<typeof RawThinkingState>;
 export type ThinkingStateProps = Omit<RawThinkingStateProps, "steps" | "open" | "onTcProgressChange" | "onTcDone" | "onTcOpenChange"> & {
   /** The steps and searches to show, in order; a source's icon may be a React node */

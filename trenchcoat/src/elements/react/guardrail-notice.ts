@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcGuardrailNotice, type GuardrailOpenChange, type GuardrailReviewRequest } from "../guardrail-notice";
+import { type GuardrailOpenChange, type GuardrailReviewRequest } from "../guardrail-notice";
 import { h, useControlled } from "./internal";
+import { RawGuardrailNotice } from "./raw/guardrail-notice";
 
 export type { GuardrailAction, GuardrailLayout, GuardrailReviewRequest, GuardrailSegment, GuardrailText } from "../guardrail-notice";
 
-const RawGuardrailNotice = createComponent({
-  tagName: "tc-guardrail-notice",
-  elementClass: TcGuardrailNotice,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<GuardrailOpenChange>>,
-    onTcReviewRequest: "tc-review-request" as EventName<CustomEvent<GuardrailReviewRequest>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<null>>,
-  },
-});
 type RawGuardrailNoticeProps = React.ComponentProps<typeof RawGuardrailNotice>;
 
 export type GuardrailNoticeOwnProps = {

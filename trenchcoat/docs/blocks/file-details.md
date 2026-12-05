@@ -9,7 +9,7 @@
 One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)
 
 - **Element:** `<tc-file-details>`
-- **Size:** 33.8 KB gzip · 124.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.0 KB gzip · 125.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,6 +188,7 @@ export class FileDetailsExample {
 | --- | --- | --- | --- |
 | `tc-flag-change` | – | Yes | The file's flag was picked or cleared ({ flag, value }: FileDetailsFlagChange); cancelable – prevented, `flag` stays as it was |
 | `tc-open` | – | No | Open was pressed, when there's no `href` (detail: null) |
+| `tc-share` | – | No | The share panel was sent, bubbled from tc-share-panel (detail: ShareSubmit) |
 
 #### Component tokens
 
@@ -238,12 +239,13 @@ export class FileDetailsExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-flag-change` | Yes | `el.addEventListener("tc-flag-change", (e) => …)` | `ref.current.addEventListener("tc-flag-change", …)` | `@tc-flag-change="…"` | `(tc-flag-change)="…($event)"` | `el.addEventListener("tc-flag-change", …)` |
 | `tc-open` | No | `el.addEventListener("tc-open", (e) => …)` | `onTcOpen={…}` | `@tc-open="…"` | `(tc-open)="…($event)"` | `el.addEventListener("tc-open", …)` |
+| `tc-share` | No | `el.addEventListener("tc-share", (e) => …)` | `onTcShare={…}` | `@tc-share="…"` | `(tc-share)="…($event)"` | `el.addEventListener("tc-share", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `flag` itself unless a listener calls `preventDefault()` on `tc-flag-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `flag` and `access` itself unless a listener calls `preventDefault()` on `tc-flag-change` or `tc-share` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 

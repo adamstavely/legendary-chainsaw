@@ -9,7 +9,7 @@
 How items' ranks change step to step, one line each with first place on top – ranks given or worked out from values, the biggest climber in the accent, names at both ends, lines that draw in and glide
 
 - **Element:** `<tc-bump-chart>`
-- **Size:** 17.9 KB gzip · 50.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.1 KB gzip · 51.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class BumpChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class BumpChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-bump-chart :format="…">` | `<tc-bump-chart [format]="…">` | `<tc-bump-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-bump-chart :labels="…">` | `<tc-bump-chart [labels]="…">` | `<tc-bump-chart {labels}>` |
 
-*Also attributes: `heading`, `description`, `unit`, `locale`, `height`, `still`, `easing`, `duration` and 5 more – see the API table.*
+*Also attributes: `heading`, `description`, `unit`, `locale`, `height`, `still`, `easing`, `duration` and 6 more – see the API table.*
 
 ### Events
 

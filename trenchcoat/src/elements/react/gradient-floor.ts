@@ -1,9 +1,8 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcGradientFloor } from "../gradient-floor";
 import { h } from "./internal";
+import { RawGradientFloor } from "./raw/gradient-floor";
 
-const RawGradientFloor = createComponent({ tagName: "tc-gradient-floor", elementClass: TcGradientFloor, react: React });
 type RawGradientFloorProps = React.ComponentProps<typeof RawGradientFloor>;
 
 export type GradientFloorOwnProps = {

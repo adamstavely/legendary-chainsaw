@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDisagreementBanner, type DisagreementAnswer, type DisagreementExpandedChange, type DisagreementOpenSession } from "../disagreement-banner";
+import { type DisagreementAnswer, type DisagreementExpandedChange, type DisagreementOpenSession } from "../disagreement-banner";
 import { h, useControlled } from "./internal";
+import { RawDisagreementBanner } from "./raw/disagreement-banner";
 
 export type { DisagreementAnswer, DisagreementOpenSession } from "../disagreement-banner";
 
-const RawDisagreementBanner = createComponent({
-  tagName: "tc-disagreement-banner",
-  elementClass: TcDisagreementBanner,
-  react: React,
-  events: {
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<DisagreementExpandedChange>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<null>>,
-    onTcOpenSession: "tc-open-session" as EventName<CustomEvent<DisagreementOpenSession>>,
-  },
-});
 type RawDisagreementBannerProps = React.ComponentProps<typeof RawDisagreementBanner>;
 
 export type DisagreementBannerProps = Omit<

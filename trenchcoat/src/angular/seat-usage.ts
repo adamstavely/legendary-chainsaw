@@ -79,6 +79,10 @@ export class SeatUsage {
   @Input() set look(v: TcSeatUsage["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSeatUsage["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Idle members were ticked or unticked ({ selected }: SeatSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

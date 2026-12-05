@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcPermissionRequest,
   type PermissionAgent,
   type PermissionDecision,
   type PermissionEmergencyRequest,
@@ -9,6 +7,7 @@ import {
   type PermissionScope,
 } from "../permission-request";
 import { h, isNode, useStaged } from "./internal";
+import { RawPermissionRequest } from "./raw/permission-request";
 
 export type { PermissionDecision, PermissionEmergencyRequest, PermissionRisk, PermissionScope, PermissionUrgency } from "../permission-request";
 /** A row of the preview, its icon and meta React nodes */
@@ -29,17 +28,6 @@ function useOwned<T>(value: T | undefined, defaultValue: T, onChange: ((next: T)
   return { value: controlled ? value : own, handler };
 }
 
-const RawPermissionRequest = createComponent({
-  tagName: "tc-permission-request",
-  elementClass: TcPermissionRequest,
-  react: React,
-  events: {
-    onTcDecisionChange: "tc-decision-change" as EventName<CustomEvent<{ decision: PermissionDecision | null }>>,
-    onTcScopeChange: "tc-scope-change" as EventName<CustomEvent<{ scope: PermissionScope }>>,
-    onTcExpire: "tc-expire" as EventName<CustomEvent<{ decision: PermissionDecision }>>,
-    onTcEmergencyRequest: "tc-emergency-request" as EventName<CustomEvent<PermissionEmergencyRequest>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPermissionRequest>;
 export type PermissionRequestProps = Omit<RawProps, "agent" | "toolIcon" | "preview" | "scope" | "decision" | "onTcDecisionChange" | "onTcScopeChange" | "onTcExpire" | "onTcEmergencyRequest"> & {
   /** Who asks: { name, model?, avatar? } */

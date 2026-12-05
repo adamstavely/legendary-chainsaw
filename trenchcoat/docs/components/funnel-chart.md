@@ -9,7 +9,7 @@
 How many are left at each step of a process as centred bars narrowing down the page, joined by curved necks, each step's rate against the one before or the first, the biggest drop emphasised, and a table view
 
 - **Element:** `<tc-funnel-chart>`
-- **Size:** 16.1 KB gzip · 46.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.3 KB gzip · 46.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class FunnelChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class FunnelChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-funnel-chart :format="…">` | `<tc-funnel-chart [format]="…">` | `<tc-funnel-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-funnel-chart :labels="…">` | `<tc-funnel-chart [labels]="…">` | `<tc-funnel-chart {labels}>` |
 
-*Also attributes: `hide-rates`, `rate-base`, `rate-label`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `hide-rates`, `rate-base`, `rate-label`, `heading`, `description`, `unit`, `locale`, `height` and 9 more – see the API table.*
 
 ### Events
 

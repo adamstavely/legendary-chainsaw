@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentInbox, type AgentInboxExpandedChange, type AgentInboxUndo, type AgentInboxView, type AgentInboxViewChange, type AgentTask } from "../agent-inbox";
+import { type AgentInboxExpandedChange, type AgentInboxView, type AgentInboxViewChange, type AgentTask } from "../agent-inbox";
 import { h, useControlled } from "./internal";
+import { RawAgentInbox } from "./raw/agent-inbox";
 
 export type { AgentInboxUndo, AgentInboxView, AgentTask, AgentTaskHandler, AgentTaskStatus, AgentTaskStep } from "../agent-inbox";
 
-const RawAgentInbox = createComponent({
-  tagName: "tc-agent-inbox",
-  elementClass: TcAgentInbox,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<AgentInboxViewChange>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<AgentInboxExpandedChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<AgentTask>>,
-    onTcUndo: "tc-undo" as EventName<CustomEvent<AgentInboxUndo>>,
-  },
-});
 type RawAgentInboxProps = React.ComponentProps<typeof RawAgentInbox>;
 export type AgentInboxProps = Omit<RawAgentInboxProps, "heading" | "view" | "expanded" | "openable" | "onTcViewChange" | "onTcExpandedChange" | "onTcOpen" | "tasks"> & {
   /** The tasks – always the source of truth; a decision shows at once, and your next version of the task wins */

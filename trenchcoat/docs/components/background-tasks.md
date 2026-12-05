@@ -9,7 +9,7 @@
 Your long-running jobs at a glance – a header indicator with overall progress, and a panel of running, queued, done and failed tasks with cancel, retry and open
 
 - **Element:** `<tc-background-tasks>`
-- **Size:** 16.8 KB gzip · 54.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.9 KB gzip · 54.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,15 +193,16 @@ export class BackgroundTasksExample {
 | `notifyChannels` | – | `string[]` | `[]` | Ways to be told – "In app", "Email", "Push"; given, the bell opens a choice of them |
 | `notifyVia` | – | `Record<string, string[]>` | `{}` | The channels chosen for each watched task, with `notifyChannels` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-task-cancel` | – | Yes | Cancel was chosen; detail `{ task, tasks }` (`tasks` without it). Cancelable: preventDefault() and the app cancels it |
-| `tc-task-retry` | – | Yes | Retry was chosen on a failed task; detail `{ task, tasks }` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it |
-| `tc-task-open` | – | Yes | Open was chosen on a done task; detail `{ task, tasks }`. Cancelable: preventDefault() stops a `result.href` link being followed |
-| `tc-clear-finished` | – | Yes | Clear finished was chosen; detail `{ cleared, tasks }` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them |
+| `tc-task-cancel` | – | Yes | Cancel was chosen; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` without it). Cancelable: preventDefault() and the app cancels it |
+| `tc-task-retry` | – | Yes | Retry was chosen on a failed task; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it |
+| `tc-task-open` | – | Yes | Open was chosen on a done task; detail `{ task, tasks }: BackgroundTaskActionDetail`. Cancelable: preventDefault() stops a `result.href` link being followed |
+| `tc-clear-finished` | – | Yes | Clear finished was chosen; detail `{ cleared, tasks }: BackgroundTasksClearDetail` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them |
 | `tc-open-change` | – | Yes | The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is |
 | `tc-notify-change` | – | Yes | The bell or a channel was switched on a task ({ notify, id, on, channels, notifyVia }: BackgroundTasksNotifyChange); cancelable – prevented, nothing changes |
 | `tc-notify` | – | No | A watched task finished ({ id, status, task, channels }: BackgroundTasksNotify) |
@@ -250,7 +251,7 @@ export class BackgroundTasksExample {
 | `notifyChannels` | `el.notifyChannels = …;` | `<… notifyChannels={…} />` | `<tc-background-tasks :notifyChannels="…">` | `<tc-background-tasks [notifyChannels]="…">` | `<tc-background-tasks {notifyChannels}>` |
 | `notifyVia` | `el.notifyVia = …;` | `<… notifyVia={…} />` | `<tc-background-tasks :notifyVia="…">` | `<tc-background-tasks [notifyVia]="…">` | `<tc-background-tasks {notifyVia}>` |
 
-*Also attributes: `layout`, `open`, `heading`, `empty-text`, `notifiable` – see the API table.*
+*Also attributes: `layout`, `open`, `heading`, `empty-text`, `notifiable`, `hide-icon` – see the API table.*
 
 ### Events
 

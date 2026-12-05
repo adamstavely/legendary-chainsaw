@@ -9,7 +9,7 @@
 A project's files – folders that fold, a filter, an icon per kind of file and a Git status, with search inside files left to the page
 
 - **Element:** `<tc-file-tree>`
-- **Size:** 9.4 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,6 +172,7 @@ export class FileTreeExample {
 | `actions` | – | `FileTreeActionItem[]` | `[]` | Buttons in the header |
 | `labels` | – | `Partial<FileTreeLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -220,7 +221,7 @@ export class FileTreeExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-file-tree :actions="…">` | `<tc-file-tree [actions]="…">` | `<tc-file-tree {actions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-file-tree :labels="…">` | `<tc-file-tree [labels]="…">` | `<tc-file-tree {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `query`, `sort`, `hide-filter`, `searchable`, `max-height` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `query`, `sort`, `hide-filter`, `searchable`, `max-height` and 1 more – see the API table.*
 
 ### Events
 

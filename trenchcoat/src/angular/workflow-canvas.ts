@@ -55,6 +55,10 @@ export class WorkflowCanvas {
   @Input() set look(v: TcWorkflowCanvas["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcWorkflowCanvas["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A step was moved or removed ({ nodes, reason, id }: WorkflowNodesChange); cancelable – prevented, `nodes` stays as it was
    * Types $event; the element dispatches the event itself.

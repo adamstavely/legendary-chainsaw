@@ -1,11 +1,10 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcGridBackground, type GridDirection } from "../grid-background";
 import { h } from "./internal";
+import { RawGridBackground } from "./raw/grid-background";
 
 export type { GridDirection } from "../grid-background";
 
-const RawGridBackground = createComponent({ tagName: "tc-grid-background", elementClass: TcGridBackground, react: React });
 type RawGridBackgroundProps = React.ComponentProps<typeof RawGridBackground>;
 
 export type GridBackgroundOwnProps = {

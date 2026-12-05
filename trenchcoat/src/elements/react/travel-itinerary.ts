@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTravelItinerary, type TravelLeg, type TravelOpen } from "../travel-itinerary";
+import { type TravelLeg, type TravelOpen } from "../travel-itinerary";
 import { h } from "./internal";
+import { RawTravelItinerary } from "./raw/travel-itinerary";
 
 export type { TravelFlagTone, TravelLeg, TravelMode, TravelOpen, TravelPlace, TravelSource } from "../travel-itinerary";
 export { defaultTravelFlags } from "../travel-itinerary";
 
-const RawTravelItinerary = createComponent({
-  tagName: "tc-travel-itinerary",
-  elementClass: TcTravelItinerary,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<TravelOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTravelItinerary>;
 type Owned = "heading" | "onTcOpen" | "children";
 export type TravelItineraryProps = Omit<RawProps, Owned> & {

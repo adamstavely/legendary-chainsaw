@@ -9,7 +9,7 @@
 The gist of a thread, meeting or set of documents – a TL;DR, a summary that streams in, key points citing their sources as numbered chips, open questions, a note when the sources have moved on, and feedback, Sources, Copy and Regenerate
 
 - **Element:** `<tc-ai-summary>`
-- **Size:** 15.3 KB gzip · 53.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.5 KB gzip · 53.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -247,6 +247,7 @@ export class AiSummaryExample {
 | `messages` | – | `AiSummaryMessage[]` | `[]` | The follow-up conversation, oldest first: questions ("user") and answers ("assistant") |
 | `disclaimer` | `disclaimer` | `string` | `""` | One quiet line under the ask box, above the footer – "AI can make mistakes. Check important info." – unset, none |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -257,7 +258,7 @@ export class AiSummaryExample {
 | `tc-length-change` | – | Yes | Short or Detailed was picked ({ length }: AiSummaryLengthChange); cancelable – prevented, `length` stays as it was |
 | `tc-cite-open` | – | Yes | A citation chip was used ({ sourceId, pointId }: AiSummaryCiteOpen); cancelable – prevented, a link to the source doesn't open |
 | `tc-feedback` | – | Yes | Helpful or not helpful was pressed, or pressed again to take it back ({ value }: AiSummaryFeedback); cancelable – prevented, `feedback` stays as it was |
-| `tc-copy` | – | No | The summary is on the clipboard ({ text }) |
+| `tc-copy` | – | No | The summary is on the clipboard ({ text: string }) |
 | `tc-ask` | – | Yes | A follow-up question was sent with Enter or Send ({ question }: AiSummaryAsk), trimmed; cancelable – prevented, the question stays in the box |
 
 #### Component tokens
@@ -309,7 +310,7 @@ export class AiSummaryExample {
 | `icon` | `el.icon = …;` | `<… icon={…} />` | `<tc-ai-summary :icon="…">` | `<tc-ai-summary [icon]="…">` | `<tc-ai-summary {icon}>` |
 | `messages` | `el.messages = …;` | `<… messages={…} />` | `<tc-ai-summary :messages="…">` | `<tc-ai-summary [messages]="…">` | `<tc-ai-summary {messages}>` |
 
-*Also attributes: `heading`, `subject`, `status`, `tldr`, `summary`, `length`, `model`, `generated-at` and 8 more – see the API table.*
+*Also attributes: `heading`, `subject`, `status`, `tldr`, `summary`, `length`, `model`, `generated-at` and 9 more – see the API table.*
 
 ### Events
 

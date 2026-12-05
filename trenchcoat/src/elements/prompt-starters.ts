@@ -87,8 +87,8 @@ let instances = 0;
 /**
  * Suggestions for an empty chat and follow-ups after an answer, as a list that fills the composer or sends.
  * @tag tc-prompt-starters
- * @fires tc-send - A suggestion was chosen to send as it is ({ text, item, group })
- * @fires tc-fill - A suggestion was chosen to put in the composer and edit first ({ text, item, group })
+ * @fires tc-send - A suggestion was chosen to send as it is ({ text, item, group }: PromptStarterPick)
+ * @fires tc-fill - A suggestion was chosen to put in the composer and edit first ({ text, item, group }: PromptStarterPick)
  */
 export class TcPromptStarters extends TcElement {
   static override ui = "pst";

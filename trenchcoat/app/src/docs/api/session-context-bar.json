@@ -112,7 +112,7 @@
     {
      "name": "tc-terms-changed",
      "detail": "",
-     "description": "`terms` changed one or more values; detail `{ changes }` (SessionTermChange[]) – after the flash and announcement start",
+     "description": "`terms` changed one or more values; detail `{ changes: SessionTermChange[] }` – after the flash and announcement start",
      "cancelable": false
     }
    ],
@@ -534,7 +534,7 @@
   "windowed": false
  },
  "size": {
-  "min": 38320,
-  "gzip": 12159
+  "min": 38635,
+  "gzip": 12279
  }
 }

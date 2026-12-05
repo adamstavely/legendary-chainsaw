@@ -9,7 +9,7 @@
 A docs page's Copy page button, for handing the page to a model – copies it as Markdown, with a menu to view the Markdown in a dialog, copy the link, open the page in a chat assistant with a prompt filled in, or download it as a .md file
 
 - **Element:** `<tc-copy-page-menu>`
-- **Size:** 8.8 KB gzip · 26.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

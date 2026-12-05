@@ -9,7 +9,7 @@
 What a bulk AI run will cost before it starts – the cost as a low–high range, cells, tokens, web lookups and time in words and figures, a table of where the money goes, the budget left with a warning when the run could go over it, Run on 50 rows first, a spend cap, and Start
 
 - **Element:** `<tc-run-estimate>`
-- **Size:** 10.4 KB gzip · 34.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -208,6 +208,7 @@ export class RunEstimateExample {
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers and money |
 | `estimate` | – | `RunEstimateResult \| null` | – | The whole run's estimate, or null without a model (read-only) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,7 +252,7 @@ export class RunEstimateExample {
 | `columns` | `el.columns = …;` | `<… columns={…} />` | `<tc-run-estimate :columns="…">` | `<tc-run-estimate [columns]="…">` | `<tc-run-estimate {columns}>` |
 | `model` | `el.model = …;` | `<… model={…} />` | `<tc-run-estimate :model="…">` | `<tc-run-estimate [model]="…">` | `<tc-run-estimate {model}>` |
 
-*Also attributes: `heading`, `description`, `rows`, `tokens-in`, `tokens-out`, `lookups`, `lookup-price`, `concurrency` and 9 more – see the API table.*
+*Also attributes: `heading`, `description`, `rows`, `tokens-in`, `tokens-out`, `lookups`, `lookup-price`, `concurrency` and 10 more – see the API table.*
 
 ### Events
 

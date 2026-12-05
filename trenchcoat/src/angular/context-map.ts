@@ -59,6 +59,10 @@ export class ContextMap {
   @Input() set look(v: TcContextMap["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcContextMap["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The user picked another agent ({ agent }: ContextAgentChange); cancelable
    * Types $event; the element dispatches the event itself.
@@ -70,8 +74,8 @@ export class ContextMap {
    */
   @Output("tc-view-change") readonly tcViewChange = new EventEmitter<CustomEvent<ContextViewChange>>();
   /**
-   * A tile was clicked; `detail` is the `ContextBlock`, or null for the free space
+   * A tile was clicked (detail: ContextBlock | null – null for the free space)
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-select") readonly tcSelect = new EventEmitter<CustomEvent<ContextBlock>>();
+  @Output("tc-select") readonly tcSelect = new EventEmitter<CustomEvent<ContextBlock | null>>();
 }

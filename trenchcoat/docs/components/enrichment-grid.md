@@ -9,7 +9,7 @@
 A table a model fills in, cell by cell – source columns and sparkle-marked AI columns with their prompt on the header, each cell queued, filling, done with its confidence and source, failed with Retry, or to review; the run counted in words with the time left, Pause / Resume and Retry failed, and only the rows in view drawn
 
 - **Element:** `<tc-enrichment-grid>`
-- **Size:** 10.3 KB gzip · 31.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 32.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,6 +203,7 @@ export class EnrichmentGridExample {
 | `threshold` | `threshold` | `number` | `0.6` | Confidence below this (0–1) is called low |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for the counts and percentages |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -262,7 +263,7 @@ export class EnrichmentGridExample {
 | `rows` | `el.rows = …;` | `<… rows={…} />` | `<tc-enrichment-grid :rows="…">` | `<tc-enrichment-grid [rows]="…">` | `<tc-enrichment-grid {rows}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-enrichment-grid :selected="…">` | `<tc-enrichment-grid [selected]="…">` | `<tc-enrichment-grid {selected}>` |
 
-*Also attributes: `heading`, `description`, `running`, `remaining`, `threshold`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `running`, `remaining`, `threshold`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

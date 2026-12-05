@@ -1,9 +1,4 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcTooltip } from "../tooltip";
-export const Tooltip = createComponent({
-  tagName: "tc-tooltip",
-  elementClass: TcTooltip,
-  react: React,
-});
+import { RawTooltip } from "./raw/tooltip";
+export const Tooltip = RawTooltip;
 export type TooltipProps = React.ComponentProps<typeof Tooltip>;

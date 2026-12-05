@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTeamFlagPicker, type TeamFlag, type TeamFlagValueChange } from "../team-flag-picker";
+import { type TeamFlag, type TeamFlagValueChange } from "../team-flag-picker";
 import { h, useControlled } from "./internal";
+import { RawTeamFlagPicker } from "./raw/team-flag-picker";
 
 export type { TeamFlag, TeamFlagPickerLabels, TeamFlagValueChange } from "../team-flag-picker";
 export { defaultTeamFlagPickerLabels } from "../team-flag-picker";
 
-const RawTeamFlagPicker = createComponent({
-  tagName: "tc-team-flag-picker",
-  elementClass: TcTeamFlagPicker,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<TeamFlagValueChange>>,
-    onTcManage: "tc-manage" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTeamFlagPicker>;
 type Owned = "value" | "defaultValue" | "onTcValueChange" | "children";
 export type TeamFlagPickerProps = Omit<RawProps, Owned> & {

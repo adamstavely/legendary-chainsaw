@@ -322,7 +322,8 @@
     "tc-range-change": "onRangeChange",
     "tc-metric-change": "onMetricChange",
     "tc-chart-change": "onChartChange",
-    "tc-compare-change": "onCompareChange"
+    "tc-compare-change": "onCompareChange",
+    "tc-export": "onTcExport"
    }
   }
  ],
@@ -761,7 +762,7 @@
   "windowed": false
  },
  "size": {
-  "min": 90677,
-  "gzip": 23161
+  "min": 90990,
+  "gzip": 23266
  }
 }

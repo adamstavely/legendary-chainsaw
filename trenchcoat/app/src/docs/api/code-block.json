@@ -364,9 +364,9 @@
     "onCopy"
    ],
    "events": {
-    "tc-view-change": "onViewChange",
     "tc-copy": "onCopy",
-    "tc-apply": "onApply"
+    "tc-apply": "onApply",
+    "tc-view-change": "onViewChange"
    }
   }
  ],
@@ -749,7 +749,7 @@
   "windowed": false
  },
  "size": {
-  "min": 86589,
-  "gzip": 23348
+  "min": 86902,
+  "gzip": 23468
  }
 }

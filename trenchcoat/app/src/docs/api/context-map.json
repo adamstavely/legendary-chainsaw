@@ -92,6 +92,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -110,7 +118,7 @@
     {
      "name": "tc-select",
      "detail": "",
-     "description": "A tile was clicked; `detail` is the `ContextBlock`, or null for the free space",
+     "description": "A tile was clicked (detail: ContextBlock | null – null for the free space)",
      "cancelable": false
     }
    ],
@@ -513,6 +521,10 @@
     {
      "name": "heading",
      "attribute": "heading"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -814,7 +826,7 @@
   "windowed": false
  },
  "size": {
-  "min": 70203,
-  "gzip": 16634
+  "min": 70563,
+  "gzip": 16809
  }
 }

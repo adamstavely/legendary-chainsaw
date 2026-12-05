@@ -9,7 +9,7 @@
 Everything a run produced in one place – files, code, documents and images with a preview for each, versions you can diff, and download
 
 - **Element:** `<tc-artifact-panel>`
-- **Size:** 30.2 KB gzip · 117.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 30.3 KB gzip · 118.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class ArtifactPanelExample {
 | `emptyLabel` | `empty-label` | `string` | `"Nothing produced yet"` | Shown when there is nothing yet |
 | `previewHeight` | `preview-height` | `number` | `360` | The preview's height cap in px; longer content scrolls |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -245,7 +246,7 @@ export class ArtifactPanelExample {
 | --- | --- | --- | --- | --- | --- |
 | `artifacts` | `el.artifacts = …;` | `<… artifacts={…} />` | `<tc-artifact-panel :artifacts="…">` | `<tc-artifact-panel [artifacts]="…">` | `<tc-artifact-panel {artifacts}>` |
 
-*Also attributes: `selected`, `version`, `view`, `heading`, `empty-label`, `preview-height` – see the API table.*
+*Also attributes: `selected`, `version`, `view`, `heading`, `empty-label`, `preview-height`, `hide-icon` – see the API table.*
 
 ### Events
 

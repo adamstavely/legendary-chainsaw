@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRadarChart, type RadarView, type RadarViewChange } from "../radar-chart";
+import { type RadarView, type RadarViewChange } from "../radar-chart";
 import { h, useControlled } from "./internal";
+import { RawRadarChart } from "./raw/radar-chart";
 
 export type { RadarGrid, RadarSeries, RadarView, RadarViewChange } from "../radar-chart";
 
-const RawRadarChart = createComponent({
-  tagName: "tc-radar-chart",
-  elementClass: TcRadarChart,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<RadarViewChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRadarChart>;
 type Owned = "heading" | "view" | "onTcViewChange" | "children";
 export type RadarChartProps = Omit<RawProps, Owned> & {

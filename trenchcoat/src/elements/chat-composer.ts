@@ -22,6 +22,10 @@ import { PopoverController } from "./internal/popover";
 import { hushTip, unhushTip } from "./internal/trigger-tip";
 import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
+// The detail types of the events it passes on from the elements it renders
+export type { ContextTrayItemsChange } from "./context-tray";
+export type { MentionPickerPick } from "./mention-picker";
+
 /*
  * <tc-chat-composer> – the Lit port of src/components/chat-composer.tsx: the message box of an AI chat, with a model
  * picker, voice input, attachments, "Connect apps" / "Select a project" and "Request approval".
@@ -368,6 +372,8 @@ let uid = 0;
  * @fires tc-trial-action - The trial-ended notice's action was pressed (`ChatLimitAction`: `{ limit }`)
  * @fires tc-active-tools-change - A tool was switched on or off in the Tools menu or by its chip (`ChatActiveToolsChange`: `{ activeTools, tool, active }`); cancelable – prevent it to control `activeTools`
  * @fires tc-temporary-change - The temporary-chat toggle was pressed (`ChatTemporaryChange`: `{ temporary }`); cancelable – prevent it to control `temporary`
+ * @fires tc-items-change - The context tray's items are about to change, bubbled from tc-context-tray (detail: ContextTrayItemsChange)
+ * @fires tc-pick - Something was picked in the @-mention picker, bubbled from tc-mention-picker (detail: MentionPickerPick)
  */
 export class TcChatComposer extends TcElement {
   static override ui = "chat-composer";

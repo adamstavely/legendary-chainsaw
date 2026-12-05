@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTriggerBuilder, type TriggerEvent, type TriggerValue, type TriggerValueChange, type TriggerWebhookTest } from "../trigger-builder";
+import { type TriggerEvent, type TriggerValue, type TriggerValueChange, type TriggerWebhookTest } from "../trigger-builder";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawTriggerBuilder } from "./raw/trigger-builder";
 
 export type { TriggerActive, TriggerCondition, TriggerField, TriggerFrequency, TriggerMethod, TriggerOperator, TriggerSchedule, TriggerValue, TriggerWebhook, TriggerWebhookRequest, TriggerWebhookTest } from "../trigger-builder";
 export { describeTrigger, nextTriggerRuns } from "../trigger-builder";
@@ -9,17 +9,6 @@ export { describeTrigger, nextTriggerRuns } from "../trigger-builder";
 /** React nodes in place of elements: event icons */
 export type TriggerEventNode = Omit<TriggerEvent, "icon"> & { icon?: React.ReactNode };
 export type { TriggerEventNode as TriggerEvent };
-
-const RawTriggerBuilder = createComponent({
-  tagName: "tc-trigger-builder",
-  elementClass: TcTriggerBuilder,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<TriggerValueChange>>,
-    onTcWebhookTest: "tc-webhook-test" as EventName<CustomEvent<TriggerWebhookTest>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<{ text: string }>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawTriggerBuilder>;
 export type TriggerBuilderProps = Omit<RawProps, "value" | "defaultValue" | "events" | "heading" | "onTcValueChange" | "onTcWebhookTest" | "onTcCopy" | "onChange"> & {

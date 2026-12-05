@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcElementInspector, type InspectorExpandedChange, type InspectorHighlight, type InspectorNode, type InspectorSelectedChange } from "../element-inspector";
+import { type InspectorExpandedChange, type InspectorNode, type InspectorSelectedChange } from "../element-inspector";
 import { h, useControlled } from "./internal";
+import { RawElementInspector } from "./raw/element-inspector";
 
 export type { InspectorBox, InspectorDetails, InspectorEdges, InspectorExpandedChange, InspectorHighlight, InspectorLabels, InspectorNode, InspectorSelectedChange, InspectorStyle } from "../element-inspector";
 export { defaultInspectorLabels } from "../element-inspector";
 
-const RawElementInspector = createComponent({
-  tagName: "tc-element-inspector",
-  elementClass: TcElementInspector,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<InspectorSelectedChange>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<InspectorExpandedChange>>,
-    onTcHighlight: "tc-highlight" as EventName<CustomEvent<InspectorHighlight>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawElementInspector>;
 export type ElementInspectorProps = Omit<RawProps, "heading" | "selected" | "expanded" | "onTcSelectedChange" | "onTcExpandedChange" | "children"> & {
   /** The heading; "" leaves the header out */

@@ -9,7 +9,7 @@
 Open decisions with two quick answers each – answered ones confirm and fold away
 
 - **Element:** `<tc-decision-inbox>`
-- **Size:** 8.1 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,13 +182,14 @@ export class DecisionInboxExample {
 | `answers` | – | `Record<string, DecisionAnswer>` | `{}` | The answers given so far, by decision id. Answers present on first render start folded away. Changed by the user unless a tc-answers-change listener calls preventDefault() |
 | `decide` | – | `((decision: InboxDecision, answer: DecisionAnswer) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with the decision and the chosen answer. Return a promise to hold the row until it settles |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-answers-change` | – | Yes | An answer was given ({ answers }: DecisionAnswersChange, every answer by decision id); cancelable |
-| `tc-decide` | – | No | A decision was answered ({ decision, answer }), after `decide` settled |
+| `tc-decide` | – | No | A decision was answered ({ decision: InboxDecision; answer: DecisionAnswer }), after `decide` settled |
 
 #### Design tokens it reads (60)
 
@@ -216,7 +217,7 @@ export class DecisionInboxExample {
 | `answers` | `el.answers = …;` | `<… answers={…} />` | `<tc-decision-inbox :answers="…">` | `<tc-decision-inbox [answers]="…">` | `<tc-decision-inbox {answers}>` |
 | `decide` | `el.decide = …;` | `<… decide={…} />` | `<tc-decision-inbox :decide="…">` | `<tc-decision-inbox [decide]="…">` | `<tc-decision-inbox {decide}>` |
 
-*Also attributes: `heading` – see the API table.*
+*Also attributes: `heading`, `hide-icon` – see the API table.*
 
 ### Events
 

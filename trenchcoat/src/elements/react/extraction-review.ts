@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcExtractionReview, type ExtractionAction, type ExtractionConfirm, type ExtractionField, type ExtractionFieldsChange } from "../extraction-review";
+import { type ExtractionAction, type ExtractionConfirm, type ExtractionField, type ExtractionFieldsChange } from "../extraction-review";
 import { h, useControlled } from "./internal";
+import { RawExtractionReview } from "./raw/extraction-review";
 
 export type { ExtractionAction, ExtractionBox, ExtractionField, ExtractionFieldStatus, ExtractionPage } from "../extraction-review";
 
-const RawExtractionReview = createComponent({
-  tagName: "tc-extraction-review",
-  elementClass: TcExtractionReview,
-  react: React,
-  events: {
-    onTcFieldsChange: "tc-fields-change" as EventName<CustomEvent<ExtractionFieldsChange>>,
-    onTcConfirm: "tc-confirm" as EventName<CustomEvent<ExtractionConfirm>>,
-  },
-});
 type RawExtractionReviewProps = React.ComponentProps<typeof RawExtractionReview>;
 
 export type ExtractionReviewOwnProps = {

@@ -171,6 +171,27 @@ export function runtime(slug) {
 // ── Framework facts ──────────────────────────────────────────────────────────────────────────────────────────────
 const camel = (s) => s.replace(/-(\w)/g, (_, c) => c.toUpperCase());
 
+/** The detail field a controlled property's new value comes in: the property's own name, else value or the field
+ *  the event is named after – an event passed on from a part, as session-panel's tool arrives in its icon rail's
+ *  ({ selected, item }: IconRailSelectedChange) */
+function detailField(el, event, property) {
+  const description = el.events.find((e) => e.name === event)?.description ?? "";
+  // The keys of the first { … } at its own level – { items, change: { type, item } } lists items and change
+  const parts = [""];
+  let depth = 0;
+  for (const c of description.slice(description.indexOf("{") + 1 || description.length)) {
+    if ("{[(<".includes(c)) depth++;
+    else if ("}])>".includes(c) && depth-- === 0) break;
+    if (depth === 0 && /[,;]/.test(c)) parts.push("");
+    else parts[parts.length - 1] += c;
+  }
+  const fields = parts.map((p) => p.trim().match(/^\w+/)?.[0]).filter(Boolean);
+  if (fields.includes(property)) return property;
+  // Only a field that plainly is the new value: value, or the one the event is named after (tc-selected-change → selected)
+  const named = event.match(/^tc-(\w+)-change$/)?.[1];
+  return fields.find((f) => f === "value" || f === named) ?? property;
+}
+
 /** The facts each framework tab is written from, for one element of a page */
 export function frameworkFacts(el, slug, source = "") {
   const events = el.events.map((e) => ({ name: e.name, cancelable: e.cancelable }));
@@ -180,7 +201,10 @@ export function frameworkFacts(el, slug, source = "") {
     const said = p.description.match(/unless a (tc-[\w-]+) listener calls preventDefault/)?.[1];
     const named = `tc-${p.name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}-change`;
     const event = said ?? (el.events.some((e) => e.name === named && e.cancelable) ? named : null);
-    if (event && el.events.some((e) => e.name === event)) controlled.push({ property: p.name, event });
+    if (event && el.events.some((e) => e.name === event)) {
+      const field = detailField(el, event, p.name);
+      controlled.push({ property: p.name, event, ...(field !== p.name && { field }) });
+    }
   }
   const value = controlled.find((c) => c.property === "value" && c.event === "tc-value-change");
   return {

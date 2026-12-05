@@ -43,21 +43,25 @@ export class ReviewQueue {
   @Input() set look(v: TcReviewQueue["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcReviewQueue["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An item was submitted ({ id, grades, verdict, note }: ReviewQueueGrade); cancelable – prevented, it stays open
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-grade") readonly tcGrade = new EventEmitter<CustomEvent<ReviewQueueGrade>>();
   /**
-   * An item was skipped ({ id }); cancelable
+   * An item was skipped ({ id: string }); cancelable
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-skip") readonly tcSkip = new EventEmitter<CustomEvent<{ id: unknown }>>();
+  @Output("tc-skip") readonly tcSkip = new EventEmitter<CustomEvent<{ id: string }>>();
   /**
-   * The last submit was undone ({ id }); cancelable
+   * The last submit was undone ({ id: string }); cancelable
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-undo") readonly tcUndo = new EventEmitter<CustomEvent<{ id: unknown }>>();
+  @Output("tc-undo") readonly tcUndo = new EventEmitter<CustomEvent<{ id: string }>>();
   /**
    * Another item came up ({ index, item }: ReviewQueueIndexChange); cancelable
    * Types $event; the element dispatches the event itself.

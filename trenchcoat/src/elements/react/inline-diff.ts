@@ -1,23 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcInlineDiff, type InlineDiffDecisions, type InlineDiffDecisionsChange, type InlineDiffHandle, type InlineDiffText } from "../inline-diff";
 import { h, useControlled } from "./internal";
+import { RawInlineDiff } from "./raw/inline-diff";
 
 export { diffWords } from "../inline-diff";
 export type { DiffSegment, InlineDiffDecisions, InlineDiffHandle, InlineDiffVerdict } from "../inline-diff";
 
 const NO_DECISIONS: InlineDiffDecisions = {};
 
-const RawInlineDiff = createComponent({
-  tagName: "tc-inline-diff",
-  elementClass: TcInlineDiff,
-  react: React,
-  events: {
-    onTcDecisionsChange: "tc-decisions-change" as EventName<CustomEvent<InlineDiffDecisionsChange>>,
-    onTcTextChange: "tc-text-change" as EventName<CustomEvent<InlineDiffText>>,
-    onTcDone: "tc-done" as EventName<CustomEvent<InlineDiffText>>,
-  },
-});
 type RawInlineDiffProps = React.ComponentProps<typeof RawInlineDiff>;
 export type InlineDiffProps = Omit<RawInlineDiffProps, "decisions" | "onTcDecisionsChange" | "onTcTextChange" | "onTcDone" | "onChange" | "ref"> & {
   /** Called on every decision (and undo) with the text so far – pending changes keep the original words */

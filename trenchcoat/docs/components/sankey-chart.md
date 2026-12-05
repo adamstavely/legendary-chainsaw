@@ -9,7 +9,7 @@
 How an amount flows between stages – nodes in columns by step, flows as bands as wide as their value, one node and its flows in the accent, a node's or flow's path lit on hover, and a table view
 
 - **Element:** `<tc-sankey-chart>`
-- **Size:** 17.8 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.9 KB gzip · 50.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,6 +203,7 @@ export class SankeyChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -249,7 +250,7 @@ export class SankeyChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-sankey-chart :format="…">` | `<tc-sankey-chart [format]="…">` | `<tc-sankey-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-sankey-chart :labels="…">` | `<tc-sankey-chart [labels]="…">` | `<tc-sankey-chart {labels}>` |
 
-*Also attributes: `node-width`, `node-padding`, `heading`, `description`, `unit`, `locale`, `height`, `still` and 7 more – see the API table.*
+*Also attributes: `node-width`, `node-padding`, `heading`, `description`, `unit`, `locale`, `height`, `still` and 8 more – see the API table.*
 
 ### Events
 

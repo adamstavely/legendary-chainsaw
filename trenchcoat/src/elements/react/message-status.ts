@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcMessageStatus, type MessageStatusCopy, type MessageStatusRetry } from "../message-status";
+import { type MessageStatusCopy } from "../message-status";
 import { h } from "./internal";
+import { RawMessageStatus } from "./raw/message-status";
 
 export type { MessageReceipt, MessageStatusAction, MessageStatusCopy, MessageStatusLabels, MessageStatusRetry } from "../message-status";
 export { defaultMessageStatusLabels, relativeMessageTime } from "../message-status";
 
-const RawMessageStatus = createComponent({
-  tagName: "tc-message-status",
-  elementClass: TcMessageStatus,
-  react: React,
-  events: {
-    onTcCopy: "tc-copy" as EventName<CustomEvent<MessageStatusCopy>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<MessageStatusRetry>>,
-    onTcBranch: "tc-branch" as EventName<CustomEvent<Record<string, never>>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<Record<string, never>>>,
-  },
-});
 type RawMessageStatusProps = React.ComponentProps<typeof RawMessageStatus>;
 export type MessageStatusProps = Omit<RawMessageStatusProps, "onTcCopy" | "onTcBranch" | "onTcEdit" | "children"> & {
   /** Called once `text` is on the clipboard (or right away when there's no `text`) */

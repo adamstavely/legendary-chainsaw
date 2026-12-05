@@ -9,7 +9,7 @@
 The quiet bar under an AI message – copy turns into a check, regenerate spins and unfolds a version switcher, thumbs pop and ask why, read aloud becomes a tiny equalizer
 
 - **Element:** `<tc-message-actions>`, `<tc-message-text>`
-- **Size:** 17.0 KB gzip · 66.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 67.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -338,13 +338,11 @@ in, and the block eases to its new height.*
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-version-change` | Yes | `el.addEventListener("tc-version-change", (e) => …)` | `onVersionChange={…}` | `@tc-version-change="…"` | `(tc-version-change)="…($event)"` | `el.addEventListener("tc-version-change", …)` |
 | `tc-copy` | No | `el.addEventListener("tc-copy", (e) => …)` | `onCopy={…}` | `@tc-copy="…"` | `(tc-copy)="…($event)"` | `el.addEventListener("tc-copy", …)` |
-| `tc-feedback` | No | `el.addEventListener("tc-feedback", (e) => …)` | `ref.current.addEventListener("tc-feedback", …)` | `@tc-feedback="…"` | `(tc-feedback)="…($event)"` | `el.addEventListener("tc-feedback", …)` |
+| `tc-feedback` | No | `el.addEventListener("tc-feedback", (e) => …)` | `onTcFeedback={…}` | `@tc-feedback="…"` | `(tc-feedback)="…($event)"` | `el.addEventListener("tc-feedback", …)` |
 | `tc-speak` | No | `el.addEventListener("tc-speak", (e) => …)` | `onSpeak={…}` | `@tc-speak="…"` | `(tc-speak)="…($event)"` | `el.addEventListener("tc-speak", …)` |
 | `tc-report` | Yes | `el.addEventListener("tc-report", (e) => …)` | `onReport={…}` | `@tc-report="…"` | `(tc-report)="…($event)"` | `el.addEventListener("tc-report", …)` |
 | `tc-report-undo` | No | `el.addEventListener("tc-report-undo", (e) => …)` | `onReportUndo={…}` | `@tc-report-undo="…"` | `(tc-report-undo)="…($event)"` | `el.addEventListener("tc-report-undo", …)` |
 | `tc-refine` | Yes | `el.addEventListener("tc-refine", (e) => …)` | `onRefinePick={…}` | `@tc-refine="…"` | `(tc-refine)="…($event)"` | `el.addEventListener("tc-refine", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 

@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcQualityAlerts, type QualityAlertRule, type QualityAlertsChange } from "../quality-alerts";
+import { type QualityAlertRule, type QualityAlertsChange } from "../quality-alerts";
 import { h, useControlled } from "./internal";
+import { RawQualityAlerts } from "./raw/quality-alerts";
 
 export type { QualityAlertComparison, QualityAlertMetric, QualityAlertOption, QualityAlertRule, QualityAlertsLabels } from "../quality-alerts";
 export { defaultQualityAlertsLabels, qualityAlertProblem, qualityAlertSentence } from "../quality-alerts";
 
-const RawQualityAlerts = createComponent({
-  tagName: "tc-quality-alerts",
-  elementClass: TcQualityAlerts,
-  react: React,
-  events: {
-    onTcRulesChange: "tc-rules-change" as EventName<CustomEvent<QualityAlertsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawQualityAlerts>;
 type Owned = "heading" | "rules" | "onTcRulesChange" | "children";
 export type QualityAlertsProps = Omit<RawProps, Owned> & {

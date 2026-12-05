@@ -9,7 +9,7 @@
 Agent-written email for review – switch recipient and tone, edit inline, remove the attachment, send or discard with undo
 
 - **Element:** `<tc-email-draft>`
-- **Size:** 14.0 KB gzip · 58.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 59.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,6 +197,7 @@ export class EmailDraftExample {
 | `undoDiscard` | `undo-discard` | `boolean \| undefined` | `undefined` | The receipt offers Undo for a discard (tc-undo takes it back) – unset: yes |
 | `demo` | `demo` | `boolean` | `false` | Demo mode: sending without onSend is simulated silently. For galleries and prototypes |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -234,7 +235,7 @@ export class EmailDraftExample {
 | `link` | `el.link = …;` | `<… link={…} />` | `<tc-email-draft :link="…">` | `<tc-email-draft [link]="…">` | `<tc-email-draft {link}>` |
 | `onSend` | `el.onSend = …;` | `<… onSend={…} />` | `<tc-email-draft :onSend="…">` | `<tc-email-draft [onSend]="…">` | `<tc-email-draft {onSend}>` |
 
-*Also attributes: `reference`, `account`, `amount`, `status`, `agent`, `recipient`, `attachment`, `tone` and 3 more – see the API table.*
+*Also attributes: `reference`, `account`, `amount`, `status`, `agent`, `recipient`, `attachment`, `tone` and 4 more – see the API table.*
 
 ### Events
 

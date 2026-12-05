@@ -9,7 +9,7 @@
 Which models a workspace may use – grouped by provider with capabilities, price tier and where data is kept, a switch to allow or block each and Require approval, a warning in words when a blocked model is still used by agents, the default model picked from the allowed ones, a rule that blocks new models until an admin allows them, and who changed it last
 
 - **Element:** `<tc-model-access>`
-- **Size:** 8.2 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class ModelAccessExample {
 | `labels` | – | `Partial<ModelAccessLabels>` | `{}` | The words, merged over defaultModelAccessLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | For the footer's date |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -225,7 +226,7 @@ export class ModelAccessExample {
 | `changedBy` | `el.changedBy = …;` | `<… changedBy={…} />` | `<tc-model-access :changedBy="…">` | `<tc-model-access [changedBy]="…">` | `<tc-model-access {changedBy}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-model-access :labels="…">` | `<tc-model-access [labels]="…">` | `<tc-model-access {labels}>` |
 
-*Also attributes: `heading`, `description`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -116,8 +116,8 @@ let instances = 0;
  * Grade real outputs one at a time from the keyboard: per-criterion grades, a note and a verdict, with progress and undo.
  * @tag tc-review-queue
  * @fires tc-grade - An item was submitted ({ id, grades, verdict, note }: ReviewQueueGrade); cancelable – prevented, it stays open
- * @fires tc-skip - An item was skipped ({ id }); cancelable
- * @fires tc-undo - The last submit was undone ({ id }); cancelable
+ * @fires tc-skip - An item was skipped ({ id: string }); cancelable
+ * @fires tc-undo - The last submit was undone ({ id: string }); cancelable
  * @fires tc-index-change - Another item came up ({ index, item }: ReviewQueueIndexChange); cancelable
  * @fires tc-results-change - An item was graded, skipped or undone ({ results, id }: ReviewQueueResultsChange); cancelable
  */

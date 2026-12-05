@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcParallelAttempts, type ParallelAttempt, type ParallelAttemptPick, type ParallelAttemptStatus } from "../parallel-attempts";
+import { type ParallelAttempt, type ParallelAttemptPick, type ParallelAttemptStatus } from "../parallel-attempts";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawParallelAttempts } from "./raw/parallel-attempts";
 
 export type AttemptStatus = ParallelAttemptStatus;
 /** React nodes in place of elements: the model's logo */
@@ -9,12 +9,6 @@ export type Attempt = Omit<ParallelAttempt, "icon"> & { icon?: React.ReactNode }
 /** How an attempt came to be in use: picked by hand, or the best one taken on its own once all were through */
 export type AttemptPickReason = { auto: boolean };
 
-const RawParallelAttempts = createComponent({
-  tagName: "tc-parallel-attempts",
-  elementClass: TcParallelAttempts,
-  react: React,
-  events: { onTcPickedChange: "tc-picked-change" as EventName<CustomEvent<ParallelAttemptPick>> },
-});
 type RawParallelAttemptsProps = React.ComponentProps<typeof RawParallelAttempts>;
 export type ParallelAttemptsProps = Omit<RawParallelAttemptsProps, "attempts" | "picked" | "heading" | "onTcPickedChange"> & {
   /** The attempts, one row each; icons can be React nodes */

@@ -9,7 +9,7 @@
 A vendor's security page on one card – certifications and frameworks with their status in words (Certified, In progress, Planned), period and auditor; security documents to view or request, with NDA required noted; the Data Processing Agreement to review and sign, or when and by whom it was signed; and common questions as disclosures
 
 - **Element:** `<tc-trust-center>`
-- **Size:** 9.1 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class TrustCenterExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<TrustCenterLabels>` | `{}` | The words used, merged over defaultTrustCenterLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class TrustCenterExample {
 | `open` | `el.open = …;` | `<… open={…} />` | `<tc-trust-center :open="…">` | `<tc-trust-center [open]="…">` | `<tc-trust-center {open}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-trust-center :labels="…">` | `<tc-trust-center [labels]="…">` | `<tc-trust-center {labels}>` |
 
-*Also attributes: `heading`, `description`, `last-updated`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `last-updated`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 What happened to a person, account or case, in order – events under month headers, each with a category, its source and Admiralty grade tinted by confidence, an optional flag and a detail that opens in place, filtered by category chips with counts
 
 - **Element:** `<tc-entity-timeline>`
-- **Size:** 12.1 KB gzip · 44.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,6 +182,7 @@ export class EntityTimelineExample {
 | `selected` | – | `string \| null` | `null` | The event whose detail is open. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -224,7 +225,7 @@ export class EntityTimelineExample {
 | `categories` | `el.categories = …;` | `<… categories={…} />` | `<tc-entity-timeline :categories="…">` | `<tc-entity-timeline [categories]="…">` | `<tc-entity-timeline {categories}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-entity-timeline :selected="…">` | `<tc-entity-timeline [selected]="…">` | `<tc-entity-timeline {selected}>` |
 
-*Also attributes: `heading`, `description`, `order`, `filter`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `order`, `filter`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

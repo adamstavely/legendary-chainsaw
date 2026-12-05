@@ -52,13 +52,21 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
     {
      "name": "tc-done-change",
      "detail": "",
-     "description": "A tip's action was taken; detail `{ done: string[], tip }` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use)",
+     "description": "A tip's action was taken; detail `{ done: string[], tip }: TipsPanelDoneChange` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use)",
      "cancelable": true
     },
     {
@@ -235,6 +243,10 @@
     {
      "name": "closeLabel",
      "attribute": "close-label"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -486,7 +498,7 @@
   "windowed": false
  },
  "size": {
-  "min": 24520,
-  "gzip": 7380
+  "min": 24882,
+  "gzip": 7519
  }
 }

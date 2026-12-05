@@ -112,13 +112,13 @@
     {
      "name": "tc-open-change",
      "detail": "",
-     "description": "The list opened or closed (`{ open, trigger, query }`)",
+     "description": "The list opened or closed (`{ open, trigger, query }: MentionPickerOpenChange`)",
      "cancelable": false
     },
     {
      "name": "tc-query-change",
      "detail": "",
-     "description": "The text after the trigger changed while open (`{ query, trigger }`)",
+     "description": "The text after the trigger changed while open (`{ query, trigger }: MentionPickerQueryChange`)",
      "cancelable": false
     }
    ],
@@ -660,7 +660,7 @@
   "windowed": false
  },
  "size": {
-  "min": 51563,
-  "gzip": 15762
+  "min": 51878,
+  "gzip": 15877
  }
 }

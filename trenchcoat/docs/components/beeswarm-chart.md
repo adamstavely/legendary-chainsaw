@@ -9,7 +9,7 @@
 A distribution point by point – every value a dot pushed clear of the others, in one row or a row per group with its median marked – the highest group emphasised, dots that grow in, and a canvas for thousands of points
 
 - **Element:** `<tc-beeswarm-chart>`
-- **Size:** 18.3 KB gzip · 51.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.4 KB gzip · 51.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class BeeswarmChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -256,7 +257,7 @@ export class BeeswarmChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-beeswarm-chart :format="…">` | `<tc-beeswarm-chart [format]="…">` | `<tc-beeswarm-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-beeswarm-chart :labels="…">` | `<tc-beeswarm-chart [labels]="…">` | `<tc-beeswarm-chart {labels}>` |
 
-*Also attributes: `radius`, `hide-median`, `canvas-threshold`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `radius`, `hide-median`, `canvas-threshold`, `heading`, `description`, `unit`, `locale`, `height` and 9 more – see the API table.*
 
 ### Events
 

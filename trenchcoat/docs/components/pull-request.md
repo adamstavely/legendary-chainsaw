@@ -9,7 +9,7 @@
 one pull request at a glance: branches, review, checks, whether it can merge, and the button its state calls for.
 
 - **Element:** `<tc-pull-request>`
-- **Size:** 13.3 KB gzip · 49.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.4 KB gzip · 50.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class PullRequestExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times and numbers, e.g. "en-GB"; by default the browser's |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -255,7 +256,7 @@ export class PullRequestExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-pull-request :actions="…">` | `<tc-pull-request [actions]="…">` | `<tc-pull-request {actions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-pull-request :labels="…">` | `<tc-pull-request [labels]="…">` | `<tc-pull-request {labels}>` |
 
-*Also attributes: `heading`, `number`, `pr-title`, `url`, `state`, `head`, `base`, `author` and 11 more – see the API table.*
+*Also attributes: `heading`, `number`, `pr-title`, `url`, `state`, `head`, `base`, `author` and 12 more – see the API table.*
 
 ### Events
 

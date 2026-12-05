@@ -9,7 +9,7 @@
 Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
 
 - **Element:** `<tc-date-range-picker>`
-- **Size:** 13.9 KB gzip · 64.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 64.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,8 +196,8 @@ export class DateRangePickerExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-value-change` | – | Yes | Apply; detail `{ value, compare, mode }` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use) |
-| `tc-compare-change` | – | Yes | Apply with another compare mode; detail `{ mode }`. Cancelable: preventDefault() keeps `compareMode` as it is |
+| `tc-value-change` | – | Yes | Apply; detail `{ value, compare, mode }: DateRangeValueChange` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use) |
+| `tc-compare-change` | – | Yes | Apply with another compare mode; detail `{ mode: CompareMode }`. Cancelable: preventDefault() keeps `compareMode` as it is |
 | `tc-open-change` | – | Yes | The panel opens or closes; detail `{ open: boolean }`. Cancelable: preventDefault() keeps `open` as it is |
 
 #### Component tokens

@@ -9,7 +9,7 @@
 How a starting figure becomes an ending one – steps up and down bridged by dashed connectors, totals on the baseline, rises and falls in the status inks with a legend, signed changes beside each bar and a table view
 
 - **Element:** `<tc-waterfall-chart>`
-- **Size:** 17.6 KB gzip · 49.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.7 KB gzip · 50.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,6 +197,7 @@ export class WaterfallChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -254,7 +255,7 @@ export class WaterfallChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-waterfall-chart :format="…">` | `<tc-waterfall-chart [format]="…">` | `<tc-waterfall-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-waterfall-chart :labels="…">` | `<tc-waterfall-chart [labels]="…">` | `<tc-waterfall-chart {labels}>` |
 
-*Also attributes: `delta-start`, `end-total`, `hide-connectors`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `delta-start`, `end-total`, `hide-connectors`, `heading`, `description`, `unit`, `locale`, `height` and 9 more – see the API table.*
 
 ### Events
 

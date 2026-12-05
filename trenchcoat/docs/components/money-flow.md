@@ -9,7 +9,7 @@
 How money moved between entities – people, companies, shells and banks in columns, transfers as bands sized by amount with flag chips, an entity's or a transfer's flows lit with a readout in words, a list of every transfer and a table view
 
 - **Element:** `<tc-money-flow>`
-- **Size:** 11.0 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 36.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -200,6 +200,7 @@ export class MoneyFlowExample {
 | `table` | `table` | `boolean` | `false` | Shows a table of every transfer in place of the drawing |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for amounts and dates, e.g. "fr-FR"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,7 +252,7 @@ export class MoneyFlowExample {
 | `kindLabels` | `el.kindLabels = …;` | `<… kindLabels={…} />` | `<tc-money-flow :kindLabels="…">` | `<tc-money-flow [kindLabels]="…">` | `<tc-money-flow {kindLabels}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-money-flow :selected="…">` | `<tc-money-flow [selected]="…">` | `<tc-money-flow {selected}>` |
 
-*Also attributes: `heading`, `description`, `currency`, `table`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `currency`, `table`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

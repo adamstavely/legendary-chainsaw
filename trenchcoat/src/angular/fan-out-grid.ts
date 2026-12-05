@@ -76,6 +76,10 @@ export class FanOutGrid {
   @Input() set look(v: TcFanOutGrid["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcFanOutGrid["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The task kept open changes ({ selected: string | null }); cancelable
    * Types $event; the element dispatches the event itself.

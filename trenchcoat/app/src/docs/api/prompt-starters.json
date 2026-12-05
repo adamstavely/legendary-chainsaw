@@ -92,19 +92,27 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
     {
      "name": "tc-send",
      "detail": "",
-     "description": "A suggestion was chosen to send as it is ({ text, item, group })",
+     "description": "A suggestion was chosen to send as it is ({ text, item, group }: PromptStarterPick)",
      "cancelable": false
     },
     {
      "name": "tc-fill",
      "detail": "",
-     "description": "A suggestion was chosen to put in the composer and edit first ({ text, item, group })",
+     "description": "A suggestion was chosen to put in the composer and edit first ({ text, item, group }: PromptStarterPick)",
      "cancelable": false
     }
    ],
@@ -284,6 +292,10 @@
     {
      "name": "emptyText",
      "attribute": "empty-text"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -494,7 +506,7 @@
   "windowed": false
  },
  "size": {
-  "min": 26869,
-  "gzip": 8897
+  "min": 27231,
+  "gzip": 9027
  }
 }

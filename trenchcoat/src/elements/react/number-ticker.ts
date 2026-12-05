@@ -1,9 +1,8 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcNumberTicker } from "../number-ticker";
 import { h } from "./internal";
+import { RawNumberTicker } from "./raw/number-ticker";
 
-const RawNumberTicker = createComponent({ tagName: "tc-number-ticker", elementClass: TcNumberTicker, react: React });
 type RawNumberTickerProps = React.ComponentProps<typeof RawNumberTicker>;
 
 export type NumberTickerOwnProps = {

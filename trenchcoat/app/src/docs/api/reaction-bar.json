@@ -34,7 +34,7 @@
     {
      "name": "tc-reaction-change",
      "detail": "",
-     "description": "An action was toggled; detail `{ key: ReactionKey, state: { count, active } }`. Cancelable: preventDefault() keeps the tap from applying.",
+     "description": "An action was toggled; detail `{ key: ReactionKey, state: { count, active } }: ReactionChange`. Cancelable: preventDefault() keeps the tap from applying.",
      "cancelable": true
     }
    ],
@@ -313,7 +313,7 @@
   "windowed": false
  },
  "size": {
-  "min": 20608,
-  "gzip": 6743
+  "min": 20921,
+  "gzip": 6866
  }
 }

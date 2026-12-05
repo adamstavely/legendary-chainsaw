@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDigest, type DigestCiteOpen, type DigestDoneChange, type DigestSource } from "../digest";
+import { type DigestCiteOpen, type DigestDoneChange, type DigestSource } from "../digest";
 import { h, useControlled } from "./internal";
+import { RawDigest } from "./raw/digest";
 
 export type { DigestItem, DigestSection, DigestSource, DigestStatus } from "../digest";
 
-const RawDigest = createComponent({
-  tagName: "tc-digest",
-  elementClass: TcDigest,
-  react: React,
-  events: {
-    onTcDoneChange: "tc-done-change" as EventName<CustomEvent<DigestDoneChange>>,
-    onTcCiteOpen: "tc-cite-open" as EventName<CustomEvent<DigestCiteOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawDigest>;
 type Owned = "heading" | "done" | "onTcDoneChange" | "onTcCiteOpen" | "children";
 export type DigestProps = Omit<RawProps, Owned> & {

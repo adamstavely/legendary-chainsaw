@@ -9,7 +9,7 @@
 Edit a past message and the conversation forks – a 2 / 3 switcher on the edited message, and each branch's replies below it
 
 - **Element:** `<tc-conversation-branches>`
-- **Size:** 22.6 KB gzip · 91.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.7 KB gzip · 91.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,9 +192,9 @@ export class ConversationBranchesExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-selected-change` | – | Yes | A branch was picked in a switcher, or a new branch was made; detail `{ selected, messageId, index, count }`. Cancelable: prevent it to control `selected` |
+| `tc-selected-change` | – | Yes | A branch was picked in a switcher, or a new branch was made ({ selected, messageId, index, count }: BranchSelectedChange). Cancelable: prevent it to control `selected` |
 | `tc-messages-change` | – | Yes | Messages were added (a new branch, its replies); detail `{ messages: BranchMessage[] }`. Cancelable: prevent it to control `messages` |
-| `tc-edit` | – | Yes | Send was pressed on an edited message; detail `{ messageId, text, message, respondWith }`. Cancelable: prevent it to drop the edit. Call `respondWith(replies \| promise)` to answer the new branch |
+| `tc-edit` | – | Yes | Send was pressed on an edited message ({ messageId, text, message, respondWith }: BranchEditDetail). Cancelable: prevent it to drop the edit. Call `respondWith(replies \| promise)` to answer the new branch |
 
 #### Design tokens it reads (66)
 

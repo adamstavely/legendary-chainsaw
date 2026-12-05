@@ -47,6 +47,10 @@ export class BudgetGuard {
   @Input() set look(v: TcBudgetGuard["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcBudgetGuard["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A cap was raised (detail: { limits: BudgetLimit[], id: string, cap: number, previous: number }); cancelable
    * Types $event; the element dispatches the event itself.

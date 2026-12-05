@@ -9,7 +9,7 @@
 Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first
 
 - **Element:** `<tc-delegate-board>`
-- **Size:** 13.8 KB gzip · 48.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 49.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class DelegateBoardExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats a cost from rate × minutes – defaults to dollars, e.g. "$0.60" |
 | `heading` | `heading` | `string` | `"Delegate"` | The heading in the bar |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class DelegateBoardExample {
 | `suggestion` | `el.suggestion = …;` | `<… suggestion={…} />` | `<tc-delegate-board :suggestion="…">` | `<tc-delegate-board [suggestion]="…">` | `<tc-delegate-board {suggestion}>` |
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-delegate-board :formatCost="…">` | `<tc-delegate-board [formatCost]="…">` | `<tc-delegate-board {formatCost}>` |
 
-*Also attributes: `now`, `mode`, `heading` – see the API table.*
+*Also attributes: `now`, `mode`, `heading`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -16,7 +16,7 @@
 import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { libraryFloor, scan } from "./browser-support.mjs";
 import { frameworkFacts, runtime, windowed, withoutLit } from "./docs-data.mjs";
 
@@ -49,7 +49,7 @@ const text = (t) => t?.text?.replace(/\s+/g, " ").trim();
 /** The element's public API from its manifest declaration */
 function api(decl) {
   const fields = (decl.members ?? []).filter(
-    (m) => m.kind === "field" && !m.static && !m.privacy && (!m.inheritedFrom || m.name === "look" || INHERITED.has(m.inheritedFrom.name)) && !/^_/.test(m.name),
+    (m) => m.kind === "field" && !m.static && !m.privacy && (!m.inheritedFrom || m.name === "look" || m.name === "hideIcon" || INHERITED.has(m.inheritedFrom.name)) && !/^_/.test(m.name),
   );
   const attrOf = new Map((decl.attributes ?? []).filter((a) => a.fieldName).map((a) => [a.fieldName, a.name]));
   return {
@@ -118,6 +118,8 @@ function reactOf(file) {
   if (!existsSync(file)) return [];
   const text = readFileSync(file, "utf8");
   const src = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  const rawFile = join(dirname(file), "raw", basename(file));
+  const rawText = existsSync(rawFile) ? readFileSync(rawFile, "utf8") : "";
   const out = [];
   /** The wrapper's callback behind a hidden raw event prop: the on… it calls in `onTcX: (e) => …`, directly or through
    *  useControlled(value, default, onX); null when it calls none (the event isn't offered) */
@@ -185,7 +187,8 @@ function reactOf(file) {
     const events = {};
     // (`onTc${string}` in the omitted names hides every raw event prop)
     const allRaw = omitted.includes("onTc*");
-    for (const [, raw, event] of text.matchAll(/(onTc\w+):\s*"([\w-]+)"/g)) events[event] = allRaw || omitted.includes(raw) ? aliasOf(raw) : raw;
+    // (the raw onTc… props are generated, in react/raw/ – scripts/gen-react.mjs)
+    for (const [, raw, event] of rawText.matchAll(/(onTc\w+):\s*"([\w-]+)"/g)) events[event] = allRaw || omitted.includes(raw) ? aliasOf(raw) : raw;
     out.push({ component, exported: exported.has(component), props, hides, events });
   });
   return out;

@@ -9,7 +9,7 @@
 A native modal with interactive content and restored focus
 
 - **Element:** `<tc-dialog>`
-- **Size:** 8.4 KB gzip · 29.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

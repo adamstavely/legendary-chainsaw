@@ -9,7 +9,7 @@
 The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom, and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 37.2 KB gzip · 147.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 37.4 KB gzip · 148.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -224,6 +224,7 @@ export class MissionControlExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-filter-change` | – | Yes | The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was |
+| `tc-select` | – | No | An agent was picked in the tree, bubbled from tc-agent-tree (detail: { agent: TreeAgent }) |
 
 #### Functions
 
@@ -262,6 +263,7 @@ export class MissionControlExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-filter-change` | Yes | `el.addEventListener("tc-filter-change", (e) => …)` | `onFilterChange={…}` | `@tc-filter-change="…"` | `(tc-filter-change)="…($event)"` | `el.addEventListener("tc-filter-change", …)` |
+| `tc-select` | No | `el.addEventListener("tc-select", (e) => …)` | `onSelectAgent={…}` | `@tc-select="…"` | `(tc-select)="…($event)"` | `el.addEventListener("tc-select", …)` |
 
 ### Controlled
 

@@ -205,6 +205,10 @@
         "reviewed"
       ],
       "description": "What the list shows: the claims still to review, the reviewed ones, or all"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

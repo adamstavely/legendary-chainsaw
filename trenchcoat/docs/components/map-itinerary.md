@@ -9,7 +9,7 @@
 A trip planned day by day – the days as tabs, each day's stops in order with times, kinds and travel between them, and the stops on a map drawn from their coordinates, the chosen day's route standing out and tiles loading only on request
 
 - **Element:** `<tc-map-itinerary>`
-- **Size:** 11.2 KB gzip · 36.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,6 +212,7 @@ export class MapItineraryExample {
 | `tileNote` | `tile-note` | `string \| undefined` | `undefined` | Says where the tiles load from beside Show map tiles; by default the template's host |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -263,7 +264,7 @@ export class MapItineraryExample {
 | `days` | `el.days = …;` | `<… days={…} />` | `<tc-map-itinerary :days="…">` | `<tc-map-itinerary [days]="…">` | `<tc-map-itinerary {days}>` |
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-map-itinerary :kinds="…">` | `<tc-map-itinerary [kinds]="…">` | `<tc-map-itinerary {kinds}>` |
 
-*Also attributes: `heading`, `description`, `day`, `stop`, `fit`, `tile-url`, `tile-attribution`, `tile-note` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `day`, `stop`, `fit`, `tile-url`, `tile-attribution`, `tile-note` and 2 more – see the API table.*
 
 ### Events
 

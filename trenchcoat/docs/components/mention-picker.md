@@ -9,7 +9,7 @@
 The / and @ picker inside a composer – grouped results, arrow keys and Enter, and the pick lands as a chip
 
 - **Element:** `<tc-mention-picker>`
-- **Size:** 15.4 KB gzip · 50.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.5 KB gzip · 50.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -228,8 +228,8 @@ export class MentionPickerExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-pick` | – | Yes | A row was picked (`MentionPickerPick`: `{ item, trigger, query, token }`). Cancelable: preventDefault() leaves the field as it is – the app inserts the mention itself |
-| `tc-open-change` | – | No | The list opened or closed (`{ open, trigger, query }`) |
-| `tc-query-change` | – | No | The text after the trigger changed while open (`{ query, trigger }`) |
+| `tc-open-change` | – | No | The list opened or closed (`{ open, trigger, query }: MentionPickerOpenChange`) |
+| `tc-query-change` | – | No | The text after the trigger changed while open (`{ query, trigger }: MentionPickerQueryChange`) |
 
 #### Methods
 

@@ -9,7 +9,7 @@
 Overlapping browser windows where the highlight follows the hovered tab
 
 - **Element:** `<tc-tab-overload>`
-- **Size:** 5.7 KB gzip · 16.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 16.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

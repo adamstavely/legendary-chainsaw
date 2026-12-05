@@ -10,147 +10,28 @@
 // Built by ngc in partial compilation mode (tsconfig.angular.json) into dist/angular. `--check` fails when a file is
 // out of date (CI).
 //   node scripts/gen-angular.mjs [--check]
-import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { camel, doc, elementsOf, readManifest } from "./lib/elements.mjs";
 
 const OUT = "src/angular";
 const check = process.argv.includes("--check");
 
-execSync("npx cem analyze --config custom-elements-manifest.config.mjs", { stdio: "ignore" });
-const manifest = JSON.parse(readFileSync("custom-elements.json", "utf8"));
-
-const camel = (s) => s.replace(/-([a-z\d])/g, (_, c) => c.toUpperCase());
 /** An event's output name: tc-value-change → tcValueChange. Only lower-case words joined by single hyphens map to a
  *  name Angular can bind both ways; anything else stops the script rather than writing a wrapper that can't work */
 const outputName = (tag, event) => {
   if (!/^[a-z][a-z\d]*(-[a-z\d]+)*$/.test(event)) throw new Error(`${tag}: event "${event}" isn't lower-case words joined by hyphens – Angular can't bind it as an output; rename the event`);
   return camel(event);
 };
-/** A property name that's a valid identifier as it stands */
-const ident = (s) => /^[A-Za-z_$][\w$]*$/.test(s);
 
-/** The names a module exports as types – event detail types are imported when the module exports them */
-const exportedTypes = (path) => {
-  const src = readFileSync(path, "utf8");
-  return new Set([...src.matchAll(/^export (?:type|interface|class) (\w+)/gm)].map((m) => m[1]));
-};
-
-const BUILTIN = new Set(["string", "number", "boolean", "null", "undefined", "unknown", "Date", "File", "Blob", "AbortSignal", "Element", "HTMLElement", "Record", "Promise"]);
-const fieldOf = (decl, name) => decl.members?.find((f) => f.kind === "field" && f.name === name && !f.static && !f.privacy);
-
-/** A type written in a description, when every name in it is known: a builtin, a string literal or an exported type */
-function knownType(text, types) {
-  const t = text.trim();
-  if (!t || !/^[\w\s|&<>[\]"'.,:{}()-]+$/.test(t)) return null;
-  const names = [...t.replace(/"[^"]*"|'[^']*'/g, "").matchAll(/[A-Za-z_]\w*/g)].map((m) => m[0]);
-  return names.every((n) => BUILTIN.has(n) || types.has(n)) ? { type: t, imports: names.filter((n) => types.has(n)) } : null;
-}
-
-/** The first { … } in a description as a type: each key typed as written, else as the element's property of that
- *  name, else unknown */
-function inlineObject(desc, decl, types, cls) {
-  const start = desc.indexOf("{");
-  if (start < 0) return null;
-  let depth = 0;
-  let end = -1;
-  for (let i = start; i < desc.length; i++) {
-    if (desc[i] === "{") depth++;
-    else if (desc[i] === "}" && --depth === 0) {
-      end = i;
-      break;
-    }
-  }
-  if (end < 0) return null;
-  const body = desc.slice(start + 1, end).trim();
-  if (!body) return { type: "Record<string, never>", imports: [] };
-  const parts = [];
-  let buf = "";
-  depth = 0;
-  for (const ch of body) {
-    if ("{[<(".includes(ch)) depth++;
-    if ("}]>)".includes(ch)) depth--;
-    if (ch === "," && depth === 0) {
-      parts.push(buf);
-      buf = "";
-    } else buf += ch;
-  }
-  parts.push(buf);
-  const imports = [];
-  const keys = [];
-  for (const part of parts) {
-    const m = /^\s*(\w+)(\??)\s*(?::\s*(.+))?$/s.exec(part);
-    if (!m) return null;
-    const [, key, opt, written] = m;
-    const known = written ? knownType(written, types) : null;
-    if (known) {
-      imports.push(...known.imports);
-      keys.push(`${key}${opt}: ${known.type}`);
-    } else if (fieldOf(decl, key)) keys.push(`${key}${opt}: ${cls}["${key}"]`);
-    else keys.push(`${key}${opt}: unknown`);
-  }
-  return { type: `{ ${keys.join("; ")} }`, imports };
-}
-
-/** An event's detail type, from its description: a type the module exports, named anywhere in it ("({ open }:
- *  OpenChange)", "detail is the DocComment"); else the first inline { … }; "detail null" is null; else, for
- *  tc-x-change, { x } typed as the element's property x; else unknown */
-function detailType(event, decl, types, cls) {
-  const desc = event.description ?? "";
-  // A type named outside any { … } is the detail's own; one inside is a field's ("{ steps: AgentPlanStep[] }")
-  const outside = desc.replace(/\{[^{}]*(\{[^{}]*\}[^{}]*)*\}/g, " ");
-  const named = [...outside.matchAll(/\b([A-Z]\w+)\b/g)].map((m) => m[1]).find((t) => types.has(t) && t !== cls);
-  if (named) return { type: named, imports: [named] };
-  const empty = /detail[`\s:]+(null|undefined)\b/i.exec(desc);
-  if (empty) return { type: empty[1], imports: [] };
-  const inline = inlineObject(desc, decl, types, cls);
-  if (inline) return inline;
-  const m = /^tc-(.+)-change$/.exec(event.name);
-  const field = m && camel(m[1]);
-  if (field && fieldOf(decl, field)) return { type: `{ ${field}: ${cls}["${field}"] }`, imports: [] };
-  return { type: "unknown", imports: [] };
-}
-
-const elements = [];
-for (const mod of manifest.modules) {
-  // The look provider is the one public element that lives in internal/; it's published as trenchcoat/look-provider
-  const provider = mod.path === "src/elements/internal/look.ts";
-  // iCloud copies ("generated-ui 2.ts") aren't elements of their own
-  if (/ \d+\.ts$/.test(mod.path)) continue;
-  if (!mod.path.startsWith("src/elements/") || (mod.path.includes("/internal/") && !provider) || mod.path.includes("/react/")) continue;
-  for (const decl of mod.declarations ?? []) {
-    if (!decl.tagName || !decl.customElement) continue;
-    const slug = provider ? "look-provider" : mod.path.slice("src/elements/".length, -3);
-    const cls = decl.name;
-    const name = cls.replace(/^Tc/, "");
-    const types = exportedTypes(mod.path);
-    const seen = new Set();
-    const inputs = (decl.members ?? [])
-      .filter((f) => f.kind === "field" && !f.static && !f.privacy && !f.readonly && ident(f.name) && !f.name.startsWith("_"))
-      .filter((f) => !seen.has(f.name) && seen.add(f.name));
-    const imports = new Set([cls]);
-    const outputs = (decl.events ?? [])
-      .filter((e) => e.name)
-      .map((e) => {
-        const d = detailType(e, decl, types, cls);
-        d.imports.forEach((t) => imports.add(t));
-        return { event: e.name, prop: outputName(decl.tagName, e.name), type: d.type, description: e.description };
-      });
-    const clash = outputs.find((o, i) => outputs.findIndex((p) => p.prop === o.prop) !== i || inputs.some((f) => f.name === o.prop));
-    if (clash) throw new Error(`${decl.tagName}: output ${clash.prop} (${clash.event}) clashes with another output or an input`);
-    const value = inputs.some((f) => f.name === "value") && outputs.some((o) => o.event === "tc-value-change");
-    const disabled = inputs.some((f) => f.name === "disabled");
-    elements.push({ slug, tag: decl.tagName, cls, name, description: decl.description ?? decl.summary ?? "", inputs, outputs, imports: [...imports], value, disabled });
-  }
-}
-elements.sort((a, b) => a.slug.localeCompare(b.slug));
-
-const doc = (text, indent = "  ") => {
-  const t = (text ?? "").replace(/\*\//g, "*\\/").trim();
-  if (!t) return "";
-  const lines = t.split("\n").map((l) => l.trim());
-  return lines.length === 1 ? `${indent}/** ${lines[0]} */\n` : `${indent}/**\n${lines.map((l) => `${indent} * ${l}`).join("\n")}\n${indent} */\n`;
-};
+const elements = elementsOf(readManifest()).map((el) => {
+  const outputs = el.events.map((e) => ({ event: e.event, prop: outputName(el.tag, e.event), type: e.type, description: e.description }));
+  const clash = outputs.find((o, i) => outputs.findIndex((p) => p.prop === o.prop) !== i || el.inputs.some((f) => f.name === o.prop));
+  if (clash) throw new Error(`${el.tag}: output ${clash.prop} (${clash.event}) clashes with another output or an input`);
+  const value = el.inputs.some((f) => f.name === "value") && outputs.some((o) => o.event === "tc-value-change");
+  const disabled = el.inputs.some((f) => f.name === "disabled");
+  return { ...el, outputs, value, disabled };
+});
 
 /** The parts of a property's type, when it's a plain union */
 const parts = (text) => (text ?? "").split("|").map((p) => p.trim());

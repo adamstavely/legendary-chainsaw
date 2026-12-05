@@ -59,6 +59,10 @@ export class PointAndAsk {
   @Input() set look(v: TcPointAndAsk["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcPointAndAsk["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A mark was added, moved, resized, removed or given a question ({ marks, reason, id }: PointMarksChange); cancelable – prevented, the marks stay as they were
    * Types $event; the element dispatches the event itself.

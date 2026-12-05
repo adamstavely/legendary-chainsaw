@@ -111,6 +111,10 @@ export class AiSummary {
   @Input() set look(v: TcAiSummary["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAiSummary["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Summarise was pressed while `status` is "idle" – start summarising; detail: null
    * Types $event; the element dispatches the event itself.
@@ -137,10 +141,10 @@ export class AiSummary {
    */
   @Output("tc-feedback") readonly tcFeedback = new EventEmitter<CustomEvent<AiSummaryFeedback>>();
   /**
-   * The summary is on the clipboard ({ text })
+   * The summary is on the clipboard ({ text: string })
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: unknown }>>();
+  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: string }>>();
   /**
    * A follow-up question was sent with Enter or Send ({ question }: AiSummaryAsk), trimmed; cancelable – prevented, the question stays in the box
    * Types $event; the element dispatches the event itself.

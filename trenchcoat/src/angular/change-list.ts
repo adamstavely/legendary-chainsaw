@@ -55,6 +55,10 @@ export class ChangeList {
   @Input() set look(v: TcChangeList["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcChangeList["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A row was pressed ({ id, item }: ChangeOpen)
    * Types $event; the element dispatches the event itself.

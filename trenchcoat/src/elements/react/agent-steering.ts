@@ -1,21 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentSteering } from "../agent-steering";
 import { h, useControlled } from "./internal";
+import { RawAgentSteering } from "./raw/agent-steering";
 
 export type { SteerNote, SteerRunStatus, SteerStep, SteerStepStatus } from "../agent-steering";
 
-const RawAgentSteering = createComponent({
-  tagName: "tc-agent-steering",
-  elementClass: TcAgentSteering,
-  react: React,
-  events: {
-    onTcDraftChange: "tc-draft-change" as EventName<CustomEvent<{ draft: string }>>,
-    onTcRemove: "tc-remove" as EventName<CustomEvent<{ id: string }>>,
-    onTcPause: "tc-pause" as EventName<CustomEvent<null>>,
-    onTcResume: "tc-resume" as EventName<CustomEvent<null>>,
-  },
-});
 type RawAgentSteeringProps = React.ComponentProps<typeof RawAgentSteering>;
 export type AgentSteeringProps = Omit<
   RawAgentSteeringProps,

@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDataControls, type DataControlsDeleteChats, type DataControlsField, type DataControlsValue, type DataControlsValueChange } from "../data-controls";
+import { type DataControlsDeleteChats, type DataControlsField, type DataControlsValue, type DataControlsValueChange } from "../data-controls";
 import { h, useControlled } from "./internal";
+import { RawDataControls } from "./raw/data-controls";
 
 export type { DataControlsDeleteChats, DataControlsField, DataControlsLabels, DataControlsValue, DataControlsValueChange, DataExportStatus } from "../data-controls";
 export { defaultDataControlsLabels } from "../data-controls";
 
-const RawDataControls = createComponent({
-  tagName: "tc-data-controls",
-  elementClass: TcDataControls,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<DataControlsValueChange>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<Record<string, never>>>,
-    onTcDeleteChats: "tc-delete-chats" as EventName<CustomEvent<DataControlsDeleteChats>>,
-    onTcDeleteAccount: "tc-delete-account" as EventName<CustomEvent<Record<string, never>>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawDataControls>;
 type Owned = "heading" | "value" | "defaultValue" | "onTcValueChange" | "onTcExport" | "onTcDeleteChats" | "onTcDeleteAccount" | "children";
 export type DataControlsProps = Omit<RawProps, Owned> & {

@@ -9,7 +9,7 @@
 One prompt filled in for every row of a table – the column's name and what it holds (text, number, yes or no, choices, link or JSON), the prompt with the table's columns as {{variables}} inserted from chips and unknown ones called out, the model and web search, Try on 3 rows with the answers shown, and Create column beside the run's estimate
 
 - **Element:** `<tc-ai-column-create>`
-- **Size:** 9.1 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 31.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,6 +206,7 @@ export class AiColumnCreateExample {
 | `estimate` | `estimate` | `string \| undefined` | `undefined` | What running the column will take, in words – "2,000 rows · about 3 min · about $1.40" |
 | `createLabel` | `create-label` | `string` | `"Create column"` | The label of the button that creates the column |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -261,7 +262,7 @@ export class AiColumnCreateExample {
 | `models` | `el.models = …;` | `<… models={…} />` | `<tc-ai-column-create :models="…">` | `<tc-ai-column-create [models]="…">` | `<tc-ai-column-create {models}>` |
 | `preview` | `el.preview = …;` | `<… preview={…} />` | `<tc-ai-column-create :preview="…">` | `<tc-ai-column-create [preview]="…">` | `<tc-ai-column-create {preview}>` |
 
-*Also attributes: `heading`, `description`, `previewing`, `estimate`, `create-label` – see the API table.*
+*Also attributes: `heading`, `description`, `previewing`, `estimate`, `create-label`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcWorkflowCanvas,
   type WorkflowAddRequest,
   type WorkflowEdge,
   type WorkflowEdgesChange,
@@ -12,6 +10,7 @@ import {
   type WorkflowViewChange,
 } from "../workflow-canvas";
 import { h, useControlled } from "./internal";
+import { RawWorkflowCanvas } from "./raw/workflow-canvas";
 
 export type {
   WorkflowAddRequest,
@@ -27,18 +26,6 @@ export type {
 } from "../workflow-canvas";
 export { WORKFLOW_NODE_H, WORKFLOW_NODE_W, defaultWorkflowKinds, defaultWorkflowStatusLabels, workflowEdgePath } from "../workflow-canvas";
 
-const RawWorkflowCanvas = createComponent({
-  tagName: "tc-workflow-canvas",
-  elementClass: TcWorkflowCanvas,
-  react: React,
-  events: {
-    onTcNodesChange: "tc-nodes-change" as EventName<CustomEvent<WorkflowNodesChange>>,
-    onTcEdgesChange: "tc-edges-change" as EventName<CustomEvent<WorkflowEdgesChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<WorkflowSelectedChange>>,
-    onTcAddRequest: "tc-add-request" as EventName<CustomEvent<WorkflowAddRequest>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<WorkflowViewChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawWorkflowCanvas>;
 type Owned =
   | "heading"

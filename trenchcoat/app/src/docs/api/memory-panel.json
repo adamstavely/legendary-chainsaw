@@ -164,6 +164,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -438,8 +446,8 @@
    "events": {
     "tc-memories-change": "onChange",
     "tc-enabled-change": "onEnabledChange",
-    "tc-action": "onClick",
     "tc-consent": "onTcConsent",
+    "tc-action": "onClick",
     "tc-tone-change": "onToneChange",
     "tc-instructions-change": "onInstructionsChange"
    }
@@ -502,6 +510,10 @@
     {
      "name": "hidePersonality",
      "attribute": "hide-personality"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -873,7 +885,7 @@
   "windowed": false
  },
  "size": {
-  "min": 86843,
-  "gzip": 19865
+  "min": 87203,
+  "gzip": 19990
  }
 }

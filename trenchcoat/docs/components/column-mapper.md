@@ -9,7 +9,7 @@
 A model matches a file's columns to your fields – a select per column prefilled from its suggestion, "Suggested" with the confidence in a word, Use suggestion once changed, Accept all suggestions, and required fields left out or fields matched twice said in words before Continue
 
 - **Element:** `<tc-column-mapper>`
-- **Size:** 8.2 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,6 +188,7 @@ export class ColumnMapperExample {
 | `labels` | – | `Partial<ColumnMapperLabels>` | `{}` | Words the page can rename, merged over defaultColumnMapperLabels |
 | `resolved` | – | `ColumnMapping` | – | Every column's field, suggestions filled in |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class ColumnMapperExample {
 | `mapping` | `el.mapping = …;` | `<… mapping={…} />` | `<tc-column-mapper :mapping="…">` | `<tc-column-mapper [mapping]="…">` | `<tc-column-mapper {mapping}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-column-mapper :labels="…">` | `<tc-column-mapper [labels]="…">` | `<tc-column-mapper {labels}>` |
 
-*Also attributes: `heading`, `description`, `hide-continue` – see the API table.*
+*Also attributes: `heading`, `description`, `hide-continue`, `hide-icon` – see the API table.*
 
 ### Events
 

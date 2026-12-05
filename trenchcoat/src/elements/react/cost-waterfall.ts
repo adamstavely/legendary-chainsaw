@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCostWaterfall, type CostStep, type CostWaterfallMeasure, type CostWaterfallMeasureChange, type CostWaterfallOpenChange, type CostWaterfallOrder, type CostWaterfallOrderChange } from "../cost-waterfall";
+import { type CostStep, type CostWaterfallMeasure, type CostWaterfallMeasureChange, type CostWaterfallOpenChange, type CostWaterfallOrder, type CostWaterfallOrderChange } from "../cost-waterfall";
 import { h, useControlled } from "./internal";
+import { RawCostWaterfall } from "./raw/cost-waterfall";
 
 export type { CostStep, CostStepKind, CostWaterfallLabels, CostWaterfallMeasure, CostWaterfallMeasureChange, CostWaterfallOpenChange, CostWaterfallOrder, CostWaterfallOrderChange } from "../cost-waterfall";
 export { costWaterfall, defaultCostWaterfallLabels, stepTokens, stepValue } from "../cost-waterfall";
 
-const RawCostWaterfall = createComponent({
-  tagName: "tc-cost-waterfall",
-  elementClass: TcCostWaterfall,
-  react: React,
-  events: {
-    onTcMeasureChange: "tc-measure-change" as EventName<CustomEvent<CostWaterfallMeasureChange>>,
-    onTcOrderChange: "tc-order-change" as EventName<CustomEvent<CostWaterfallOrderChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<CostWaterfallOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCostWaterfall>;
 type Owned = "heading" | "measure" | "order" | "openId" | "onTcMeasureChange" | "onTcOrderChange" | "onTcOpenChange" | "children";
 export type CostWaterfallProps = Omit<RawProps, Owned> & {

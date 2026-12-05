@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRunningNow, type RunningNowNotify, type RunningNowNotifyChange, type RunningNowAction, type RunningNowOpenChange, type RunningTask, type RunningTaskAction } from "../running-now";
+import { type RunningNowNotify, type RunningNowNotifyChange, type RunningNowAction, type RunningNowOpenChange, type RunningTask, type RunningTaskAction } from "../running-now";
 import { h, useControlled } from "./internal";
+import { RawRunningNow } from "./raw/running-now";
 
 export type { RunningNowAction, RunningNowLabels, RunningNowNotify, RunningNowNotifyChange, RunningTask, RunningTaskStatus } from "../running-now";
 
-const RawRunningNow = createComponent({
-  tagName: "tc-running-now",
-  elementClass: TcRunningNow,
-  react: React,
-  events: {
-    onTcTaskAction: "tc-task-action" as EventName<CustomEvent<RunningTaskAction>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<RunningNowOpenChange>>,
-    onTcNotifyChange: "tc-notify-change" as EventName<CustomEvent<RunningNowNotifyChange>>,
-    onTcNotify: "tc-notify" as EventName<CustomEvent<RunningNowNotify>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRunningNow>;
 
 export type RunningNowOwnProps = {

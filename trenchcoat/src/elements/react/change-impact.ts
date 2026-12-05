@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcChangeImpact, type ChangeImpactExamplesOpen, type ChangeImpactSegmentChange } from "../change-impact";
+import { type ChangeImpactExamplesOpen, type ChangeImpactSegmentChange } from "../change-impact";
 import { h, useControlled } from "./internal";
+import { RawChangeImpact } from "./raw/change-impact";
 
 export { changeImpact } from "../change-impact";
 export type {
@@ -15,15 +15,6 @@ export type {
   ImpactVerdict,
 } from "../change-impact";
 
-const RawChangeImpact = createComponent({
-  tagName: "tc-change-impact",
-  elementClass: TcChangeImpact,
-  react: React,
-  events: {
-    onTcSegmentChange: "tc-segment-change" as EventName<CustomEvent<ChangeImpactSegmentChange>>,
-    onTcExamplesOpen: "tc-examples-open" as EventName<CustomEvent<ChangeImpactExamplesOpen>>,
-  },
-});
 type RawChangeImpactProps = React.ComponentProps<typeof RawChangeImpact>;
 
 export type ChangeImpactProps = Omit<RawChangeImpactProps, "heading" | "segment" | "onTcSegmentChange" | "onTcExamplesOpen" | "children"> & {

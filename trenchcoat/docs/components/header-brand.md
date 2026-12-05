@@ -9,7 +9,7 @@
 The product's logo and name at the start of a full-width app header – a link home an app's router can take over, sized from the page, never clipped, with an inverse look for a dark bar
 
 - **Element:** `<tc-header-brand>`
-- **Size:** 4.6 KB gzip · 11.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.7 KB gzip · 12.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

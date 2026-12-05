@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcWatchlist, type WatchAction, type WatchFilter, type WatchFilterChange, type WatchItem, type WatchOpen } from "../watchlist";
+import { type WatchFilter, type WatchFilterChange, type WatchItem, type WatchOpen } from "../watchlist";
 import { h, useControlled } from "./internal";
+import { RawWatchlist } from "./raw/watchlist";
 
 export type { WatchFilter, WatchItem, WatchRisk } from "../watchlist";
 export { defaultWatchRiskLabels } from "../watchlist";
 
-const RawWatchlist = createComponent({
-  tagName: "tc-watchlist",
-  elementClass: TcWatchlist,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<WatchOpen>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<WatchFilterChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<WatchAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawWatchlist>;
 type Owned = "heading" | "filter" | "onTcOpen" | "onTcFilterChange" | "onTcAction" | "children";
 export type WatchlistProps = Omit<RawProps, Owned> & {

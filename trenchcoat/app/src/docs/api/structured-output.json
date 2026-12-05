@@ -100,6 +100,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -118,7 +126,7 @@
     {
      "name": "tc-validate",
      "detail": "",
-     "description": "The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete })",
+     "description": "The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete }: StructuredOutputValidate)",
      "cancelable": false
     }
    ],
@@ -355,6 +363,10 @@
     {
      "name": "maxHeight",
      "attribute": "max-height"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -645,7 +657,7 @@
   "windowed": false
  },
  "size": {
-  "min": 44832,
-  "gzip": 14320
+  "min": 45161,
+  "gzip": 14449
  }
 }

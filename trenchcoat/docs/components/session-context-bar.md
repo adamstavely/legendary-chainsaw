@@ -9,7 +9,7 @@
 The session's declared terms kept in view – intent, knowledge mode, scope, review, posture, limits, deadline and budget
 
 - **Element:** `<tc-session-context-bar>`
-- **Size:** 11.9 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 37.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,7 +196,7 @@ export class SessionContextBarExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-term-edit` | – | No | An editable term's chip was pressed; detail `{ term, anchor }` (SessionTermEditDetail) – open your editor at `anchor` |
-| `tc-terms-changed` | – | No | `terms` changed one or more values; detail `{ changes }` (SessionTermChange[]) – after the flash and announcement start |
+| `tc-terms-changed` | – | No | `terms` changed one or more values; detail `{ changes: SessionTermChange[] }` – after the flash and announcement start |
 
 #### Methods
 

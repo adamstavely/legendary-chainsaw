@@ -47,6 +47,10 @@ export class FilterMenu {
   @Input() set look(v: TcFilterMenu["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcFilterMenu["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An option is picked or removed, or all are cleared; detail `{ value: FilterValue }`. Cancelable: prevent it to control `value`
    * Types $event; the element dispatches the event itself.

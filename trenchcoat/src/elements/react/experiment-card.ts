@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcExperimentCard, type ExperimentMetric, type ExperimentTone, type ExperimentVariant } from "../experiment-card";
+import { type ExperimentMetric, type ExperimentTone, type ExperimentVariant } from "../experiment-card";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawExperimentCard } from "./raw/experiment-card";
 
 export type { ExperimentMetric, ExperimentTone, ExperimentVariant } from "../experiment-card";
 
-const RawExperimentCard = createComponent({
-  tagName: "tc-experiment-card",
-  elementClass: TcExperimentCard,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ open: boolean }>>,
-    onTcMetricChange: "tc-metric-change" as EventName<CustomEvent<{ metric: string }>>,
-    onTcWinnerChange: "tc-winner-change" as EventName<CustomEvent<{ winner: string | null }>>,
-  },
-});
 type RawExperimentCardProps = React.ComponentProps<typeof RawExperimentCard>;
 export type ExperimentCardProps = Omit<
   RawExperimentCardProps,
