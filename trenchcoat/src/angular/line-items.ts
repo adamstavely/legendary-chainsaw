@@ -59,6 +59,10 @@ export class LineItems {
   @Input() set look(v: TcLineItems["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcLineItems["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A row was edited, added or removed ({ items, item, action }: LineItemsChange); cancelable – prevented, the rows stay as they were
    * Types $event; the element dispatches the event itself.

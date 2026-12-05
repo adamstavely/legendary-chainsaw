@@ -9,7 +9,7 @@
 Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 
 - **Element:** `<tc-bar-chart>`
-- **Size:** 28.4 KB gzip · 81.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.4 KB gzip · 81.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -214,6 +214,7 @@ export class BarChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -265,7 +266,7 @@ export class BarChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-bar-chart :format="…">` | `<tc-bar-chart [format]="…">` | `<tc-bar-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-bar-chart :labels="…">` | `<tc-bar-chart [labels]="…">` | `<tc-bar-chart {labels}>` |
 
-*Also attributes: `layout`, `orientation`, `sort`, `compare-label`, `live`, `live-label`, `heading`, `description` and 13 more – see the API table.*
+*Also attributes: `layout`, `orientation`, `sort`, `compare-label`, `live`, `live-label`, `heading`, `description` and 14 more – see the API table.*
 
 ### Events
 

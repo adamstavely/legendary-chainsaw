@@ -79,6 +79,10 @@ export class RunManifest {
   @Input() set look(v: TcRunManifest["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcRunManifest["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A copy button was pressed (detail: { field: "run" | "model" | "instruction" | "manifest", text: string }); cancelable – prevent it to write the clipboard yourself
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 One chart repeated in a grid, a panel per value of a field – any chart a spec can draw – on a shared scale, with one legend, linked pointing and columns that fit the width.
 
 - **Element:** `<tc-small-multiples>`
-- **Size:** 156.8 KB gzip · 490.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 156.9 KB gzip · 490.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class SmallMultiplesExample {
 | `panelHeight` | `panel-height` | `number \| undefined` | `undefined` | Each panel's chart height, in px; by default the chart's own for its width |
 | `smallMultiplesLabels` | – | `Partial<SmallMultiplesLabels>` | `{}` | The grid's own words, merged over defaultSmallMultiplesLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class SmallMultiplesExample {
 | `options` | `el.options = …;` | `<… options={…} />` | `<tc-small-multiples :options="…">` | `<tc-small-multiples [options]="…">` | `<tc-small-multiples {options}>` |
 | `smallMultiplesLabels` | `el.smallMultiplesLabels = …;` | `<… smallMultiplesLabels={…} />` | `<tc-small-multiples :smallMultiplesLabels="…">` | `<tc-small-multiples [smallMultiplesLabels]="…">` | `<tc-small-multiples {smallMultiplesLabels}>` |
 
-*Also attributes: `heading`, `description`, `facet`, `type`, `columns`, `min-panel-width`, `sort`, `shared` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `facet`, `type`, `columns`, `min-panel-width`, `sort`, `shared` and 2 more – see the API table.*
 
 ### Events
 

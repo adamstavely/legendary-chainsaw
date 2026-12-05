@@ -119,6 +119,10 @@ export class PullRequest {
   @Input() set look(v: TcPullRequest["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcPullRequest["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The title was pressed ({ number, url }: PullRequestOpen); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.

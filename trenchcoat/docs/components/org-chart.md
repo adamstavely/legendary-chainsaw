@@ -9,7 +9,7 @@
 Who reports to whom – people's cards joined by reporting lines, branches that fold, search that opens the way to matches, a picked person's manager and reports, pan and zoom, and an outline when narrow
 
 - **Element:** `<tc-org-chart>`
-- **Size:** 13.5 KB gzip · 47.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.6 KB gzip · 47.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,6 +182,7 @@ export class OrgChartExample {
 | `layout` | `layout` | `OrgChartLayout` | `"auto"` | "tree" draws cards top-down, "list" an indented outline; "auto" is the tree, the outline when narrow |
 | `escalations` | – | `OrgChartEscalation[]` | `[]` | Escalation paths: dashed arrows from one card to another, apart from the reporting lines, with a legend and a list in words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -229,7 +230,7 @@ export class OrgChartExample {
 | `expanded` | `el.expanded = …;` | `<… expanded={…} />` | `<tc-org-chart :expanded="…">` | `<tc-org-chart [expanded]="…">` | `<tc-org-chart {expanded}>` |
 | `escalations` | `el.escalations = …;` | `<… escalations={…} />` | `<tc-org-chart :escalations="…">` | `<tc-org-chart [escalations]="…">` | `<tc-org-chart {escalations}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `filter`, `layout` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `filter`, `layout`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -84,6 +84,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -349,6 +357,10 @@
     {
      "name": "hideFilter",
      "attribute": "hide-filter"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -617,7 +629,7 @@
   "windowed": false
  },
  "size": {
-  "min": 29513,
-  "gzip": 9344
+  "min": 29657,
+  "gzip": 9387
  }
 }

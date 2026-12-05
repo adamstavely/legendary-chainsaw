@@ -9,7 +9,7 @@
 An A/B test in two lines that quietly unfolds on hover – variants linked to a tiny chart, a metric switch with rolling numbers, and a winner you pick with a click
 
 - **Element:** `<tc-experiment-card>`
-- **Size:** 12.2 KB gzip · 50.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 50.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

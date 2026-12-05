@@ -69,6 +69,10 @@ export class RunCheckpoints {
   @Input() set look(v: TcRunCheckpoints["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcRunCheckpoints["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A step is picked or the pick is cleared (detail: { selected: string | null, checkpoint?: RunCheckpoint }); cancelable
    * Types $event; the element dispatches the event itself.

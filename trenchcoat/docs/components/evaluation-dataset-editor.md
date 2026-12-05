@@ -9,7 +9,7 @@
 Edit an eval set's cases, checks, tags and splits, compare it with an earlier version, and import or export it as JSON Lines
 
 - **Element:** `<tc-evaluation-dataset-editor>`
-- **Size:** 22.0 KB gzip · 86.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.1 KB gzip · 86.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -216,6 +216,7 @@ export class EvaluationDatasetEditorExample {
 | `problems` | – | `EvaluationIssue[]` | – | Every problem in the set, in case order |
 | `comparison` | – | `EvaluationComparison \| null` | – | What changed since the compared version; null when not comparing |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -280,7 +281,7 @@ export class EvaluationDatasetEditorExample {
 | `fromRun` | `el.fromRun = …;` | `<… fromRun={…} />` | `<tc-evaluation-dataset-editor :fromRun="…">` | `<tc-evaluation-dataset-editor [fromRun]="…">` | `<tc-evaluation-dataset-editor {fromRun}>` |
 | `runChecks` | `el.runChecks = …;` | `<… runChecks={…} />` | `<tc-evaluation-dataset-editor :runChecks="…">` | `<tc-evaluation-dataset-editor [runChecks]="…">` | `<tc-evaluation-dataset-editor {runChecks}>` |
 
-*Also attributes: `compare`, `heading`, `description`, `max-height`, `name`, `disabled` – see the API table.*
+*Also attributes: `compare`, `heading`, `description`, `max-height`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 

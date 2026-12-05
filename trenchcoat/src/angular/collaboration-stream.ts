@@ -67,6 +67,10 @@ export class CollaborationStream {
   @Input() set look(v: TcCollaborationStream["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcCollaborationStream["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A filter tab was picked ({ filter }: CollabFilterChange); cancelable – prevented, `filter` stays as it was
    * Types $event; the element dispatches the event itself.

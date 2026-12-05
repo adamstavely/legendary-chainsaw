@@ -9,7 +9,7 @@
 How fresh a piece of evidence is – a band from high to stale that ages over time, contested and superseded marks, and a margin strip for a document
 
 - **Element:** `<tc-validity-badge>`
-- **Size:** 9.2 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

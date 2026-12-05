@@ -63,6 +63,10 @@ export class SharePanel {
   @Input() set look(v: TcSharePanel["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSharePanel["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Share was pressed ({ access, add, change, remove, excluded, partial }: ShareSubmit); cancelable – prevented, `access` stays as it was and the rows stay pending
    * Types $event; the element dispatches the event itself.

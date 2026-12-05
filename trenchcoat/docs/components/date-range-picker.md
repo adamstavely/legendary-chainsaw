@@ -9,7 +9,7 @@
 Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
 
 - **Element:** `<tc-date-range-picker>`
-- **Size:** 14.2 KB gzip · 65.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 65.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

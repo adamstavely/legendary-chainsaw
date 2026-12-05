@@ -258,6 +258,10 @@
         "on"
       ],
       "description": "The overall total above the plot and as the table's last row: \"auto\" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), \"on\" always, \"off\" never"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

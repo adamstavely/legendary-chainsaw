@@ -9,7 +9,7 @@
 One value per item as a thin stem and dot, ordered from the largest, lying down or upright, the largest emphasised, values past the dots, missing ones written "–", stems that grow in and glide when the data changes, and a table view
 
 - **Element:** `<tc-lollipop-chart>`
-- **Size:** 24.4 KB gzip · 70.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.4 KB gzip · 70.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class LollipopChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -254,7 +255,7 @@ export class LollipopChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-lollipop-chart :format="…">` | `<tc-lollipop-chart [format]="…">` | `<tc-lollipop-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-lollipop-chart :labels="…">` | `<tc-lollipop-chart [labels]="…">` | `<tc-lollipop-chart {labels}>` |
 
-*Also attributes: `orientation`, `sort`, `heading`, `description`, `alt-text`, `unit`, `locale`, `height` and 9 more – see the API table.*
+*Also attributes: `orientation`, `sort`, `heading`, `description`, `alt-text`, `unit`, `locale`, `height` and 10 more – see the API table.*
 
 ### Events
 

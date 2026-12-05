@@ -86,6 +86,10 @@ export class AgentCursors {
   @Input() set look(v: TcAgentCursors["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAgentCursors["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A face was clicked to follow an agent, or to stop ({ following }: AgentFollowingChange); cancelable
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Lines branching out to Gmail, Slack and Notion with colored pulses flowing down
 
 - **Element:** `<tc-outreach-branches>`
-- **Size:** 9.0 KB gzip · 26.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

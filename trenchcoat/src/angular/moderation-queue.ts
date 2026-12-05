@@ -51,6 +51,10 @@ export class ModerationQueue {
   @Input() set look(v: TcModerationQueue["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcModerationQueue["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A decision was made ({ id, decision, note, item }: ModerationDecide); cancelable – prevented, nothing is recorded
    * Types $event; the element dispatches the event itself.

@@ -51,6 +51,10 @@ export class AccessReview {
   @Input() set look(v: TcAccessReview["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAccessReview["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A decision changed ({ decisions, item }: AccessReviewDecisionsChange); cancelable – prevented, `decisions` stays as it was
    * Types $event; the element dispatches the event itself.

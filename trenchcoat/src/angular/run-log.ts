@@ -71,6 +71,10 @@ export class RunLog {
   @Input() set look(v: TcRunLog["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcRunLog["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A status, agent or trigger chip was toggled, or the filters cleared ({ filter }: RunLogFilterChange); cancelable – prevented, `filter` stays as it was
    * Types $event; the element dispatches the event itself.

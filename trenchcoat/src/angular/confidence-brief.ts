@@ -91,6 +91,10 @@ export class ConfidenceBrief {
   @Input() set look(v: TcConfidenceBrief["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcConfidenceBrief["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The provenance reference was pressed; detail `{ id }`: ConfidenceProvenanceOpen.
    * Types $event; the element dispatches the event itself.

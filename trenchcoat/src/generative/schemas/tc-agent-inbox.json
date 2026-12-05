@@ -44,6 +44,10 @@
     "locale": {
       "type": "string",
       "description": "Locale for the recap's times of day"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

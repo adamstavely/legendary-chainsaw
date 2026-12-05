@@ -43,6 +43,10 @@ export class WebVitals {
   @Input() set look(v: TcWebVitals["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcWebVitals["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Mobile or Desktop was chosen ({ device }: WebVitalsDeviceChange); cancelable – prevented, `device` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -47,6 +47,10 @@ export class SmartRecommendation {
   @Input() set look(v: TcSmartRecommendation["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSmartRecommendation["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An option was picked from the Alternatives menu, or a new set of options went back to the recommendation ({ value: string, reset: boolean }); cancelable
    * Types $event; the element dispatches the event itself.

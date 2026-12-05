@@ -9,7 +9,7 @@
 Thousands of points by x and y gathered into hexagons shaded by count, or the sum or mean of a value, with a ramp legend and the densest ringed.
 
 - **Element:** `<tc-hexbin-chart>`
-- **Size:** 24.9 KB gzip · 72.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.9 KB gzip · 72.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class HexbinChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -261,7 +262,7 @@ export class HexbinChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-hexbin-chart :format="…">` | `<tc-hexbin-chart [format]="…">` | `<tc-hexbin-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-hexbin-chart :labels="…">` | `<tc-hexbin-chart [labels]="…">` | `<tc-hexbin-chart {labels}>` |
 
-*Also attributes: `aggregate`, `radius`, `x-label`, `y-label`, `heading`, `description`, `alt-text`, `unit` and 11 more – see the API table.*
+*Also attributes: `aggregate`, `radius`, `x-label`, `y-label`, `heading`, `description`, `alt-text`, `unit` and 12 more – see the API table.*
 
 ### Events
 

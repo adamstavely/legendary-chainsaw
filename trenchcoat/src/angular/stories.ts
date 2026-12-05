@@ -115,6 +115,10 @@ export class Stories {
   @Input() set look(v: TcStories["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcStories["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A brief is opening, moving to another entry or closing ({ open }: StoryOpenChangeEvent – the entry id, or null); cancelable – prevented, `open` stays as it was
    * Types $event; the element dispatches the event itself.

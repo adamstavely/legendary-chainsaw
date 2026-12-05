@@ -9,7 +9,7 @@
 A 5 × 5 likelihood × impact heat grid with counts and moves since the last review, beside a sortable register whose risks open with their mitigation and can be rescored
 
 - **Element:** `<tc-risk-register>`
-- **Size:** 11.8 KB gzip · 40.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,6 +169,7 @@ export class RiskRegisterExample {
 | `labels` | – | `Partial<RiskLabels>` | `{}` | The words for the five likelihood and impact levels |
 | `readonly` | `readonly` | `boolean` | `false` | Read only: risks can be opened but not rescored |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -225,7 +226,7 @@ export class RiskRegisterExample {
 | `cell` | `el.cell = …;` | `<… cell={…} />` | `<tc-risk-register :cell="…">` | `<tc-risk-register [cell]="…">` | `<tc-risk-register {cell}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-risk-register :labels="…">` | `<tc-risk-register [labels]="…">` | `<tc-risk-register {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `sort`, `sort-dir`, `readonly` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `sort`, `sort-dir`, `readonly`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -71,6 +71,10 @@ export class ChangeImpact {
   @Input() set look(v: TcChangeImpact["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcChangeImpact["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A segment was picked, or all traffic ({ segment }: ChangeImpactSegmentChange); cancelable – prevented, `segment` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 An app's routes as an indented list with :params picked out, a status mark and word, load time and last visit; status chips filter it, and pressing a route opens it.
 
 - **Element:** `<tc-route-map>`
-- **Size:** 8.1 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 24.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,6 +177,7 @@ export class RouteMapExample {
 | `labels` | – | `Partial<RouteMapLabels>` | `{}` | Renames the words it uses |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and times, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -220,7 +221,7 @@ export class RouteMapExample {
 | `statuses` | `el.statuses = …;` | `<… statuses={…} />` | `<tc-route-map :statuses="…">` | `<tc-route-map [statuses]="…">` | `<tc-route-map {statuses}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-route-map :labels="…">` | `<tc-route-map [labels]="…">` | `<tc-route-map {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `now`, `max-height`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `now`, `max-height`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -83,6 +83,10 @@ export class SignaturePad {
   @Input() set look(v: TcSignaturePad["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSignaturePad["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The signature changed: a stroke ended, undo, clear or typing ({ value }: SignatureValueChange); cancelable – prevented, the value stays as it was
    * Types $event; the element dispatches the event itself.

@@ -63,6 +63,10 @@ export class RedTeamFinding {
   @Input() set look(v: TcRedTeamFinding["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcRedTeamFinding["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A finding was picked in the list ({ finding }: FindingChange, its id); cancelable – prevented, `finding` stays as it is (controlled use)
    * Types $event; the element dispatches the event itself.

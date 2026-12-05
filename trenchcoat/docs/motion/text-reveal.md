@@ -9,7 +9,7 @@
 Text that arrives word by word or letter by letter – each piece rises out of a soft blur as it scrolls into view
 
 - **Element:** `<tc-text-reveal>`
-- **Size:** 5.2 KB gzip · 14.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.3 KB gzip · 14.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

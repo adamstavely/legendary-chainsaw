@@ -9,7 +9,7 @@
 A few ratios as rings round a centre, each filled towards its target – the largest emphasised, each named with its value where its ring starts, or activity rings with a lap past each target and a tile per ring – rings that sweep round in turn
 
 - **Element:** `<tc-radial-bar-chart>`
-- **Size:** 24.5 KB gzip · 73.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.5 KB gzip · 74.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -233,6 +233,7 @@ export class RadialBarChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -295,7 +296,7 @@ export class RadialBarChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-radial-bar-chart :format="…">` | `<tc-radial-bar-chart [format]="…">` | `<tc-radial-bar-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-radial-bar-chart :labels="…">` | `<tc-radial-bar-chart [labels]="…">` | `<tc-radial-bar-chart {labels}>` |
 
-*Also attributes: `max`, `sweep`, `variant`, `heading`, `description`, `alt-text`, `unit`, `locale` and 10 more – see the API table.*
+*Also attributes: `max`, `sweep`, `variant`, `heading`, `description`, `alt-text`, `unit`, `locale` and 11 more – see the API table.*
 
 ### Events
 

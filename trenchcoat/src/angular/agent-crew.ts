@@ -43,6 +43,10 @@ export class AgentCrew {
   @Input() set look(v: TcAgentCrew["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAgentCrew["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A project tab was chosen ({ project, item }: AgentCrewProjectChange); cancelable – prevented, `project` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -147,6 +147,10 @@ export class AiSidePane {
   @Input() set look(v: TcAiSidePane["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAiSidePane["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A message was sent – append it and the answer to `messages` ({ message, model, pageContext }: SidePaneSend); `onSend` may return a promise to keep the text in the composer until it settles
    * Types $event; the element dispatches the event itself.

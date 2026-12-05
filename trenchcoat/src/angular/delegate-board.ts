@@ -50,6 +50,10 @@ export class DelegateBoard {
   @Input() set look(v: TcDelegateBoard["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcDelegateBoard["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A task was handed over or unassigned ({ taskId, agentId }: DelegateAssign, agentId null for unassigned)
    * Types $event; the element dispatches the event itself.

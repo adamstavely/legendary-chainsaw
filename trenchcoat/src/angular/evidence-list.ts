@@ -51,6 +51,10 @@ export class EvidenceList {
   @Input() set look(v: TcEvidenceList["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcEvidenceList["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An exhibit was opened or closed ({ selected, exhibit }: EvidenceSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

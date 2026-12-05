@@ -9,7 +9,7 @@
 How an LLM judge picks the best of several attempts, as a tournament – matches that fill as verdicts stream in, the winner moving on along its connector and the loser stepping back, any match's two answers with the judge's reason and confidence, and the champion to use
 
 - **Element:** `<tc-judge-bracket>`
-- **Size:** 11.2 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class JudgeBracketExample {
 | `accepted` | `accepted` | `string \| null` | `null` | The id of the attempt in use, once "Use this answer" was chosen |
 | `labels` | – | `Partial<JudgeBracketLabels>` | `{}` | Words the page can rename, merged over defaultJudgeBracketLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class JudgeBracketExample {
 | `verdicts` | `el.verdicts = …;` | `<… verdicts={…} />` | `<tc-judge-bracket :verdicts="…">` | `<tc-judge-bracket [verdicts]="…">` | `<tc-judge-bracket {verdicts}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-judge-bracket :labels="…">` | `<tc-judge-bracket [labels]="…">` | `<tc-judge-bracket {labels}>` |
 
-*Also attributes: `heading`, `task`, `match`, `accepted` – see the API table.*
+*Also attributes: `heading`, `task`, `match`, `accepted`, `hide-icon` – see the API table.*
 
 ### Events
 

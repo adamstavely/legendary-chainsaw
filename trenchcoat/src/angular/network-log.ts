@@ -51,6 +51,10 @@ export class NetworkLog {
   @Input() set look(v: TcNetworkLog["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcNetworkLog["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A type chip was toggled ({ types }: NetworkTypesChange); empty means all; cancelable – prevented, `types` stays as it was
    * Types $event; the element dispatches the event itself.

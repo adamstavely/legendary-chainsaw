@@ -9,7 +9,7 @@
 Unanswered chat messages marked as read, with a thumbs-down reply on hover; the red shine sweeps three times
 
 - **Element:** `<tc-ghosted-chat>`
-- **Size:** 7.1 KB gzip · 21.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 21.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

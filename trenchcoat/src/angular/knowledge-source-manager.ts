@@ -71,6 +71,10 @@ export class KnowledgeSourceManager {
   @Input() set look(v: TcKnowledgeSourceManager["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcKnowledgeSourceManager["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A source was removed, its schedule changed, or sources were added from the Add sources panel ({ sources, change: { type, source, added } }: KnowledgeSourcesChange); cancelable – prevent it to control `sources`
    * Types $event; the element dispatches the event itself.

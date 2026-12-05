@@ -67,6 +67,10 @@ export class ActivityCalendar {
   @Input() set look(v: TcActivityCalendar["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcActivityCalendar["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A day was selected or cleared ({ selected, value }: ActivityCalendarSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

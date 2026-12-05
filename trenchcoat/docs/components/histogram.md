@@ -9,7 +9,7 @@
 How raw numbers spread, as touching bars on round bin edges, with the tallest bin emphasised, a running total, a density curve and mean and median lines if wanted.
 
 - **Element:** `<tc-histogram>`
-- **Size:** 26.3 KB gzip · 75.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.3 KB gzip · 75.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,6 +194,7 @@ export class HistogramExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -252,7 +253,7 @@ export class HistogramExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-histogram :format="…">` | `<tc-histogram [format]="…">` | `<tc-histogram {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-histogram :labels="…">` | `<tc-histogram [labels]="…">` | `<tc-histogram {labels}>` |
 
-*Also attributes: `bins`, `bin-width`, `cumulative`, `density`, `markers`, `heading`, `description`, `alt-text` and 12 more – see the API table.*
+*Also attributes: `bins`, `bin-width`, `cumulative`, `density`, `markers`, `heading`, `description`, `alt-text` and 13 more – see the API table.*
 
 ### Events
 

@@ -95,6 +95,10 @@ export class PermissionRequest {
   @Input() set look(v: TcPermissionRequest["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcPermissionRequest["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Allow, Deny or Revoke ({ decision: PermissionDecision | null }); cancelable
    * Types $event; the element dispatches the event itself.

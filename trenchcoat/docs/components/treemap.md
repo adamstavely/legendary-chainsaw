@@ -9,7 +9,7 @@
 Parts of a whole as squarified tiles sized by value, nested under group headers with their shares – the largest emphasised, names and shares on card-coloured chips in tiles big enough, tiles that grow in and glide on change
 
 - **Element:** `<tc-treemap>`
-- **Size:** 24.3 KB gzip · 70.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.3 KB gzip · 70.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class TreemapExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,7 +252,7 @@ export class TreemapExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-treemap :format="…">` | `<tc-treemap [format]="…">` | `<tc-treemap {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-treemap :labels="…">` | `<tc-treemap [labels]="…">` | `<tc-treemap {labels}>` |
 
-*Also attributes: `children-field`, `label-mode`, `sort`, `heading`, `description`, `alt-text`, `unit`, `locale` and 10 more – see the API table.*
+*Also attributes: `children-field`, `label-mode`, `sort`, `heading`, `description`, `alt-text`, `unit`, `locale` and 11 more – see the API table.*
 
 ### Events
 

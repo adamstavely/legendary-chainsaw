@@ -55,6 +55,10 @@ export class FlowBuilder {
   @Input() set look(v: TcFlowBuilder["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcFlowBuilder["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A step was added, removed, moved or renamed, or an edit undone or redone ({ flow, change, id }: FlowChange); cancelable – prevented, `flow` stays as it was
    * Types $event; the element dispatches the event itself.

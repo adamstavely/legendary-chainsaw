@@ -75,6 +75,10 @@ export class SessionState {
   @Input() set look(v: TcSessionState["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSessionState["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A tile or chip was pressed ({ id, kind }: SessionAction)
    * Types $event; the element dispatches the event itself.

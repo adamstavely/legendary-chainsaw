@@ -47,6 +47,10 @@ export class JudgeBracket {
   @Input() set look(v: TcJudgeBracket["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcJudgeBracket["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A match was opened or closed ({ match, item }: JudgeMatchChange); cancelable – prevented, `match` stays as it was
    * Types $event; the element dispatches the event itself.

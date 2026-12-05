@@ -9,7 +9,7 @@
 Browse covers in 3D – drag, flick or scrub the row, it springs to the nearest cover; images drift in their frames over a soft reflection
 
 - **Element:** `<tc-cover-flow>`
-- **Size:** 10.4 KB gzip · 31.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 31.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 ChatGPT tile linked to Gmail and Grok, with a shine running along the connection
 
 - **Element:** `<tc-lead-sourcing>`
-- **Size:** 8.9 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 24.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

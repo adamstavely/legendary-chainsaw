@@ -51,6 +51,10 @@ export class FineTuneCard {
   @Input() set look(v: TcFineTuneCard["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcFineTuneCard["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A field changed, by the person, the agent or a revert ({ values, field, source }: FineTuneValuesChange); cancelable – prevented, `values` stays as it was
    * Types $event; the element dispatches the event itself.

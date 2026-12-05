@@ -50,6 +50,10 @@
         "$ref": "#/definitions/OrgChartEscalation"
       },
       "description": "Escalation paths: dashed arrows from one card to another, apart from the reporting lines, with a legend and a list in words"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

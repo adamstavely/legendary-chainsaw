@@ -9,7 +9,7 @@
 ISBN numbers in text, validated and marked – hover or focus one for the book's cover, title, authors, publisher, year and pages
 
 - **Element:** `<tc-isbn-details>`
-- **Size:** 13.5 KB gzip · 40.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.5 KB gzip · 40.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

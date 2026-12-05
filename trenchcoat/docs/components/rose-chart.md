@@ -9,7 +9,7 @@
 A polar area (Nightingale rose) chart: equal-angle wedges whose area shows each value, the largest emphasised, stacked by series with a legend if wanted, with round-value rings.
 
 - **Element:** `<tc-rose-chart>`
-- **Size:** 24.5 KB gzip · 70.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.5 KB gzip · 70.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,6 +203,7 @@ export class RoseChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -253,7 +254,7 @@ export class RoseChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-rose-chart :format="…">` | `<tc-rose-chart [format]="…">` | `<tc-rose-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-rose-chart :labels="…">` | `<tc-rose-chart [labels]="…">` | `<tc-rose-chart {labels}>` |
 
-*Also attributes: `start-angle`, `inner-radius`, `heading`, `description`, `alt-text`, `unit`, `locale`, `height` and 9 more – see the API table.*
+*Also attributes: `start-angle`, `inner-radius`, `heading`, `description`, `alt-text`, `unit`, `locale`, `height` and 10 more – see the API table.*
 
 ### Events
 

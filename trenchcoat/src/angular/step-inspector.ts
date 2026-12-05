@@ -47,6 +47,10 @@ export class StepInspector {
   @Input() set look(v: TcStepInspector["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcStepInspector["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The title or an input changed ({ step, field, input }: StepChange); cancelable – prevented, `step` stays as it was
    * Types $event; the element dispatches the event itself.

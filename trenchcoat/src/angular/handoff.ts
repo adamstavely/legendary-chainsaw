@@ -87,6 +87,10 @@ export class Handoff {
   @Input() set look(v: TcHandoff["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcHandoff["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Take over, Hand back or Take over again ({ status, previous }: HandoffStatusChange); cancelable
    * Types $event; the element dispatches the event itself.

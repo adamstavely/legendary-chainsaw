@@ -55,6 +55,10 @@
     "fill": {
       "type": "boolean",
       "description": "Grow to the container's width instead of stopping at 560px"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

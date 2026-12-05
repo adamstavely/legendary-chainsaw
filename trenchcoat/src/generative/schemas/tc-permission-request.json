@@ -134,6 +134,10 @@
     "reviewDue": {
       "type": "string",
       "description": "Emergency access: when the review afterwards is due, as text, e.g. \"by Fri 31 Oct\""
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

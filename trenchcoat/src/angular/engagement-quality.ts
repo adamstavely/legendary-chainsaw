@@ -71,6 +71,10 @@ export class EngagementQuality {
   @Input() set look(v: TcEngagementQuality["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcEngagementQuality["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * "Show these reviews" was pressed inside a signal's example, with `browsable` set (detail: { id })
    * Types $event; the element dispatches the event itself.

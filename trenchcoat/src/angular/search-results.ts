@@ -83,6 +83,10 @@ export class SearchResults {
   @Input() set look(v: TcSearchResults["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSearchResults["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Enter in the search field ({ query, options }: SearchResultsSearch); cancelable – prevented, `query` stays as it was
    * Types $event; the element dispatches the event itself.

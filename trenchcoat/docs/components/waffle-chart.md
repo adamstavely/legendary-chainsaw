@@ -9,7 +9,7 @@
 Shares of a whole as a grid of 100 cells, one category emphasised with its share written large beside it, the rest in the chart inks with a legend, cells that pop in one by one and a share that counts up, and a table view
 
 - **Element:** `<tc-waffle-chart>`
-- **Size:** 23.6 KB gzip · 69.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.7 KB gzip · 70.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -200,6 +200,7 @@ export class WaffleChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -265,7 +266,7 @@ export class WaffleChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-waffle-chart :format="…">` | `<tc-waffle-chart [format]="…">` | `<tc-waffle-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-waffle-chart :labels="…">` | `<tc-waffle-chart [labels]="…">` | `<tc-waffle-chart {labels}>` |
 
-*Also attributes: `cells`, `columns`, `total`, `hide-summary`, `summary-label`, `summary-note`, `heading`, `description` and 13 more – see the API table.*
+*Also attributes: `cells`, `columns`, `total`, `hide-summary`, `summary-label`, `summary-note`, `heading`, `description` and 14 more – see the API table.*
 
 ### Events
 

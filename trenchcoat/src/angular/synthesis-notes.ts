@@ -51,6 +51,10 @@ export class SynthesisNotes {
   @Input() set look(v: TcSynthesisNotes["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSynthesisNotes["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A note was added, edited, moved, removed or brought back; detail `{ notes }`: SynthesisNotesChange. Cancelable: preventDefault() keeps the change out until the app passes the list back.
    * Types $event; the element dispatches the event itself.

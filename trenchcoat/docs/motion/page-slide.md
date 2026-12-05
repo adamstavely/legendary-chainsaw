@@ -9,7 +9,7 @@
 Views that slide side by side as you move between them – forward from the end, back from the start, with a touch of parallax, the height gliding along and focus landing on the new view's heading
 
 - **Element:** `<tc-page-slide>`
-- **Size:** 5.7 KB gzip · 15.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.7 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

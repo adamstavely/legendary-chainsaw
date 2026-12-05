@@ -9,7 +9,7 @@
 Connect one channel and set when an agent replies there – Connect, Where (a searchable pick of channels or inboxes), When it replies (every message, mentions, direct messages or business hours), Test and Go live, each checked in words before the next
 
 - **Element:** `<tc-channel-setup>`
-- **Size:** 10.7 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,6 +210,7 @@ export class ChannelSetupExample {
 | `live` | `live` | `boolean` | `false` | The channel is live: the setup shows its done state |
 | `labels` | – | `ChannelSetupLabelsInput` | `{}` | Words the component uses, merged over defaultChannelSetupLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -266,7 +267,7 @@ export class ChannelSetupExample {
 | `testResult` | `el.testResult = …;` | `<… testResult={…} />` | `<tc-channel-setup :testResult="…">` | `<tc-channel-setup [testResult]="…">` | `<tc-channel-setup {testResult}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-channel-setup :labels="…">` | `<tc-channel-setup [labels]="…">` | `<tc-channel-setup {labels}>` |
 
-*Also attributes: `heading`, `description`, `channel`, `agent`, `step`, `account`, `connecting`, `test-message` and 2 more – see the API table.*
+*Also attributes: `heading`, `description`, `channel`, `agent`, `step`, `account`, `connecting`, `test-message` and 3 more – see the API table.*
 
 ### Events
 

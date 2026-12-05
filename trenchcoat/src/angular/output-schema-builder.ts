@@ -47,6 +47,10 @@ export class OutputSchemaBuilder {
   @Input() set look(v: TcOutputSchemaBuilder["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcOutputSchemaBuilder["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The fields changed ({ value: OutputSchemaField[] }); cancelable – prevent it to control `value`
    * Types $event; the element dispatches the event itself.

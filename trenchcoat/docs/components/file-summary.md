@@ -9,7 +9,7 @@
 What's in a file without opening it – an AI summary that streams in, key points citing their pages or times, the people, organisations, dates and amounts it mentions, and Copy, Regenerate and Open file
 
 - **Element:** `<tc-file-summary>`
-- **Size:** 11.7 KB gzip · 37.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 37.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,6 +210,7 @@ export class FileSummaryExample {
 | `error` | `error` | `string \| undefined` | `undefined` | What went wrong, shown with "error" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -257,7 +258,7 @@ export class FileSummaryExample {
 | `points` | `el.points = …;` | `<… points={…} />` | `<tc-file-summary :points="…">` | `<tc-file-summary [points]="…">` | `<tc-file-summary {points}>` |
 | `entities` | `el.entities = …;` | `<… entities={…} />` | `<tc-file-summary :entities="…">` | `<tc-file-summary [entities]="…">` | `<tc-file-summary {entities}>` |
 
-*Also attributes: `href`, `openable`, `status`, `summary`, `coverage`, `summarised-at`, `model`, `length` and 2 more – see the API table.*
+*Also attributes: `href`, `openable`, `status`, `summary`, `coverage`, `summarised-at`, `model`, `length` and 3 more – see the API table.*
 
 ### Events
 

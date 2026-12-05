@@ -67,6 +67,10 @@ export class Terminal {
   @Input() set look(v: TcTerminal["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTerminal["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Enter was pressed on a command ({ command }: TerminalCommand); cancelable – prevented, the command stays in the prompt
    * Types $event; the element dispatches the event itself.

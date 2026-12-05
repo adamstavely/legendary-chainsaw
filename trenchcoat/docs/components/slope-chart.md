@@ -9,7 +9,7 @@
 How each item changed between two moments, as lines from first value to last, the biggest rise emphasised, names and values nudged apart on both sides, lines that draw themselves in, and a table view
 
 - **Element:** `<tc-slope-chart>`
-- **Size:** 24.2 KB gzip · 70.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.2 KB gzip · 70.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class SlopeChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -260,7 +261,7 @@ export class SlopeChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-slope-chart :format="…">` | `<tc-slope-chart [format]="…">` | `<tc-slope-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-slope-chart :labels="…">` | `<tc-slope-chart [labels]="…">` | `<tc-slope-chart {labels}>` |
 
-*Also attributes: `start`, `end`, `start-label`, `end-label`, `change-label`, `heading`, `description`, `alt-text` and 12 more – see the API table.*
+*Also attributes: `start`, `end`, `start-label`, `end-label`, `change-label`, `heading`, `description`, `alt-text` and 13 more – see the API table.*
 
 ### Events
 

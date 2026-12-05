@@ -9,7 +9,7 @@
 Plan when agent runs happen under one API rate limit – the day's load as a stepped area against the limit with the overflow hatched, the peak and time over in words, a bar per run to drag or move with the arrow keys, fixed runs, and Spread out to lower the peak
 
 - **Element:** `<tc-rate-limit-planner>`
-- **Size:** 10.1 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,6 +191,7 @@ export class RateLimitPlannerExample {
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone times are shown in, e.g. "Europe/London"; by default the browser's |
 | `summary` | – | `` | – | The peak, when it is, and the stretches over the limit |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -253,7 +254,7 @@ export class RateLimitPlannerExample {
 | --- | --- | --- | --- | --- | --- |
 | `runs` | `el.runs = …;` | `<… runs={…} />` | `<tc-rate-limit-planner :runs="…">` | `<tc-rate-limit-planner [runs]="…">` | `<tc-rate-limit-planner {runs}>` |
 
-*Also attributes: `heading`, `description`, `limit`, `day`, `hours`, `step`, `locale`, `time-zone` – see the API table.*
+*Also attributes: `heading`, `description`, `limit`, `day`, `hours`, `step`, `locale`, `time-zone` and 1 more – see the API table.*
 
 ### Events
 

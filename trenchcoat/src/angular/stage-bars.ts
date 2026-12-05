@@ -71,6 +71,10 @@ export class StageBars {
   @Input() set look(v: TcStageBars["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcStageBars["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A period was picked ({ range }: StageBarsRangeChange); cancelable – prevented, `range` stays as it was
    * Types $event; the element dispatches the event itself.

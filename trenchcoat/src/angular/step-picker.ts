@@ -67,6 +67,10 @@ export class StepPicker {
   @Input() set look(v: TcStepPicker["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcStepPicker["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A step was chosen ({ id, kind, tool, item }: StepPick); cancelable – prevented, a popover stays open
    * Types $event; the element dispatches the event itself.

@@ -95,6 +95,10 @@ export class ImageGeneration {
   @Input() set look(v: TcImageGeneration["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcImageGeneration["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Cancel while queued or generating. Cancelable: unless prevented, the card shows as cancelled ({ status }: ImageGenerationCancel)
    * Types $event; the element dispatches the event itself.

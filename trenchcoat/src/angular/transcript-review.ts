@@ -99,6 +99,10 @@ export class TranscriptReview {
   @Input() set look(v: TcTranscriptReview["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTranscriptReview["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The segment being played changed (playback, a seek or a step); detail `{ segment }` (TranscriptSegmentChange) – null in a gap between segments
    * Types $event; the element dispatches the event itself.

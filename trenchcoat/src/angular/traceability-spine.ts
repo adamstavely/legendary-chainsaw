@@ -39,6 +39,10 @@ export class TraceabilitySpine {
   @Input() set look(v: TcTraceabilitySpine["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTraceabilitySpine["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A card's path was traced or cleared ({ selected, path }: SpineSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

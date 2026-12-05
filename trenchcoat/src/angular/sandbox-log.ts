@@ -55,6 +55,10 @@ export class SandboxLog {
   @Input() set look(v: TcSandboxLog["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSandboxLog["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A step opens or closes ({ open: string[] }); cancelable – prevent it to control `open`
    * Types $event; the element dispatches the event itself.

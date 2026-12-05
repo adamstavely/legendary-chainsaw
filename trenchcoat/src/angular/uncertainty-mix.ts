@@ -51,6 +51,10 @@ export class UncertaintyMix {
   @Input() set look(v: TcUncertaintyMix["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcUncertaintyMix["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Kinds were hidden or shown in the chart's legend ({ hidden, hiddenKinds }: UncertaintyHiddenChange – both the kinds' keys); cancelable – prevented, `hiddenKinds` stays
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Glassy blue folder on its side, documents sliding out to the right as the pocket swings open on hover
 
 - **Element:** `<tc-side-folder>`
-- **Size:** 5.9 KB gzip · 16.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.9 KB gzip · 16.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

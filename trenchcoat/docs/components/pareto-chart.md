@@ -9,7 +9,7 @@
 Which few items make most of a whole – bars from the largest down, the running share as a line across them, a dashed 80% threshold, the bars that reach it emphasised and their share beside the line, with a table view
 
 - **Element:** `<tc-pareto-chart>`
-- **Size:** 24.9 KB gzip · 71.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.9 KB gzip · 71.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class ParetoChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -247,7 +248,7 @@ export class ParetoChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-pareto-chart :format="…">` | `<tc-pareto-chart [format]="…">` | `<tc-pareto-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-pareto-chart :labels="…">` | `<tc-pareto-chart [labels]="…">` | `<tc-pareto-chart {labels}>` |
 
-*Also attributes: `threshold`, `keep-order`, `rank-labels`, `heading`, `description`, `alt-text`, `unit`, `locale` and 10 more – see the API table.*
+*Also attributes: `threshold`, `keep-order`, `rank-labels`, `heading`, `description`, `alt-text`, `unit`, `locale` and 11 more – see the API table.*
 
 ### Events
 

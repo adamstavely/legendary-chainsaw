@@ -9,7 +9,7 @@
 Primary, secondary, ghost and destructive buttons with icons, sizes and a shimmering loading state
 
 - **Element:** `<tc-button>`
-- **Size:** 7.6 KB gzip · 23.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 24.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

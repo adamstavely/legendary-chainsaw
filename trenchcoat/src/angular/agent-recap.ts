@@ -55,6 +55,10 @@ export class AgentRecap {
   @Input() set look(v: TcAgentRecap["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAgentRecap["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Approve, Retry or Open on an item ({ id, action, item }: RecapItemAction); cancelable – unless prevented an approved or retried item glides out, and Open follows `href`
    * Types $event; the element dispatches the event itself.

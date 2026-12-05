@@ -9,7 +9,7 @@
 A card that introduces a whole collection and links into it – up to three previews, the title with its counts, a bold line, a description, the names inside as many as fit in two lines, and Browse →; the whole card is one target and its words stay selectable
 
 - **Element:** `<tc-collection-card>`
-- **Size:** 6.7 KB gzip · 19.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.7 KB gzip · 19.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

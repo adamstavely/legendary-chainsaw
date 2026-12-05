@@ -51,6 +51,10 @@ export class ColumnMapper {
   @Input() set look(v: TcColumnMapper["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcColumnMapper["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A column's field was changed, or every suggestion accepted ({ mapping, column, field }: ColumnMappingChange); cancelable – prevented, `mapping` stays as it was
    * Types $event; the element dispatches the event itself.

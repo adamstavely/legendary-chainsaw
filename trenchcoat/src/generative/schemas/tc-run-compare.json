@@ -125,6 +125,10 @@
     "canPick": {
       "type": "boolean",
       "description": "Shows \"Use this\" on each finished run (fires tc-pick)"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

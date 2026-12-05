@@ -75,6 +75,10 @@ export class BranchSwitcher {
   @Input() set look(v: TcBranchSwitcher["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcBranchSwitcher["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A branch was picked ({ current, branch }: BranchCurrentChange); cancelable – prevented, `current` stays as it was
    * Types $event; the element dispatches the event itself.

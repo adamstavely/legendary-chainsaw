@@ -9,7 +9,7 @@
 Everything an agent changed in your systems, each change with an undo – before and after per row, and pointing at Undo shows what builds on it: what would be undone too, and what can't be taken back
 
 - **Element:** `<tc-agent-ledger>`
-- **Size:** 11.0 KB gzip · 41.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 42.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,6 +182,7 @@ export class AgentLedgerExample {
 | `onUndo` | – | `LedgerAction \| undefined` | `undefined` | Called with the ids an Undo takes back; a returned promise holds the rows until it settles, a rejection reverts them |
 | `onRedo` | – | `LedgerAction \| undefined` | `undefined` | Called with the ids a Redo brings back; a returned promise holds the rows until it settles, a rejection reverts them |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -232,7 +233,7 @@ export class AgentLedgerExample {
 | `onUndo` | `el.onUndo = …;` | `<… onUndo={…} />` | `<tc-agent-ledger :onUndo="…">` | `<tc-agent-ledger [onUndo]="…">` | `<tc-agent-ledger {onUndo}>` |
 | `onRedo` | `el.onRedo = …;` | `<… onRedo={…} />` | `<tc-agent-ledger :onRedo="…">` | `<tc-agent-ledger [onRedo]="…">` | `<tc-agent-ledger {onRedo}>` |
 
-*Also attributes: `heading`, `agent`, `now`, `point-at` – see the API table.*
+*Also attributes: `heading`, `agent`, `now`, `point-at`, `hide-icon` – see the API table.*
 
 ### Events
 

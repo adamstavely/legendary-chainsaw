@@ -75,6 +75,10 @@ export class VersionHistory {
   @Input() set look(v: TcVersionHistory["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcVersionHistory["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The version shown in the detail changed; detail `{ id, version }` (VersionSelectDetail). Cancelable – prevented, `selected` stays.
    * Types $event; the element dispatches the event itself.

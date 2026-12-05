@@ -63,6 +63,10 @@ export class ProviderConnection {
   @Input() set look(v: TcProviderConnection["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcProviderConnection["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The connection changed ({ value: ProviderConnectionValue }); cancelable – prevent it to control `value`
    * Types $event; the element dispatches the event itself.

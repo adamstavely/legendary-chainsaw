@@ -9,7 +9,7 @@
 One case ready for a person to decide – evidence, a timeline, the assistant's labelled suggestion, and a decision that needs a written reason (uses `fact-sheet`, `entity-timeline`, `agent-face`)
 
 - **Element:** `<tc-case-review>`
-- **Size:** 21.4 KB gzip · 76.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 76.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

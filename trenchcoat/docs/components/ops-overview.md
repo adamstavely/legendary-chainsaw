@@ -9,7 +9,7 @@
 An operations overview in one dense strip – a status line, a health pill and count tiles, each with its change since the last period in words and green or red by which way is good, an optional sparkline and tone, optionally opening what it counts
 
 - **Element:** `<tc-ops-overview>`
-- **Size:** 7.5 KB gzip · 22.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 22.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class OpsOverviewExample {
 | `actionable` | `actionable` | `boolean` | `false` | Makes the tiles buttons that fire tc-action |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class OpsOverviewExample {
 | `healthLabels` | `el.healthLabels = …;` | `<… healthLabels={…} />` | `<tc-ops-overview :healthLabels="…">` | `<tc-ops-overview [healthLabels]="…">` | `<tc-ops-overview {healthLabels}>` |
 | `tiles` | `el.tiles = …;` | `<… tiles={…} />` | `<tc-ops-overview :tiles="…">` | `<tc-ops-overview [tiles]="…">` | `<tc-ops-overview {tiles}>` |
 
-*Also attributes: `heading`, `status`, `health`, `change-label`, `actionable`, `locale` – see the API table.*
+*Also attributes: `heading`, `status`, `health`, `change-label`, `actionable`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

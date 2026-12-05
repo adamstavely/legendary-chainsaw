@@ -55,6 +55,10 @@ export class ScanStatus {
   @Input() set look(v: TcScanStatus["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcScanStatus["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Rescan or Request review was pressed ({ action, state }: ScanActionDetail); cancelable
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 
 - **Element:** `<tc-segmented-bar>`
-- **Size:** 23.1 KB gzip · 67.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.2 KB gzip · 68.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class SegmentedBarExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -246,7 +247,7 @@ export class SegmentedBarExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-segmented-bar :format="…">` | `<tc-segmented-bar [format]="…">` | `<tc-segmented-bar {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-segmented-bar :labels="…">` | `<tc-segmented-bar [labels]="…">` | `<tc-segmented-bar {labels}>` |
 
-*Also attributes: `variant`, `sort`, `list`, `color-mode`, `heading`, `description`, `alt-text`, `unit` and 11 more – see the API table.*
+*Also attributes: `variant`, `sort`, `list`, `color-mode`, `heading`, `description`, `alt-text`, `unit` and 12 more – see the API table.*
 
 ### Events
 

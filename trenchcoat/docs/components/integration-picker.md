@@ -9,7 +9,7 @@
 Integrations page of a command menu – search, a list of services and the picked one with its connection on two tiles
 
 - **Element:** `<tc-integration-picker>`
-- **Size:** 17.2 KB gzip · 60.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 60.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

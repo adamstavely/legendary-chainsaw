@@ -9,7 +9,7 @@
 A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state
 
 - **Element:** `<tc-stepper-form>`, `<tc-stepper-field>`, `<tc-stepper-input>`, `<tc-stepper-tags>`, `<tc-stepper-choices>`, `<tc-stepper-review>`, `<tc-stepper-success>`
-- **Size:** 20.0 KB gzip · 89.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.0 KB gzip · 89.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

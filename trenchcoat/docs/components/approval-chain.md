@@ -9,7 +9,7 @@
 Several people signing off in order – who's next and who's overdue in words, with Approve, Decline with a note, and Delegate for the person it's waiting on
 
 - **Element:** `<tc-approval-chain>`
-- **Size:** 8.0 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -164,6 +164,7 @@ export class ApprovalChainExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<ApprovalChainLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -206,7 +207,7 @@ export class ApprovalChainExample {
 | `delegates` | `el.delegates = …;` | `<… delegates={…} />` | `<tc-approval-chain :delegates="…">` | `<tc-approval-chain [delegates]="…">` | `<tc-approval-chain {delegates}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-approval-chain :labels="…">` | `<tc-approval-chain [labels]="…">` | `<tc-approval-chain {labels}>` |
 
-*Also attributes: `heading`, `description`, `actor`, `now`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `actor`, `now`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

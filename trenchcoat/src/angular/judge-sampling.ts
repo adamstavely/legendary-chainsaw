@@ -59,6 +59,10 @@ export class JudgeSampling {
   @Input() set look(v: TcJudgeSampling["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcJudgeSampling["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A rate, rule, model or the budget changed ({ value, field }: JudgeSamplingChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.

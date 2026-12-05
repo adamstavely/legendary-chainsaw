@@ -59,6 +59,10 @@ export class AlertFeed {
   @Input() set look(v: TcAlertFeed["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAlertFeed["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An alert's action was used ({ id, action, item }: AlertActionEvent); cancelable – for "acknowledge", prevented means the alert isn't quieted
    * Types $event; the element dispatches the event itself.

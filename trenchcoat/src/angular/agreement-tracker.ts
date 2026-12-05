@@ -55,6 +55,10 @@ export class AgreementTracker {
   @Input() set look(v: TcAgreementTracker["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAgreementTracker["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * "Show the other side" was pressed; detail `{ run, turnId }`: AgreementCounterRequest – the run's length and its last turn.
    * Types $event; the element dispatches the event itself.

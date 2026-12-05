@@ -9,7 +9,7 @@
 Build a billing phase – start date, duration, products with repeats and timing, discount, minimum and live totals
 
 - **Element:** `<tc-billing-schedule>`
-- **Size:** 14.0 KB gzip · 59.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.1 KB gzip · 59.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class BillingScheduleExample {
 | `name` | `name` | `string \| undefined` | `undefined` | Form field name: a hidden input carries the schedule as JSON for native form submission |
 | `disabled` | `disabled` | `boolean` | `false` | Disables every field and button |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -222,7 +223,7 @@ export class BillingScheduleExample {
 | `catalog` | `el.catalog = …;` | `<… catalog={…} />` | `<tc-billing-schedule :catalog="…">` | `<tc-billing-schedule [catalog]="…">` | `<tc-billing-schedule {catalog}>` |
 | `lines` | `el.lines = …;` | `<… lines={…} />` | `<tc-billing-schedule :lines="…">` | `<tc-billing-schedule [lines]="…">` | `<tc-billing-schedule {lines}>` |
 
-*Also attributes: `heading`, `phase`, `currency`, `start`, `duration`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `phase`, `currency`, `start`, `duration`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 A hierarchy as rings, top level innermost – the largest leaf and its path to the centre emphasised, outer names and shares beside the circle, inner names on card-coloured chips, rings that sweep round in turn
 
 - **Element:** `<tc-sunburst-chart>`
-- **Size:** 24.9 KB gzip · 72.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.0 KB gzip · 72.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class SunburstChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -269,7 +270,7 @@ export class SunburstChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-sunburst-chart :format="…">` | `<tc-sunburst-chart [format]="…">` | `<tc-sunburst-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-sunburst-chart :labels="…">` | `<tc-sunburst-chart [labels]="…">` | `<tc-sunburst-chart {labels}>` |
 
-*Also attributes: `children-field`, `sort`, `hole`, `heading`, `description`, `alt-text`, `unit`, `locale` and 10 more – see the API table.*
+*Also attributes: `children-field`, `sort`, `hole`, `heading`, `description`, `alt-text`, `unit`, `locale` and 11 more – see the API table.*
 
 ### Events
 

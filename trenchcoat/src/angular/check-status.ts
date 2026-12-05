@@ -51,6 +51,10 @@ export class CheckStatus {
   @Input() set look(v: TcCheckStatus["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcCheckStatus["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A check's row was pressed ({ id, check }: CheckOpen)
    * Types $event; the element dispatches the event itself.

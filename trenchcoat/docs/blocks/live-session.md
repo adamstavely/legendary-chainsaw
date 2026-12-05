@@ -9,7 +9,7 @@
 Work with a team of agents while they work – their conversation with a composer in the middle, the team's plan ticking off beside it, the shared context under it; picking an agent points at its steps and its messages (uses `collaboration-stream`, `meter-row`, `segmented-control`)
 
 - **Element:** `<tc-live-session>`
-- **Size:** 36.0 KB gzip · 139.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 36.0 KB gzip · 139.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,6 +217,7 @@ export class LiveSessionExample {
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | A time zone for the stream's times, e.g. "Europe/Vienna" |
 | `labels` | – | `Partial<LiveSessionLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -253,7 +254,7 @@ export class LiveSessionExample {
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-live-session :formatCost="…">` | `<tc-live-session [formatCost]="…">` | `<tc-live-session {formatCost}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-live-session :labels="…">` | `<tc-live-session [labels]="…">` | `<tc-live-session {labels}>` |
 
-*Also attributes: `heading`, `you`, `context`, `context-text`, `agent`, `locale`, `time-zone` – see the API table.*
+*Also attributes: `heading`, `you`, `context`, `context-text`, `agent`, `locale`, `time-zone`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -75,6 +75,10 @@ export class KillSwitch {
   @Input() set look(v: TcKillSwitch["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcKillSwitch["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A stop was confirmed ({ stop, halts, stops }: KillStopEvent – `stops` is the list with it added); cancelable – prevented, `stops` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -39,6 +39,10 @@ export class DayRhythm {
   @Input() set look(v: TcDayRhythm["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcDayRhythm["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A block was chosen with Enter, Space or a click ({ row, segment }: RhythmSelect)
    * Types $event; the element dispatches the event itself.

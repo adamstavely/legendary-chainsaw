@@ -9,7 +9,7 @@
 Notice cards stacked behind each other – dismiss the front one to reveal the next
 
 - **Element:** `<tc-notification-stack>`
-- **Size:** 8.3 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -98,6 +98,10 @@ export class MemoryPanel {
   @Input() set look(v: TcMemoryPanel["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcMemoryPanel["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The list changed (added, edited, paused, forgotten, restored or rolled back); detail `{ memories: Memory[] }`. Cancelable: preventDefault() keeps the change out until the app passes the list back.
    * Types $event; the element dispatches the event itself.

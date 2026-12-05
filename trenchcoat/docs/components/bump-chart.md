@@ -9,7 +9,7 @@
 How items' ranks change step to step, one line each with first place on top – ranks given or worked out from values, the biggest climber in the accent, names at both ends, lines that draw in and glide
 
 - **Element:** `<tc-bump-chart>`
-- **Size:** 25.2 KB gzip · 72.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.3 KB gzip · 72.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class BumpChartExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class BumpChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-bump-chart :format="…">` | `<tc-bump-chart [format]="…">` | `<tc-bump-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-bump-chart :labels="…">` | `<tc-bump-chart [labels]="…">` | `<tc-bump-chart {labels}>` |
 
-*Also attributes: `heading`, `description`, `alt-text`, `unit`, `locale`, `height`, `still`, `easing` and 7 more – see the API table.*
+*Also attributes: `heading`, `description`, `alt-text`, `unit`, `locale`, `height`, `still`, `easing` and 8 more – see the API table.*
 
 ### Events
 

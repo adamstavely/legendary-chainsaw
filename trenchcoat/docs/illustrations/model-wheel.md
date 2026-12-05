@@ -9,7 +9,7 @@
 AI model names on a turning drum – the rows bend away at the edges and each model lands on a soft gray fill; turns once round the drum and rests (`turns`)
 
 - **Element:** `<tc-model-wheel>`
-- **Size:** 11.1 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

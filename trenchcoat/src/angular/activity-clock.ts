@@ -55,6 +55,10 @@ export class ActivityClock {
   @Input() set look(v: TcActivityClock["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcActivityClock["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An hour was selected or cleared ({ selected, value }: ActivitySelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

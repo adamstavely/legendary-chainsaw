@@ -55,6 +55,10 @@ export class QualityAlerts {
   @Input() set look(v: TcQualityAlerts["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcQualityAlerts["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A rule was edited, added, removed or switched ({ rules, id, change }: QualityAlertsChange); cancelable – prevented, `rules` stays as it was
    * Types $event; the element dispatches the event itself.

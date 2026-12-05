@@ -9,7 +9,7 @@
 What each role can do – permissions grouped as Agents, Data, Billing and Admin against roles as a grid of ticks, dependent permissions kept in step with a note saying what else changed, a locked Owner, member counts, custom roles to add, rename and delete, and a summary of unsaved changes with Discard and Save
 
 - **Element:** `<tc-role-editor>`
-- **Size:** 11.8 KB gzip · 40.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class RoleEditorExample {
 | `newRoleName` | `new-role-name` | `string` | `"New role"` | The name a new role starts with |
 | `changesLimit` | `changes-limit` | `number` | `5` | Changes listed before "N more" |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -232,7 +233,7 @@ export class RoleEditorExample {
 | `roles` | `el.roles = …;` | `<… roles={…} />` | `<tc-role-editor :roles="…">` | `<tc-role-editor [roles]="…">` | `<tc-role-editor {roles}>` |
 | `saved` | `el.saved = …;` | `<… saved={…} />` | `<tc-role-editor :saved="…">` | `<tc-role-editor [saved]="…">` | `<tc-role-editor {saved}>` |
 
-*Also attributes: `heading`, `description`, `new-role-name`, `changes-limit` – see the API table.*
+*Also attributes: `heading`, `description`, `new-role-name`, `changes-limit`, `hide-icon` – see the API table.*
 
 ### Events
 

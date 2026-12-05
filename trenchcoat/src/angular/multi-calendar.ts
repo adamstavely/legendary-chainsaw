@@ -87,6 +87,10 @@ export class MultiCalendar {
   @Input() set look(v: TcMultiCalendar["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcMultiCalendar["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An event was created ({ event, calendar }: MultiCalendarEventCreate); cancelable – prevented, it isn't added
    * Types $event; the element dispatches the event itself.

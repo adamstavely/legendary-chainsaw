@@ -9,7 +9,7 @@
 Where an answer's uncertainty comes from – the overall mix with what each kind means and a short reading of what to do, and the same mix per part in a breakdown chart (uses `@adamstavely/trenchcoat/react`: `breakdown-chart`)
 
 - **Element:** `<tc-uncertainty-mix>`
-- **Size:** 15.5 KB gzip · 58.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.5 KB gzip · 58.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,6 +180,7 @@ export class UncertaintyMixExample {
 | `subtitle` | `subtitle` | `string \| undefined` | `undefined` | The line under the heading, e.g. the question the answer is to |
 | `chartTitle` | `chart-title` | `string` | `"By part of the answer"` | The chart's heading |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -222,7 +223,7 @@ export class UncertaintyMixExample {
 | `parts` | `el.parts = …;` | `<… parts={…} />` | `<tc-uncertainty-mix :parts="…">` | `<tc-uncertainty-mix [parts]="…">` | `<tc-uncertainty-mix {parts}>` |
 | `hiddenKinds` | `el.hiddenKinds = …;` | `<… hiddenKinds={…} />` | `<tc-uncertainty-mix :hiddenKinds="…">` | `<tc-uncertainty-mix [hiddenKinds]="…">` | `<tc-uncertainty-mix {hiddenKinds}>` |
 
-*Also attributes: `part-label`, `heading`, `subtitle`, `chart-title` – see the API table.*
+*Also attributes: `part-label`, `heading`, `subtitle`, `chart-title`, `hide-icon` – see the API table.*
 
 ### Events
 

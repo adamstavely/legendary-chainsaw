@@ -9,7 +9,7 @@
 Where someone's biometric enrolment stands – face, fingerprints, iris, voice and more, each with its status, detail and quality meter, the count enrolled and an optional match score
 
 - **Element:** `<tc-biometric-status>`
-- **Size:** 8.5 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class BiometricStatusExample {
 | `enrolledStatuses` | – | `BiometricState[]` | `["enrolled", "on-file"]` | The statuses that count as enrolled in the header |
 | `qualityLabel` | `quality-label` | `string` | `"Quality"` | What a row's meter measures when the row doesn't say |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class BiometricStatusExample {
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-biometric-status :statusLabels="…">` | `<tc-biometric-status [statusLabels]="…">` | `<tc-biometric-status {statusLabels}>` |
 | `enrolledStatuses` | `el.enrolledStatuses = …;` | `<… enrolledStatuses={…} />` | `<tc-biometric-status :enrolledStatuses="…">` | `<tc-biometric-status [enrolledStatuses]="…">` | `<tc-biometric-status {enrolledStatuses}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `quality-label` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `quality-label`, `hide-icon` – see the API table.*
 
 ### Events
 

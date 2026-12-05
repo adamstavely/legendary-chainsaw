@@ -67,6 +67,10 @@ export class ScoreSummary {
   @Input() set look(v: TcScoreSummary["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcScoreSummary["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A score's bar was picked or cleared ({ score, selected }: ScoreSummaryScoreSelect); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -59,6 +59,10 @@ export class ToolConfiguration {
   @Input() set look(v: TcToolConfiguration["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcToolConfiguration["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The definition changed ({ value: ToolConfigurationValue }); cancelable – prevent it to control `value`
    * Types $event; the element dispatches the event itself.

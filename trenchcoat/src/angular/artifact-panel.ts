@@ -47,6 +47,10 @@ export class ArtifactPanel {
   @Input() set look(v: TcArtifactPanel["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcArtifactPanel["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An artifact was picked in the list ({ id, selected }: ArtifactSelectedChange – both the artifact's id); cancelable
    * Types $event; the element dispatches the event itself.

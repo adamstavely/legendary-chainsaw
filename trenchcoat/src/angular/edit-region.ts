@@ -67,6 +67,10 @@ export class EditRegion {
   @Input() set look(v: TcEditRegion["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcEditRegion["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The mask changed: a stroke or box was added, or undo, redo or clear ({ mask, reason }: EditRegionMaskChange); cancelable – prevented, the mask stays as it was
    * Types $event; the element dispatches the event itself.

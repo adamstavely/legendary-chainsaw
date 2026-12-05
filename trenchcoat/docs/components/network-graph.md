@@ -9,7 +9,7 @@
 Any nodes and links laid out by force, so clusters and bridges show for themselves, with groups in their own inks, the most-linked named, a node's neighbourhood lit on hover or focus, and nodes that can be dragged into place.
 
 - **Element:** `<tc-network-graph>`
-- **Size:** 28.1 KB gzip · 80.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.2 KB gzip · 80.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -226,6 +226,7 @@ export class NetworkGraphExample {
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -287,7 +288,7 @@ export class NetworkGraphExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-network-graph :format="…">` | `<tc-network-graph [format]="…">` | `<tc-network-graph {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-network-graph :labels="…">` | `<tc-network-graph [labels]="…">` | `<tc-network-graph {labels}>` |
 
-*Also attributes: `max-labels`, `drag-nodes`, `canvas-threshold`, `heading`, `description`, `alt-text`, `unit`, `locale` and 10 more – see the API table.*
+*Also attributes: `max-labels`, `drag-nodes`, `canvas-threshold`, `heading`, `description`, `alt-text`, `unit`, `locale` and 11 more – see the API table.*
 
 ### Events
 
