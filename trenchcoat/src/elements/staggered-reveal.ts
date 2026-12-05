@@ -1,6 +1,7 @@
 import { nothing, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-staggered-reveal> – children arrive one after another, once, the first time they're seen. The waits are capped so
@@ -11,7 +12,6 @@ import { TcElement } from "./internal/base";
  */
 
 const FALLBACK_DURATION = 320;
-const reduced = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Children arrive one after another, once, the first time they're seen.

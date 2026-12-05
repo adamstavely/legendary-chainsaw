@@ -2,6 +2,7 @@ import { nothing, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { placePopover, type PopoverAlign, type PopoverSide } from "./internal/popover";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-menu-morph> – a button that grows into its menu. The menu's surface starts as the button's own box and stretches
@@ -34,7 +35,6 @@ const ITEM = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio
 const FALLBACK_DURATION = 240;
 const STAGGER = 24;
 const MAX_STAGGER = 160;
-const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 let next = 0;
 
 /**

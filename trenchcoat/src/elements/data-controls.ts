@@ -5,6 +5,7 @@ import { cardHead } from "./internal/card-head";
 import { ModalController } from "./internal/modal";
 import { safeUrl } from "./internal/safe-url";
 import { formatDate } from "./internal/util";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-data-controls> – a person's own data in an AI product: whether their chats help improve the model, whether chat
@@ -97,8 +98,6 @@ const FIELDS: DataControlsField[] = ["training", "history", "memory"];
 
 /* Shield, sparkles (training), history, brain (memory), download, trash and info: Lucide (ISC, lucide.dev) */
 const shield = svg`<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const ICON: Record<DataControlsField, () => ReturnType<typeof lucide>> = {
   training: () =>
     lucide(16, svg`<path d="M9.94 14.06 4 20M14 4l1.5 3.5L19 9l-3.5 1.5L14 14l-1.5-3.5L9 9l3.5-1.5z"></path><path d="M5 3v4M3 5h4"></path>`),

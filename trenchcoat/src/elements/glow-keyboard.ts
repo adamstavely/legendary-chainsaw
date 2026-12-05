@@ -3,6 +3,7 @@ import { property } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-glow-keyboard> – the Lit port of illustrations/glow-keyboard.tsx: an AI chat input above a glass keyboard and a
@@ -257,8 +258,6 @@ async function typeDemo({ sleep, press, release, surge, submit, stopped: stop, p
 }
 
 
-/** Whether the user asked for reduced motion */
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** A length in the 2200 × 1200 design frame, scaled to the container */
 function u(n: number) {

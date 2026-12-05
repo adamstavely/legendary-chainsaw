@@ -1,6 +1,7 @@
 import { nothing, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-shared-element> – a piece of content grows into its detail view, so people keep their place. Mark one child
@@ -18,7 +19,6 @@ export type SharedElementOpenChange = { open: boolean };
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const FALLBACK_DURATION = 320;
-const reduced = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * A piece of content that grows into its detail view.

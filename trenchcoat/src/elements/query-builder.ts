@@ -5,6 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { copyText, formatDate } from "./internal/util";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-query-builder> – a search query built from conditions instead of typed syntax. Conditions sit in a group joined
@@ -71,8 +72,6 @@ const newId = (prefix: string) => `qb-${prefix}${++nodeCount}`;
 export const emptyQuery = (): QueryGroup => ({ kind: "group", id: "root", join: "and", children: [] });
 
 /* plus, x, copy, check, play, sliders, chevron-down: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const plusIcon = () => lucide(14, svg`<path d="M5 12h14"></path><path d="M12 5v14"></path>`);
 const xIcon = () => lucide(14, svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`);
 const copyIcon = () => lucide(14, svg`<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>`);

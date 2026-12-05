@@ -56,18 +56,47 @@ An existing one can shrink but not grow; a shrink is locked in with `--update`.
 |---|---|---|
 | `summary-shell.ts` | Summary lifecycle: idle and error blocks, skeleton, streaming caret, Copy, Regenerate | `ai-summary`, `file-summary` |
 | `decision-bar.ts` | ⌘ / Ctrl + Enter to confirm and Escape to cancel (`decisionKey`), the ⌘↵ / Ctrl ↵ hint, the platform's modifier, the optional reason field | `approval-card`, `decision-card`, `approval-gates` (`decisionKey`), `review-center` (`isConfirmKey`, `CONFIRM_KEYS`) |
+| `text-diff.ts` | Myers' diff: `commonEnds`, `editDistance` (counts only), `editScript` | `inline-diff` (and `code-block` through it), `diff-viewer` |
+| `icons.ts` | `lucide` / `lucideLight`: a Lucide icon at a size, stroke 2 or 1.9 | 42 elements |
+| `util.ts` | Adds `plural`, `clamp` and `prefersReducedMotion` beside `initials`, `isMac`, `copyText` | `plural` 16, `clamp` 13, `prefersReducedMotion` 33 elements |
 
-New modules are added to this table as they land.
+New modules are added to this table as they land. Only copies with the same text move into a shared module (the one
+exception: reduced-motion checks without a `typeof window` guard, which behave the same in a browser); a helper with a
+different body (`initials` in several agent elements, `plural` with locale formatting) stays where it is.
 
 ### Checked and left alone
 
-Elements whose decision code looked shared but isn't; converting them would change what users see:
+Candidates that looked shared but aren't; converting them would change what users see or what the generated surfaces say:
 
 - `permission-request`: confirms on plain Enter; its justification is required and validated.
 - `access-request`, `approval-chain`: no confirm / cancel keys; their justification or note is required and validated.
 - `extraction-review`: saves a correction on plain Enter.
 - `redaction-review`, `agent-trail`: no confirm / cancel keys.
 - `agent-inbox`: Escape collapses a card without preventing the default, and there's nothing to confirm.
+- A split-pane helper for `review-center`, `case-review` and `extraction-review`: there's no splitter to share, only
+  each element's own CSS grid.
+- A Citation contract shared by `cited-answer` and `claim-answer`: a base type changes the generative schemas'
+  descriptions to the shared, vaguer wording and removes no runtime code.
+
+## The large elements
+
+The six largest elements (`chat-composer` 197 KB, `review-center` 128 KB, `agent-queue` 115 KB, `agent-graph` 110 KB,
+`multi-calendar` 110 KB, `stepper-form` 100 KB) share almost nothing with the rest of the library: measured on
+2026-12-05, each has 0.2–1.7 KB of long lines (80 characters or more) that also appear in another element. They're large
+because of what they do, not because of copies.
+
+- `chat-composer` is already built from other elements: `mention-picker` (slash commands and skills), `model-picker`,
+  `model-settings`, `prompt-library` and `context-tray`. Its own dictation isn't repeated elsewhere: `ai-side-pane`
+  embeds the composer, and `writing-assistant` uses the browser's speech recognition. What's left is about 29 KB of
+  icons and model logos, 82 KB of behaviour and 75 KB of CSS, all its own.
+- The brand logos the composer draws (Gmail, Slack, ChatGPT) also appear in `command-menu`, `lead-sourcing`,
+  `outreach-branches`, `pricing-plans` and `model-wheel`, but as differently shaped markup with their own fills and
+  classes – sharing the path data would mean rebuilding each element's markup.
+
+**Decision:** no split for its own sake. Moving an element's private code into `internal/` would shrink the file the
+budget counts without making the element smaller, and would take its CSS out of reach of `check:tokens`,
+`check:prefixes` and the ratchet, which scan the element files. The budget's job for these six is to stop them growing;
+they shrink when a feature they carry turns out to be shared, or when a feature is removed.
 
 ## Consequences
 

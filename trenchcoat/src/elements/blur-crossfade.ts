@@ -1,6 +1,7 @@
 import { html, nothing, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-blur-crossfade> – the Lit port of motion/blur-crossfade.tsx: swaps content with a soft blur while the box
@@ -24,7 +25,6 @@ export type BlurCrossfadeMorph = "height" | "both" | "none";
 
 // Read at the moment of each swap, so a change of the setting applies to the next one
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Swaps its content with a soft blur while the box glides to the new size. Change `swapKey` to swap.

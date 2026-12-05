@@ -6,6 +6,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
 import { isMac } from "./internal/util";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-coverage-matrix> – which checks cover which parts: a heatmap with checks as rows (tests, controls, policies)
@@ -53,8 +54,6 @@ export const defaultCoverageStatusLabels: Record<CoverageStatus, string> = { cov
 let uidCount = 0;
 
 /* Covered, partial, gap and not applicable – check, circle-half, x, minus; close: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const ICON: Record<CoverageStatus, () => ReturnType<typeof lucide>> = {
   covered: () => lucide(14, svg`<path d="M20 6 9 17l-5-5"></path>`),
   partial: () => lucide(14, svg`<circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>`),

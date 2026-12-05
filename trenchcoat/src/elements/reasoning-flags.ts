@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { TcElement } from "./internal/base";
 import { PopoverController } from "./internal/popover";
 import { segments } from "./internal/selection";
+import { plural } from "./internal/util";
 
 /*
  * <tc-reasoning-flags> – an answer's text with inline markers where its reasoning looks weak: circular reasoning, a
@@ -52,7 +53,6 @@ const humanize = (kind: string) => {
   const s = kind.replace(/[-_]+/g, " ").trim();
   return s ? s[0].toUpperCase() + s.slice(1) : "Reasoning flag";
 };
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /* ---------- Icons (Lucide, ISC – lucide.dev) ---------- */
 const glyph = (d: TemplateResult, cls: string) => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;

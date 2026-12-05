@@ -2,6 +2,7 @@ import { html, nothing, svg } from "lit";
 import { property, state } from "lit/decorators.js";
 import { keyed } from "lit/directives/keyed.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-integration-beam> – the Lit port of illustrations/integration-beam.tsx: your product in the middle, three tools on
@@ -45,8 +46,6 @@ const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const easeOut = (t: number) => 1 - (1 - t) ** 5;
 /** Pulses glide in and out softly instead of shooting off */
 const easeInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
-/** Whether the user asked for reduced motion */
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 type Point = { x: number; y: number };
 /** A cubic curve as 8 numbers: start, two control points, end – one shape, so any two can be blended */

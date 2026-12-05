@@ -7,7 +7,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { OffScreenController } from "./internal/controllers";
 import { safeMediaUrl } from "./internal/safe-media";
-import { copyText } from "./internal/util";
+import { copyText, clamp } from "./internal/util";
 
 /*
  * <tc-image-generation> – one image while it's being made. Queued, it says its place in line; generating, the picture
@@ -74,7 +74,6 @@ export type ImageGenerationExpandedChange = { expanded: boolean };
 /** A prompt longer than this gets Show more */
 const LONG_PROMPT = 120;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const known = (n: number | undefined): n is number => typeof n === "number" && Number.isFinite(n);
 
 /** "16:9", "16/9", "1.5" → a CSS aspect-ratio; square when it can't be read */
