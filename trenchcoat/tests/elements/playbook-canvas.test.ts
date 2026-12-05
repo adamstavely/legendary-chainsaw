@@ -244,7 +244,7 @@ describe("tc-playbook-canvas", () => {
     const outer: string[] = [];
     const listen = (e: Event) => outer.push((e.target as Element).tagName);
     document.body.addEventListener("tc-value-change", listen);
-    gate.querySelector<HTMLButtonElement>('.ui-gc__switch[data-id="irreversible"]')!.click();
+    gate.querySelector<HTMLInputElement>('.ui-gc__switch[data-id="irreversible"] [role="switch"]')!.click();
     await settle();
     document.body.removeEventListener("tc-value-change", listen);
     expect(outer).toEqual(["TC-PLAYBOOK-CANVAS"]);

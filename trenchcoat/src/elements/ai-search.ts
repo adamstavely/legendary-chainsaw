@@ -371,8 +371,8 @@ export class TcAiSearch extends TcElement {
         ${this.renderList()}
       </div>
       <div class="ui-aisr__opts">
-        <tc-switch class="ui-aisr__switch" .label=${this.aiLabel} .value=${ai} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onInner(e, () => this.toggleMode())}></tc-switch>
-        <tc-checkbox class="ui-aisr__check" .label=${this.contentsLabel} .value=${this.contents} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onInner(e, () => this.toggleContents())}></tc-checkbox>
+        <tc-switch .nested=${true} class="ui-aisr__switch" .label=${this.aiLabel} .value=${ai} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onInner(e, () => this.toggleMode())}></tc-switch>
+        <tc-checkbox .nested=${true} class="ui-aisr__check" .label=${this.contentsLabel} .value=${this.contents} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onInner(e, () => this.toggleContents())}></tc-checkbox>
         <span class="ui-aisr__hint" aria-hidden="true">${ai ? html`<kbd>↵</kbd> to ask · <kbd>⇧</kbd><kbd>↵</kbd> new line` : html`<kbd>↵</kbd> to search`}</span>
       </div>
     `;

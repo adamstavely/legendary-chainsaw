@@ -71,9 +71,11 @@ describe("tc-judge-sampling", () => {
       expect(r.value).toBe("5");
       expect(r.getAttribute("aria-valuetext")).toBe("5%, about 400 chats a day");
       expect(document.getElementById(r.getAttribute("aria-describedby")!)!.textContent).toBe("8,000 chats a day · about 400 judged");
+      // The shared <tc-switch>: named by the rule, described by its line
       const sw = el.querySelector<HTMLInputElement>('input[role="switch"]')!;
       expect(sw.checked).toBe(true);
-      expect(sw.labels![0].textContent).toBe("Thumbs-down");
+      expect(document.getElementById(sw.getAttribute("aria-labelledby")!)!.textContent).toBe("Thumbs-down");
+      expect(document.getElementById(sw.getAttribute("aria-describedby")!)!.textContent).toContain("a day");
       expect([...el.querySelectorAll("select option")].map((o) => o.textContent)).toEqual(["Small judge · $0.002 a chat", "Large judge · $0.02 a chat"]);
       expect(stat(el, "per-day")).toBe("694");
       expect(stat(el, "cost")).toBe("$41.64");

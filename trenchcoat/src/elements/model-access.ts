@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { formatDate } from "./internal/util";
+import "./switch";
 
 /*
  * <tc-model-access> – which models a workspace may use. Models are grouped by provider, each with what it can do
@@ -167,10 +168,12 @@ export class TcModelAccess extends TcElement {
     return { allowed: modelAllowed(m, this.access), approval: !!this.access.models[m.id]?.approval };
   }
 
+  /** Proposes a change; false when the app turned it down */
   private commit(access: ModelAccessValue, change: ModelAccessChangeCause, say: string) {
-    if (!this.emit<ModelAccessChange>("tc-access-change", { access, change }, { cancelable: true })) return;
+    if (!this.emit<ModelAccessChange>("tc-access-change", { access, change }, { cancelable: true })) return false;
     this.access = access;
     this.announce = say;
+    return true;
   }
 
   private setAllowed(m: ModelAccessModel, allowed: boolean) {
@@ -193,7 +196,7 @@ export class TcModelAccess extends TcElement {
   }
 
   private setBlockNew(blockNew: boolean) {
-    this.commit({ ...this.access, blockNew }, { type: "block-new", blockNew }, blockNew ? "New models are blocked" : "New models are allowed");
+    return this.commit({ ...this.access, blockNew }, { type: "block-new", blockNew }, blockNew ? "New models are blocked" : "New models are allowed");
   }
 
   private usedWords(m: ModelAccessModel) {
@@ -271,13 +274,17 @@ export class TcModelAccess extends TcElement {
         </select>
         ${defaultOk ? nothing : html`<p class="ui-mac__warn" id=${`${id}-default-warn`}>${warnIcon}<span>${w.defaultBlocked}</span></p>`}
       </div>
-      <div class="ui-mac__rule">
-        <button type="button" role="switch" class="ui-mac__switch" aria-checked=${blockNew ? "true" : "false"} aria-labelledby=${`${id}-rule`} aria-describedby=${`${id}-rule-hint`} @click=${() => this.setBlockNew(!blockNew)}><span></span></button>
-        <span class="ui-mac__rule-text">
-          <span class="ui-mac__rule-label" id=${`${id}-rule`} @click=${() => this.setBlockNew(!blockNew)}>${w.blockNew}</span>
-          <span class="ui-mac__rule-hint" id=${`${id}-rule-hint`}>${w.blockNewHint}</span>
-        </span>
-      </div>
+      <tc-switch .nested=${true}
+        class="ui-mac__rule"
+        .label=${w.blockNew}
+        .description=${w.blockNewHint}
+        .value=${blockNew}
+        @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => {
+          // The shared switch's proposal stays inside, and is turned down when the app cancels tc-access-change
+          e.stopPropagation();
+          if (e.detail.value !== blockNew && !this.setBlockNew(e.detail.value)) e.preventDefault();
+        }}
+      ></tc-switch>
     </div>`;
   }
 
@@ -390,11 +397,6 @@ export class TcModelAccess extends TcElement {
 .ui-mac__label { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-mac__select { min-width: 12em; height: var(--tc-field-h-sm); padding: 0 var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; font-size: var(--tc-field-font-size); color: var(--tc-text-primary); }
 .ui-mac__select[aria-invalid="true"] { box-shadow: var(--tc-field-shadow-invalid); }
-.ui-mac__rule { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); }
-.ui-mac__rule > .ui-mac__switch { margin-top: var(--tc-space-0-5); }
-.ui-mac__rule-text { display: grid; gap: var(--tc-space-0-5); }
-.ui-mac__rule-label { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); cursor: pointer; }
-.ui-mac__rule-hint { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-mac__empty { padding: var(--tc-space-6) var(--tc-space-4); text-align: center; color: var(--tc-text-muted); }
 .ui-mac__footer { padding: var(--tc-space-2-5) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 /* Narrow: the controls go under the model */

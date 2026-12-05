@@ -66,8 +66,12 @@ describe("tc-priority-list", () => {
 
   test("momentum: a line when there's a trend, the change's direction and tone; coverage low below the threshold; open pill wording", async () => {
     const el = await make();
-    expect(row(el, "climate").querySelector(".ui-prl__spark polyline")).toBeTruthy();
-    expect(row(el, "edge").querySelector("svg.ui-prl__spark")).toBeNull();
+    const spark = row(el, "climate").querySelector("tc-sparkline.ui-prl__spark")!;
+    expect(spark.getAttribute("aria-hidden")).toBe("true");
+    await expect.poll(() => spark.querySelector(".ui-spk__line")).toBeTruthy();
+    // The line and its last-point dot take the row's tone
+    expect(getComputedStyle(spark.querySelector(".ui-spk__plot")!).color).toBe(getComputedStyle(row(el, "climate").querySelector(".ui-prl__momentum")!).color);
+    expect(row(el, "edge").querySelector("tc-sparkline.ui-prl__spark")).toBeNull();
     expect(row(el, "climate").querySelector<HTMLElement>(".ui-prl__momentum")!.dataset.dir).toBe("down");
     expect(row(el, "carbon").querySelector<HTMLElement>(".ui-prl__momentum")!.dataset.dir).toBe("up");
     expect(row(el, "edge").querySelector<HTMLElement>(".ui-prl__momentum")!.dataset.dir).toBe("flat");

@@ -332,11 +332,14 @@ describe("tc-client-context", () => {
     button(el, "Connect Stripe").click();
     await settle(el);
     expect(button(el, "Disconnect Stripe")).toBeTruthy();
-    const digest = el.querySelector<HTMLButtonElement>("[role='switch'][aria-label='Daily digest']")!;
-    expect(digest.getAttribute("aria-checked")).toBe("false");
+    // The shared <tc-switch>, its label naming the native switch
+    const digestSwitch = () => [...el.querySelectorAll(".ui-cx__toggle")].find((s) => s.querySelector(".ui-switch__label")!.textContent === "Daily digest")!.querySelector<HTMLInputElement>("[role='switch']")!;
+    const digest = digestSwitch();
+    expect(document.getElementById(digest.getAttribute("aria-labelledby")!)!.textContent).toBe("Daily digest");
+    expect(digest.checked).toBe(false);
     digest.click();
     await settle(el);
-    expect(el.querySelector("[role='switch'][aria-label='Daily digest']")!.getAttribute("aria-checked")).toBe("true");
+    expect(digestSwitch().checked).toBe(true);
     tab(el, "Context").click();
     await settle(el);
     expect(el.querySelector(".ui-cx__item")!.textContent).toContain("Connected Stripe");

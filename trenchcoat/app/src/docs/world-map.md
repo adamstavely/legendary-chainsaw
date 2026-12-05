@@ -27,7 +27,7 @@ something happens – a region a product launches in, where a team or its custom
 
 1. **Map** `.ui-wm-map` – the world, with the highlighted continent and the band along its coast
 2. **Continent** `.ui-wm-focus` – the highlighted continent
-3. **Switcher** `.ui-wm-trigger` – the pill in the top-left corner that names the continent; it opens a menu of all six
+3. **Switcher** `.ui-wm-switch` – a `<tc-select>` in the top-left corner that names the continent; it opens a menu of all six
 
 ## Keyboard
 

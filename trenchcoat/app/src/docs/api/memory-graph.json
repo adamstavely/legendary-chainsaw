@@ -190,7 +190,6 @@
     "--tc-accent-text",
     "--tc-action-ghost-bg-hover",
     "--tc-action-ghost-fg",
-    "--tc-action-primary-bg",
     "--tc-action-secondary-bg",
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
@@ -211,7 +210,6 @@
     "--tc-duration-shimmer",
     "--tc-ease-out",
     "--tc-ease-standard",
-    "--tc-fill-strong",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
@@ -232,7 +230,6 @@
     "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-sm",
-    "--tc-shadow-control",
     "--tc-shadow-overlay",
     "--tc-shadow-raised",
     "--tc-space-0-5",
@@ -478,6 +475,23 @@
     ]
    },
    {
+    "id": "form-associated",
+    "name": "Form association (ElementInternals)",
+    "bcd": "api.ElementInternals.setFormValue",
+    "versions": {
+     "chrome": "77",
+     "edge": "79",
+     "firefox": "98",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": false,
+    "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
+    "via": [
+     "internal/settings"
+    ]
+   },
+   {
     "id": "color-mix",
     "name": "color-mix()",
     "bcd": "css.types.color.color-mix",
@@ -491,6 +505,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -526,7 +541,8 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/settings"
     ]
    },
    {
@@ -543,6 +559,22 @@
     "progressive": false,
     "via": [
      "itself"
+    ]
+   },
+   {
+    "id": "structured-clone",
+    "name": "structuredClone()",
+    "bcd": "api.structuredClone",
+    "versions": {
+     "chrome": "98",
+     "edge": "98",
+     "firefox": "94",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "via": [
+     "internal/settings"
     ]
    },
    {
@@ -577,6 +609,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -653,13 +686,15 @@
    "hidden": [],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (switch)",
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/settings › rawSettingsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 46391,
-  "gzip": 13474
+  "min": 63307,
+  "gzip": 17014
  }
 }

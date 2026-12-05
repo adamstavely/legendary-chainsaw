@@ -46,7 +46,9 @@ describe("tc-top-spenders", () => {
       expect(row(el, "r").querySelector(".ui-topsp__change")!.textContent).toContain("No change");
       expect(row(el, "m").querySelector(".ui-topsp__change")).toBeNull();
       expect(row(el, "a").querySelector(".ui-topsp__sr")!.textContent).toBe("1. Audit, Team; $500, 50% of the spend; Up 42% on the previous period; mostly large-1");
-      expect(row(el, "a").querySelector("svg.ui-topsp__spark polyline")).toBeTruthy();
+      const spark = row(el, "a").querySelector("tc-sparkline.ui-topsp__spark")!;
+      expect(spark.getAttribute("aria-hidden")).toBe("true");
+      await expect.poll(() => spark.querySelector(".ui-spk__line")).toBeTruthy();
       expect(el.querySelector(".ui-topsp__total")!.textContent).toContain("$1,000");
     });
   }
@@ -110,6 +112,14 @@ describe("tc-top-spenders", () => {
     const one = await fixture<TcTopSpenders>(html`<tc-top-spenders kind="key" .spenders=${[SPENDERS[1], SPENDERS[3]]}></tc-top-spenders>`);
     expect(one.querySelector(".ui-topsp__chips")).toBeNull();
     expect(order(one)).toEqual(["a", "r"]);
+  });
+
+  test("wide: the sparkline keeps its 64 × 20 box", async () => {
+    const wrap = await fixture<HTMLElement>(html`<div style="width: 720px"><tc-top-spenders .spenders=${SPENDERS}></tc-top-spenders></div>`);
+    const spark = row(wrap.querySelector("tc-top-spenders")!, "a").querySelector("tc-sparkline.ui-topsp__spark")!;
+    await expect.poll(() => spark.querySelector(".ui-spk__plot")).toBeTruthy();
+    const box = spark.querySelector(".ui-spk__plot")!.getBoundingClientRect();
+    expect([Math.round(box.width), Math.round(box.height)]).toEqual([64, 20]);
   });
 
   test("narrow: the row stays inside the card", async () => {

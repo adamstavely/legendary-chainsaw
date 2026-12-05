@@ -299,7 +299,7 @@ export class TcDeployChannels extends TcElement {
 [data-status="not-set-up"] .ui-dpc__mark { border-style: dashed; }
 .ui-dpc__version { grid-area: version; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); white-space: nowrap; }
 .ui-dpc__traffic { grid-area: traffic; display: inline-flex; align-items: center; gap: var(--tc-space-2); min-width: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
-.ui-dpc__spark { flex: none; display: inline-flex; --tc-spk-w: var(--tc-dpc-spark-w); --tc-spk-h: var(--tc-dpc-spark-h); --tc-spk-ink: var(--tc-accent); }
+tc-sparkline.ui-dpc__spark { flex: none; display: inline-flex; --tc-spk-w: var(--tc-dpc-spark-w); --tc-spk-h: var(--tc-dpc-spark-h); --tc-spk-ink: var(--tc-accent); }
 .ui-dpc__count { white-space: nowrap; }
 .ui-dpc__actions { grid-area: actions; display: inline-flex; justify-content: flex-end; gap: var(--tc-space-1); }
 .ui-dpc__action {

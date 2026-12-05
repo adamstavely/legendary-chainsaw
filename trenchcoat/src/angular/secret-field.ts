@@ -39,6 +39,10 @@ export class SecretField {
   @Input() set required(v: TcSecretField["required"] | "" | "true" | "false") {
     this.#el.required = typeof v === "string" ? v !== "false" : v;
   }
+  /** Part of another component, which resets it: a form reset leaves it alone (the component draws it again) */
+  @Input() set nested(v: TcSecretField["nested"] | "" | "true" | "false") {
+    this.#el.nested = typeof v === "string" ? v !== "false" : v;
+  }
   /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
   @Input() set look(v: TcSecretField["look"]) {
     this.#el.look = v;

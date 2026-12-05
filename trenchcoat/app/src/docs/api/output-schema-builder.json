@@ -174,9 +174,7 @@
     "--tc-control-px-sm",
     "--tc-control-radius-sm",
     "--tc-divider",
-    "--tc-duration-base",
     "--tc-duration-fast",
-    "--tc-duration-moderate",
     "--tc-ease-move",
     "--tc-ease-standard",
     "--tc-field-bg",
@@ -216,7 +214,6 @@
     "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-xs",
-    "--tc-shadow-control",
     "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
@@ -233,13 +230,6 @@
     "--tc-surface-raised",
     "--tc-surface-tray",
     "--tc-surface-well",
-    "--tc-switch-h",
-    "--tc-switch-knob",
-    "--tc-switch-knob-bg",
-    "--tc-switch-off",
-    "--tc-switch-on",
-    "--tc-switch-radius",
-    "--tc-switch-w",
     "--tc-syntax-keyword",
     "--tc-syntax-number",
     "--tc-syntax-property",
@@ -469,7 +459,8 @@
     "progressive": false,
     "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
     "via": [
-     "itself"
+     "itself",
+     "internal/settings"
     ]
    },
    {
@@ -486,6 +477,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -544,7 +536,8 @@
      "code-block",
      "internal/kit",
      "inline-diff",
-     "segmented-control"
+     "segmented-control",
+     "internal/settings"
     ]
    },
    {
@@ -581,19 +574,19 @@
     ]
    },
    {
-    "id": "inset",
-    "name": "inset",
-    "bcd": "css.properties.inset",
+    "id": "structured-clone",
+    "name": "structuredClone()",
+    "bcd": "api.structuredClone",
     "versions": {
-     "chrome": "87",
-     "edge": "87",
-     "firefox": "66",
-     "safari": "14.1",
-     "safari_ios": "14.1"
+     "chrome": "98",
+     "edge": "98",
+     "firefox": "94",
+     "safari": "15.4",
+     "safari_ios": "15.4"
     },
     "progressive": false,
     "via": [
-     "itself"
+     "internal/settings"
     ]
    },
    {
@@ -631,6 +624,7 @@
      "internal/base",
      "inline-diff",
      "segmented-control",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -825,13 +819,15 @@
     "CSS (code-block)",
     "CSS (internal/kit › kitCss)",
     "CSS (inline-diff)",
-    "CSS (segmented-control)"
+    "CSS (segmented-control)",
+    "CSS (switch)",
+    "CSS (internal/settings › rawSettingsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 166098,
-  "gzip": 41579
+  "min": 182915,
+  "gzip": 44753
  }
 }

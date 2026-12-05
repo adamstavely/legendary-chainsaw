@@ -5,6 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { initials } from "./internal/util";
+import "./switch";
 
 /*
  * <tc-memory-graph> – what an agent knows and what it can reach, around it: the agent in the middle, its memories on
@@ -309,15 +310,18 @@ export class TcMemoryGraph extends TcElement {
   private switchMemory(m: MemoryGraphMemory) {
     const off = !m.off;
     const next = { ...m, off };
-    if (this.commitMemories(this.memories.map((x) => (x.id === m.id ? next : x)), next, off ? "off" : "on")) this.announce = `${off ? "Switched off" : "Switched on"} “${m.text}”`;
+    if (!this.commitMemories(this.memories.map((x) => (x.id === m.id ? next : x)), next, off ? "off" : "on")) return false;
+    this.announce = `${off ? "Switched off" : "Switched on"} “${m.text}”`;
+    return true;
   }
   private switchTool(t: MemoryGraphTool) {
     const off = !t.off;
     const next = { ...t, off };
     const tools = this.tools.map((x) => (x.id === t.id ? next : x));
-    if (!this.emit<MemoryGraphToolsChange>("tc-tools-change", { tools, tool: next, change: off ? "off" : "on" }, { cancelable: true })) return;
+    if (!this.emit<MemoryGraphToolsChange>("tc-tools-change", { tools, tool: next, change: off ? "off" : "on" }, { cancelable: true })) return false;
     this.tools = tools;
     this.announce = `${off ? "Switched off" : "Switched on"} ${t.name}`;
+    return true;
   }
   private forget(m: MemoryGraphMemory) {
     const index = this.memories.findIndex((x) => x.id === m.id);
@@ -553,10 +557,17 @@ export class TcMemoryGraph extends TcElement {
     </div>`;
   }
 
-  private renderSwitch(on: boolean, label: string, toggle: () => void) {
-    return html`<button type="button" role="switch" class="ui-mgr__switch" aria-checked=${on ? "true" : "false"} @click=${toggle}>
-      <span class="ui-mgr__track" aria-hidden="true"><span class="ui-mgr__thumb"></span></span>${label}
-    </button>`;
+  /** The shared switch: its proposal is kept inside, and turned down when the app cancels the change */
+  private renderSwitch(on: boolean, label: string, toggle: () => boolean) {
+    return html`<tc-switch .nested=${true}
+      class="ui-mgr__switch"
+      .label=${label}
+      .value=${on}
+      @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => {
+        e.stopPropagation();
+        if (e.detail.value !== on && !toggle()) e.preventDefault();
+      }}
+    ></tc-switch>`;
   }
 
   private renderPanel(rest: MemoryGraphMemory[]) {
@@ -841,11 +852,8 @@ export class TcMemoryGraph extends TcElement {
 .ui-mgr__link { color: var(--tc-accent-text); font-weight: var(--tc-font-weight-medium); text-decoration: underline; text-underline-offset: 2px; }
 .ui-mgr__note { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
 .ui-mgr__panel-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2); }
-.ui-mgr__switch { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-control-h-sm); font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); }
-.ui-mgr__track { position: relative; flex: none; width: var(--tc-mgr-track-w); height: var(--tc-mgr-track-h); border-radius: var(--tc-radius-full); background: var(--tc-fill-strong); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-mgr__thumb { position: absolute; top: var(--tc-space-0-5); left: var(--tc-space-0-5); width: calc(var(--tc-mgr-track-h) - var(--tc-space-1)); height: calc(var(--tc-mgr-track-h) - var(--tc-space-1)); border-radius: var(--tc-radius-full); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-mgr__switch[aria-checked="true"] .ui-mgr__track { background: var(--tc-action-primary-bg); }
-.ui-mgr__switch[aria-checked="true"] .ui-mgr__thumb { transform: translateX(calc(var(--tc-mgr-track-w) - var(--tc-mgr-track-h))); }
+/* The shared switch, at the size set on the element */
+.ui-mgr__switch { --tc-switch-w: var(--tc-mgr-track-w); --tc-switch-h: var(--tc-mgr-track-h); --tc-switch-knob: calc(var(--tc-mgr-track-h) - var(--tc-space-1)); }
 .ui-mgr__forget, .ui-mgr__undo-btn { display: inline-flex; align-items: center; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm) !important; border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg) !important; box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-font-size-sm); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-mgr__forget:hover, .ui-mgr__undo-btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-mgr__forget { color: var(--tc-status-danger-fg); }
@@ -862,7 +870,6 @@ export class TcMemoryGraph extends TcElement {
   .ui-mgr__link[data-active], .ui-mgr__pulse { stroke: Highlight; }
   .ui-mgr__node, .ui-mgr__agent-btn { border: 1px solid CanvasText; }
   .ui-mgr__node[data-selected], .ui-mgr__node[data-lit] { border: 2px solid Highlight; }
-  .ui-mgr__switch[aria-checked="true"] .ui-mgr__track { background: Highlight; forced-color-adjust: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ui-mgr__pulse { display: none; }

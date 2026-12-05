@@ -181,13 +181,6 @@
     "--tc-surface-raised",
     "--tc-surface-sunken",
     "--tc-surface-tray",
-    "--tc-switch-h",
-    "--tc-switch-knob",
-    "--tc-switch-knob-bg",
-    "--tc-switch-off",
-    "--tc-switch-on",
-    "--tc-switch-radius",
-    "--tc-switch-w",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
@@ -392,6 +385,23 @@
     ]
    },
    {
+    "id": "form-associated",
+    "name": "Form association (ElementInternals)",
+    "bcd": "api.ElementInternals.setFormValue",
+    "versions": {
+     "chrome": "77",
+     "edge": "79",
+     "firefox": "98",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": false,
+    "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
+    "via": [
+     "internal/settings"
+    ]
+   },
+   {
     "id": "color-mix",
     "name": "color-mix()",
     "bcd": "css.types.color.color-mix",
@@ -406,6 +416,7 @@
     "why": "Tints and washes mixed from the tokens.",
     "via": [
      "button",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -460,7 +471,8 @@
      "itself",
      "button",
      "internal/kit",
-     "segmented-control"
+     "segmented-control",
+     "internal/settings"
     ]
    },
    {
@@ -478,6 +490,22 @@
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
      "button"
+    ]
+   },
+   {
+    "id": "structured-clone",
+    "name": "structuredClone()",
+    "bcd": "api.structuredClone",
+    "versions": {
+     "chrome": "98",
+     "edge": "98",
+     "firefox": "94",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "via": [
+     "internal/settings"
     ]
    },
    {
@@ -530,6 +558,7 @@
      "button",
      "internal/base",
      "segmented-control",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -723,13 +752,15 @@
     "CSS",
     "CSS (button)",
     "CSS (internal/kit › kitCss)",
-    "CSS (segmented-control)"
+    "CSS (segmented-control)",
+    "CSS (switch)",
+    "CSS (internal/settings › rawSettingsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 119147,
-  "gzip": 29875
+  "min": 136136,
+  "gzip": 33296
  }
 }

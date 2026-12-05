@@ -126,7 +126,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 229
+   "elements": 225
   },
   {
    "id": "resize-observer",
@@ -155,7 +155,7 @@
    },
    "progressive": false,
    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
-   "elements": 183
+   "elements": 187
   },
   {
    "id": "intersection-observer",
@@ -198,7 +198,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 79
+   "elements": 85
   },
   {
    "id": "mask",
@@ -242,7 +242,7 @@
     "safari_ios": "15"
    },
    "progressive": false,
-   "elements": 58
+   "elements": 59
   },
   {
    "id": "object-hasown",
@@ -271,7 +271,21 @@
    },
    "progressive": false,
    "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
-   "elements": 36
+   "elements": 44
+  },
+  {
+   "id": "structured-clone",
+   "name": "structuredClone()",
+   "bcd": "api.structuredClone",
+   "versions": {
+    "chrome": "98",
+    "edge": "98",
+    "firefox": "94",
+    "safari": "15.4",
+    "safari_ios": "15.4"
+   },
+   "progressive": false,
+   "elements": 24
   },
   {
    "id": "container-units",
@@ -330,20 +344,6 @@
    "progressive": false,
    "why": "Modals trap focus, close on Escape and sit in the top layer.",
    "elements": 19
-  },
-  {
-   "id": "structured-clone",
-   "name": "structuredClone()",
-   "bcd": "api.structuredClone",
-   "versions": {
-    "chrome": "98",
-    "edge": "98",
-    "firefox": "94",
-    "safari": "15.4",
-    "safari_ios": "15.4"
-   },
-   "progressive": false,
-   "elements": 11
   },
   {
    "id": "conic-gradient",
@@ -432,7 +432,7 @@
    },
    "progressive": true,
    "without": "Scrolling past the end of a list carries on scrolling the page.",
-   "elements": 96
+   "elements": 102
   },
   {
    "id": "popover",
@@ -525,6 +525,21 @@
    "elements": 10
   },
   {
+   "id": "starting-style",
+   "name": "@starting-style",
+   "bcd": "css.at-rules.starting-style",
+   "versions": {
+    "chrome": "117",
+    "edge": "117",
+    "firefox": "129",
+    "safari": "17.5",
+    "safari_ios": "17.5"
+   },
+   "progressive": true,
+   "without": "Parts appear without their entry transition.",
+   "elements": 7
+  },
+  {
    "id": "text-wrap-balance",
    "name": "text-wrap: balance",
    "bcd": "css.properties.text-wrap.balance",
@@ -553,21 +568,6 @@
    "progressive": true,
    "without": "Content can shift sideways when a scrollbar appears.",
    "elements": 3
-  },
-  {
-   "id": "starting-style",
-   "name": "@starting-style",
-   "bcd": "css.at-rules.starting-style",
-   "versions": {
-    "chrome": "117",
-    "edge": "117",
-    "firefox": "129",
-    "safari": "17.5",
-    "safari_ios": "17.5"
-   },
-   "progressive": true,
-   "without": "Parts appear without their entry transition.",
-   "elements": 1
   }
  ],
  "engines": {

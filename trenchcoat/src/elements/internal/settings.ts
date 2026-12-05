@@ -20,6 +20,8 @@ export abstract class TcSettingsElement<T> extends TcElement {
   @property({ type: Boolean, reflect: true }) accessor disabled = false;
   /** Require a nonempty value. */
   @property({ type: Boolean, reflect: true }) accessor required = false;
+  /** Part of another component, which resets it: a form reset leaves it alone (the component draws it again) */
+  @property({ type: Boolean, attribute: false }) accessor nested = false;
   @state() protected accessor formDisabled = false;
   @state() protected accessor message = "";
   protected readonly uid = `tc-setting-${++nextId}`;
@@ -101,6 +103,7 @@ export abstract class TcSettingsElement<T> extends TcElement {
     if (this.isUpdatePending) void this.updateComplete.then(() => this.requestUpdate());
   }
   formResetCallback() {
+    if (this.nested) return;
     if (this.initial !== undefined) {
       const value = structuredClone(this.initial);
       if (

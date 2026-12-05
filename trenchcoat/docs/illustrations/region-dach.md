@@ -50,7 +50,7 @@ India, Brazil or Japan; the old map fades out as the new one fades in. Country s
 
 1. **Map** `.ui-rd-map` – the countries of the region, filled, with the neighbours fading out
 2. **Band** `.ui-rd-band` – the pastel light travelling along the outer border
-3. **Menu** `.ui-rd-trigger` – shows the current region and opens the list of the six
+3. **Menu** `.ui-rd-switch` – a `<tc-select>` that shows the current region and opens the list of the six
 
 ## Usage
 

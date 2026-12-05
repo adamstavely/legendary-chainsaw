@@ -78,6 +78,14 @@
      "readonly": false
     },
     {
+     "name": "nested",
+     "attribute": null,
+     "type": "boolean",
+     "default": "false",
+     "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -156,7 +164,8 @@
    "className": "TcSliderField",
    "module": "@adamstavely/trenchcoat/slider-field",
    "data": [
-    "value"
+    "value",
+    "nested"
    ],
    "attributes": [
     {
@@ -402,7 +411,7 @@
   "windowed": false
  },
  "size": {
-  "min": 26087,
-  "gzip": 7389
+  "min": 26226,
+  "gzip": 7430
  }
 }

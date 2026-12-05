@@ -38,8 +38,11 @@ class ManualObserver {
   }
 }
 
-const trigger = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-rd-trigger")!;
-const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+type Select = HTMLElement & { label: string; value: string };
+const select = (el: Element) => el.querySelector<Select>(".ui-rd-switch tc-select")!;
+const trigger = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-rd-switch .ui-select__trigger")!;
+/** The name on the trigger */
+const shown = (el: Element) => trigger(el).querySelector(".ui-select__value")!.textContent;
 
 describe("tc-region-dach", () => {
   test("the host is the root: data-ui, the frame, the map as a named image and the menu", async () => {
@@ -49,7 +52,7 @@ describe("tc-region-dach", () => {
     const map = el.querySelector(".ui-rd-map")!;
     expect(map.getAttribute("role")).toBe("img");
     expect(map.getAttribute("aria-label")).toBe("Map of the DACH region: Germany, Austria and Switzerland");
-    expect(trigger(el).getAttribute("aria-label")).toBe("Region: DACH");
+    expect(trigger(el).textContent!.replace(/\s+/g, " ").trim(), "the trigger's name").toBe("Region: DACH");
     expect(el.querySelectorAll('[role="option"]').length).toBe(6);
     expect(el.style.getPropertyValue("--tc-region-dach-s")).toBe("1");
   });
@@ -85,54 +88,25 @@ describe("tc-region-dach", () => {
     await settle();
     el.querySelectorAll<HTMLElement>('[role="option"]')[4].click();
     await settle();
-    expect(trigger(el).querySelector("span")!.textContent).toBe("Brazil");
+    expect(shown(el)).toBe("Brazil");
   });
 
-  test("opened with Enter, the active row shows at once; opened with a click it waits for the pointer", async () => {
+  // The keys, focus and closing are <tc-select>'s own, tested in select.test.ts
+  test("the menu is a <tc-select> named Region with the six choices; its own tc-value-change stays inside", async () => {
     const el = await fixture<TcRegionDach>(html`<tc-region-dach></tc-region-dach>`);
-    const fill = el.querySelector<HTMLElement>(".ui-rd-fill")!;
-    trigger(el).dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
-    await settle();
-    expect(trigger(el).getAttribute("aria-expanded")).toBe("true");
-    expect(fill.style.opacity).toBe("1");
-    const panel = el.querySelector<HTMLElement>('[role="listbox"]')!;
-    expect(document.activeElement).toBe(panel);
-    key(panel, "Escape");
-    await settle();
-    expect(document.activeElement, "Escape returns to the trigger").toBe(trigger(el));
-    trigger(el).dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
-    await settle();
-    expect(fill.style.opacity).toBe("0");
-  });
-
-  test("the listbox keyboard: arrows, Home, End move the active descendant; Enter picks; a click outside closes", async () => {
-    const el = await fixture<TcRegionDach>(html`<tc-region-dach></tc-region-dach>`);
-    trigger(el).focus();
-    key(trigger(el), "ArrowDown");
-    await settle();
-    const panel = el.querySelector<HTMLElement>('[role="listbox"]')!;
-    const activeName = () => document.getElementById(panel.getAttribute("aria-activedescendant")!)!.textContent!.trim();
-    expect(activeName()).toBe("DACH");
-    key(panel, "ArrowDown");
-    await settle();
-    expect(activeName()).toBe("United States");
-    key(panel, "End");
-    await settle();
-    expect(activeName()).toBe("Japan");
-    key(panel, "Home");
-    await settle();
-    expect(activeName()).toBe("DACH");
-    key(panel, "End");
-    await settle();
-    key(panel, "Enter");
-    await settle();
-    expect(el.region).toBe("jp");
-    expect(el.querySelector('[aria-selected="true"]')!.textContent!.trim()).toBe("Japan");
+    expect([select(el).label, select(el).value]).toEqual(["Region", el.region]);
+    let leaked = 0;
+    const asked: string[] = [];
+    el.addEventListener("tc-value-change", () => leaked++);
+    el.addEventListener("tc-region-change", (e) => asked.push((e as CustomEvent<RegionDachRegionChange>).detail.region));
     trigger(el).click();
     await settle();
-    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    el.querySelectorAll<HTMLElement>('[role="option"]')[5].click();
     await settle();
-    expect(trigger(el).getAttribute("aria-expanded")).toBe("false");
+    expect(leaked).toBe(0);
+    expect(asked).toEqual(["jp"]);
+    expect(el.region).toBe("jp");
+    expect(select(el).value).toBe("jp");
   });
 
   test("the band is paused while off screen or in a hidden tab", async () => {
@@ -158,13 +132,10 @@ describe("tc-region-dach", () => {
     expect(el.hasAttribute("data-paused")).toBe(false);
   });
 
-  test("styles: finite band loops, the keyboard ring, menu tokens, dark through data-tc-theme", () => {
+  test("styles: finite band loops, dark through data-tc-theme", () => {
     const css = TcRegionDach.css;
     expect(css).toContain("--tc-region-dach-loops: 2;");
     expect(css).not.toMatch(/\binfinite\b/);
-    expect(css).toContain(".ui-rd-panel:focus-visible .ui-rd-fill");
-    expect(css).toMatch(/border-radius: var\(--tc-menu-radius/);
-    expect(css).toMatch(/border-radius: var\(--tc-menu-item-radius/);
     expect(css).toContain('[data-ui="rd"][data-paused] .ui-rd-band { animation-play-state: paused; }');
     expect(css).toContain(':where(.dark, [data-theme="dark"], [data-tc-theme="dark"]) { color-scheme: dark; }');
     expect(css).toContain(':where([data-tc-theme="system"]) { color-scheme: light dark; }');
@@ -196,10 +167,10 @@ describe("tc-region-dach", () => {
     el.querySelectorAll<HTMLElement>('[role="option"]')[5].click();
     await settle();
     expect(onRegionChange).toHaveBeenCalledWith("jp");
-    expect(trigger(el).querySelector("span")!.textContent).toBe("DACH");
+    expect(shown(el)).toBe("DACH");
     flushSync(() => root.render(React.createElement(RegionDach, { ...props, region: "jp" } as never)));
     await settle();
-    expect(trigger(el).querySelector("span")!.textContent).toBe("Japan");
+    expect(shown(el)).toBe("Japan");
     root.unmount();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const r2 = createRoot(document.body.appendChild(document.createElement("div")));

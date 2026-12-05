@@ -107,7 +107,7 @@ export class TcEnvironmentList extends TcElement {
           >${item.action.label}</button>`
         : nothing}
       ${item.toggle
-        ? html`<tc-switch class="ui-enl__switch" .label=${item.label} .value=${Object.hasOwn(this.toggles, item.id) && this.toggles[item.id] === true} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onToggle(item, e)}></tc-switch>`
+        ? html`<tc-switch .nested=${true} class="ui-enl__switch" .label=${item.label} .value=${Object.hasOwn(this.toggles, item.id) && this.toggles[item.id] === true} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onToggle(item, e)}></tc-switch>`
         : nothing}
     </li>`;
   }

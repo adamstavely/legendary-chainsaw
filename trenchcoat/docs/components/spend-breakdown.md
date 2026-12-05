@@ -53,7 +53,7 @@ its change sit in the header, in the page's currency.
 
 1. **Total** `.ui-spb__total` – the period's spend and its change on the period before
 2. **Dimension switch** `.ui-spb__seg` – Model, Feature, User or Team
-3. **Period** `.ui-spb__select` – the period the page passes entries for
+3. **Period** `.ui-spb__period` – a `<tc-select>` for the period the page passes entries for
 4. **Slice** `.ui-spb__slice` – a ranked row: name, cost, share, change and bar
 5. **Daily chart** `.ui-spb__daily` – a stacked bar per day with a legend
 6. **Table** `.ui-spb__table` – every slice's cost, share and change, with a total

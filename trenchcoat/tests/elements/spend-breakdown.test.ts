@@ -41,7 +41,7 @@ describe("tc-spend-breakdown", () => {
       const el = await make(look);
       expect(el.dataset.ui).toBe("spb");
       expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="listbox"]')!;
+      const list = el.querySelector('.ui-spb__list[role="listbox"]')!;
       expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("AI spend");
       expect(ids(el)).toEqual(["large-1", "small-2", "Unassigned"]);
       expect(el.querySelectorAll('.ui-spb__slice[tabindex="0"]')).toHaveLength(1);
@@ -128,7 +128,7 @@ describe("tc-spend-breakdown", () => {
     expect(el.selected).toBeNull();
   });
 
-  test("the daily view stacks each day; the table view lists every slice with a total; the period select fires tc-period-change", async () => {
+  test("the daily view stacks each day; the table view lists every slice with a total", async () => {
     const el = await make();
     seg(el, "view", "daily").click();
     await settle();
@@ -140,14 +140,35 @@ describe("tc-spend-breakdown", () => {
     const cells = (r: Element) => [...r.children].map((c) => c.textContent!.trim());
     expect(cells(el.querySelector(".ui-spb__table tbody tr")!)).toEqual(["large-1", "$600", "60%", "Up 20%"]);
     expect(cells(el.querySelector(".ui-spb__table tfoot tr")!)).toEqual(["Total", "$1,000", "100%", "Up 25%"]);
+  });
+
+  test("the period select is a <tc-select> named Period: a pick fires tc-period-change, its own event stays inside, preventDefault keeps the period", async () => {
+    const el = await make();
+    const select = el.querySelector<HTMLElement & { label: string; value: string }>("tc-select.ui-spb__period")!;
+    expect([select.label, select.value]).toEqual(["Period", "month"]);
     const periods: string[] = [];
-    el.addEventListener("tc-period-change", (e) => periods.push((e as CustomEvent).detail.period));
-    const select = el.querySelector<HTMLSelectElement>(".ui-spb__select")!;
-    select.value = "30d";
-    select.dispatchEvent(new Event("change", { bubbles: true }));
-    await settle();
+    let leaked = 0;
+    let prevent = true;
+    el.addEventListener("tc-value-change", () => leaked++);
+    el.addEventListener("tc-period-change", (e) => {
+      periods.push((e as CustomEvent).detail.period);
+      if (prevent) e.preventDefault();
+    });
+    const choose = async (label: string) => {
+      select.querySelector<HTMLButtonElement>(".ui-select__trigger")!.click();
+      await settle();
+      [...select.querySelectorAll<HTMLElement>('[role="option"]')].find((o) => o.textContent!.includes(label))!.click();
+      await settle();
+    };
+    await choose("Last 30 days");
+    expect(el.period).toBe("month");
+    expect(select.value).toBe("month");
+    prevent = false;
+    await choose("Last 30 days");
     expect(el.period).toBe("30d");
-    expect(periods).toEqual(["30d"]);
+    expect(select.value).toBe("30d");
+    expect(periods).toEqual(["30d", "30d"]);
+    expect(leaked).toBe(0);
   });
 
   test("empty: says so; narrow: rows stay inside", async () => {

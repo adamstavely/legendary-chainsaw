@@ -140,8 +140,9 @@ describe("tc-memory-graph", () => {
     expect(text(panel.querySelector(".ui-mgr__panel-title"))).toBe("Budget €48k");
     expect([...panel.querySelectorAll(".ui-mgr__fact")].map((f) => `${text(f.querySelector("dt"))}: ${text(f.querySelector("dd"))}`)).toEqual(["From: budget.xlsx · File Open budget.xlsx", "Learned through: Spreadsheet"]);
     expect(panel.querySelector<HTMLAnchorElement>(".ui-mgr__link")!.getAttribute("href")).toBe("#budget");
-    const sw = panel.querySelector<HTMLButtonElement>('[role="switch"]')!;
-    expect(sw.getAttribute("aria-checked")).toBe("true");
+    // The shared <tc-switch>
+    const sw = panel.querySelector<HTMLInputElement>('[role="switch"]')!;
+    expect(sw.checked).toBe(true);
     sw.click();
     await settle();
     expect(changes.at(-1)!.change).toBe("off");
@@ -149,9 +150,10 @@ describe("tc-memory-graph", () => {
     expect(words(el, "m2")).toContain("Off");
     // Prevented, it stays as it was
     el.addEventListener("tc-memories-change", (e) => e.preventDefault(), { once: true });
-    el.querySelector<HTMLButtonElement>('.ui-mgr__panel [role="switch"]')!.click();
+    el.querySelector<HTMLInputElement>('.ui-mgr__panel [role="switch"]')!.click();
     await settle();
     expect(el.memories.find((m) => m.id === "m2")!.off).toBe(true);
+    expect(el.querySelector<HTMLInputElement>('.ui-mgr__panel [role="switch"]')!.checked).toBe(false);
   });
 
   test("opening a tool and switching it on fires tc-tools-change", async () => {
@@ -160,9 +162,9 @@ describe("tc-memory-graph", () => {
     el.addEventListener("tc-tools-change", (e) => changes.push((e as CustomEvent<MemoryGraphToolsChange>).detail));
     card(el, "calendar").click();
     await settle();
-    const sw = el.querySelector<HTMLButtonElement>('.ui-mgr__panel [role="switch"]')!;
-    expect(text(sw)).toBe("Let Assistant use Calendar");
-    expect(sw.getAttribute("aria-checked")).toBe("false");
+    const sw = el.querySelector<HTMLInputElement>('.ui-mgr__panel [role="switch"]')!;
+    expect(text(el.querySelector(".ui-mgr__panel .ui-mgr__switch"))).toBe("Let Assistant use Calendar");
+    expect(sw.checked).toBe(false);
     sw.click();
     await settle();
     expect(changes).toHaveLength(1);
@@ -302,7 +304,7 @@ describe("tc-memory-graph", () => {
     await expect.poll(() => card(el, "m1").querySelector('[data-mark="chat"]')).toBeTruthy();
     card(el, "m1").click();
     await settle();
-    el.querySelector<HTMLButtonElement>('.ui-mgr__panel [role="switch"]')!.click();
+    el.querySelector<HTMLInputElement>('.ui-mgr__panel [role="switch"]')!.click();
     await settle();
     await act(async () => bump());
     await settle();

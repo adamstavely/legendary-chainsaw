@@ -391,12 +391,10 @@
     "--tc-space-8",
     "--tc-status-danger-bg",
     "--tc-status-danger-fg",
-    "--tc-status-danger-solid",
     "--tc-status-info-bg",
     "--tc-status-info-fg",
     "--tc-status-success-bg",
     "--tc-status-success-fg",
-    "--tc-status-success-solid",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
     "--tc-surface-base",
@@ -711,6 +709,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -746,6 +745,7 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
+     "sparkline",
      "internal/kit"
     ]
    },
@@ -901,6 +901,7 @@
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
      "itself",
+     "sparkline",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
@@ -942,13 +943,14 @@
    "hidden": [],
    "reducedMotion": [
     "CSS",
+    "CSS (sparkline)",
     "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 51083,
-  "gzip": 14834
+  "min": 65087,
+  "gzip": 18723
  }
 }

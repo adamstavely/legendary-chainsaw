@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import "./select";
 
 /*
  * <tc-spend-breakdown> – AI spend split by model, feature, user or team. A switch picks the dimension and a select
@@ -165,13 +166,9 @@ export class TcSpendBreakdown extends TcElement {
     this.active = null;
     this.announce = `Split by ${this.label(next).toLowerCase()}`;
   }
-  private setPeriod(next: string, select: HTMLSelectElement) {
+  private setPeriod(next: string) {
     if (next === this.period) return;
-    if (!this.emit<SpendPeriodChange>("tc-period-change", { period: next }, { cancelable: true })) {
-      select.value = this.period;
-      return;
-    }
-    this.period = next;
+    if (this.emit<SpendPeriodChange>("tc-period-change", { period: next }, { cancelable: true })) this.period = next;
   }
   private setView(next: SpendView) {
     if (next === this.view) return;
@@ -337,12 +334,18 @@ export class TcSpendBreakdown extends TcElement {
             )}
           </div>
           <div class="ui-spb__controls">
-            <label class="ui-spb__period"
-              ><span class="tc-sr-only">Period</span
-              ><select class="ui-spb__select" @change=${(e: Event) => this.setPeriod((e.target as HTMLSelectElement).value, e.target as HTMLSelectElement)}>
-                ${this.periods.map((p) => html`<option value=${p.id} ?selected=${p.id === this.period}>${p.label}</option>`)}
-              </select></label
-            >
+            <tc-select
+              class="ui-spb__period"
+              label="Period"
+              .value=${this.period}
+              .options=${this.periods.map((p) => ({ value: p.id, label: p.label }))}
+              @tc-value-change=${(e: CustomEvent<{ value: string }>) => {
+                // This element keeps the value, so a pick the app turns down never shows
+                e.stopPropagation();
+                e.preventDefault();
+                this.setPeriod(e.detail.value);
+              }}
+            ></tc-select>
             <div class="ui-spb__seg" role="group" aria-label="View">
               ${(["ranked", "daily", "table"] as const).map(
                 (v) =>
@@ -394,7 +397,6 @@ export class TcSpendBreakdown extends TcElement {
 .ui-spb__seg { display: inline-flex; flex-wrap: wrap; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-spb__seg-btn { height: calc(var(--tc-control-h-sm) - var(--tc-seg-pad) * 2); padding: 0 var(--tc-space-2-5) !important; border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-none); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-spb__seg-btn[aria-pressed="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-.ui-spb__select { height: var(--tc-field-h-sm); padding: 0 var(--tc-space-2); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); }
 .ui-spb__filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-2) var(--tc-space-4) !important; border-bottom: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-sm); }
 .ui-spb__filter strong { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-spb__clear { color: var(--tc-accent-text); text-decoration: underline; text-underline-offset: var(--tc-space-0-5); }
