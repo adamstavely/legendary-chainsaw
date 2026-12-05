@@ -62,16 +62,16 @@
     "statusLabels": {
       "type": "object",
       "properties": {
-        "failed": {
-          "type": "string"
-        },
-        "done": {
-          "type": "string"
-        },
         "idle": {
           "type": "string"
         },
+        "failed": {
+          "type": "string"
+        },
         "running": {
+          "type": "string"
+        },
+        "done": {
           "type": "string"
         },
         "skipped": {

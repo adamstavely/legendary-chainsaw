@@ -95,10 +95,10 @@
     "labels": {
       "type": "object",
       "properties": {
-        "failed": {
+        "succeeded": {
           "type": "string"
         },
-        "succeeded": {
+        "failed": {
           "type": "string"
         },
         "running": {

@@ -96,9 +96,6 @@
   "src/elements/active-days.ts": {
     "clock/environment read": 1
   },
-  "src/elements/agent-crew.ts": {
-    "KB over the 30 KB element budget": 8
-  },
   "src/elements/agent-fleet.ts": {
     "clock/environment read": 1
   },
@@ -128,10 +125,6 @@
     "clock/environment read": 5,
     "literal spacing": 30,
     "KB over the 30 KB element budget": 44
-  },
-  "src/elements/agent-recap.ts": {
-    "clock/environment read": 1,
-    "KB over the 30 KB element budget": 2
   },
   "src/elements/agent-steering.ts": {
     "clock/environment read": 3,
