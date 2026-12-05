@@ -4,7 +4,7 @@
 
 # Embed Configurator
 
-**AI configuration** · New
+**Deploy & release** · New
 
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 

@@ -4,7 +4,7 @@
 
 # Workflow Canvas
 
-**AI configuration** · New
+**Workflows & triggers** · New
 
 An agent workflow as a node graph – step cards with their kind, status in a mark and a word, and curved labelled connectors; pan and zoom, drag steps and connect them from their ports or the keyboard (M moves, C connects, A adds), a flowing connector into the running step, and the same graph as a list
 

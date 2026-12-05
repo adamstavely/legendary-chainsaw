@@ -4,7 +4,7 @@
 
 # Retrieval Settings
 
-**AI configuration** · New
+**Agent definition** · New
 
 Chunking, top-k, a score threshold, keyword ↔ vector balance, reranking and metadata filters, edited on a picture of the pipeline, with the app's cost and latency
 

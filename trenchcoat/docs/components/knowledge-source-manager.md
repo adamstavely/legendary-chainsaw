@@ -4,7 +4,7 @@
 
 # Knowledge Source Manager
 
-**AI configuration** · New
+**Agent definition** · New
 
 Sources a knowledge base answers from – ingestion state and progress, docs and chunks, sync schedule, stale and duplicate warnings, and a handoff to chunk review
 

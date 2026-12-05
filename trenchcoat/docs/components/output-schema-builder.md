@@ -4,7 +4,7 @@
 
 # Output Schema Builder
 
-**AI configuration** · New
+**Agent definition** · New
 
 Build a structured-output schema as a tree beside a rendered preview of the answer – types visible, problems flagged on their rows – with raw JSON and the JSON Schema as tabs
 

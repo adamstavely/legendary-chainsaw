@@ -4,7 +4,7 @@
 
 # Evaluation Dataset Editor
 
-**AI configuration** · New
+**Evaluation & quality** · New
 
 Edit an eval set's cases, checks, tags and splits, compare it with an earlier version, and import or export it as JSON Lines
 

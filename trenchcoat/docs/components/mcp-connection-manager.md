@@ -4,7 +4,7 @@
 
 # MCP connection manager
 
-**AI configuration** · New
+**Agent definition** · New
 
 MCP servers at a glance – status and what each exposes; add one (transport, auth, test), inspect its tools, resources and prompts, connect, retry and remove
 

@@ -4,7 +4,7 @@
 
 # Conversation annotation
 
-**AI configuration** · New
+**Evaluation & quality** · New
 
 Label and redact spans in a conversation, rate turns, correct answers as a diff, and send the reviewed example to a dataset
 

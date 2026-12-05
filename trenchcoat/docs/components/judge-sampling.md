@@ -4,7 +4,7 @@
 
 # Judge Sampling
 
-**AI configuration** · New
+**Evaluation & quality** · New
 
 How much of an agent's traffic an LLM judge reads, and what it costs – a stepped rate per segment, rules that always include a chat, the judge model, and live estimates of chats judged a day, the monthly cost and what the sample can see, with a budget cap that warns
 

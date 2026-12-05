@@ -4,7 +4,7 @@
 
 # Step Picker
 
-**AI configuration** · New
+**Workflows & triggers** · New
 
 What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 
