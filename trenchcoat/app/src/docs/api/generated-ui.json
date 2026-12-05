@@ -598,7 +598,12 @@
   "windowed": false
  },
  "size": {
+<<<<<<< HEAD
   "min": 12865872,
   "gzip": 3183710
+=======
+  "min": 12858655,
+  "gzip": 3178047
+>>>>>>> origin/main
  }
 }

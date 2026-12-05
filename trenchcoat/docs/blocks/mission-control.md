@@ -9,7 +9,7 @@
 The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom, and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 37.4 KB gzip · 148.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.1 KB gzip · 118.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -44,7 +44,7 @@ them, and the events and decisions keep the ones whose `agentId` it kept. Narrow
 - When each agent was busy over time matters more than who started whom – use [Mission Timeline](mission-timeline.md).
 - One run's tree on its own, without the period or the decisions – use [Agent Tree](../components/agent-tree.md).
 - Only the decisions – use [Decision Inbox](../components/decision-inbox.md).
-- Only what happened while you were away – use [Agent Recap](../components/agent-recap.md).
+- Only what happened while you were away – use [Agent Inbox](../components/agent-inbox.md) with `view="recap"`.
 
 ## Anatomy
 
@@ -352,15 +352,14 @@ The tree and the inbox announce their own changes.
 | light-dark() | 123 | 120 | 17.5 | 17.5 | agent-tree, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | agent-tree | Sizes relative to the component's own width. |
-| Container size queries | 105 | 110 | 16 | 16 | agent-tree, internal/mission, decision-inbox, agent-recap | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | agent-tree, internal/mission, decision-inbox | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | agent-tree, internal/controllers, decision-inbox | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | agent-tree, internal/kit, decision-inbox, segmented-control, agent-recap | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | agent-tree, internal/kit, decision-inbox, segmented-control | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | agent-tree | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| inset | 87 | 66 | 14.1 | 14.1 | agent-recap | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-tree, segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, internal/mission, decision-inbox, segmented-control, agent-recap, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, internal/mission, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | agent-tree, segmented-control | – |
-| IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers, agent-recap | – |
+| IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | segmented-control | – |
 
 ### Progressive
@@ -372,12 +371,12 @@ The tree and the inbox announce their own changes.
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | segmented-control | Scrollbars keep the browser's default width. |
 | @property | 85 | 128 | 16.4 | 16.4 | segmented-control | The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/mission, agent-recap, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/mission, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | segmented-control | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -385,25 +384,19 @@ The tree and the inbox announce their own changes.
 | --- | --- | --- |
 | **This piece alone** | 3.6 KB | 1.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/mission` · Shared Trenchcoat code | 8.2 KB | – |
-| `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
+| `internal/mission` · Shared Trenchcoat code | 8.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.6 KB | – |
-| `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | [agent-tree](../components/agent-tree.md) · Element it renders | 47.1 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [agent-recap](../components/agent-recap.md) · Element it renders | 21.8 KB | – |
 | [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
-| `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **147.7 KB** | **37.3 KB** |
-| With Lit – the first component on a page | 169.6 KB | 44.5 KB |
+| **Added to a page that already has Lit** | **118.5 KB** | **29.1 KB** |
+| With Lit – the first component on a page | 140.6 KB | 36.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -411,22 +404,22 @@ The tree and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 32 ms | default properties; includes adding its CSS to the document |
+| First render | **4.6 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 56 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **42 frames/s** on screen, **nothing** scrolled away, **42 frames/s** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame, cancelled` (agent-tree), `requestAnimationFrame, cancelled` (segmented-control), `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop).
+- Animation frames: `requestAnimationFrame, cancelled` (agent-tree), `requestAnimationFrame, cancelled` (segmented-control).
 - Timers: `setInterval, cleared` (agent-tree), `setTimeout` (agent-tree), `setTimeout` (decision-inbox), `setTimeout` (segmented-control).
 - 1 infinite CSS animation.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
-- Observers: `ResizeObserver` (agent-tree), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `ResizeObserver` (segmented-control), `IntersectionObserver` (agent-recap).
+- Observers: `ResizeObserver` (agent-tree), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `ResizeObserver` (segmented-control).
 - Listens on the page: `document visibilitychange` (agent-tree), `document pointerdown` (agent-tree), `document visibilitychange` (internal/controllers – OnScreenController).
-- Reads the clock: `Date.now()` (agent-tree), `performance.now()` (agent-tree), `Date.now()` (agent-recap), `performance.now()` (internal/chart/motion-controller – clock).
+- Reads the clock: `Date.now()` (agent-tree), `performance.now()` (agent-tree).
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*
 
@@ -459,6 +452,6 @@ The tree and the inbox announce their own changes.
 
 - [Agent Tree](../components/agent-tree.md) – Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 - [Decision Inbox](../components/decision-inbox.md) – Open decisions with two quick answers each – answered ones confirm and fold away
-- [Agent Recap](../components/agent-recap.md) – What your agents did while you were away, for a home page – a small chart of the period with a bar per 15 or 30 minutes stacked by done, failed and needs you and a marker on each notable event, then Needs you, Failed and Done as columns acted on in place, items gliding out as they're handled, and Clear done
+- [Agent Inbox](../components/agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
 - [Mission Timeline](mission-timeline.md) – The home of an agent product on one clock – what happened since you looked, every agent on its own lane of a live timeline, and what needs you, under one status filter for all three (uses `agent-lanes`, `decision-inbox`, `segmented-control`)
 - [Agent Lanes](../components/agent-lanes.md) – Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block

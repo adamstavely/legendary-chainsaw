@@ -84,18 +84,6 @@
     ]
   },
   {
-    "tag": "tc-agent-crew",
-    "name": "AgentCrew",
-    "description": "A lead agent and its sub-agents as one live tree of cards – what each does now, its context, tools and last handoff.",
-    "events": [
-      "tc-project-change",
-      "tc-opened-change",
-      "tc-steer",
-      "tc-pause",
-      "tc-resume"
-    ]
-  },
-  {
     "tag": "tc-agent-face",
     "name": "AgentFace",
     "description": "Donovan's animated face, which shows what the agent is doing.",
@@ -221,15 +209,6 @@
       "tc-open-change",
       "tc-promote",
       "tc-cancel"
-    ]
-  },
-  {
-    "tag": "tc-agent-recap",
-    "name": "AgentRecap",
-    "description": "What your agents did while you were away – a chart of the period with a marker per notable event, then Needs you,",
-    "events": [
-      "tc-item-action",
-      "tc-clear-done"
     ]
   },
   {

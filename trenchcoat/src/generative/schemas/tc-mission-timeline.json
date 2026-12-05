@@ -264,11 +264,11 @@
         },
         "label": {
           "type": "string",
-          "description": "What happened, for its marker: \"Tax ID check timed out\""
+          "description": "What happened, in a few words: \"Tax ID check timed out\""
         },
         "notable": {
           "type": "boolean",
-          "description": "Gets a marker over the chart – by default failed and needs-you events do, done ones don't"
+          "description": "Worth calling out – by default failed and needs-you events are, done ones aren't"
         }
       },
       "required": [

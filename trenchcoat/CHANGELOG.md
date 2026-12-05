@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased – Screens removed; shared internals and a size budget; a React prop for every event
+## Unreleased – Screens, Agent Recap and Agent Crew removed; shared internals and a size budget; a React prop for every event
 
 ### Screens removed; shared internals and a size budget
 
@@ -30,6 +30,31 @@
 - **Overlapping pairs share their code** and each page says when to use the other: [Session State](#/session-state) and [Session Context Bar](#/session-context-bar) use the shared meter thresholds; [Run Controls](#/run-controls) and [Agent Steering](#/agent-steering) share one queued-notes list (`internal/queued-notes.ts` – removing a note in Run Controls now moves focus to the next one, its ✕ is named by `aria-label`, and Agent Steering's list is an `<ol>`); [Context Tray](#/context-tray) and [Context Window](#/context-window) share their token formatting.
 - **Categories:** Agent Face moves to Agents; Code Block, JSON Viewer, Before / After, Comment Thread and Comments Panel to Workspace & sessions; Speed Reader to Utilities.
 - **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
+
+### Two agent elements removed
+
+**Breaking:** `tc-agent-recap` and `tc-agent-crew` are removed. Each repeated an element that stays.
+
+- **Agent Recap is removed** – use [Agent Inbox](#/agent-inbox) with `view="recap"`, which shows what changed since `since` as a chart of the period and Needs you, Failed and Done, acted on in place (and Undo on undoable done tasks). The inbox draws its chart from the tasks, so there are no separate `events`; Clear done, `bin-minutes`, `still` and `labels` have no counterpart. `recapBins` is no longer exported; `RecapKind` comes from Mission Control.
+
+  | Agent Recap | Agent Inbox |
+  |---|---|
+  | `<tc-agent-recap .since=${t} .items=${items}>` | `<tc-agent-inbox view="recap" .since=${t} .tasks=${tasks}>` |
+  | item `status: "needs-you"` | task `status: "waiting"` |
+  | item `detail`, `at` | task `description`, `finishedAt` (`agent` is required) |
+  | `tc-item-action` with `approve` / `retry` | `onApprove` / `onRetry` – may return a promise |
+  | Open on an item with `href` | `openable` and `tc-open` |
+
+- **Agent Crew is removed** – use [Agent Tree](#/agent-tree) for the crew, and [Agent Steering](#/agent-steering) for the agent picked in it: with `selectable` each agent can be picked, and the steering card holds the note, Pause and Resume. The light along a connector on each handoff, the context bar and the project tabs have no counterpart.
+
+  | Agent Crew | Agent Tree + Agent Steering |
+  |---|---|
+  | `projects[n].lead` (a `CrewAgent` with `children`) | `root` (a `TreeAgent` with `children`) |
+  | agent `doing` / `task` | `task` |
+  | status `working` / `resting` / `paused` | `running` / `queued` / `stopped` |
+  | `opened`, `tc-opened-change` | `selectable`, `tc-select` – the page shows Agent Steering for the agent |
+  | `tc-steer` | Agent Steering's `onQueue` (or `onInterrupt` to apply it now) |
+  | `tc-pause` / `tc-resume` | Agent Steering's `pausable` / `resumable` and its `tc-pause` / `tc-resume` |
 
 ### React: a prop for every event
 

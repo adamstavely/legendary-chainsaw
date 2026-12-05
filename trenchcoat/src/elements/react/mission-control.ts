@@ -4,7 +4,7 @@ import type { TreeAgent } from "../agent-tree";
 import { h, useControlled } from "./internal";
 import { RawMissionControl } from "./raw/mission-control";
 
-export type { MissionAgent, MissionDecision, MissionEvent, MissionFilter, MissionFilterChange, MissionLabels } from "../mission-control";
+export type { MissionAgent, MissionDecision, MissionEvent, MissionFilter, MissionFilterChange, MissionLabels, RecapKind } from "../mission-control";
 export { defaultMissionLabels, filterAgentTree } from "../mission-control";
 
 type RawProps = React.ComponentProps<typeof RawMissionControl>;
