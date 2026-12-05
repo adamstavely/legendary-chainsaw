@@ -42,8 +42,8 @@ shows the grades in proportion, and with `selectable` a grade can be picked as a
 
 - Test cases passing and failing across versions – use [Eval Scorecard](eval-scorecard.md).
 - Rating one answer against criteria – use [Feedback Rubric](feedback-rubric.md).
-- A share of a whole across many categories – use [Compact Breakdown](compact-breakdown.md).
-- Tracing what came of a question – use [Traceability Spine](traceability-spine.md).
+- A share of a whole across many categories – use [Segmented Bar](segmented-bar.md).
+- Tracing what came of a question – use [Lineage Graph](lineage-graph.md).
 
 ## Anatomy
 
@@ -471,10 +471,10 @@ count and name, “3 Outstanding”; picked, its toggle button is pressed. The b
 
 ## Related
 
-- [Traceability Spine](traceability-spine.md) – The chain from open questions to outcomes – a column per stage from questions and gaps to work, papers and who cites them, linked cards joined by lines, and a card's whole path traced on click with the rest dimmed
+- [Lineage Graph](lineage-graph.md) – Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 - [Eval Scorecard](eval-scorecard.md) – Test cases run against prompt or model versions – pass and fail per case, the score across versions, and a failing case opened beside its expected answer
 - [Feedback Rubric](feedback-rubric.md) – Rate an answer the useful way – rubric criteria, what kind of failure it was, and the answer it should have been, ready for training and evals
-- [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 
 ## Changelog
 

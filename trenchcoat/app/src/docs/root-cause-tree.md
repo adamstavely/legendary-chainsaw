@@ -1,7 +1,7 @@
 ---
 pattern: tree
 status: new
-related: decision-tree, agent-findings, traceability-spine, sandbox-log
+related: decision-tree, agent-findings, lineage-graph, sandbox-log
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ lights up, drawn from the cause upwards. The header sums it up in words: "5 hypo
 
 - Questions the agent puts to a person, with branches for the answers – use `decision-tree`.
 - Several agents reporting findings as they go, without a tree of suspects – use `agent-findings`.
-- A chain of linked items across stages – use `traceability-spine`.
+- A chain of linked items across stages – use `lineage-graph`.
 - The raw commands and output the agent ran – use `sandbox-log`.
 
 ## Anatomy

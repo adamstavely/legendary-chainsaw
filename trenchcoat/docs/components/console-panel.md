@@ -42,7 +42,6 @@ Nothing here reads a real console: the page passes `entries` and decides what Cl
 
 - Raw command output with colours – use [Terminal](terminal.md).
 - Findings from a type check or linter, grouped by file – use [Problem List](problem-list.md).
-- The page's requests – use [Network Log](network-log.md).
 - Steps an agent took in a sandbox – use [Sandbox Log](sandbox-log.md).
 
 ## Anatomy
@@ -503,7 +502,6 @@ read properties of undefined", and a repeat badge as "4 times". The level chips 
 
 ## Related
 
-- [Network Log](network-log.md) – The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.
 - [Preview Frame](preview-frame.md) – a browser pane around a page the app supplies: address, back, forward and reload, phone, tablet and desktop widths zoomed to fit, a console count, tabs, and loading, error and empty states.
 - [Problem List](problem-list.md) – diagnostics from a build, type check or linter, grouped by file, with a severity filter with counts, a text filter, severity marks that aren't colour alone, and quick fixes.
 - [Terminal](terminal.md) – A command line for a panel – output in colour above a prompt with history, Ctrl+C and Ctrl+L; the page runs the commands

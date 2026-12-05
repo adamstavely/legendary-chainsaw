@@ -3,7 +3,7 @@ import * as React from "react";
 import { TcHeatmap, type HeatmapCell, type HeatmapSelectedChange, type HeatmapView, type HeatmapViewChange } from "../heatmap";
 import { h, useControlled } from "./internal";
 
-export type { HeatmapCell, HeatmapScale, HeatmapSelectedChange, HeatmapView, HeatmapViewChange } from "../heatmap";
+export type { HeatmapCell, HeatmapLayout, HeatmapScale, HeatmapSelectedChange, HeatmapView, HeatmapViewChange } from "../heatmap";
 
 const RawHeatmap = createComponent({
   tagName: "tc-heatmap",

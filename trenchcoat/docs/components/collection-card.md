@@ -41,7 +41,7 @@ The whole card opens the collection, but a click that ends a text selection does
 
 - One item, such as a single component or page: use [Preview Card](preview-card.md).
 - A section of a side panel that folds open: use [Panel Card](panel-card.md).
-- A piece of work with progress and people: use [Project Card](project-card.md).
+- A piece of work with progress and people: use [Work Item](work-item.md).
 
 ## Anatomy
 
@@ -397,7 +397,7 @@ shows them. Counts come from `count` and `files`, or write `meta` yourself.
 
 - [Preview Card](preview-card.md) – A gallery tile – a large preview above a one-line title and a two-line description; a picture or a live component scaled down from its design width, a badge, a horizontal list form and a loading skeleton, the whole card one link
 - [Panel Card](panel-card.md) – One section of a side panel – a heading, a short value and content that glides open and shut, or a row that opens something else.
-- [Project Card](project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
+- [Work Item](work-item.md) – One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 
 ## Changelog
 

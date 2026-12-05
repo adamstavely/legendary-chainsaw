@@ -122,10 +122,10 @@
         "over": {
           "type": "string"
         },
-        "calibrated": {
+        "under": {
           "type": "string"
         },
-        "under": {
+        "calibrated": {
           "type": "string"
         }
       },

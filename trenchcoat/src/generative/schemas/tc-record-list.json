@@ -1,0 +1,351 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-record-list.json",
+  "title": "tc-record-list",
+  "description": "Records in a list – an icon or avatar, a title, a masked identifier shown one at a time, meta, an amount and a status\neach – with groups, stats, counts by status, sorting, filter chips, a limit with View all, Copy, the page's actions,\nOpen, or single selection.",
+  "type": "object",
+  "properties": {
+    "heading": {
+      "type": "string",
+      "description": "The heading, and the list's name"
+    },
+    "description": {
+      "type": "string",
+      "description": "One line under the heading"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/RecordItem"
+      },
+      "description": "The records, in order"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/RecordGroup"
+      },
+      "description": "The groups' names and order; rows name theirs with `group`. An empty group is left out; none for one flat list"
+    },
+    "stats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/RecordStat"
+      },
+      "description": "Stats shown in a strip above the list: { id, label, value, detail? }"
+    },
+    "statuses": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/RecordStatus"
+      },
+      "description": "Statuses' names and tones, merged over the defaults; their order is the order `sort=\"status\"` uses"
+    },
+    "masked": {
+      "type": "boolean",
+      "description": "Masks values until revealed; set false to show them in full"
+    },
+    "revealed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The ids whose values are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault()"
+    },
+    "copyable": {
+      "type": "boolean",
+      "description": "Adds Copy to every row whose value is shown"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/RecordAction"
+      },
+      "description": "Actions added to every row, e.g. [{ id: \"message\", label: \"Message\" }]; they fire tc-action"
+    },
+    "openLabel": {
+      "type": "string",
+      "description": "The label of each row's Open button (\"View\", \"Open\"); empty for none"
+    },
+    "selectable": {
+      "type": "boolean",
+      "description": "Makes the list a single-select listbox: rows are picked rather than holding buttons"
+    },
+    "selected": {
+      "type": "string",
+      "description": "The picked row, when `selectable`. Changed by the user unless a tc-selected-change listener calls preventDefault()"
+    },
+    "sort": {
+      "type": "string",
+      "enum": [
+        "none",
+        "status",
+        "title"
+      ],
+      "description": "\"none\": as given (default) · \"status\": in the statuses' order, then by title · \"title\": by title"
+    },
+    "filters": {
+      "type": "boolean",
+      "description": "Shows filter chips: All and each status that has rows, with counts"
+    },
+    "filter": {
+      "type": "string",
+      "description": "The status shown, or \"all\". Changed by the user unless a tc-filter-change listener calls preventDefault()"
+    },
+    "limit": {
+      "type": "number",
+      "description": "Shows only the first this many rows; all when unset"
+    },
+    "viewAll": {
+      "type": "string",
+      "description": "A View all button's text under the list (fires tc-action { action: \"view-all\" }); empty for none"
+    },
+    "statusCounts": {
+      "type": "boolean",
+      "description": "Counts the rows by status in the header, instead of a total"
+    },
+    "noun": {
+      "type": "string",
+      "description": "What one row is, for the total: \"account\", \"asset\""
+    },
+    "nouns": {
+      "type": "string",
+      "description": "The plural of `noun`; by default `noun` + \"s\""
+    },
+    "currency": {
+      "type": "string",
+      "description": "The currency for amounts that don't name their own, e.g. \"EUR\""
+    },
+    "locale": {
+      "type": "string",
+      "description": "The language for amounts, e.g. \"fr-FR\"; by default the browser's"
+    },
+    "empty": {
+      "type": "string",
+      "description": "Shown when there are no records"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "RecordItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "description": "What the row is: \"Banque Rhône\", \"Audi A6 Avant\", \"Passport\""
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "After the title: \"Lyon, France\", \"Work\""
+        },
+        "icon": {
+          "$ref": "#/definitions/RecordIcon",
+          "description": "The icon the row leads with"
+        },
+        "avatar": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string"
+            },
+            "shape": {
+              "type": "string",
+              "enum": [
+                "round",
+                "square"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "An avatar instead of an icon: a picture, or the title's initials; round (a person) or square (an organisation)"
+        },
+        "value": {
+          "type": "string",
+          "description": "An identifier – a plate, an IBAN, an email – masked unless `masked` is off or it's revealed"
+        },
+        "valueLabel": {
+          "type": "string",
+          "description": "What the value is: \"Plate\", \"IBAN\", \"Email\"; also names it in the Show and Copy buttons"
+        },
+        "mask": {
+          "$ref": "#/definitions/RecordMask",
+          "description": "How the value is masked: \"tail\" (its last four, the default), \"iban\", \"email\", \"phone\", \"address\", \"handle\""
+        },
+        "amount": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "label": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "description": "An amount on the row, with what it is: { value: 240000, label: \"Flagged · 90 days\" }"
+        },
+        "status": {
+          "type": "string",
+          "description": "A key of `statuses`, or of the defaults; none for no pill"
+        },
+        "meta": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Quiet parts on the line under the title: a type, a reference, a date"
+        },
+        "note": {
+          "type": "string",
+          "description": "One quiet line, tinted when the status is a warning or danger"
+        },
+        "group": {
+          "type": "string",
+          "description": "The id of the group it sits in (see `groups`)"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RecordAction"
+          },
+          "description": "Actions on this row only, after the page's `actions`"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "RecordIcon": {
+      "type": "string",
+      "enum": [
+        "bank-card",
+        "box",
+        "building",
+        "car",
+        "document",
+        "drive",
+        "email",
+        "history",
+        "home",
+        "id-card",
+        "laptop",
+        "message",
+        "motorcycle",
+        "phone",
+        "pin",
+        "smartphone",
+        "star",
+        "user",
+        "work"
+      ],
+      "description": "The icons a row can lead with"
+    },
+    "RecordMask": {
+      "type": "string",
+      "enum": [
+        "address",
+        "email",
+        "handle",
+        "iban",
+        "phone",
+        "tail"
+      ],
+      "description": "How a value is masked: its last four (\"tail\"), IBAN-style, or by what it is (email, phone, address, handle)"
+    },
+    "RecordAction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "An action the page adds to a row"
+    },
+    "RecordGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "RecordStat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "A stat in the strip above the list"
+    },
+    "RecordStatus": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/definitions/RecordTone"
+        }
+      },
+      "required": [
+        "label",
+        "tone"
+      ],
+      "additionalProperties": false
+    },
+    "RecordTone": {
+      "type": "string",
+      "enum": [
+        "danger",
+        "info",
+        "neutral",
+        "success",
+        "warning"
+      ],
+      "description": "The tone a status is drawn in"
+    }
+  }
+}

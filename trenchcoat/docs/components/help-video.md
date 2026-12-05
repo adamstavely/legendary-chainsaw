@@ -40,7 +40,7 @@ The icon is a single film cell with sprocket holes along its top and bottom and 
 ### When not to use
 
 - A sentence or two of explanation – use [Tooltip](tooltip.md).
-- A list of tips or a getting-started checklist – use [Tips Panel](tips-panel.md) or [Setup Guide](setup-guide.md).
+- A list of tips or a getting-started checklist – use [Progress Tracker](progress-tracker.md).
 - A modal that isn't a video – use [Dialog](dialog.md).
 
 ## Anatomy
@@ -549,6 +549,5 @@ What it renders doesn't grow with chapters (tested to 1,000 items).
 ## Related
 
 - [Tooltip](tooltip.md) – Keyboard, pointer and touch help text
-- [Tips Panel](tips-panel.md) – Grid of short tips with one action each – taken tips turn into a done state
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Dialog](dialog.md) – A native modal with interactive content and restored focus

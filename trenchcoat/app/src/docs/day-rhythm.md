@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: activity-clock, activity-calendar, kpi-chart, breakdown-chart
+related: heatmap, calendar-heatmap, kpi-chart, breakdown-chart
 ---
 
 ## Overview
@@ -21,8 +21,8 @@ full: “Work · 08:00–18:00 · Harbour office”.
 
 ## When not to use
 
-- How busy each hour was, rather than what it was spent on – use `activity-clock`.
-- Activity across months – use `activity-calendar`.
+- How busy each hour was, rather than what it was spent on – use `heatmap`.
+- Activity across months – use `calendar-heatmap`.
 - One number over time – use `kpi-chart`.
 - Shares of a whole by category – use `breakdown-chart`.
 

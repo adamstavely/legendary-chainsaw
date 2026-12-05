@@ -54,7 +54,7 @@ the code badge instead; a failed logo isn't retried, so it never flickers, and t
 ### When not to use
 
 - The gaps or risks themselves – use [Gap Exposure](gap-exposure.md).
-- One share across the whole portfolio – use [Coverage Ring](coverage-ring.md).
+- One share across the whole portfolio – use [Gauge](gauge.md).
 - Many columns people sort, filter and edit – use [Data Table](data-table.md).
 - One number and its trend in detail – use [KPI Chart](kpi-chart.md).
 
@@ -549,7 +549,7 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 ## Related
 
 - [Gap Exposure](gap-exposure.md) – Gaps or risks and whether anyone is working on them – severity in words and a mark, the item and its priority, coverage, owner and what's invested, with the severe uncovered ones called out, grouping by priority or severity and an uncovered-only switch
-- [Coverage Ring](coverage-ring.md) – One share at a glance – a large ring with the percentage and a caption, a title and a line, and a bar from healthiest to needs attention that reads out each segment
+- [Gauge](gauge.md) – One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 

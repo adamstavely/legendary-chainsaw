@@ -43,7 +43,7 @@ Opening fires `tc-guide-open` first, with the guide's `href` and title. It's can
 
 - The help is a video – use [Help Video](help-video.md).
 - A sentence or two of explanation – use [Tooltip](tooltip.md).
-- A list of tips or a getting-started checklist – use [Tips Panel](tips-panel.md) or [Setup Guide](setup-guide.md).
+- A list of tips or a getting-started checklist – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -499,5 +499,4 @@ The icon is a link named "Read guide:" with the title, its reading time, whether
 
 - [Help Video](help-video.md) – Point-in-time help – a small film-frame icon to put beside a heading, a field label or a toolbar, with a tooltip naming the video and its length and a check once watched; a click opens one short tutorial in a modal player with captions, chapters and Watch again
 - [Tooltip](tooltip.md) – Keyboard, pointer and touch help text
-- [Tips Panel](tips-panel.md) – Grid of short tips with one action each – taken tips turn into a done state
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play

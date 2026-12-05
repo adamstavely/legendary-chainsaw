@@ -1,7 +1,7 @@
 ---
 pattern: tabs
 status: new
-related: schema-fields, code-block, json-viewer, network-log
+related: schema-fields, code-block, json-viewer
 ---
 
 ## Overview
@@ -20,7 +20,6 @@ has bodies in several media types, a select picks one.
 
 - The fields of a response, with types and meaning – use `schema-fields` beside it.
 - A response someone actually received, to review – use `json-viewer`.
-- The requests a page made – use `network-log`.
 
 ## Anatomy
 

@@ -1139,7 +1139,8 @@
      "ai-answer",
      "button",
      "chat-composer",
-     "mention-picker"
+     "mention-picker",
+     "internal/chat-rows"
     ]
    },
    {
@@ -1209,6 +1210,7 @@
      "segmented-control",
      "prompt-library",
      "chat-history",
+     "internal/chat-rows",
      "claim-answer",
      "validity-badge",
      "message-actions",
@@ -1230,6 +1232,7 @@
     },
     "progressive": false,
     "via": [
+     "internal/chat-rows",
      "validity-badge"
     ]
    },
@@ -1475,6 +1478,8 @@
      "chat-composer",
      "mention-picker",
      "internal/popover",
+     "internal/chat-rows",
+     "internal/agent-status",
      "validity-badge",
      "message-actions",
      "tokens.css"
@@ -1531,7 +1536,7 @@
    "requestAnimationFrame, cancelled (internal/controllers › RowWindowController)",
    "requestAnimationFrame, cancelled (validity-badge)"
   ],
-  "animations": 16,
+  "animations": 17,
   "observers": [
    "ResizeObserver",
    "ResizeObserver (ai-answer)",
@@ -1598,6 +1603,7 @@
     "CSS (prompt-library)",
     "CSS (internal/popover › popoverCss)",
     "CSS (chat-history)",
+    "CSS (internal/agent-status › agentStatusCss)",
     "CSS (claim-answer)",
     "CSS (validity-badge)",
     "CSS (message-actions)",
@@ -1608,7 +1614,7 @@
   "windowed": false
  },
  "size": {
-  "min": 722183,
-  "gzip": 171131
+  "min": 728374,
+  "gzip": 173030
  }
 }

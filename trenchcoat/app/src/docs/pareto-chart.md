@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: bar-chart, waterfall-chart, breakdown-chart, donut-chart
+related: bar-chart, waterfall-chart, breakdown-chart, pie-chart
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ data changes the bars re-sort and glide. `keep-order` keeps the rows' order, and
 
 - Comparing categories with no whole to share – use [Bar Chart](#/bar-chart).
 - Explaining how a total moved from a start to an end – use [Waterfall Chart](#/waterfall-chart).
-- A share of a whole with a handful of parts – use [Donut Chart](#/donut-chart).
+- A share of a whole with a handful of parts – use [Pie Chart](#/pie-chart).
 
 ## Anatomy
 

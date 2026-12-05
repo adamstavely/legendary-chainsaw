@@ -357,6 +357,6 @@ Name actions with a plain verb. Say `confirm` on anything hard to undo. Set `und
 ## Related
 
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
-- [Access Review](../blocks/access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 - [Team Flag Picker](team-flag-picker.md) – Picks one of a team's flags for a file – a small button with the flag's colour and name, opening a list of flags with what each one means.
 - [Toaster](toaster.md) – Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss

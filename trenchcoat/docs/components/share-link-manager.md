@@ -36,7 +36,7 @@ The links that already share something: who made each, what it allows, when it e
 ### When not to use
 
 - Sharing with named people and groups – use [Share Panel](share-panel.md).
-- Reviewing everyone's access – use [Access Review](../blocks/access-review.md).
+- Reviewing everyone's access – use [Access Grants](access-grants.md).
 - Secrets such as API keys – use [Secret Field](secret-field.md).
 
 ## Anatomy
@@ -479,6 +479,6 @@ Give `label`, so people recognise a link without reading its address. `password`
 ## Related
 
 - [Share Panel](share-panel.md) – Share with people and groups at a level for each – every recipient checked for entitlement first, with anyone not authorized flagged, the person sharing told, and left out of the share.
-- [Access Review](../blocks/access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 - [Audit Trail](../blocks/audit-trail.md) – Who did what and when, for the record – grouped by day, with search, a filter by outcome, details on demand and a safe CSV export
 - [File Details](../blocks/file-details.md) – One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)

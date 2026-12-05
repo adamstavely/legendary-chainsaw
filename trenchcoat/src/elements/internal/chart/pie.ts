@@ -1,5 +1,5 @@
 /*
- * What Pie Chart and Donut Chart share (ported from ztd-charts' PieBase, MIT, © 2026 Junhan2 –
+ * What Pie Chart draws, with or without a hole (ported from ztd-charts' PieBase, MIT, © 2026 Junhan2 –
  * https://github.com/Junhan2/ztd-charts): shares of a whole as slices that sweep round from twelve o'clock, the
  * pointed-at slice lifting out, labels outside the circle kept from overlapping, and – for a donut – the total in the
  * middle and a legend of every slice with its share.

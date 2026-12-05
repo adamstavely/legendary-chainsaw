@@ -48,7 +48,7 @@ two of their own calendars, both events are marked as a conflict, which no singl
 ### When not to use
 
 - An empty state that invites someone to connect their first calendar – use [Empty Calendar](../illustrations/empty-calendar.md).
-- How much happened each day over a year – use [Activity Calendar](activity-calendar.md).
+- How much happened each day over a year – use [Calendar Heatmap](calendar-heatmap.md).
 - Picking a date range for a filter or a report – use [Date Range Picker](date-range-picker.md).
 - One trip's flights, hotels and meetings in order – use [Travel Itinerary](travel-itinerary.md).
 
@@ -611,7 +611,7 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 ## Related
 
 - [Empty Calendar](../illustrations/empty-calendar.md) – Stack of calendar cards marked empty, fanning out on hover; the shimmer runs a few cycles and rests
-- [Activity Calendar](activity-calendar.md) – A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
+- [Calendar Heatmap](calendar-heatmap.md) – An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 - [Date Range Picker](date-range-picker.md) – Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
 - [Travel Itinerary](travel-itinerary.md) – Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
 

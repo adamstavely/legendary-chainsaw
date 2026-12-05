@@ -43,7 +43,7 @@ Rows can be selected, so the page can show more about one.
 ### When not to use
 
 - Each finger of a ten-print card – use [Fingerprint Card](fingerprint-card.md).
-- Steps someone works through to set something up – use [Setup Guide](setup-guide.md).
+- Steps someone works through to set something up – use [Progress Tracker](progress-tracker.md).
 - Usage against a limit – use [Usage Meter](usage-meter.md).
 - Progress through a long-running job – use [Progress Tracker](progress-tracker.md).
 
@@ -496,9 +496,8 @@ meters are hidden; the words read.
 ## Related
 
 - [Fingerprint Card](fingerprint-card.md) – A ten-print card – each finger's print and status in ANSI/NIST positions, captured with its NFIQ quality, poor, not captured, unable to print or bandaged, and a finger's detail
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
-- [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
+- [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 
 ## Changelog
 

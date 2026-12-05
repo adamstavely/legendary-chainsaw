@@ -971,7 +971,7 @@ export class TcTriggerBuilder extends TcElement {
 :where([data-look="standard"], [data-look="standard"] *).ui-tgb__day[aria-pressed="true"] { background: var(--tc-surface-inverse); box-shadow: none; color: var(--tc-text-on-inverse); }
 :where([data-look="clean"], [data-look="clean"] *).ui-tgb__day[aria-pressed="true"] { background: var(--tc-accent); box-shadow: none; color: var(--tc-text-on-accent); }
 
-/* ---------- Conditions (filter-menu's quiet rows) ---------- */
+/* ---------- Conditions (facet-sidebar's quiet rows) ---------- */
 .ui-tgb__conds { display: grid; gap: var(--tc-space-2); width: 100%; min-width: 0; }
 .ui-tgb__match { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); }
 .ui-tgb__cond-list { display: grid; gap: var(--tc-space-1-5); margin: 0; padding: 0; list-style: none; }

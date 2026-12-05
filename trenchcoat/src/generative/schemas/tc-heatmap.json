@@ -121,6 +121,14 @@
     "canvasThreshold": {
       "type": "number",
       "description": "Above this many cells (rows × columns) they're painted on a canvas; the focused cell stays in the DOM"
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "clock",
+        "grid"
+      ],
+      "description": "\"grid\", or \"clock\": a clock per row, its 24 columns the hours on an AM and a PM ring"
     }
   },
   "additionalProperties": false

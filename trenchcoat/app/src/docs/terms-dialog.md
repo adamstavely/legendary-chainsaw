@@ -1,7 +1,7 @@
 ---
 pattern: dialog
 status: new
-related: dialog, setup-guide, stepper-form, version-history
+related: dialog, progress-tracker, stepper-form, version-history
 ---
 
 ## Overview
@@ -26,7 +26,7 @@ version and the consents and stores nothing.
 - A short confirmation of one action ("Delete this project?") – use `dialog`.
 - Consent spread over several steps of setup, with other questions in between – use `stepper-form`.
 - Showing the history of a policy's versions and what each changed – use `version-history`.
-- A checklist of things to do before going live – use `setup-guide`.
+- A checklist of things to do before going live – use `progress-tracker`.
 
 ## Anatomy
 

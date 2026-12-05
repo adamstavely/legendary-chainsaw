@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: biometric-status, coverage-matrix, setup-guide, image-grid
+related: biometric-status, coverage-matrix, progress-tracker, image-grid
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ quality, pattern, when and on what it was captured, and a note – opens below t
 
 - Every biometric at once – face, iris, voice and the rest – use `biometric-status`.
 - Which checks cover which parts – use `coverage-matrix`.
-- Guiding someone through capture step by step – use `setup-guide`.
+- Guiding someone through capture step by step – use `progress-tracker`.
 - A gallery of images to browse – use `image-grid`.
 
 ## Anatomy

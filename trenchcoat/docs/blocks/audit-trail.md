@@ -46,7 +46,7 @@ when any of them have changes.
 
 - The story of one person or case – use [Entity Timeline](../components/entity-timeline.md).
 - What needs attention now – use [Alert Feed](../components/alert-feed.md).
-- Deciding who keeps access – use [Access Review](access-review.md).
+- Deciding who keeps access – use [Access Grants](../components/access-grants.md).
 
 ## Anatomy
 
@@ -496,7 +496,7 @@ browser's own. Cells a spreadsheet would run as a formula are exported with a le
 
 ## Related
 
-- [Access Review](access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](../components/access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 - [Share Panel](../components/share-panel.md) – Share with people and groups at a level for each – every recipient checked for entitlement first, with anyone not authorized flagged, the person sharing told, and left out of the share.
 - [Entity Timeline](../components/entity-timeline.md) – What happened to a person, account or case, in order – events under month headers, each with a category, its source and Admiralty grade tinted by confidence, an optional flag and a detail that opens in place, filtered by category chips with counts
 - [Alert Feed](../components/alert-feed.md) – A live feed of alerts, newest first – category, severity as an edge, mark and word, a fresh relative time, Escalate and Acknowledge on each, Pause feed with new alerts held back, and polite announcements

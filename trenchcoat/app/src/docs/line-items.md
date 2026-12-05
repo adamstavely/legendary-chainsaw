@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: extraction-review, data-table, generated-ui, document-list
+related: extraction-review, data-table, generated-ui, record-list
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ the rows and totals back.
 
 - Named fields read off a page (an invoice number, a due date) – use `extraction-review`.
 - A general spreadsheet with sorting, ranges and paste – use `data-table`.
-- A read-only list of documents – use `document-list`.
+- A read-only list of documents – use `record-list`.
 
 ## Anatomy
 

@@ -43,7 +43,7 @@ scales to the width of its container and follows the page theme, with a light an
 - Showing tools connecting to one another – use [Integration Flow](integration-flow.md).
 - Showing one message branching into several follow-ups – use [Outreach Branches](outreach-branches.md).
 - Showing a team of agents working together – use [Agent Team](agent-team.md).
-- Showing someone's real project – use [Project Card](../components/project-card.md), which renders your own data; the scene's content is fixed.
+- Showing someone's real project – use [Work Item](../components/work-item.md), which renders your own data; the scene's content is fixed.
 
 ## Usage
 

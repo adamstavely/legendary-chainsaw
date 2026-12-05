@@ -516,7 +516,7 @@ What it renders doesn't grow with breakpoints (tested to 1,000 items).
 
 - [Tooltip](tooltip.md) – Keyboard, pointer and touch help text
 - [Command Menu](command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
-- [ISBN Details](isbn-details.md) – ISBN numbers in text, validated and marked – hover or focus one for the book's cover, title, authors, publisher, year and pages
+- [Text Details](text-details.md) – Contact details, identifiers, coordinates, ISBNs and times in a passage, found, checked and marked: hover, focus or right-click one for its card – what it is, Copy, links, a map, the time in your zone, and what the app knows
 - [Dialog](dialog.md) – A native modal with interactive content and restored focus
 
 ## Changelog

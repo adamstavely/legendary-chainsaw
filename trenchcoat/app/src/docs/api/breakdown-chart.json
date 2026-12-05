@@ -78,6 +78,46 @@
      "readonly": false
     },
     {
+     "name": "view",
+     "attribute": "view",
+     "type": "BreakdownView",
+     "default": "\"bars\"",
+     "description": "\"bars\" (stacked bars over a table) or \"ranked\" (a row per slice value, biggest first)",
+     "readonly": false
+    },
+    {
+     "name": "previous",
+     "attribute": null,
+     "type": "BreakdownRecord[] | null",
+     "default": "null",
+     "description": "The period before's records, for each ranked row's change in words; null leaves it out",
+     "readonly": false
+    },
+    {
+     "name": "limit",
+     "attribute": "limit",
+     "type": "number",
+     "default": "8",
+     "description": "Ranked rows shown before the rest fold into \"and N others\"",
+     "readonly": false
+    },
+    {
+     "name": "trend",
+     "attribute": "trend",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "Dimension key each ranked row's sparkline runs along, e.g. \"date\"; unset draws none",
+     "readonly": false
+    },
+    {
+     "name": "selected",
+     "attribute": "selected",
+     "type": "string | null",
+     "default": "null",
+     "description": "The ranked row picked as the filter, or null. Changed by picking unless tc-slice-select is prevented",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -109,6 +149,18 @@
      "name": "tc-hidden-change",
      "detail": "",
      "description": "Segment values were hidden or shown; detail `{ hidden: string[] }`. Cancelable",
+     "cancelable": true
+    },
+    {
+     "name": "tc-row-open",
+     "detail": "",
+     "description": "A ranked row was opened ({ dimension, value, total }: BreakdownRowOpen); cancelable – prevented, it isn't picked",
+     "cancelable": true
+    },
+    {
+     "name": "tc-slice-select",
+     "detail": "",
+     "description": "A ranked row was picked or cleared as the filter ({ dimension, selected }: BreakdownSliceSelect); cancelable – prevented, `selected` stays",
      "cancelable": true
     }
    ],
@@ -211,13 +263,7 @@
    ]
   }
  ],
- "functions": [
-  {
-   "name": "breakdownStatusIcon",
-   "signature": "breakdownStatusIcon({ kind, color = \"currentColor\", look }: { kind: BreakdownStatusKind; color?: string; look?: Look }): SVGSVGElement",
-   "description": "A small status icon element, for a dimension's `icons`. Without `look` it takes the chart's look"
-  }
- ],
+ "functions": [],
  "react": [
   {
    "component": "BreakdownChart",
@@ -318,6 +364,30 @@
      "type": "(hidden: string[]) => void",
      "optional": true,
      "description": "Called when legend chips hide or show segment values, or Show all is pressed"
+    },
+    {
+     "name": "selected",
+     "type": "string | null",
+     "optional": true,
+     "description": "The ranked row picked as the filter (controlled), or null for none"
+    },
+    {
+     "name": "defaultSelected",
+     "type": "string | null",
+     "optional": true,
+     "description": "The ranked row picked at first, when `selected` is not controlled"
+    },
+    {
+     "name": "onSliceSelect",
+     "type": "(selected: string | null, dimension: string) => void",
+     "optional": true,
+     "description": "Called when a ranked row is picked or cleared as the filter"
+    },
+    {
+     "name": "onRowOpen",
+     "type": "(detail: BreakdownRowOpen) => boolean | void",
+     "optional": true,
+     "description": "Called when a ranked row is opened (click, Enter or Space); return false to open it without picking it"
     }
    ],
    "hides": [
@@ -329,13 +399,16 @@
     "measure",
     "slice",
     "segment",
-    "hidden"
+    "hidden",
+    "selected"
    ],
    "events": {
     "tc-measure-change": null,
     "tc-slice-change": null,
     "tc-segment-change": null,
-    "tc-hidden-change": null
+    "tc-hidden-change": null,
+    "tc-row-open": "onRowOpen",
+    "tc-slice-select": null
    }
   }
  ],
@@ -349,7 +422,8 @@
     "records",
     "dimensions",
     "measures",
-    "hiddenSegments"
+    "hiddenSegments",
+    "previous"
    ],
    "attributes": [
     {
@@ -371,6 +445,22 @@
     {
      "name": "segment",
      "attribute": "segment"
+    },
+    {
+     "name": "view",
+     "attribute": "view"
+    },
+    {
+     "name": "limit",
+     "attribute": "limit"
+    },
+    {
+     "name": "trend",
+     "attribute": "trend"
+    },
+    {
+     "name": "selected",
+     "attribute": "selected"
     }
    ],
    "events": [
@@ -388,6 +478,14 @@
     },
     {
      "name": "tc-hidden-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-row-open",
+     "cancelable": true
+    },
+    {
+     "name": "tc-slice-select",
      "cancelable": true
     }
    ],
@@ -466,6 +564,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -483,7 +582,8 @@
     "progressive": false,
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
-     "itself"
+     "itself",
+     "internal/breakdown/ranked"
     ]
    },
    {
@@ -501,6 +601,8 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
+     "internal/breakdown/ranked",
+     "sparkline",
      "internal/kit"
     ]
    },
@@ -535,6 +637,7 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
+     "internal/breakdown/ranked",
      "internal/base",
      "tokens.css"
     ]
@@ -604,6 +707,8 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
+     "internal/breakdown/ranked",
+     "sparkline",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
@@ -633,13 +738,15 @@
    "hidden": [],
    "reducedMotion": [
     "CSS",
+    "CSS (internal/breakdown/ranked)",
+    "CSS (sparkline)",
     "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 48972,
-  "gzip": 12857
+  "min": 73210,
+  "gzip": 19516
  }
 }

@@ -95,9 +95,6 @@
         "accepted": {
           "type": "string"
         },
-        "flagged": {
-          "type": "string"
-        },
         "running": {
           "type": "string"
         },
@@ -105,6 +102,9 @@
           "type": "string"
         },
         "new": {
+          "type": "string"
+        },
+        "flagged": {
           "type": "string"
         }
       },

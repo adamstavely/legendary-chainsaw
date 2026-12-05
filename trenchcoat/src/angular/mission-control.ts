@@ -4,7 +4,7 @@ import type { TcMissionControl } from "@adamstavely/trenchcoat/mission-control";
 import "@adamstavely/trenchcoat/mission-control";
 
 /**
- * <tc-mission-control> for Angular: The home of an agent product – what happened since you looked, who runs under whom, and what needs you, under one
+ * <tc-mission-control> for Angular: The home of an agent product – what happened since you looked, the agents (as a tree or on lanes of a timeline),
  * 
  * imports: [MissionControl] in a standalone component – no CUSTOM_ELEMENTS_SCHEMA, and bindings are type-checked.
  */
@@ -15,23 +15,55 @@ export class MissionControl {
   get element(): TcMissionControl {
     return this.#el;
   }
-  /** The orchestrator, with its sub-agents as `children` – the Agent Tree's `root` */
+  /** The middle: "tree" – the Agent Tree from `root` (default) – or "lanes" – the Agent Lanes from `agents` and `tasks` */
+  @Input() set view(v: TcMissionControl["view"]) {
+    this.#el.view = v;
+  }
+  /** Tree view: the orchestrator, with its sub-agents as `children` – the Agent Tree's `root` */
   @Input() set root(v: TcMissionControl["root"]) {
     this.#el.root = v;
   }
-  /** Agent cards are buttons that fire tc-select */
+  /** Tree view: agent cards are buttons that fire tc-select */
   @Input() set selectable(v: TcMissionControl["selectable"] | "" | "true" | "false") {
     this.#el.selectable = typeof v === "string" ? v !== "false" : v;
   }
-  /** Answers from the tree's "needs you" and "failed" windows; it may return a promise – the Agent Tree's `resolver` */
+  /** Tree view: answers from the tree's "needs you" and "failed" windows; it may return a promise – the Agent Tree's `resolver` */
   @Input() set resolver(v: TcMissionControl["resolver"]) {
     this.#el.resolver = v;
   }
-  /** Formats every cost – dollars by default, e.g. "$0.42" */
+  /** Tree view: formats every cost – dollars by default, e.g. "$0.42" */
   @Input() set formatCost(v: TcMissionControl["formatCost"]) {
     this.#el.formatCost = v;
   }
-  /** The block's heading – "Mission control" or "Mission timeline" by default */
+  /** Lanes view: one lane per agent – Agent Lanes' `agents` */
+  @Input() set agents(v: TcMissionControl["agents"]) {
+    this.#el.agents = v;
+  }
+  /** Lanes view: the agents' tasks – Agent Lanes' `tasks` */
+  @Input() set tasks(v: TcMissionControl["tasks"]) {
+    this.#el.tasks = v;
+  }
+  /** Lanes view: how much time the timeline shows, in ms – 30 minutes by default, also when set to undefined */
+  @Input() set span(v: TcMissionControl["span"] | `${number}`) {
+    this.#el.span = typeof v === "string" ? Number(v) : v;
+  }
+  /** Lanes view: how fast the timeline's clock runs against real time, for demos – Agent Lanes' `rate` */
+  @Input() set rate(v: TcMissionControl["rate"] | `${number}`) {
+    this.#el.rate = typeof v === "string" ? Number(v) : v;
+  }
+  /** Lanes view: Approve on a waiting task; it may return a promise */
+  @Input() set onApprove(v: TcMissionControl["onApprove"]) {
+    this.#el.onApprove = v;
+  }
+  /** Lanes view: Reject on a waiting task; it may return a promise */
+  @Input() set onReject(v: TcMissionControl["onReject"]) {
+    this.#el.onReject = v;
+  }
+  /** Lanes view: a task's details show Open, which fires tc-open */
+  @Input() set openable(v: TcMissionControl["openable"] | "" | "true" | "false") {
+    this.#el.openable = typeof v === "string" ? v !== "false" : v;
+  }
+  /** The block's heading – "Mission control" by default */
   @Input() set heading(v: TcMissionControl["heading"]) {
     this.#el.heading = v;
   }

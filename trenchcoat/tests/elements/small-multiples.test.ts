@@ -168,7 +168,9 @@ describe("tc-small-multiples", () => {
     el.facet = "month";
     el.encoding = { label: "lab", value: "samples" };
     await settle();
-    const charts = await panels(el, "tc-donut-chart", 1);
+    // A donut is a pie chart with a hole
+    const charts = await panels(el, "tc-pie-chart", 1);
+    expect(charts[0].innerRadius).toBe(0.62);
     expect(charts[0].querySelector(".tc-chart__plot")!.getAttribute("aria-label")).toBe("2026-01");
     // No value range to share: nothing set
     expect(charts[0].yDomain).toBeUndefined();

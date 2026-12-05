@@ -72,22 +72,22 @@ describe("@adamstavely/trenchcoat/generative", () => {
   });
 
   test("tools: one per component, named show_…, with the schema as input_schema", async () => {
-    const tools = await toolDefinitions(["tc-status-tracker", "tc-coverage-ring", "tc-dialog"]);
-    expect(tools.map((t) => t.name)).toEqual(["show_status_tracker", "show_coverage_ring"]);
+    const tools = await toolDefinitions(["tc-status-tracker", "tc-gauge", "tc-dialog"]);
+    expect(tools.map((t) => t.name)).toEqual(["show_status_tracker", "show_gauge"]);
     expect(tools[0].input_schema.type).toBe("object");
     expect(tools[0].input_schema.properties).toHaveProperty("steps");
     expect(tools[0].description).toMatch(/^Show <tc-status-tracker>: /);
-    expect(tagOfTool(toolName("tc-coverage-ring"))).toBe("tc-coverage-ring");
+    expect(tagOfTool(toolName("tc-gauge"))).toBe("tc-gauge");
     const prompt = catalogPrompt(["tc-status-tracker"]);
     expect(prompt).toMatch(/"type": "component"/);
     expect(prompt).toMatch(/- tc-status-tracker: /);
-    expect(prompt).not.toMatch(/tc-coverage-ring/);
+    expect(prompt).not.toMatch(/tc-gauge/);
   });
 
   test("mountComponent: loads the element and sets the checked props", async () => {
     const host = await fixture<HTMLDivElement>(html`<div></div>`);
-    const out = await mountComponent(host, "tc-coverage-ring", { value: 0.61, unit: "topics", nope: 1 });
-    expect(out!.element.localName).toBe("tc-coverage-ring");
+    const out = await mountComponent(host, "tc-gauge", { value: 0.61, unit: "topics", nope: 1 });
+    expect(out!.element.localName).toBe("tc-gauge");
     expect((out!.element as unknown as { value: number }).value).toBe(0.61);
     expect(out!.issues.map((i) => i.path)).toEqual(["props/nope"]);
     expect(await mountComponent(host, "tc-dialog", {})).toBeNull();
@@ -291,12 +291,12 @@ describe("tc-generated-ui: component blocks", () => {
 
   test("a component block streams like the others: it appears once its JSON closes", async () => {
     const el = await fixture<TcGeneratedUi>(html`<tc-generated-ui streaming></tc-generated-ui>`);
-    el.spec = `{"blocks": [{"type": "component", "tag": "tc-coverage-ring", "props": {"value": 0.5`;
+    el.spec = `{"blocks": [{"type": "component", "tag": "tc-gauge", "props": {"value": 0.5`;
     await settle();
-    expect(el.querySelector("tc-coverage-ring")).toBeNull();
-    el.spec = `{"blocks": [{"type": "component", "tag": "tc-coverage-ring", "props": {"value": 0.5}}]}`;
+    expect(el.querySelector("tc-gauge")).toBeNull();
+    el.spec = `{"blocks": [{"type": "component", "tag": "tc-gauge", "props": {"value": 0.5}}]}`;
     el.streaming = false;
-    await expect.poll(() => (el.querySelector("tc-coverage-ring") as unknown as { value?: number } | null)?.value).toBe(0.5);
+    await expect.poll(() => (el.querySelector("tc-gauge") as unknown as { value?: number } | null)?.value).toBe(0.5);
   });
 
   test("a revised answer that drops a property puts it back to the component's default", async () => {
@@ -311,16 +311,16 @@ describe("tc-generated-ui: component blocks", () => {
   });
 
   test("a component whose module can't load says so, reports it, and is tried again on the next spec", async () => {
-    const entry = registry["tc-coverage-ring"];
+    const entry = registry["tc-gauge"];
     const load = entry.load;
     entry.load = () => Promise.reject(new Error("offline"));
     try {
-      const el = await mount({ blocks: [{ type: "component", tag: "tc-coverage-ring", props: { value: 0.5 } }] });
-      await expect.poll(() => el.querySelector(".ui-gui__component-error")?.textContent).toBe("This coverage ring couldn't be shown.");
-      expect(el.issues).toEqual([{ path: "/blocks/0", message: "tc-coverage-ring couldn't load – offline" }]);
+      const el = await mount({ blocks: [{ type: "component", tag: "tc-gauge", props: { value: 0.5 } }] });
+      await expect.poll(() => el.querySelector(".ui-gui__component-error")?.textContent).toBe("This gauge couldn't be shown.");
+      expect(el.issues).toEqual([{ path: "/blocks/0", message: "tc-gauge couldn't load – offline" }]);
       entry.load = load;
-      el.spec = { blocks: [{ type: "component", tag: "tc-coverage-ring", props: { value: 0.5 } }] };
-      await expect.poll(() => (el.querySelector("tc-coverage-ring") as unknown as { value?: number } | null)?.value).toBe(0.5);
+      el.spec = { blocks: [{ type: "component", tag: "tc-gauge", props: { value: 0.5 } }] };
+      await expect.poll(() => (el.querySelector("tc-gauge") as unknown as { value?: number } | null)?.value).toBe(0.5);
       await expect.poll(() => el.issues).toEqual([]);
     } finally {
       entry.load = load;

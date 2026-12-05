@@ -4,7 +4,8 @@ import { caption, textButton } from "../demo-kit";
 
 /* A research institute's sequencing core: samples processed by lab this week, last week marked on each bar (“Show
    last week” glides the bars to the other week); the same weeks split by instrument, stacked; and this week day by day
-   with today still counting, beside the median turnaround – point at a day in one and the other follows. */
+   with today still counting, beside the median turnaround – point at a day in one and the other follows; and every
+   lab's samples as lollipops against a target, the labs that met it emphasised. */
 
 const LABS = ["Genomics", "Imaging", "Proteomics", "Field ecology", "Neuro", "Climate"];
 const WEEKS = [
@@ -28,6 +29,8 @@ const RUNS = [
   { day: "Fri", instrument: "MiSeq", runs: 10 },
   { day: "Fri", instrument: "PacBio", runs: 2 },
 ];
+
+const TARGET = 100;
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const PER_DAY = [118, 142, 131, 156];
@@ -55,6 +58,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         <BarChart title="Samples by day" description="This week – today is still counting" data={perDay} live sync="core-week" highlight="none" />
         <LineChart title="Median turnaround" description="Hours from receipt to result" unit=" h" data={DAYS.map((x, k) => ({ x, y: TURNAROUND[k] }))} sync="core-week" xType="band" curve="linear" />
       </div>
+      <BarChart title="Labs against target" description={`Samples this week; ${TARGET} is the target`} data={data} mark="lollipop" orientation="horizontal" sort referenceLines={[{ y: TARGET, label: `Target ${TARGET}` }]} highlight={(r) => Number(r.y) >= TARGET} />
       <div style={{ ...caption, textAlign: "center" }}>
         Point at a bar, or Tab in and use the arrows.{" "}
         <button type="button" style={textButton} onClick={() => setW(1 - w)}>

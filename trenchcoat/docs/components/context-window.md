@@ -42,7 +42,7 @@ the window nears its limit, and the caption says how much is left.
 ### When not to use
 
 - Showing each attachment as a chip in the composer, with its weight – use [Context Tray](context-tray.md).
-- Explaining what a compaction kept and dropped – use [Compact Breakdown](compact-breakdown.md).
+- Explaining what a compaction kept and dropped – use [Segmented Bar](segmented-bar.md).
 - Usage against a plan or a billing limit – use [Usage Meter](usage-meter.md).
 - A map of which sources an answer drew on – use [Context Map](context-map.md).
 
@@ -437,7 +437,7 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 ## Related
 
 - [Context Tray](context-tray.md) – What the model can see, as chips – files, @-mentions and sources, each with its token weight; pin or remove them and watch the total against the window
-- [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Context Map](context-map.md) – What fills an agent's context window, as a living treemap – system prompt, tools, memory, every file, the chat and tool results as tiles that glide as it grows, the free space dashed, and compaction squeezing old turns into a summary
 

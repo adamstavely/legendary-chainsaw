@@ -42,8 +42,8 @@ full: “Work · 08:00–18:00 · Harbour office”.
 
 ### When not to use
 
-- How busy each hour was, rather than what it was spent on – use [Activity Clock](activity-clock.md).
-- Activity across months – use [Activity Calendar](activity-calendar.md).
+- How busy each hour was, rather than what it was spent on – use [Heatmap](heatmap.md).
+- Activity across months – use [Calendar Heatmap](calendar-heatmap.md).
 - One number over time – use [KPI Chart](kpi-chart.md).
 - Shares of a whole by category – use [Breakdown Chart](breakdown-chart.md).
 
@@ -411,8 +411,8 @@ readout repeat what the buttons say, so they're hidden from screen readers; the 
 
 ## Related
 
-- [Activity Clock](activity-clock.md) – When activity happens, a clock per day – an AM ring and a PM ring of hour segments shaded by how busy each hour was, the weekday and date in the middle, and any hour's value there on hover or focus
-- [Activity Calendar](activity-calendar.md) – A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
+- [Heatmap](heatmap.md) – A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
+- [Calendar Heatmap](calendar-heatmap.md) – An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 

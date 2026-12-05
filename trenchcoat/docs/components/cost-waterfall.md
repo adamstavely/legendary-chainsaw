@@ -45,7 +45,7 @@ the bars glide to their new places and the total rolls up to its new figure. A r
 - When each step ran and how long it took – use [Trace Waterfall](trace-waterfall.md).
 - A printable cost record with tables per model and tool – use [Run Receipt](run-receipt.md).
 - A general bridge from one figure to another – use [Waterfall Chart](waterfall-chart.md).
-- Spend across many runs, by model, feature or team – use [Spend Breakdown](spend-breakdown.md).
+- Spend across many runs, by model, feature or team – use [Breakdown Chart](breakdown-chart.md).
 
 ## Anatomy
 
@@ -526,4 +526,4 @@ step. The bars are drawn and hidden – the value in words says the same.
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 - [Run Receipt](run-receipt.md) – What one agent run cost, set out like a receipt – run id with Copy, when, duration and status in words, line-item tables for models (calls, input, output and cached tokens), tools, web lookups and retries, the subtotal, cache savings and total, the costliest step with its share, and Open trace and Download CSV
 - [Waterfall Chart](waterfall-chart.md) – How a starting figure becomes an ending one – steps up and down bridged by dashed connectors, totals on the baseline, rises and falls in the status inks with a legend, signed changes beside each bar and a table view
-- [Spend Breakdown](spend-breakdown.md) – AI spend split by model, feature, user or team for a period – a ranked list with each slice's cost, share and change on the period before in words, a stacked bar per day, or a table, with picking a slice to filter and the total in the header
+- [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table

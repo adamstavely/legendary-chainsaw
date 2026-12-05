@@ -44,7 +44,7 @@ data changes. Ported from ztd-charts (MIT).
 
 ### When not to use
 
-- One level of a few shares – use [Donut Chart](donut-chart.md) or [Pie Chart](pie-chart.md).
+- One level of a few shares – use [Pie Chart](pie-chart.md).
 - Many leaves to compare by size – use [Treemap](treemap.md); areas are easier to compare than outer arcs.
 - Precise comparisons – use [Bar Chart](bar-chart.md).
 
@@ -549,7 +549,6 @@ What it renders doesn't grow with data (tested to 1,000 items).
 ## Related
 
 - [Treemap](treemap.md) – Parts of a whole as squarified tiles sized by value, nested under group headers with their shares – the largest emphasised, names and shares on card-coloured chips in tiles big enough, tiles that grow in and glide on change
-- [Donut Chart](donut-chart.md) – Shares of a whole round a hole holding the total, with a legend of every slice and its share beside or under it, slices that sweep round and a total that counts up
 - [Pie Chart](pie-chart.md) – A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 

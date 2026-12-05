@@ -51,13 +51,57 @@ export class ProgressTracker {
   @Input() set fit(v: TcProgressTracker["fit"]) {
     this.#el.fit = v;
   }
+  /** Collapsible sections of steps, each with its own count; when set, they're the checklist in place of `steps` */
+  @Input() set groups(v: TcProgressTracker["groups"]) {
+    this.#el.groups = v;
+  }
+  /** Ids of the unfolded groups; unset, the tracker keeps its own (every group, or with `sequential` the first unfinished one) */
+  @Input() set openGroups(v: TcProgressTracker["openGroups"]) {
+    this.#el.openGroups = v;
+  }
+  /** Steps unlock in order – one waits until the steps before it are done – and a finished group folds away */
+  @Input() set sequential(v: TcProgressTracker["sequential"] | "" | "true" | "false") {
+    this.#el.sequential = typeof v === "string" ? v !== "false" : v;
+  }
+  /** Shows a Minimize / Expand button in the header */
+  @Input() set minimizable(v: TcProgressTracker["minimizable"] | "" | "true" | "false") {
+    this.#el.minimizable = typeof v === "string" ? v !== "false" : v;
+  }
+  /** The body is folded away under the header */
+  @Input() set minimized(v: TcProgressTracker["minimized"] | "" | "true" | "false") {
+    this.#el.minimized = typeof v === "string" ? v !== "false" : v;
+  }
+  /** Shows a Close button in the header (fires tc-close) */
+  @Input() set closable(v: TcProgressTracker["closable"] | "" | "true" | "false") {
+    this.#el.closable = typeof v === "string" ? v !== "false" : v;
+  }
   /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
   @Input() set look(v: TcProgressTracker["look"]) {
     this.#el.look = v;
   }
   /**
-   * A step was ticked or cleared (by a click or auto play); detail `{ done: string[], steps }` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use)
+   * A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use)
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-done-change") readonly tcDoneChange = new EventEmitter<CustomEvent<{ done: string[]; steps: TcProgressTracker["steps"] }>>();
+  /**
+   * A step's action button was pressed; detail `{ id, step }`. Cancelable: preventDefault() leaves the step open
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-step-action") readonly tcStepAction = new EventEmitter<CustomEvent<{ id: unknown; step: unknown }>>();
+  /**
+   * A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }`. Cancelable
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-open-groups-change") readonly tcOpenGroupsChange = new EventEmitter<CustomEvent<{ openGroups: string[] }>>();
+  /**
+   * Minimize or Expand was pressed; detail `{ minimized: boolean }`. Cancelable
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-minimized-change") readonly tcMinimizedChange = new EventEmitter<CustomEvent<{ minimized: boolean }>>();
+  /**
+   * The Close button was pressed (with `closable`); detail: null
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-close") readonly tcClose = new EventEmitter<CustomEvent<null>>();
 }

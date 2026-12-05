@@ -41,10 +41,10 @@ picks it as the winner, and an action – “Ship One-page checkout” – appea
 
 ### When not to use
 
-- A project with subtasks and people – use [Project Card](project-card.md).
+- A project with subtasks and people – use [Work Item](work-item.md).
 - One metric over time – use [KPI Chart](kpi-chart.md).
 - Several metrics that moved since last time, without variants – use [Change Summary](change-summary.md).
-- A total split into its parts – use [Compact Breakdown](compact-breakdown.md).
+- A total split into its parts – use [Segmented Bar](segmented-bar.md).
 
 ## Anatomy
 
@@ -537,7 +537,7 @@ try again” when the action's promise rejects; while it runs the action button 
 
 ## Related
 
-- [Project Card](project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
+- [Work Item](work-item.md) – One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 - [Change Summary](change-summary.md) – What moved since last time – one metric per row with a colored trend
-- [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide

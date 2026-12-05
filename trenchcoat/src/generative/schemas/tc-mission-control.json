@@ -2,9 +2,17 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "@adamstavely/trenchcoat/generative/schemas/tc-mission-control.json",
   "title": "tc-mission-control",
-  "description": "The home of an agent product – what happened since you looked, who runs under whom, and what needs you, under one\nstatus filter.",
+  "description": "The home of an agent product – what happened since you looked, the agents (as a tree or on lanes of a timeline),\nand what needs you, under one status filter.",
   "type": "object",
   "properties": {
+    "view": {
+      "type": "string",
+      "enum": [
+        "lanes",
+        "tree"
+      ],
+      "description": "The middle: \"tree\" – the Agent Tree from `root` (default) – or \"lanes\" – the Agent Lanes from `agents` and `tasks`"
+    },
     "root": {
       "type": "object",
       "properties": {
@@ -58,15 +66,41 @@
         "status"
       ],
       "additionalProperties": false,
-      "description": "The orchestrator, with its sub-agents as `children` – the Agent Tree's `root`"
+      "description": "Tree view: the orchestrator, with its sub-agents as `children` – the Agent Tree's `root`"
     },
     "selectable": {
       "type": "boolean",
-      "description": "Agent cards are buttons that fire tc-select"
+      "description": "Tree view: agent cards are buttons that fire tc-select"
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/LaneAgent"
+      },
+      "description": "Lanes view: one lane per agent – Agent Lanes' `agents`"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/LaneTask"
+      },
+      "description": "Lanes view: the agents' tasks – Agent Lanes' `tasks`"
+    },
+    "span": {
+      "type": "number",
+      "description": "Lanes view: how much time the timeline shows, in ms – 30 minutes by default, also when set to undefined"
+    },
+    "rate": {
+      "type": "number",
+      "description": "Lanes view: how fast the timeline's clock runs against real time, for demos – Agent Lanes' `rate`"
+    },
+    "openable": {
+      "type": "boolean",
+      "description": "Lanes view: a task's details show Open, which fires tc-open"
     },
     "heading": {
       "type": "string",
-      "description": "The block's heading – \"Mission control\" or \"Mission timeline\" by default"
+      "description": "The block's heading – \"Mission control\" by default"
     },
     "since": {
       "type": "number",
@@ -239,6 +273,118 @@
         "status"
       ],
       "additionalProperties": false
+    },
+    "LaneAgent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model or role, shown under the name, e.g. \"Opus 5.5\""
+        },
+        "kind": {
+          "$ref": "#/definitions/LaneKind",
+          "description": "Who works in this lane – \"agent\" (the default), \"person\" or \"tool\". A person or tool lane is named so in words (\"Person\", \"Tool\") before its model, so a run that passes from an agent to a person to a tool reads in one view"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "LaneKind": {
+      "type": "string",
+      "enum": [
+        "agent",
+        "person",
+        "tool"
+      ],
+      "description": "Who works in a lane: an agent (the default), a person – who approves or edits – or a tool the run calls"
+    },
+    "LaneTask": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/LaneTaskStatus"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ],
+          "description": "Leave it out while the task runs or waits – it then reaches \"now\""
+        },
+        "handoffTo": {
+          "type": "string",
+          "description": "Id of the task another agent picked up from this one – drawn as a hand-off curve"
+        },
+        "ask": {
+          "type": "string",
+          "description": "What exactly needs a decision, shown above Approve / Reject"
+        },
+        "summary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What got done so far, a few words each – shown in the details popover"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "not": {}
+          },
+          "description": "Small logos of the tools it works in (cloned), shown before the title – up to three"
+        }
+      },
+      "required": [
+        "id",
+        "agentId",
+        "title",
+        "status",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "LaneTaskStatus": {
+      "type": "string",
+      "enum": [
+        "done",
+        "failed",
+        "running",
+        "waiting"
+      ]
     },
     "MissionEvent": {
       "type": "object",

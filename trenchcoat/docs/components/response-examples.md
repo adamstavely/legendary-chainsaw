@@ -41,7 +41,6 @@ has bodies in several media types, a select picks one.
 
 - The fields of a response, with types and meaning – use [Schema Fields](schema-fields.md) beside it.
 - A response someone actually received, to review – use [JSON Viewer](json-viewer.md).
-- The requests a page made – use [Network Log](network-log.md).
 
 ## Anatomy
 
@@ -508,4 +507,3 @@ its code, its reason and its class – "404 Not found, Client error". Headers is
 - [Schema Fields](schema-fields.md) – The fields of an API's request or response from a JSON Schema – each field's name, type in words ("string · email", "array of Tag"), Required, Optional or Deprecated, allowed values, default and limits, and its meaning with code and links; nested objects folding under their field, Expand all, a filter, and a link to every field
 - [Code Block](code-block.md) – Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
 - [JSON Viewer](json-viewer.md) – A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog
-- [Network Log](network-log.md) – The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.

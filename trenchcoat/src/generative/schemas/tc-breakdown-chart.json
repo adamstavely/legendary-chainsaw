@@ -52,6 +52,33 @@
         "type": "string"
       },
       "description": "Segment values hidden from the bars and totals; picking another segment clears it (`hidden` is the HTML attribute)"
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "bars",
+        "ranked"
+      ],
+      "description": "\"bars\" (stacked bars over a table) or \"ranked\" (a row per slice value, biggest first)"
+    },
+    "previous": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/BreakdownRecord"
+      },
+      "description": "The period before's records, for each ranked row's change in words; null leaves it out"
+    },
+    "limit": {
+      "type": "number",
+      "description": "Ranked rows shown before the rest fold into \"and N others\""
+    },
+    "trend": {
+      "type": "string",
+      "description": "Dimension key each ranked row's sparkline runs along, e.g. \"date\"; unset draws none"
+    },
+    "selected": {
+      "type": "string",
+      "description": "The ranked row picked as the filter, or null. Changed by picking unless tc-slice-select is prevented"
     }
   },
   "additionalProperties": false,
@@ -119,6 +146,14 @@
         "field": {
           "type": "string",
           "description": "Field to sum – leave empty to count records"
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code: the values are money, e.g. \"USD\""
+        },
+        "format": {
+          "$ref": "#/definitions/Intl.NumberFormatOptions",
+          "description": "Number format options for the values, e.g. { maximumFractionDigits: 1 }"
         }
       },
       "required": [
@@ -127,6 +162,51 @@
         "unit"
       ],
       "additionalProperties": false
+    },
+    "Intl.NumberFormatOptions": {
+      "type": "object",
+      "properties": {
+        "localeMatcher": {
+          "type": "string",
+          "enum": [
+            "best fit",
+            "lookup"
+          ]
+        },
+        "style": {
+          "$ref": "#/definitions/Intl.NumberFormatOptionsStyle"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "currencyDisplay": {
+          "$ref": "#/definitions/Intl.NumberFormatOptionsCurrencyDisplay"
+        },
+        "useGrouping": {
+          "$ref": "#/definitions/Intl.NumberFormatOptionsUseGrouping"
+        },
+        "minimumIntegerDigits": {
+          "type": "number"
+        },
+        "minimumFractionDigits": {
+          "type": "number"
+        },
+        "maximumFractionDigits": {
+          "type": "number"
+        },
+        "minimumSignificantDigits": {
+          "type": "number"
+        },
+        "maximumSignificantDigits": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Intl.NumberFormatOptionsStyle": {},
+    "Intl.NumberFormatOptionsCurrencyDisplay": {},
+    "Intl.NumberFormatOptionsUseGrouping": {
+      "type": "boolean"
     }
   }
 }

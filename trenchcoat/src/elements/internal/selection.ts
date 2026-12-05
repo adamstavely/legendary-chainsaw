@@ -2,7 +2,7 @@ import { html, type ReactiveController, type ReactiveControllerHost } from "lit"
 
 /*
  * Text selection inside an element (remediation 6.0) – shared by text-annotator, response-selection,
- * selection-translate and isbn-details.
+ * selection-translate and text-details.
  *
  * Everything is in **text offsets**: UTF-16 indices into the root's plain text – the text of its text nodes in order,
  * skipping anything inside `[data-tc-skip]` (screen-reader-only text, tags, a drawn caret). Offsets are what a

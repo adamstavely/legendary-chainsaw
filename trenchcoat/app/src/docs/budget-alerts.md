@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: spend-limits, spend-breakdown, budget-guard, quality-alerts
+related: spend-limits, breakdown-chart, budget-guard, quality-alerts
 ---
 
 ## Overview

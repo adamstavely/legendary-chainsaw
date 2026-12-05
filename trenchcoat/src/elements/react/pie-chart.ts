@@ -5,6 +5,7 @@ import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from 
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
 
+export type { DonutCenter } from "../pie-chart";
 
 const RawPieChart = createComponent({
   tagName: "tc-pie-chart",

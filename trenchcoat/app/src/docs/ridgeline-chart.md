@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: box-plot, area-chart, line-chart, heatmap
+related: box-plot, line-chart, heatmap
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ ztd-charts (MIT).
 ## When not to use
 
 - A few groups where the quartiles and outliers matter – use [Box Plot](#/box-plot).
-- A single value over time – use [Line Chart](#/line-chart) or [Area Chart](#/area-chart).
+- A single value over time – use [Line Chart](#/line-chart).
 
 ## Anatomy
 

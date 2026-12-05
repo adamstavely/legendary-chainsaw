@@ -70,7 +70,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { checkComponent, tagOfTool, toolDefinitions } from "@adamstavely/trenchcoat/generative";
 
 const client = new Anthropic();
-const tools = (await toolDefinitions(["tc-status-tracker", "tc-coverage-ring", "tc-activity-calendar"])) as Anthropic.Beta.BetaTool[];
+const tools = (await toolDefinitions(["tc-status-tracker", "tc-gauge", "tc-calendar-heatmap"])) as Anthropic.Beta.BetaTool[];
 
 // A model that keeps calling tools stops here, rather than running up the bill
 const MAX_TURNS = 8;

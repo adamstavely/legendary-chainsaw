@@ -60,7 +60,7 @@ type Panel = { key: string; props: Record<string, unknown> };
 /** Properties a spec never sets on a panel: its own working state, and what the grid decides */
 const PRIVATE = new Set(["look", "contextLook", "measured", "active", "via", "onScreen", "zoomed", "brushTick", "bare", "description"]);
 /** Charts whose series take the chart inks in order, so one legend can name them for every panel */
-const SERIES_TYPES = new Set(["tc-line-chart", "tc-area-chart", "tc-bar-chart"]);
+const SERIES_TYPES = new Set(["tc-line-chart", "tc-bar-chart"]);
 /** A panel never narrower than this, whatever `columns` asks */
 const MIN_PANEL = 160;
 /** The grid's gap, as --tc-space-4 */
@@ -263,10 +263,14 @@ export class TcSmallMultiples extends TcElement {
     // Shared y: one value range over every panel, for the charts that take one
     const declared = (customElements.get(tag) as unknown as { elementProperties?: Map<string, unknown> } | undefined)?.elementProperties;
     let yDomain: [number, number] | undefined;
+    // The options as the chart sees them: an area or a streamgraph is a line chart with its type's defaults
+    const eo: Record<string, unknown> = { ...def.defaults, ...opts };
+    const filled = tag === "tc-line-chart" && (eo.fill === "area" || (eo.stack !== undefined && eo.stack !== "none"));
     if (this.shared !== "none" && declared?.has("yDomain") && opts.yDomain === undefined && vFields.length) {
-      const stacked = (tag === "tc-bar-chart" && opts.layout === "stacked") || (tag === "tc-area-chart" && (opts.stack === "stacked" || (opts.stack === undefined && (sField !== null || vFields.length > 1))));
-      const percent = (tag === "tc-bar-chart" && opts.layout === "percent") || (tag === "tc-area-chart" && opts.stack === "percent");
-      if (!percent) {
+      const stacked = (tag === "tc-bar-chart" && eo.layout === "stacked") || (filled && (eo.stack === "stacked" || (eo.stack === undefined && (sField !== null || vFields.length > 1))));
+      const percent = (tag === "tc-bar-chart" && eo.layout === "percent") || (tag === "tc-line-chart" && eo.stack === "percent");
+      // A streamgraph sits round its own centre: no shared range
+      if (!percent && eo.stack !== "stream") {
         const vals: number[] = [];
         for (const rows of groups.values()) {
           if (stacked && xField) {
@@ -289,7 +293,7 @@ export class TcSmallMultiples extends TcElement {
               }
         }
         if (vals.length) {
-          const zero = tag !== "tc-line-chart" || opts.zero === true;
+          const zero = tag !== "tc-line-chart" || filled || opts.zero === true;
           yDomain = fitDomain(Math.min(...vals), Math.max(...vals), 4, { zero });
         }
       }
@@ -301,7 +305,7 @@ export class TcSmallMultiples extends TcElement {
       const { props } = specToElement({ ...s, data: panelRows(groups.get(key)!), title: key, description: undefined });
       if (yDomain) props.yDomain = yDomain;
       // Line and Area emphasise one series by default: in a grid, each keeps its own ink, as the legend says
-      if (legend && (tag === "tc-line-chart" || tag === "tc-area-chart") && opts.colorMode === undefined) props.colorMode = "categorical";
+      if (legend && tag === "tc-line-chart" && opts.colorMode === undefined) props.colorMode = "categorical";
       if (legend) props.endLabels ??= false;
       if (this.panelHeight !== undefined) props.height = this.panelHeight;
       return { key, props };

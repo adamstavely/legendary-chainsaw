@@ -93,7 +93,9 @@ for (const slug of slugs) {
       const helper = `src/elements/internal/${m[1]}.ts`;
       if (existsSync(helper)) built += readFileSync(helper, "utf8");
     }
-    for (const m of built.matchAll(/class=\$\{`\$\{[a-zA-Z]+\}([-_]{1,2}[a-z0-9-]+)/g)) code += ` ui-${ui}${m[1]}`;
+    // Every part in the class template – `${p}__chip ${p}__chip-more`, or written out as `ui-${p}__desc`
+    for (const t of built.matchAll(/class=\$\{`([^`]*)`/g))
+      for (const m of t[1].matchAll(/(?:^|[\s-])\$\{[a-zA-Z]+\}([-_]{1,2}[a-z0-9-]+)/g)) code += ` ui-${ui}${m[1]}`;
   }
   for (const m of source.matchAll(/^\d+\.\s+\*\*.+?\*\*\s+`([^`]+)`/gm))
     for (const cls of m[1].match(/\.([\w-]+)/g) ?? []) if (!cls.startsWith(".tc-head") && !code.includes(cls.slice(1))) add(slug, `anatomy selector ${m[1]} names ${cls}, which the element never renders`);

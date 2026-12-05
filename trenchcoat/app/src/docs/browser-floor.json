@@ -11,31 +11,31 @@
    "features": [
     "light-dark"
    ],
-   "elements": 515
+   "elements": 467
   },
   "edge": {
    "features": [
     "light-dark"
    ],
-   "elements": 515
+   "elements": 467
   },
   "firefox": {
    "features": [
     "has"
    ],
-   "elements": 118
+   "elements": 109
   },
   "safari": {
    "features": [
     "light-dark"
    ],
-   "elements": 515
+   "elements": 467
   },
   "safari_ios": {
    "features": [
     "light-dark"
    ],
-   "elements": 515
+   "elements": 467
   }
  },
  "features": [
@@ -52,7 +52,7 @@
    },
    "progressive": false,
    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
-   "elements": 515
+   "elements": 467
   },
   {
    "id": "color-mix",
@@ -67,7 +67,7 @@
    },
    "progressive": false,
    "why": "Tints and washes mixed from the tokens.",
-   "elements": 515
+   "elements": 467
   },
   {
    "id": "is-where",
@@ -82,7 +82,7 @@
    },
    "progressive": false,
    "why": "Every rule is keyed on :where() so the page can override it.",
-   "elements": 515
+   "elements": 467
   },
   {
    "id": "focus-visible",
@@ -97,7 +97,7 @@
    },
    "progressive": false,
    "why": "Focus rings for keyboard users.",
-   "elements": 514
+   "elements": 466
   },
   {
    "id": "container-size",
@@ -112,7 +112,7 @@
    },
    "progressive": false,
    "why": "Components adapt to the width they're given, not the window's.",
-   "elements": 393
+   "elements": 352
   },
   {
    "id": "inset",
@@ -126,7 +126,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 229
+   "elements": 207
   },
   {
    "id": "resize-observer",
@@ -140,7 +140,7 @@
     "safari_ios": "13.4"
    },
    "progressive": false,
-   "elements": 209
+   "elements": 191
   },
   {
    "id": "inert",
@@ -155,7 +155,7 @@
    },
    "progressive": false,
    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
-   "elements": 183
+   "elements": 168
   },
   {
    "id": "intersection-observer",
@@ -169,7 +169,7 @@
     "safari_ios": "12.2"
    },
    "progressive": false,
-   "elements": 160
+   "elements": 144
   },
   {
    "id": "has",
@@ -184,7 +184,7 @@
    },
    "progressive": false,
    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
-   "elements": 118
+   "elements": 109
   },
   {
    "id": "individual-transforms",
@@ -198,22 +198,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 79
-  },
-  {
-   "id": "mask",
-   "name": "CSS masks",
-   "bcd": "css.properties.mask-image",
-   "versions": {
-    "chrome": "1",
-    "edge": "79",
-    "firefox": "53",
-    "safari": "4",
-    "safari_ios": "3.2"
-   },
-   "progressive": false,
-   "note": "with the -webkit- prefix",
-   "elements": 64
+   "elements": 72
   },
   {
    "id": "clipboard",
@@ -228,7 +213,22 @@
    },
    "progressive": false,
    "why": "Copy buttons.",
-   "elements": 64
+   "elements": 59
+  },
+  {
+   "id": "mask",
+   "name": "CSS masks",
+   "bcd": "css.properties.mask-image",
+   "versions": {
+    "chrome": "1",
+    "edge": "79",
+    "firefox": "53",
+    "safari": "4",
+    "safari_ios": "3.2"
+   },
+   "progressive": false,
+   "note": "with the -webkit- prefix",
+   "elements": 56
   },
   {
    "id": "aspect-ratio",
@@ -242,7 +242,7 @@
     "safari_ios": "15"
    },
    "progressive": false,
-   "elements": 58
+   "elements": 53
   },
   {
    "id": "object-hasown",
@@ -256,7 +256,7 @@
     "safari_ios": "15.4"
    },
    "progressive": false,
-   "elements": 57
+   "elements": 49
   },
   {
    "id": "form-associated",
@@ -286,7 +286,7 @@
    },
    "progressive": false,
    "why": "Sizes relative to the component's own width.",
-   "elements": 24
+   "elements": 23
   },
   {
    "id": "relative-time-format",
@@ -300,7 +300,7 @@
     "safari_ios": "14"
    },
    "progressive": false,
-   "elements": 21
+   "elements": 20
   },
   {
    "id": "array-at",
@@ -314,7 +314,7 @@
     "safari_ios": "15.4"
    },
    "progressive": false,
-   "elements": 20
+   "elements": 18
   },
   {
    "id": "dialog",
@@ -329,7 +329,7 @@
    },
    "progressive": false,
    "why": "Modals trap focus, close on Escape and sit in the top layer.",
-   "elements": 19
+   "elements": 17
   },
   {
    "id": "structured-clone",
@@ -357,7 +357,7 @@
     "safari_ios": "12.1"
    },
    "progressive": false,
-   "elements": 6
+   "elements": 4
   },
   {
    "id": "aria-reflection",
@@ -387,7 +387,7 @@
    },
    "progressive": true,
    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
-   "elements": 515
+   "elements": 467
   },
   {
    "id": "adopted-stylesheets",
@@ -402,7 +402,7 @@
    },
    "progressive": true,
    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
-   "elements": 514
+   "elements": 466
   },
   {
    "id": "scrollbar-width",
@@ -417,7 +417,7 @@
    },
    "progressive": true,
    "without": "Scrollbars keep the browser's default width.",
-   "elements": 135
+   "elements": 118
   },
   {
    "id": "overscroll-contain",
@@ -432,7 +432,7 @@
    },
    "progressive": true,
    "without": "Scrolling past the end of a list carries on scrolling the page.",
-   "elements": 96
+   "elements": 86
   },
   {
    "id": "popover",
@@ -447,7 +447,7 @@
    },
    "progressive": true,
    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
-   "elements": 43
+   "elements": 38
   },
   {
    "id": "at-property",
@@ -462,7 +462,7 @@
    },
    "progressive": true,
    "without": "The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state.",
-   "elements": 30
+   "elements": 26
   },
   {
    "id": "field-sizing",
@@ -477,7 +477,7 @@
    },
    "progressive": true,
    "without": "Text fields grow with their text. Without it they keep their minimum height and scroll.",
-   "elements": 25
+   "elements": 24
   },
   {
    "id": "text-wrap-pretty",
@@ -492,22 +492,7 @@
    },
    "progressive": true,
    "without": "Paragraphs may end on a single short word.",
-   "elements": 18
-  },
-  {
-   "id": "scrollbar-color",
-   "name": "scrollbar-color",
-   "bcd": "css.properties.scrollbar-color",
-   "versions": {
-    "chrome": "121",
-    "edge": "121",
-    "firefox": "64",
-    "safari": "26.2",
-    "safari_ios": "26.2"
-   },
-   "progressive": true,
-   "without": "Scrollbars keep the browser's default colours.",
-   "elements": 10
+   "elements": 17
   },
   {
    "id": "backdrop-filter",
@@ -523,6 +508,21 @@
    "progressive": true,
    "without": "What's behind a translucent surface isn't blurred; the surface keeps its fill.",
    "elements": 10
+  },
+  {
+   "id": "scrollbar-color",
+   "name": "scrollbar-color",
+   "bcd": "css.properties.scrollbar-color",
+   "versions": {
+    "chrome": "121",
+    "edge": "121",
+    "firefox": "64",
+    "safari": "26.2",
+    "safari_ios": "26.2"
+   },
+   "progressive": true,
+   "without": "Scrollbars keep the browser's default colours.",
+   "elements": 9
   },
   {
    "id": "text-wrap-balance",

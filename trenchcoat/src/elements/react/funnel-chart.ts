@@ -5,7 +5,7 @@ import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from 
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
 
-export type { FunnelRateBase } from "../funnel-chart";
+export type { FunnelLayout, FunnelRateBase } from "../funnel-chart";
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 

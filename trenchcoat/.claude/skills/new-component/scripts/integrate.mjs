@@ -10,7 +10,7 @@
 //   4. run every check – the same ones as CI's check job
 //   5. run the new components' tests in Chromium, Firefox and WebKit, then the React suite and the canvas's tests
 //
-//   node .claude/skills/new-component/scripts/integrate.mjs --slugs status-tracker,coverage-ring
+//   node .claude/skills/new-component/scripts/integrate.mjs --slugs status-tracker,work-item
 //   node .claude/skills/new-component/scripts/integrate.mjs --slugs … --skip-tests      steps 1–4 only
 import { execSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";

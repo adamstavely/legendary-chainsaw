@@ -50,7 +50,7 @@ grid. Each has Email, which opens a `mailto:` link, and Message, which fires `tc
 
 - One person's page – use [Profile Header](profile-header.md).
 - Booking a slot in people's calendars – use [Multi Calendar](multi-calendar.md).
-- How to contact one person – use [Contact Channels](contact-channels.md).
+- How to contact one person – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -495,13 +495,13 @@ No slots: everything it shows comes from its properties.
 ### Don't
 
 - Show a status you don't keep up to date – leave `status` out instead.
-- Put personal phone numbers here; link to [Contact Channels](contact-channels.md).
+- Put personal phone numbers here; link to [Record List](record-list.md).
 
 ## Related
 
 - [Profile Header](profile-header.md) – The top of a person's or an account's page – picture or initials, name, status and tags, other names as chips, a line of key facts, the page's actions and a row of section tabs
 - [Person Links](person-links.md) – The people linked to a person or an account – role, an ID or second line, and how strong each link is in words and bars, with a count, a "View network" action and "Show all"
-- [Contact Channels](contact-channels.md) – The ways to reach a person or an account, grouped as Email, Phone, Messaging and Address – each masked until shown, with its role, when it was last used, how far it's verified, Copy and the page's own actions
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Multi Calendar](multi-calendar.md) – A calendar of calendars: many people's Google, Outlook, Exchange and iCal calendars in one Day, Week, Month, Agenda or People view, with show/hide per calendar, conflicts across a person's calendars, and create, edit, drag-to-move and delete on writable ones
 
 ## Changelog

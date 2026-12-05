@@ -1,11 +1,11 @@
 import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCalendarHeatmap, type CalendarCategoriesChange } from "../calendar-heatmap";
+import { TcCalendarHeatmap, type CalendarCategoriesChange, type CalendarSelectedChange } from "../calendar-heatmap";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
 
-export type { CalendarCategoriesChange, CalendarColorBy, CalendarDay } from "../calendar-heatmap";
+export type { CalendarCategoriesChange, CalendarColorBy, CalendarDay, CalendarLayout, CalendarSelectedChange } from "../calendar-heatmap";
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 
@@ -18,10 +18,11 @@ const RawCalendarHeatmap = createComponent({
     onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
     onTcCategoriesChange: "tc-categories-change" as EventName<CustomEvent<CalendarCategoriesChange>>,
+    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<CalendarSelectedChange>>,
   },
 });
 type RawProps = React.ComponentProps<typeof RawCalendarHeatmap>;
-type Owned = "heading" | "view" | "categories" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcCategoriesChange" | "children";
+type Owned = "heading" | "view" | "categories" | "selected" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcCategoriesChange" | "onTcSelectedChange" | "children";
 export type CalendarHeatmapProps = Omit<RawProps, Owned> & {
   /** The heading, and the chart's name */
   title?: string;
@@ -41,9 +42,18 @@ export type CalendarHeatmapProps = Omit<RawProps, Owned> & {
   defaultCategories?: string[];
   /** A category was toggled in the legend */
   onCategoriesChange?: (categories: string[]) => void;
+  /** The selected day, "YYYY-MM-DD" – controlled when given (null for none) */
+  selected?: string | null;
+  /** The day selected on mount when `selected` isn't controlled */
+  defaultSelected?: string | null;
+  /** A day was selected or cleared; `value` is its total (null when it has no data) */
+  onSelectedChange?: (selected: string | null, value?: number | null) => void;
 };
 
-export function CalendarHeatmap({ title, view, defaultView = "chart", onViewChange, onMarkHover, onMarkClick, categories, defaultCategories, onCategoriesChange, ...props }: CalendarHeatmapProps) {
+export function CalendarHeatmap({ title, view, defaultView = "chart", onViewChange, onMarkHover, onMarkClick, categories, defaultCategories, onCategoriesChange, selected, defaultSelected = null, onSelectedChange, ...props }: CalendarHeatmapProps) {
+  const value = React.useRef<number | null | undefined>(undefined);
+  const report = React.useCallback((next: string | null) => onSelectedChange?.(next, value.current), [onSelectedChange]);
+  const s = useControlled<string | null>(selected, defaultSelected, onSelectedChange ? report : undefined);
   const v = useControlled<ChartView>(view, defaultView, onViewChange);
   const c = useControlled<string[] | undefined>(categories, defaultCategories, onCategoriesChange as ((next: string[] | undefined) => void) | undefined);
   return h(RawCalendarHeatmap, {
@@ -51,6 +61,11 @@ export function CalendarHeatmap({ title, view, defaultView = "chart", onViewChan
     heading: title ?? "",
     view: v.value,
     categories: c.value,
+    selected: s.value,
+    onTcSelectedChange: (e: CustomEvent<CalendarSelectedChange>) => {
+      value.current = e.detail.value;
+      s.handler(e.detail.selected, e);
+    },
     onTcCategoriesChange: (e: CustomEvent<CalendarCategoriesChange>) => c.handler(e.detail.categories, e),
     onTcViewChange: (e: CustomEvent<ChartViewChange>) => v.handler(e.detail.view, e),
     onTcMarkHover: onMarkHover ? (e: CustomEvent<ChartMarkHover>) => onMarkHover(e.detail.event) : undefined,

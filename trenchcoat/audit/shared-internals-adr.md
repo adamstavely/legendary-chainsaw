@@ -56,6 +56,9 @@ An existing one can shrink but not grow; a shrink is locked in with `--update`.
 |---|---|---|
 | `summary-shell.ts` | Summary lifecycle: idle and error blocks, skeleton, streaming caret, Copy, Regenerate | `ai-summary`, `file-summary` |
 | `decision-bar.ts` | ⌘ / Ctrl + Enter to confirm and Escape to cancel (`decisionKey`), the ⌘↵ / Ctrl ↵ hint, the platform's modifier, the optional reason field | `approval-card`, `decision-card` |
+| `chart/reference.ts` | Dashed reference lines with labels across a plot | `bar-chart`, every XY chart |
+| `agent-status.ts` | An agent's status mark and word (running, waiting, idle, done, failed) | `chat-history` (and `session-tabs` next) |
+| `rolling-number.ts` | A headline number that rolls to a new value | `segmented-bar` |
 
 New modules are added to this table as they land.
 

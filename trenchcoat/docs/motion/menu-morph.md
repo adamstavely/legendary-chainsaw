@@ -44,7 +44,7 @@ for reduced motion, the menu opens and closes without the morph.
 ### When not to use
 
 - Searching or picking from many items – use [Command Menu](../components/command-menu.md).
-- Choosing filters that stay applied – use [Filter Menu](../components/filter-menu.md).
+- Choosing filters that stay applied – use [Facet Sidebar](../components/facet-sidebar.md).
 - Content that opens in place below a heading – use [Collapse](collapse.md).
 - A card that grows into its full detail view – use [Shared Element](shared-element.md).
 
@@ -456,4 +456,4 @@ you give it an `aria-label`, is labelled by the button. Items are `role="menuite
 - [Shared Element](shared-element.md) – A piece of content grows into its detail view, with focus moving along and Escape to close, so people keep their place
 - [Collapse](collapse.md) – Content that glides open and shut to its real height, with nothing to measure, and can't be reached while shut
 - [Command Menu](../components/command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
-- [Filter Menu](../components/filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](../components/facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets

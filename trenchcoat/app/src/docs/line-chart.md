@@ -1,18 +1,30 @@
 ---
 pattern: none
 status: new
-related: area-chart, bar-chart, kpi-chart, sparkline
+related: bar-chart, kpi-chart, sparkline, small-multiples
 ---
 
 ## Overview
 
-Values over time – or along any x – as lines. The emphasised series takes the accent and the rest stay quiet
+Values over time – or along any x – as lines or filled areas. The emphasised series takes the accent and the rest stay quiet
 (`highlight` picks which); `color-mode="categorical"` gives each its own ink instead. With several series their names
 sit at the lines' ends, nudged apart so they never overlap. Dates, numbers and categories on x are recognised; long
 series are thinned to about two points per pixel without losing their peaks.
 
 The pointer reads the nearest x across every series; dashed `referenceLines` mark a target or a limit. Lines draw
 themselves in when the chart scrolls into view and glide when the data changes. Ported from ztd-charts (MIT).
+
+`fill` says what's filled: `"none"` (the default) draws lines, `"under"` lays a soft glow under the emphasised line,
+and `"area"` fills every series. Several filled series stack by default, each in the next chart ink
+(`color-mode="highlight"` paints one and leaves the rest quiet); `stack` chooses how series pile up – `"none"`
+overlaps them, `"stacked"` piles them up, `"percent"` stacks them to 100% (the tooltip gives each layer's share) – and
+any stack fills them. Areas rise from the floor when the chart comes on screen.
+
+`stack="stream"` makes a streamgraph: the series flow round a moving centre line rather than a floor, with no y axis.
+The series with the largest total takes the accent and the rest are shades of the quiet ink. `offset="wiggle"` (the
+default) keeps the layers from swaying; `"silhouette"` centres them on a straight line. The layers are reordered
+inside-out so early peaks sit in the middle; `reorder="false"` keeps the data's order. Long stacked series are
+averaged into buckets about two pixels apart, so every layer keeps the same x.
 
 `lower` and `upper` shade a band round each line – a forecast's range or a measurement's uncertainty – in the
 line's own ink, faint, drawn under it; the axis grows to hold it, the band glides with its line, and each value with
@@ -36,22 +48,25 @@ keyboard keeps its own place. It works on every chart.
 
 - A trend over time, with one series to watch against others.
 - Comparing a measure against a target or a limit.
+- How a total and its make-up change over time: `fill="area"`, stacked or to 100%.
+- The rhythm of five or more series flowing over time, where exact values matter less: `stack="stream"`.
 
 ## When not to use
 
 - Few categories with no order – use [Bar Chart](#/bar-chart).
-- How a total splits over time – use [Area Chart](#/area-chart).
+- The same measure for many groups side by side – use [Small Multiples](#/small-multiples).
 - A trend inside a sentence or a table cell – use [Sparkline](#/sparkline).
 
 ## Anatomy
 
 1. **Header** `.tc-head` – the icon, heading, description and the Table button
 2. **Line** `.tc-xy__line` – one per series; the emphasised one thicker, in the accent
-3. **Dot** `.tc-xy__dot` – the points, when there are few
-4. **Band** `.tc-xy__band` – the range round a line, from `lower` to `upper`
-5. **Reference line** `.tc-xy__ref` – a dashed target or limit with its label
-6. **Cursor** `.tc-xy__cursor` – the line at the pointed-at x, with a point on every series
-7. **Tooltip** `.tc-chart__tip` – the x and every series' value there
+3. **Area** `.tc-xy__area` – a filled series (`fill="area"` or a stack), with its edge `.tc-xy__edge`
+4. **Dot** `.tc-xy__dot` – the points, when there are few
+5. **Band** `.tc-xy__band` – the range round a line, from `lower` to `upper`
+6. **Reference line** `.tc-xy__ref` – a dashed target or limit with its label
+7. **Cursor** `.tc-xy__cursor` – the line at the pointed-at x, with a point on every series
+8. **Tooltip** `.tc-chart__tip` – the x and every series' value there
 
 ## Looks
 
@@ -84,6 +99,7 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
 - Pass dates as ISO strings ("2026-03") or epoch ms; they're placed in time, not evenly.
 - Name series in a word or two; they're written at the lines' ends.
 - Label reference lines with what they mean ("Target 45 min"), not just the number.
+- Stack only series that add up to something meaningful.
 
 ## Do
 
@@ -93,12 +109,15 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
 ## Don't
 
 - Draw more than five or six lines in categorical mode.
+- Use a streamgraph when people need to read exact values.
 - Use it for categories with no order between them.
 
 ## Example
 
 ```html
 <tc-line-chart heading="Median queue time" unit=" min"></tc-line-chart>
+<!-- Stacked areas: every series filled -->
+<tc-line-chart id="tiers" heading="Storage by tier" unit=" TB" fill="area"></tc-line-chart>
 
 <script type="module">
   import "@adamstavely/trenchcoat/line-chart";
@@ -107,6 +126,13 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
     { x: "2026-01", y: 42 },
     { x: "2026-02", y: 48 },
     { x: "2026-03", y: 61 },
+  ];
+  const tiers = document.querySelector("#tiers");
+  tiers.x = "month";
+  tiers.y = ["hot", "warm", "archive"];
+  tiers.data = [
+    { month: "2026-01", hot: 100, warm: 300, archive: 600 },
+    { month: "2026-02", hot: 120, warm: 330, archive: 650 },
   ];
 </script>
 ```
@@ -122,6 +148,11 @@ const data = [
 ];
 
 export function QueueTime() {
-  return <LineChart title="Median queue time" unit=" min" data={data} referenceLines={[{ y: 45, label: "Target 45 min" }]} />;
+  return (
+    <>
+      <LineChart title="Median queue time" unit=" min" data={data} referenceLines={[{ y: 45, label: "Target 45 min" }]} />
+      <LineChart title="Queue time, as an area" unit=" min" data={data} fill="area" />
+    </>
+  );
 }
 ```

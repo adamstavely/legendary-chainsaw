@@ -280,6 +280,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -298,7 +299,8 @@
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
      "itself",
-     "breakdown-chart"
+     "breakdown-chart",
+     "internal/breakdown/ranked"
     ]
    },
    {
@@ -316,6 +318,8 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "breakdown-chart",
+     "internal/breakdown/ranked",
+     "sparkline",
      "internal/kit"
     ]
    },
@@ -350,6 +354,7 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "breakdown-chart",
+     "internal/breakdown/ranked",
      "internal/base",
      "tokens.css"
     ]
@@ -420,6 +425,8 @@
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
      "itself",
+     "internal/breakdown/ranked",
+     "sparkline",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
@@ -450,13 +457,15 @@
    "reducedMotion": [
     "CSS",
     "CSS (breakdown-chart)",
+    "CSS (internal/breakdown/ranked)",
+    "CSS (sparkline)",
     "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 58487,
-  "gzip": 15534
+  "min": 82677,
+  "gzip": 22172
  }
 }

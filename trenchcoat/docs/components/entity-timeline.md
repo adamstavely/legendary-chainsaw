@@ -44,7 +44,7 @@ note and attachments in place.
 - Facts about something, not events – use [Fact Sheet](fact-sheet.md).
 - Trips with routes and documents – use [Travel Itinerary](travel-itinerary.md).
 - Versions of one document or setting – use [Version History](version-history.md).
-- Places rather than events – use [Place List](place-list.md).
+- Places rather than events – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -500,7 +500,7 @@ confirmed in a polite status message, “2 events, Payment”.
 
 - [Fact Sheet](fact-sheet.md) – What's known and how far to trust it – facts in sections, each value tagged with its source and an Admiralty grade, tinted and marked by confidence, with conflicting readings side by side and unknowns said plainly
 - [Travel Itinerary](travel-itinerary.md) – Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
-- [Place List](place-list.md) – The places on record – type with an icon, Confirmed / Unverified / Vacated in words, address, coordinates and when each applies, with a place picked for a map
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Version History](version-history.md) – The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour
 
 ## Changelog

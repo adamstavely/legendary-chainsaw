@@ -79,13 +79,13 @@
         "messages": {
           "type": "string"
         },
-        "stack": {
-          "type": "string"
-        },
         "message": {
           "type": "string"
         },
         "noMatches": {
+          "type": "string"
+        },
+        "stack": {
           "type": "string"
         },
         "times": {

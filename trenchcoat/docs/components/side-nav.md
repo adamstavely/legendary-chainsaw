@@ -45,7 +45,7 @@ icon-only rail.
 - The tools at the right end of an app header – use [Header Nav](../blocks/header-nav.md).
 - Where the current page sits in a hierarchy – use [Breadcrumbs](breadcrumbs.md).
 - A row of views for one panel – use [Icon Rail](icon-rail.md).
-- A list of conversations or sessions – use [Session List](session-list.md).
+- A list of conversations or sessions – use [Chat History](chat-history.md).
 
 ## Anatomy
 
@@ -545,7 +545,7 @@ collapse button says whether the bar is open (`aria-expanded`), and folding anno
 - [Header Nav](../blocks/header-nav.md) – The right end of an app header – notifications bell, app picker and the person's avatar, which opens their account card; one popover at a time, the three as one set of round buttons, and it fits a 320 px header (uses `@adamstavely/trenchcoat/react`: `notifications`, `app-picker`, `profile-menu`)
 - [Breadcrumbs](breadcrumbs.md) – Where you are in a hierarchy as a trail of links: the current page last, the middle folding into "…" when it doesn't fit or passes `max`, a cancelable `tc-navigate` for routing, and Copy path
 - [Icon Rail](icon-rail.md) – A row of icon buttons for a panel – one chosen, a tooltip on each, one tab stop, and an optional More menu.
-- [Session List](session-list.md) – sessions in a sidebar, pinned first and grouped by project or status, with status, unread dot, branch, time, Pin and Archive.
+- [Chat History](chat-history.md) – Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 
 ## Changelog
 

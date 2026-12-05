@@ -166,6 +166,14 @@
      "readonly": false
     },
     {
+     "name": "layout",
+     "attribute": "layout",
+     "type": "HeatmapLayout",
+     "default": "\"grid\"",
+     "description": "\"grid\", or \"clock\": a clock per row, its 24 columns the hours on an AM and a PM ring",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -272,7 +280,6 @@
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
     "--tc-font-weight-strong",
-    "--tc-heat-min",
     "--tc-line-height-none",
     "--tc-line-height-normal",
     "--tc-line-height-tight",
@@ -436,6 +443,10 @@
     {
      "name": "canvasThreshold",
      "attribute": "canvas-threshold"
+    },
+    {
+     "name": "layout",
+     "attribute": "layout"
     }
    ],
    "events": [
@@ -555,7 +566,40 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/heatmap-layouts"
+    ]
+   },
+   {
+    "id": "aspect-ratio",
+    "name": "aspect-ratio",
+    "bcd": "css.properties.aspect-ratio",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "89",
+     "safari": "15",
+     "safari_ios": "15"
+    },
+    "progressive": false,
+    "via": [
+     "internal/heatmap-layouts"
+    ]
+   },
+   {
+    "id": "inset",
+    "name": "inset",
+    "bcd": "css.properties.inset",
+    "versions": {
+     "chrome": "87",
+     "edge": "87",
+     "firefox": "66",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "internal/heatmap-layouts"
     ]
    },
    {
@@ -660,6 +704,7 @@
      "itself",
      "internal/card-head",
      "internal/kit",
+     "internal/heatmap-layouts",
      "tokens.css"
     ]
    }
@@ -687,7 +732,7 @@
   "windowed": false
  },
  "size": {
-  "min": 41253,
-  "gzip": 12459
+  "min": 47049,
+  "gzip": 14024
  }
 }

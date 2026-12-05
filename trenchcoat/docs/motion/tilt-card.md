@@ -40,7 +40,7 @@ it, keyboard focus inside it gives a slight lift instead, and with reduced motio
 
 ### When not to use
 
-- Cards in a dense grid or list people scan and click through – the movement distracts; use [Project Card](../components/project-card.md) on
+- Cards in a dense grid or list people scan and click through – the movement distracts; use [Work Item](../components/work-item.md) on
   its own.
 - Cards holding forms or controls people type into – a surface that moves under the pointer is harder to use.
 - Swapping one piece of content for another – use [Blur Crossfade](blur-crossfade.md).
@@ -340,6 +340,6 @@ order you wrote it.
 
 ## Related
 
-- [Project Card](../components/project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
+- [Work Item](../components/work-item.md) – One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 - [Gradient Floor](gradient-floor.md) – A blurred colour gradient that glows up from the bottom edge – two layers that drift and morph, then settle
 - [Blur Crossfade](blur-crossfade.md) – Swaps content with a soft blur while the box glides smoothly to the size of what comes next

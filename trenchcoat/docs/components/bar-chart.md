@@ -9,7 +9,7 @@
 Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 
 - **Element:** `<tc-bar-chart>`
-- **Size:** 21.1 KB gzip · 58.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.9 KB gzip · 61.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -45,6 +45,15 @@ it).
 (`live-label`). Raise its value as the numbers come in and it grows into its new height. Use it on metering and
 billing pages; leave it off for a finished period.
 
+`mark="lollipop"` draws each value as a thin stem with a dot at its end instead of a bar – lighter than bars when
+there are many items, a ranking of 7 to 20, say. Lollipops always stand side by side (`layout` is treated as
+"grouped"); with `orientation="horizontal"` and `sort` they make a ranked list with the names on the left.
+
+`reference-lines` draws dashed lines across the plot at a value, each with an optional label – a goal, a limit
+(`.referenceLines=${[{ y: 400, label: "Goal 400" }]}`); the value axis grows to hold a line above the data. To
+emphasise the bars at or over a goal, give `highlight` a predicate: `.highlight=${(r) => r.y >= 400}`. For a week of
+daily values against a goal, pass the seven days as the data; to page between weeks, swap the data.
+
 `sync` gives several charts one pointer: charts with the same name show the same category at once, each with its own
 tooltip, so a bar chart of requests and a line chart of spend can be read together.
 
@@ -52,12 +61,15 @@ tooltip, so a bar chart of requests and a line chart of spend can be read togeth
 
 - Comparing a value across a handful to a few dozen categories.
 - Showing what a total is made of (`stacked`) or how the mix differs (`percent`).
+- A ranking of many items, kept light: `mark="lollipop"`.
+- Daily values against a goal: `reference-lines` with a `highlight` predicate for the days that met it.
 
 ### When not to use
 
 - Change over time with many points – use [Line Chart](line-chart.md).
 - A stacked bar people slice by measure and segment – use [Breakdown Chart](breakdown-chart.md).
 - One headline metric with its trend – use [KPI Chart](kpi-chart.md).
+- Steps of a process with the share left at each – use [Funnel Chart](funnel-chart.md).
 
 ## Anatomy
 
@@ -65,9 +77,12 @@ tooltip, so a bar chart of requests and a line chart of spend can be read togeth
 
 1. **Header** `.tc-head` – the icon, heading and description, the legend and the Table button
 2. **Bar** `.ui-brc__bar` – one per category and series; the emphasised one in the accent
-3. **Value** `.tc-chart__value` – the value at the bar's end
-4. **Axis** `.tc-chart__grid` – the grid lines and their values; the category names under the bars
-5. **Tooltip** `.tc-chart__tip` – the category and every series' value there
+3. **Stem** `.ui-brc__stem` – a lollipop's line from the baseline (`mark="lollipop"`)
+4. **Dot** `.ui-brc__dot` – a lollipop's end, ringed in the card's colour
+5. **Reference line** `.ui-brc__ref` – a dashed goal or limit with its label
+6. **Value** `.tc-chart__value` – the value at the bar's end
+7. **Axis** `.tc-chart__grid` – the grid lines and their values; the category names under the bars
+8. **Tooltip** `.tc-chart__tip` – the category and every series' value there
 
 ## Looks
 
@@ -75,7 +90,7 @@ Standard puts the header on the gray tray above a white card; Clean is one white
 row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
 component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, `--tc-plot-ink-1` … `-6` for
 categories, `--tc-plot-grid` for grid lines. Values are written in the text inks, beside marks rather than on them, so
-they stay legible whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
+they stay legible whatever the inks are. `--tc-brc-stem` sets a lollipop stem's width (2.2px). `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -83,15 +98,19 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
 
 ```html
 <tc-bar-chart heading="Samples processed" description="This week, by lab"></tc-bar-chart>
+<!-- Lollipops against a target -->
+<tc-bar-chart id="pops" heading="Samples processed" mark="lollipop" orientation="horizontal" sort></tc-bar-chart>
 
 <script type="module">
   import "@adamstavely/trenchcoat/bar-chart";
   import "@adamstavely/trenchcoat/tokens.css";
-  document.querySelector("tc-bar-chart").data = [
+  const data = [
     { x: "Genomics", y: 182 },
     { x: "Imaging", y: 96 },
     { x: "Proteomics", y: 124 },
   ];
+  for (const el of document.querySelectorAll("tc-bar-chart")) el.data = data;
+  document.querySelector("#pops").referenceLines = [{ y: 120, label: "Target 120" }];
 </script>
 ```
 
@@ -108,7 +127,12 @@ const data = [
 ];
 
 export function Samples() {
-  return <BarChart title="Samples processed" description="This week, by lab" data={data} onMarkClick={(e) => console.log(e.label)} />;
+  return (
+    <>
+      <BarChart title="Samples processed" description="This week, by lab" data={data} onMarkClick={(e) => console.log(e.label)} />
+      <BarChart title="Samples against target" data={data} referenceLines={[{ y: 120, label: "Target 120" }]} highlight={(r) => Number(r.y) >= 120} />
+    </>
+  );
 }
 ```
 
@@ -186,7 +210,9 @@ export class BarChartExample {
 | `x` | – | `Accessor<T, string> \| undefined` | `undefined` | The category field (also for lying-down bars); by default "x" |
 | `y` | – | `Accessor<T, number> \| string[] \| undefined` | `undefined` | The value field; a list of fields draws each as a series (a wide table); by default "y" |
 | `series` | – | `Accessor<T, string> \| undefined` | `undefined` | The series field, for a long table with one row per category and series |
-| `layout` | `layout` | `BarLayout` | `"grouped"` | Several series side by side ("grouped"), on top of each other ("stacked") or stacked to 100% ("percent") |
+| `mark` | `mark` | `BarMark` | `"bar"` | Each value as a rounded bar ("bar") or a stem with a dot at its end ("lollipop" – lighter with many items; grouped only) |
+| `referenceLines` | – | `BarReferenceLine[]` | `[]` | Dashed lines at a value, with an optional label: a goal, a limit – [{ y: 400, label: "Goal 400" }] |
+| `layout` | `layout` | `BarLayout` | `"grouped"` | Several series side by side ("grouped"), on top of each other ("stacked") or stacked to 100% ("percent"); lollipops are always grouped |
 | `orientation` | `orientation` | `BarOrientation` | `"vertical"` | Upright bars ("vertical") or lying down ("horizontal") |
 | `sort` | `sort` | `boolean` | `false` | Orders one series' bars from the largest |
 | `yDomain` | – | `[number, number] \| undefined` | `undefined` | A fixed value range, [low, high], to compare several charts on one scale; keep 0 inside it. Not for "percent" |
@@ -228,6 +254,14 @@ export class BarChartExample {
 | `replay()` | `void` | Plays the entrance again |
 | `linkActive(key: string \| null)` | `void` | Shows the mark with this event key (or none) as active, as an echo of another chart – drawn, but with no tooltip, announcement or event – for charts that move together (tc-small-multiples). A mark the chart's own pointer or keyboard is on wins |
 
+#### Component tokens
+
+*Custom properties on the element – set them on the element or an ancestor to adjust it.*
+
+| Custom property | Value | Look |
+| --- | --- | --- |
+| `--tc-brc-stem` | `2.2` | both |
+
 #### Design tokens it reads (4)
 
 `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-plot-bg`, `--tc-plot-line-rest`
@@ -253,6 +287,7 @@ export class BarChartExample {
 | `x` | `el.x = …;` | `<… x={…} />` | `<tc-bar-chart :x="…">` | `<tc-bar-chart [x]="…">` | `<tc-bar-chart {x}>` |
 | `y` | `el.y = …;` | `<… y={…} />` | `<tc-bar-chart :y="…">` | `<tc-bar-chart [y]="…">` | `<tc-bar-chart {y}>` |
 | `series` | `el.series = …;` | `<… series={…} />` | `<tc-bar-chart :series="…">` | `<tc-bar-chart [series]="…">` | `<tc-bar-chart {series}>` |
+| `referenceLines` | `el.referenceLines = …;` | `<… referenceLines={…} />` | `<tc-bar-chart :referenceLines="…">` | `<tc-bar-chart [referenceLines]="…">` | `<tc-bar-chart {referenceLines}>` |
 | `yDomain` | `el.yDomain = …;` | `<… yDomain={…} />` | `<tc-bar-chart :yDomain="…">` | `<tc-bar-chart [yDomain]="…">` | `<tc-bar-chart {yDomain}>` |
 | `compare` | `el.compare = …;` | `<… compare={…} />` | `<tc-bar-chart :compare="…">` | `<tc-bar-chart [compare]="…">` | `<tc-bar-chart {compare}>` |
 | `data` | `el.data = …;` | `<… data={…} />` | `<tc-bar-chart :data="…">` | `<tc-bar-chart [data]="…">` | `<tc-bar-chart {data}>` |
@@ -260,7 +295,7 @@ export class BarChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-bar-chart :format="…">` | `<tc-bar-chart [format]="…">` | `<tc-bar-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-bar-chart :labels="…">` | `<tc-bar-chart [labels]="…">` | `<tc-bar-chart {labels}>` |
 
-*Also attributes: `layout`, `orientation`, `sort`, `compare-label`, `live`, `live-label`, `heading`, `description` and 11 more – see the API table.*
+*Also attributes: `mark`, `layout`, `orientation`, `sort`, `compare-label`, `live`, `live-label`, `heading` and 12 more – see the API table.*
 
 ### Events
 
@@ -464,13 +499,13 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 12.8 KB | 5.7 KB |
+| **This component alone** | 14.5 KB | 6.3 KB |
 | Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 19.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
@@ -486,6 +521,7 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/brush` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/chart/stack` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 0.9 KB | – |
+| `internal/chart/reference` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -494,8 +530,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **58.9 KB** | **21.2 KB** |
-| With Lit – the first component on a page | 78.3 KB | 27.4 KB |
+| **Added to a page that already has Lit** | **61.4 KB** | **22.0 KB** |
+| With Lit – the first component on a page | 80.8 KB | 28.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -503,11 +539,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 41 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of data replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | data: first render, 41 nodes; update 0.5 ms |
-| 1,000 items | 1.9 ms | data: first render, 41 nodes; update 0.7 ms |
+| First render | **0.7 ms** | the gallery demo's data, 41 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of data replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | data: first render, 41 nodes; update 0.2 ms |
+| 1,000 items | 1.0 ms | data: first render, 41 nodes; update 0.2 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 
@@ -531,6 +567,7 @@ What it renders doesn't grow with data (tested to 1,000 items).
 - Keep category names short; long ones read better with `orientation="horizontal"`.
 - Give `unit` (" ms", "%") rather than baking it into the values.
 - Sort with `sort` when the order of categories carries no meaning.
+- Label reference lines with what they mean ("Goal 400"), not just the number.
 
 ## Do and don't
 
@@ -547,7 +584,7 @@ What it renders doesn't grow with data (tested to 1,000 items).
 ## Related
 
 - [Line Chart](line-chart.md) – Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
-- [Area Chart](area-chart.md) – Totals and their make-up over time as filled areas – stacked, stacked to 100% or overlapping – with names at their ends, the nearest month read across every series, and a table view
+- [Funnel Chart](funnel-chart.md) – How many are left at each step of a process as centred bars narrowing down the page, joined by curved necks, each step's rate against the one before or the first, the biggest drop emphasised, and a table view
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 

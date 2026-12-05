@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: place-list, world-map, travel-itinerary, contact-channels
+related: record-list, world-map, travel-itinerary
 ---
 
 ## Overview
@@ -25,7 +25,7 @@ words, with no links and no map.
 
 ## When not to use
 
-- A list of addresses with their status and dates – use `place-list`, and pair it with this for the picked place.
+- A list of addresses with their status and dates – use `record-list`, and pair it with this for the picked place.
 - Many points at once on one drawing – use `world-map`.
 - Journeys between places – use `travel-itinerary`.
 

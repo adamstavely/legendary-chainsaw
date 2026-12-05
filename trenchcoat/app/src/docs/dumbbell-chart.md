@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: slope-chart, lollipop-chart, bar-chart, kpi-chart
+related: slope-chart, bar-chart, kpi-chart
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ into view and glide when the data changes. Ported from ztd-charts (MIT).
 ## When not to use
 
 - Changes where crossings and rank matter more than gaps – use [Slope Chart](#/slope-chart).
-- One value per item – use [Lollipop Chart](#/lollipop-chart) or [Bar Chart](#/bar-chart).
+- One value per item – use [Bar Chart](#/bar-chart).
 - One headline metric against its target – use [KPI Chart](#/kpi-chart).
 
 ## Anatomy

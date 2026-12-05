@@ -39,7 +39,7 @@ link it has no content, and the whole row opens something else, such as a detail
 
 - A full-width page section – use the page's own headings.
 - Motion alone, with your own button – use [Collapse](../motion/collapse.md).
-- A long list of filters – use [Filter Menu](filter-menu.md).
+- A long list of filters – use [Facet Sidebar](facet-sidebar.md).
 
 ## Anatomy
 

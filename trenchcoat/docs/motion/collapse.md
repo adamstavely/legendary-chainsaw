@@ -287,7 +287,7 @@ Give it one child. Padding belongs on that child's content, so the shut height i
 
 - [List Motion](list-motion.md) – Rows that glide when reordered, added or removed, in any framework, instead of jumping
 - [Blur Crossfade](blur-crossfade.md) – Swaps content with a soft blur while the box glides smoothly to the size of what comes next
-- [Setup Guide](../components/setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](../components/progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Comments Panel](../components/comments-panel.md) – Comment feed with filters, runnable /edit commands, resolve and a composer
 
 ## Changelog

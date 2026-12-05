@@ -45,6 +45,14 @@
     "query": {
       "type": "string",
       "description": "The search box's text. Changed by the user, firing tc-query-change"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name for native form submission: hidden inputs named `name[facetId]` (see above); unset, nothing is submitted"
+    },
+    "hints": {
+      "type": "boolean",
+      "description": "Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row)"
     }
   },
   "additionalProperties": false,
@@ -84,6 +92,10 @@
         "step": {
           "type": "number",
           "description": "The range's step (1)"
+        },
+        "chipPrefix": {
+          "type": "string",
+          "description": "Put in front of the facet's chips, e.g. \"Score: \" → \"Score: 80–90\"; a range or date chip uses it in place of \"Label: \""
         },
         "unit": {
           "type": "string",

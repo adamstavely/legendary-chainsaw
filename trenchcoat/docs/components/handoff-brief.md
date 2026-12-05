@@ -52,7 +52,7 @@ Priya to accept” – with Cancel handoff.
 - An agent handing a running task to a person and taking it back – use [Handoff](handoff.md).
 - Two reviewers disagreeing about the same item – use [Review Conflict](review-conflict.md).
 - Approving a single action – use [Approval Card](approval-card.md).
-- A checklist of set-up steps – use [Setup Guide](setup-guide.md).
+- A checklist of set-up steps – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -608,7 +608,7 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 - [Handoff](handoff.md) – The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 - [Review Conflict](review-conflict.md) – Two reviewers disagree – both verdicts with who gave them, resolved by a third person with a reason, or kept blind
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 ## Changelog
 

@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: citation-badge, citation-sections, publication-impact, document-list
+related: citation-badge, citation-sections, publication-impact, record-list
 ---
 
 ## Overview
@@ -26,7 +26,7 @@ translators. The formatters are exported too, for a page or a server: `formatRef
 
 - Where one work is cited, by section – use [Citation Sections](#/citation-sections).
 - A badge for one source in running text – use [Citation Badge](#/citation-badge).
-- Files people open, not cite – use [Document List](#/document-list).
+- Files people open, not cite – use [Record List](#/record-list).
 
 ## Anatomy
 

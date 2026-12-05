@@ -42,7 +42,7 @@ to “Step 2 of 4 · Team”.
 
 ### When not to use
 
-- A checklist of tasks people do in any order, across the product – use [Progress Tracker](progress-tracker.md) or [Setup Guide](setup-guide.md).
+- A checklist of tasks people do in any order, across the product – use [Progress Tracker](progress-tracker.md).
 - Switching between views, not moving through steps – use [Segmented Control](segmented-control.md).
 - A single verification code – use [OTP Input](otp-input.md).
 
@@ -764,7 +764,6 @@ group named by `label`.
 ## Related
 
 - [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
 - [Segmented Control](segmented-control.md) – Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 - [OTP Input](otp-input.md) – The verification code field done right – a gliding focus ring, paste and SMS autofill, a calm shake on errors and a morph into Verified
 

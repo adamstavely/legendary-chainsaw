@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type * as UI from "../../../src/elements/react";
 import type { BreakdownRecord, Dimension, Measure } from "../../../src/elements/react";
+import { caption } from "../demo-kit";
 
 const STATUSES = ["backlog", "todo", "progress", "review", "done", "canceled"] as const;
 const STATUS_LABELS: Record<(typeof STATUSES)[number], string> = {
@@ -46,9 +47,48 @@ function makeRecords(): BreakdownRecord[] {
   return records;
 }
 
+/* AI spend: a fortnight of cost per day, model and spender – the daily view is the stacked bars sliced by date, the
+   ranked view the spenders biggest first, against the fortnight before */
+const DAYS = Array.from({ length: 14 }, (_, i) => `Nov ${i + 10}`);
+const MODELS = ["large-1", "fast-2", "embed-3"];
+const SPENDERS: [string, string][] = [
+  ["Audit", "Team"],
+  ["Search", "Agent"],
+  ["Maya Chen", "Member"],
+  ["Support bot", "Agent"],
+  ["Growth", "Team"],
+  ["Jonas Berg", "Member"],
+  ["Priya Nair", "Member"],
+  ["ci-key", "API key"],
+  ["Leo Park", "Member"],
+  ["Aiko Sato", "Member"],
+];
+function makeSpend(seed: number, scale: number): BreakdownRecord[] {
+  const rand = rng(seed);
+  const out: BreakdownRecord[] = [];
+  SPENDERS.forEach(([who, kind], s) =>
+    DAYS.forEach((date) => {
+      const model = MODELS[Math.floor(rand() * MODELS.length)];
+      out.push({ date, who, kind, model, cost: Math.round(((120 - s * 11) * (0.6 + rand() * 0.8) * scale) / (model === "embed-3" ? 4 : 1)) });
+    }),
+  );
+  return out;
+}
+const spendDimensions: Dimension[] = [
+  { key: "who", label: "Spender", values: SPENDERS.map(([w]) => w) },
+  { key: "kind", label: "Kind", values: ["Team", "Member", "Agent", "API key"] },
+  { key: "model", label: "Model", values: MODELS },
+  { key: "date", label: "Day", values: DAYS },
+];
+const spendMeasures: Measure[] = [{ key: "cost", label: "Cost", unit: "", field: "cost", currency: "USD" }];
+
 export default function Demo({ ui }: { ui: typeof UI }) {
   const { BreakdownChart, StatusIcon } = ui;
   const records = useMemo(makeRecords, []);
+  const { SegmentedControl } = ui;
+  const [mode, setMode] = useState<"workload" | "daily" | "ranked">("workload");
+  const spend = useMemo(() => makeSpend(7, 1), []);
+  const before = useMemo(() => makeSpend(11, 0.85), []);
 
   // Every colour is at least 3:1 against the light and the dark surface (WCAG 1.4.11)
   const statusColors: Record<string, string> = {
@@ -87,16 +127,52 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   ];
 
   return (
-    <div style={{ width: "100%", maxWidth: 760 }}>
-      <BreakdownChart
-        title="Sprint 24 workload"
-        fill
-        records={records}
-        dimensions={dimensions}
-        measures={measures}
-        defaultSlice="status"
-        defaultSegment="priority"
+    <div style={{ width: "100%", maxWidth: 760, display: "grid", gap: 8, justifyItems: "center" }}>
+      <SegmentedControl
+        aria-label="Example"
+        size="sm"
+        value={mode}
+        onChange={setMode}
+        options={[
+          { value: "workload", label: "Workload" },
+          { value: "daily", label: "Spend by day" },
+          { value: "ranked", label: "Top spenders" },
+        ]}
       />
+      {mode === "workload" ? (
+        <BreakdownChart
+          key="workload"
+          title="Sprint 24 workload"
+          fill
+          records={records}
+          dimensions={dimensions}
+          measures={measures}
+          defaultSlice="status"
+          defaultSegment="priority"
+        />
+      ) : mode === "daily" ? (
+        <BreakdownChart key="daily" title="AI spend" fill records={spend} dimensions={spendDimensions} measures={spendMeasures} defaultSlice="date" defaultSegment="model" />
+      ) : (
+        <BreakdownChart
+          key="ranked"
+          title="Top spenders"
+          fill
+          view="ranked"
+          limit={6}
+          trend="date"
+          records={spend}
+          previous={before}
+          dimensions={spendDimensions}
+          measures={spendMeasures}
+          defaultSlice="who"
+          defaultSegment="kind"
+        />
+      )}
+      <div style={{ ...caption, textAlign: "center" }}>
+        {mode === "ranked"
+          ? "Arrow through the rows; Enter picks one as the filter. Legend chips hide a kind."
+          : "Point at a bar, or switch the measure, slice and segment."}
+      </div>
     </div>
   );
 }

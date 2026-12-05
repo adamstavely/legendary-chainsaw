@@ -1,7 +1,7 @@
 ---
 pattern: button
 status: new
-related: handoff, review-conflict, approval-card, setup-guide
+related: handoff, review-conflict, approval-card, progress-tracker
 ---
 
 ## Overview
@@ -31,7 +31,7 @@ Priya to accept” – with Cancel handoff.
 - An agent handing a running task to a person and taking it back – use `handoff`.
 - Two reviewers disagreeing about the same item – use `review-conflict`.
 - Approving a single action – use `approval-card`.
-- A checklist of set-up steps – use `setup-guide`.
+- A checklist of set-up steps – use `progress-tracker`.
 
 ## Anatomy
 

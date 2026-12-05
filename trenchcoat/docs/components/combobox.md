@@ -43,7 +43,7 @@ resets with the form.
 
 - Two to five options that all fit on screen – use [Segmented Control](segmented-control.md) (one choice) or checkboxes.
 - Running commands or jumping somewhere – use [Command Menu](command-menu.md).
-- Narrowing a list or a table by several facets at once – use [Filter Menu](filter-menu.md).
+- Narrowing a list or a table by several facets at once – use [Facet Sidebar](facet-sidebar.md).
 - Mentioning people or files inside text someone is writing – use [Mention Picker](mention-picker.md).
 
 ## Anatomy
@@ -580,7 +580,7 @@ What it renders doesn't grow with options (tested to 1,000 items).
 ## Related
 
 - [Command Menu](command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Mention Picker](mention-picker.md) – The / and @ picker inside a composer – grouped results, arrow keys and Enter, and the pick lands as a chip
 - [Segmented Control](segmented-control.md) – Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 

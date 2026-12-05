@@ -78,6 +78,54 @@
      "readonly": false
     },
     {
+     "name": "groups",
+     "attribute": null,
+     "type": "ProgressGroup[] | undefined",
+     "default": "undefined",
+     "description": "Collapsible sections of steps, each with its own count; when set, they're the checklist in place of `steps`",
+     "readonly": false
+    },
+    {
+     "name": "openGroups",
+     "attribute": null,
+     "type": "string[] | undefined",
+     "default": "undefined",
+     "description": "Ids of the unfolded groups; unset, the tracker keeps its own (every group, or with `sequential` the first unfinished one)",
+     "readonly": false
+    },
+    {
+     "name": "sequential",
+     "attribute": "sequential",
+     "type": "boolean",
+     "default": "false",
+     "description": "Steps unlock in order – one waits until the steps before it are done – and a finished group folds away",
+     "readonly": false
+    },
+    {
+     "name": "minimizable",
+     "attribute": "minimizable",
+     "type": "boolean",
+     "default": "false",
+     "description": "Shows a Minimize / Expand button in the header",
+     "readonly": false
+    },
+    {
+     "name": "minimized",
+     "attribute": "minimized",
+     "type": "boolean",
+     "default": "false",
+     "description": "The body is folded away under the header",
+     "readonly": false
+    },
+    {
+     "name": "closable",
+     "attribute": "closable",
+     "type": "boolean",
+     "default": "false",
+     "description": "Shows a Close button in the header (fires tc-close)",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -90,88 +138,39 @@
     {
      "name": "tc-done-change",
      "detail": "",
-     "description": "A step was ticked or cleared (by a click or auto play); detail `{ done: string[], steps }` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use)",
+     "description": "A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use)",
      "cancelable": true
+    },
+    {
+     "name": "tc-step-action",
+     "detail": "",
+     "description": "A step's action button was pressed; detail `{ id, step }`. Cancelable: preventDefault() leaves the step open",
+     "cancelable": true
+    },
+    {
+     "name": "tc-open-groups-change",
+     "detail": "",
+     "description": "A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }`. Cancelable",
+     "cancelable": true
+    },
+    {
+     "name": "tc-minimized-change",
+     "detail": "",
+     "description": "Minimize or Expand was pressed; detail `{ minimized: boolean }`. Cancelable",
+     "cancelable": true
+    },
+    {
+     "name": "tc-close",
+     "detail": "",
+     "description": "The Close button was pressed (with `closable`); detail: null",
+     "cancelable": false
     }
    ],
    "slots": [],
    "methods": [],
    "ui": "progress",
-   "cssProperties": [
-    {
-     "name": "--tc-progress-tracker-shine",
-     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    }
-   ],
-   "tokens": [
-    "--tc-accent",
-    "--tc-action-ghost-bg-hover",
-    "--tc-action-ghost-fg",
-    "--tc-border-control",
-    "--tc-card-radius",
-    "--tc-card-shadow",
-    "--tc-control-h-sm",
-    "--tc-control-radius-sm",
-    "--tc-duration-base",
-    "--tc-duration-fast",
-    "--tc-duration-instant",
-    "--tc-duration-quick",
-    "--tc-duration-reveal",
-    "--tc-duration-slow",
-    "--tc-duration-slower",
-    "--tc-duration-slowest",
-    "--tc-ease-decelerate",
-    "--tc-ease-in",
-    "--tc-ease-move",
-    "--tc-ease-standard",
-    "--tc-fill-hover",
-    "--tc-focus-outline",
-    "--tc-focus-ring-offset",
-    "--tc-focus-ring-width",
-    "--tc-font-sans",
-    "--tc-font-size-lg",
-    "--tc-font-size-lg-plus",
-    "--tc-font-size-md",
-    "--tc-font-size-sm",
-    "--tc-font-weight-medium",
-    "--tc-font-weight-regular",
-    "--tc-icon-muted",
-    "--tc-line-height-normal",
-    "--tc-line-height-relaxed",
-    "--tc-line-height-tight",
-    "--tc-meter-fill",
-    "--tc-meter-h",
-    "--tc-meter-h-hero",
-    "--tc-meter-radius",
-    "--tc-meter-track",
-    "--tc-radius-sm",
-    "--tc-radius-xl",
-    "--tc-space-0-5",
-    "--tc-space-1",
-    "--tc-space-1-5",
-    "--tc-space-2",
-    "--tc-space-2-5",
-    "--tc-space-3",
-    "--tc-space-3-5",
-    "--tc-space-4",
-    "--tc-status-danger-fg",
-    "--tc-status-danger-solid",
-    "--tc-surface-inverse",
-    "--tc-surface-on-tray",
-    "--tc-surface-raised",
-    "--tc-surface-tray",
-    "--tc-text-disabled",
-    "--tc-text-muted",
-    "--tc-text-on-accent",
-    "--tc-text-on-inverse",
-    "--tc-text-primary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
-   ]
+   "cssProperties": [],
+   "tokens": []
   }
  ],
  "functions": [],
@@ -189,8 +188,14 @@
     {
      "name": "steps",
      "type": "ProgressStep[]",
-     "optional": false,
+     "optional": true,
      "description": "The checklist. Each step's `done` flag is where it starts; when the flags change, the tracker follows them"
+    },
+    {
+     "name": "groups",
+     "type": "ProgressGroup[]",
+     "optional": true,
+     "description": "Collapsible sections of steps, each with its own count – in place of `steps`"
     },
     {
      "name": "done",
@@ -215,17 +220,66 @@
      "type": "(steps: ProgressStep[]) => void",
      "optional": true,
      "description": "Called with every step and its new `done` flag whenever a step is ticked or cleared"
+    },
+    {
+     "name": "onStepAction",
+     "type": "(id: string, step: ProgressStep) => boolean | void",
+     "optional": true,
+     "description": "Called when a step's action button is pressed; return false to leave the step open"
+    },
+    {
+     "name": "openGroups",
+     "type": "string[]",
+     "optional": true,
+     "description": "Ids of the unfolded groups. Controlled when defined – pair it with `onOpenGroupsChange`"
+    },
+    {
+     "name": "onOpenGroupsChange",
+     "type": "(openGroups: string[]) => void",
+     "optional": true,
+     "description": "Called with the unfolded group ids whenever a group folds or unfolds"
+    },
+    {
+     "name": "minimized",
+     "type": "boolean",
+     "optional": true,
+     "description": "The body is folded under the header. Controlled when defined – pair it with `onMinimizedChange`"
+    },
+    {
+     "name": "defaultMinimized",
+     "type": "boolean",
+     "optional": true,
+     "description": "Folded on mount when `minimized` isn't controlled"
+    },
+    {
+     "name": "onMinimizedChange",
+     "type": "(minimized: boolean) => void",
+     "optional": true,
+     "description": "Called when Minimize or Expand is pressed"
+    },
+    {
+     "name": "onClose",
+     "type": "() => void",
+     "optional": true,
+     "description": "Called when Close is pressed (shown with `closable`)"
     }
    ],
    "hides": [
     "heading",
     "steps",
+    "groups",
     "done",
     "defaultDone",
+    "openGroups",
+    "minimized",
     "onChange"
    ],
    "events": {
-    "tc-done-change": "onDoneChange"
+    "tc-done-change": "onDoneChange",
+    "tc-step-action": "onStepAction",
+    "tc-open-groups-change": "onOpenGroupsChange",
+    "tc-minimized-change": "onMinimizedChange",
+    "tc-close": "onClose"
    }
   }
  ],
@@ -238,7 +292,9 @@
    "data": [
     "steps",
     "done",
-    "defaultDone"
+    "defaultDone",
+    "groups",
+    "openGroups"
    ],
    "attributes": [
     {
@@ -264,18 +320,58 @@
     {
      "name": "fit",
      "attribute": "fit"
+    },
+    {
+     "name": "sequential",
+     "attribute": "sequential"
+    },
+    {
+     "name": "minimizable",
+     "attribute": "minimizable"
+    },
+    {
+     "name": "minimized",
+     "attribute": "minimized"
+    },
+    {
+     "name": "closable",
+     "attribute": "closable"
     }
    ],
    "events": [
     {
      "name": "tc-done-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-step-action",
+     "cancelable": true
+    },
+    {
+     "name": "tc-open-groups-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-minimized-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-close",
+     "cancelable": false
     }
    ],
    "controlled": [
     {
      "property": "done",
      "event": "tc-done-change"
+    },
+    {
+     "property": "openGroups",
+     "event": "tc-open-groups-change"
+    },
+    {
+     "property": "minimized",
+     "event": "tc-minimized-change"
     }
    ],
    "form": null,
@@ -322,7 +418,7 @@
     "progressive": false,
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
-     "itself",
+     "internal/progress-css",
      "tokens.css"
     ]
    },
@@ -357,7 +453,26 @@
     "progressive": false,
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
-     "itself"
+     "internal/progress-css"
+    ]
+   },
+   {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "itself",
+     "internal/controllers",
+     "internal/progress-steps"
     ]
    },
    {
@@ -374,8 +489,9 @@
     "progressive": false,
     "why": "Focus rings for keyboard users.",
     "via": [
-     "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/progress-css",
+     "internal/progress-steps"
     ]
    },
    {
@@ -391,7 +507,7 @@
     },
     "progressive": false,
     "via": [
-     "itself"
+     "internal/progress-css"
     ]
    },
    {
@@ -408,8 +524,8 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
+     "internal/progress-css",
      "tokens.css"
     ]
    },
@@ -462,6 +578,7 @@
     "via": [
      "internal/card-head",
      "internal/kit",
+     "internal/progress-steps",
      "tokens.css"
     ]
    }
@@ -476,6 +593,7 @@
   "observers": [
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
+   "MutationObserver (internal/controllers › FocusRescueController)",
    "IntersectionObserver (internal/controllers › OnScreenController)"
   ],
   "clock": [],
@@ -491,14 +609,15 @@
     "internal/controllers › OnScreenController"
    ],
    "reducedMotion": [
-    "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/progress-css › progressCss)",
+    "CSS (internal/progress-steps › progressStepsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 31939,
-  "gzip": 9335
+  "min": 45095,
+  "gzip": 12789
  }
 }

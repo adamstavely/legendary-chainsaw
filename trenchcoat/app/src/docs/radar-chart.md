@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: breakdown-chart, coverage-ring, heatmap, eval-scorecard
+related: breakdown-chart, gauge, heatmap, eval-scorecard
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ the drawing for the same numbers as a plain table.
 
 ## When not to use
 
-- A total split into parts that add up – use `breakdown-chart` or `coverage-ring`.
+- A total split into parts that add up – use `breakdown-chart` or `gauge`.
 - Many rows by many columns – use `heatmap`.
 - Scores people need to compare exactly – use `eval-scorecard` or a bar chart.
 

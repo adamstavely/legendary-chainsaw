@@ -22,7 +22,7 @@ scales to the width of its container and follows the page theme, with a light an
 - Showing tools connecting to one another – use `integration-flow`.
 - Showing one message branching into several follow-ups – use `outreach-branches`.
 - Showing a team of agents working together – use `agent-team`.
-- Showing someone's real project – use `project-card`, which renders your own data; the scene's content is fixed.
+- Showing someone's real project – use `work-item`, which renders your own data; the scene's content is fixed.
 
 ## Screen readers
 

@@ -7,6 +7,7 @@ import type { XRange } from "../internal/chart/brush";
 import type { ChartBrushChange } from "../internal/chart/xy";
 import { h, useControlled } from "./internal";
 
+export type { LineFill, LineStack, StreamOffset } from "../line-chart";
 
 const RawLineChart = createComponent({
   tagName: "tc-line-chart",

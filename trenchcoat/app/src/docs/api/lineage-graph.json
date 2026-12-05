@@ -90,169 +90,19 @@
      "detail": "",
      "description": "The Graph or Event chain tab was picked ({ view }: LineageViewChange); cancelable",
      "cancelable": true
+    },
+    {
+     "name": "tc-action",
+     "detail": "",
+     "description": "A column's \"+N more\" was pressed ({ action: \"more\", column }: LineageAction)",
+     "cancelable": false
     }
    ],
    "slots": [],
    "methods": [],
    "ui": "lng",
-   "cssProperties": [
-    {
-     "name": "--tc-lineage-graph-tray-bg",
-     "value": "var(--tc-surface-tray)",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-lineage-graph-panel-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-lineage-graph-node-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-lineage-graph-edge",
-     "value": "var(--tc-border-strong)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-lineage-graph-edge-lit",
-     "value": "var(--tc-accent-text)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-lineage-graph-tone",
-     "value": "var(--tc-border-strong)",
-     "looks": [
-      "both"
-     ],
-     "fallback": true
-    }
-   ],
-   "tokens": [
-    "--tc-accent-text",
-    "--tc-action-ghost-bg-hover",
-    "--tc-border-default",
-    "--tc-border-selected",
-    "--tc-border-strong",
-    "--tc-caption-color",
-    "--tc-caption-font-size",
-    "--tc-caption-font-weight",
-    "--tc-caption-line-height",
-    "--tc-caption-tracking",
-    "--tc-caption-transform",
-    "--tc-card-radius",
-    "--tc-card-shadow",
-    "--tc-control-font-size",
-    "--tc-control-font-weight",
-    "--tc-control-h-md",
-    "--tc-control-h-sm",
-    "--tc-control-radius-sm",
-    "--tc-divider",
-    "--tc-duration-base",
-    "--tc-duration-fast",
-    "--tc-duration-moderate",
-    "--tc-ease-move",
-    "--tc-ease-standard",
-    "--tc-fill-default",
-    "--tc-fill-selected",
-    "--tc-fill-subtle",
-    "--tc-focus-outline",
-    "--tc-focus-ring",
-    "--tc-focus-ring-offset",
-    "--tc-focus-ring-width",
-    "--tc-font-sans",
-    "--tc-font-size-lg",
-    "--tc-font-size-lg-plus",
-    "--tc-font-size-md",
-    "--tc-font-size-sm",
-    "--tc-font-size-xs",
-    "--tc-font-weight-medium",
-    "--tc-font-weight-regular",
-    "--tc-font-weight-semibold",
-    "--tc-hairline",
-    "--tc-icon-muted",
-    "--tc-line-height-normal",
-    "--tc-line-height-relaxed",
-    "--tc-line-height-snug",
-    "--tc-line-height-tight",
-    "--tc-lineage-graph-tone-bg",
-    "--tc-lineage-graph-tone-fg",
-    "--tc-pill-font-size",
-    "--tc-pill-font-weight",
-    "--tc-pill-h",
-    "--tc-pill-px",
-    "--tc-pill-radius",
-    "--tc-radius-lg",
-    "--tc-radius-md",
-    "--tc-radius-sm",
-    "--tc-radius-xs",
-    "--tc-seg-pad",
-    "--tc-seg-thumb-bg",
-    "--tc-seg-thumb-shadow",
-    "--tc-seg-track-bg",
-    "--tc-seg-track-radius",
-    "--tc-shadow-raised",
-    "--tc-shadow-raised-hover",
-    "--tc-space-0-5",
-    "--tc-space-1",
-    "--tc-space-1-5",
-    "--tc-space-2",
-    "--tc-space-2-5",
-    "--tc-space-3",
-    "--tc-space-3-5",
-    "--tc-space-4",
-    "--tc-space-8",
-    "--tc-status-info-bg",
-    "--tc-status-info-fg",
-    "--tc-status-info-solid",
-    "--tc-status-success-bg",
-    "--tc-status-success-fg",
-    "--tc-status-success-solid",
-    "--tc-status-warning-bg",
-    "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
-    "--tc-surface-raised",
-    "--tc-surface-tray",
-    "--tc-surface-well",
-    "--tc-text-disabled",
-    "--tc-text-muted",
-    "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tone-amber-bg",
-    "--tc-tone-amber-fg",
-    "--tc-tone-amber-solid",
-    "--tc-tone-pink-bg",
-    "--tc-tone-pink-fg",
-    "--tc-tone-pink-solid",
-    "--tc-tone-rose-bg",
-    "--tc-tone-rose-fg",
-    "--tc-tone-rose-solid",
-    "--tc-tone-teal-bg",
-    "--tc-tone-teal-fg",
-    "--tc-tone-teal-solid",
-    "--tc-tone-violet-bg",
-    "--tc-tone-violet-fg",
-    "--tc-tone-violet-solid",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
-   ]
+   "cssProperties": [],
+   "tokens": []
   }
  ],
  "functions": [
@@ -287,9 +137,9 @@
     },
     {
      "name": "onSelectedChange",
-     "type": "(id: string | null, node?: LineageNode) => void",
+     "type": "(id: string | null, node?: LineageNode, path?: string[]) => void",
      "optional": true,
-     "description": "Called with the node whose record opened, or null when it closed"
+     "description": "Called with the node whose record opened, or null when it closed; `path` is every id on its lineage, itself first"
     },
     {
      "name": "view",
@@ -308,6 +158,12 @@
      "type": "(view: LineageView) => void",
      "optional": true,
      "description": "Called when the Graph or Event chain tab is picked"
+    },
+    {
+     "name": "onMore",
+     "type": "(column: string) => void",
+     "optional": true,
+     "description": "A column's \"+N more\" was pressed, with the column's id"
     }
    ],
    "hides": [
@@ -317,7 +173,8 @@
    ],
    "events": {
     "tc-selected-change": null,
-    "tc-view-change": null
+    "tc-view-change": null,
+    "tc-action": "onMore"
    }
   }
  ],
@@ -364,6 +221,10 @@
     {
      "name": "tc-view-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-action",
+     "cancelable": false
     }
    ],
    "controlled": [
@@ -454,7 +315,7 @@
     "progressive": false,
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
-     "itself"
+     "internal/lineage"
     ]
    },
    {
@@ -488,8 +349,8 @@
     "progressive": false,
     "why": "Focus rings for keyboard users.",
     "via": [
-     "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/lineage"
     ]
    },
    {
@@ -522,8 +383,8 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
+     "internal/lineage",
      "tokens.css"
     ]
    },
@@ -557,7 +418,7 @@
     "progressive": true,
     "without": "Scrollbars keep the browser's default width.",
     "via": [
-     "itself"
+     "internal/lineage"
     ]
    },
    {
@@ -591,9 +452,9 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
-     "itself",
      "internal/card-head",
      "internal/kit",
+     "internal/lineage",
      "tokens.css"
     ]
    },
@@ -611,7 +472,7 @@
     "progressive": true,
     "without": "Scrolling past the end of a list carries on scrolling the page.",
     "via": [
-     "itself"
+     "internal/lineage"
     ]
    }
   ]
@@ -632,14 +493,14 @@
    "offscreen": [],
    "hidden": [],
    "reducedMotion": [
-    "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/lineage › lineageCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 51160,
-  "gzip": 13932
+  "min": 54245,
+  "gzip": 14685
  }
 }

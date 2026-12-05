@@ -115,13 +115,13 @@
         "problems": {
           "type": "string"
         },
-        "line": {
-          "type": "string"
-        },
         "warnings": {
           "type": "string"
         },
         "problem": {
+          "type": "string"
+        },
+        "line": {
           "type": "string"
         },
         "infos": {

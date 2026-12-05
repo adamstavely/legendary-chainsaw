@@ -46,7 +46,7 @@ it fires `tc-item-select` with `checked` as it should become; the card doesn't f
 ### When not to use
 
 - Searching for and running commands across the app – use [Command Menu](command-menu.md).
-- A full onboarding checklist with descriptions for each step – use [Setup Guide](setup-guide.md).
+- A full onboarding checklist with descriptions for each step – use [Progress Tracker](progress-tracker.md).
 - Showing plan usage and limits – use [Usage Meter](usage-meter.md).
 
 ## Anatomy
@@ -415,7 +415,7 @@ adds something the name doesn't.
 
 ## Related
 
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Command Menu](command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 

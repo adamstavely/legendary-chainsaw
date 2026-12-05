@@ -74,14 +74,14 @@ for (const n of [100, 1000, 5000]) {
   const optsAfter = await page.evaluate(() => document.querySelectorAll("[role=option]").length);
   log(`command-menu n=${n}`, { mount: m, optionsInDom: opts, typing: typ.ret.map((x) => x.map((y) => +y.toFixed(1))), typeTrace: typ.trace, optionsAfter: optsAfter });
 }
-// ---------- filter-menu ----------
+// ---------- facet-sidebar ----------
 for (const n of [100, 1000, 5000]) {
-  const props = `({ groups: [{ id: "g", label: "Owner", options: Array.from({ length: ${n} }, (_, j) => ({ id: "o" + j, label: "Owner " + j })) }, { id: "s", label: "Stage", options: [{ id: "a", label: "A" }, { id: "b", label: "B" }] }] })`;
-  const m = await traced(() => mountWith("filter-menu", "FilterMenu", props));
-  const cnt = await page.evaluate(() => H.qa("[role=checkbox]"));
+  const props = `({ facets: [{ id: "g", label: "Owner", type: "checkbox", options: Array.from({ length: ${n} }, (_, j) => ({ value: "o" + j, label: "Owner " + j })) }, { id: "s", label: "Stage", type: "checkbox", options: [{ value: "a", label: "A" }, { value: "b", label: "B" }] }] })`;
+  const m = await traced(() => mountWith("facet-sidebar", "FacetSidebar", props));
+  const cnt = await page.evaluate(() => H.qa("[role=checkbox], input[type=checkbox]"));
   const btns = await page.evaluate(() => [...document.querySelectorAll("#host button")].slice(0, 6).map((b) => b.textContent.trim().slice(0, 20)));
-  const clickFirst = await traced(() => page.evaluate(() => { const c = H.q("[role=checkbox]"); return c ? H.click(c) : null; }));
-  log(`filter-menu n=${n}`, { mount: m.ret, mountTrace: m.trace, checkboxesInDom: cnt, buttons: btns, toggleOption: clickFirst.ret, toggleTrace: clickFirst.trace });
+  const clickFirst = await traced(() => page.evaluate(() => { const c = H.q("[role=checkbox], input[type=checkbox]"); return c ? H.click(c) : null; }));
+  log(`facet-sidebar n=${n}`, { mount: m.ret, mountTrace: m.trace, checkboxesInDom: cnt, buttons: btns, toggleOption: clickFirst.ret, toggleTrace: clickFirst.trace });
 }
 // ---------- agent-graph ----------
 for (const [nn, nc] of [[20, 200], [80, 1000], [200, 5000]]) {

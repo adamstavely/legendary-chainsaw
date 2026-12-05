@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: agent-graph, provenance-summary, claim-answer, trace-waterfall
+related: agent-graph, provenance-summary, claim-answer, trace-waterfall, sankey-chart
 ---
 
 ## Overview
@@ -12,11 +12,18 @@ any step and its whole lineage lights up – everything it came from and everyth
 context was truncated and a source may not have reached the model in full, is dashed and named. Click a step for its
 record; switch to the event chain to read the same steps in the order they happened.
 
+The column set is data, so the same component draws a traceability spine – questions → gaps → work in flight →
+papers → cited by, one column per stage. A step can carry a short `status` pill (“Open”, “Blocked”) in a
+`statusTone`, and a column can end in a “+N more” footer (`more` on the column) that fires
+`tc-action { action: "more", column }`. Picking a step lights its whole path, and `tc-selected-change` carries it as
+`path`.
+
 ## When to use
 
 - Answering “where did this sentence in the report come from?” for a finished AI output.
 - Auditing which sources actually reached the model, and which only partly did.
 - Following a claim forward to every document that carries it, before you correct it.
+- Tracing a research topic from its open questions to the work that cited its papers, stage by stage.
 
 ## When not to use
 
@@ -31,8 +38,10 @@ record; switch to the event chain to read the same steps in the order they happe
 2. **View** `.ui-lng__tabs` – Graph or Event chain
 3. **Column** `.ui-lng__head` – a column's heading and how many steps it holds
 4. **Step** `.ui-lng__node` – one node: its column's mark, what it is and a quieter detail
-5. **Legend** `.ui-lng__legend` – a link, a weak link and the lit lineage
-6. **Record** `.ui-lng__record` – the open step: its fields and passage, what it came from and what it feeds
+5. **Status** `.ui-lng__status` – a step's optional status pill, beside its label
+6. **More** `.ui-lng__more` – a column's optional “+N more” footer, under its last step
+7. **Legend** `.ui-lng__legend` – a link, a weak link and the lit lineage
+8. **Record** `.ui-lng__record` – the open step: its fields and passage, what it came from and what it feeds
 
 ## Looks
 
@@ -63,7 +72,9 @@ controlling one tabpanel. The graph is a grid named by the heading: its first ro
 feeds – “Missed the SLA, Claims, Sourced · 0.86. From SLA report, Incident log (weak link: 4 of 11 rows fit). Feeds
 Risk memo.” – and the open step is `aria-selected`. The event chain is a listbox of the same steps, each option adding
 “at 2.1s”. The record is a section named by its step's label, with lists headed “Came from” and “Feeds”; a weak link
-in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close record”.
+in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close record”. A step's status is read after its
+column (“Gaps, Critical.”); the pill itself is hidden. The “+N more” buttons sit in a last row of the grid, one per
+column, each named with its column (“+80 more cited by”).
 
 ## Content
 
@@ -71,6 +82,9 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
 - Put the locator or the outcome in `detail` – the file and page, “6 results”, “Sourced · 0.86”.
 - Give a weak link a `note` that says how much got through (“4 of 11 rows fit the context”); without one it reads `weakLabel`, “Truncated context”.
 - Name columns in your product's words through `columns` – the defaults are Run, Turns, Queries & tools, Source chunks, Claims and Artifacts.
+- Keep `status` to a word or two – “Open”, “Critical”, “In review”; colour it with `statusTone` (amber for a warning,
+  rose for a block), never colour alone.
+- Set a column's `more` to the items it holds but doesn't show; its heading counts them, and the footer asks for them.
 
 ## Do
 
@@ -105,7 +119,37 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
     { from: "q1", to: "c1" },
     { from: "c1", to: "k1", weak: true, note: "4 of 11 rows fit the context" },
   ];
-  graph.addEventListener("tc-selected-change", (e) => console.log(e.detail.node?.label));
+  graph.addEventListener("tc-selected-change", (e) => console.log(e.detail.node?.label, e.detail.path));
+</script>
+```
+
+As a traceability spine – stage columns, status pills and “+N more”:
+
+```html
+<tc-lineage-graph id="spine" heading="Neuromorphic computing"></tc-lineage-graph>
+
+<script type="module">
+  import "@adamstavely/trenchcoat/lineage-graph";
+
+  const spine = document.querySelector("#spine");
+  spine.columns = [
+    { id: "question", label: "Questions" },
+    { id: "gap", label: "Gaps", tone: "blue" },
+    { id: "work", label: "Work in flight", tone: "violet" },
+    { id: "cited", label: "Cited by", tone: "amber", more: 80 },
+  ];
+  spine.nodes = [
+    { id: "q1", column: "question", label: "Spiking nets at 1% energy?", status: "Open" },
+    { id: "g1", column: "gap", label: "No energy benchmark", status: "High", statusTone: "amber" },
+    { id: "w1", column: "work", label: "NeuroBench-E", status: "Active", statusTone: "blue", detail: "60% · Jonah Tran" },
+    { id: "c1", column: "cited", label: "Edge inference", detail: "IEEE TNNLS · 2026" },
+  ];
+  spine.edges = [
+    { from: "q1", to: "g1" },
+    { from: "g1", to: "w1" },
+    { from: "w1", to: "c1" },
+  ];
+  spine.addEventListener("tc-action", (e) => console.log("more under", e.detail.column));
 </script>
 ```
 

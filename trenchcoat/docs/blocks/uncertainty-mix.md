@@ -9,7 +9,7 @@
 Where an answer's uncertainty comes from – the overall mix with what each kind means and a short reading of what to do, and the same mix per part in a breakdown chart (uses `@adamstavely/trenchcoat/react`: `breakdown-chart`)
 
 - **Element:** `<tc-uncertainty-mix>`
-- **Size:** 15.2 KB gzip · 57.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.7 KB gzip · 80.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -307,11 +307,11 @@ a kind announces the new reading. The chart reads as it does on its own.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| Container size queries | 105 | 110 | 16 | 16 | itself, breakdown-chart | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | breakdown-chart, internal/kit | Focus rings for keyboard users. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | sparkline, tokens.css | Tints and washes mixed from the tokens. |
+| Container size queries | 105 | 110 | 16 | 16 | itself, breakdown-chart, internal/breakdown/ranked | Components adapt to the width they're given, not the window's. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | breakdown-chart, internal/breakdown/ranked, sparkline, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | breakdown-chart | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | breakdown-chart, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | breakdown-chart, internal/breakdown/ranked, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | breakdown-chart, internal/controllers | – |
 
 ### Progressive
@@ -322,27 +322,30 @@ a kind announces the new reading. The chart reads as it does on its own.
 | --- | --- | --- | --- | --- | --- | --- |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | breakdown-chart | Scrollbars keep the browser's default width. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/breakdown/ranked, sparkline, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 11.5 KB | 4.5 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
+| Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
+| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.4 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/breakdown/status` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [breakdown-chart](../components/breakdown-chart.md) · Element it renders | 37.5 KB | – |
-| **Added to a page that already has Lit** | **57.1 KB** | **15.2 KB** |
-| With Lit – the first component on a page | 79.5 KB | 22.6 KB |
+| [breakdown-chart](../components/breakdown-chart.md) · Element it renders | 36.8 KB | – |
+| [sparkline](../components/sparkline.md) · Element it renders | 14.3 KB | – |
+| **Added to a page that already has Lit** | **80.7 KB** | **21.7 KB** |
+| With Lit – the first component on a page | 102.8 KB | 29.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -350,9 +353,9 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | default properties, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 30 ms | default properties; includes adding its CSS to the document |
+| First render | **1.3 ms** | default properties, 88 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -45,7 +45,7 @@ lights up, drawn from the cause upwards. The header sums it up in words: "5 hypo
 
 - Questions the agent puts to a person, with branches for the answers – use [Decision Tree](decision-tree.md).
 - Several agents reporting findings as they go, without a tree of suspects – use [Agent Findings](agent-findings.md).
-- A chain of linked items across stages – use [Traceability Spine](traceability-spine.md).
+- A chain of linked items across stages – use [Lineage Graph](lineage-graph.md).
 - The raw commands and output the agent ran – use [Sandbox Log](sandbox-log.md).
 
 ## Anatomy
@@ -517,7 +517,7 @@ words carry them.
 
 - [Decision Tree](decision-tree.md) – An agent stuck on a decision lays out its options as a tree – the consequences of each branch, the risky ones marked, its own pick highlighted – and you choose a path or write your own
 - [Agent Findings](agent-findings.md) – A group of agents checking something – one row per agent with its progress, beside a feed of what they've found, newest first, with severity in words, filters and new findings announced
-- [Traceability Spine](traceability-spine.md) – The chain from open questions to outcomes – a column per stage from questions and gaps to work, papers and who cites them, linked cards joined by lines, and a card's whole path traced on click with the rest dimmed
+- [Lineage Graph](lineage-graph.md) – Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 - [Sandbox Log](sandbox-log.md) – Command output from the agent's sandbox – a block per step with the command, exit code and time, streaming text in colour, copy and search, fast with long logs
 
 ## Changelog

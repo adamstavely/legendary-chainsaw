@@ -24,7 +24,7 @@ const check = process.argv.includes("--check");
 // HAL forms perform requests themselves; only application-owned code may supply their templates and targets.
 const DENY = new Set([
   "tc-hal-form",
-  "tc-look-provider", "tc-dialog", "tc-terms-dialog", "tc-stories", "tc-toaster", "tc-tooltip", "tc-loupe", "tc-chat-composer", "tc-multimodal-input",
+  "tc-look-provider", "tc-dialog", "tc-terms-dialog", "tc-toaster", "tc-tooltip", "tc-loupe", "tc-chat-composer", "tc-multimodal-input",
   "tc-voice-mode", "tc-voice-orb", "tc-dropzone", "tc-command-menu", "tc-selection-translate", "tc-ai-search", "tc-mention-picker",
   "tc-generated-ui", "tc-grid-background", "tc-gradient-floor", "tc-gradient-text", "tc-glow-keyboard", "tc-shimmer-loader", "tc-skeleton",
   "tc-shimmer-text", "tc-text-reveal", "tc-blur-crossfade", "tc-tilt-card", "tc-glass-folder", "tc-side-folder", "tc-layer-stack",
@@ -36,12 +36,12 @@ const DENY = new Set([
 const NOT_JSON = /\b(Element|HTMLElement|Node|DocumentFragment|File|FileList|Blob|AbortSignal|Promise|Function|TemplateResult|Map|Set|WeakMap|Look)\b|=>/;
 /** Properties every element has that a model shouldn't set: the look is the page's */
 const SKIP_PROPS = new Set(["look"]);
-/** Per-element properties a model shouldn't set: geo-location's and coordinate-details' maps stay behind "Show map", so a generated map
+/** Per-element properties a model shouldn't set: geo-location's and text-details' maps stay behind "Show map", so a generated map
  *  never loads from a third party by itself, whatever allowedOrigins says; and a generated terminal can't become a password
  *  prompt, for the reason secret-field and otp-input are denied */
 const SKIP_ELEMENT_PROPS = {
   "tc-geo-location": new Set(["embed", "embedSrc"]),
-  "tc-coordinate-details": new Set(["embed", "embedSrc"]),
+  "tc-text-details": new Set(["embed", "embedSrc"]),
   "tc-terminal": new Set(["masked"]),
 };
 

@@ -574,7 +574,7 @@ after a resend and “You can resend the code now” when the countdown ends.
 ## Related
 
 - [Stepper Form](stepper-form.md) – A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Button](button.md) – Primary, secondary, ghost and destructive buttons with icons, sizes and a shimmering loading state
 
 ## Changelog

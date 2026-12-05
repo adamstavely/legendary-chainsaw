@@ -41,7 +41,7 @@ button lists the ones out of view.
 ### When not to use
 
 - Every past chat, searchable and grouped – use [Chat History](chat-history.md).
-- Sessions in a sidebar, grouped by project – use [Session List](session-list.md).
+- Sessions in a sidebar, grouped by project – use [Chat History](chat-history.md).
 - The bar above one thread, with its title and actions – use [Thread Header](thread-header.md).
 - Switching between two to six views of one thing – use [Segmented Control](segmented-control.md).
 
@@ -529,7 +529,6 @@ many tabs it holds and opens a `menu`.
 
 ## Related
 
-- [Session List](session-list.md) – sessions in a sidebar, pinned first and grouped by project or status, with status, unread dot, branch, time, Pin and Archive.
 - [Chat History](chat-history.md) – Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 - [Thread Header](thread-header.md) – The bar at the top of a chat thread – the title renamed in place, model and project chips, Share, side-panel toggles and a menu of actions, folding into the menu when narrow
 - [Panel Dock](panel-dock.md) – One side panel beside a chat, with a tab per open item – an artifact, a file, a source or a preview – resized from its edge, folded to a rail of icons, closed with Escape, and a full-width sheet when space is narrow

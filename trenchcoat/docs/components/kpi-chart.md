@@ -46,7 +46,7 @@ where the forecast starts; the tooltip reads forecast points as “Forecast · 1
 
 ### When not to use
 
-- Breaking a total down by category rather than over time – use [Breakdown Chart](breakdown-chart.md), or [Compact Breakdown](compact-breakdown.md) in a small
+- Breaking a total down by category rather than over time – use [Breakdown Chart](breakdown-chart.md), or [Segmented Bar](segmented-bar.md) in a small
   space.
 - Usage against a plan limit – use [Usage Meter](usage-meter.md).
 - The result of an A/B test, with its confidence – use [Experiment Card](experiment-card.md).
@@ -538,7 +538,7 @@ What it renders doesn't grow with labels (tested to 1,000 items).
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Experiment Card](experiment-card.md) – An A/B test in two lines that quietly unfolds on hover – variants linked to a tiny chart, a metric switch with rolling numbers, and a winner you pick with a click
-- [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 
 ## Changelog
 

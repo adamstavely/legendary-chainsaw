@@ -48,7 +48,7 @@ may give a certification its own image.
 - Your organisation's own data-handling rules – use [Data handling policy](data-handling-policy.md).
 - Checking that a signed evidence package is genuine – use [Attestation Check](attestation-check.md).
 - Agreeing to terms before using a product – use [Terms Dialog](terms-dialog.md).
-- A person's identity or record documents – use [Document List](document-list.md).
+- A person's identity or record documents – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -527,4 +527,4 @@ headings, controlling their answers. Requesting access is confirmed in a polite 
 - [Data handling policy](data-handling-policy.md) – Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 - [Attestation Check](attestation-check.md) – Verify a signed evidence package by its hash or file – signature, chain integrity and what it covers, checked locally
 - [Terms Dialog](terms-dialog.md) – Agreeing to terms in a modal designed for reading – version and date, a jump list, what changed since you last agreed, required and optional consents, and Accept that says why it waits
-- [Document List](document-list.md) – Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection

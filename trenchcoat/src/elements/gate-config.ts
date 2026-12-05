@@ -516,7 +516,7 @@ export class TcGateConfig extends TcElement {
 .ui-gc__view { display: grid; justify-items: start; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-gc__seg { max-width: 100%; }
 
-/* Actions: filter-menu's checkboxes, two columns once there's room */
+/* Actions: facet-sidebar's checkboxes, two columns once there's room */
 .ui-gc__actions { display: grid; gap: var(--tc-space-1-5); }
 .ui-gc__checks { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-0-5) var(--tc-space-3); }
 .ui-gc__check { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-md); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }

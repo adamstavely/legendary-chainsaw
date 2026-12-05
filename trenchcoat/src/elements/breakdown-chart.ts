@@ -7,11 +7,18 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { SmoothHeightController } from "./internal/controllers";
 import type { Look } from "./internal/look";
+import { measureFormat, rankedCss, RankedList, type BreakdownView } from "./internal/breakdown/ranked";
+import { breakdownStatusIcon, STATUS_KIND_ATTR, type BreakdownStatusKind } from "./internal/breakdown/status";
+
+export * from "./internal/breakdown/status";
+export { changeWords as breakdownChangeWords, measureFormat as breakdownMeasureFormat } from "./internal/breakdown/ranked";
+export type { BreakdownRowOpen, BreakdownSliceSelect, BreakdownView } from "./internal/breakdown/ranked";
 
 /*
  * <tc-breakdown-chart> – the Lit port of src/components/breakdown-chart.tsx: a stacked bar chart with a linked table.
  * Pick what to measure, how to slice the bars and how to segment them; hover a bar or a row to see its breakdown,
- * click legend entries to hide segments.
+ * click legend entries to hide segments. view="ranked" lists the slice values instead, biggest first, with share bars,
+ * the change on `previous`, a sparkline along `trend` and the long tail folded past `limit` (internal/breakdown/ranked).
  *
  *   <tc-breakdown-chart heading="Workload" .records=${records} .dimensions=${dimensions} .measures=${measures}>
  *   </tc-breakdown-chart>
@@ -40,6 +47,10 @@ export type BreakdownMeasure = {
   unit: string;
   /** Field to sum – leave empty to count records */
   field?: string;
+  /** ISO 4217 code: the values are money, e.g. "USD" */
+  currency?: string;
+  /** Number format options for the values, e.g. { maximumFractionDigits: 1 } */
+  format?: Intl.NumberFormatOptions;
 };
 
 export type BreakdownRecord = Record<string, string | number>;
@@ -50,7 +61,6 @@ export type BreakdownSliceChange = { slice: string };
 export type BreakdownSegmentChange = { segment: string };
 export type BreakdownHiddenChange = { hidden: string[] };
 
-export type BreakdownStatusKind = "backlog" | "todo" | "progress" | "review" | "done" | "canceled";
 
 /**
  * Segment colors per look. Every one is at least 3:1 against both the light and the dark surface (WCAG 1.4.11), so
@@ -71,9 +81,6 @@ function niceMax(max: number) {
   return step * 5;
 }
 
-const INTEGER = new Intl.NumberFormat("en-US");
-const fmt = (n: number) => (Number.isInteger(n) ? INTEGER.format(n) : n.toFixed(1));
-
 const UNSEGMENTED = ["All"];
 const COUNT: BreakdownMeasure = { key: "", label: "Count", unit: "" };
 const NO_DIMENSION: BreakdownDimension = { key: "", label: "", values: [] };
@@ -84,49 +91,6 @@ const chevronIcon = (look: Look) =>
 const checkIcon = (look: Look) =>
   html`<svg viewBox="0 0 16 16" width=${iconSize(look)} height=${iconSize(look)} fill="none" stroke="currentColor" stroke-width=${look === "clean" ? 1.3 : 1.5} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="m3.5 8.5 3 3 6-7"></path>`}</svg>`;
 
-/** @internal The shapes of the small status icons: [tag, attributes] – "done" fills its square with the icon's color */
-export function breakdownStatusShapes(kind: BreakdownStatusKind, color: string, look: Look): [string, Record<string, string>][] {
-  switch (kind) {
-    case "backlog":
-      return [["path", { d: "M2.5 9.5 4 3.5h8l1.5 6M2.5 9.5v3h11v-3M2.5 9.5H6l.8 1.5h2.4l.8-1.5h3.5" }]];
-    case "todo":
-      return [["rect", { x: "3", y: "3", width: "10", height: "10", rx: "2.5" }]];
-    case "progress":
-      return [["circle", { cx: "8", cy: "8", r: "5.5" }], ["path", { d: "M8 5v3l2 1.5" }]];
-    case "review":
-      return [["path", { d: "M1.8 8S4 3.8 8 3.8 14.2 8 14.2 8 12 12.2 8 12.2 1.8 8 1.8 8Z" }], ["circle", { cx: "8", cy: "8", r: "1.8" }]];
-    case "done":
-      return [
-        ["rect", { x: "2.5", y: "2.5", width: "11", height: "11", rx: "3", fill: color, stroke: "none" }],
-        ["path", { d: "m5.5 8.2 1.8 1.8 3.3-3.6", stroke: "#fff", "stroke-width": String(look === "clean" ? 1.3 : 1.5) }],
-      ];
-    case "canceled":
-      return [["circle", { cx: "8", cy: "8", r: "5.5" }], ["path", { d: "m4.2 11.8 7.6-7.6" }]];
-  }
-}
-
-/** @internal The attributes of a status icon's <svg> */
-export function breakdownStatusFrame(color: string, look: Look): Record<string, string> {
-  const size = String(look === "clean" ? 16 : 15);
-  return { viewBox: "0 0 16 16", width: size, height: size, fill: "none", stroke: color, "stroke-width": String(look === "clean" ? 1.1 : 1.4), "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" };
-}
-
-/** @internal Marks a status icon drawn without a look of its own: the chart redraws it in its look */
-export const STATUS_KIND_ATTR = "data-tc-status";
-
-/** A small status icon element, for a dimension's `icons`. Without `look` it takes the chart's look */
-export function breakdownStatusIcon({ kind, color = "currentColor", look }: { kind: BreakdownStatusKind; color?: string; look?: Look }): SVGSVGElement {
-  const NS = "http://www.w3.org/2000/svg";
-  const el = document.createElementNS(NS, "svg");
-  for (const [k, v] of Object.entries(breakdownStatusFrame(color, look ?? "standard"))) el.setAttribute(k, v);
-  if (!look) el.setAttribute(STATUS_KIND_ATTR, kind);
-  for (const [tag, attrs] of breakdownStatusShapes(kind, color, look ?? "standard")) {
-    const child = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs)) child.setAttribute(k, v);
-    el.append(child);
-  }
-  return el;
-}
 
 type Picker = "measure" | "slice" | "segment";
 type Option = { value: string; label: string };
@@ -143,6 +107,8 @@ const chartIcon = svg`<path d="M11 13H7"></path><path d="M19 9h-4"></path><path 
  * @fires tc-slice-change - The slice dimension was picked; detail `{ slice: string }`. Cancelable
  * @fires tc-segment-change - The segment dimension was picked ("none" for single-color bars); detail `{ segment: string }`. Cancelable
  * @fires tc-hidden-change - Segment values were hidden or shown; detail `{ hidden: string[] }`. Cancelable
+ * @fires tc-row-open - A ranked row was opened ({ dimension, value, total }: BreakdownRowOpen); cancelable – prevented, it isn't picked
+ * @fires tc-slice-select - A ranked row was picked or cleared as the filter ({ dimension, selected }: BreakdownSliceSelect); cancelable – prevented, `selected` stays
  */
 export class TcBreakdownChart extends TcElement {
   static override ui = "bc";
@@ -165,6 +131,16 @@ export class TcBreakdownChart extends TcElement {
   @property() accessor segment: string | undefined = undefined;
   /** Segment values hidden from the bars and totals; picking another segment clears it (`hidden` is the HTML attribute) */
   @property({ attribute: false }) accessor hiddenSegments: string[] = [];
+  /** "bars" (stacked bars over a table) or "ranked" (a row per slice value, biggest first) */
+  @property() accessor view: BreakdownView = "bars";
+  /** The period before's records, for each ranked row's change in words; null leaves it out */
+  @property({ attribute: false }) accessor previous: BreakdownRecord[] | null = null;
+  /** Ranked rows shown before the rest fold into "and N others" */
+  @property({ type: Number }) accessor limit = 8;
+  /** Dimension key each ranked row's sparkline runs along, e.g. "date"; unset draws none */
+  @property() accessor trend: string | undefined = undefined;
+  /** The ranked row picked as the filter, or null. Changed by picking unless tc-slice-select is prevented */
+  @property() accessor selected: string | null = null;
 
   /** @internal The bar or row under the pointer or focus */
   @state() accessor hover: string | null = null;
@@ -174,6 +150,7 @@ export class TcBreakdownChart extends TcElement {
   @state() accessor scrolls = false;
 
   private readonly uid = `tc-bc-${++uid}`;
+  private readonly ranked = new RankedList(this);
   private ro?: ResizeObserver;
   private ownName = false;
   /** @internal */
@@ -356,6 +333,7 @@ export class TcBreakdownChart extends TcElement {
     const slice = dimensions.find((d) => d.key === sliceKey) ?? dimensions[0] ?? NO_DIMENSION;
     const segment = segmentKey === "none" ? null : (dimensions.find((d) => d.key === segmentKey) ?? null);
     const segValues = segment ? segment.values : UNSEGMENTED;
+    const fmt = measureFormat(measure);
     // Only values of the current segment count as hidden
     const hidden = new Set(this.hiddenSegments.filter((v) => segValues.includes(v)));
     const palette = palettes[look];
@@ -407,7 +385,8 @@ export class TcBreakdownChart extends TcElement {
         ${this.renderSelect(look, "segment", "Segment", segmentKey, [{ value: "none", label: "None" }, ...dimensionOptions.filter((o) => o.value !== sliceKey)], (v) => this.changeSegment(v))}
       </div>
 
-      <div class="ui-bc__chart" @pointerleave=${setHover(null)}>
+      ${this.view === "ranked" ? this.ranked.render("bc", { measure, slice, segment, segValues, hidden, fmt, color, icon }) : nothing}
+      <div ?hidden=${this.view === "ranked"}><div class="ui-bc__chart" @pointerleave=${setHover(null)}>
         <div class="ui-bc__plot">
           ${repeat(
             ticks,
@@ -526,7 +505,7 @@ export class TcBreakdownChart extends TcElement {
             </tbody>
           </table>
         </div>
-      </div>
+      </div></div>
     `;
 
     return html`
@@ -555,7 +534,7 @@ export class TcBreakdownChart extends TcElement {
     `;
   }
 
-  static override css = /* css */ `
+  static override css = rankedCss("bc") + /* css */ `
 /* Colors and motion as variables – override them on [data-ui="bc"] */
 [data-ui="bc"] {
   box-sizing: border-box;

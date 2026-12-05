@@ -66,6 +66,10 @@
         "tone": {
           "$ref": "#/definitions/LineageTone",
           "description": "The colour of its nodes' marks"
+        },
+        "more": {
+          "type": "number",
+          "description": "Items in the column that aren't shown, as a \"+N more\" footer under it that fires tc-action"
         }
       },
       "required": [
@@ -123,6 +127,14 @@
         "tone": {
           "$ref": "#/definitions/LineageTone",
           "description": "Overrides the column's tone for this node – e.g. a claim coloured by where it came from"
+        },
+        "status": {
+          "type": "string",
+          "description": "A short status pill beside the label – \"Open\", \"Blocked\", \"Critical\""
+        },
+        "statusTone": {
+          "$ref": "#/definitions/LineageTone",
+          "description": "The status pill's tone – neutral by default"
         }
       },
       "required": [

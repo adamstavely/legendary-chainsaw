@@ -47,6 +47,22 @@ export class CalendarHeatmap {
   @Input() set categories(v: TcCalendarHeatmap["categories"]) {
     this.#el.categories = v;
   }
+  /** How many shades, counting empty (5 is empty and four steps); unset shades continuously */
+  @Input() set levels(v: TcCalendarHeatmap["levels"] | `${number}`) {
+    this.#el.levels = typeof v === "string" ? Number(v) : v;
+  }
+  /** "year": a column per week; "month": a block per month, seven days across */
+  @Input() set layout(v: TcCalendarHeatmap["layout"]) {
+    this.#el.layout = v;
+  }
+  /** With `layout="month"`: the daily goal – each day a ring filled to it, a check when met, the month's figures in the header */
+  @Input() set goal(v: TcCalendarHeatmap["goal"] | `${number}`) {
+    this.#el.goal = typeof v === "string" ? Number(v) : v;
+  }
+  /** The selected day, "YYYY-MM-DD". Changed by Enter, Space or a click unless a tc-selected-change listener calls preventDefault() */
+  @Input() set selected(v: TcCalendarHeatmap["selected"]) {
+    this.#el.selected = v;
+  }
   /** The heading, and the chart's name */
   @Input() set heading(v: TcCalendarHeatmap["heading"]) {
     this.#el.heading = v;
@@ -139,4 +155,9 @@ export class CalendarHeatmap {
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-categories-change") readonly tcCategoriesChange = new EventEmitter<CustomEvent<CalendarCategoriesChange>>();
+  /**
+   * A day was selected or cleared ({ selected, value }: CalendarSelectedChange); cancelable – prevented, `selected` stays as it was
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-selected-change") readonly tcSelectedChange = new EventEmitter<CustomEvent<{ selected: TcCalendarHeatmap["selected"]; value: TcCalendarHeatmap["value"] }>>();
 }

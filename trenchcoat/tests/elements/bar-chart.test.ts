@@ -1,7 +1,8 @@
 /*
  * <tc-bar-chart> in real browsers: the shared chart behaviour (chart-kit), one series' emphasis and values, the
  * highlight, several series grouped, stacked and to 100% with their legend, lying-down bars, sort, the entrance,
- * data changes, the React wrapper and axe.
+ * data changes, the React wrapper and axe. Lollipops (`mark="lollipop"`): stems and dots, the order and emphasis,
+ * upright and lying down. Reference lines: a goal line, with the bars at or over it emphasised by a predicate.
  */
 import { html } from "lit";
 import * as React from "react";
@@ -138,6 +139,105 @@ describe("tc-bar-chart", () => {
     key(plot(el), "ArrowRight");
     key(plot(el), "Enter");
     expect(clicks).toEqual(["Genomics"]);
+    await act(async () => root.unmount());
+    host.remove();
+  });
+});
+
+const POPS = [
+  { label: "Imaging", value: 236 },
+  { label: "Genomics", value: 412 },
+  { label: "Climate", value: 291 },
+  { label: "Neuro", value: 377 },
+];
+const makePop = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+  fixture<TcBarChart>(
+    html`<div style="width: 600px"><tc-bar-chart mark="lollipop" orientation="horizontal" sort look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .x=${"label"} .y=${"value"} .data=${o.data ?? POPS}></tc-bar-chart></div>`,
+  ).then((w) => w.querySelector("tc-bar-chart")!);
+const dots = (el: Element) => [...el.querySelectorAll<SVGCircleElement>(".ui-brc__dot")];
+const stems = (el: Element) => [...el.querySelectorAll<SVGLineElement>(".ui-brc__stem")];
+
+describe("tc-bar-chart mark=lollipop", () => {
+  chartBasics({ tag: "tc-bar-chart", ui: "brc", kind: "Lollipop chart", make: makePop as never, marks: 4, firstRead: /^Genomics: 412/ });
+
+  test("stems and dots instead of bars, from the largest; the largest takes the accent; values past the dots", async () => {
+    const el = await drawn(await makePop({ still: true }));
+    expect(bars(el)).toHaveLength(0);
+    expect(values(el)).toEqual(["412", "377", "291", "236"]);
+    expect(stems(el).map((s) => s.style.stroke)).toEqual(["var(--tc-plot-accent)", "var(--tc-plot-rest)", "var(--tc-plot-rest)", "var(--tc-plot-rest)"]);
+    expect(dots(el)[0].style.fill).toBe("var(--tc-plot-accent)");
+    expect(dots(el)[1].style.fill).toBe("var(--tc-plot-line-rest)");
+    // Lying down: the dots step down the plot, each stem shorter than the one above
+    const xs = dots(el).map((d) => Number(d.getAttribute("cx")));
+    const ys = dots(el).map((d) => Number(d.getAttribute("cy")));
+    expect(xs).toEqual([...xs].sort((a, b) => b - a));
+    expect(ys).toEqual([...ys].sort((a, b) => a - b));
+    // Lollipops stand side by side whatever the layout
+    el.layout = "stacked";
+    await settle();
+    expect(dots(el)).toHaveLength(4);
+  });
+
+  test("upright: stems stand from the baseline; keyboard focus rings the dot; highlight and unit", async () => {
+    const el = await drawn(await makePop({ still: true }));
+    el.orientation = "vertical";
+    el.sort = false;
+    el.highlight = "Climate";
+    el.unit = " h";
+    await settle();
+    const s = stems(el);
+    expect(s.every((l) => l.getAttribute("x1") === l.getAttribute("x2"))).toBe(true);
+    expect(s[2].style.stroke).toBe("var(--tc-plot-accent)");
+    key(plot(el), "ArrowRight");
+    await settle();
+    expect(el.querySelector("circle.tc-chart__focus")).not.toBeNull();
+    expect(el.querySelector(".tc-chart__tip-value")!.textContent).toBe("236 h");
+  });
+
+  test("the entrance grows the stems once on screen", async () => {
+    const el = await drawn(await makePop());
+    const len = () => Math.abs(Number(stems(el)[0].getAttribute("x2")) - Number(stems(el)[0].getAttribute("x1")));
+    await expect.poll(len, { timeout: 4000 }).toBeGreaterThan(300);
+  });
+});
+
+const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((x, k) => ({ x, y: [450, 500, 350, 400, 0, 120, 60][k] }));
+
+describe("tc-bar-chart reference lines", () => {
+  test("a goal line at its value, labelled; a predicate emphasises the bars at or over it", async () => {
+    const wrap = await fixture<HTMLElement>(
+      html`<div style="width: 520px"><tc-bar-chart still heading="Documents reviewed" .data=${WEEK} .referenceLines=${[{ y: 400, label: "Goal 400" }]} .highlight=${(r: Record<string, unknown>) => Number(r.y) >= 400}></tc-bar-chart></div>`,
+    );
+    const el = await drawn(wrap.querySelector<TcBarChart>("tc-bar-chart")!);
+    const line = el.querySelector<SVGLineElement>(".ui-brc__ref")!;
+    expect(line).not.toBeNull();
+    expect([...el.querySelectorAll(".tc-chart__tick")].some((t) => t.textContent === "Goal 400")).toBe(true);
+    expect(bars(el).map((b) => b.style.fill === "var(--tc-plot-accent)")).toEqual([true, true, false, true, false, false, false]);
+    // Thursday's 400 reaches the line
+    const thu = bars(el)[3].getBBox();
+    expect(Math.abs(thu.y - Number(line.getAttribute("y1")))).toBeLessThan(1);
+    // A goal above every value still fits in the drawing
+    el.referenceLines = [{ y: 900, label: "Stretch" }];
+    await settle();
+    const y = Number(el.querySelector(".ui-brc__ref")!.getAttribute("y1"));
+    expect(y).toBeGreaterThanOrEqual(0);
+    expect(y).toBeLessThan(bars(el)[1].getBBox().y);
+    // Lying down, the line stands across the value axis
+    el.orientation = "horizontal";
+    await settle();
+    const v = el.querySelector(".ui-brc__ref")!;
+    expect(v.getAttribute("x1")).toBe(v.getAttribute("x2"));
+  });
+
+  test("React wrapper: mark and referenceLines reach the element", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    host.style.width = "600px";
+    const root = createRoot(host);
+    await act(async () => root.render(React.createElement(BarChart, { title: "Labs", data: LABS, still: true, mark: "lollipop", referenceLines: [{ y: 150, label: "Target" }] })));
+    const el = await drawn(host.querySelector<TcBarChart>("tc-bar-chart")!);
+    expect(el.mark).toBe("lollipop");
+    expect(dots(el)).toHaveLength(4);
+    expect(el.querySelectorAll(".ui-brc__ref")).toHaveLength(1);
     await act(async () => root.unmount());
     host.remove();
   });

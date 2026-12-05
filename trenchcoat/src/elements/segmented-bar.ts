@@ -1,4 +1,4 @@
-import { nothing, svg } from "lit";
+import { html, nothing, svg, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
 import { numGetter, strGetter } from "./internal/chart/accessor";
 import { txt } from "./internal/chart/axis";
@@ -7,6 +7,7 @@ import { roundRectPath } from "./internal/chart/geometry";
 import { resolveHighlight } from "./internal/chart/highlight";
 import { textWidth, truncate } from "./internal/chart/text";
 import type { Accessor, Row, TooltipData } from "./internal/chart/types";
+import { RollingNumber } from "./internal/rolling-number";
 
 /*
  * <tc-segmented-bar> – shares of one whole as a single bar cut into parts, with a list of each part's name, value
@@ -14,7 +15,9 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * largest (`sort="false"` keeps the data's order); the largest takes the accent and the rest step down through quiet
  * shades (`highlight` picks others, `color-mode="categorical"` gives each part a chart ink). `variant="thin"` draws a
  * slim bar for a card or a row. Parts grow in from the left when the chart comes on screen and glide when the data
- * changes. Not Segmented Control, which is a set of buttons.
+ * changes. `total` puts the sum in the header as a big headline that rolls to the hovered part's value and back, with
+ * an optional `delta` pill (the change on the period before); a period switch stays the page's (a Segmented Control
+ * that swaps `data`). Not Segmented Control, which is a set of buttons.
  *   · one tab stop: arrows move part to part, each read with its value and share
  * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
  *
@@ -59,6 +62,10 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
   @property({ converter: onByDefault }) accessor list = true;
   /** "emphasis" paints the highlighted parts and steps the rest through quiet shades; "categorical" gives each its own ink */
   @property({ attribute: "color-mode" }) accessor colorMode: SegmentedBarColorMode = "emphasis";
+  /** Shows the sum as a big headline in the header, with this label under it (e.g. "Total"); hovering a part rolls it to that part's value */
+  @property() accessor total: string | undefined = undefined;
+  /** The change on the period before in percent, e.g. 12.4 or -3 – a pill beside the headline (needs `total`) */
+  @property({ type: Number }) accessor delta: number | undefined = undefined;
 
   protected override readonly kind = "Segmented bar";
   protected override readonly icon = segmentedIcon;
@@ -68,6 +75,8 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
   protected override modelKeys = ["label", "value", "variant", "sort", "list", "colorMode"];
 
   private parts: Part<T>[] = [];
+  private sum = 0;
+  private readonly roll = new RollingNumber(this);
   private layout = new Map<number, { x: number; w: number }>();
 
   private get barH() {
@@ -97,6 +106,7 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
     const rows = this.data.map((d, i) => ({ d, i, label: gl(d, i), value: Math.max(0, gv(d, i) || 0) }));
     const ordered = this.sort ? [...rows].sort((a, b) => b.value - a.value) : rows;
     const total = ordered.reduce((s, r) => s + r.value, 0);
+    this.sum = total;
     const hi = resolveHighlight(this.highlight, ordered.map((r) => r.d), ordered.map((r) => r.label), ordered.map((r) => r.value), "max");
     const restCount = ordered.length - [...hi].length;
     let j = 0;
@@ -122,6 +132,29 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
     const events = this.parts.map((q, k) => ({ datum: q.datum, index: k, key: q.label, label: q.label, value: q.value, formatted: `${f.fv(q.value)} (${q.pct})` }));
     const summary = `Total ${f.fv(total)}. ${this.parts.map((q) => `${q.label} ${q.pct}`).join(", ")}`;
     return { marks, events, summary };
+  }
+
+  protected override willUpdate(changed: PropertyValues) {
+    super.willUpdate(changed);
+    if (this.total !== undefined) this.roll.to(this.active !== null ? (this.parts[this.active]?.value ?? this.sum) : this.sum);
+  }
+
+  /** The headline total: the hovered part's value and name, or the sum, its label and the delta */
+  protected override headerLegend() {
+    if (this.total === undefined || !this.parts.length) return nothing;
+    const f = this.frame;
+    const q = this.active !== null ? this.parts[this.active] : undefined;
+    const d = this.delta;
+    const up = (d ?? 0) >= 0;
+    const pct = d === undefined ? "" : `${new Intl.NumberFormat(f.locale, { maximumFractionDigits: 1 }).format(Math.abs(d))}%`;
+    return html`<span class="ui-sgb__total">
+      <span class="ui-sgb__figure" aria-hidden="true">${f.fv(this.roll.value ?? this.sum)}</span>
+      <span class="ui-sgb__total-label" aria-hidden="true">${q ? q.label : this.total}</span>
+      ${d !== undefined && !q
+        ? html`<span class="ui-sgb__delta" ?data-up=${up} aria-hidden="true"><svg viewBox="0 0 12 12">${svg`<path d=${up ? "M6 9.5v-7M2.8 5.6 6 2.4l3.2 3.2" : "M6 2.5v7M2.8 6.4 6 9.6l3.2-3.2"}></path>`}</svg>${pct}</span>`
+        : nothing}
+      <span class="tc-sr-only">${this.total}: ${f.fv(this.sum)}${d !== undefined ? `, ${up ? "up" : "down"} ${pct} on the period before` : ""}</span>
+    </span>`;
   }
 
   protected override tip(k: number, f: ChartFrame): TooltipData | null {
@@ -179,6 +212,14 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
 
   static override css = /* css */ `
 .ui-sgb__track { fill: var(--tc-plot-grid); }
+/* The headline total in the header: the big figure, its label (or the hovered part's name) and the delta pill */
+.ui-sgb__total { display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: var(--tc-space-2); margin-inline-end: var(--tc-space-2); font-variant-numeric: tabular-nums; }
+.ui-sgb__figure { font-size: var(--tc-font-size-2xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); }
+:where([data-look="clean"], [data-look="clean"] *).ui-sgb__figure { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-sgb__total-label { grid-row: 2; grid-column: 1 / -1; overflow: hidden; max-width: 16em; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.ui-sgb__delta { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-space-1-5) 0 var(--tc-space-1); border-radius: var(--tc-pill-radius); background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); }
+.ui-sgb__delta[data-up] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
+.ui-sgb__delta svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 @media (forced-colors: active) {
   .ui-sgb__part, .ui-sgb__swatch { forced-color-adjust: none; }
 }

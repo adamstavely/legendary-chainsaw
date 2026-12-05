@@ -41,7 +41,7 @@ Reclaim, or a row's own Reclaim seat; a confirmation says who loses access and w
 
 ### When not to use
 
-- Who is spending the most – use [Top Spenders](top-spenders.md).
+- Who is spending the most – use [Breakdown Chart](breakdown-chart.md).
 - One plan's usage against its limit – use [Usage Meter](usage-meter.md).
 - A directory of the team – use [Team Roster](team-roster.md).
 
@@ -497,7 +497,7 @@ confirmation is a group named by its own sentence, and a reclaim is confirmed po
 
 ## Related
 
-- [Top Spenders](top-spenders.md) – Who is behind most of the AI spend, ranked – members, teams, API keys and agents with their share as a bar, the amount, the change on the previous period in words ("Up 42%"), the model they used most and a daily sparkline; kind chips, the long tail folded into "and 38 others – $1,204", and a row that opens
+- [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Team Roster](team-roster.md) – A team directory with everyone's local time – status, role and team, how far ahead or behind you they are, whether they're working, skills – grouped and filtered as a list or a grid, with the team's best hour to meet
-- [Cost Anomaly](cost-anomaly.md) – One spend spike and what caused it – how far over expected and when, daily spend with the normal range as a band and the spike marked (or as a table), what drove the extra cost with each one's share, the costliest runs as evidence, and Set a limit, Investigate and Mark as expected with Undo
+- [Anomaly Card](anomaly-card.md) – One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo

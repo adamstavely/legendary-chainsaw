@@ -1,9 +1,78 @@
 # Changelog
 
-## Unreleased – Screens removed; shared internals and a size budget
+## Unreleased – Screens removed; duplicates merged; shared internals and a size budget
 
 - **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
+
+### Duplicates merged into the component they repeated
+
+**Breaking:** 34 elements are removed, each because another element did the same job (`audit/remaining-components-review.md`). The element that stays gains what the removed one added, so every use can move across. Their React and Angular wrappers, generative-UI schemas and docs pages go with them. Three new tags take the place of families that couldn't be combined before:
+
+- **[Text Details](#/text-details)** (`tc-text-details`) finds contact details, identifiers, coordinates, ISBNs and times in one passage. Before, each kind had its own element, and two of them couldn't mark the same text. `kinds` picks the kinds, and a single cancelable `tc-lookup` replaces the five `tc-*-lookup` events.
+- **[Record List](#/record-list)** (`tc-record-list`) covers accounts, assets, documents, contact points, places and a watchlist: masked identifiers shown one at a time, statuses, groups, stats, filters and selection.
+- **[Anomaly Card](#/anomaly-card)** (`tc-anomaly-card`) covers a cost spike and a quality drop: what moved against the expected band, the likely causes, evidence, a remedy and dismiss-as-expected with Undo.
+
+| Removed | Use instead |
+|---|---|
+| `tc-account-list` | [Record List](#/record-list) with `stats`, `amount` and `mask: "iban"` |
+| `tc-active-days` | [Calendar Heatmap](#/calendar-heatmap) with `layout="month"` and `goal` (`tc-date-change` is now `tc-selected-change`) |
+| `tc-activity-calendar` | [Calendar Heatmap](#/calendar-heatmap) with `levels`; `selected` is now an ISO date |
+| `tc-activity-clock` | [Heatmap](#/heatmap) with `layout="clock"` |
+| `tc-area-chart` | [Line Chart](#/line-chart) with `fill="area"` and `stack` |
+| `tc-asset-list` | [Record List](#/record-list) with `groups` |
+| `tc-compact-breakdown` | [Segmented Bar](#/segmented-bar) with `total` and `delta` |
+| `tc-contact-channels` | [Record List](#/record-list) with `copyable`, a `mask` per kind and `actions` |
+| `tc-coordinate-details` | [Text Details](#/text-details) with `kinds` coordinate |
+| `tc-cost-anomaly` | [Anomaly Card](#/anomaly-card) |
+| `tc-coverage-ring` | [Gauge](#/gauge) with `caption` and a `tc-segmented-bar` in its default slot |
+| `tc-document-list` | [Record List](#/record-list) with `status-counts` |
+| `tc-donut-chart` | [Pie Chart](#/pie-chart) with `inner-radius` (0.62 draws the old donut) |
+| `tc-entity-details` | [Text Details](#/text-details) with `kinds` email, phone, url, handle |
+| `tc-filter-menu` | [Facet Sidebar](#/facet-sidebar) with checkbox facets, `name` and `chipPrefix` |
+| `tc-identifier-details` | [Text Details](#/text-details) with `kinds` doi, ip, hash, cve, tracking |
+| `tc-isbn-details` | [Text Details](#/text-details) with `kinds` isbn |
+| `tc-lollipop-chart` | [Bar Chart](#/bar-chart) with `mark="lollipop"` |
+| `tc-mission-timeline` (block) | [Mission Control](#/blocks/mission-control) with `view="lanes"` |
+| `tc-place-list` | [Record List](#/record-list) with `selectable` |
+| `tc-quality-drop` | [Anomaly Card](#/anomaly-card), with a roll-back in `actions` |
+| `tc-running-now` | [Background Tasks](#/background-tasks) with `needs-you` and `paused`, a task `agent` and `started`, `pausable` and `tc-task-action` |
+| `tc-score-ring` | [Gauge](#/gauge) with `variant="segments"`, `parts`, `selected`, `metrics` and `caption` |
+| `tc-session-list` | [Chat History](#/chat-history) with `group-by`, an item `status`, `branch`, `detail` and `unread`, and `archivable` |
+| `tc-setup-guide` | [Progress Tracker](#/progress-tracker) with `groups`, `sequential`, `minimizable` and `closable` |
+| `tc-spend-breakdown` | [Breakdown Chart](#/breakdown-chart): its daily view is a cost measure sliced by date; `view="ranked"` for the ranked one |
+| `tc-stage-bars` | [Funnel Chart](#/funnel-chart) with `layout="list"` |
+| `tc-stream-graph` | [Line Chart](#/line-chart) with `stack="stream"` |
+| `tc-time-details` | [Text Details](#/text-details) with `kinds` time (`labels` is now `time-labels`) |
+| `tc-tips-panel` | [Progress Tracker](#/progress-tracker) with a step `description`, `action` and `doneLabel`, and `tc-step-action` |
+| `tc-top-spenders` | [Breakdown Chart](#/breakdown-chart) with `view="ranked"` and `limit` |
+| `tc-traceability-spine` | [Lineage Graph](#/lineage-graph) with stage `columns`, a node `status` and a column `more` |
+| `tc-watchlist` | [Record List](#/record-list) with `sort="status"`, `filters`, `limit` and `view-all` |
+| `tc-week-bars` | [Bar Chart](#/bar-chart) with `reference-lines` for the goal and a `highlight` predicate |
+
+### Showcase components and blocks removed
+
+**Breaking:** these were demo pieces that no product would compose, and nothing in the library was built on them.
+
+| Removed | Use instead |
+|---|---|
+| `tc-project-card` | [Work Item](#/work-item) |
+| `tc-stories` | [Digest](#/digest) or [Away Summary](#/away-summary) |
+| `tc-element-inspector`, `tc-network-log`, `tc-route-map`, `tc-web-vitals` | Nothing; the [Session Panel](#/blocks/session-panel) block's browser view now shows the preview and [Console Panel](#/console-panel) |
+| `tc-fine-tune-card` | Nothing |
+| `tc-subprocessor-list` | [Data Table](#/data-table) on the page that lists the vendors |
+| Blocks `tc-pricing-plans`, `tc-agent-gallery`, `tc-metrics-dashboard`, `tc-client-context`, `tc-invoice-credit` | [Oversight Home](#/blocks/oversight-home) for a dashboard |
+
+### Blocks that repeated a component
+
+**Breaking:** each of these blocks drew its own version of a component that already exists, without building on it.
+
+| Removed | Use instead |
+|---|---|
+| Block `tc-app-directory` | [Integration Picker](#/integration-picker) |
+| Block `tc-run-inspector` | [Trace Waterfall](#/trace-waterfall), which takes the same span tree |
+| Block `tc-access-review` | [Access Grants](#/access-grants) |
+| Block `tc-kpi-board` | [Oversight Home](#/blocks/oversight-home), built on [KPI Chart](#/kpi-chart) |
 
 ## 0.37.1 – Lanes, routing, critical paths and more; settings controls enabled again
 
@@ -39,7 +108,7 @@
 ### Dashboard charts, finished thinking and Help Guide
 
 - **[Help Guide](#/help-guide):** point-in-time help from the help center – [Help Video](#/help-video)'s sibling for features explained in a written guide. A small guide icon (a page with its corner folded and lines of text cut through it) to put beside a heading, a field label or a toolbar, sized to the text around it, that links to one tutorial (`href`, in a new tab unless `same-tab`). A tooltip names the guide and its reading time (`minutes`), `label` puts words beside it, a check shows once it's been read (`tc-read-change`), and `updated-on` puts a small dot on its corner for `new-days` days after the guide changes, until it's opened (`tc-update-seen-change`). Opening fires a cancelable `tc-guide-open`, so an app can show the guide in its own panel instead of following the link.
-- **[Line Chart](#/line-chart) and [Area Chart](#/area-chart):** `compare` draws the emphasised series' last period as a quiet dashed line behind it, named in a small legend (`current-label`, `compare-label`), with this period's value and its change against last period in the tooltip ("410 · +17.1%") and in what the keyboard reads.
+- **[Line Chart](#/line-chart) and Area Chart:** `compare` draws the emphasised series' last period as a quiet dashed line behind it, named in a small legend (`current-label`, `compare-label`), with this period's value and its change against last period in the tooltip ("410 · +17.1%") and in what the keyboard reads.
 - **[Bar Chart](#/bar-chart):** `compare` marks last period on each bar – a dashed open box above it where last period was higher, a dashed line across it where it was lower – with the change in the tooltip; `live` marks the last bar as still counting – today's usage – so it breathes, reads "so far" (`live-label`) and grows as the page raises it.
 - **[Every chart](#/library/components/charts):** `sync` names a group; charts in it follow one pointer, each showing the same x with its own tooltip – a bar chart of requests and a line chart of spend read together. A chart someone is moving through with the keyboard keeps its own place.
 - **[Thinking State](#/thinking-state):** finished, the header says how many sources its searches turned up beside the time – "Worked for 18s · 12 sources" – and so does the status message; `hide-tally` leaves it off.
@@ -110,12 +179,12 @@
   | `--tc-pixel-loader-ink`, `-dot`, `-gap` | `--tc-thinking-loader-pixel-ink`, `-dot`, `-gap` |
   | `formatElapsed` from `pixel-loader` | `formatElapsed` from `thinking-loader` |
 - **Shared code, no change to any element's API or look:**
-  - [Running Now](#/running-now) and [Background Tasks](#/background-tasks) share one controller for "notify me when it's done" – the bell, its channels and the events.
-  - The five hover cards for things found in text – [Coordinate Details](#/coordinate-details), [Entity Details](#/entity-details), [Identifier Details](#/identifier-details), [Time Details](#/time-details) and [ISBN Details](#/isbn-details) – share their card's open, pin, keyboard and announcement behaviour, and all use the shared lookup cache.
-  - [Account List](#/account-list), [Asset List](#/asset-list), [Contact Channels](#/contact-channels) and [Document List](#/document-list) share revealing one value at a time and their row-and-button keyboard.
+  - Running Now and [Background Tasks](#/background-tasks) share one controller for "notify me when it's done" – the bell, its channels and the events.
+  - The five hover cards for things found in text – Coordinate Details, Entity Details, Identifier Details, Time Details and ISBN Details – share their card's open, pin, keyboard and announcement behaviour, and all use the shared lookup cache.
+  - Account List, Asset List, Contact Channels and Document List share revealing one value at a time and their row-and-button keyboard.
   - [AI Summary](#/ai-summary) and [File Summary](#/file-summary) share their status states, shimmer and caret, Copy and Regenerate, and Short / Detailed.
   - [Meter Row](#/meter-row), [Usage Meter](#/usage-meter) and [Rate Limit Status](#/rate-limit-status) share one meter bar and its warning thresholds.
-  - [Gauge](#/gauge) draws its arcs with the same geometry as the charts and [Score Ring](#/score-ring).
+  - [Gauge](#/gauge) draws its arcs with the same geometry as the charts and Score Ring.
 
 ### Audit, views, export, assignment and developer settings
 

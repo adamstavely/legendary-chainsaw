@@ -65,11 +65,11 @@ Then copy the shape of the closest existing element rather than starting blank:
 | Building… | Read first |
 |---|---|
 | A grid or list with a detail panel | `coverage-matrix.ts` |
-| An SVG chart with segments | `activity-clock.ts`, `coverage-ring.ts` |
+| An SVG chart with segments | `gauge.ts`, `calendar-heatmap.ts` |
 | A stepper or pipeline | `status-tracker.ts` |
-| A list with masked values | `document-list.ts` |
+| A list with masked values | `record-list.ts` |
 | A streaming AI result | `file-summary.ts`, `ai-summary.ts` |
-| A diagram with connectors | `traceability-spine.ts`, `money-flow.ts` |
+| A diagram with connectors | `lineage-graph.ts`, `money-flow.ts` |
 
 `CONTRIBUTING.md` has the token rules: which token to use for which pattern, and the ratchet.
 

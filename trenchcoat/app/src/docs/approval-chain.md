@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: approval-card, access-review, case-review, status-tracker
+related: approval-card, access-grants, case-review, status-tracker
 ---
 
 ## Overview

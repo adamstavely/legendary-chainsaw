@@ -61,6 +61,20 @@
         "$ref": "#/definitions/ChatContextItem"
       },
       "description": "What's loaded into the current chat as context – summary items from earlier chats. The app decides what's sent"
+    },
+    "groupBy": {
+      "type": "string",
+      "enum": [
+        "date",
+        "folder",
+        "project",
+        "status"
+      ],
+      "description": "How the chats under Pinned are grouped: \"date\" (the folders, then by date), \"folder\", \"project\" or \"status\""
+    },
+    "archivable": {
+      "type": "boolean",
+      "description": "Adds Archive to each chat's menu and hover actions: a cancelable tc-archive, then the chat leaves the list"
     }
   },
   "additionalProperties": false,
@@ -105,6 +119,26 @@
             "$ref": "#/definitions/ChatSummaryItem"
           },
           "description": "The session's structured summary – findings, open questions, next steps – which can be loaded as context"
+        },
+        "status": {
+          "$ref": "#/definitions/ChatStatus",
+          "description": "An agent session's status: a mark before the title, said in words; group-by=\"status\" groups by it"
+        },
+        "project": {
+          "type": "string",
+          "description": "The project or repository it belongs to; group-by=\"project\" groups by it"
+        },
+        "branch": {
+          "type": "string",
+          "description": "The branch it works on, on the row's second line"
+        },
+        "detail": {
+          "type": "string",
+          "description": "One quiet line, such as what it's doing now, on the row's second line"
+        },
+        "unread": {
+          "type": "boolean",
+          "description": "Something new since it was last opened: a dot, and said in words"
         }
       },
       "required": [
@@ -134,6 +168,19 @@
       ],
       "additionalProperties": false,
       "description": "One part of a session's structured summary"
+    },
+    "ChatStatus": {
+      "$ref": "#/definitions/AgentStatus"
+    },
+    "AgentStatus": {
+      "type": "string",
+      "enum": [
+        "done",
+        "failed",
+        "idle",
+        "running",
+        "waiting"
+      ]
     },
     "ChatFolder": {
       "type": "object",

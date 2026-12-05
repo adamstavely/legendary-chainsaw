@@ -17,13 +17,21 @@
       "type": "boolean",
       "description": "Leaves out the rates at the right"
     },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "funnel",
+        "list"
+      ],
+      "description": "Centred bars joined by necks (\"funnel\"), or a list of left-aligned pills sized to their share of the first step (\"list\")"
+    },
     "rateBase": {
       "type": "string",
       "enum": [
         "first",
         "previous"
       ],
-      "description": "What each rate is measured against: \"previous\" (the step before) or \"first\""
+      "description": "What each rate is measured against: \"previous\" (the step before) or \"first\"; by default the step before, or the first in a list"
     },
     "rateLabel": {
       "type": "string",

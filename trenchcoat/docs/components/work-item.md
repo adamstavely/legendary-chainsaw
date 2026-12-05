@@ -49,7 +49,6 @@ button, and either way opening it fires tc-open.
 ### When not to use
 
 - A whole unit and its teams – use [Org Unit Card](org-unit-card.md).
-- A project with its subtasks and a status you change in place – use [Project Card](project-card.md).
 - Use against a plan's limit – use [Usage Meter](usage-meter.md).
 - Long-running jobs with cancel and retry – use [Background Tasks](background-tasks.md).
 
@@ -419,7 +418,6 @@ is always in words.
 ## Related
 
 - [Org Unit Card](org-unit-card.md) – An organisational unit at a glance – code, name, lead, On track / Watch / At risk counts, the page's stats with a spent-of-budget bar, and teams that fold open onto their topics' priority, coverage, open gaps and momentum
-- [Project Card](project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Background Tasks](background-tasks.md) – Your long-running jobs at a glance – a header indicator with overall progress, and a panel of running, queued, done and failed tasks with cancel, retry and open
 

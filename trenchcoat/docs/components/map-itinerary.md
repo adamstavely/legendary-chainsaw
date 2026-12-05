@@ -45,7 +45,7 @@ tiles wait behind **Show map tiles**, which says which site they load from.
 ### When not to use
 
 - Trips already taken, audited leg by leg – use [Travel Itinerary](travel-itinerary.md).
-- Places on record with no order or days – use [Place List](place-list.md).
+- Places on record with no order or days – use [Record List](record-list.md).
 - One location with its coordinates – use [Geo Location](geo-location.md).
 
 ## Anatomy
@@ -544,6 +544,6 @@ fit.
 ## Related
 
 - [Travel Itinerary](travel-itinerary.md) – Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
-- [Place List](place-list.md) – The places on record – type with an icon, Confirmed / Unverified / Vacated in words, address, coordinates and when each applies, with a place picked for a map
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Geo Location](geo-location.md) – Coordinates made useful – decimal or degrees-minutes-seconds, Copy, Open in Google Maps, Apple Maps, OpenStreetMap, Bing or your own tools, and an embedded map that loads nothing until Show map
 - [Schedule Card](schedule-card.md) – A recurring agent task at a glance – the schedule in words, a live countdown to the next run, the last runs as marks in words with when and how long, and Run now, Pause / Resume and Edit

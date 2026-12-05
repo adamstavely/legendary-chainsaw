@@ -45,7 +45,7 @@ data changes the bars re-sort and glide. `keep-order` keeps the rows' order, and
 
 - Comparing categories with no whole to share – use [Bar Chart](bar-chart.md).
 - Explaining how a total moved from a start to an end – use [Waterfall Chart](waterfall-chart.md).
-- A share of a whole with a handful of parts – use [Donut Chart](donut-chart.md).
+- A share of a whole with a handful of parts – use [Pie Chart](pie-chart.md).
 
 ## Anatomy
 
@@ -527,7 +527,7 @@ No slots: everything it shows comes from its properties.
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [Waterfall Chart](waterfall-chart.md) – How a starting figure becomes an ending one – steps up and down bridged by dashed connectors, totals on the baseline, rises and falls in the status inks with a legend, signed changes beside each bar and a table view
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
-- [Donut Chart](donut-chart.md) – Shares of a whole round a hole holding the total, with a legend of every slice and its share beside or under it, slices that sweep round and a total that counts up
+- [Pie Chart](pie-chart.md) – A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
 
 ## Changelog
 

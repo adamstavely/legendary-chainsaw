@@ -45,7 +45,7 @@ written to `values`, with `min` keeping that many on.
 ### When not to use
 
 - More than six options, or options that don't fit in one row – use [Combobox](combobox.md).
-- Filters across more than one facet, or more choices than fit in a row – use [Filter Menu](filter-menu.md).
+- Filters across more than one facet, or more choices than fit in a row – use [Facet Sidebar](facet-sidebar.md).
 - Turning one setting on and off – use a checkbox or a switch.
 - Actions (“Export”, “Share”) rather than a choice – use a [Button](button.md) for each.
 
@@ -574,7 +574,7 @@ toggle button, not pressed”.
 ## Related
 
 - [Combobox](combobox.md) – Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 ## Changelog

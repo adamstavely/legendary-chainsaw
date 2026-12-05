@@ -2,6 +2,7 @@ import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
   TcChatHistory,
+  type ChatArchiveDetail,
   type ChatContextChange,
   type ChatContextItem,
   type ChatConversation,
@@ -14,7 +15,7 @@ import {
 } from "../chat-history";
 import { h, useControlled } from "./internal";
 
-export type { ChatContextChange, ChatContextItem, ChatConversation, ChatFolder, ChatSummaryItem } from "../chat-history";
+export type { ChatArchiveDetail, ChatContextChange, ChatContextItem, ChatConversation, ChatFolder, ChatGroupBy, ChatStatus, ChatSummaryItem } from "../chat-history";
 
 const NO_CHATS: ChatConversation[] = [];
 const NO_CONTEXT: ChatContextItem[] = [];
@@ -31,6 +32,7 @@ const RawChatHistory = createComponent({
     onTcMove: "tc-move" as EventName<CustomEvent<ChatMoveDetail>>,
     onTcDelete: "tc-delete" as EventName<CustomEvent<ChatDeleteDetail>>,
     onTcRestore: "tc-restore" as EventName<CustomEvent<ChatDeleteDetail>>,
+    onTcArchive: "tc-archive" as EventName<CustomEvent<ChatArchiveDetail>>,
     onTcNewChat: "tc-new-chat" as EventName<CustomEvent<null>>,
     onTcContextChange: "tc-context-change" as EventName<CustomEvent<ChatContextChange>>,
   },
@@ -51,6 +53,7 @@ export type ChatHistoryProps = Omit<
   | "onTcMove"
   | "onTcDelete"
   | "onTcRestore"
+  | "onTcArchive"
   | "onTcNewChat"
   | "context"
   | "onTcContextChange"
@@ -79,6 +82,8 @@ export type ChatHistoryProps = Omit<
   onDelete?: (id: string, conversation: ChatConversation) => void;
   /** Called when Undo brings a deleted chat back */
   onRestore?: (id: string, conversation: ChatConversation) => void;
+  /** Called when a chat is archived (with `archivable`), before it leaves the list – return false to keep it */
+  onArchive?: (id: string, conversation: ChatConversation) => void | false;
   /** Called when New chat is pressed */
   onNewChat?: () => void;
   /** What's loaded as context now. Controlled when defined; otherwise the list keeps it, starting at `defaultContext` */
@@ -103,6 +108,7 @@ export function ChatHistory({
   onMove,
   onDelete,
   onRestore,
+  onArchive,
   onNewChat,
   context,
   defaultContext = NO_CONTEXT,
@@ -125,6 +131,9 @@ export function ChatHistory({
     onTcMove: (e: CustomEvent<ChatMoveDetail>) => onMove?.(e.detail.id, e.detail.folder),
     onTcDelete: (e: CustomEvent<ChatDeleteDetail>) => onDelete?.(e.detail.id, e.detail.conversation),
     onTcRestore: (e: CustomEvent<ChatDeleteDetail>) => onRestore?.(e.detail.id, e.detail.conversation),
+    onTcArchive: (e: CustomEvent<ChatArchiveDetail>) => {
+      if (onArchive?.(e.detail.id, e.detail.conversation) === false) e.preventDefault();
+    },
     onTcNewChat: () => onNewChat?.(),
     context: ctx.value,
     onTcContextChange: (e: CustomEvent<ChatContextChange>) => {

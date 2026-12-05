@@ -37,6 +37,14 @@
       ],
       "description": "\"emphasis\" paints the highlighted parts and steps the rest through quiet shades; \"categorical\" gives each its own ink"
     },
+    "total": {
+      "type": "string",
+      "description": "Shows the sum as a big headline in the header, with this label under it (e.g. \"Total\"); hovering a part rolls it to that part's value"
+    },
+    "delta": {
+      "type": "number",
+      "description": "The change on the period before in percent, e.g. 12.4 or -3 – a pill beside the headline (needs `total`)"
+    },
     "heading": {
       "type": "string",
       "description": "The heading, and the chart's name"

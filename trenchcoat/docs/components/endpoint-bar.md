@@ -42,7 +42,6 @@ at the end. Deprecated and Beta show as badges in words, and a short summary can
 
 - A first request with code to copy – use [Quickstart](quickstart.md).
 - A full request or response example – use [Code Block](code-block.md) or [JSON Viewer](json-viewer.md).
-- An app's own routes, not an API's – use [Route Map](route-map.md).
 
 ## Anatomy
 
@@ -511,5 +510,4 @@ are read after the name; the tooltip itself is hidden from screen readers. The e
 
 - [Quickstart](quickstart.md) – A first API request with the key filled in – cURL, Python, TypeScript and Go tabs over four numbered steps (Install, Set your key, Send a request, See the response), the key in an environment variable shown masked until revealed, Copy that warns when it copies the key, and Run it with the response the page passes back
 - [Code Block](code-block.md) – Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
-- [Route Map](route-map.md) – An app's routes as an indented list with :params picked out, a status mark and word, load time and last visit; status chips filter it, and pressing a route opens it.
 - [JSON Viewer](json-viewer.md) – A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog

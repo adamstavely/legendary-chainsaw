@@ -44,7 +44,7 @@ quality, pattern, when and on what it was captured, and a note – opens below t
 
 - Every biometric at once – face, iris, voice and the rest – use [Biometric Status](biometric-status.md).
 - Which checks cover which parts – use [Coverage Matrix](coverage-matrix.md).
-- Guiding someone through capture step by step – use [Setup Guide](setup-guide.md).
+- Guiding someone through capture step by step – use [Progress Tracker](progress-tracker.md).
 - A gallery of images to browse – use [Image Grid](image-grid.md).
 
 ## Anatomy
@@ -504,7 +504,7 @@ What it renders doesn't grow with prints (tested to 1,000 items).
 
 - [Biometric Status](biometric-status.md) – Where someone's biometric enrolment stands – face, fingerprints, iris, voice and more, each with its status, detail and quality meter, the count enrolled and an optional match score
 - [Coverage Matrix](coverage-matrix.md) – Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Image Grid](image-grid.md) – Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
 
 ## Changelog

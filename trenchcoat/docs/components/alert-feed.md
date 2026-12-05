@@ -45,7 +45,7 @@ someone reading it. New alerts slide in and are announced politely, several at o
 
 - Messages for the person using the app – use [Notifications](notifications.md).
 - A short toast that something happened – use [Notification Stack](notification-stack.md).
-- People or accounts to keep an eye on, rather than events – use [Watchlist](watchlist.md).
+- People or accounts to keep an eye on, rather than events – use [Record List](record-list.md).
 - Work assigned to agents – use [Agent Inbox](agent-inbox.md).
 
 ## Anatomy
@@ -508,7 +508,7 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 
 ## Related
 
-- [Watchlist](watchlist.md) – The people, accounts or entities a team is watching, most at risk first – avatar, reference, case tag and a risk badge in words, with a count, filters by risk and View all
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Notifications](notifications.md) – The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 - [Notification Stack](notification-stack.md) – Notice cards stacked behind each other – dismiss the front one to reveal the next
 - [Agent Inbox](agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo

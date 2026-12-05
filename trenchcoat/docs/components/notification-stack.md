@@ -41,8 +41,8 @@ line art in its corner.
 ### When not to use
 
 - Brief confirmations of something the person just did (“Saved”) – use [Toaster](toaster.md).
-- Advice and how-tos people can browse – use [Tips Panel](tips-panel.md).
-- Onboarding steps with progress – use [Setup Guide](setup-guide.md).
+- Advice and how-tos people can browse – use [Progress Tracker](progress-tracker.md).
+- Onboarding steps with progress – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -392,5 +392,4 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 ## Related
 
 - [Toaster](toaster.md) – Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss
-- [Tips Panel](tips-panel.md) – Grid of short tips with one action each – taken tips turn into a done state
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play

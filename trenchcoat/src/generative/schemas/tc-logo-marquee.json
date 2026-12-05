@@ -27,8 +27,8 @@
     "rows": {
       "type": "number",
       "enum": [
-        1,
-        2
+        2,
+        1
       ],
       "description": "1, or 2 for a second row in the opposite direction (the logos are split between the rows)"
     },

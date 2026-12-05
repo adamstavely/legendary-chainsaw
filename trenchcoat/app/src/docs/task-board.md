@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: agent-queue, progress-tracker, coverage-matrix, filter-menu, data-table
+related: agent-queue, progress-tracker, coverage-matrix, facet-sidebar, data-table
 ---
 
 ## Overview

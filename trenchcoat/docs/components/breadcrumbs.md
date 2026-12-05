@@ -43,7 +43,7 @@ button that copies the trail as text.
 
 - The app's main sections – use [Header Nav](../blocks/header-nav.md).
 - Choosing a place in a hierarchy – use [Tree Select](tree-select.md).
-- A list of documents in a folder – use [Document List](document-list.md).
+- A list of documents in a folder – use [Record List](record-list.md).
 - Jumping anywhere by name – use [Command Menu](command-menu.md).
 
 ## Anatomy
@@ -411,7 +411,7 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 - [Header Nav](../blocks/header-nav.md) – The right end of an app header – notifications bell, app picker and the person's avatar, which opens their account card; one popover at a time, the three as one set of round buttons, and it fits a 320 px header (uses `@adamstavely/trenchcoat/react`: `notifications`, `app-picker`, `profile-menu`)
 - [Tree Select](tree-select.md) – Pick one or many from a nested hierarchy: the picked path in the field, a filterable tree with the parents of every match kept, ARIA tree keys, and parent checkboxes that check what's beneath them
-- [Document List](document-list.md) – Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Command Menu](command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 
 ## Changelog

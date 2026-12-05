@@ -42,7 +42,7 @@ sample sizes and a line that sums it all up. A segment switch reads the same cha
 ### When not to use
 
 - Scores day by day with every change on the axis – use [Quality Trend](quality-trend.md).
-- One drop that needs a decision now – use [Quality Drop](quality-drop.md).
+- One drop that needs a decision now – use [Anomaly Card](anomaly-card.md).
 - Two single runs step by step – use [Run Compare](run-compare.md).
 - Before and after for many items with no verdict – use [Dumbbell Chart](dumbbell-chart.md).
 
@@ -509,6 +509,6 @@ status region.
 ## Related
 
 - [Quality Trend](quality-trend.md) – Judge scores on live chats day by day – a line per criterion with a band from its sample size, the changes pinned on the time axis, a sentence saying what moved since the latest one, a 7 / 30 / 90-day switch, criterion toggles and a table view
-- [Quality Drop](quality-drop.md) – One drop in a judge score on live chats – what fell and since when, a small chart round it, the likely cause with how sure in words and failing chats as quotes, the topics it clusters in, and Roll back (after saying what reverts), Investigate or Dismiss as expected
+- [Anomaly Card](anomaly-card.md) – One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo
 - [Run Compare](run-compare.md) – Two runs or two prompt versions side by side – outputs, steps, cost and time, with every difference highlighted
 - [Dumbbell Chart](dumbbell-chart.md) – Two values per item, before and after or target and actual, as a hollow and a solid dot joined by a bar, ordered by the second, the biggest move emphasised, bars that stretch in, and a table view

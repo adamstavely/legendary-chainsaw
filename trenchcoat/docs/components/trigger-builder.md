@@ -47,7 +47,7 @@ the last request went.
 ### When not to use
 
 - Picking a date range to look at data – use [Date Range Picker](date-range-picker.md).
-- Filtering a list or a table by conditions – use [Filter Menu](filter-menu.md).
+- Filtering a list or a table by conditions – use [Facet Sidebar](facet-sidebar.md).
 - Picking one event or item from a long list, with nothing else to set – use [Combobox](combobox.md).
 
 ## Anatomy
@@ -535,7 +535,7 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -565,11 +565,11 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of events replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | events: first render, 143 nodes; update 0.5 ms |
-| 1,000 items | 3.3 ms | events: first render, 143 nodes; update 0.5 ms |
+| First render | **2.4 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of events replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | events: first render, 143 nodes; update 0.3 ms |
+| 1,000 items | 2.5 ms | events: first render, 143 nodes; update 0.3 ms |
 
 What it renders doesn't grow with events (tested to 1,000 items).
 
@@ -619,7 +619,7 @@ What it renders doesn't grow with events (tested to 1,000 items).
 ## Related
 
 - [Date Range Picker](date-range-picker.md) – Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Combobox](combobox.md) – Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
 - [Segmented Control](segmented-control.md) – Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 

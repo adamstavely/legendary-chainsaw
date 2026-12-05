@@ -44,7 +44,7 @@ a warning. Run it hands the request to the page, which sends it and passes the r
 - A single code sample with nothing to set up – use [Code Block](code-block.md).
 - One endpoint's heading on a reference page – use [Endpoint Bar](endpoint-bar.md).
 - Entering or storing a secret – use [Secret Field](secret-field.md).
-- A checklist of setup tasks across a product – use [Setup Guide](setup-guide.md).
+- A checklist of setup tasks across a product – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -542,4 +542,4 @@ the warning.
 - [Code Block](code-block.md) – Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
 - [Endpoint Bar](endpoint-bar.md) – One API endpoint on one line – the method as a badge in its colour and its word, the base URL or an environment select, the path with each {param} picked out and described on hover and focus, Deprecated and Beta badges, Copy URL and Try it
 - [Secret Field](secret-field.md) – A masked credential input with an explicit reveal control
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play

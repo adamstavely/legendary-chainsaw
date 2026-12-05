@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: line-chart, area-chart, box-plot, sparkline
+related: line-chart, box-plot, sparkline
 ---
 
 ## Overview
@@ -27,7 +27,7 @@ the range, with a Show all button to undo it.
 
 ## When not to use
 
-- One value per period – use [Line Chart](#/line-chart) or [Area Chart](#/area-chart).
+- One value per period – use [Line Chart](#/line-chart).
 - The spread of many values without an order in time – use [Box Plot](#/box-plot).
 - A trend inside a sentence or a table cell – use [Sparkline](#/sparkline).
 

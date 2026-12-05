@@ -48,7 +48,7 @@ the range, with a Show all button to undo it.
 
 ### When not to use
 
-- One value per period – use [Line Chart](line-chart.md) or [Area Chart](area-chart.md).
+- One value per period – use [Line Chart](line-chart.md).
 - The spread of many values without an order in time – use [Box Plot](box-plot.md).
 - A trend inside a sentence or a table cell – use [Sparkline](sparkline.md).
 
@@ -564,7 +564,6 @@ No slots: everything it shows comes from its properties.
 ## Related
 
 - [Line Chart](line-chart.md) – Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
-- [Area Chart](area-chart.md) – Totals and their make-up over time as filled areas – stacked, stacked to 100% or overlapping – with names at their ends, the nearest month read across every series, and a table view
 - [Box Plot](box-plot.md) – How values spread within each group – quartile boxes with medians, whiskers to 1.5 IQR and outlier rings, or violins, or both – the highest median emphasised, boxes that open from their medians, and a table view
 - [Sparkline](sparkline.md) – A small trend chart that sits in text or a table cell – line, area, bars or win-loss, sized from the text – with markers, a reference line, a tone for which way it went and, when interactive, a tooltip per point
 

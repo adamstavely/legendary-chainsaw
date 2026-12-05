@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: trace-waterfall, run-receipt, waterfall-chart, spend-breakdown
+related: trace-waterfall, run-receipt, waterfall-chart, breakdown-chart
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ the bars glide to their new places and the total rolls up to its new figure. A r
 - When each step ran and how long it took – use `trace-waterfall`.
 - A printable cost record with tables per model and tool – use `run-receipt`.
 - A general bridge from one figure to another – use `waterfall-chart`.
-- Spend across many runs, by model, feature or team – use `spend-breakdown`.
+- Spend across many runs, by model, feature or team – use `breakdown-chart`.
 
 ## Anatomy
 

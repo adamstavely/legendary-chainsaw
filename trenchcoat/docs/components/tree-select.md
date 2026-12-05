@@ -43,7 +43,7 @@ value under `name`, checks `required`, and resets with the form.
 ### When not to use
 
 - A flat list – use [Combobox](combobox.md).
-- Narrowing a list or a table by several facets – use [Filter Menu](filter-menu.md).
+- Narrowing a list or a table by several facets – use [Facet Sidebar](facet-sidebar.md).
 - Showing where someone is in a hierarchy, not choosing from it – use [Breadcrumbs](breadcrumbs.md).
 - Free-text labels people make up as they go – use [Tag Input](tag-input.md).
 
@@ -567,7 +567,7 @@ What it renders doesn't grow with options (tested to 1,000 items).
 ## Related
 
 - [Combobox](combobox.md) – Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Breadcrumbs](breadcrumbs.md) – Where you are in a hierarchy as a trail of links: the current page last, the middle folding into "…" when it doesn't fit or passes `max`, a cancelable `tc-navigate` for routing, and Copy path
 - [Tag Input](tag-input.md) – A field of free-text chips: add with Enter, a comma or Tab, or paste several at once, with suggestions, a limit, no duplicates, your own validation with the reason shown, and keyboard removal
 

@@ -42,7 +42,7 @@ made, and says so if it fails.
 
 - An agent asking permission for an action it's about to take – use [Approval Card](approval-card.md).
 - Choosing a model from a full list, with no single recommendation – use [Model Picker](model-picker.md).
-- Passive advice and how-tos with nothing to accept – use [Tips Panel](tips-panel.md).
+- Passive advice and how-tos with nothing to accept – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -541,4 +541,4 @@ What it renders doesn't grow with options (tested to 1,000 items).
 
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Model Picker](model-picker.md) – The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, while the tray rolls the first-token time and price
-- [Tips Panel](tips-panel.md) – Grid of short tips with one action each – taken tips turn into a done state
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
