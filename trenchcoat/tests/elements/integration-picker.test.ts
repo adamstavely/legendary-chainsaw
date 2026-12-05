@@ -30,6 +30,9 @@ describe("tc-integration-picker", () => {
   test("the host is the root; the list is grouped into Connected and Available", async () => {
     const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker></tc-integration-picker>`);
     expect(el.dataset.ui).toBe("ip");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect([...el.querySelectorAll('[role="group"]')].map((g) => g.getAttribute("aria-label"))).toEqual(["Connected", "Available"]);
     expect(el.querySelector(".ui-ip__count")!.textContent).toBe("3 of 10 connected");

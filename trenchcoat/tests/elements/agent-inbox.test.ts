@@ -25,7 +25,7 @@ describe("tc-agent-inbox", () => {
   test("the host is the root; heading, lanes and counts", async () => {
     const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox heading="Agent tasks" .tasks=${[waiting, done]}></tc-agent-inbox>`);
     expect(el.dataset.ui).toBe("ai");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.dataset.view).toBe("board");
     expect(el.querySelector(".ui-ai__heading")!.textContent).toContain("Agent tasks");
     expect([...el.querySelectorAll("section")].map((s) => s.getAttribute("aria-label"))).toEqual(["Needs you", "Running", "Done"]);
@@ -37,7 +37,7 @@ describe("tc-agent-inbox", () => {
 
   test("the action button shows in Standard only", async () => {
     const onClick = vi.fn();
-    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .action=${{ label: "New task", onClick }} .tasks=${[waiting]}></tc-agent-inbox>`);
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look="standard" .action=${{ label: "New task", onClick }} .tasks=${[waiting]}></tc-agent-inbox>`);
     el.querySelector<HTMLButtonElement>(".ui-ai__action")!.click();
     expect(onClick).toHaveBeenCalledTimes(1);
     el.look = "clean";

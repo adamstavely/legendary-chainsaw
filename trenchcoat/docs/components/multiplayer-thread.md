@@ -9,7 +9,7 @@
 One chat thread shared by several people and one model – grouped messages with names, joins and leaves, who's here and typing, @-mentions, a switch for whether the model answers every message or only when mentioned, and "Replying to" on its answers
 
 - **Element:** `<tc-multiplayer-thread>`
-- **Size:** 21.4 KB gzip · 73.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.9 KB gzip · 75.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,7 +205,7 @@ export class MultiplayerThreadExample {
 | `hideMode` | `hide-mode` | `boolean` | `false` | Hides the mode switch – the page decides when the model answers |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for times |
 | `labels` | – | `Partial<MultiplayerThreadLabels>` | `{}` | Words the page can rename, merged over defaultMultiplayerThreadLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

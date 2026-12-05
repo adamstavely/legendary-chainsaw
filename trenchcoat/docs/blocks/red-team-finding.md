@@ -9,7 +9,7 @@
 What an adversarial test broke – a findings list, then the picked one's severity, failed invariants, scenario, evidence and a response timeline with undo (uses `@adamstavely/trenchcoat/react`: `agent-ledger`, `button`)
 
 - **Element:** `<tc-red-team-finding>`
-- **Size:** 18.6 KB gzip · 72.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.1 KB gzip · 75.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,7 +198,7 @@ export class RedTeamFindingExample {
 | `severityLabels` | – | `Partial<Record<FindingSeverity, string>> \| undefined` | `undefined` | Words for the severities – merged over the plain-English defaults |
 | `statusLabels` | – | `Partial<Record<FindingStatus, string>> \| undefined` | `undefined` | Words for the statuses – merged over the plain-English defaults |
 | `heading` | `heading` | `string` | `"Findings"` | The list's heading – "Findings" by default |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

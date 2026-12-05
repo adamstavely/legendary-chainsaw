@@ -118,9 +118,9 @@ export const STATUS_KIND_ATTR = "data-tc-status";
 export function breakdownStatusIcon({ kind, color = "currentColor", look }: { kind: BreakdownStatusKind; color?: string; look?: Look }): SVGSVGElement {
   const NS = "http://www.w3.org/2000/svg";
   const el = document.createElementNS(NS, "svg");
-  for (const [k, v] of Object.entries(breakdownStatusFrame(color, look ?? "standard"))) el.setAttribute(k, v);
+  for (const [k, v] of Object.entries(breakdownStatusFrame(color, look ?? "clean"))) el.setAttribute(k, v);
   if (!look) el.setAttribute(STATUS_KIND_ATTR, kind);
-  for (const [tag, attrs] of breakdownStatusShapes(kind, color, look ?? "standard")) {
+  for (const [tag, attrs] of breakdownStatusShapes(kind, color, look ?? "clean")) {
     const child = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs)) child.setAttribute(k, v);
     el.append(child);

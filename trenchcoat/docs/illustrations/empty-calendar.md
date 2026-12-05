@@ -9,7 +9,7 @@
 Stack of calendar cards marked empty, fanning out on hover; the shimmer runs a few cycles and rests
 
 - **Element:** `<tc-empty-calendar>`
-- **Size:** 6.1 KB gzip · 17.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 18.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

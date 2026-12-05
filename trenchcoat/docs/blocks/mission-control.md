@@ -9,7 +9,7 @@
 The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom, and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 29.1 KB gzip · 118.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.5 KB gzip · 120.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,7 +217,7 @@ export class MissionControlExample {
 | `selectable` | `selectable` | `boolean` | `false` | Agent cards are buttons that fire tc-select |
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Answers from the tree's "needs you" and "failed" windows; it may return a promise – the Agent Tree's `resolver` |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – dollars by default, e.g. "$0.42" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

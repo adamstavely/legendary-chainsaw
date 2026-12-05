@@ -9,8 +9,8 @@
 How each item changed between two moments, as lines from first value to last, the biggest rise emphasised, names and values nudged apart on both sides, lines that draw themselves in, and a table view
 
 - **Element:** `<tc-slope-chart>`
-- **Size:** 17.1 KB gzip · 48.7 KB min, on a page that has Lit · [Performance](#performance)
-- **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
+- **Size:** 24.4 KB gzip · 71.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
 | --- | --- |
@@ -52,7 +52,7 @@ the chart scrolls into view and glide when the data changes. Ported from ztd-cha
 
 *Turn on “Show anatomy” on the example to see each part numbered on the live component.*
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Period** `.ui-slc__period` – the heading over each side
 3. **Line** `.ui-slc__line` – one per item, from its first value to its last; the emphasised one in the accent
 4. **Dot** `.ui-slc__dot` – at each end of a line
@@ -183,6 +183,7 @@ export class SlopeChartExample {
 | `changeLabel` | `change-label` | `string` | `"Change"` | The name of the change in the tooltip |
 | `heading` | `heading` | `string` | `""` | The heading, and the chart's name |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
+| `altText` | `alt-text` | `string` | `""` | Your own words for what the chart shows – the point it makes ("Genomics processed nearly twice as many samples as Imaging"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it |
 | `data` | – | `readonly T[]` | `[]` | The rows to draw |
 | `highlight` | – | `Highlight<T> \| undefined` | `undefined` | What to emphasise: an index, a label, a list of them, "max", "min", "first", "last", "none", or a test |
 | `format` | – | `FormatSpec \| undefined` | `undefined` | How values are written: "number", "integer", "percent", "compact", "currency", Intl options, or a function |
@@ -198,7 +199,8 @@ export class SlopeChartExample {
 | `view` | `view` | `ChartView` | `"chart"` | The chart or the same numbers as a table. Changed by the Table button unless a tc-view-change listener calls preventDefault() |
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -208,6 +210,7 @@ export class SlopeChartExample {
 | `tc-view-change` | – | Yes | The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was |
 | `tc-mark-hover` | – | No | The pointer or keyboard moved to a line, or off them ({ event }: ChartMarkHover) |
 | `tc-mark-click` | – | No | A line was clicked, or picked with Enter or Space ({ event }: ChartMarkClick) |
+| `tc-export` | – | Yes | Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads |
 
 #### Methods
 
@@ -215,6 +218,8 @@ export class SlopeChartExample {
 | --- | --- | --- |
 | `replay()` | `void` | Plays the entrance again |
 | `linkActive(key: string \| null)` | `void` | Shows the mark with this event key (or none) as active, as an echo of another chart – drawn, but with no tooltip, announcement or event – for charts that move together (tc-small-multiples). A mark the chart's own pointer or keyboard is on wins |
+| `toCsv()` | `void` | The table's numbers as CSV text – what Download CSV saves |
+| `toSvg()` | `void` | The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn |
 
 #### Component tokens
 
@@ -256,7 +261,7 @@ export class SlopeChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-slope-chart :format="…">` | `<tc-slope-chart [format]="…">` | `<tc-slope-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-slope-chart :labels="…">` | `<tc-slope-chart [labels]="…">` | `<tc-slope-chart {labels}>` |
 
-*Also attributes: `start`, `end`, `start-label`, `end-label`, `change-label`, `heading`, `description`, `unit` and 11 more – see the API table.*
+*Also attributes: `start`, `end`, `start-label`, `end-label`, `change-label`, `heading`, `description`, `alt-text` and 13 more – see the API table.*
 
 ### Events
 
@@ -265,6 +270,7 @@ export class SlopeChartExample {
 | `tc-view-change` | Yes | `el.addEventListener("tc-view-change", (e) => …)` | `ref.current.addEventListener("tc-view-change", …)` | `@tc-view-change="…"` | `(tc-view-change)="…($event)"` | `el.addEventListener("tc-view-change", …)` |
 | `tc-mark-hover` | No | `el.addEventListener("tc-mark-hover", (e) => …)` | `onMarkHover={…}` | `@tc-mark-hover="…"` | `(tc-mark-hover)="…($event)"` | `el.addEventListener("tc-mark-hover", …)` |
 | `tc-mark-click` | No | `el.addEventListener("tc-mark-click", (e) => …)` | `onMarkClick={…}` | `@tc-mark-click="…"` | `(tc-mark-click)="…($event)"` | `el.addEventListener("tc-mark-click", …)` |
+| `tc-export` | Yes | `el.addEventListener("tc-export", (e) => …)` | `onTcExport={…}` | `@tc-export="…"` | `(tc-export)="…($event)"` | `el.addEventListener("tc-export", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
@@ -392,7 +398,7 @@ No slots: everything it shows comes from its properties.
 | `title` | `string` | The heading, and the chart's name |
 | `view` | `ChartView` | The chart or the table – controlled when given |
 | `defaultView` | `ChartView` | The view on mount when `view` isn't controlled |
-| `onViewChange` | `(view: ChartView) => void` | The Table button was pressed |
+| `onViewChange` | `(view: ChartView) => void` | View table or View as chart was picked in the ⋮ menu |
 | `onMarkHover` | `(event: ChartEvent \| null) => void` | The pointer or keyboard moved to a mark (null: off them) |
 | `onMarkClick` | `(event: ChartEvent) => void` | A mark was clicked, or picked with Enter or Space |
 
@@ -414,9 +420,14 @@ No slots: everything it shows comes from its properties.
 
 - The plot is a group named by the heading, with the chart described in words (the two periods, then each item from
   one value to the other).
-- A table of every item is always there for screen readers; the Table button shows it to everyone.
+- A table of every item is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the item with both values and its position ("Genomics: 2024 31% → 2025 38%, 1 of 5").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ### Every component
 
@@ -430,7 +441,7 @@ No slots: everything it shows comes from its properties.
 | Browser | Works fully from | Set by |
 | --- | --- | --- |
 | Chrome / Edge | **123** | light-dark() |
-| Firefox | **120** | light-dark() |
+| Firefox | **121** | :has() |
 | Safari (macOS) | **17.5** | light-dark() |
 | Safari (iOS, iPadOS) | **17.5** | light-dark() |
 
@@ -443,10 +454,14 @@ No slots: everything it shows comes from its properties.
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | internal/chart/element, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | internal/chart/element | Components adapt to the width they're given, not the window's. |
+| inert | 102 | 112 | 15.5 | 15.5 | internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/chart/element | Focus rings for keyboard users. |
+| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
+| inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element | – |
+| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
 ### Progressive
@@ -456,8 +471,9 @@ No slots: everything it shows comes from its properties.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | internal/chart/element | Scrollbars keep the browser's default width. |
+| Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/chart/element, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/chart/element, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -508,10 +524,10 @@ No slots: everything it shows comes from its properties.
 ### Runtime
 
 - At rest with the demo's data: **60 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop).
-- No timers.
+- Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
+- Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
 - Stops or pauses off screen and under reduced motion.
-- Observers: `ResizeObserver` (internal/chart/element – TcChartElement), `IntersectionObserver` (internal/chart/element – TcChartElement), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController).
+- Observers: `ResizeObserver` (internal/chart/element – TcChartElement), `IntersectionObserver` (internal/chart/element – TcChartElement), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (internal/popover – PopoverController).
 - Listens on the page: `document pointerdown` (internal/chart/element – TcChartElement).
 - Reads the clock: `performance.now()` (internal/chart/motion-controller – clock).
 

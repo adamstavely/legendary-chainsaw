@@ -71,6 +71,7 @@ export class TcParetoChart<T = Row> extends TcChartElement<ParetoBar | null, T> 
   @property({ attribute: false }) accessor paretoLabels: Partial<ParetoLabels> = {};
 
   protected override readonly kind = "Pareto chart";
+  protected override sums = true;
   protected override readonly icon = paretoIcon;
   protected override defaultDuration = 650;
   protected override stagger = 55;

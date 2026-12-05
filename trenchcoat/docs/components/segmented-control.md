@@ -9,7 +9,7 @@
 Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 
 - **Element:** `<tc-segmented-control>`
-- **Size:** 10.3 KB gzip · 42.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 43.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class SegmentedControlExample {
 | `multiple` | `multiple` | `boolean` | `false` | Several options can be on at once: a group of toggle buttons, read from and written to `values` |
 | `values` | – | `string[]` | `[]` | With `multiple`: the options that are on. Changed by the user unless a tc-values-change listener calls preventDefault() |
 | `min` | `min` | `number` | `0` | With `multiple`: how many options must stay on – the last ones can't be turned off |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

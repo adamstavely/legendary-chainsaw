@@ -9,7 +9,7 @@
 Who keeps turning up alongside a subject – accounts, cards, devices or people ranked by shared events, each with a strength in words and bars, a score, the share of events, a count per source and when last seen, opening onto the shared events themselves
 
 - **Element:** `<tc-co-occurrence>`
-- **Size:** 9.7 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class CoOccurrenceExample {
 | `thresholds` | – | `{ always: number; frequent: number }` | `{ always: 0.75, frequent: 0.4 }` | The lowest shares, from 0 to 1, that count as Always together and Frequent; below Frequent is Occasional |
 | `strengthLabels` | – | `Partial<Record<CoStrength, string>>` | `{}` | The strengths' names, merged over the defaults (Always together, Frequent, Occasional) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

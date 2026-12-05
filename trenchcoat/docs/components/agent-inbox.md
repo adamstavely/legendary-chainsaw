@@ -9,7 +9,7 @@
 All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
 
 - **Element:** `<tc-agent-inbox>`
-- **Size:** 15.1 KB gzip · 59.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.5 KB gzip · 61.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,7 +201,7 @@ export class AgentInboxExample {
 | `since` | `since` | `number \| undefined` | `undefined` | The start of the recap's period, in epoch ms – when you left. Set, Recap joins the layout switch |
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, in epoch ms – the recap's period ends here and the clocks of waiting and running tasks hold at it; unset reads the clock |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for the recap's times of day |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

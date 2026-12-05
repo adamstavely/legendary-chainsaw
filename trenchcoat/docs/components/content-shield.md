@@ -9,7 +9,7 @@
 Keeps content unloaded until someone chooses to see it – a picture, the reason and Show, with the content cloned in only on reveal and removed again on Hide
 
 - **Element:** `<tc-content-shield>`
-- **Size:** 6.7 KB gzip · 19.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 20.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -164,7 +164,7 @@ export class ContentShieldExample {
 | `revealLabel` | `reveal-label` | `string` | `""` | The reveal button's words |
 | `hideLabel` | `hide-label` | `string` | `""` | The hide button's words |
 | `labels` | – | `Partial<ContentShieldLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

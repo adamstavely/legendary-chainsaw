@@ -207,11 +207,15 @@ describe("tc-review-conflict", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe: no violations in either look (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
-        <tc-review-conflict item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict look="standard" item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict look="clean" item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict look="standard" heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
         <tc-review-conflict look="clean" heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
-        <tc-review-conflict heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict look="standard" heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict look="clean" heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
       </div>`);
-      wrap.querySelectorAll<HTMLInputElement>('input[type="radio"]')[2].click();
+      // Pick a verdict in the open conflict, in each look
+      for (const el of [...wrap.querySelectorAll("tc-review-conflict")].slice(0, 2)) el.querySelectorAll<HTMLInputElement>('input[type="radio"]')[2].click();
       await settle();
       await wait(400);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

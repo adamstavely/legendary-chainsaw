@@ -9,7 +9,7 @@
 Streaming JSON as a typed tree, checked against its schema as it arrives – missing and invalid fields flagged, copy as JSON or code
 
 - **Element:** `<tc-structured-output>`
-- **Size:** 14.1 KB gzip · 44.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 45.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,7 +204,7 @@ export class StructuredOutputExample {
 | `issues` | – | `StructuredOutputIssue[]` | – | Everything the schema check found so far, in document order |
 | `syntaxError` | – | `StructuredOutputSyntaxError \| null` | – | Where the text stopped being JSON, if it did |
 | `complete` | – | `boolean` | – | The value has arrived in full: its outermost bracket closed |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

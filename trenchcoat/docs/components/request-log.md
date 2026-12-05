@@ -9,7 +9,7 @@
 Every request an app made to a model provider, one line each – time, provider and model, endpoint, status with errors in words ("429 Rate limited"), latency with a bar, tokens in and out, cost and cache hit; status-class and model chips, and a request that opens to its bodies and headers with secrets masked and Copy as cURL
 
 - **Element:** `<tc-request-log>`
-- **Size:** 23.9 KB gzip · 84.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.3 KB gzip · 85.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class RequestLogExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times, numbers and amounts |
 | `maxHeight` | `max-height` | `number` | `360` | Height in px at which the list scrolls |
 | `labels` | – | `Partial<RequestLogLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

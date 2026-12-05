@@ -9,7 +9,7 @@
 A folder scene for where a folder stands – empty, shared, syncing, archived, locked or restricted – each with its own badge, colour, finite motion and words, which follow the status unless `caption` sets its own
 
 - **Element:** `<tc-folder-status>`
-- **Size:** 6.4 KB gzip · 18.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.8 KB gzip · 19.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

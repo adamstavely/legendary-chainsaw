@@ -411,7 +411,8 @@ describe("tc-text-to-speech", () => {
     test(`axe (${theme}): no violations in either look, reading with a word marked, and unsupported`, async () => {
       const speech = installSpeech(VOICES);
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
-        <tc-text-to-speech heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
+        <tc-text-to-speech look="standard" heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
+        <tc-text-to-speech look="clean" heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
         <tc-text-to-speech look="clean" heading="Harrow Point light" .text=${TEXT}></tc-text-to-speech>
       </div>`);
       for (const el of wrap.querySelectorAll<TcTextToSpeech>("tc-text-to-speech")) {
@@ -419,7 +420,7 @@ describe("tc-text-to-speech", () => {
         await settle();
         speech.last().onboundary!({ name: "word", charIndex: 4 });
       }
-      wrap.querySelectorAll<TcTextToSpeech>("tc-text-to-speech")[1].pause();
+      wrap.querySelectorAll<TcTextToSpeech>("tc-text-to-speech")[2].pause();
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

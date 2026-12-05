@@ -9,7 +9,7 @@
 One side panel beside a chat, with a tab per open item – an artifact, a file, a source or a preview – resized from its edge, folded to a rail of icons, closed with Escape, and a full-width sheet when space is narrow
 
 - **Element:** `<tc-panel-dock>`
-- **Size:** 8.7 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 29.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class PanelDockExample {
 | `breakpoint` | `breakpoint` | `number` | `640` | Below this width of its parent, px, the panel becomes a full-width sheet over the page; 0 never |
 | `side` | `side` | `PanelDockSide` | `"right"` | Which side of the chat the panel docks on – the splitter is on the other edge |
 | `labels` | – | `Partial<PanelDockLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

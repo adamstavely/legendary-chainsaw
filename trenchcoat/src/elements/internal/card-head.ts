@@ -41,6 +41,10 @@ export type CardHead = {
   aside?: unknown;
   /** Keep the aside on the title's line, and wrap the title instead (a dialog's Close button) */
   keepAside?: boolean;
+  /** A quiet line under the aside – a version and date – level with the subtitle: the header lines up at the bottom */
+  meta?: unknown;
+  /** "lg": a larger icon box (28 → 40px in Standard), the glyph in step – a dialog's header */
+  iconSize?: "lg";
 };
 
 /** Renders the icon box unless the element rendering it has `hideIcon` set – read from the part's host, so the
@@ -55,12 +59,12 @@ class HeadIcon extends Directive {
 }
 const headIcon = directive(HeadIcon);
 
-export function cardHead({ icon, picture, pictureShape = "round", title, subtitle, id, level = 3, aside, keepAside = false }: CardHead) {
+export function cardHead({ icon, picture, pictureShape = "round", title, subtitle, id, level = 3, aside, keepAside = false, meta, iconSize }: CardHead) {
   const heading =
     level === 2
       ? html`<h2 class="tc-head__title" id=${ifDefined(id)}>${title}</h2>`
       : html`<h3 class="tc-head__title" id=${ifDefined(id)}>${title}</h3>`;
-  return html`<div class="tc-head" ?data-keep-aside=${keepAside}>
+  return html`<div class="tc-head" ?data-keep-aside=${keepAside} ?data-meta=${!!meta} data-icon=${ifDefined(iconSize)}>
     <div class="tc-head__main">${(() => {
       const box = html`<span class="tc-head__icon" aria-hidden="true" data-picture=${ifDefined(picture != null ? pictureShape : undefined)}
       >${picture != null
@@ -74,7 +78,11 @@ export function cardHead({ icon, picture, pictureShape = "round", title, subtitl
     <div class="tc-head__text">
       ${heading}${subtitle ? html`<p class="tc-head__sub">${subtitle}</p>` : nothing}
     </div></div>
-    ${aside ? html`<div class="tc-head__aside">${aside}</div>` : nothing}
+    ${meta
+      ? html`<div class="tc-head__aside"><span class="tc-head__tools">${aside}</span><span class="tc-head__meta">${meta}</span></div>`
+      : aside
+        ? html`<div class="tc-head__aside">${aside}</div>`
+        : nothing}
   </div>`;
 }
 
@@ -97,5 +105,16 @@ export const cardHeadCss = /* css */ `
 .tc-head[data-keep-aside] { flex-wrap: nowrap; }
 .tc-head[data-keep-aside] > .tc-head__main { flex-basis: 0; min-width: 0; }
 .tc-head__aside { flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2); margin-left: auto; min-width: 0; }
+/* meta: the aside is a column – the tools, then the meta line, level with the subtitle */
+.tc-head[data-meta] { align-items: flex-end; }
+.tc-head[data-meta] > .tc-head__aside { flex-direction: column; align-items: flex-end; gap: var(--tc-space-1); }
+/* The text keeps to the bottom of its row, so the subtitle's last line and the meta share a bottom edge whatever the
+   fonts make of the text's height beside the icon */
+.tc-head[data-meta] .tc-head__text { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; }
+.tc-head__tools { display: flex; align-items: center; gap: var(--tc-space-2); }
+.tc-head__meta { color: var(--tc-subtitle-color); font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); white-space: nowrap; }
+/* iconSize "lg": the box and the glyph scaled from the header tokens, so both looks keep their proportions */
+.tc-head[data-icon="lg"] .tc-head__icon { width: calc(var(--tc-head-icon-size) * 10 / 7); height: calc(var(--tc-head-icon-size) * 10 / 7); }
+.tc-head[data-icon="lg"] .tc-head__icon > svg.tc-head__glyph { width: calc(var(--tc-head-glyph) * 1.4); height: calc(var(--tc-head-glyph) * 1.4); }
 @media (forced-colors: active) { .tc-head__icon { border: 1px solid CanvasText; } }
 `;

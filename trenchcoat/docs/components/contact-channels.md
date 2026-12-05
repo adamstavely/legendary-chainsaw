@@ -9,7 +9,7 @@
 The ways to reach a person or an account, grouped as Email, Phone, Messaging and Address – each masked until shown, with its role, when it was last used, how far it's verified, Copy and the page's own actions
 
 - **Element:** `<tc-contact-channels>`
-- **Size:** 9.2 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class ContactChannelsExample {
 | `masked` | `masked` | `boolean` | `true` | Masks values until revealed; set false to show them in full |
 | `revealed` | – | `string[]` | `[]` | The ids whose values are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

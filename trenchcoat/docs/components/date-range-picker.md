@@ -9,7 +9,7 @@
 Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
 
 - **Element:** `<tc-date-range-picker>`
-- **Size:** 14.0 KB gzip · 64.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.4 KB gzip · 66.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class DateRangePickerExample {
 | `max` | – | `Date \| undefined` | `undefined` | Days after this can't be picked – defaults to today |
 | `min` | – | `Date \| undefined` | `undefined` | Days before this can't be picked – unset, there is no lower limit |
 | `today` | – | `Date \| undefined` | `undefined` | "Today" for the presets – defaults to the real day, read when the element connects |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

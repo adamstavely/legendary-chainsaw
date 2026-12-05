@@ -9,7 +9,7 @@
 How often the AI agreed with you versus pushed back this session – it turns amber on a run of agreement and points to the counter-argument
 
 - **Element:** `<tc-agreement-tracker>`
-- **Size:** 8.9 KB gzip · 30.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class AgreementTrackerExample {
 | `warningText` | `warning-text` | `string` | `"The last {n} answers agreed with you. The strongest case against may show what agreement hides."` | The warning at the threshold; {n} is replaced by the length of the run |
 | `stats` | – | `AgreementStats` | – | The counts, the rate and the current run |
 | `warned` | – | `` | – | Whether the run of agreements has reached the threshold |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

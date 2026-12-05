@@ -9,7 +9,7 @@
 Every control a running agent needs in one composer – Stop, then Resume from where the answer stopped, Retry or Dismiss; steer it mid-answer or queue what's next as numbered chips; Chat or Act, permissions and how full the context is, folding into More when narrow
 
 - **Element:** `<tc-run-controls>`
-- **Size:** 9.0 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 32.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,7 +187,7 @@ export class RunControlsExample {
 | `value` | `value` | `string` | `""` | The text in the field |
 | `disabled` | `disabled` | `boolean` | `false` | Everything disabled |
 | `labels` | – | `Partial<RunControlsLabels>` | `{}` | The words it uses, merged over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

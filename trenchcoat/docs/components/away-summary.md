@@ -9,7 +9,7 @@
 The "while you were away" card at the top of a chat thread – how long you were gone, then what needs you with its action, what failed with Retry, and what's done folded to a count, Mark all seen, and one quiet line when nothing happened
 
 - **Element:** `<tc-away-summary>`
-- **Size:** 8.3 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,7 +175,7 @@ export class AwaySummaryExample {
 | `seen` | `seen` | `boolean` | `false` | Mark all seen was pressed: the card folds to one line |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times of day |
 | `labels` | – | `Partial<AwaySummaryLabels>` | `{}` | Words the page can change, merged over defaultAwaySummaryLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

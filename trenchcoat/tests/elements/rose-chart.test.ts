@@ -12,7 +12,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/rose-chart";
 import type { TcRoseChart } from "../../src/elements/rose-chart";
 import { RoseChart } from "../../src/elements/react/rose-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -137,7 +137,7 @@ describe("tc-rose-chart", () => {
     expect(el.innerRadius).toBe(0.2);
     expect(el.view).toBe("table");
     expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Wedge", "Value"]);
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(RoseChart, { title: "Applications", data: MONTHS, still: true, onMarkClick: (e) => clicks.push(e.label) })));

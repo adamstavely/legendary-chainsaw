@@ -9,7 +9,7 @@
 The assistant in a small scene – happy above an empty tray, thinking beside a stack of pages, or asleep beside a sign
 
 - **Element:** `<tc-agent-scene>`
-- **Size:** 10.4 KB gzip · 28.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

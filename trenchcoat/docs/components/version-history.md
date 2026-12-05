@@ -9,7 +9,7 @@
 The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour
 
 - **Element:** `<tc-version-history>`
-- **Size:** 13.5 KB gzip · 47.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 49.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,7 +201,7 @@ export class VersionHistoryExample {
 | `cancelLabel` | `cancel-label` | `string` | `"Cancel"` | The confirmation's cancel button |
 | `activeVersion` | – | `` | – | The version in use, if any |
 | `current` | – | `` | – | The version the detail shows |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

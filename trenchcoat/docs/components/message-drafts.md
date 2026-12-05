@@ -9,7 +9,7 @@
 A short text message drafted in two to four tones – edit in place with its length in characters and SMS messages (GSM or Unicode), then Copy, Send or Open in Messages; sending folds it into a receipt
 
 - **Element:** `<tc-message-drafts>`
-- **Size:** 8.1 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,7 +177,7 @@ export class MessageDraftsExample {
 | `openLink` | `open-link` | `boolean` | `false` | Shows Open in Messages, an sms: link with the text filled in |
 | `status` | `status` | `"draft" \| "sent"` | `"draft"` | Draft or sent – Send moves it to sent; set it back to "draft" to write again |
 | `labels` | – | `Partial<MessageDraftsLabels>` | `{}` | Words to use instead of the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

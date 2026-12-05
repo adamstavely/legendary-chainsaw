@@ -1386,8 +1386,8 @@ export class TcEvaluationDatasetEditor extends TcElement {
 .ui-eds__pill[data-tone="pink"] { background: var(--tc-tone-pink-bg); color: var(--tc-tone-pink-fg); }
 .ui-eds__pill[data-tone="rose"] { background: var(--tc-tone-rose-bg); color: var(--tc-tone-rose-fg); }
 .ui-eds__pill[data-tone="none"] { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
-.ui-eds__change[data-kind="new"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-.ui-eds__change[data-kind="edited"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
+.ui-eds__change[data-kind="new"] { background: linear-gradient(var(--tc-status-success-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-success-fg); }
+.ui-eds__change[data-kind="edited"] { background: linear-gradient(var(--tc-status-info-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-info-fg); }
 .ui-eds__change[data-kind="run"] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 /* The case just made from a run: an accent edge on its row */
 .ui-eds__row[data-from-run] { box-shadow: inset 2px 0 0 var(--tc-accent); }

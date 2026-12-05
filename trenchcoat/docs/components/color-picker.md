@@ -9,7 +9,7 @@
 Pick a colour – a saturation and brightness square, hue and opacity sliders, HEX / RGB / CMYK fields that convert as you type, an eyedropper where the browser has one, swatches, Copy, and the previous colour one press away
 
 - **Element:** `<tc-color-picker>`
-- **Size:** 18.7 KB gzip · 69.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.1 KB gzip · 71.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class ColorPickerExample {
 | `disabled` | `disabled` | `boolean` | `false` | Nothing can be changed or focused except Copy |
 | `readonly` | `readonly` | `boolean` | `false` | The colour shows and can be copied, but not changed |
 | `labels` | – | `Partial<ColorPickerLabels>` | `{}` | The picker's words, merged over defaultColorPickerLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

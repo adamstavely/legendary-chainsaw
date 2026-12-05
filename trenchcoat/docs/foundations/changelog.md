@@ -2,6 +2,33 @@
 
 # Changelog
 
+## Unreleased – Clean by default, chart totals, a shield on the terms
+
+### Clean is the default look
+- **Every component:** with no `look` set and no `<tc-look-provider>` around it, a component now draws in **Clean**, not Standard. To keep Standard, set `look="standard"` on the component or wrap the app in `<tc-look-provider look="standard">`. The React, Angular, Vue and Svelte wrappers follow the elements, so they default to Clean too. The gallery opens on Clean.
+
+### An overall total on charts
+- **Charts whose values add up** – [Bar](../components/bar-chart.md), [Lollipop](../components/lollipop-chart.md), [Pie](../components/pie-chart.md), [Donut](../components/donut-chart.md), [Rose](../components/rose-chart.md), [Segmented Bar](../components/segmented-bar.md), [Waffle](../components/waffle-chart.md), [Marimekko](../components/marimekko-chart.md), [Treemap](../components/treemap.md), [Sunburst](../components/sunburst-chart.md), [Sankey](../components/sankey-chart.md), [Histogram](../components/histogram.md), [Pareto](../components/pareto-chart.md), [Streamgraph](../components/stream-graph.md), [Calendar Heatmap](../components/calendar-heatmap.md) and a stacked [Area chart](../components/area-chart.md) – show the overall total above the plot and as a **Total** row at the foot of the table view. Hierarchies and flows count each amount once: a Sunburst sums its inner ring, a Sankey what leaves its sources.
+- Charts where a sum means nothing – percentages, prices, scores, ranks, positions, funnels and box plots – leave it off. The new `overall-total` property (`"auto"`, `"on"` or `"off"`) overrides either way; `"auto"` also leaves it off when `format` is `"percent"` or the unit is `%`. Rename it through `labels.total`.
+- **[Week Bars](../components/week-bars.md):** the table view ends with the week's total, as the headline already showed.
+- **Table views:** every chart's table – the charts above, plus [Heatmap](../components/heatmap.md), [Radar](../components/radar-chart.md), [Stage Bars](../components/stage-bars.md), [Spend Breakdown](../components/spend-breakdown.md) and [Quality Trend](../components/quality-trend.md) – sets its column headings in bold, as the Total row is, in both looks; the rules under the headings and above the Total row are twice as thick as the lines between rows. The total above the plot is bold too, its word and its figure.
+
+### Priority List: momentum lines with gaps
+- **[Priority List](../components/priority-list.md):** a trend with a missing value no longer loses its whole line (`undefined`) or drops to 0 there (`null` or `""`); the line breaks at the gap and carries on. A flat trend runs through the middle of the line's box rather than along its floor, and a trend with fewer than two known values shows no line. `trend` now accepts `null` for a missing value.
+
+### A ⋮ menu on charts: view the table, download CSV or SVG; your own text alternative
+- **Every chart on the shared base** (the ones above, and Line, Scatter, Box Plot, Funnel and the rest): the Table button becomes a **⋮ Chart options** menu at the right of the header – **View table** (**View as chart** while the table shows), **Download as CSV** and **Download as SVG**, each available in either view. It's a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last, the arrows move through it, Escape closes it with focus back on ⋮. A screen reader still has the table without opening anything.
+- **Download as CSV** – the table's columns, every row (not only the first 60 it shows), raw numbers a spreadsheet can sum, and the Total row when there is one; a line or area chart gets a column per series. Text that would start a spreadsheet formula (`=`, `+`, `-`, `@`) is defused with a leading `'`.
+- **Download as SVG** – the drawing as a file for slides and documents, its colours and type written into it so it looks the same in PowerPoint or Keynote, with the heading, total and legend above it and the pointer's hit areas left out. From the table view it draws the chart off screen.
+- Both fire `tc-export` (`{ format, content, filename }`), cancelable: prevent it to save or send the file your own way. `toCsv()` and `toSvg()` return the same text. Rename the menu through `labels.options`, `labels.viewTable`, `labels.viewChart`, `labels.download` and `labels.downloadSvg`.
+- **`altText` (`alt-text`)** – your own sentence for the point a chart makes ("Genomics processed nearly twice as many samples as Imaging"). Screen readers hear it with the chart, before the summary made from the data, and the SVG download carries it as its `<desc>`.
+- **Breaking:** `tc-chart__toggle` is now a menu item inside the ⋮ menu (rendered while the menu is open), not a button in the header; `labels.table` is no longer shown.
+
+### Terms and Conditions: a shield, and the reader's acknowledgement
+- **[Header Nav](../blocks/header-nav.md) and [Terms Dialog](../components/terms-dialog.md):** the account card's Terms and Conditions item and the Terms dialog's header use Lucide's shield-check instead of the scroll.
+- **Terms Dialog: `acknowledger`.** Set it to the reader's name and the header reads "I, {name}, Acknowledge & Agree that:" under the title, with the version and date under the close button on the same line (they sit there without a name too). `acknowledgeLabel` changes the words. The Header Nav demo's Terms and Conditions passes the signed-in name.
+- **Internals, within the 30 KB element budget:** the card header gains `meta` (a quiet line under the aside, level with the subtitle) and `iconSize: "lg"`, which the Terms dialog now uses; Priority List's gap-aware momentum line moves to `internal/trend-line.ts`; shield-check joins a shared `internal/icons.ts`. Clean's see-through status fills in Co-occurrence, Conversation Annotation, Evaluation Dataset Editor and Evidence List now always sit on the card surface. Terms Dialog's version and date are `.tc-head__meta`, no longer `.ui-tdlg__meta`.
+
 ## Unreleased – Screens, Agent Recap and Agent Crew removed; shared internals and a size budget; a React prop for every event
 
 ### Screens removed; shared internals and a size budget

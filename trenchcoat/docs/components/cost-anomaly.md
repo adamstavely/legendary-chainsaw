@@ -9,7 +9,7 @@
 One spend spike and what caused it – how far over expected and when, daily spend with the normal range as a band and the spike marked (or as a table), what drove the extra cost with each one's share, the costliest runs as evidence, and Set a limit, Investigate and Mark as expected with Undo
 
 - **Element:** `<tc-cost-anomaly>`
-- **Size:** 8.5 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 29.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class CostAnomalyExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone the days are counted in |
 | `causeLabels` | – | `Partial<Record<AnomalyCauseKind, string>>` | `{}` | The words for each kind of cause, merged over defaultAnomalyCauseLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

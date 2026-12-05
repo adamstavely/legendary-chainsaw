@@ -29,7 +29,7 @@ Ported from ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Stem** `.ui-lpp__stem` – from the baseline to the value; the emphasised one in the accent
 3. **Dot** `.ui-lpp__dot` – at the value, ringed in the card's colour
 4. **Value** `.tc-chart__value` – the value past the dot
@@ -58,9 +58,14 @@ setting) draws everything at once.
 ## Screen readers
 
 - The plot is a group named by the heading, with the chart described in words (each item and its value, in order).
-- A table of every value is always there for screen readers; the Table button shows it to everyone.
+- A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the item with its value and position ("Neuro: 377 h, 2 of 8").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

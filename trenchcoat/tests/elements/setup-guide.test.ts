@@ -27,7 +27,7 @@ describe("tc-setup-guide", () => {
   test("the host is the root and the region, named by the heading", async () => {
     const el = await fixture<TcSetupGuide>(html`<tc-setup-guide .groups=${groups}></tc-setup-guide>`);
     expect(el.dataset.ui).toBe("sg");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Setup guide");
     el.heading = "Get going";

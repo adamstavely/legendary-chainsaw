@@ -9,7 +9,7 @@
 An app's main navigation down the side – brand, places with icons and badges in sections, the current page, real links with a cancelable `tc-navigate` for routing, a footer of the page's own and a fold into an icon-only rail
 
 - **Element:** `<tc-side-nav>`
-- **Size:** 7.5 KB gzip · 23.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -214,7 +214,7 @@ export class SideNavExample {
 | `collapsed` | `collapsed` | `boolean` | `false` | Folded into an icon-only rail |
 | `collapsible` | `collapsible` | `boolean` | `false` | Adds the button that folds the bar into a rail and back |
 | `labels` | – | `Partial<SideNavLabels>` | `{}` | The collapse button's words, merged over defaultSideNavLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

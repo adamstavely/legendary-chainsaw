@@ -9,7 +9,7 @@
 Integrations page of a command menu – search, a list of services and the picked one with its connection on two tiles
 
 - **Element:** `<tc-integration-picker>`
-- **Size:** 17.0 KB gzip · 59.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.4 KB gzip · 61.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class IntegrationPickerExample {
 | `onToggle` | – | `IntegrationToggle \| undefined` | `undefined` | Runs when an integration is switched on or off; may return a promise (the real connect). The signal aborts when the picker is removed |
 | `hotkey` | – | `string \| false` | `"mod+/"` | Window shortcut that jumps into the search: "mod+/" by default, any other combination, or false for none |
 | `back` | `back` | `boolean` | `false` | Shows the back button (and ← in an empty search goes back) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

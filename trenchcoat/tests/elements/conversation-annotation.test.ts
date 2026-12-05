@@ -541,7 +541,8 @@ describe("tc-conversation-annotation", () => {
   for (const theme of ["light", "dark"] as const)
     test(`axe: no violations in either look (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
-        <tc-conversation-annotation description="Ticket 4411 · Billing" .messages=${MESSAGES} .value=${{ ...LABELLED, corrections: { a1: "Within 30 days of delivery." } }}></tc-conversation-annotation>
+        <tc-conversation-annotation look="standard" description="Ticket 4411 · Billing" .messages=${MESSAGES} .value=${{ ...LABELLED, corrections: { a1: "Within 30 days of delivery." } }}></tc-conversation-annotation>
+        <tc-conversation-annotation look="clean" description="Ticket 4411 · Billing" .messages=${MESSAGES} .value=${{ ...LABELLED, corrections: { a1: "Within 30 days of delivery." } }}></tc-conversation-annotation>
         <tc-conversation-annotation look="clean" heading="Clean" .messages=${MESSAGES} .value=${LABELLED}></tc-conversation-annotation>
         <tc-conversation-annotation look="clean" heading="Empty" .messages=${[]}></tc-conversation-annotation>
       </div>`);

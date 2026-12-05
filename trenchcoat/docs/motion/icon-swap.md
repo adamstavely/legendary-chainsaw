@@ -9,7 +9,7 @@
 One icon turning into the next – copy into a check, play into pause – with a turn, a shrink and a blur, in place, and turning back on its own after a while if asked
 
 - **Element:** `<tc-icon-swap>`
-- **Size:** 5.0 KB gzip · 13.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.4 KB gzip · 14.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

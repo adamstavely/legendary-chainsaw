@@ -9,7 +9,7 @@
 Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 
 - **Element:** `<tc-agent-lanes>`
-- **Size:** 13.8 KB gzip · 46.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 48.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,7 +206,7 @@ export class AgentLanesExample {
 | `paused` | `paused` | `boolean` | `false` | Whether the timeline is held still. Changed by the Pause button unless a tc-paused-change listener calls preventDefault(). The lanes also hold still while the pointer or focus is on them (WCAG 2.2.2) |
 | `expanded` | – | `string \| null` | `null` | The id of the block whose decision or details are open (null: none). Changed by the user unless a tc-expanded-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `"Agents"` | The title on the summary bar |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

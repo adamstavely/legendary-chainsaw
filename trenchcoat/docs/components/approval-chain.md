@@ -9,7 +9,7 @@
 Several people signing off in order – who's next and who's overdue in words, with Approve, Decline with a note, and Delegate for the person it's waiting on
 
 - **Element:** `<tc-approval-chain>`
-- **Size:** 7.8 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 26.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -163,7 +163,7 @@ export class ApprovalChainExample {
 | `now` | `now` | `number \| undefined` | `undefined` | "Now" for overdue and for when a decision was made, epoch ms. The element doesn't read the clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<ApprovalChainLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

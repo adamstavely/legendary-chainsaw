@@ -9,7 +9,7 @@
 Kanban board with drag and drop, quick add, a detail panel, search, label filters and a compact view (uses `button`)
 
 - **Element:** `<tc-task-board>`
-- **Size:** 16.0 KB gzip · 58.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 59.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class TaskBoardExample {
 | `path` | – | `string[]` | `["Northwind", "Launch", "Sprint 12"]` | Breadcrumb above the board; its steps also name the board |
 | `compact` | `compact` | `boolean` | `false` | Shows cards without their properties and dates |
 | `now` | `now` | `number \| undefined` | `undefined` | The day new cards are created, as epoch ms – today by default |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

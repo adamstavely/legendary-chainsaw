@@ -9,7 +9,7 @@
 One multi-agent run on one screen – its status, duration, cost, tokens, calls and errors on top, who started whom as agent cards with each agent's calls as small bars, and a call opened right under its row with its error first (uses `tool-call-card`)
 
 - **Element:** `<tc-run-inspector>`
-- **Size:** 18.0 KB gzip · 70.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.4 KB gzip · 71.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -220,7 +220,7 @@ export class RunInspectorExample {
 | `callLimit` | `call-limit` | `number` | `6` | How many calls each card shows before "Show N more" |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – dollars by default, e.g. "$0.42" |
 | `labels` | – | `Partial<RunInspectorLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

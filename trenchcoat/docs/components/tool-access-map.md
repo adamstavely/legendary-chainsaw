@@ -9,7 +9,7 @@
 One agent in the middle and every tool it can reach around it – used, failed, running, not used yet or no access, in words – with each tool's calls and a replay
 
 - **Element:** `<tc-tool-access-map>`
-- **Size:** 11.3 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 40.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -209,7 +209,7 @@ export class ToolAccessMapExample {
 | `onReplay` | – | `((tool: ToolAccessTool, call: ToolAccessCall) => unknown) \| undefined` | `undefined` | Called on Replay (after tc-replay, unless it was prevented). May return a promise: the button is busy until it settles |
 | `statusLabels` | – | `Partial<Record<ToolAccessAgentStatus, string>>` | `{}` | The agent's status words, merged over defaultToolAccessAgentLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for call times |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

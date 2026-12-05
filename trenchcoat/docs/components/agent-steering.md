@@ -9,7 +9,7 @@
 Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 
 - **Element:** `<tc-agent-steering>`
-- **Size:** 13.0 KB gzip · 49.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.4 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,7 +193,7 @@ export class AgentSteeringExample {
 | `removable` | `removable` | `boolean` | `false` | Shows ✕ on the queued notes (tc-remove) |
 | `pausable` | `pausable` | `boolean` | `false` | Shows Pause in the header while running (tc-pause) |
 | `resumable` | `resumable` | `boolean` | `false` | Shows Resume in the header while paused (tc-resume) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

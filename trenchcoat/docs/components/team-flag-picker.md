@@ -9,7 +9,7 @@
 Picks one of a team's flags for a file – a small button with the flag's colour and name, opening a list of flags with what each one means.
 
 - **Element:** `<tc-team-flag-picker>`
-- **Size:** 9.3 KB gzip · 27.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class TeamFlagPickerExample {
 | `manageable` | `manageable` | `boolean` | `false` | Show a link to the team's flags at the foot of the list, for people who may edit them |
 | `disabled` | `disabled` | `boolean` | `false` | Show the flag without letting it change |
 | `labels` | – | `Partial<TeamFlagPickerLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

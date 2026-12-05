@@ -9,7 +9,7 @@
 How a set of assessments came out – a count over each grade (Outstanding to Dissatisfactory, or your own), how many were assessed, empty grades muted, an optional bar in proportion and a grade picked as a filter
 
 - **Element:** `<tc-grade-distribution>`
-- **Size:** 6.1 KB gzip · 18.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.4 KB gzip · 19.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,7 +176,7 @@ export class GradeDistributionExample {
 | `bar` | `bar` | `boolean` | `false` | Shows a bar in proportion under the counts |
 | `selectable` | `selectable` | `boolean` | `false` | Grades can be picked as a filter |
 | `selected` | – | `string \| null` | `null` | The grade picked as a filter. Changed by the user unless a tc-selected-change listener calls preventDefault() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

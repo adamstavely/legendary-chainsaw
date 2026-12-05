@@ -9,7 +9,7 @@
 Where to begin, and what to ask next – suggestions for an empty chat and follow-ups after an answer, from the conversation's context
 
 - **Element:** `<tc-prompt-starters>`
-- **Size:** 8.8 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class PromptStartersExample {
 | `sendLabel` | `send-label` | `string` | `"Ask"` | The word for sending in the key hint and the screen-reader text |
 | `fillLabel` | `fill-label` | `string` | `"Edit first"` | The word for filling the composer in the key hint and the screen-reader text |
 | `emptyText` | `empty-text` | `string` | `""` | Text when there are no suggestions (and not loading); empty hides the element's list entirely |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

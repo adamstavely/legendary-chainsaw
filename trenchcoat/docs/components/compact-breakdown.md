@@ -9,7 +9,7 @@
 A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
 
 - **Element:** `<tc-compact-breakdown>`
-- **Size:** 10.4 KB gzip · 36.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 38.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,7 +193,7 @@ export class CompactBreakdownExample {
 | `format` | – | `(value: number) => string` | `defaultFormat` | Formats every value, e.g. (n) => `$${Math.round(n).toLocaleString("en-US")}` |
 | `totalLabel` | `total-label` | `string` | `"Total"` | Text under the big number while nothing is hovered |
 | `footer` | – | `Element \| string \| null \| undefined` | `undefined` | Replaces the footer line: text, or an element (cloned); null hides it; unset shows the largest part |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

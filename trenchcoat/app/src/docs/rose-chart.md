@@ -31,7 +31,7 @@ when the data changes.
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the legend (with `series`) and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the legend (with `series`) and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Wedge** `.ui-rse__wedge` – one per item, or one ring per series within it; the largest in the accent
 3. **Ring** `.ui-rse__grid` – circles at round values under the wedges
 4. **Ring value** `.ui-rse__ticks` – each ring's value on a chip where the first wedge starts
@@ -60,9 +60,14 @@ draws everything at once.
 
 - The plot is a group named by the heading, described in words: how many wedges, the series, and the largest.
 - A table of every wedge's value (each series' part and the total, with `series`) is always there for screen readers;
-  the Table button shows it to everyone.
+  View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the wedge ("Jan: 22, 1 of 12").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

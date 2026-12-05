@@ -9,7 +9,7 @@
 The home of an agent product on one clock – what happened since you looked, every agent on its own lane of a live timeline, and what needs you, under one status filter for all three (uses `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-timeline>`
-- **Size:** 27.2 KB gzip · 107.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.6 KB gzip · 108.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -215,7 +215,7 @@ export class MissionTimelineExample {
 | `onApprove` | – | `LaneTaskHandler \| undefined` | `undefined` | Approve on a waiting task; it may return a promise |
 | `onReject` | – | `LaneTaskHandler \| undefined` | `undefined` | Reject on a waiting task; it may return a promise |
 | `openable` | `openable` | `boolean` | `false` | A task's details show Open, which fires tc-open |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

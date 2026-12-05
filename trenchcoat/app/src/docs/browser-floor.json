@@ -23,7 +23,7 @@
    "features": [
     "has"
    ],
-   "elements": 117
+   "elements": 153
   },
   "safari": {
    "features": [
@@ -126,21 +126,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 226
-  },
-  {
-   "id": "resize-observer",
-   "name": "ResizeObserver",
-   "bcd": "api.ResizeObserver",
-   "versions": {
-    "chrome": "64",
-    "edge": "79",
-    "firefox": "69",
-    "safari": "13.1",
-    "safari_ios": "13.4"
-   },
-   "progressive": false,
-   "elements": 208
+   "elements": 261
   },
   {
    "id": "inert",
@@ -155,7 +141,21 @@
    },
    "progressive": false,
    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
-   "elements": 183
+   "elements": 218
+  },
+  {
+   "id": "resize-observer",
+   "name": "ResizeObserver",
+   "bcd": "api.ResizeObserver",
+   "versions": {
+    "chrome": "64",
+    "edge": "79",
+    "firefox": "69",
+    "safari": "13.1",
+    "safari_ios": "13.4"
+   },
+   "progressive": false,
+   "elements": 208
   },
   {
    "id": "intersection-observer",
@@ -184,7 +184,7 @@
    },
    "progressive": false,
    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
-   "elements": 117
+   "elements": 153
   },
   {
    "id": "individual-transforms",
@@ -259,6 +259,20 @@
    "elements": 57
   },
   {
+   "id": "array-at",
+   "name": "Array.prototype.at()",
+   "bcd": "javascript.builtins.Array.at",
+   "versions": {
+    "chrome": "92",
+    "edge": "92",
+    "firefox": "90",
+    "safari": "15.4",
+    "safari_ios": "15.4"
+   },
+   "progressive": false,
+   "elements": 55
+  },
+  {
    "id": "form-associated",
    "name": "Form association (ElementInternals)",
    "bcd": "api.ElementInternals.setFormValue",
@@ -301,20 +315,6 @@
    },
    "progressive": false,
    "elements": 21
-  },
-  {
-   "id": "array-at",
-   "name": "Array.prototype.at()",
-   "bcd": "javascript.builtins.Array.at",
-   "versions": {
-    "chrome": "92",
-    "edge": "92",
-    "firefox": "90",
-    "safari": "15.4",
-    "safari_ios": "15.4"
-   },
-   "progressive": false,
-   "elements": 20
   },
   {
    "id": "dialog",
@@ -447,7 +447,7 @@
    },
    "progressive": true,
    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
-   "elements": 44
+   "elements": 79
   },
   {
    "id": "at-property",

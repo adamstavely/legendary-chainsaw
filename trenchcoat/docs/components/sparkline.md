@@ -9,7 +9,7 @@
 A small trend chart that sits in text or a table cell – line, area, bars or win-loss, sized from the text – with markers, a reference line, a tone for which way it went and, when interactive, a tooltip per point
 
 - **Element:** `<tc-sparkline>`
-- **Size:** 8.0 KB gzip · 23.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class SparklineExample {
 | `unit` | `unit` | `string \| undefined` | `undefined` | What the values count, after the number: "148 samples" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `showValue` | `show-value` | `boolean` | `false` | Writes the last value after the line, in the text's ink, with `format` / `unit` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

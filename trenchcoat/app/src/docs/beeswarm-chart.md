@@ -28,7 +28,7 @@ the axis, the medians and the active dot. Ported from ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Dot** `.ui-bsw__dot` – one per value; the emphasised group's in the accent
 3. **Median** `.ui-bsw__median` – each group's median, a dashed line with its value above
 4. **Axis** `.tc-chart__grid` – the value grid lines and their values; the group names at the left
@@ -57,10 +57,15 @@ everything at once.
 ## Screen readers
 
 - The plot is a group named by the heading, described in words: how many points and groups, and each group's median.
-- A table of the values is always there for screen readers (the first 60, and how many more); the Table button shows
+- A table of the values is always there for screen readers (the first 60, and how many more); View table in the ⋮ menu shows
   it to everyone.
 - Moving with the arrows announces the dot with its group, value and position ("S1 Genomics: 4.2 h, 1 of 144").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

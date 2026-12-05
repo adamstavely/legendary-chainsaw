@@ -9,7 +9,7 @@
 The top of a dashboard – three trend cards, an overview chart that compares this period with the last, and a focus card; hover shows any day's value and every number rolls when the range changes (uses `button`)
 
 - **Element:** `<tc-kpi-board>`
-- **Size:** 15.8 KB gzip · 55.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.1 KB gzip · 56.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,7 +202,7 @@ export class KpiBoardExample {
 | `action` | – | `KpiButton \| undefined` | `undefined` | The button at the bottom of the focus card |
 | `rangeId` | – | `` | – | The range in effect: `range`, else the first |
 | `segmentId` | – | `` | – | The segment in effect: `segment`, else the first ("" when there is no filter) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

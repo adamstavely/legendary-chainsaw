@@ -43,7 +43,7 @@ export class AgentFleet {
   @Input() set onAnswer(v: TcAgentFleet["onAnswer"]) {
     this.#el.onAnswer = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAgentFleet["look"]) {
     this.#el.look = v;
   }

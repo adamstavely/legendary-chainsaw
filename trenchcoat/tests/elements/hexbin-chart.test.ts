@@ -14,7 +14,7 @@ import type { TcHexbinChart } from "../../src/elements/hexbin-chart";
 import { hexbin, hexIndex, hexPath } from "../../src/elements/internal/chart/hexbin";
 import type { ChartEvent } from "../../src/elements/internal/chart/types";
 import { HexbinChart } from "../../src/elements/react/hexbin-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -164,7 +164,7 @@ describe("tc-hexbin-chart", () => {
     expect(el.radius).toBe(14);
     expect(el.view).toBe("table");
     expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Hexagon", "Mean"]);
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(HexbinChart, { title: "Readings", data: CLUSTERS, still: true, onMarkClick: (e) => clicks.push(e.label) })));

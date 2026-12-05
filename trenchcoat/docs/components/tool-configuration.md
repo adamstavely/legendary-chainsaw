@@ -9,7 +9,7 @@
 A tool as its API reference entry: name as the title, signature and description, a doc table of parameters edited in place, an example call and the JSON Schema, with the approval it needs
 
 - **Element:** `<tc-tool-configuration>`
-- **Size:** 34.6 KB gzip · 136.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 35.1 KB gzip · 138.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,7 +203,7 @@ export class ToolConfigurationExample {
 | `schema` | – | `Record<string, unknown>` | – | The JSON Schema the parameters produce |
 | `exampleCall` | – | `Record<string, unknown>` | – | The arguments Example call shows: `example`, or ones made from the parameters |
 | `signature` | – | `string` | – | The tool as the model sees it: name(param: type, optional?: type) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
