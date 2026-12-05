@@ -70,19 +70,19 @@
     "statusLabels": {
       "type": "object",
       "properties": {
-        "waiting": {
+        "idle": {
           "type": "string"
         },
-        "failed": {
+        "running": {
           "type": "string"
         },
         "done": {
           "type": "string"
         },
-        "idle": {
+        "failed": {
           "type": "string"
         },
-        "running": {
+        "waiting": {
           "type": "string"
         }
       },

@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: agent-recap, digest, agent-inbox, decision-card
+related: agent-inbox, digest, decision-card
 ---
 
 ## Overview
@@ -11,8 +11,8 @@ they were gone and since when; then three short groups – Needs you, each with 
 and Done, folded to a count that opens. When nothing happened it's a single quiet line, and Mark all seen folds it to
 "You're all caught up". It stays a few rows tall, so the thread isn't pushed far down.
 
-Its neighbours do more. Agent Recap is the full overnight picture for a home page – a chart of the period and a board
-acted on in place; Agent Inbox has a recap view inside the inbox; Digest summarises a pile of information for reading.
+Its neighbours do more. Agent Inbox's recap view is the full overnight picture for a home page – a chart of the period
+and a board acted on in place; Digest summarises a pile of information for reading.
 Away Summary is the small catch-up for one thread.
 
 ## When to use
@@ -23,7 +23,7 @@ Away Summary is the small catch-up for one thread.
 
 ## When not to use
 
-- A home page that recaps every agent's night, with a chart – use `agent-recap`.
+- A home page that recaps every agent's night, with a chart – use `agent-inbox` with `view="recap"`.
 - Everything your agents are working on, as a board – use `agent-inbox`.
 - A summary of documents or messages to read – use `digest`.
 
@@ -60,7 +60,7 @@ moves to the line that replaced the card.
 - Write each item as what happened, in a few words: "Tax ID check for 3 suppliers", not "Task 4182".
 - Put why or what came of it in `detail`: "The registry timed out".
 - Name the action for what it does when Review is too vague: `action: "Decide"`.
-- Keep Needs you and Failed short – three or four items each. More belongs in `agent-recap` or `agent-inbox`.
+- Keep Needs you and Failed short – three or four items each. More belongs in `agent-inbox`.
 
 ## Do
 

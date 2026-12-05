@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: trace-waterfall, agent-tree, tool-call-card, agent-recap
+related: trace-waterfall, agent-tree, tool-call-card, agent-inbox
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ calls and “Show N more”. The data is a Trace Waterfall span tree: agents and
 - Where the time of a run went, on one shared axis – use `trace-waterfall`.
 - Who started whom, without the calls – use `agent-tree`.
 - A single call on its own – use `tool-call-card`.
-- What happened across many runs while you were away – use `agent-recap`.
+- What happened across many runs while you were away – use `agent-inbox` with `view="recap"`.
 
 ## Anatomy
 
