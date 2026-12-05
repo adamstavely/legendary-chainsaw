@@ -40,7 +40,6 @@ type Library = LibraryMeta & { modules: Modules; demos: Demos };
 const CODE: Record<string, { modules: Modules; demos: Demos }> = {
   components: { modules: import.meta.glob("../../src/components/*.tsx"), demos: import.meta.glob<{ default: ComponentType<DemoProps> }>("./demos/*.tsx", { eager: true }) },
   blocks: { modules: import.meta.glob("../../blocks/*.tsx"), demos: import.meta.glob<{ default: ComponentType<DemoProps> }>("./demos/blocks/*.tsx", { eager: true }) },
-  screens: { modules: import.meta.glob("../../screens/*.tsx"), demos: import.meta.glob<{ default: ComponentType<DemoProps> }>("./demos/screens/*.tsx", { eager: true }) },
   illustrations: { modules: import.meta.glob("../../illustrations/*.tsx"), demos: import.meta.glob<{ default: ComponentType<DemoProps> }>("./demos/illustrations/*.tsx", { eager: true }) },
   motion: { modules: import.meta.glob("../../motion/*.tsx"), demos: import.meta.glob<{ default: ComponentType<DemoProps> }>("./demos/motion/*.tsx", { eager: true }) },
 };

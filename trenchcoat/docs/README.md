@@ -2,19 +2,18 @@
 
 # Trenchcoat
 
-A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework can use, packaged with one stylesheet, `tokens.css`. Blocks and Screens are single React files you can copy.
+A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework can use, packaged with one stylesheet, `tokens.css`. Blocks are single React files you can copy.
 
 - [Components](components/README.md): 427
 - [Blocks](blocks/README.md): 27
-- [Screens](screens/README.md): 25
 - [Illustrations](illustrations/README.md): 32
 - [Motion](motion/README.md): 29
 
 ## What's inside
 
-The libraries stack: **Motion** primitives add movement, **Components** are the interactive pieces, **Blocks** combine components into sections, and **Screens** are whole pages in an app shell. **Illustrations** sit alongside for empty states and marketing.
+The libraries stack: **Motion** primitives add movement, **Components** are the interactive pieces, and **Blocks** combine components into sections. **Illustrations** sit alongside for empty states and marketing.
 
-Motion → Components → Blocks → Screens, + Illustrations
+Motion → Components → Blocks, + Illustrations
 
 ### [Components](components/README.md)
 
@@ -35,16 +34,6 @@ Access Grants · Agent Create · Agent Crew · Agent Cursors · Agent Findings �
 Larger compositions such as a KPI board, a pricing table, an AI workspace or a task board. They combine several components with layout and sample data – drop one in to get a whole section of a page.
 
 Access Review · Agent Gallery · AI Side Pane · AI Workspace · App Directory …
-
-### [Screens](screens/README.md)
-
-25 items · 25 files
-
-**Complete app pages inside an app shell**
-
-Full screens – analytics, CRM, files, onboarding, settings – plus the App Shell frames (sidebar, workspace panel) they sit in. Use them as starting points for an entire page.
-
-Agent Chat · Agent Orchestration · Agent Run · Agents · AI Chat / Double Sidebar …
 
 ### [Illustrations](illustrations/README.md)
 
@@ -68,7 +57,7 @@ Attention Pulse · Badge Pop · Banner Stack · Blur Crossfade · Collapse …
 
 ## Standard and Clean
 
-Every component comes in two styles, picked with its `look` prop: `"standard"` (the default) or `"clean"`. They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same. Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Screens, Illustrations and Motion come in a single style.
+Every component comes in two styles, picked with its `look` prop: `"standard"` (the default) or `"clean"`. They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same. Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Illustrations and Motion come in a single style.
 
 |  | Standard | Clean |
 | --- | --- | --- |
@@ -86,8 +75,8 @@ See the difference live in the gallery: [Button](components/button.md), [Change 
 ## Using a file
 
 1. Components need `tokens/tokens.css` on the page – it holds every value they use. While they're ported to Lit, copy `src/components/<name>.tsx` together with `src/internal/`.
-2. Blocks, Screens, Illustrations and Motion are self-contained: copy the file into your project, e.g. `components/ui/`, and import it from there.
-3. If it imports another piece as `@/components/ui/<name>`, copy that file alongside – Screens build on App Shell, Blocks on components like Button and Kpi Chart.
+2. Blocks, Illustrations and Motion are self-contained: copy the file into your project, e.g. `components/ui/`, and import it from there.
+3. If it imports another piece as `@/components/ui/<name>`, copy that file alongside – Blocks build on components like Button and Kpi Chart.
 4. The styles are injected by the file itself. Theme it by overriding `--tc-` tokens in `tokens/tokens.css` or on any ancestor. Dark mode: `data-tc-theme="dark"` (or `.dark`) on an ancestor, `data-tc-theme="system"` to follow the OS. Reduced motion is respected automatically.
 5. Open any item here to see its file name, and use Replay to restart its animations.
 

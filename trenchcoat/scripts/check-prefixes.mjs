@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 // src/elements: the Lit ports – their CSS sits in the same /* css */ template strings
-const LIBRARIES = ["src/components", "src/elements", "blocks", "screens", "illustrations", "motion"];
+const LIBRARIES = ["src/components", "src/elements", "blocks", "illustrations", "motion"];
 
 // Prefixes deliberately rendered by several files
 const SHARED = {

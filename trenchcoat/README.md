@@ -1,13 +1,12 @@
 # Trenchcoat
 
-A UI kit for AI-native products: five libraries of single-file React components, plus the Trenchcoat gallery app that shows them all.
+A UI kit for AI-native products: four libraries of single-file React components, plus the Trenchcoat gallery app that shows them all.
 
 | Folder | What |
 |---|---|
 | `src/components/` | The components – one file per component with both looks (the `look` prop picks one); plan-vs-actual has Clean only |
 | `src/internal/` | Helpers the components share |
 | `blocks/` | Sections composed from components |
-| `screens/` | Full app screens and the App Shell frames |
 | `illustrations/` | Animated visuals for empty states and marketing |
 | `motion/` | Animation primitives |
 | `app/` | The Trenchcoat gallery (Vite + React) |
@@ -42,14 +41,14 @@ Edit `src/components/<name>.tsx`. There's no build step: the gallery and the tes
 - **Known-bug tests** (`tests/known-bugs.test.tsx`) reproduce High-severity bugs from the review as `test.fails`.
 - **Known issues** (`tests/known-issues.ts`) list smoke failures that exist today. Fixing one makes the suite fail until it's removed, so these lists only shrink.
 - **Prefix check** (`scripts/check-prefixes.mjs`) fails when two files render the same CSS root class; existing collisions are listed and must be fixed, not added to.
-- **Design tokens** (`scripts/check-tokens.mjs`): no legacy `--ui-` tokens; in blocks, screens, illustrations and motion every dictionary token reference carries the exact fallback for its file's look, so a single copied file renders without `tokens.css` (components rely on `tokens.css`). After editing `tokens/tokens.css`, run `node scripts/tokens.mjs && node scripts/check-tokens.mjs --fix`.
+- **Design tokens** (`scripts/check-tokens.mjs`): no legacy `--ui-` tokens; in blocks, illustrations and motion every dictionary token reference carries the exact fallback for its file's look, so a single copied file renders without `tokens.css` (components rely on `tokens.css`). After editing `tokens/tokens.css`, run `node scripts/tokens.mjs && node scripts/check-tokens.mjs --fix`.
 - **Visual regression** (`scripts/visual.mjs`): deterministic screenshots of every gallery entry in both styles and themes; `capture <dir>` then `compare <base> <dir>` (reports changed, and colour shifts too subtle for pixelmatch as "subtle").
 - **Ratchet** (`scripts/check-ratchet.mjs`) counts risky patterns per file (unexplained eslint-disables, hard-coded ids, render-time clock reads, `any`, `dangerouslySetInnerHTML`); counts may only go down. Lock in an improvement with `node scripts/check-ratchet.mjs --update`.
 
 ## Tools
 
 **CLI.** With the package installed, `npx trenchcoat list share` finds things, `npx trenchcoat info share-panel` shows how to import one in each framework,
-and `npx trenchcoat add case-file` copies a React block or screen into `components/ui`, with the files it needs. It never replaces
+and `npx trenchcoat add case-file` copies a React block into `components/ui`, with the files it needs. It never replaces
 a file unless you pass `--overwrite`.
 
 **Linting a project.** `npx trenchcoat lint [paths]` checks HTML, Vue, Svelte, Angular and Lit templates, and CSS, against the package's API:
