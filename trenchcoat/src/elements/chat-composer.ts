@@ -27,7 +27,7 @@ export type { ContextTrayItemsChange } from "./context-tray";
 export type { MentionPickerPick } from "./mention-picker";
 
 /*
- * <tc-chat-composer> – the Lit port of the former React chat-composer component: the message box of an AI chat, with a model
+ * <tc-chat-composer> – the message box of an AI chat, with a model
  * picker, voice input, attachments, "Connect apps" / "Select a project" and "Request approval".
  *
  *   <tc-chat-composer placeholder="Ask anything…" demo></tc-chat-composer>
@@ -384,7 +384,7 @@ export class TcChatComposer extends TcElement {
   @property({ type: Boolean, attribute: "hide-project" }) accessor hideProject = false;
   /** Leave out "Request approval" */
   @property({ type: Boolean, attribute: "hide-approval" }) accessor hideApproval = false;
-  /** Leave out the plus button that adds an attachment (tc-attach) */
+  /** No plus (tc-attach) */
   @property({ type: Boolean, attribute: "hide-attach" }) accessor hideAttach = false;
   /** Placeholder of the message field */
   @property() accessor placeholder = "Start by typing...";
@@ -438,8 +438,7 @@ export class TcChatComposer extends TcElement {
   /** The context window the tray measures against, in tokens */
   @property({ type: Number, attribute: "context-limit" }) accessor contextLimit = 0;
 
-  /** Where the model switch is: in the card (the default), in the toolbar row as tc-model-picker's menu, or "none" – left
-   *  out, for a composer that talks to one model */
+  /** Where the model switch is: in the card (default), in the toolbar row as tc-model-picker's menu, or "none" */
   @property({ attribute: "model-switcher" }) accessor modelSwitcher: "card" | "toolbar" | "none" = "card";
   /** Opt-in: the model settings (by parameter id), edited in a popover from the toolbar. Changes come as tc-settings-change */
   @property({ attribute: false }) accessor settings: ModelSettingsValue | undefined = undefined;
@@ -1074,6 +1073,9 @@ export class TcChatComposer extends TcElement {
     if (this.modelSwitcher === "card") this.status = `${next.name} selected.`;
     this.modelButton?.focus();
   }
+  private attachBtn(icon: unknown) {
+    return this.hideAttach ? nothing : html`<button type="button" class="ui-chat-composer__icon-btn" aria-label="Add attachment" @click=${this.attach}>${icon}</button>`;
+  }
   private closeMenu(refocus: boolean) {
     this.menuOpen = false;
     if (refocus) this.modelButton?.focus();
@@ -1623,7 +1625,7 @@ export class TcChatComposer extends TcElement {
         <div class="ui-chat-composer__field">${this.writing()}</div>
         <div class="ui-chat-composer__tools">
           <div class="ui-chat-composer__group">
-            ${this.hideAttach ? nothing : html`<button type="button" class="ui-chat-composer__icon-btn" aria-label="Add attachment" @click=${this.attach}>${i.plus}</button>`}
+            ${this.attachBtn(i.plus)}
             ${this.skillsButton(true)}${this.approvalButton(true, i)}
           </div>
           <div class="ui-chat-composer__swap">
@@ -1658,7 +1660,7 @@ export class TcChatComposer extends TcElement {
       <div class="ui-chat-composer__card" @pointerdown=${this.focusMessage}>
         ${this.writing()}
         <div class="ui-chat-composer__toolbar">
-          ${this.hideAttach ? nothing : html`<button type="button" class="ui-chat-composer__icon-btn" aria-label="Add attachment" @click=${this.attach}><span class="ui-chat-composer__icon">${i.plus}</span></button>`}
+          ${this.attachBtn(html`<span class="ui-chat-composer__icon">${i.plus}</span>`)}
           ${this.skillsButton(false)}${this.approvalButton(false, i)}
         </div>
         <div class="ui-chat-composer__toolbar ui-chat-composer__toolbar--end" .inert=${this.recording}>
