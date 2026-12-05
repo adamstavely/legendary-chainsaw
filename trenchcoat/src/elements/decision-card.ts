@@ -5,6 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
+import { CONFIRM_KEYS, confirmHint, decisionKey, reasonField, reasonOf } from "./internal/decision-bar";
 import { safeUrl } from "./internal/safe-url";
 import { initials } from "./internal/util";
 
@@ -294,20 +295,19 @@ export class TcDecisionCard extends TcElement {
   private onKey = (e: KeyboardEvent) => {
     if (this.sent || e.isComposing) return;
     const inField = (e.target as Element).matches("input, textarea");
-    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-      e.preventDefault();
-      if (this.kind === "approve") this.send(this.declining ? { choice: "decline", ...(this.reason.trim() ? { reason: this.reason.trim() } : {}) } : { choice: "approve" });
-      else this.send();
-      return;
-    }
-    if (e.key === "Escape") {
-      e.preventDefault();
-      if (this.declining) {
-        this.declining = false;
-        this.focusNext = ".ui-dcd__btn--decline";
-      } else this.defer();
-      return;
-    }
+    const handled = decisionKey(e, {
+      confirm: () => {
+        if (this.kind === "approve") this.send(this.declining ? { choice: "decline", ...reasonOf(this.reason) } : { choice: "approve" });
+        else this.send();
+      },
+      cancel: () => {
+        if (this.declining) {
+          this.declining = false;
+          this.focusNext = ".ui-dcd__btn--decline";
+        } else this.defer();
+      },
+    });
+    if (handled) return;
     if (!inField && this.kind !== "approve" && /^[1-9]$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) {
       const c = this.choices[Number(e.key) - 1];
       if (!c) return;
@@ -428,33 +428,23 @@ export class TcDecisionCard extends TcElement {
   }
 
   private renderReason() {
-    return html`<label class="ui-dcd__reason">
-      <span class="ui-dcd__sr">${this.l.reasonPlaceholder}</span>
-      <textarea
-        id=${`${this.uid}-reason`}
-        class="ui-dcd__input ui-dcd__textarea"
-        rows="2"
-        .value=${live(this.reason)}
-        placeholder=${this.l.reasonPlaceholder}
-        @input=${(e: Event) => (this.reason = (e.target as HTMLTextAreaElement).value)}
-      ></textarea>
-    </label>`;
+    return reasonField({ prefix: "dcd", id: `${this.uid}-reason`, value: this.reason, label: this.l.reasonPlaceholder, onInput: (v) => (this.reason = v) });
   }
 
   private renderFoot() {
     const l = this.l;
-    const kbd = html`<kbd class="ui-dcd__kbd" aria-hidden="true">⌘↵</kbd>`;
+    const kbd = confirmHint("dcd");
     let buttons;
     if (this.kind === "approve") {
       buttons = this.declining
         ? html`<button type="button" class="ui-dcd__btn ui-dcd__btn--ghost" @click=${() => ((this.declining = false), (this.focusNext = ".ui-dcd__btn--decline"))}>${l.back}</button>
-            <button type="button" class="ui-dcd__btn ui-dcd__btn--danger" aria-keyshortcuts="Control+Enter Meta+Enter" @click=${() => this.send({ choice: "decline", ...(this.reason.trim() ? { reason: this.reason.trim() } : {}) })}>${l.confirmDecline}${kbd}</button>`
+            <button type="button" class="ui-dcd__btn ui-dcd__btn--danger" aria-keyshortcuts=${CONFIRM_KEYS} @click=${() => this.send({ choice: "decline", ...reasonOf(this.reason) })}>${l.confirmDecline}${kbd}</button>`
         : html`<button type="button" class="ui-dcd__btn ui-dcd__btn--ghost" aria-keyshortcuts="Escape" @click=${() => this.defer()}>${l.later}</button>
             <button type="button" class="ui-dcd__btn ui-dcd__btn--secondary ui-dcd__btn--decline" @click=${() => ((this.declining = true), (this.focusNext = `#${this.uid}-reason`))}>${l.decline}</button>
-            <button type="button" class="ui-dcd__btn ui-dcd__btn--primary" aria-keyshortcuts="Control+Enter Meta+Enter" @click=${() => this.send({ choice: "approve" })}>${l.approve}${kbd}</button>`;
+            <button type="button" class="ui-dcd__btn ui-dcd__btn--primary" aria-keyshortcuts=${CONFIRM_KEYS} @click=${() => this.send({ choice: "approve" })}>${l.approve}${kbd}</button>`;
     } else
       buttons = html`<button type="button" class="ui-dcd__btn ui-dcd__btn--ghost" aria-keyshortcuts="Escape" @click=${() => this.defer()}>${l.later}</button>
-        <button type="button" class="ui-dcd__btn ui-dcd__btn--primary" aria-keyshortcuts="Control+Enter Meta+Enter" @click=${() => this.send()}>${l.send}${kbd}</button>`;
+        <button type="button" class="ui-dcd__btn ui-dcd__btn--primary" aria-keyshortcuts=${CONFIRM_KEYS} @click=${() => this.send()}>${l.send}${kbd}</button>`;
     return html`<div class="ui-dcd__foot"><span class="ui-dcd__buttons">${buttons}</span></div>`;
   }
 
