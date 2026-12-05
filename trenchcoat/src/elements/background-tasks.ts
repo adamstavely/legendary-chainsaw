@@ -140,10 +140,10 @@ type Counts = { running: number; queued: number; done: number; failed: number; a
  * The person's long-running jobs: a header indicator with overall progress, and a panel of running, queued, done
  * and failed tasks with Cancel, Retry and Open.
  * @tag tc-background-tasks
- * @fires tc-task-cancel - Cancel was chosen; detail `{ task, tasks }` (`tasks` without it). Cancelable: preventDefault() and the app cancels it
- * @fires tc-task-retry - Retry was chosen on a failed task; detail `{ task, tasks }` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it
- * @fires tc-task-open - Open was chosen on a done task; detail `{ task, tasks }`. Cancelable: preventDefault() stops a `result.href` link being followed
- * @fires tc-clear-finished - Clear finished was chosen; detail `{ cleared, tasks }` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them
+ * @fires tc-task-cancel - Cancel was chosen; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` without it). Cancelable: preventDefault() and the app cancels it
+ * @fires tc-task-retry - Retry was chosen on a failed task; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it
+ * @fires tc-task-open - Open was chosen on a done task; detail `{ task, tasks }: BackgroundTaskActionDetail`. Cancelable: preventDefault() stops a `result.href` link being followed
+ * @fires tc-clear-finished - Clear finished was chosen; detail `{ cleared, tasks }: BackgroundTasksClearDetail` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them
  * @fires tc-open-change - The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is
  * @fires tc-notify-change - The bell or a channel was switched on a task ({ notify, id, on, channels, notifyVia }: BackgroundTasksNotifyChange); cancelable – prevented, nothing changes
  * @fires tc-notify - A watched task finished ({ id, status, task, channels }: BackgroundTasksNotify)

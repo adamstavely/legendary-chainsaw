@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSegmentedControl, type SegmentOption as ElementOption, type SegmentValueChange, type SegmentValuesChange } from "../segmented-control";
+import { type SegmentOption as ElementOption, type SegmentValueChange, type SegmentValuesChange } from "../segmented-control";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawSegmentedControl } from "./raw/segmented-control";
 
 /** React nodes in place of elements: labels, icons and badges */
 export type SegmentOption<T extends string = string> = Omit<ElementOption, "value" | "label" | "icon" | "badge"> & {
@@ -12,15 +12,6 @@ export type SegmentOption<T extends string = string> = Omit<ElementOption, "valu
   badge?: React.ReactNode;
 };
 
-const RawSegmentedControl = createComponent({
-  tagName: "tc-segmented-control",
-  elementClass: TcSegmentedControl,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<SegmentValueChange>>,
-    onTcValuesChange: "tc-values-change" as EventName<CustomEvent<SegmentValuesChange>>,
-  },
-});
 type RawSegmentedControlProps = React.ComponentProps<typeof RawSegmentedControl>;
 export type SegmentedControlProps<T extends string = string> = Omit<RawSegmentedControlProps, "value" | "values" | "options" | "onTcValueChange" | "onTcValuesChange" | "onChange" | "defaultValue"> & {
   /** The options to switch between, in order – two to six read best */

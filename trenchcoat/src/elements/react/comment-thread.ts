@@ -1,21 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCommentThread, type ThreadAuthor as ElementAuthor, type ThreadMessage as ElementMessage } from "../comment-thread";
+import { type ThreadAuthor as ElementAuthor, type ThreadMessage as ElementMessage } from "../comment-thread";
 import { h, isNode, useStaged } from "./internal";
+import { RawCommentThread } from "./raw/comment-thread";
 
 /** Avatars may be React nodes or image URLs */
 export type ThreadAuthor = { name: string; avatar?: React.ReactNode | string; assistant?: boolean };
 export type ThreadMessage = Omit<ElementMessage, "author"> & { author: ThreadAuthor };
 
-const RawCommentThread = createComponent({
-  tagName: "tc-comment-thread",
-  elementClass: TcCommentThread,
-  react: React,
-  events: {
-    onTcMessagesChange: "tc-messages-change" as EventName<CustomEvent<{ messages: ElementMessage[] }>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<null>>,
-  },
-});
 type RawCommentThreadProps = React.ComponentProps<typeof RawCommentThread>;
 export type CommentThreadProps = Omit<RawCommentThreadProps, "heading" | "messages" | "currentUser" | "assistant" | "onReply" | "closable" | "onTcMessagesChange" | "onTcClose"> & {
   /** The heading, and the region's name (default "Comment") */

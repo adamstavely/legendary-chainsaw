@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFootnotes, type FootnotesNavigate } from "../footnotes";
+import { type FootnotesNavigate } from "../footnotes";
 import { h } from "./internal";
+import { RawFootnotes } from "./raw/footnotes";
 
 export type { FootnoteNote, FootnotesNavigate } from "../footnotes";
 
-const RawFootnotes = createComponent({
-  tagName: "tc-footnotes",
-  elementClass: TcFootnotes,
-  react: React,
-  events: { onTcNavigate: "tc-navigate" as EventName<CustomEvent<FootnotesNavigate>> },
-});
 type RawProps = React.ComponentProps<typeof RawFootnotes>;
 export type FootnotesProps = Omit<RawProps, "heading" | "onTcNavigate" | "children"> & {
   /** The heading ("Notes" by default), and the region's name */

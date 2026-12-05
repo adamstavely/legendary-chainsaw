@@ -218,7 +218,7 @@ let instances = 0;
  * @tag tc-context-map
  * @fires tc-agent-change - The user picked another agent ({ agent }: ContextAgentChange); cancelable
  * @fires tc-view-change - Before / After switched ({ view, reset }: ContextViewChange – reset when a new compaction asks for "after"); cancelable
- * @fires tc-select - A tile was clicked; `detail` is the `ContextBlock`, or null for the free space
+ * @fires tc-select - A tile was clicked; `detail` is the `ContextBlock`, or null for the free space (detail: ContextBlock | null)
  */
 export class TcContextMap extends TcElement {
   static override ui = "cxm";

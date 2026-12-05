@@ -331,7 +331,7 @@ let instances = 0;
  * Renders a model's UI spec – tables, charts, metrics, forms, callouts, text – as the library's own elements, with
  * text for anything it can't draw.
  * @tag tc-generated-ui
- * @fires tc-action - A form was submitted or an action pressed ({ kind: "submit" | "action", action, block, values? })
+ * @fires tc-action - A form was submitted or an action pressed ({ kind: "submit" | "action", action, block, values? }: GeneratedUiActionDetail)
  * @fires tc-spec-check - The spec settled (not streaming) and what fell back to text, or a component's props it left out, changed ({ issues })
  * @fires tc-component-event - A component the model placed fired one of its events ({ block, tag, event, detail }: GeneratedUiComponentEvent); cancelable when the component's event is – preventing it prevents that
  */

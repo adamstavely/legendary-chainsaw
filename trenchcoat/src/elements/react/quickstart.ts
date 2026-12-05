@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { QUICKSTART_LANGUAGES, TcQuickstart, type QuickstartCopy, type QuickstartLanguage, type QuickstartLanguageChange, type QuickstartRun } from "../quickstart";
+import { QUICKSTART_LANGUAGES, type QuickstartCopy, type QuickstartLanguage, type QuickstartLanguageChange, type QuickstartRun } from "../quickstart";
 import { h, useControlled } from "./internal";
+import { RawQuickstart } from "./raw/quickstart";
 
 export type {
   QuickstartCopy,
@@ -16,16 +16,6 @@ export type {
 } from "../quickstart";
 export { QUICKSTART_LANGUAGES, defaultQuickstartLabels, maskKey, quickstartInstall, quickstartSnippet } from "../quickstart";
 
-const RawQuickstart = createComponent({
-  tagName: "tc-quickstart",
-  elementClass: TcQuickstart,
-  react: React,
-  events: {
-    onTcLanguageChange: "tc-language-change" as EventName<CustomEvent<QuickstartLanguageChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<QuickstartCopy>>,
-    onTcRun: "tc-run" as EventName<CustomEvent<QuickstartRun>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawQuickstart>;
 export type QuickstartProps = Omit<RawProps, "heading" | "language" | "onTcLanguageChange" | "onTcCopy" | "onTcRun" | "children"> & {
   /** The heading */

@@ -1,4 +1,3 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
   TcBreakdownChart,
@@ -15,23 +14,13 @@ import {
 } from "../breakdown-chart";
 import type { Look } from "../internal/look";
 import { h, isNode, useStaged } from "./internal";
+import { RawBreakdownChart } from "./raw/breakdown-chart";
 
 export type { BreakdownRecord } from "../breakdown-chart";
 /** React nodes in place of elements: icons per value */
 export type Dimension = Omit<BreakdownDimension, "icons"> & { icons?: Record<string, React.ReactNode> };
 export type Measure = BreakdownMeasure;
 
-const RawBreakdownChart = createComponent({
-  tagName: "tc-breakdown-chart",
-  elementClass: TcBreakdownChart,
-  react: React,
-  events: {
-    onTcMeasureChange: "tc-measure-change" as EventName<CustomEvent<BreakdownMeasureChange>>,
-    onTcSliceChange: "tc-slice-change" as EventName<CustomEvent<BreakdownSliceChange>>,
-    onTcSegmentChange: "tc-segment-change" as EventName<CustomEvent<BreakdownSegmentChange>>,
-    onTcHiddenChange: "tc-hidden-change" as EventName<CustomEvent<BreakdownHiddenChange>>,
-  },
-});
 type RawBreakdownChartProps = React.ComponentProps<typeof RawBreakdownChart>;
 type Controlled = "measure" | "slice" | "segment" | "hidden";
 export type BreakdownChartProps = Omit<

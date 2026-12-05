@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcDelegateBoard,
   type DelegateAgent as ElementAgent,
   type DelegateAssign,
   type DelegateMode,
@@ -9,21 +7,13 @@ import {
   type DelegateTask as ElementTask,
 } from "../delegate-board";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawDelegateBoard } from "./raw/delegate-board";
 
 export type { DelegateMode } from "../delegate-board";
 /** React nodes in place of elements: avatars and tool logos */
 export type DelegateAgent = Omit<ElementAgent, "avatar"> & { avatar?: React.ReactNode };
 export type DelegateTask = Omit<ElementTask, "tools"> & { tools?: React.ReactNode[] };
 
-const RawDelegateBoard = createComponent({
-  tagName: "tc-delegate-board",
-  elementClass: TcDelegateBoard,
-  react: React,
-  events: {
-    onTcAssign: "tc-assign" as EventName<CustomEvent<DelegateAssign>>,
-    onTcModeChange: "tc-mode-change" as EventName<CustomEvent<DelegateModeChange>>,
-  },
-});
 type RawDelegateBoardProps = React.ComponentProps<typeof RawDelegateBoard>;
 export type DelegateBoardProps = Omit<RawDelegateBoardProps, "agents" | "tasks" | "mode" | "heading" | "onTcAssign" | "onTcModeChange"> & {
   /** The agents work can go to, in the order they're listed (number keys 1–9 pick them) */

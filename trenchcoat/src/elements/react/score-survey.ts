@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcScoreSurvey, type ScoreSurveyScoreChange, type ScoreSurveySubmit } from "../score-survey";
+import { type ScoreSurveyScoreChange, type ScoreSurveySubmit } from "../score-survey";
 import { h, useControlled } from "./internal";
+import { RawScoreSurvey } from "./raw/score-survey";
 
 export { defaultScoreSurveyLabels, npsBand } from "../score-survey";
 export type { NpsBand, ScoreSurveyFollowUps, ScoreSurveyKind, ScoreSurveyLabels, ScoreSurveySubmit } from "../score-survey";
 
-const RawScoreSurvey = createComponent({
-  tagName: "tc-score-survey",
-  elementClass: TcScoreSurvey,
-  react: React,
-  events: {
-    onTcScoreChange: "tc-score-change" as EventName<CustomEvent<ScoreSurveyScoreChange>>,
-    onTcSubmit: "tc-submit" as EventName<CustomEvent<ScoreSurveySubmit>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<null>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawScoreSurvey>;
 type Owned = "heading" | "score" | "onTcScoreChange" | "onTcSubmit" | "onTcEdit" | "onTcDismiss" | "onSubmit" | "children";
 

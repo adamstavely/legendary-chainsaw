@@ -1,22 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSetupGuide, setupGuideFlagKey, type SetupGroup, type SetupGuideDoneChange, type SetupGuideMinimizedChange, type SetupGuideOpenGroupChange } from "../setup-guide";
+import { setupGuideFlagKey, type SetupGroup, type SetupGuideDoneChange, type SetupGuideMinimizedChange, type SetupGuideOpenGroupChange } from "../setup-guide";
 import { h } from "./internal";
+import { RawSetupGuide } from "./raw/setup-guide";
 
 export type { SetupGroup, SetupTask } from "../setup-guide";
 
-const RawSetupGuide = createComponent({
-  tagName: "tc-setup-guide",
-  elementClass: TcSetupGuide,
-  react: React,
-  events: {
-    onTcDoneChange: "tc-done-change" as EventName<CustomEvent<SetupGuideDoneChange>>,
-    onTcOpenGroupChange: "tc-open-group-change" as EventName<CustomEvent<SetupGuideOpenGroupChange>>,
-    onTcMinimizedChange: "tc-minimized-change" as EventName<CustomEvent<SetupGuideMinimizedChange>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<null>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<null>>,
-  },
-});
 type RawSetupGuideProps = React.ComponentProps<typeof RawSetupGuide>;
 type Wrapped = "heading" | "groups" | "done" | "openGroup" | "minimized" | "editable" | "closable" | "onChange" | `onTc${string}`;
 export type SetupGuideProps = Omit<RawSetupGuideProps, Wrapped> & {

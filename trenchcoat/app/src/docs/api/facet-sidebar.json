@@ -246,7 +246,8 @@
    ],
    "events": {
     "tc-value-change": "onValueChange",
-    "tc-collapsed-change": null
+    "tc-collapsed-change": null,
+    "tc-query-change": "onTcQueryChange"
    }
   }
  ],

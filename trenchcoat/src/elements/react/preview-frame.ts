@@ -1,18 +1,14 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcPreviewFrame,
   type PreviewActiveChange,
   type PreviewError,
-  type PreviewExternal,
   type PreviewFixRequest,
-  type PreviewNavigate,
   type PreviewTab,
-  type PreviewTabEvent,
   type PreviewViewport,
   type PreviewViewportChange,
 } from "../preview-frame";
 import { h, useControlled } from "./internal";
+import { RawPreviewFrame } from "./raw/preview-frame";
 
 export type {
   PreviewActiveChange,
@@ -29,25 +25,6 @@ export type {
 } from "../preview-frame";
 export { defaultPreviewFrameLabels, normalizePreviewUrl, previewDocument, previewPolicy, previewSecurity, PREVIEW_WIDTHS } from "../preview-frame";
 
-const RawPreviewFrame = createComponent({
-  tagName: "tc-preview-frame",
-  elementClass: TcPreviewFrame,
-  react: React,
-  events: {
-    onTcNavigate: "tc-navigate" as EventName<CustomEvent<PreviewNavigate>>,
-    onTcViewportChange: "tc-viewport-change" as EventName<CustomEvent<PreviewViewportChange>>,
-    onTcActiveChange: "tc-active-change" as EventName<CustomEvent<PreviewActiveChange>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<PreviewTabEvent>>,
-    onTcNewTab: "tc-new-tab" as EventName<CustomEvent<null>>,
-    onTcBack: "tc-back" as EventName<CustomEvent<null>>,
-    onTcForward: "tc-forward" as EventName<CustomEvent<null>>,
-    onTcReload: "tc-reload" as EventName<CustomEvent<null>>,
-    onTcStart: "tc-start" as EventName<CustomEvent<null>>,
-    onTcOpenExternal: "tc-open-external" as EventName<CustomEvent<PreviewExternal>>,
-    onTcConsole: "tc-console" as EventName<CustomEvent<null>>,
-    onTcFixRequest: "tc-fix-request" as EventName<CustomEvent<PreviewFixRequest>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPreviewFrame>;
 export type PreviewFrameProps = Omit<RawProps, "heading" | "viewport" | "active" | "onTcViewportChange" | "onTcActiveChange" | "onTcFixRequest"> & {
   /** The heading; "" leaves the header out */

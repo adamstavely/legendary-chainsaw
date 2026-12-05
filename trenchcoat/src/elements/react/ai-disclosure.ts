@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAiDisclosure, type AiDisclosureOpenChange, type AiDisclosureReport } from "../ai-disclosure";
+import { type AiDisclosureOpenChange, type AiDisclosureReport } from "../ai-disclosure";
 import { h } from "./internal";
+import { RawAiDisclosure } from "./raw/ai-disclosure";
 
 export type { AiDisclosureKind, AiDisclosureLabels, AiDisclosureOpenChange, AiDisclosureReport, AiDisclosureVariant } from "../ai-disclosure";
 export { defaultAiDisclosureLabels } from "../ai-disclosure";
 
-const RawAiDisclosure = createComponent({
-  tagName: "tc-ai-disclosure",
-  elementClass: TcAiDisclosure,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<AiDisclosureOpenChange>>,
-    onTcReport: "tc-report" as EventName<CustomEvent<AiDisclosureReport>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAiDisclosure>;
 type Owned = "heading" | "dismissible" | "onTcOpenChange" | "onTcReport" | "onTcDismiss" | "children";
 export type AiDisclosureProps = Omit<RawProps, Owned> & {

@@ -90,7 +90,7 @@
     {
      "name": "tc-mode-change",
      "detail": "",
-     "description": "Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }); cancelable – prevent it to keep `mode` yourself",
+     "description": "Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }: FrictionModeChange); cancelable – prevent it to keep `mode` yourself",
      "cancelable": true
     }
    ],

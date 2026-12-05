@@ -138,7 +138,7 @@
     {
      "name": "tc-connect",
      "detail": "",
-     "description": "Connect was pressed; the page authorizes, then sets `account` ({ step }: { step: \"connect\" })",
+     "description": "Connect was pressed; the page authorizes, then sets `account` ({ step: \"connect\" })",
      "cancelable": false
     },
     {

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcAgentCrew,
   type AgentCrewAgentEvent,
   type AgentCrewOpenedChange,
   type AgentCrewProjectChange,
@@ -10,6 +8,7 @@ import {
   type CrewProject,
 } from "../agent-crew";
 import { h, useControlled } from "./internal";
+import { RawAgentCrew } from "./raw/agent-crew";
 
 export type {
   AgentCrewAgentEvent,
@@ -24,18 +23,6 @@ export type {
 } from "../agent-crew";
 export { defaultAgentCrewLabels } from "../agent-crew";
 
-const RawAgentCrew = createComponent({
-  tagName: "tc-agent-crew",
-  elementClass: TcAgentCrew,
-  react: React,
-  events: {
-    onTcProjectChange: "tc-project-change" as EventName<CustomEvent<AgentCrewProjectChange>>,
-    onTcOpenedChange: "tc-opened-change" as EventName<CustomEvent<AgentCrewOpenedChange>>,
-    onTcSteer: "tc-steer" as EventName<CustomEvent<AgentCrewSteer>>,
-    onTcPause: "tc-pause" as EventName<CustomEvent<AgentCrewAgentEvent>>,
-    onTcResume: "tc-resume" as EventName<CustomEvent<AgentCrewAgentEvent>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentCrew>;
 export type AgentCrewProps = Omit<
   RawProps,

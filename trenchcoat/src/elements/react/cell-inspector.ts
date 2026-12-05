@@ -1,24 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCellInspector, type CellAccept, type CellFlag, type CellRerun, type CellStatus, type CellStatusChange, type CellValueChange } from "../cell-inspector";
+import { type CellAccept, type CellFlag, type CellRerun, type CellStatus, type CellStatusChange, type CellValueChange } from "../cell-inspector";
 import { h, useControlled } from "./internal";
+import { RawCellInspector } from "./raw/cell-inspector";
 
 export type { CellHistoryEntry, CellSource, CellStatus } from "../cell-inspector";
 export { cellConfidenceWord, defaultCellStatusLabels } from "../cell-inspector";
 
-const RawCellInspector = createComponent({
-  tagName: "tc-cell-inspector",
-  elementClass: TcCellInspector,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<CellValueChange>>,
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<CellStatusChange>>,
-    onTcAccept: "tc-accept" as EventName<CustomEvent<CellAccept>>,
-    onTcRerun: "tc-rerun" as EventName<CustomEvent<CellRerun>>,
-    onTcFlag: "tc-flag" as EventName<CustomEvent<CellFlag>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<Record<string, never>>>,
-  },
-});
 type RawCellInspectorProps = React.ComponentProps<typeof RawCellInspector>;
 type Wrapped = "heading" | "value" | "status" | "onTcValueChange" | "onTcStatusChange" | "onTcAccept" | "onTcRerun" | "onTcFlag" | "onTcClose" | "children";
 export type CellInspectorProps = Omit<RawCellInspectorProps, Wrapped> & {

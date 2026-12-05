@@ -1,24 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTreemap } from "../treemap";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
+import { RawTreemap } from "./raw/treemap";
 
 export type { TreemapLabelMode } from "../treemap";
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 
-const RawTreemap = createComponent({
-  tagName: "tc-treemap",
-  elementClass: TcTreemap,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTreemap>;
 type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "children";
 export type TreemapProps = Omit<RawProps, Owned> & {

@@ -122,7 +122,7 @@
     {
      "name": "tc-promote",
      "detail": "",
-     "description": "Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }); cancelable – prevent it to save first and set `status` yourself",
+     "description": "Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }: KnowledgePromote); cancelable – prevent it to save first and set `status` yourself",
      "cancelable": true
     },
     {

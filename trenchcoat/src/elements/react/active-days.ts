@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcActiveDays, type ActiveDaysDateChange } from "../active-days";
+import { type ActiveDaysDateChange } from "../active-days";
 import { h, useControlled } from "./internal";
+import { RawActiveDays } from "./raw/active-days";
 
 export type { ActiveDaysDay } from "../active-days";
 
-const RawActiveDays = createComponent({
-  tagName: "tc-active-days",
-  elementClass: TcActiveDays,
-  react: React,
-  events: {
-    onTcDateChange: "tc-date-change" as EventName<CustomEvent<ActiveDaysDateChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawActiveDays>;
 type Owned = "heading" | "date" | "onTcDateChange" | "children";
 export type ActiveDaysProps = Omit<RawProps, Owned> & {

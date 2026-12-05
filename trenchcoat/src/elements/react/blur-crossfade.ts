@@ -1,9 +1,8 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcBlurCrossfade } from "../blur-crossfade";
 import { h } from "./internal";
+import { RawBlurCrossfade } from "./raw/blur-crossfade";
 
-const RawBlurCrossfade = createComponent({ tagName: "tc-blur-crossfade", elementClass: TcBlurCrossfade, react: React });
 type RawBlurCrossfadeProps = React.ComponentProps<typeof RawBlurCrossfade>;
 
 export type BlurCrossfadeOwnProps = {

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcQualityDrop,
   type QualityDropChatOpen,
   type QualityDropEvidence,
   type QualityDropInvestigate,
@@ -10,6 +8,7 @@ import {
   type QualityDropStatusChange,
 } from "../quality-drop";
 import { h, useControlled } from "./internal";
+import { RawQualityDrop } from "./raw/quality-drop";
 
 export type {
   QualityDropCause,
@@ -21,17 +20,6 @@ export type {
   QualityDropStatus,
 } from "../quality-drop";
 
-const RawQualityDrop = createComponent({
-  tagName: "tc-quality-drop",
-  elementClass: TcQualityDrop,
-  react: React,
-  events: {
-    onTcRollback: "tc-rollback" as EventName<CustomEvent<QualityDropRollback>>,
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<QualityDropStatusChange>>,
-    onTcInvestigate: "tc-investigate" as EventName<CustomEvent<QualityDropInvestigate>>,
-    onTcChatOpen: "tc-chat-open" as EventName<CustomEvent<QualityDropChatOpen>>,
-  },
-});
 type RawQualityDropProps = React.ComponentProps<typeof RawQualityDrop>;
 
 export type QualityDropProps = Omit<

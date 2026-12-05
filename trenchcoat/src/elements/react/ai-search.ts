@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcAiSearch,
   type AiSearchContentsChange,
   type AiSearchMode,
   type AiSearchModeChange,
@@ -13,19 +11,8 @@ import { h, useControlled } from "./internal";
 
 export type { AiSearchMode, AiSearchScope, AiSearchSuggestion } from "../ai-search";
 import type { AiSearchScope } from "../ai-search";
+import { RawAiSearch } from "./raw/ai-search";
 
-const RawAiSearch = createComponent({
-  tagName: "tc-ai-search",
-  elementClass: TcAiSearch,
-  react: React,
-  events: {
-    onTcSubmit: "tc-submit" as EventName<CustomEvent<AiSearchSubmit>>,
-    onTcModeChange: "tc-mode-change" as EventName<CustomEvent<AiSearchModeChange>>,
-    onTcContentsChange: "tc-contents-change" as EventName<CustomEvent<AiSearchContentsChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<AiSearchQueryChange>>,
-    onTcScopeRemove: "tc-scope-remove" as EventName<CustomEvent<AiSearchScopeRemove>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAiSearch>;
 type Owned = "mode" | "contents" | "value" | "defaultValue" | "scopes" | "onTcSubmit" | "onTcModeChange" | "onTcContentsChange" | "onTcQueryChange" | "onTcScopeRemove" | "children";
 export type AiSearchProps = Omit<RawProps, Owned> & {

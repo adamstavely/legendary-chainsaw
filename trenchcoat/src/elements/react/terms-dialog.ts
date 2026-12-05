@@ -1,4 +1,3 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import {
@@ -11,6 +10,7 @@ import {
   type TermsSection,
 } from "../terms-dialog";
 import { h, useControlled } from "./internal";
+import { RawTermsDialog } from "./raw/terms-dialog";
 
 export type {
   TermsAcceptDetail,
@@ -27,19 +27,6 @@ export type {
 
 const NONE: TermsConsents = {};
 
-const RawTermsDialog = createComponent({
-  tagName: "tc-terms-dialog",
-  elementClass: TcTermsDialog,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ open: boolean }>>,
-    onTcAccept: "tc-accept" as EventName<CustomEvent<TermsAcceptDetail>>,
-    onTcDecline: "tc-decline" as EventName<CustomEvent<TermsDeclineDetail>>,
-    onTcConsentChange: "tc-consent-change" as EventName<CustomEvent<TermsConsentChangeDetail>>,
-    onTcPrint: "tc-print" as EventName<CustomEvent<TermsFileDetail>>,
-    onTcDownload: "tc-download" as EventName<CustomEvent<TermsFileDetail>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTermsDialog>;
 
 /** A section whose body may be React content (links, lists, components) as well as text or a DOM node */

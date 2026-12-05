@@ -299,7 +299,8 @@
     "onSend"
    ],
    "events": {
-    "tc-filter-change": "onFilterChange"
+    "tc-filter-change": "onFilterChange",
+    "tc-send": "onTcSend"
    }
   }
  ],

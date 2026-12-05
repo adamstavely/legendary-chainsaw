@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentHandoff, type AgentHandoffItemSelectedChange, type AgentHandoffLink, type AgentHandoffLogExpandedChange, type AgentHandoffQueueItem, type AgentHandoffSelectedChange } from "../agent-handoff";
+import { type AgentHandoffItemSelectedChange, type AgentHandoffLink, type AgentHandoffLogExpandedChange, type AgentHandoffQueueItem, type AgentHandoffSelectedChange } from "../agent-handoff";
 import { h, useControlled } from "./internal";
+import { RawAgentHandoff } from "./raw/agent-handoff";
 
 export type { AgentHandoffItemSelectedChange, AgentHandoffLabels, AgentHandoffLink, AgentHandoffLogEntry, AgentHandoffLogExpandedChange, AgentHandoffQueue, AgentHandoffQueueItem, AgentHandoffSelectedChange, AgentHandoffStatus, AgentHandoffStep, AgentHandoffView } from "../agent-handoff";
 export { agentHandoffId, defaultAgentHandoffLabels } from "../agent-handoff";
 
-const RawAgentHandoff = createComponent({
-  tagName: "tc-agent-handoff",
-  elementClass: TcAgentHandoff,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<AgentHandoffSelectedChange>>,
-    onTcItemSelectedChange: "tc-item-selected-change" as EventName<CustomEvent<AgentHandoffItemSelectedChange>>,
-    onTcLogExpandedChange: "tc-log-expanded-change" as EventName<CustomEvent<AgentHandoffLogExpandedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentHandoff>;
 type Owned = "heading" | "selected" | "itemSelected" | "logExpanded" | "onTcSelectedChange" | "onTcItemSelectedChange" | "onTcLogExpandedChange" | "children";
 export type AgentHandoffProps = Omit<RawProps, Owned> & {

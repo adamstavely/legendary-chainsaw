@@ -503,7 +503,7 @@ let instances = 0;
  * @tag tc-structured-output
  * @fires tc-collapsed-change - A branch was folded or opened ({ collapsed: string[] } – JSON Pointer paths); cancelable
  * @fires tc-copy - The value was copied ({ format: "json" | "ts", text: string })
- * @fires tc-validate - The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete })
+ * @fires tc-validate - The text settled (not streaming) and its result changed ({ valid, value, issues, error, complete }: StructuredOutputValidate)
  */
 export class TcStructuredOutput extends TcElement {
   static override ui = "so";

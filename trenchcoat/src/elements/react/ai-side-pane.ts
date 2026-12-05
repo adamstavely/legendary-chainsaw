@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcAiSidePane,
   type SidePaneCollapsedChange,
   type SidePaneConversationChange,
   type SidePaneConversationsChange,
@@ -29,6 +27,7 @@ import type { AnswerSource } from "./ai-answer";
 import { defaultModels, type ChatModel } from "./chat-composer";
 import { h, isNode, useControlled, useStaged } from "./internal";
 import type { PromptStarter } from "./prompt-starters";
+import { RawAiSidePane } from "./raw/ai-side-pane";
 
 export { describeShortcut, matchesShortcut, parseShortcut } from "../ai-side-pane";
 export type { PaneShortcut } from "../ai-side-pane";
@@ -36,29 +35,6 @@ export type { PaneShortcut } from "../ai-side-pane";
 /** A message: its sources' icons may be React nodes (or elements) */
 export type SidePaneMessage = Omit<ElementMessage, "sources"> & { sources?: (Omit<AnswerSource, "icon"> & { icon?: React.ReactNode | Element })[] };
 
-const RawAiSidePane = createComponent({
-  tagName: "tc-ai-side-pane",
-  elementClass: TcAiSidePane,
-  react: React,
-  events: {
-    onTcStop: "tc-stop" as EventName<CustomEvent<SidePaneMessageRef>>,
-    onTcFeedback: "tc-feedback" as EventName<CustomEvent<SidePaneFeedback>>,
-    onTcVerify: "tc-verify" as EventName<CustomEvent<SidePaneVerify>>,
-    onTcReflect: "tc-reflect" as EventName<CustomEvent<SidePaneReflect>>,
-    onTcNewChat: "tc-new-chat" as EventName<CustomEvent<null>>,
-    onTcConversationChange: "tc-conversation-change" as EventName<CustomEvent<SidePaneConversationChange>>,
-    onTcConversationsChange: "tc-conversations-change" as EventName<CustomEvent<SidePaneConversationsChange>>,
-    onTcModelChange: "tc-model-change" as EventName<CustomEvent<SidePaneModelChange>>,
-    onTcSettingsChange: "tc-settings-change" as EventName<CustomEvent<SidePaneSettingsChange>>,
-    onTcPageContextChange: "tc-page-context-change" as EventName<CustomEvent<SidePanePageContextChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<SidePaneOpenChange>>,
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<SidePaneCollapsedChange>>,
-    onTcWidthChange: "tc-width-change" as EventName<CustomEvent<SidePaneWidthChange>>,
-    onTcPromptPick: "tc-prompt-pick" as EventName<CustomEvent<ChatPromptPick>>,
-    onTcAttach: "tc-attach" as EventName<CustomEvent<null>>,
-    onTcSelectProject: "tc-select-project" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAiSidePane>;
 type Own =
   | "heading"

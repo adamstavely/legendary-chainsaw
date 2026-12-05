@@ -80,10 +80,10 @@ export class ChannelSetup {
     this.#el.look = v;
   }
   /**
-   * Connect was pressed; the page authorizes, then sets `account` ({ step }: { step: "connect" })
+   * Connect was pressed; the page authorizes, then sets `account` ({ step: "connect" })
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-connect") readonly tcConnect = new EventEmitter<CustomEvent<{ step: TcChannelSetup["step"] }>>();
+  @Output("tc-connect") readonly tcConnect = new EventEmitter<CustomEvent<{ step: "connect" }>>();
   /**
    * The step is changing ({ step, previous }: ChannelStepChange); cancelable – prevented, the step stays
    * Types $event; the element dispatches the event itself.

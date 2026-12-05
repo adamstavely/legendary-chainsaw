@@ -1,20 +1,16 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcSearchResults,
-  type SearchResultsAction,
   type SearchResultsExpandedChange,
   type SearchResultsMatch,
-  type SearchResultsOpen,
   type SearchResultsOptions,
   type SearchResultsOptionsChange,
-  type SearchResultsReplace,
   type SearchResultsReplacementChange,
   type SearchResultsSearch,
   type SearchResultsSelectedChange,
   type SearchResultsSelection,
 } from "../search-results";
 import { h, useControlled } from "./internal";
+import { RawSearchResults } from "./raw/search-results";
 
 export type {
   SearchResultsAction,
@@ -35,21 +31,6 @@ export type {
 } from "../search-results";
 export { defaultSearchResultsLabels, searchResultsPattern } from "../search-results";
 
-const RawSearchResults = createComponent({
-  tagName: "tc-search-results",
-  elementClass: TcSearchResults,
-  react: React,
-  events: {
-    onTcSearch: "tc-search" as EventName<CustomEvent<SearchResultsSearch>>,
-    onTcOptionsChange: "tc-options-change" as EventName<CustomEvent<SearchResultsOptionsChange>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<SearchResultsExpandedChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<SearchResultsSelectedChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<SearchResultsOpen>>,
-    onTcReplace: "tc-replace" as EventName<CustomEvent<SearchResultsReplace>>,
-    onTcReplacementChange: "tc-replacement-change" as EventName<CustomEvent<SearchResultsReplacementChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<SearchResultsAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSearchResults>;
 type Owned =
   | "heading"

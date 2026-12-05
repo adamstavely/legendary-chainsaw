@@ -1,11 +1,9 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcIntegrationGrid } from "../integration-grid";
 import { h, isNode, useStaged } from "./internal";
+import { RawIntegrationGrid } from "./raw/integration-grid";
 
 export type { IntegrationGridLogo } from "../integration-grid";
 
-const RawIntegrationGrid = createComponent({ tagName: "tc-integration-grid", elementClass: TcIntegrationGrid, react: React });
 type RawIntegrationGridProps = React.ComponentProps<typeof RawIntegrationGrid>;
 export type IntegrationGridProps = Omit<RawIntegrationGridProps, "mark" | "children"> & {
   /** Content of the centre tile – defaults to a neutral product mark */

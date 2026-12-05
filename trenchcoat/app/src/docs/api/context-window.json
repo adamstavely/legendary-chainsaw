@@ -311,6 +311,7 @@
    ],
    "events": {
     "tc-remove-item": "onRemoveItem",
+    "tc-compact": "onTcCompact",
     "tc-action": "onClick"
    }
   }

@@ -1,24 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBoxPlot } from "../box-plot";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
+import { RawBoxPlot } from "./raw/box-plot";
 
 export type { BoxPlotVariant, BoxPlotLabels } from "../box-plot";
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 
-const RawBoxPlot = createComponent({
-  tagName: "tc-box-plot",
-  elementClass: TcBoxPlot,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawBoxPlot>;
 type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "children";
 export type BoxPlotProps = Omit<RawProps, Owned> & {

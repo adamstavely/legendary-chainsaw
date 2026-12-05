@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPersonLinks, type LinkedPerson, type PersonLinksAction, type PersonLinksSelectedChange } from "../person-links";
+import { type LinkedPerson, type PersonLinksSelectedChange } from "../person-links";
 import { h, useControlled } from "./internal";
+import { RawPersonLinks } from "./raw/person-links";
 
 export type { LinkStrength, LinkTone, LinkedPerson } from "../person-links";
 export { defaultLinkStrengthLabels } from "../person-links";
 
-const RawPersonLinks = createComponent({
-  tagName: "tc-person-links",
-  elementClass: TcPersonLinks,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<PersonLinksSelectedChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<PersonLinksAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPersonLinks>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "onTcAction" | "children";
 export type PersonLinksProps = Omit<RawProps, Owned> & {

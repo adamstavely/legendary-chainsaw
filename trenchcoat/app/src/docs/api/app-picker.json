@@ -162,13 +162,13 @@
     {
      "name": "tc-app-select",
      "detail": "",
-     "description": "A tile was picked with a plain click or Enter; detail `{ id, app }`. Cancelable: preventDefault() stops the link being followed (route in the app instead)",
+     "description": "A tile was picked with a plain click or Enter; detail `{ id, app }: AppPickerSelectDetail`. Cancelable: preventDefault() stops the link being followed (route in the app instead)",
      "cancelable": true
     },
     {
      "name": "tc-pin-change",
      "detail": "",
-     "description": "A pin was toggled while editing pins; detail `{ id, pinned, pins }` (`pins` as they'd be afterwards). Cancelable: preventDefault() and the app updates `pinned`",
+     "description": "A pin was toggled while editing pins; detail `{ id, pinned, pins }: AppPickerPinDetail` (`pins` as they'd be afterwards). Cancelable: preventDefault() and the app updates `pinned`",
      "cancelable": true
     },
     {

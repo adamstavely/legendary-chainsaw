@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcProgressTracker, type ProgressDoneChange, type ProgressStep as ProgressStepData } from "../progress-tracker";
+import { type ProgressDoneChange, type ProgressStep as ProgressStepData } from "../progress-tracker";
 import { h, isNode, useStaged } from "./internal";
+import { RawProgressTracker } from "./raw/progress-tracker";
 
 /** A step: the icon may be a React node */
 export type ProgressStep = Omit<ProgressStepData, "icon"> & {
@@ -9,12 +9,6 @@ export type ProgressStep = Omit<ProgressStepData, "icon"> & {
   icon?: React.ReactNode;
 };
 
-const RawProgressTracker = createComponent({
-  tagName: "tc-progress-tracker",
-  elementClass: TcProgressTracker,
-  react: React,
-  events: { onTcDoneChange: "tc-done-change" as EventName<CustomEvent<ProgressDoneChange>> },
-});
 type RawProgressTrackerProps = React.ComponentProps<typeof RawProgressTracker>;
 export type ProgressTrackerProps = Omit<RawProgressTrackerProps, "heading" | "steps" | "done" | "defaultDone" | "onChange" | "onTcDoneChange"> & {
   /** The heading, and the progress bar's name */

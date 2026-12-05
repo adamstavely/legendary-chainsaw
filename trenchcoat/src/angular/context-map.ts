@@ -70,8 +70,8 @@ export class ContextMap {
    */
   @Output("tc-view-change") readonly tcViewChange = new EventEmitter<CustomEvent<ContextViewChange>>();
   /**
-   * A tile was clicked; `detail` is the `ContextBlock`, or null for the free space
+   * A tile was clicked; `detail` is the `ContextBlock`, or null for the free space (detail: ContextBlock | null)
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-select") readonly tcSelect = new EventEmitter<CustomEvent<ContextBlock>>();
+  @Output("tc-select") readonly tcSelect = new EventEmitter<CustomEvent<ContextBlock | null>>();
 }

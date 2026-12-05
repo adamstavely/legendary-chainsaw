@@ -43,7 +43,7 @@ const checkIcon = (look: Look) =>
 /**
  * A panel of short tips, each with one action that marks it done.
  * @tag tc-tips-panel
- * @fires tc-done-change - A tip's action was taken; detail `{ done: string[], tip }` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use)
+ * @fires tc-done-change - A tip's action was taken; detail `{ done: string[], tip }: TipsPanelDoneChange` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use)
  * @fires tc-tip-action - A tip's action was taken; detail `{ id: string }`
  * @fires tc-close - The Close button was pressed; detail: null
  */

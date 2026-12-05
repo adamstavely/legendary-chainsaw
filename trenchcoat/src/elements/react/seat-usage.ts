@@ -1,21 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSeatUsage, type IdleMember, type SeatReclaim, type SeatSelectedChange } from "../seat-usage";
+import { type IdleMember, type SeatReclaim, type SeatSelectedChange } from "../seat-usage";
 import { h, useControlled } from "./internal";
+import { RawSeatUsage } from "./raw/seat-usage";
 
 export type { IdleMember, SeatGroup, SeatReclaim, SeatSelectedChange, SeatTotals } from "../seat-usage";
 
 const EMPTY: string[] = [];
 
-const RawSeatUsage = createComponent({
-  tagName: "tc-seat-usage",
-  elementClass: TcSeatUsage,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<SeatSelectedChange>>,
-    onTcReclaim: "tc-reclaim" as EventName<CustomEvent<SeatReclaim>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSeatUsage>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "onTcReclaim" | "children";
 export type SeatUsageProps = Omit<RawProps, Owned> & {

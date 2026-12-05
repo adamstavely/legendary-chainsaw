@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPanelCard, type PanelCardExpandedChange } from "../panel-card";
+import { type PanelCardExpandedChange } from "../panel-card";
 import { h, useControlled } from "./internal";
+import { RawPanelCard } from "./raw/panel-card";
 
 export type { PanelCardExpandedChange, PanelCardMode } from "../panel-card";
 
-const RawPanelCard = createComponent({
-  tagName: "tc-panel-card",
-  elementClass: TcPanelCard,
-  react: React,
-  events: {
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<PanelCardExpandedChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPanelCard>;
 export type PanelCardProps = Omit<RawProps, "heading" | "expanded" | "onTcExpandedChange"> & {
   /** The section's name */

@@ -302,7 +302,9 @@
     "onRedo"
    ],
    "events": {
-    "tc-undone-change": "onUndoneChange"
+    "tc-undone-change": "onUndoneChange",
+    "tc-undo": "onTcUndo",
+    "tc-redo": "onTcRedo"
    }
   }
  ],

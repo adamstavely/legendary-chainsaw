@@ -81,6 +81,8 @@ for (const root of ["src", "app", "tests", "scripts", "tokens", "blocks", "scree
 console.log(`   removed ${removed}`);
 
 step("regenerate");
+// The raw React components first: gen-docs reads their events, gen-elements lists the wrappers
+run("node scripts/gen-react.mjs");
 run("node scripts/gen-elements.mjs");
 run("node scripts/gen-docs.mjs");
 run("node scripts/gen-angular.mjs");

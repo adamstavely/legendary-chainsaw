@@ -438,8 +438,8 @@
    "events": {
     "tc-memories-change": "onChange",
     "tc-enabled-change": "onEnabledChange",
-    "tc-action": "onClick",
     "tc-consent": "onTcConsent",
+    "tc-action": "onClick",
     "tc-tone-change": "onToneChange",
     "tc-instructions-change": "onInstructionsChange"
    }

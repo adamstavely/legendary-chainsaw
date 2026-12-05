@@ -322,6 +322,8 @@
    ],
    "events": {
     "tc-steps-change": "onChange",
+    "tc-run": "onTcRun",
+    "tc-retry": "onTcRetry",
     "tc-cancel": "onCancel"
    }
   }

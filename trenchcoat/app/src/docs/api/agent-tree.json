@@ -321,7 +321,8 @@
    ],
    "events": {
     "tc-collapsed-change": "onCollapsedChange",
-    "tc-select": "onSelect"
+    "tc-select": "onSelect",
+    "tc-resolve": "onTcResolve"
    }
   }
  ],

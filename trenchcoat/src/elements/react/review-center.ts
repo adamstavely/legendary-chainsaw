@@ -1,4 +1,3 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
   TcReviewCenter,
@@ -10,6 +9,7 @@ import {
   type ReviewStep as ElementStep,
 } from "../review-center";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawReviewCenter } from "./raw/review-center";
 
 export type { ReviewCenterHandle, ReviewField, ReviewFile, ReviewFilter, ReviewFlag, ReviewResult, ReviewRisk, ReviewText } from "../review-center";
 /** React nodes in place of elements: the agent's mark, a step's tool icon, a source's icon */
@@ -17,16 +17,6 @@ export type ReviewStep = Omit<ElementStep, "icon"> & { icon?: React.ReactNode };
 export type ReviewSource = Omit<ElementSource, "icon"> & { icon?: React.ReactNode };
 export type ReviewItem = Omit<ElementItem, "icon" | "steps" | "sources"> & { icon?: React.ReactNode; steps?: ReviewStep[]; sources?: ReviewSource[] };
 
-const RawReviewCenter = createComponent({
-  tagName: "tc-review-center",
-  elementClass: TcReviewCenter,
-  react: React,
-  events: {
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<{ filter: ReviewFilter }>>,
-    onTcUndo: "tc-undo" as EventName<CustomEvent<{ item: ElementItem; result: ReviewResult }>>,
-    onTcSkip: "tc-skip" as EventName<CustomEvent<{ item: ElementItem }>>,
-  },
-});
 type RawReviewCenterProps = React.ComponentProps<typeof RawReviewCenter>;
 type OwnProps = {
   /** Everything waiting for review – decided items hide themselves, new ids slide in */

@@ -110,7 +110,7 @@
     {
      "name": "tc-select",
      "detail": "",
-     "description": "A tile was clicked; `detail` is the `ContextBlock`, or null for the free space",
+     "description": "A tile was clicked; `detail` is the `ContextBlock`, or null for the free space (detail: ContextBlock | null)",
      "cancelable": false
     }
    ],

@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRedactionReview, type Redaction, type RedactionShare, type RedactionsChange } from "../redaction-review";
+import { type Redaction, type RedactionsChange } from "../redaction-review";
 import { h, useControlled } from "./internal";
+import { RawRedactionReview } from "./raw/redaction-review";
 
 export type { Redaction, RedactionBlock, RedactionReviewLabels, RedactionShare, RedactionStatus, RedactionsChange } from "../redaction-review";
 export { defaultRedactionReviewLabels } from "../redaction-review";
 
-const RawRedactionReview = createComponent({
-  tagName: "tc-redaction-review",
-  elementClass: TcRedactionReview,
-  react: React,
-  events: {
-    onTcRedactionsChange: "tc-redactions-change" as EventName<CustomEvent<RedactionsChange>>,
-    onTcShare: "tc-share" as EventName<CustomEvent<RedactionShare>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRedactionReview>;
 type Owned = "heading" | "redactions" | "onTcRedactionsChange" | "children";
 export type RedactionReviewProps = Omit<RawProps, Owned> & {

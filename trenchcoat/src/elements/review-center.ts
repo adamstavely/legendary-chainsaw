@@ -248,8 +248,8 @@ let uid = 0;
  * Human in the loop: the queue of what your agents want to do, one item at a time.
  * @tag tc-review-center
  * @fires tc-filter-change - The filter changes; detail `{ filter }`. Cancelable: preventDefault() keeps the current one
- * @fires tc-undo - A decision was taken back; detail `{ item, result }` – put the item back if you dropped it
- * @fires tc-skip - An item was skipped; detail `{ item }`
+ * @fires tc-undo - A decision was taken back; detail `{ item: ReviewItem; result: ReviewResult }` – put the item back if you dropped it
+ * @fires tc-skip - An item was skipped; detail `{ item: ReviewItem }`
  */
 export class TcReviewCenter extends TcElement implements ReviewCenterHandle {
   static override ui = "rvc";

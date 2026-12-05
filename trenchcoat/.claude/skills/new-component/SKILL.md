@@ -40,7 +40,7 @@ Work from `trenchcoat/` (the package root). Paths below are relative to it.
 | File | What it is |
 |---|---|
 | `src/elements/<slug>.ts` | The Lit element: both looks, tokens only, keyboard, cancelable change events |
-| `src/elements/react/<slug>.ts` | The React wrapper (`@lit/react` + `useControlled` for controllable state) |
+| `src/elements/react/<slug>.ts` | The React wrapper: the generated `Raw<Name>` (`node scripts/gen-react.mjs`) + `useControlled` for controllable state |
 | `app/src/demos/<slug>.tsx` | The gallery demo, using the wrapper |
 | `app/src/docs/<slug>.md` | The docs page, with every required section |
 | `tests/elements/<slug>.test.ts` | Browser tests: structure, behaviour, keyboard, controlled use, React, axe |

@@ -56,7 +56,7 @@
     {
      "name": "tc-decide",
      "detail": "",
-     "description": "A decision was answered ({ decision, answer }), after `decide` settled",
+     "description": "A decision was answered ({ decision: InboxDecision; answer: DecisionAnswer }), after `decide` settled",
      "cancelable": false
     }
    ],

@@ -1,15 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcToolAccessMap,
   type ToolAccessAgent as ElementAgent,
   type ToolAccessAgentIdChange,
   type ToolAccessCall,
-  type ToolAccessReplay,
   type ToolAccessSelectedChange,
   type ToolAccessTool as ElementTool,
 } from "../tool-access-map";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawToolAccessMap } from "./raw/tool-access-map";
 
 export type { ToolAccessAgentStatus, ToolAccessAgentTab, ToolAccessCall, ToolAccessCallStatus, ToolAccessFeedCall, ToolAccessState } from "../tool-access-map";
 export { defaultToolAccessAgentLabels } from "../tool-access-map";
@@ -17,16 +15,6 @@ export { defaultToolAccessAgentLabels } from "../tool-access-map";
 export type ToolAccessTool = Omit<ElementTool, "icon"> & { icon?: React.ReactNode | Element };
 export type ToolAccessAgent = Omit<ElementAgent, "icon"> & { icon?: React.ReactNode | Element };
 
-const RawToolAccessMap = createComponent({
-  tagName: "tc-tool-access-map",
-  elementClass: TcToolAccessMap,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ToolAccessSelectedChange>>,
-    onTcAgentIdChange: "tc-agent-id-change" as EventName<CustomEvent<ToolAccessAgentIdChange>>,
-    onTcReplay: "tc-replay" as EventName<CustomEvent<ToolAccessReplay>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawToolAccessMap>;
 type Owned = "heading" | "agent" | "tools" | "selected" | "agentId" | "onReplay" | "onTcSelectedChange" | "onTcAgentIdChange" | "onTcReplay" | "children";
 export type ToolAccessMapProps = Omit<RawProps, Owned> & {

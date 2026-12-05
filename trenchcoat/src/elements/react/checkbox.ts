@@ -1,19 +1,8 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCheckbox } from "../checkbox";
 export type { CheckboxVariant } from "../checkbox";
 import { h, useControlled } from "./internal";
+import { RawCheckbox as Raw } from "./raw/checkbox";
 
-const Raw = createComponent({
-  tagName: "tc-checkbox",
-  elementClass: TcCheckbox,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<
-      CustomEvent<{ value: boolean }>
-    >,
-  },
-});
 export type CheckboxProps = Omit<
   React.ComponentProps<typeof Raw>,
   "value" | "defaultValue" | "onChange" | "onTcValueChange"

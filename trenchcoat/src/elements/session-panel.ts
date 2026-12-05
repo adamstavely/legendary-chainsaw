@@ -13,6 +13,11 @@ import type { IconRailItem, IconRailMoreItem } from "./icon-rail";
 import type { PanelCardExpandedChange } from "./panel-card";
 import type { Subagent, SubagentSelectedChange } from "./subagent-list";
 
+// The detail types of the events it passes on from the elements it renders
+export type { IconRailAction, IconRailSelectedChange } from "./icon-rail";
+export type { ChangeAction, ChangeOpen } from "./change-list";
+export type { EnvironmentAction, EnvironmentTogglesChange } from "./environment-list";
+
 /*
  * <tc-session-panel> – the side panel of a working session: a rail of tools, where the session runs, how full its context
  * is, its connectors, outputs, the subagents it started and its background tasks, and the changes it has made. The block
@@ -54,6 +59,10 @@ export const defaultSessionPanelLabels: SessionPanelLabels = {
  * @fires tc-sections-change - A section folded open or shut ({ sections, section, expanded }: SessionPanelSectionsChange); cancelable – prevented, `sections` stays as it was
  * @fires tc-section-open - A row that opens details elsewhere was pressed ({ section }: SessionPanelSectionOpen)
  * @fires tc-subagent-change - A subagent was chosen ({ subagent, agent }: SessionPanelSubagentChange); cancelable – prevented, `subagent` stays as it was
+ * @fires tc-selected-change - The icon rail's selection changed, bubbled from tc-icon-rail (detail: IconRailSelectedChange)
+ * @fires tc-toggles-change - An environment toggle changed, bubbled from tc-environment-list (detail: EnvironmentTogglesChange)
+ * @fires tc-action - An action in the icon rail, the change list or the environment list, bubbled from them (detail: IconRailAction | ChangeAction | EnvironmentAction)
+ * @fires tc-open - A change was opened, bubbled from tc-change-list (detail: ChangeOpen)
  */
 export class TcSessionPanel extends TcElement {
   static override ui = "ssp";

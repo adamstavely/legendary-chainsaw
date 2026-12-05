@@ -404,8 +404,8 @@
     "tc-expanded-change": null,
     "tc-selected-change": "onSelectedChange",
     "tc-open": "onTcOpen",
-    "tc-replace": "onTcReplace",
     "tc-replacement-change": null,
+    "tc-replace": "onTcReplace",
     "tc-action": "onTcAction"
    }
   }

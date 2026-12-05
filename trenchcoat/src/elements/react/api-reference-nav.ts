@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcApiReferenceNav, type ApiNavCollapsedChange, type ApiNavNavigate, type ApiNavQueryChange, type ApiNavShowPathsChange } from "../api-reference-nav";
+import { type ApiNavCollapsedChange, type ApiNavNavigate, type ApiNavQueryChange, type ApiNavShowPathsChange } from "../api-reference-nav";
 import { h, useControlled } from "./internal";
+import { RawApiReferenceNav } from "./raw/api-reference-nav";
 
 export type { ApiEndpoint, ApiMethod, ApiNavCollapsedChange, ApiNavGroup, ApiNavLabels, ApiNavNavigate, ApiNavQueryChange, ApiNavShowPathsChange } from "../api-reference-nav";
 export { apiEndpointMatches, apiMethodTone, defaultApiNavLabels } from "../api-reference-nav";
 
-const RawApiReferenceNav = createComponent({
-  tagName: "tc-api-reference-nav",
-  elementClass: TcApiReferenceNav,
-  react: React,
-  events: {
-    onTcNavigate: "tc-navigate" as EventName<CustomEvent<ApiNavNavigate>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<ApiNavQueryChange>>,
-    onTcShowPathsChange: "tc-show-paths-change" as EventName<CustomEvent<ApiNavShowPathsChange>>,
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<ApiNavCollapsedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawApiReferenceNav>;
 export type ApiReferenceNavProps = Omit<
   RawProps,

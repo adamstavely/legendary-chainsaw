@@ -196,8 +196,8 @@
     "children"
    ],
    "events": {
-    "tc-collapsed-change": null,
-    "tc-decision": "onTcDecision"
+    "tc-decision": "onTcDecision",
+    "tc-collapsed-change": null
    }
   }
  ],

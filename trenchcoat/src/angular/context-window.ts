@@ -67,7 +67,7 @@ export class ContextWindow {
    * An item was removed (`{ partId: string; itemId: string }`); it stays hidden until `parts` brings a different list of items for that part
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-remove-item") readonly tcRemoveItem = new EventEmitter<CustomEvent<{ partId: unknown }>>();
+  @Output("tc-remove-item") readonly tcRemoveItem = new EventEmitter<CustomEvent<{ partId: string; itemId: string }>>();
   /**
    * Compact was pressed (`{ partId: string }`); `onCompact` may return a promise the cells wait for
    * Types $event; the element dispatches the event itself.

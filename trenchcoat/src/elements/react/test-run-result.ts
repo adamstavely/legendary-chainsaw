@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTestRunResult, type TestOpen, type TestOpenChange, type TestRerun } from "../test-run-result";
+import { type TestOpen, type TestOpenChange, type TestRerun } from "../test-run-result";
 import { h, useControlled } from "./internal";
+import { RawTestRunResult } from "./raw/test-run-result";
 
 export type { TestCase, TestCounts, TestOpen, TestOpenChange, TestRerun, TestStatus } from "../test-run-result";
 export { countTests, firstUserFrame, isLibraryFrame } from "../test-run-result";
 
-const RawTestRunResult = createComponent({
-  tagName: "tc-test-run-result",
-  elementClass: TcTestRunResult,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<TestOpenChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<TestOpen>>,
-    onTcRerun: "tc-rerun" as EventName<CustomEvent<TestRerun>>,
-  },
-});
 type RawTestRunResultProps = React.ComponentProps<typeof RawTestRunResult>;
 
 export type TestRunResultOwnProps = {

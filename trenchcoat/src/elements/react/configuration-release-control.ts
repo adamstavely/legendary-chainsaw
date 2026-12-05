@@ -1,13 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcConfigurationReleaseControl,
   type ReleaseCompareEvent,
   type ReleaseFindingOpenEvent,
   type ReleasePromoteEvent,
   type ReleaseRollbackEvent,
 } from "../configuration-release-control";
 import { h } from "./internal";
+import { RawConfigurationReleaseControl } from "./raw/configuration-release-control";
 
 export type {
   ReleaseApproval,
@@ -26,17 +25,6 @@ export type {
   ReleaseWaiver,
 } from "../configuration-release-control";
 
-const RawConfigurationReleaseControl = createComponent({
-  tagName: "tc-configuration-release-control",
-  elementClass: TcConfigurationReleaseControl,
-  react: React,
-  events: {
-    onTcPromote: "tc-promote" as EventName<CustomEvent<ReleasePromoteEvent>>,
-    onTcRollback: "tc-rollback" as EventName<CustomEvent<ReleaseRollbackEvent>>,
-    onTcCompare: "tc-compare" as EventName<CustomEvent<ReleaseCompareEvent>>,
-    onTcFindingOpen: "tc-finding-open" as EventName<CustomEvent<ReleaseFindingOpenEvent>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawConfigurationReleaseControl>;
 type Owned = "heading" | "onTcPromote" | "onTcRollback" | "onTcCompare" | "onTcFindingOpen" | "children";
 export type ConfigurationReleaseControlProps = Omit<RawProps, Owned> & {

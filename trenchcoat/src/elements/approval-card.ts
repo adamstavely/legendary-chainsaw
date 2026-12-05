@@ -204,8 +204,8 @@ let uid = 0;
  * @fires tc-deny - Denied by the user or by the countdown; detail `{ reason: "user" | "timeout" }`
  * @fires tc-expire - The countdown ran out (tc-deny fires too); detail: null
  * @fires tc-edit - Edit was pressed (shown with `editable`); detail: null
- * @fires tc-details-change - An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }`. Cancelable: preventDefault() keeps the rows (controlled use)
- * @fires tc-evidence-select - An evidence chip without `href` was pressed; detail `{ evidence, index }`
+ * @fires tc-details-change - An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }: ApprovalDetailsChange`. Cancelable: preventDefault() keeps the rows (controlled use)
+ * @fires tc-evidence-select - An evidence chip without `href` was pressed; detail `{ evidence, index }: ApprovalEvidenceSelect`
  */
 export class TcApprovalCard extends TcElement {
   static override ui = "ap";

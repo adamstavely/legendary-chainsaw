@@ -1,10 +1,9 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcAgentTeam, type AgentTeamMember } from "../agent-team";
+import { type AgentTeamMember } from "../agent-team";
+import { RawAgentTeam } from "./raw/agent-team";
 
 export type { AgentTeamMember, AgentTeamTool as AgentTool } from "../agent-team";
 
-const RawAgentTeam = createComponent({ tagName: "tc-agent-team", elementClass: TcAgentTeam, react: React });
 export type AgentTeamProps = Omit<React.ComponentProps<typeof RawAgentTeam>, "children" | "look" | "members"> & {
   /** Exactly three agents, left to right */
   members: [AgentTeamMember, AgentTeamMember, AgentTeamMember];

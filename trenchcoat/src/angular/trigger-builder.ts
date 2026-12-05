@@ -82,8 +82,8 @@ export class TriggerBuilder {
    */
   @Output("tc-webhook-test") readonly tcWebhookTest = new EventEmitter<CustomEvent<TriggerWebhookTest>>();
   /**
-   * Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard
+   * Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: unknown }>>();
+  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: string }>>();
 }

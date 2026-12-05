@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcProvenanceSummary, type ProvenanceKind, type ProvenanceLineageOpen } from "../provenance-summary";
+import { type ProvenanceKind, type ProvenanceLineageOpen } from "../provenance-summary";
 import { h } from "./internal";
+import { RawProvenanceSummary } from "./raw/provenance-summary";
 
 export type { ProvenanceKind, ProvenanceLineageOpen, ProvenanceSection } from "../provenance-summary";
 
-const RawProvenanceSummary = createComponent({
-  tagName: "tc-provenance-summary",
-  elementClass: TcProvenanceSummary,
-  react: React,
-  events: {
-    onTcLineageOpen: "tc-lineage-open" as EventName<CustomEvent<ProvenanceLineageOpen>>,
-  },
-});
 type RawProvenanceSummaryProps = React.ComponentProps<typeof RawProvenanceSummary>;
 type Wrapped = "heading" | "onTcLineageOpen";
 export type ProvenanceSummaryProps = Omit<RawProvenanceSummaryProps, Wrapped> & {

@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { RETRIEVAL_SETTINGS_DEFAULT, TcRetrievalSettings, type RetrievalSettingsChange, type RetrievalSettingsValue, type RetrievalStage, type RetrievalStageChange } from "../retrieval-settings";
+import { RETRIEVAL_SETTINGS_DEFAULT, type RetrievalSettingsChange, type RetrievalSettingsValue, type RetrievalStage, type RetrievalStageChange } from "../retrieval-settings";
 import { h, useControlled } from "./internal";
+import { RawRetrievalSettings } from "./raw/retrieval-settings";
 
 export type { RetrievalEstimate, RetrievalFilter, RetrievalFilterField, RetrievalFilterOperator, RetrievalRerankModel, RetrievalSettingsValue, RetrievalStage } from "../retrieval-settings";
 export { RETRIEVAL_SETTINGS_DEFAULT, retrievalSettingsProblem } from "../retrieval-settings";
-
-const RawRetrievalSettings = createComponent({
-  tagName: "tc-retrieval-settings",
-  elementClass: TcRetrievalSettings,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<RetrievalSettingsChange>>,
-    onTcStageChange: "tc-stage-change" as EventName<CustomEvent<RetrievalStageChange>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawRetrievalSettings>;
 export type RetrievalSettingsProps = Omit<RawProps, "value" | "defaultValue" | "heading" | "stage" | "onTcValueChange" | "onTcStageChange" | "onChange"> & {

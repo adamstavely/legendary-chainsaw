@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPricingPlans, type PricingBilling, type PricingBillingChange, type PricingDetailsChange, type PricingIconName, type PricingLimit as ElementLimit, type PricingPlan as ElementPlan, type PricingPlanSelect } from "../pricing-plans";
+import { type PricingBilling, type PricingBillingChange, type PricingDetailsChange, type PricingIconName, type PricingLimit as ElementLimit, type PricingPlan as ElementPlan, type PricingPlanSelect } from "../pricing-plans";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawPricingPlans } from "./raw/pricing-plans";
 
 export { pricingDefaultPlans } from "../pricing-plans";
 export type { PricingBilling, PricingFeature, PricingIconName } from "../pricing-plans";
 
-const RawPricingPlans = createComponent({
-  tagName: "tc-pricing-plans",
-  elementClass: TcPricingPlans,
-  react: React,
-  events: {
-    onTcBillingChange: "tc-billing-change" as EventName<CustomEvent<PricingBillingChange>>,
-    onTcDetailsChange: "tc-details-change" as EventName<CustomEvent<PricingDetailsChange>>,
-    onTcPlanSelect: "tc-plan-select" as EventName<CustomEvent<PricingPlanSelect>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPricingPlans>;
 
 /** A limit row; its icon may be a built-in's name, an element or a React node */

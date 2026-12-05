@@ -1,22 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcToolCallCard, TcToolCallGroup, type ToolCallOpenChange } from "../tool-call-card";
+import { TcToolCallCard, type ToolCallOpenChange } from "../tool-call-card";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawToolCallCard, RawToolCallGroup } from "./raw/tool-call-card";
 
 export type { ToolCallStatus } from "../tool-call-card";
-
-const RawToolCallCard = createComponent({
-  tagName: "tc-tool-call-card",
-  elementClass: TcToolCallCard,
-  react: React,
-  events: { onTcOpenChange: "tc-open-change" as EventName<CustomEvent<ToolCallOpenChange>> },
-});
-const RawToolCallGroup = createComponent({
-  tagName: "tc-tool-call-group",
-  elementClass: TcToolCallGroup,
-  react: React,
-  events: { onTcOpenChange: "tc-open-change" as EventName<CustomEvent<ToolCallOpenChange>> },
-});
 
 type RawCardProps = React.ComponentProps<typeof RawToolCallCard>;
 export type ToolCallCardProps = Omit<RawCardProps, "summary" | "icon" | "open" | "onTcOpenChange" | "name" | "status"> & {

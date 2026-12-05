@@ -1,22 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTerminal, type TerminalCommand, type TerminalCopy, type TerminalValueChange } from "../terminal";
+import { type TerminalValueChange } from "../terminal";
 import { h, useControlled } from "./internal";
+import { RawTerminal } from "./raw/terminal";
 
 export type { TerminalCommand, TerminalCopy, TerminalValueChange } from "../terminal";
 
-const RawTerminal = createComponent({
-  tagName: "tc-terminal",
-  elementClass: TcTerminal,
-  react: React,
-  events: {
-    onTcCommand: "tc-command" as EventName<CustomEvent<TerminalCommand>>,
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<TerminalValueChange>>,
-    onTcInterrupt: "tc-interrupt" as EventName<CustomEvent<null>>,
-    onTcClear: "tc-clear" as EventName<CustomEvent<null>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<TerminalCopy>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTerminal>;
 export type TerminalProps = Omit<RawProps, "heading" | "value" | "onTcValueChange" | "children"> & {
   /** The heading; "" leaves the header out */

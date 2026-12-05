@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAppDirectory, type DirectoryApp as ElementApp, type DirectoryCategory as ElementCategory, type DirectoryConnectedChange } from "../app-directory";
+import { type DirectoryApp as ElementApp, type DirectoryCategory as ElementCategory, type DirectoryConnectedChange } from "../app-directory";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAppDirectory } from "./raw/app-directory";
 
 export type { DirectoryConnectedChange, DirectoryStatus } from "../app-directory";
 export { defaultDirectoryApps, defaultDirectoryCategories, directoryCategoryIcons } from "../app-directory";
@@ -10,15 +10,6 @@ export { defaultDirectoryApps, defaultDirectoryCategories, directoryCategoryIcon
 export type DirectoryApp = Omit<ElementApp, "logo"> & { logo?: React.ReactNode | ElementApp["logo"] };
 export type DirectoryCategory = Omit<ElementCategory, "icon"> & { icon?: React.ReactNode | ElementCategory["icon"] };
 
-const RawAppDirectory = createComponent({
-  tagName: "tc-app-directory",
-  elementClass: TcAppDirectory,
-  react: React,
-  events: {
-    onTcConnectedChange: "tc-connected-change" as EventName<CustomEvent<DirectoryConnectedChange>>,
-    onTcLearnMore: "tc-learn-more" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAppDirectory>;
 type Owned = "heading" | "apps" | "categories" | "connected" | "onToggle" | "onTcConnectedChange" | "children";
 export type AppDirectoryProps = Omit<RawProps, Owned> & {

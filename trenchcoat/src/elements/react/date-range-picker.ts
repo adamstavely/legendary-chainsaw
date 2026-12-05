@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { compareDateRange, defaultRangePresets, formatDateRange, TcDateRangePicker, type CompareMode, type DateRange, type DateRangeValueChange } from "../date-range-picker";
+import { compareDateRange, defaultRangePresets, formatDateRange, type CompareMode, type DateRange, type DateRangeValueChange } from "../date-range-picker";
 import { h, useControlled } from "./internal";
+import { RawDateRangePicker } from "./raw/date-range-picker";
 
 export type { CompareMode, DateRange, RangePreset } from "../date-range-picker";
 /** "Sep 9 – Oct 8, 2026", "Dec 20, 2025 – Jan 5, 2026", "Oct 8, 2026" */
@@ -9,16 +9,6 @@ export const formatRange = formatDateRange;
 export const compareRange = compareDateRange;
 export const defaultPresets = defaultRangePresets;
 
-const RawDateRangePicker = createComponent({
-  tagName: "tc-date-range-picker",
-  elementClass: TcDateRangePicker,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<DateRangeValueChange>>,
-    onTcCompareChange: "tc-compare-change" as EventName<CustomEvent<{ mode: CompareMode }>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ open: boolean }>>,
-  },
-});
 type RawDateRangePickerProps = React.ComponentProps<typeof RawDateRangePicker>;
 export type DateRangePickerProps = Omit<RawDateRangePickerProps, "value" | "open" | "compareMode" | "onChange" | "onTcValueChange" | "onTcCompareChange" | "onTcOpenChange"> & {
   /** The applied range. Controlled when defined; otherwise the picker keeps its own, starting at `defaultValue` */

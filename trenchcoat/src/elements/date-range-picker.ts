@@ -173,8 +173,8 @@ let uidSeq = 0;
 /**
  * Pick a date range from presets or two calendars, optionally compared with the period before or a year back.
  * @tag tc-date-range-picker
- * @fires tc-value-change - Apply; detail `{ value, compare, mode }` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use)
- * @fires tc-compare-change - Apply with another compare mode; detail `{ mode }`. Cancelable: preventDefault() keeps `compareMode` as it is
+ * @fires tc-value-change - Apply; detail `{ value, compare, mode }: DateRangeValueChange` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use)
+ * @fires tc-compare-change - Apply with another compare mode; detail `{ mode: CompareMode }`. Cancelable: preventDefault() keeps `compareMode` as it is
  * @fires tc-open-change - The panel opens or closes; detail `{ open: boolean }`. Cancelable: preventDefault() keeps `open` as it is
  */
 export class TcDateRangePicker extends TcElement {

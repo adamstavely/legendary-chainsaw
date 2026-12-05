@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDiffTimeline, type DiffTimelineEdit, type DiffTimelineSelectedChange, type DiffTimelineTimeChange } from "../diff-timeline";
+import { type DiffTimelineEdit, type DiffTimelineSelectedChange, type DiffTimelineTimeChange } from "../diff-timeline";
 import { h, useControlled } from "./internal";
+import { RawDiffTimeline } from "./raw/diff-timeline";
 
 export type { DiffTimelineEdit, DiffTimelineFile, DiffTimelineLabels, DiffTimelineSelectedChange, DiffTimelineTimeChange } from "../diff-timeline";
 export { defaultDiffTimelineLabels, diffTimelineOffset, diffTimelineSeries } from "../diff-timeline";
 
-const RawDiffTimeline = createComponent({
-  tagName: "tc-diff-timeline",
-  elementClass: TcDiffTimeline,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<DiffTimelineSelectedChange>>,
-    onTcTimeChange: "tc-time-change" as EventName<CustomEvent<DiffTimelineTimeChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawDiffTimeline>;
 type Owned = "heading" | "selected" | "time" | "onTcSelectedChange" | "onTcTimeChange" | "children";
 export type DiffTimelineProps = Omit<RawProps, Owned> & {

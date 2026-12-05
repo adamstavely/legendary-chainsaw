@@ -1,22 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRedTeamFinding, type Finding as ElementFinding, type FindingChange, type FindingEvidence, type FindingEvidenceOpen, type FindingRerun } from "../red-team-finding";
+import { type Finding as ElementFinding, type FindingChange, type FindingEvidence, type FindingEvidenceOpen, type FindingRerun } from "../red-team-finding";
 import type { LedgerEntry as ElementEntry } from "../agent-ledger";
 import { h, isNode, useStaged } from "./internal";
+import { RawRedTeamFinding } from "./raw/red-team-finding";
 
 export { defaultFindingStatusLabels, defaultSeverityLabels } from "../red-team-finding";
 export type { FindingEvidence, FindingSeverity, FindingStatus } from "../red-team-finding";
 
-const RawRedTeamFinding = createComponent({
-  tagName: "tc-red-team-finding",
-  elementClass: TcRedTeamFinding,
-  react: React,
-  events: {
-    onTcFindingChange: "tc-finding-change" as EventName<CustomEvent<FindingChange>>,
-    onTcEvidenceOpen: "tc-evidence-open" as EventName<CustomEvent<FindingEvidenceOpen>>,
-    onTcRerun: "tc-rerun" as EventName<CustomEvent<FindingRerun>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRedTeamFinding>;
 
 /** A response; its icon may be an element or a React node */

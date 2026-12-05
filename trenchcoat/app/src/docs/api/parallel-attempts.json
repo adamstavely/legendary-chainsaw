@@ -58,7 +58,7 @@
     {
      "name": "tc-picked-change",
      "detail": "",
-     "description": "The attempt in use changed; detail `{ picked, attempt, auto }`. Cancelable when picked by hand (`auto: false`): preventDefault() keeps the current pick (controlled use). `auto: true` reports the best one taken on its own once all are through.",
+     "description": "The attempt in use changed; detail `{ picked, attempt, auto }: ParallelAttemptPick`. Cancelable when picked by hand (`auto: false`): preventDefault() keeps the current pick (controlled use). `auto: true` reports the best one taken on its own once all are through.",
      "cancelable": true
     }
    ],

@@ -1,22 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcProfileMenu, type ProfileMenuItem as ElementItem, type ProfileMenuItemSelect, type ProfileSetup } from "../profile-menu";
+import { type ProfileMenuItem as ElementItem, type ProfileSetup } from "../profile-menu";
 import { h, isNode, useStaged } from "./internal";
+import { RawProfileMenu } from "./raw/profile-menu";
 
 export type { ProfileMenuItemSelect, ProfileSetup } from "../profile-menu";
 
 /** An action; its icon may be a React node */
 export type ProfileMenuItem = Omit<ElementItem, "icon"> & { icon?: React.ReactNode };
 
-const RawProfileMenu = createComponent({
-  tagName: "tc-profile-menu",
-  elementClass: TcProfileMenu,
-  react: React,
-  events: {
-    onTcItemSelect: "tc-item-select" as EventName<CustomEvent<ProfileMenuItemSelect>>,
-    onTcSetupContinue: "tc-setup-continue" as EventName<CustomEvent<{ next: string }>>,
-  },
-});
 type RawProfileMenuProps = React.ComponentProps<typeof RawProfileMenu>;
 export type ProfileMenuProps = Omit<RawProfileMenuProps, "avatar" | "items" | "setup" | "name" | "email"> & {
   /** The signed-in person's name, at the top of the card */

@@ -88,13 +88,13 @@
     {
      "name": "tc-skip",
      "detail": "",
-     "description": "An item was skipped ({ id }); cancelable",
+     "description": "An item was skipped ({ id: string }); cancelable",
      "cancelable": true
     },
     {
      "name": "tc-undo",
      "detail": "",
-     "description": "The last submit was undone ({ id }); cancelable",
+     "description": "The last submit was undone ({ id: string }); cancelable",
      "cancelable": true
     },
     {

@@ -150,7 +150,7 @@
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard",
+     "description": "Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard",
      "cancelable": true
     }
    ],

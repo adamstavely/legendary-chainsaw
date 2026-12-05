@@ -312,11 +312,11 @@
    ],
    "events": {
     "tc-query-change": "onTcQueryChange",
-    "tc-export": "onTcExport",
     "tc-actor-change": null,
     "tc-action-change": null,
     "tc-range-change": null,
-    "tc-outcome-change": null
+    "tc-outcome-change": null,
+    "tc-export": "onTcExport"
    }
   }
  ],

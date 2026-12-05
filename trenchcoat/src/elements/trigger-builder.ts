@@ -302,7 +302,7 @@ let instances = 0;
  * @tag tc-trigger-builder
  * @fires tc-value-change - The trigger changed ({ value: TriggerValue }); cancelable – prevent it to control `value`
  * @fires tc-webhook-test - Send test request was pressed ({ url, method, secretHeader, payload }: TriggerWebhookTest); cancelable – prevented, the button doesn't wait for `webhookLast`
- * @fires tc-copy - Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard
+ * @fires tc-copy - Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard
  */
 export class TcTriggerBuilder extends TcElement {
   static override ui = "tgb";

@@ -168,6 +168,30 @@
      "detail": "",
      "description": "A subagent was chosen ({ subagent, agent }: SessionPanelSubagentChange); cancelable – prevented, `subagent` stays as it was",
      "cancelable": true
+    },
+    {
+     "name": "tc-selected-change",
+     "detail": "",
+     "description": "The icon rail's selection changed, bubbled from tc-icon-rail (detail: IconRailSelectedChange)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-toggles-change",
+     "detail": "",
+     "description": "An environment toggle changed, bubbled from tc-environment-list (detail: EnvironmentTogglesChange)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-action",
+     "detail": "",
+     "description": "An action in the icon rail, the change list or the environment list, bubbled from them (detail: IconRailAction | ChangeAction | EnvironmentAction)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-open",
+     "detail": "",
+     "description": "A change was opened, bubbled from tc-change-list (detail: ChangeOpen)",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -343,9 +367,33 @@
     {
      "name": "tc-subagent-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-selected-change",
+     "cancelable": false
+    },
+    {
+     "name": "tc-toggles-change",
+     "cancelable": false
+    },
+    {
+     "name": "tc-action",
+     "cancelable": false
+    },
+    {
+     "name": "tc-open",
+     "cancelable": false
     }
    ],
    "controlled": [
+    {
+     "property": "tool",
+     "event": "tc-selected-change"
+    },
+    {
+     "property": "toggles",
+     "event": "tc-toggles-change"
+    },
     {
      "property": "subagent",
      "event": "tc-subagent-change"

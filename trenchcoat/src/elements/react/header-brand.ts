@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcHeaderBrand, type HeaderBrandNavigate } from "../header-brand";
+import { type HeaderBrandNavigate } from "../header-brand";
 import { h, isNode, useStaged } from "./internal";
+import { RawHeaderBrand } from "./raw/header-brand";
 
 export type { HeaderBrandNavigate } from "../header-brand";
 
-const RawHeaderBrand = createComponent({
-  tagName: "tc-header-brand",
-  elementClass: TcHeaderBrand,
-  react: React,
-  events: { onTcNavigate: "tc-navigate" as EventName<CustomEvent<HeaderBrandNavigate>> },
-});
 type RawProps = React.ComponentProps<typeof RawHeaderBrand>;
 export type HeaderBrandProps = Omit<RawProps, "icon" | "onTcNavigate"> & {
   /** The logo – a React node or an element, cloned before the name */

@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcIntegrationSettings, type IntegrationValues } from "../integration-settings";
+import { type IntegrationValues } from "../integration-settings";
 import { h, isNode, useStaged } from "./internal";
+import { RawIntegrationSettings } from "./raw/integration-settings";
 
 export type { IntegrationValues } from "../integration-settings";
 
-const RawIntegrationSettings = createComponent({
-  tagName: "tc-integration-settings",
-  elementClass: TcIntegrationSettings,
-  react: React,
-  events: {
-    onTcValuesChange: "tc-values-change" as EventName<CustomEvent<{ values: IntegrationValues }>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawIntegrationSettings>;
 export type IntegrationSettingsOwnProps = {
   /** The service's name, e.g. "Shopify" */

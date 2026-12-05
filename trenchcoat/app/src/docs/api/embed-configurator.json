@@ -80,7 +80,7 @@
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "The snippet was copied ({ text }), from its code block",
+     "description": "The snippet was copied ({ text: string }), from its code block",
      "cancelable": false
     }
    ],

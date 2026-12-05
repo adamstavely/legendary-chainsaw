@@ -408,6 +408,18 @@
      "detail": "",
      "description": "The temporary-chat toggle was pressed (`ChatTemporaryChange`: `{ temporary }`); cancelable – prevent it to control `temporary`",
      "cancelable": true
+    },
+    {
+     "name": "tc-items-change",
+     "detail": "",
+     "description": "The context tray's items are about to change, bubbled from tc-context-tray (detail: ContextTrayItemsChange)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-pick",
+     "detail": "",
+     "description": "Something was picked in the @-mention picker, bubbled from tc-mention-picker (detail: MentionPickerPick)",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -836,18 +848,21 @@
    "events": {
     "tc-value-change": "onValueChange",
     "tc-model-change": "onModelChange",
+    "tc-send": "onTcSend",
+    "tc-skill-change": null,
     "tc-attach": "onAttach",
+    "tc-connect-apps": "onTcConnectApps",
+    "tc-request-approval": "onTcRequestApproval",
     "tc-select-project": "onSelectProject",
-    "tc-items-change": null,
-    "tc-pick": "onMentionPick",
     "tc-settings-change": null,
     "tc-prompt-pick": "onPromptPick",
     "tc-page-context-change": null,
-    "tc-skill-change": null,
     "tc-limit-action": "onLimitAction",
     "tc-trial-action": "onTrialAction",
     "tc-active-tools-change": null,
-    "tc-temporary-change": null
+    "tc-temporary-change": null,
+    "tc-items-change": null,
+    "tc-pick": "onMentionPick"
    }
   }
  ],
@@ -1022,6 +1037,14 @@
     {
      "name": "tc-temporary-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-items-change",
+     "cancelable": false
+    },
+    {
+     "name": "tc-pick",
+     "cancelable": false
     }
    ],
    "controlled": [

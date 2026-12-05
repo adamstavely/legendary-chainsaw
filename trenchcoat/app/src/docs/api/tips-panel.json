@@ -58,7 +58,7 @@
     {
      "name": "tc-done-change",
      "detail": "",
-     "description": "A tip's action was taken; detail `{ done: string[], tip }` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use)",
+     "description": "A tip's action was taken; detail `{ done: string[], tip }: TipsPanelDoneChange` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use)",
      "cancelable": true
     },
     {
