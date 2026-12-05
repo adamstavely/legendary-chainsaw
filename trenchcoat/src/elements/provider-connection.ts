@@ -5,6 +5,7 @@ import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { plural } from "./internal/util";
 
 /*
  * <tc-provider-connection> – one connection to a model provider: which provider, the endpoint, the deployment (or
@@ -139,7 +140,6 @@ const when = (at: ProviderConnectionCheck["at"]) => (at === undefined || at === 
 const fingerprint = (v: ProviderConnectionValue) => JSON.stringify([v.provider, v.endpoint.trim(), v.deployment.trim(), v.credentialRef]);
 /** A key pasted where a reference belongs: a known key prefix, or a long run of key-like characters with no path in it */
 const looksLikeKey = (s: string) => /^(sk|pk|rk|ghp|gho|xox[abpr]|AKIA|AIza)[-_A-Za-z0-9]{8,}/.test(s) || (/^[A-Za-z0-9_\-+=]{32,}$/.test(s) && !/[/:.]/.test(s));
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 let instances = 0;
 
 /* Plug, key-round, activity, circle-check, circle-x, clock, triangle-alert, wifi-off, loader-circle, box: Lucide (ISC, lucide.dev) */

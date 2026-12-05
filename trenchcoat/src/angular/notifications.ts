@@ -107,6 +107,10 @@ export class Notifications {
   @Input() set look(v: TcNotifications["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcNotifications["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }`. Cancelable: preventDefault() and the app changes it
    * Types $event; the element dispatches the event itself.

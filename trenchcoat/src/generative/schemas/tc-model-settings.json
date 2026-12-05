@@ -87,6 +87,10 @@
     "signature": {
       "type": "boolean",
       "description": "Shows the signature above the controls: every value on its range with the default and presets marked. Off by default – the controls already show each value, so it's for pages that want the at-a-glance picture too"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

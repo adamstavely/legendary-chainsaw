@@ -1,5 +1,6 @@
 import { customElementVuejsPlugin } from "custom-element-vuejs-integration";
 import { customElementSveltePlugin } from "custom-element-svelte-integration";
+import { readFileSync } from "node:fs";
 
 const settingsValues = new Map();
 
@@ -30,6 +31,17 @@ export default {
         }
         for (const mod of customElementsManifest.modules)
           for (const d of mod.declarations ?? []) if (d.events) d.events = d.events.filter((e) => e.name !== "name");
+        // TcElement.hideIcon hides the card header's icon: it's part of the API only of elements that draw one – through
+        // cardHead(), the chart base's header, or their own (an element that reads hideIcon itself)
+        for (const mod of customElementsManifest.modules) {
+          if (!mod.path?.startsWith("src/elements/") || mod.path.startsWith("src/elements/internal/")) continue;
+          const src = readFileSync(mod.path, "utf8");
+          if (/cardHead\(|extends TcChartElement\b|this\.hideIcon\b/.test(src)) continue;
+          for (const d of mod.declarations ?? []) {
+            if (d.members) d.members = d.members.filter((m) => m.name !== "hideIcon");
+            if (d.attributes) d.attributes = d.attributes.filter((a) => a.name !== "hide-icon");
+          }
+        }
       },
     },
     // Typed bindings for Vue (GlobalComponents) and Svelte (svelteHTML), from the same metadata – @adamstavely/trenchcoat/vue and

@@ -7,6 +7,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-context-window> – the Lit port of src/components/context-window.tsx: what fills an AI model's context right now,
@@ -70,7 +71,6 @@ const tokens = (n: number) => {
 };
 /** For numbers that stand still: 200K instead of 200.0K */
 const plain = (n: number) => tokens(n).replace(/\.0(?=[KM]$)/, "");
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /* ---------- Icons: Standard draws 12px icons with 1.4px strokes, Clean 16px ones with 1.1px strokes ---------- */

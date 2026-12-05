@@ -47,6 +47,10 @@ export class RootCauseTree {
   @Input() set look(v: TcRootCauseTree["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcRootCauseTree["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A node was opened or closed ({ selected, node }: RootCauseSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

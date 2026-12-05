@@ -9,7 +9,7 @@
 One agent run as a sequence diagram – a lifeline for you, every agent and every tool, calls as solid arrows, replies dashed and failures in words, work bars on the lifelines, labelled frames round parallel and retried messages; new messages draw themselves across in a live run, and a click opens a message's or participant's details
 
 - **Element:** `<tc-agent-sequence>`
-- **Size:** 10.2 KB gzip · 34.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,6 +195,7 @@ export class AgentSequenceExample {
 | `live` | `live` | `boolean` | `false` | A live run: new messages draw themselves across and the diagram follows the newest |
 | `labels` | – | `Partial<AgentSequenceLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -256,7 +257,7 @@ export class AgentSequenceExample {
 | `groups` | `el.groups = …;` | `<… groups={…} />` | `<tc-agent-sequence :groups="…">` | `<tc-agent-sequence [groups]="…">` | `<tc-agent-sequence {groups}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-sequence :labels="…">` | `<tc-agent-sequence [labels]="…">` | `<tc-agent-sequence {labels}>` |
 
-*Also attributes: `heading`, `subtitle`, `open-id`, `live` – see the API table.*
+*Also attributes: `heading`, `subtitle`, `open-id`, `live`, `hide-icon` – see the API table.*
 
 ### Events
 

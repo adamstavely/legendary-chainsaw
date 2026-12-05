@@ -9,7 +9,7 @@
 Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 
 - **Element:** `<tc-usage-meter>`
-- **Size:** 14.8 KB gzip · 55.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.9 KB gzip · 55.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -207,6 +207,7 @@ export class UsageMeterExample {
 | `upgradeLabel` | `upgrade-label` | `string` | `"Upgrade"` | Button text while there is room left |
 | `topUpLabel` | `top-up-label` | `string` | `"Add credits"` | Button text near and at the limit |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -255,7 +256,7 @@ export class UsageMeterExample {
 | `periods` | `el.periods = …;` | `<… periods={…} />` | `<tc-usage-meter :periods="…">` | `<tc-usage-meter [periods]="…">` | `<tc-usage-meter {periods}>` |
 | `daily` | `el.daily = …;` | `<… daily={…} />` | `<tc-usage-meter :daily="…">` | `<tc-usage-meter [daily]="…">` | `<tc-usage-meter {daily}>` |
 
-*Also attributes: `layout`, `total`, `period`, `reset-at`, `now`, `locale`, `heading`, `plan` and 4 more – see the API table.*
+*Also attributes: `layout`, `total`, `period`, `reset-at`, `now`, `locale`, `heading`, `plan` and 5 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
 
 - **Element:** `<tc-compact-breakdown>`
-- **Size:** 10.2 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 36.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,6 +194,7 @@ export class CompactBreakdownExample {
 | `totalLabel` | `total-label` | `string` | `"Total"` | Text under the big number while nothing is hovered |
 | `footer` | – | `Element \| string \| null \| undefined` | `undefined` | Replaces the footer line: text, or an element (cloned); null hides it; unset shows the largest part |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -240,7 +241,7 @@ export class CompactBreakdownExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-compact-breakdown :format="…">` | `<tc-compact-breakdown [format]="…">` | `<tc-compact-breakdown {format}>` |
 | `footer` | `el.footer = …;` | `<… footer={…} />` | `<tc-compact-breakdown :footer="…">` | `<tc-compact-breakdown [footer]="…">` | `<tc-compact-breakdown {footer}>` |
 
-*Also attributes: `heading`, `period`, `delta`, `total-label` – see the API table.*
+*Also attributes: `heading`, `period`, `delta`, `total-label`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -63,6 +63,10 @@ export class Digest {
   @Input() set look(v: TcDigest["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcDigest["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An action was ticked or unticked ({ done, id, checked }: DigestDoneChange); cancelable – prevented, `done` stays as it was
    * Types $event; the element dispatches the event itself.

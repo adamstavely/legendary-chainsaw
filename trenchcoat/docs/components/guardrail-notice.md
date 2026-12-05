@@ -9,7 +9,7 @@
 When a policy blocks, redacts or rewrites content – which policy, why, what changed with personal data masked, and a way to ask for review
 
 - **Element:** `<tc-guardrail-notice>`
-- **Size:** 9.2 KB gzip · 32.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 32.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

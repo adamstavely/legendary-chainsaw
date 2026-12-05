@@ -9,7 +9,7 @@
 Spend and token limits for a live run – progress against the cap, a warning as it nears it, a hard stop at it, and raising the cap right from the warning
 
 - **Element:** `<tc-budget-guard>`
-- **Size:** 10.6 KB gzip · 37.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,6 +191,7 @@ export class BudgetGuardExample {
 | `currency` | `currency` | `string` | `"USD"` | Currency of "currency" limits, an ISO 4217 code |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers and money |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -224,7 +225,7 @@ export class BudgetGuardExample {
 | --- | --- | --- | --- | --- | --- |
 | `limits` | `el.limits = …;` | `<… limits={…} />` | `<tc-budget-guard :limits="…">` | `<tc-budget-guard [limits]="…">` | `<tc-budget-guard {limits}>` |
 
-*Also attributes: `status`, `heading`, `task`, `warn-at`, `currency`, `locale` – see the API table.*
+*Also attributes: `status`, `heading`, `task`, `warn-at`, `currency`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

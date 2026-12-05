@@ -61,6 +61,10 @@
         "$ref": "#/definitions/ChatContextItem"
       },
       "description": "What's loaded into the current chat as context – summary items from earlier chats. The app decides what's sent"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

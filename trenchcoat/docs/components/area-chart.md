@@ -9,7 +9,7 @@
 Totals and their make-up over time as filled areas – stacked, stacked to 100% or overlapping – with names at their ends, the nearest month read across every series, and a table view
 
 - **Element:** `<tc-area-chart>`
-- **Size:** 26.5 KB gzip · 74.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.6 KB gzip · 74.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

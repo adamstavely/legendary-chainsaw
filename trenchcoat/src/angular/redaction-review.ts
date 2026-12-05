@@ -39,6 +39,10 @@ export class RedactionReview {
   @Input() set look(v: TcRedactionReview["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcRedactionReview["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A redaction was approved or rejected, or all were approved ({ redactions, redaction }: RedactionsChange); cancelable – prevented, `redactions` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Your own conclusions, assumptions and open questions, kept apart from the model's output and exported with where they came from
 
 - **Element:** `<tc-synthesis-notes>`
-- **Size:** 10.4 KB gzip · 34.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,6 +173,7 @@ export class SynthesisNotesExample {
 | `undoFor` | `undo-for` | `number` | `5000` | How long Undo stays after a removal, in ms; it waits while the pointer or focus is on it. `Infinity` keeps it until the next removal |
 | `noExport` | `no-export` | `boolean` | `false` | Hides Export |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -214,7 +215,7 @@ export class SynthesisNotesExample {
 | `notes` | `el.notes = …;` | `<… notes={…} />` | `<tc-synthesis-notes :notes="…">` | `<tc-synthesis-notes [notes]="…">` | `<tc-synthesis-notes {notes}>` |
 | `sections` | `el.sections = …;` | `<… sections={…} />` | `<tc-synthesis-notes :sections="…">` | `<tc-synthesis-notes [sections]="…">` | `<tc-synthesis-notes {sections}>` |
 
-*Also attributes: `heading`, `own-label`, `session-id`, `author`, `undo-for`, `no-export` – see the API table.*
+*Also attributes: `heading`, `own-label`, `session-id`, `author`, `undo-for`, `no-export`, `hide-icon` – see the API table.*
 
 ### Events
 

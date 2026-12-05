@@ -6,6 +6,7 @@ import { TcElement } from "./internal/base";
 import { OnScreenController } from "./internal/controllers";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { safeUrl } from "./internal/safe-url";
+import { plural } from "./internal/util";
 
 /*
  * <tc-thinking-state> – the Lit port of src/components/thinking-state.tsx: the "working…" panel of an AI chat. A
@@ -90,7 +91,6 @@ const format = (s: number) => (s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${Stri
 const formatMs = (ms: number) => (ms < 500 ? "<1s" : format(Math.round(ms / 1000)));
 const sourceKey = (s: ThinkingSource) => s.id ?? s.label;
 const sectionKey = (s: ThinkingSection) => s.id ?? s.label;
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 let uidSeq = 0;
 
 const globe = html`<svg viewBox="0 0 24 24" class="ui-think__globe">${svg`<path d="M22 12A10 10 0 1 0 12 22"></path><path d="M20 5.7c-.93.07-2.13.43-2.96 1.5-1.5 1.94-3 2.1-4 1.46-1.5-.97-.24-2.54-2-3.4-1.15-.56-1.31-2.07-.67-3.26"></path><path d="M2 11c.76.66 1.83 1.27 3.09 1.27 2.6 0 3.12.5 3.12 2.48s0 1.99.52 3.48c.34.97.46 1.94-.22 2.77"></path><path d="m19.9 19.93 2.1 2.07m-.89-4.95a4.05 4.05 0 1 1-8.11 0 4.05 4.05 0 0 1 8.11 0Z"></path>`}</svg>`;

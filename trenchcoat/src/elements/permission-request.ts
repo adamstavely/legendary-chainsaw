@@ -7,6 +7,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-permission-request> – the Lit port of src/components/permission-request.tsx: an agent asks for one specific
@@ -71,7 +72,6 @@ const MIN = 60_000;
 /** The wall clock – read only in event handlers and timers, never while rendering */
 const clock = () => Date.now();
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const hhmm = (t: number) => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 const span = (min: number) => (min % 60 === 0 ? `${min / 60} hour${min === 60 ? "" : "s"}` : `${min} min`);
 const left = (ms: number) => {

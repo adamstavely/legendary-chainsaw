@@ -9,7 +9,7 @@
 The verification code field done right – a gliding focus ring, paste and SMS autofill, a calm shake on errors and a morph into Verified
 
 - **Element:** `<tc-otp-input>`
-- **Size:** 12.5 KB gzip · 47.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 47.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

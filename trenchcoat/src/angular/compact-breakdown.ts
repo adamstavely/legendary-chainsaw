@@ -51,6 +51,10 @@ export class CompactBreakdown {
   @Input() set look(v: TcCompactBreakdown["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcCompactBreakdown["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A period was picked; detail `{ period: string }`. Cancelable: preventDefault() keeps the current period (controlled use)
    * Types $event; the element dispatches the event itself.

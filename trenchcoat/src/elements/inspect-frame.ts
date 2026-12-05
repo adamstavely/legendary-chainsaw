@@ -2,6 +2,7 @@ import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { OnScreenController } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-inspect-frame> – a picture of a real component seen like a selection in a design tool: the component, tilted
@@ -41,8 +42,6 @@ export type InspectFrameRow = {
 
 type Phase = "idle" | "move" | "show";
 
-/** Whether the user asked for reduced motion */
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 const MAX_ROWS = 8;
 /** How long the cursor takes to reach a row before the frame draws, in ms */

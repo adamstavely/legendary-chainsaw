@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { OnScreenController } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-integration-flow> – the Lit port of illustrations/integration-flow.tsx: a "Data Analysis" hub on the left,
@@ -43,8 +44,6 @@ const BLOBS = [283, 292, 291, 287, 288, 284, 289, 293, 290, 285, 286, 294, 296, 
 
 const DEFAULT_LABEL = "Integrations like Slack, Okta and Snowflake sending data into a central data analysis hub";
 
-/** Whether the user asked for reduced motion */
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 let uid = 0;
 let cloneCount = 0;

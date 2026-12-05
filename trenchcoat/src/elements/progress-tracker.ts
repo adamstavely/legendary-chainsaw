@@ -6,6 +6,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { OnScreenController } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-progress-tracker> – the Lit port of src/components/progress-tracker.tsx: a checklist with a progress bar.
@@ -52,7 +53,6 @@ const STATUS_TEXT = { done: "Done", open: "Not done", failed: "Failed", pending:
 
 export type ProgressDoneChange = { done: string[]; steps: ProgressStep[] };
 
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const isPlayButton = (target: EventTarget | null) => target instanceof Element && !!target.closest(".ui-progress__play");
 
 /* pause / play: Lucide (ISC, lucide.dev) */

@@ -9,7 +9,7 @@
 Value against effort as a 2 × 2 – numbered points you drag or move with the arrow keys, gathered when they overlap, and the items listed by quadrant beside it
 
 - **Element:** `<tc-prioritisation-matrix>`
-- **Size:** 8.7 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -171,6 +171,7 @@ export class PrioritisationMatrixExample {
 | `labels` | – | `Partial<PrioritisationLabels>` | `{}` | Names for the quadrants |
 | `readonly` | `readonly` | `boolean` | `false` | Points can't be moved |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -220,7 +221,7 @@ export class PrioritisationMatrixExample {
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-prioritisation-matrix :items="…">` | `<tc-prioritisation-matrix [items]="…">` | `<tc-prioritisation-matrix {items}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-prioritisation-matrix :labels="…">` | `<tc-prioritisation-matrix [labels]="…">` | `<tc-prioritisation-matrix {labels}>` |
 
-*Also attributes: `heading`, `description`, `x-label`, `y-label`, `readonly` – see the API table.*
+*Also attributes: `heading`, `description`, `x-label`, `y-label`, `readonly`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -106,6 +106,10 @@
     "emptyText": {
       "type": "string",
       "description": "Shown in the rail before there are any annotations"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

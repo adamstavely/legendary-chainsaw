@@ -6,6 +6,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-autonomy-dial> – the Lit port of src/components/autonomy-dial.tsx: how much an agent may do on its own.
@@ -46,7 +47,6 @@ const RISK: Record<ActionRisk, string> = { safe: "", risky: "Risky", destructive
 /** A calm in-and-out – the rows settle without a snap */
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
 const clamp = (n: number): AutonomyLevel => Math.max(0, Math.min(2, Math.round(n))) as AutonomyLevel;
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 let uidCount = 0;
 
 /* Risk, lock and unlock – triangle-alert, octagon-alert, lock-keyhole and lock-keyhole-open: Lucide (ISC, lucide.dev) */

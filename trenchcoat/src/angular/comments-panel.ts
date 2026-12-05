@@ -65,6 +65,10 @@ export class CommentsPanel {
   @Input() set look(v: TcCommentsPanel["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcCommentsPanel["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A comment was added here, or taken out again when onAdd failed; detail `{ comments: PanelComment[] }` is the whole feed. Cancelable: preventDefault() keeps an added comment out until the app passes it back.
    * Types $event; the element dispatches the event itself.

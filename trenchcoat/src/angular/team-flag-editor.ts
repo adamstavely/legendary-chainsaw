@@ -47,6 +47,10 @@ export class TeamFlagEditor {
   @Input() set look(v: TcTeamFlagEditor["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTeamFlagEditor["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A flag was added, edited, removed or moved ({ flags, change, flag }: TeamFlagsChange); cancelable – prevented, `flags` stays as it was
    * Types $event; the element dispatches the event itself.

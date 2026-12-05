@@ -9,7 +9,7 @@
 Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss
 
 - **Element:** `<tc-toaster>`
-- **Size:** 13.2 KB gzip · 43.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 43.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

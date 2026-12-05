@@ -9,7 +9,7 @@
 Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 
 - **Element:** `<tc-segmented-bar>`
-- **Size:** 16.0 KB gzip · 45.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.1 KB gzip · 46.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class SegmentedBarExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class SegmentedBarExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-segmented-bar :format="…">` | `<tc-segmented-bar [format]="…">` | `<tc-segmented-bar {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-segmented-bar :labels="…">` | `<tc-segmented-bar [labels]="…">` | `<tc-segmented-bar {labels}>` |
 
-*Also attributes: `variant`, `sort`, `list`, `color-mode`, `heading`, `description`, `unit`, `locale` and 9 more – see the API table.*
+*Also attributes: `variant`, `sort`, `list`, `color-mode`, `heading`, `description`, `unit`, `locale` and 10 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 Who did what and when, for the record – grouped by day, with search, a filter by outcome, details on demand and a safe CSV export
 
 - **Element:** `<tc-audit-trail>`
-- **Size:** 8.6 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class AuditTrailExample {
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone for dates and times; by default the browser's |
 | `labels` | – | `Partial<AuditTrailLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -225,7 +226,7 @@ export class AuditTrailExample {
 | `events` | `el.events = …;` | `<… events={…} />` | `<tc-audit-trail :events="…">` | `<tc-audit-trail [events]="…">` | `<tc-audit-trail {events}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-audit-trail :labels="…">` | `<tc-audit-trail [labels]="…">` | `<tc-audit-trail {labels}>` |
 
-*Also attributes: `heading`, `description`, `query`, `outcome`, `actor`, `action`, `range`, `now` and 3 more – see the API table.*
+*Also attributes: `heading`, `description`, `query`, `outcome`, `actor`, `action`, `range`, `now` and 4 more – see the API table.*
 
 ### Events
 

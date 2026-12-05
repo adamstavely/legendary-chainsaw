@@ -9,7 +9,7 @@
 How loaded each person is – their allocation split by what they work on, against their capacity on one shared scale, each piece named with its amount, anyone over capacity marked and counted
 
 - **Element:** `<tc-capacity-bars>`
-- **Size:** 8.3 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class CapacityBarsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `selected` | `selected` | `string \| null` | `null` | The selected person's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -225,7 +226,7 @@ export class CapacityBarsExample {
 | --- | --- | --- | --- | --- | --- |
 | `people` | `el.people = …;` | `<… people={…} />` | `<tc-capacity-bars :people="…">` | `<tc-capacity-bars [people]="…">` | `<tc-capacity-bars {people}>` |
 
-*Also attributes: `heading`, `description`, `unit`, `sort`, `locale`, `selected` – see the API table.*
+*Also attributes: `heading`, `description`, `unit`, `sort`, `locale`, `selected`, `hide-icon` – see the API table.*
 
 ### Events
 

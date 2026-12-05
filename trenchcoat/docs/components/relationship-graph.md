@@ -9,7 +9,7 @@
 Connections between people and organisations around one of them – direct and second-hand rings in a fixed layout, relationships drawn by strength, re-centring on click, and a panel and keyboard list of every connection
 
 - **Element:** `<tc-relationship-graph>`
-- **Size:** 10.4 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,6 +175,7 @@ export class RelationshipGraphExample {
 | `kindLabels` | – | `Record<string, string>` | `{}` | Names for the kinds in the legend: { organisation: "Organisation" } |
 | `centre` | – | `RelationNode \| undefined` | – | The node in the middle: `ego`, or the first person, or the first node |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class RelationshipGraphExample {
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-relationship-graph :kinds="…">` | `<tc-relationship-graph [kinds]="…">` | `<tc-relationship-graph {kinds}>` |
 | `kindLabels` | `el.kindLabels = …;` | `<… kindLabels={…} />` | `<tc-relationship-graph :kindLabels="…">` | `<tc-relationship-graph [kindLabels]="…">` | `<tc-relationship-graph {kindLabels}>` |
 
-*Also attributes: `heading`, `description`, `ego`, `depth`, `selected` – see the API table.*
+*Also attributes: `heading`, `description`, `ego`, `depth`, `selected`, `hide-icon` – see the API table.*
 
 ### Events
 

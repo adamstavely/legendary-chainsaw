@@ -2,6 +2,7 @@ import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { keyed } from "lit/directives/keyed.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-status-morph> – one state's mark changing into the next: the old mark fades and shrinks as the new one grows in,
@@ -25,7 +26,6 @@ const MARKS: Record<StatusMorphStatus, unknown> = {
   warning: svg`<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"></path><path d="M12 9v4M12 17h.01"></path>`,
 };
 const known = (s: string): s is StatusMorphStatus => s in MARKS;
-const reduced = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * One state's mark changing into the next, with its word.

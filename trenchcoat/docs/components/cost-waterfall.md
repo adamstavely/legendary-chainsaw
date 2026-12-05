@@ -9,7 +9,7 @@
 Where an agent run's money and tokens went – each step a bar stepping up to the total, the costliest in the accent, Cost or Tokens and By cost or In order, a total that rolls up as steps arrive, and details per row
 
 - **Element:** `<tc-cost-waterfall>`
-- **Size:** 8.9 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class CostWaterfallExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for numbers and amounts |
 | `labels` | – | `Partial<CostWaterfallLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class CostWaterfallExample {
 | `steps` | `el.steps = …;` | `<… steps={…} />` | `<tc-cost-waterfall :steps="…">` | `<tc-cost-waterfall [steps]="…">` | `<tc-cost-waterfall {steps}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-cost-waterfall :labels="…">` | `<tc-cost-waterfall [labels]="…">` | `<tc-cost-waterfall {labels}>` |
 
-*Also attributes: `heading`, `subtitle`, `measure`, `order`, `open-id`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `subtitle`, `measure`, `order`, `open-id`, `currency`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

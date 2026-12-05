@@ -83,6 +83,10 @@ export class UsageMeter {
   @Input() set look(v: TcUsageMeter["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcUsageMeter["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A period is picked in the switch; detail `{ period: string }`. Cancelable: prevent it to control `period`
    * Types $event; the element dispatches the event itself.

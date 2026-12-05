@@ -9,7 +9,7 @@
 Every agent in a workspace, with the failing ones lifted into Needs attention and why in words – search, status chips, sort by name, last run, failures or cost, and a row that opens the agent
 
 - **Element:** `<tc-agent-list>`
-- **Size:** 8.7 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -171,6 +171,7 @@ export class AgentListExample {
 | `labels` | – | `Partial<AgentListLabels>` | `{}` | Rename any of the words |
 | `visible` | – | `{ attention: AgentListItem[]; others: AgentListItem[] }` | – | The agents the search and filter let through, in order: Needs attention first, then the rest |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -224,7 +225,7 @@ export class AgentListExample {
 | `filter` | `el.filter = …;` | `<… filter={…} />` | `<tc-agent-list :filter="…">` | `<tc-agent-list [filter]="…">` | `<tc-agent-list {filter}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-list :labels="…">` | `<tc-agent-list [labels]="…">` | `<tc-agent-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `sort`, `query`, `now`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `sort`, `query`, `now`, `currency`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

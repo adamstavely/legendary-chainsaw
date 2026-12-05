@@ -39,6 +39,10 @@ export class EvalCriteriaEditor {
   @Input() set look(v: TcEvalCriteriaEditor["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcEvalCriteriaEditor["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A criterion was added, edited, moved or removed ({ criteria }: EvalCriteriaChange); cancelable
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 An original and its edit in one frame with a divider to drag between them – labelled sides, arrow keys on the divider, vertical stacking, and a switch to side by side
 
 - **Element:** `<tc-before-after>`
-- **Size:** 7.6 KB gzip · 22.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,6 +176,7 @@ export class BeforeAfterExample {
 | `mode` | `mode` | `BeforeAfterMode` | `"slider"` | "slider", or "side-by-side" for two columns |
 | `hideMode` | `hide-mode` | `boolean` | `false` | Hides the Side by side switch |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -217,7 +218,7 @@ export class BeforeAfterExample {
 | `beforeImage` | `el.beforeImage = …;` | `<… beforeImage={…} />` | `<tc-before-after :beforeImage="…">` | `<tc-before-after [beforeImage]="…">` | `<tc-before-after {beforeImage}>` |
 | `afterImage` | `el.afterImage = …;` | `<… afterImage={…} />` | `<tc-before-after :afterImage="…">` | `<tc-before-after [afterImage]="…">` | `<tc-before-after {afterImage}>` |
 
-*Also attributes: `heading`, `description`, `position`, `orientation`, `mode`, `hide-mode` – see the API table.*
+*Also attributes: `heading`, `description`, `position`, `orientation`, `mode`, `hide-mode`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -156,6 +156,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -530,6 +538,10 @@
     {
      "name": "emptyText",
      "attribute": "empty-text"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -814,7 +826,7 @@
   "windowed": false
  },
  "size": {
-  "min": 55395,
-  "gzip": 16847
+  "min": 55755,
+  "gzip": 17006
  }
 }

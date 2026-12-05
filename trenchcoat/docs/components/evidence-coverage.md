@@ -9,7 +9,7 @@
 What an answer could and couldn't see – each source category current, stale or missing, with a request for coverage
 
 - **Element:** `<tc-evidence-coverage>`
-- **Size:** 8.5 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class EvidenceCoverageExample {
 | `open` | `open` | `boolean` | `false` | Inline: whether the rows are folded out |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for joining names into a sentence |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -219,7 +220,7 @@ export class EvidenceCoverageExample {
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-evidence-coverage :statusLabels="…">` | `<tc-evidence-coverage [statusLabels]="…">` | `<tc-evidence-coverage {statusLabels}>` |
 | `requestCoverage` | `el.requestCoverage = …;` | `<… requestCoverage={…} />` | `<tc-evidence-coverage :requestCoverage="…">` | `<tc-evidence-coverage [requestCoverage]="…">` | `<tc-evidence-coverage {requestCoverage}>` |
 
-*Also attributes: `heading`, `scope`, `summary`, `request-label`, `requestable`, `inline`, `open`, `locale` – see the API table.*
+*Also attributes: `heading`, `scope`, `summary`, `request-label`, `requestable`, `inline`, `open`, `locale` and 1 more – see the API table.*
 
 ### Events
 

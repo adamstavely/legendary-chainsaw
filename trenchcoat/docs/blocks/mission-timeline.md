@@ -9,7 +9,7 @@
 The home of an agent product on one clock – what happened since you looked, every agent on its own lane of a live timeline, and what needs you, under one status filter for all three (uses `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-timeline>`
-- **Size:** 27.0 KB gzip · 106.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.2 KB gzip · 107.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

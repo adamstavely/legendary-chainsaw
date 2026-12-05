@@ -144,6 +144,10 @@
         "$ref": "#/definitions/EvaluationCheckSuggestion"
       },
       "description": "Checks to offer for the run's case – kept when the set knows their type"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

@@ -9,7 +9,7 @@
 Comment feed with filters, runnable /edit commands, resolve and a composer
 
 - **Element:** `<tc-comments-panel>`
-- **Size:** 13.7 KB gzip · 52.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 52.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class CommentsPanelExample {
 | `filter` | `filter` | `CommentsFilter` | `"all"` | The filter tab |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button in the header, which fires tc-close |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class CommentsPanelExample {
 | `onAdd` | `el.onAdd = …;` | `<… onAdd={…} />` | `<tc-comments-panel :onAdd="…">` | `<tc-comments-panel [onAdd]="…">` | `<tc-comments-panel {onAdd}>` |
 | `resolved` | `el.resolved = …;` | `<… resolved={…} />` | `<tc-comments-panel :resolved="…">` | `<tc-comments-panel [resolved]="…">` | `<tc-comments-panel {resolved}>` |
 
-*Also attributes: `heading`, `demo`, `filter`, `closable` – see the API table.*
+*Also attributes: `heading`, `demo`, `filter`, `closable`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 Shares of a whole round a hole holding the total, with a legend of every slice and its share beside or under it, slices that sweep round and a total that counts up
 
 - **Element:** `<tc-donut-chart>`
-- **Size:** 17.5 KB gzip · 49.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.6 KB gzip · 50.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

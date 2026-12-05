@@ -9,7 +9,7 @@
 Agent tasks placed into a week's sessions under usage limits – pinned first, big tasks split into linked parts, small ones filling gaps, and an Unscheduled list
 
 - **Element:** `<tc-scheduled-runs>`
-- **Size:** 16.6 KB gzip · 65.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.7 KB gzip · 65.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,6 +172,7 @@ export class ScheduledRunsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `labels` | – | `Partial<ScheduledRunsLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -225,7 +226,7 @@ export class ScheduledRunsExample {
 | `placements` | `el.placements = …;` | `<… placements={…} />` | `<tc-scheduled-runs :placements="…">` | `<tc-scheduled-runs [placements]="…">` | `<tc-scheduled-runs {placements}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-scheduled-runs :labels="…">` | `<tc-scheduled-runs [labels]="…">` | `<tc-scheduled-runs {labels}>` |
 
-*Also attributes: `heading`, `description`, `layout`, `mode`, `now`, `unit`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `layout`, `mode`, `now`, `unit`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

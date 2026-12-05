@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 15.9 KB gzip · 71.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.0 KB gzip · 71.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class AgentPlanExample {
 | `runner` | – | `((steps: AgentPlanStep[]) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on run (as well as tc-run). May return a promise: the button waits, and if it rejects the plan stays in review and says so |
 | `retrier` | – | `((stepId: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on retry (as well as tc-retry). May return a promise: the button waits, and says so if it rejects |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,7 +252,7 @@ export class AgentPlanExample {
 | `runner` | `el.runner = …;` | `<… runner={…} />` | `<tc-agent-plan :runner="…">` | `<tc-agent-plan [runner]="…">` | `<tc-agent-plan {runner}>` |
 | `retrier` | `el.retrier = …;` | `<… retrier={…} />` | `<tc-agent-plan :retrier="…">` | `<tc-agent-plan [retrier]="…">` | `<tc-agent-plan {retrier}>` |
 
-*Also attributes: `status`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable` – see the API table.*
+*Also attributes: `status`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable`, `hide-icon` – see the API table.*
 
 ### Events
 

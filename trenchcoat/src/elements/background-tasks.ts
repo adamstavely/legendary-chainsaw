@@ -10,6 +10,7 @@ import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OffScreenController, RowWindowController } from "./internal/controllers";
 import { PopoverController } from "./internal/popover";
 import { safeUrl } from "./internal/safe-url";
+import { plural } from "./internal/util";
 
 /*
  * <tc-background-tasks> – the person's own long-running jobs (an export, an upload, an agent run, a reindex) at a
@@ -103,7 +104,6 @@ const finished = (t: BackgroundTask) => t.status === "done" || t.status === "fai
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 /** The badge's text: the active count, up to 99+ */
 const badge = (n: number) => (n > 99 ? "99+" : String(n));
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** A time as the app reported it: 45s · 2m 05s · 1h 05m */
 export function taskTime(ms: number): string {

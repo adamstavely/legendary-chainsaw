@@ -7,7 +7,7 @@ import { reducedMotion } from "../internal/reduced-motion";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OffScreenController, RowWindowController } from "./internal/controllers";
-import { copyText, initials } from "./internal/util";
+import { copyText, initials, clamp } from "./internal/util";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { safeMediaUrl } from "./internal/safe-media";
 
@@ -121,7 +121,6 @@ export function transcriptClock(seconds: number, pad = true) {
   return `${pad ? String(m).padStart(2, "0") : m}:${ss}`;
 }
 const pct = (n: number) => `${Math.round(n * 100)}%`;
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 /** Runs of text, each marked as a search hit, an uncertain word, both or neither */
 type Mark = [start: number, end: number, kind: "hit" | "low"];

@@ -9,7 +9,7 @@
 The sub-agents a session started, grouped Active and Done with counts – each with its own drawn mark, what it's doing now, and a clock that ticks while it runs or how long ago it finished; waiting and failed in words, choose one to open it
 
 - **Element:** `<tc-subagent-list>`
-- **Size:** 7.9 KB gzip · 22.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,6 +176,7 @@ export class SubagentListExample {
 | `bare` | `bare` | `boolean` | `false` | Drop the tray and card, for a place that already has one |
 | `labels` | – | `Partial<SubagentListLabels>` | `{}` | The words it uses, merged over the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -218,7 +219,7 @@ export class SubagentListExample {
 | `agents` | `el.agents = …;` | `<… agents={…} />` | `<tc-subagent-list :agents="…">` | `<tc-subagent-list [agents]="…">` | `<tc-subagent-list {agents}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-subagent-list :labels="…">` | `<tc-subagent-list [labels]="…">` | `<tc-subagent-list {labels}>` |
 
-*Also attributes: `heading`, `selected`, `now`, `bare` – see the API table.*
+*Also attributes: `heading`, `selected`, `now`, `bare`, `hide-icon` – see the API table.*
 
 ### Events
 

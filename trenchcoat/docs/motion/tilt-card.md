@@ -9,7 +9,7 @@
 A card that tilts in 3D towards the pointer, with a soft glare that follows it and a smooth spring back
 
 - **Element:** `<tc-tilt-card>`
-- **Size:** 5.4 KB gzip · 15.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

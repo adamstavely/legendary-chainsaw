@@ -212,6 +212,10 @@
     "allowNetwork": {
       "type": "boolean",
       "description": "Lets the `html` reach the network; by default its policy blocks every request"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

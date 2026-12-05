@@ -9,7 +9,7 @@
 An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 
 - **Element:** `<tc-ai-side-pane>`
-- **Size:** 167.1 KB gzip · 705.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 167.3 KB gzip · 705.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -209,6 +209,7 @@ export class AiSidePaneExample {
 | `side` | `side` | `"left" \| "right"` | `"right"` | Which side it docks on |
 | `launcher` | `launcher` | `boolean` | `true` | A floating "Ask AI" button while the pane is closed – false if your page has its own |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -282,7 +283,7 @@ export class AiSidePaneExample {
 | `onSend` | `el.onSend = …;` | `<… onSend={…} />` | `<tc-ai-side-pane :onSend="…">` | `<tc-ai-side-pane [onSend]="…">` | `<tc-ai-side-pane {onSend}>` |
 | `onRegenerate` | `el.onRegenerate = …;` | `<… onRegenerate={…} />` | `<tc-ai-side-pane :onRegenerate="…">` | `<tc-ai-side-pane [onRegenerate]="…">` | `<tc-ai-side-pane {onRegenerate}>` |
 
-*Also attributes: `heading`, `reflection-skippable`, `starters-title`, `disclaimer`, `placeholder`, `model`, `select-project`, `demo` and 10 more – see the API table.*
+*Also attributes: `heading`, `reflection-skippable`, `starters-title`, `disclaimer`, `placeholder`, `model`, `select-project`, `demo` and 11 more – see the API table.*
 
 ### Events
 
