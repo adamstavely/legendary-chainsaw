@@ -1,23 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcProjectCard, type ProjectOption as ElementOption, type ProjectTask } from "../project-card";
+import { type ProjectOption as ElementOption, type ProjectTask } from "../project-card";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawProjectCard } from "./raw/project-card";
 
 export type { ProjectMember, ProjectTask, ProjectTone } from "../project-card";
 /** The status icon may be a React node */
 export type ProjectOption = Omit<ElementOption, "icon"> & { icon?: React.ReactNode };
 
-const RawProjectCard = createComponent({
-  tagName: "tc-project-card",
-  elementClass: TcProjectCard,
-  react: React,
-  events: {
-    onTcTasksChange: "tc-tasks-change" as EventName<CustomEvent<{ tasks: ProjectTask[] }>>,
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<{ status: string }>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ open: boolean }>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProjectCardProps = React.ComponentProps<typeof RawProjectCard>;
 export type ProjectCardProps = Omit<
   RawProjectCardProps,

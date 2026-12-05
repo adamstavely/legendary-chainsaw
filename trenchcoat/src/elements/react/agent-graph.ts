@@ -1,22 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentGraph, type GraphNode as ElementNode, type GraphPausedChange, type GraphSelect, type GraphSelectedChange } from "../agent-graph";
+import { type GraphNode as ElementNode, type GraphPausedChange, type GraphSelect, type GraphSelectedChange } from "../agent-graph";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAgentGraph } from "./raw/agent-graph";
 
 export type { GraphCall, GraphNodeKind, GraphNodeStatus } from "../agent-graph";
 /** React nodes in place of elements: icons */
 export type GraphNode = Omit<ElementNode, "icon"> & { icon?: React.ReactNode };
 
-const RawAgentGraph = createComponent({
-  tagName: "tc-agent-graph",
-  elementClass: TcAgentGraph,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<GraphSelectedChange>>,
-    onTcSelect: "tc-select" as EventName<CustomEvent<GraphSelect>>,
-    onTcPausedChange: "tc-paused-change" as EventName<CustomEvent<GraphPausedChange>>,
-  },
-});
 type RawAgentGraphProps = React.ComponentProps<typeof RawAgentGraph>;
 export type AgentGraphProps = Omit<RawAgentGraphProps, "nodes" | "selected" | "paused" | "heading" | "onTcSelectedChange" | "onTcSelect" | "onTcPausedChange" | "onSelect"> & {
   /** The agents, tools and people in the graph; icons can be React nodes */

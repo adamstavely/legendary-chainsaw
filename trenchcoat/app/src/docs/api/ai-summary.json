@@ -240,7 +240,7 @@
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "The summary is on the clipboard ({ text })",
+     "description": "The summary is on the clipboard ({ text: string })",
      "cancelable": false
     },
     {
@@ -628,7 +628,8 @@
     },
     {
      "property": "feedback",
-     "event": "tc-feedback"
+     "event": "tc-feedback",
+     "field": "value"
     }
    ],
    "form": null,

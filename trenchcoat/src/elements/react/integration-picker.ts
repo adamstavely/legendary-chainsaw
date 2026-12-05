@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcIntegrationPicker, integrationPickerDefaults, type IntegrationPickerItem } from "../integration-picker";
+import { integrationPickerDefaults, type IntegrationPickerItem } from "../integration-picker";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawIntegrationPicker } from "./raw/integration-picker";
 
 /** An integration; its icon may be a React node */
 export type Integration = Omit<IntegrationPickerItem, "icon"> & { icon?: React.ReactNode };
@@ -9,19 +9,6 @@ export type Integration = Omit<IntegrationPickerItem, "icon"> & { icon?: React.R
 /** Sample services – company marks from Simple Icons (CC0) */
 export const defaultIntegrations: Integration[] = integrationPickerDefaults as Integration[];
 
-const RawIntegrationPicker = createComponent({
-  tagName: "tc-integration-picker",
-  elementClass: TcIntegrationPicker,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<{ selected: string }>>,
-    onTcConnectedChange: "tc-connected-change" as EventName<CustomEvent<{ connected: string[] }>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<{ query: string }>>,
-    onTcExplore: "tc-explore" as EventName<CustomEvent<{ id: string }>>,
-    onTcBack: "tc-back" as EventName<CustomEvent<object>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<object>>,
-  },
-});
 type RawIntegrationPickerProps = React.ComponentProps<typeof RawIntegrationPicker>;
 
 export type IntegrationPickerOwnProps = {

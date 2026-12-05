@@ -54,8 +54,8 @@ export class EvalCriteriaEditor {
    */
   @Output("tc-try") readonly tcTry = new EventEmitter<CustomEvent<EvalCriteriaTry>>();
   /**
-   * The judge prompt was copied ({ prompt }); cancelable – prevented, nothing is copied
+   * The judge prompt was copied ({ prompt: string }); cancelable – prevented, nothing is copied
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-prompt-copy") readonly tcPromptCopy = new EventEmitter<CustomEvent<{ prompt: unknown }>>();
+  @Output("tc-prompt-copy") readonly tcPromptCopy = new EventEmitter<CustomEvent<{ prompt: string }>>();
 }

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcReflectionGate,
   type ReflectionGatePhaseChange,
   type ReflectionGateSkip,
   type ReflectionGateSubmission,
@@ -11,6 +9,7 @@ import {
   type ReflectionPhase,
 } from "../reflection-gate";
 import { h, useControlled } from "./internal";
+import { RawReflectionGate } from "./raw/reflection-gate";
 
 export { missingTerms } from "../reflection-gate";
 export type {
@@ -23,17 +22,6 @@ export type {
   ReflectionPhase,
 } from "../reflection-gate";
 
-const RawReflectionGate = createComponent({
-  tagName: "tc-reflection-gate",
-  elementClass: TcReflectionGate,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ReflectionGateValueChange>>,
-    onTcSubmit: "tc-submit" as EventName<CustomEvent<ReflectionGateSubmission>>,
-    onTcSkip: "tc-skip" as EventName<CustomEvent<ReflectionGateSkip>>,
-    onTcPhaseChange: "tc-phase-change" as EventName<CustomEvent<ReflectionGatePhaseChange>>,
-  },
-});
 type RawReflectionGateProps = React.ComponentProps<typeof RawReflectionGate>;
 
 export type ReflectionGateProps = Omit<

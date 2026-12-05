@@ -1,27 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcNotifications, type NotificationItem, type NotificationsAction, type NotificationsDismiss, type NotificationsFilterChange, type NotificationsItemOpen, type NotificationsLoadMore, type NotificationsMarkAllRead, type NotificationsOpenChange, type NotificationsReadChange } from "../notifications";
+import { type NotificationItem, type NotificationsAction, type NotificationsDismiss, type NotificationsFilterChange, type NotificationsItemOpen, type NotificationsLoadMore, type NotificationsMarkAllRead, type NotificationsOpenChange, type NotificationsReadChange } from "../notifications";
 import { h, useControlled } from "./internal";
+import { RawNotifications } from "./raw/notifications";
 
 export type { NotificationCategory, NotificationItem, NotificationItemAction, NotificationsLabels, NotificationTone } from "../notifications";
 
-const RawNotifications = createComponent({
-  tagName: "tc-notifications",
-  elementClass: TcNotifications,
-  react: React,
-  events: {
-    onTcReadChange: "tc-read-change" as EventName<CustomEvent<NotificationsReadChange>>,
-    onTcMarkAllRead: "tc-mark-all-read" as EventName<CustomEvent<NotificationsMarkAllRead>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<NotificationsDismiss>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<NotificationsAction>>,
-    onTcItemOpen: "tc-item-open" as EventName<CustomEvent<NotificationsItemOpen>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<NotificationsFilterChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<NotificationsOpenChange>>,
-    onTcLoadMore: "tc-load-more" as EventName<CustomEvent<NotificationsLoadMore>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<Record<string, never>>>,
-    onTcSettings: "tc-settings" as EventName<CustomEvent<Record<string, never>>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawNotifications>;
 
 /** What changed the list: read or unread (with the ids), all marked read, or one dismissed */

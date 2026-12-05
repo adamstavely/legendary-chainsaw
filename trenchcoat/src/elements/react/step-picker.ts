@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcStepPicker, type StepPick, type StepPickerItem, type StepPickerOpenChange, type StepPickerQueryChange } from "../step-picker";
+import { type StepPick, type StepPickerItem, type StepPickerOpenChange, type StepPickerQueryChange } from "../step-picker";
 import { h, useControlled } from "./internal";
+import { RawStepPicker } from "./raw/step-picker";
 
 export type { StepPick, StepPickerGroup, StepPickerItem, StepPickerLayout, StepSuggestion } from "../step-picker";
 export { defaultStepGroups, defaultStepItems } from "../step-picker";
 
-const RawStepPicker = createComponent({
-  tagName: "tc-step-picker",
-  elementClass: TcStepPicker,
-  react: React,
-  events: {
-    onTcPick: "tc-pick" as EventName<CustomEvent<StepPick>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<StepPickerQueryChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<StepPickerOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawStepPicker>;
 type Owned = "heading" | "query" | "open" | "anchor" | "onTcPick" | "onTcQueryChange" | "onTcOpenChange" | "children";
 export type StepPickerProps = Omit<RawProps, Owned> & {

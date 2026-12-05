@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCostAnomaly, type AnomalyCause, type AnomalyEvidence, type AnomalyEvidenceOpen, type AnomalyStatus, type AnomalyStatusChange, type AnomalyTarget } from "../cost-anomaly";
+import { type AnomalyCause, type AnomalyEvidence, type AnomalyEvidenceOpen, type AnomalyStatus, type AnomalyStatusChange, type AnomalyTarget } from "../cost-anomaly";
 import { h, useControlled } from "./internal";
+import { RawCostAnomaly } from "./raw/cost-anomaly";
 
 export type { AnomalyCause, AnomalyCauseKind, AnomalyEvidence, AnomalyEvidenceOpen, AnomalyStatus, AnomalyStatusChange, AnomalyTarget, CostDay } from "../cost-anomaly";
 
-const RawCostAnomaly = createComponent({
-  tagName: "tc-cost-anomaly",
-  elementClass: TcCostAnomaly,
-  react: React,
-  events: {
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<AnomalyStatusChange>>,
-    onTcSetLimit: "tc-set-limit" as EventName<CustomEvent<AnomalyTarget>>,
-    onTcInvestigate: "tc-investigate" as EventName<CustomEvent<AnomalyTarget>>,
-    onTcEvidenceOpen: "tc-evidence-open" as EventName<CustomEvent<AnomalyEvidenceOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCostAnomaly>;
 type Owned = "heading" | "status" | "onTcStatusChange" | "onTcSetLimit" | "onTcInvestigate" | "onTcEvidenceOpen" | "children";
 export type CostAnomalyProps = Omit<RawProps, Owned> & {

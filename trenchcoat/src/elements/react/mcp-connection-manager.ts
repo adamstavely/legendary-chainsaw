@@ -1,22 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcMcpConnectionManager, type McpConnectEvent, type McpDisconnectEvent, type McpServer, type McpTestEvent, type McpValueChange } from "../mcp-connection-manager";
+import { type McpConnectEvent, type McpDisconnectEvent, type McpServer, type McpTestEvent, type McpValueChange } from "../mcp-connection-manager";
 import { h, useControlled } from "./internal";
+import { RawMcpConnectionManager } from "./raw/mcp-connection-manager";
 
 export type { McpAuthOption, McpCapability, McpConnection, McpCredential, McpServer, McpStatus, McpTransportOption } from "../mcp-connection-manager";
 export { MCP_AUTH, MCP_STATUS_LABELS, MCP_TRANSPORTS } from "../mcp-connection-manager";
-
-const RawMcpConnectionManager = createComponent({
-  tagName: "tc-mcp-connection-manager",
-  elementClass: TcMcpConnectionManager,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<McpValueChange>>,
-    onTcConnect: "tc-connect" as EventName<CustomEvent<McpConnectEvent>>,
-    onTcDisconnect: "tc-disconnect" as EventName<CustomEvent<McpDisconnectEvent>>,
-    onTcTest: "tc-test" as EventName<CustomEvent<McpTestEvent>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawMcpConnectionManager>;
 type Owned = "value" | "defaultValue" | "heading" | "onTcValueChange" | "onTcConnect" | "onTcDisconnect" | "onTcTest" | "onChange";

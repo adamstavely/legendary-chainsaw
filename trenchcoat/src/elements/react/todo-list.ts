@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTodoList, type TodoFilter, type TodoFilterChange, type TodoItem, type TodoItemsChange } from "../todo-list";
+import { type TodoFilter, type TodoFilterChange, type TodoItem, type TodoItemsChange } from "../todo-list";
 import { h, useControlled } from "./internal";
+import { RawTodoList } from "./raw/todo-list";
 
 export type { TodoChange, TodoFilter, TodoItem, TodoLabels } from "../todo-list";
 
-const RawTodoList = createComponent({
-  tagName: "tc-todo-list",
-  elementClass: TcTodoList,
-  react: React,
-  events: {
-    onTcItemsChange: "tc-items-change" as EventName<CustomEvent<TodoItemsChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<TodoFilterChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTodoList>;
 type Owned = "heading" | "items" | "filter" | "onTcItemsChange" | "onTcFilterChange" | "children";
 export type TodoListProps = Omit<RawProps, Owned> & {

@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcShareLinkManager, type ShareLink, type ShareLinkCopy, type ShareLinksChange } from "../share-link-manager";
+import { type ShareLink, type ShareLinksChange } from "../share-link-manager";
 import { h, useControlled } from "./internal";
+import { RawShareLinkManager } from "./raw/share-link-manager";
 
 export type { ShareLink, ShareLinkCopy, ShareLinkManagerLabels, ShareLinkStatus, ShareLinksChange, ShareLinksChangeKind } from "../share-link-manager";
 export { defaultShareLinkManagerLabels, shareLinkStatus } from "../share-link-manager";
 
-const RawShareLinkManager = createComponent({
-  tagName: "tc-share-link-manager",
-  elementClass: TcShareLinkManager,
-  react: React,
-  events: {
-    onTcLinksChange: "tc-links-change" as EventName<CustomEvent<ShareLinksChange>>,
-    onTcCopyLink: "tc-copy" as EventName<CustomEvent<ShareLinkCopy>>,
-    onTcCreate: "tc-create" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawShareLinkManager>;
 type Owned = "heading" | "links" | "onTcLinksChange" | "children";
 export type ShareLinkManagerProps = Omit<RawProps, Owned> & {

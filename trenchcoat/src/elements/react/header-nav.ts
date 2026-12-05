@@ -1,25 +1,15 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcHeaderNav, type HeaderNavAccountSelect, type HeaderNavPanel, type HeaderNavPanelChange, type HeaderNavSetupContinue } from "../header-nav";
+import { type HeaderNavAccountSelect, type HeaderNavPanel, type HeaderNavPanelChange, type HeaderNavSetupContinue } from "../header-nav";
 import type { ProfileMenuItem as ElementItem, ProfileSetup } from "../profile-menu";
 import { AppPicker, type AppPickerProps } from "./app-picker";
 import { h, isNode, useStaged } from "./internal";
 import { Notifications, type NotificationsProps } from "./notifications";
 import type { ProfileMenuItem } from "./profile-menu";
+import { RawHeaderNav } from "./raw/header-nav";
 
 export { headerNavDefaultItems, headerNavInitials, headerNavTone } from "../header-nav";
 export type { HeaderNavPanel, HeaderNavPresence, HeaderNavTone, HeaderNavUser } from "../header-nav";
 
-const RawHeaderNav = createComponent({
-  tagName: "tc-header-nav",
-  elementClass: TcHeaderNav,
-  react: React,
-  events: {
-    onTcPanelChange: "tc-panel-change" as EventName<CustomEvent<HeaderNavPanelChange>>,
-    onTcAccountSelect: "tc-account-select" as EventName<CustomEvent<HeaderNavAccountSelect>>,
-    onTcSetupContinue: "tc-setup-continue" as EventName<CustomEvent<HeaderNavSetupContinue>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawHeaderNav>;
 
 export type HeaderNavOwnProps = {

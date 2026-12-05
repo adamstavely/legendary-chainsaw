@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcModelAccess, type ModelAccessChange, type ModelAccessChangeCause, type ModelAccessValue } from "../model-access";
+import { type ModelAccessChange, type ModelAccessChangeCause, type ModelAccessValue } from "../model-access";
 import { h, useControlled } from "./internal";
+import { RawModelAccess } from "./raw/model-access";
 
 export type {
   ModelAccessChange,
@@ -16,12 +16,6 @@ export type {
 } from "../model-access";
 export { defaultModelAccessLabels, modelAllowed } from "../model-access";
 
-const RawModelAccess = createComponent({
-  tagName: "tc-model-access",
-  elementClass: TcModelAccess,
-  react: React,
-  events: { onTcAccessChange: "tc-access-change" as EventName<CustomEvent<ModelAccessChange>> },
-});
 type Owned = "heading" | "access" | "onTcAccessChange" | "children";
 export type ModelAccessProps = Omit<React.ComponentProps<typeof RawModelAccess>, Owned> & {
   /** The heading */

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcSpendBreakdown,
   type SpendDimension,
   type SpendDimensionChange,
   type SpendPeriodChange,
@@ -10,20 +8,10 @@ import {
   type SpendViewChange,
 } from "../spend-breakdown";
 import { h, useControlled } from "./internal";
+import { RawSpendBreakdown } from "./raw/spend-breakdown";
 
 export type { SpendDimension, SpendEntry, SpendPeriod, SpendSlice, SpendView } from "../spend-breakdown";
 
-const RawSpendBreakdown = createComponent({
-  tagName: "tc-spend-breakdown",
-  elementClass: TcSpendBreakdown,
-  react: React,
-  events: {
-    onTcDimensionChange: "tc-dimension-change" as EventName<CustomEvent<SpendDimensionChange>>,
-    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<SpendPeriodChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<SpendViewChange>>,
-    onTcSliceSelect: "tc-slice-select" as EventName<CustomEvent<SpendSliceSelect>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSpendBreakdown>;
 type Owned = "heading" | "dimension" | "period" | "view" | "selected" | "onTcDimensionChange" | "onTcPeriodChange" | "onTcViewChange" | "onTcSliceSelect" | "children";
 export type SpendBreakdownProps = Omit<RawProps, Owned> & {

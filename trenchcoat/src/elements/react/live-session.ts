@@ -1,20 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLiveSession, type LiveSessionAgentChange } from "../live-session";
+import { type LiveSessionAgentChange } from "../live-session";
 import type { CollabParticipant } from "../collaboration-stream";
 import { h, useControlled } from "./internal";
+import { RawLiveSession } from "./raw/live-session";
 
 export type { LiveSessionMessage, LiveSessionParticipant, LiveSessionSend, LiveSessionAgentChange, LiveSessionLabels, LiveSessionStep } from "../live-session";
 export { defaultLiveSessionLabels } from "../live-session";
 
-const RawLiveSession = createComponent({
-  tagName: "tc-live-session",
-  elementClass: TcLiveSession,
-  react: React,
-  events: {
-    onTcAgentChange: "tc-agent-change" as EventName<CustomEvent<LiveSessionAgentChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawLiveSession>;
 type Owned = "heading" | "agent" | "onTcAgentChange" | "children";
 export type LiveSessionProps = Omit<RawProps, Owned> & {

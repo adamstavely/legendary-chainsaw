@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAiColumnCreate, defaultAiColumnValue, type AiColumnField, type AiColumnRequest, type AiColumnValue, type AiColumnValueChange } from "../ai-column-create";
+import { defaultAiColumnValue, type AiColumnField, type AiColumnRequest, type AiColumnValue, type AiColumnValueChange } from "../ai-column-create";
 import { h, useControlled } from "./internal";
+import { RawAiColumnCreate } from "./raw/ai-column-create";
 
 export type {
   AiColumnField,
@@ -15,16 +15,6 @@ export type {
 } from "../ai-column-create";
 export { aiColumnProblems, defaultAiColumnValue, promptVariables } from "../ai-column-create";
 
-const RawAiColumnCreate = createComponent({
-  tagName: "tc-ai-column-create",
-  elementClass: TcAiColumnCreate,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<AiColumnValueChange>>,
-    onTcPreview: "tc-preview" as EventName<CustomEvent<AiColumnRequest>>,
-    onTcCreate: "tc-create" as EventName<CustomEvent<AiColumnRequest>>,
-  },
-});
 type RawAiColumnCreateProps = React.ComponentProps<typeof RawAiColumnCreate>;
 
 export type AiColumnCreateOwnProps = {

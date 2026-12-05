@@ -1,24 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRunLog, type RunLogExpandedChange, type RunLogFilter, type RunLogFilterChange, type RunLogOpen, type RunLogQueryChange, type RunLogRange, type RunLogRangeChange, type RunLogRun, type RunLogShowNew } from "../run-log";
+import { type RunLogExpandedChange, type RunLogFilter, type RunLogFilterChange, type RunLogOpen, type RunLogQueryChange, type RunLogRange, type RunLogRangeChange, type RunLogRun, type RunLogShowNew } from "../run-log";
 import { h, useControlled } from "./internal";
+import { RawRunLog } from "./raw/run-log";
 
 export type { RunLogExpandedChange, RunLogFilter, RunLogFilterChange, RunLogLabels, RunLogOpen, RunLogQueryChange, RunLogRange, RunLogRangeChange, RunLogRun, RunLogShowNew, RunLogStatus } from "../run-log";
 export { defaultRunLogLabels, filterRuns, runLogRanges, runLogStatuses } from "../run-log";
 
-const RawRunLog = createComponent({
-  tagName: "tc-run-log",
-  elementClass: TcRunLog,
-  react: React,
-  events: {
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<RunLogFilterChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<RunLogQueryChange>>,
-    onTcRangeChange: "tc-range-change" as EventName<CustomEvent<RunLogRangeChange>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<RunLogExpandedChange>>,
-    onTcRunOpen: "tc-run-open" as EventName<CustomEvent<RunLogOpen>>,
-    onTcShowNew: "tc-show-new" as EventName<CustomEvent<RunLogShowNew>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRunLog>;
 type Owned = "heading" | "filter" | "query" | "range" | "expanded" | "onTcFilterChange" | "onTcQueryChange" | "onTcRangeChange" | "onTcExpandedChange" | "onTcRunOpen" | "onTcShowNew" | "children";
 export type RunLogProps = Omit<RawProps, Owned> & {

@@ -1,25 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAiSummary, type AiSummaryAsk, type AiSummaryCiteOpen, type AiSummaryFeedback, type AiSummaryFeedbackValue, type AiSummaryLength, type AiSummaryLengthChange, type AiSummaryRetry } from "../ai-summary";
+import { type AiSummaryAsk, type AiSummaryCiteOpen, type AiSummaryFeedback, type AiSummaryFeedbackValue, type AiSummaryLength, type AiSummaryLengthChange, type AiSummaryRetry } from "../ai-summary";
 import { h, useControlled } from "./internal";
+import { RawAiSummary } from "./raw/ai-summary";
 
 export type { AiSummaryAsk, AiSummaryCiteOpen, AiSummaryFeedbackValue, AiSummaryLength, AiSummaryMessage, AiSummaryPoint, AiSummarySource, AiSummarySourceKind, AiSummaryStatus } from "../ai-summary";
 export { aiSummaryAgo } from "../ai-summary";
 
-const RawAiSummary = createComponent({
-  tagName: "tc-ai-summary",
-  elementClass: TcAiSummary,
-  react: React,
-  events: {
-    onTcSummarise: "tc-summarise" as EventName<CustomEvent<null>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<AiSummaryRetry>>,
-    onTcLengthChange: "tc-length-change" as EventName<CustomEvent<AiSummaryLengthChange>>,
-    onTcCiteOpen: "tc-cite-open" as EventName<CustomEvent<AiSummaryCiteOpen>>,
-    onTcFeedback: "tc-feedback" as EventName<CustomEvent<AiSummaryFeedback>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<{ text: string }>>,
-    onTcAsk: "tc-ask" as EventName<CustomEvent<AiSummaryAsk>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAiSummary>;
 type Owned = "heading" | "length" | "feedback" | "onCopy" | "children" | "onTcSummarise" | "onTcRetry" | "onTcLengthChange" | "onTcCiteOpen" | "onTcFeedback" | "onTcCopy" | "onTcAsk";
 export type AiSummaryProps = Omit<RawProps, Owned> & {

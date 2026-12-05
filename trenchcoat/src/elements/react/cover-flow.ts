@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCoverFlow, type CoverFlowIndexChange, type CoverFlowItem as ElementItem, type CoverFlowSelect } from "../cover-flow";
+import { type CoverFlowIndexChange, type CoverFlowItem as ElementItem, type CoverFlowSelect } from "../cover-flow";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawCoverFlow } from "./raw/cover-flow";
 
 /** A cover: an image URL, or any React content as `cover` */
 export type CoverFlowItem = Omit<ElementItem, "cover"> & {
@@ -9,16 +9,6 @@ export type CoverFlowItem = Omit<ElementItem, "cover"> & {
   cover?: React.ReactNode;
 };
 
-const RawCoverFlow = createComponent({
-  tagName: "tc-cover-flow",
-  elementClass: TcCoverFlow,
-  react: React,
-  events: {
-    onTcIndexChange: "tc-index-change" as EventName<CustomEvent<CoverFlowIndexChange>>,
-    onTcFrontChange: "tc-front-change" as EventName<CustomEvent<CoverFlowIndexChange>>,
-    onTcSelect: "tc-select" as EventName<CustomEvent<CoverFlowSelect>>,
-  },
-});
 type RawCoverFlowProps = React.ComponentProps<typeof RawCoverFlow>;
 export type CoverFlowProps = Omit<
   RawCoverFlowProps,

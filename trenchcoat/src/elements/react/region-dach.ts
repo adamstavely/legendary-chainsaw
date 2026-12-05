@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRegionDach, type Region, type RegionDachRegionChange } from "../region-dach";
+import { type Region, type RegionDachRegionChange } from "../region-dach";
 import { h, useControlled } from "./internal";
+import { RawRegionDach } from "./raw/region-dach";
 
 export type { Region } from "../region-dach";
 
-const RawRegionDach = createComponent({
-  tagName: "tc-region-dach",
-  elementClass: TcRegionDach,
-  react: React,
-  events: { onTcRegionChange: "tc-region-change" as EventName<CustomEvent<RegionDachRegionChange>> },
-});
 type RawRegionDachProps = React.ComponentProps<typeof RawRegionDach>;
 export type RegionDachProps = Omit<RawRegionDachProps, "region" | "onTcRegionChange"> & {
   /** Shown region (controlled when defined; pass onRegionChange so the menu can change it) */

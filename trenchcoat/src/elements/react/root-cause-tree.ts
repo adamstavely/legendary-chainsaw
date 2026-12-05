@@ -1,17 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRootCauseTree, type RootCauseFailure, type RootCauseHypothesis, type RootCauseSelectedChange } from "../root-cause-tree";
+import { type RootCauseFailure, type RootCauseHypothesis, type RootCauseSelectedChange } from "../root-cause-tree";
 import { h, useControlled } from "./internal";
+import { RawRootCauseTree } from "./raw/root-cause-tree";
 
 export type { RootCauseFailure, RootCauseGate, RootCauseHypothesis, RootCauseStatus } from "../root-cause-tree";
 export { defaultRootCauseLabels } from "../root-cause-tree";
 
-const RawRootCauseTree = createComponent({
-  tagName: "tc-root-cause-tree",
-  elementClass: TcRootCauseTree,
-  react: React,
-  events: { onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RootCauseSelectedChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawRootCauseTree>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type RootCauseTreeProps = Omit<RawProps, Owned> & {

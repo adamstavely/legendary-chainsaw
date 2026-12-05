@@ -1,20 +1,14 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { createPortal, flushSync } from "react-dom";
 import {
-  TcStepperChoices,
-  TcStepperField,
   TcStepperForm,
-  TcStepperInput,
-  TcStepperReview,
-  TcStepperSuccess,
-  TcStepperTags,
   type StepperChoice as ElementChoice,
   type StepperErrors,
   type StepperPane,
   type StepperReviewRow as ElementReviewRow,
 } from "../stepper-form";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawStepperForm, RawStepperField as RawField, RawStepperInput as RawInput, RawStepperTags as RawTags, RawStepperChoices as RawChoices, RawStepperReview as RawReview, RawStepperSuccess as RawSuccess } from "./raw/stepper-form";
 
 /*
  * The Stepper Form and its building blocks with the React component's API. The form is <tc-stepper-form>; each
@@ -65,16 +59,6 @@ function useMergedRef<T>(own: React.MutableRefObject<T | null>, theirs: React.Re
 
 /* ---------- The form ---------- */
 
-const RawStepperForm = createComponent({
-  tagName: "tc-stepper-form",
-  elementClass: TcStepperForm,
-  react: React,
-  events: {
-    onTcValuesChange: "tc-values-change" as EventName<CustomEvent<{ values: Record<string, unknown> }>>,
-    onTcStepChange: "tc-step-change" as EventName<CustomEvent<{ step: number }>>,
-    onTcPanesChange: "tc-panes-change" as EventName<CustomEvent<{ panes: StepperPane[] }>>,
-  },
-});
 type RawStepperFormProps = React.ComponentProps<typeof RawStepperForm>;
 
 type StepperFormOwnProps<V extends Record<string, unknown>> = {
@@ -196,8 +180,6 @@ export function StepperForm<V extends Record<string, unknown>>({
 
 /* ---------- Building blocks ---------- */
 
-const RawField = createComponent({ tagName: "tc-stepper-field", elementClass: TcStepperField, react: React });
-
 export type StepperFieldProps = {
   /** Matches the key in the step's validate result */
   name: string;
@@ -218,8 +200,6 @@ export function StepperField({ name, label, hint, optional = false, children }: 
   const hintValue = node ? els.hint : hint == null || hint === false ? undefined : String(hint);
   return h(React.Fragment, null, stage, h(RawField, { name, label, hint: hintValue, optional }, h("div", { className: "ui-sf__control" }, children)));
 }
-
-const RawInput = createComponent({ tagName: "tc-stepper-input", elementClass: TcStepperInput, react: React });
 
 export type StepperInputProps = Omit<React.ComponentPropsWithoutRef<"input">, "prefix"> & {
   /** Fixed text before the value, e.g. "acme.com/" */
@@ -247,13 +227,6 @@ export function StepperInput({ prefix, className, id, "aria-describedby": descri
     h("input", { spellCheck: false, ...rest }),
   );
 }
-
-const RawTags = createComponent({
-  tagName: "tc-stepper-tags",
-  elementClass: TcStepperTags,
-  react: React,
-  events: { onTcValueChange: "tc-value-change" as EventName<CustomEvent<{ value: string[] }>> },
-});
 
 export type StepperTagsProps = {
   /** The entries added so far */
@@ -296,13 +269,6 @@ export function StepperTags({ value, onChange, placeholder, validate, max, name,
 
 /** A selectable card; aside and description may be React nodes */
 export type StepperChoice = Omit<ElementChoice, "aside" | "description"> & { aside?: React.ReactNode; description?: React.ReactNode };
-
-const RawChoices = createComponent({
-  tagName: "tc-stepper-choices",
-  elementClass: TcStepperChoices,
-  react: React,
-  events: { onTcValueChange: "tc-value-change" as EventName<CustomEvent<{ value: string }>> },
-});
 
 export type StepperChoicesProps = {
   /** The chosen option's value; empty when none is chosen */
@@ -362,21 +328,12 @@ export function StepperChoices({ value, onChange, options, label, name, disabled
 /** A row of the summary; its value may be a React node */
 export type StepperReviewRow = Omit<ElementReviewRow, "value"> & { value: React.ReactNode };
 
-const RawReview = createComponent({
-  tagName: "tc-stepper-review",
-  elementClass: TcStepperReview,
-  react: React,
-  events: { onTcEdit: "tc-edit" as EventName<CustomEvent<{ step: string }>> },
-});
-
 /** A summary of what was entered, each row with an Edit link back to its step */
 export function StepperReview({ rows, onEdit }: { rows: StepperReviewRow[]; onEdit?: (step: string) => void }) {
   const { stage, els } = useStaged(rows.filter((r) => isNode(r.value)).map((r) => [r.label, r.value]));
   const items = React.useMemo(() => rows.map((r) => ({ ...r, value: isNode(r.value) ? els[r.label] ?? "" : text(r.value) ?? "" })) as ElementReviewRow[], [rows, els]);
   return h(React.Fragment, null, stage, h(RawReview, { rows: items, editable: !!onEdit, onTcEdit: (e: CustomEvent<{ step: string }>) => onEdit?.(e.detail.step) }));
 }
-
-const RawSuccess = createComponent({ tagName: "tc-stepper-success", elementClass: TcStepperSuccess, react: React });
 
 /** The success state: a check pops in, a heading and a short line, plus optional actions */
 export function StepperSuccess({ title, description, children }: { title: React.ReactNode; description?: React.ReactNode; children?: React.ReactNode }) {

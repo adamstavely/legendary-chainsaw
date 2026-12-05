@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcOutputSchemaBuilder, type OutputSchemaField, type OutputSchemaPreview, type OutputSchemaValueChange } from "../output-schema-builder";
+import { type OutputSchemaField, type OutputSchemaPreview, type OutputSchemaValueChange } from "../output-schema-builder";
 import { h, useControlled } from "./internal";
+import { RawOutputSchemaBuilder } from "./raw/output-schema-builder";
 
 export type { OutputFieldType, OutputJsonSchema, OutputSchemaField, OutputSchemaIssue, OutputSchemaPreview } from "../output-schema-builder";
 export { sampleFromFields, schemaFieldError, schemaFromFields, schemaIssues, validateOutputSample } from "../output-schema-builder";
-
-const RawOutputSchemaBuilder = createComponent({
-  tagName: "tc-output-schema-builder",
-  elementClass: TcOutputSchemaBuilder,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<OutputSchemaValueChange>>,
-    onTcPreviewChange: "tc-preview-change" as EventName<CustomEvent<{ preview: OutputSchemaPreview }>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawOutputSchemaBuilder>;
 type Owned = "value" | "defaultValue" | "heading" | "preview" | "onTcValueChange" | "onTcPreviewChange" | "onChange" | "children";

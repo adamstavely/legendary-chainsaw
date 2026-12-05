@@ -1,17 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCaseReview, type CaseDecision, type CaseDecisionChange } from "../case-review";
+import { type CaseDecision, type CaseDecisionChange } from "../case-review";
 import { h, useControlled } from "./internal";
+import { RawCaseReview } from "./raw/case-review";
 
 export type { CaseDecision, CaseDecisionChange, CaseOption, CaseRead, CaseReviewLabels, CaseSeverity } from "../case-review";
 export { defaultCaseOptions, defaultCaseReviewLabels } from "../case-review";
 
-const RawCaseReview = createComponent({
-  tagName: "tc-case-review",
-  elementClass: TcCaseReview,
-  react: React,
-  events: { onTcDecisionChange: "tc-decision-change" as EventName<CustomEvent<CaseDecisionChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawCaseReview>;
 type Owned = "heading" | "decision" | "onTcDecisionChange" | "children";
 export type CaseReviewProps = Omit<RawProps, Owned> & {

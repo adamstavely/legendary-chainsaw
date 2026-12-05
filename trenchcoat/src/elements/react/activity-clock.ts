@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcActivityClock, type ActivityHourRef, type ActivitySelectedChange } from "../activity-clock";
+import { type ActivityHourRef, type ActivitySelectedChange } from "../activity-clock";
 import { h, useControlled } from "./internal";
+import { RawActivityClock } from "./raw/activity-clock";
 
 export type { ActivityDay, ActivityHourRef } from "../activity-clock";
 
-const RawActivityClock = createComponent({
-  tagName: "tc-activity-clock",
-  elementClass: TcActivityClock,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ActivitySelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawActivityClock>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type ActivityClockProps = Omit<RawProps, Owned> & {

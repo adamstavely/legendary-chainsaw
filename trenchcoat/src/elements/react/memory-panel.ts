@@ -1,24 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcMemoryPanel, type Memory, type MemoryConsent } from "../memory-panel";
+import { type Memory } from "../memory-panel";
 import { h, useControlled } from "./internal";
+import { RawMemoryPanel } from "./raw/memory-panel";
 
 export type { AssistantTone, Memory, MemoryConsent } from "../memory-panel";
 export { defaultTones } from "../memory-panel";
 
-const RawMemoryPanel = createComponent({
-  tagName: "tc-memory-panel",
-  elementClass: TcMemoryPanel,
-  react: React,
-  events: {
-    onTcMemoriesChange: "tc-memories-change" as EventName<CustomEvent<{ memories: Memory[] }>>,
-    onTcEnabledChange: "tc-enabled-change" as EventName<CustomEvent<{ enabled: boolean }>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<null>>,
-    onTcConsent: "tc-consent" as EventName<CustomEvent<MemoryConsent>>,
-    onTcToneChange: "tc-tone-change" as EventName<CustomEvent<{ tone: string }>>,
-    onTcInstructionsChange: "tc-instructions-change" as EventName<CustomEvent<{ instructions: string }>>,
-  },
-});
 type RawMemoryPanelProps = React.ComponentProps<typeof RawMemoryPanel>;
 export type MemoryPanelProps = Omit<
   RawMemoryPanelProps,

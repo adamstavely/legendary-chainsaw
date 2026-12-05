@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAssigneePicker, type AssigneePickerValueChange, type AssigneeValue } from "../assignee-picker";
+import { type AssigneePickerValueChange, type AssigneeValue } from "../assignee-picker";
 import { h, useControlled } from "./internal";
+import { RawAssigneePicker } from "./raw/assignee-picker";
 
 export type { AssigneePerson, AssigneePickerLabels, AssigneePickerValueChange, AssigneeTeam, AssigneeValue } from "../assignee-picker";
 export { assigneeInitials, defaultAssigneePickerLabels } from "../assignee-picker";
 
-const RawAssigneePicker = createComponent({
-  tagName: "tc-assignee-picker",
-  elementClass: TcAssigneePicker,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<AssigneePickerValueChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAssigneePicker>;
 type Owned = "value" | "defaultValue" | "onTcValueChange" | "children";
 export type AssigneePickerProps = Omit<RawProps, Owned> & {

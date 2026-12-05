@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLiveView, type LiveViewControl, type LiveViewControlChange, type LiveViewPausedChange, type LiveViewScreenClick } from "../live-view";
+import { type LiveViewControl, type LiveViewControlChange, type LiveViewPausedChange, type LiveViewScreenClick } from "../live-view";
 import { h, useControlled } from "./internal";
+import { RawLiveView } from "./raw/live-view";
 
 export type { LiveViewAction, LiveViewActionKind, LiveViewControl, LiveViewScreenClick } from "../live-view";
 
-const RawLiveView = createComponent({
-  tagName: "tc-live-view",
-  elementClass: TcLiveView,
-  react: React,
-  events: {
-    onTcPausedChange: "tc-paused-change" as EventName<CustomEvent<LiveViewPausedChange>>,
-    onTcControlChange: "tc-control-change" as EventName<CustomEvent<LiveViewControlChange>>,
-    onTcScreenClick: "tc-screen-click" as EventName<CustomEvent<LiveViewScreenClick>>,
-  },
-});
 type RawLiveViewProps = React.ComponentProps<typeof RawLiveView>;
 
 export type LiveViewProps = Omit<RawLiveViewProps, "heading" | "paused" | "control" | "onTcPausedChange" | "onTcControlChange" | "onTcScreenClick" | "children"> & {

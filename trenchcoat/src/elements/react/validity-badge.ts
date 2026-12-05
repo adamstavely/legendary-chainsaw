@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcValidityBadge, type ValidityLocateDetail } from "../validity-badge";
+import { type ValidityLocateDetail } from "../validity-badge";
 import { h } from "./internal";
+import { RawValidityBadge } from "./raw/validity-badge";
 
 export type { ValidityBand, ValidityInfo, ValidityLocateDetail, ValidityProfile, ValidityProfileName, ValidityTime } from "../validity-badge";
 export { VALIDITY_BANDS, VALIDITY_PROFILES, validityAge, validityBand, validityTime } from "../validity-badge";
 
-const RawValidityBadge = createComponent({
-  tagName: "tc-validity-badge",
-  elementClass: TcValidityBadge,
-  react: React,
-  events: {
-    onTcLocate: "tc-locate" as EventName<CustomEvent<ValidityLocateDetail>>,
-  },
-});
 type RawValidityBadgeProps = React.ComponentProps<typeof RawValidityBadge>;
 export type ValidityBadgeProps = Omit<RawValidityBadgeProps, "for" | "onTcLocate"> & {
   /** Strip: the id of the document whose paragraphs the bars line up with (the element's `for`) */

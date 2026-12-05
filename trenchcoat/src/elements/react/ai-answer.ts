@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAiAnswer, type AnswerContinue, type AnswerFeedback, type AnswerRetry, type AnswerSource as AnswerSourceData } from "../ai-answer";
+import { type AnswerContinue, type AnswerFeedback, type AnswerRetry, type AnswerSource as AnswerSourceData } from "../ai-answer";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAiAnswer as RawAIAnswer } from "./raw/ai-answer";
 
 export type { AnswerContinue, AnswerFeedback, AnswerInterruptReason, AnswerInterruption, AnswerRetry, AnswerUnavailable } from "../ai-answer";
 /** A source: the icon may be a React node */
@@ -10,20 +10,6 @@ export type AnswerSource = Omit<AnswerSourceData, "icon"> & {
   icon?: React.ReactNode;
 };
 
-const RawAIAnswer = createComponent({
-  tagName: "tc-ai-answer",
-  elementClass: TcAiAnswer,
-  react: React,
-  events: {
-    onTcFeedbackChange: "tc-feedback-change" as EventName<CustomEvent<{ feedback: AnswerFeedback | null }>>,
-    onTcFeedback: "tc-feedback" as EventName<CustomEvent<{ value: "up" | "down"; reason?: string }>>,
-    onTcFollowUp: "tc-follow-up" as EventName<CustomEvent<{ question: string }>>,
-    onTcStop: "tc-stop" as EventName<CustomEvent<null>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<{ text: string }>>,
-    onTcContinue: "tc-continue" as EventName<CustomEvent<AnswerContinue>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<AnswerRetry>>,
-  },
-});
 type RawAIAnswerProps = React.ComponentProps<typeof RawAIAnswer>;
 export type AIAnswerProps = Omit<
   RawAIAnswerProps,

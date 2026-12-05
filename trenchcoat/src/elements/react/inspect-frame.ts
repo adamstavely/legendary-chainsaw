@@ -1,9 +1,8 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcInspectFrame } from "../inspect-frame";
 import { h } from "./internal";
+import { RawInspectFrame } from "./raw/inspect-frame";
 
-const RawInspectFrame = createComponent({ tagName: "tc-inspect-frame", elementClass: TcInspectFrame, react: React });
 type RawInspectFrameProps = React.ComponentProps<typeof RawInspectFrame>;
 
 export type InspectFrameOwnProps = {

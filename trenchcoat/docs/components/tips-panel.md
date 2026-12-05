@@ -214,7 +214,7 @@ export class TipsPanelExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-done-change` | – | Yes | A tip's action was taken; detail `{ done: string[], tip }` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use) |
+| `tc-done-change` | – | Yes | A tip's action was taken; detail `{ done: string[], tip }: TipsPanelDoneChange` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use) |
 | `tc-tip-action` | – | No | A tip's action was taken; detail `{ id: string }` |
 | `tc-close` | – | No | The Close button was pressed; detail: null |
 

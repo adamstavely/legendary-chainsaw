@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgreementTracker, type AgreementCounterRequest } from "../agreement-tracker";
+import { type AgreementCounterRequest } from "../agreement-tracker";
 import { h } from "./internal";
+import { RawAgreementTracker } from "./raw/agreement-tracker";
 
 export type { AgreementCounterRequest, AgreementLayout, AgreementStance, AgreementStats, AgreementTurn } from "../agreement-tracker";
 export { agreementStats } from "../agreement-tracker";
 
-const RawAgreementTracker = createComponent({
-  tagName: "tc-agreement-tracker",
-  elementClass: TcAgreementTracker,
-  react: React,
-  events: {
-    onTcCounterRequest: "tc-counter-request" as EventName<CustomEvent<AgreementCounterRequest>>,
-  },
-});
 type RawAgreementTrackerProps = React.ComponentProps<typeof RawAgreementTracker>;
 
 export type AgreementTrackerOwnProps = {

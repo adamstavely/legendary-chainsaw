@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRoadmapTimeline, type RoadmapItem, type RoadmapScale, type RoadmapScaleChange, type RoadmapSelectedChange } from "../roadmap-timeline";
+import { type RoadmapItem, type RoadmapScale, type RoadmapScaleChange, type RoadmapSelectedChange } from "../roadmap-timeline";
 import { h, useControlled } from "./internal";
+import { RawRoadmapTimeline } from "./raw/roadmap-timeline";
 
 export type { RoadmapItem, RoadmapLane, RoadmapRange, RoadmapScale, RoadmapStatus, RoadmapStatusLabels } from "../roadmap-timeline";
 
-const RawRoadmapTimeline = createComponent({
-  tagName: "tc-roadmap-timeline",
-  elementClass: TcRoadmapTimeline,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RoadmapSelectedChange>>,
-    onTcScaleChange: "tc-scale-change" as EventName<CustomEvent<RoadmapScaleChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRoadmapTimeline>;
 type Owned = "heading" | "selected" | "scale" | "onTcSelectedChange" | "onTcScaleChange" | "children";
 export type RoadmapTimelineProps = Omit<RawProps, Owned> & {

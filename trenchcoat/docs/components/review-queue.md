@@ -195,8 +195,8 @@ export class ReviewQueueExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-grade` | – | Yes | An item was submitted ({ id, grades, verdict, note }: ReviewQueueGrade); cancelable – prevented, it stays open |
-| `tc-skip` | – | Yes | An item was skipped ({ id }); cancelable |
-| `tc-undo` | – | Yes | The last submit was undone ({ id }); cancelable |
+| `tc-skip` | – | Yes | An item was skipped ({ id: string }); cancelable |
+| `tc-undo` | – | Yes | The last submit was undone ({ id: string }); cancelable |
 | `tc-index-change` | – | Yes | Another item came up ({ index, item }: ReviewQueueIndexChange); cancelable |
 | `tc-results-change` | – | Yes | An item was graded, skipped or undone ({ results, id }: ReviewQueueResultsChange); cancelable |
 

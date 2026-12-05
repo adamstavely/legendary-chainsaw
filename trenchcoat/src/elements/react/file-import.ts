@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFileImport, type FileImportFileChange, type FileImportHeaderRowChange, type FileImportResult } from "../file-import";
+import { type FileImportFileChange, type FileImportHeaderRowChange, type FileImportResult } from "../file-import";
 import { h, useControlled } from "./internal";
+import { RawFileImport } from "./raw/file-import";
 
 export type {
   FileImportColumn,
@@ -14,17 +14,6 @@ export type {
   FileImportResult,
 } from "../file-import";
 
-const RawFileImport = createComponent({
-  tagName: "tc-file-import",
-  elementClass: TcFileImport,
-  react: React,
-  events: {
-    onTcFileChange: "tc-file-change" as EventName<CustomEvent<FileImportFileChange>>,
-    onTcHeaderRowChange: "tc-header-row-change" as EventName<CustomEvent<FileImportHeaderRowChange>>,
-    onTcParsed: "tc-parsed" as EventName<CustomEvent<FileImportResult>>,
-    onTcContinue: "tc-continue" as EventName<CustomEvent<FileImportResult>>,
-  },
-});
 type RawFileImportProps = React.ComponentProps<typeof RawFileImport>;
 
 export type FileImportOwnProps = {

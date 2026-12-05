@@ -62,7 +62,7 @@ let uid = 0;
  * Several attempts at one task, side by side like a race; the best finished one is marked and picked, and you can
  * pick another.
  * @tag tc-parallel-attempts
- * @fires tc-picked-change - The attempt in use changed; detail `{ picked, attempt, auto }`. Cancelable when picked by
+ * @fires tc-picked-change - The attempt in use changed; detail `{ picked, attempt, auto }: ParallelAttemptPick`. Cancelable when picked by
  *   hand (`auto: false`): preventDefault() keeps the current pick (controlled use). `auto: true` reports the best one
  *   taken on its own once all are through.
  */

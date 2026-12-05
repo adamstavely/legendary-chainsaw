@@ -12,6 +12,9 @@ import type { ShareEntitlementCheck, ShareGrant, ShareLevel, ShareRecipient, Sha
 import type { TeamFlag, TeamFlagValueChange } from "./team-flag-picker";
 import type { VersionEntry } from "./version-history";
 
+// The detail types of the events it passes on from the elements it renders
+export type { ShareSubmit } from "./share-panel";
+
 /*
  * <tc-file-details> – one file in one place: what it is, the team's flag on it, what's in it, its versions, and who it's
  * shared with after their entitlements are checked. The block composes tc-team-flag-picker, tc-file-summary,
@@ -46,6 +49,7 @@ function formatSize(bytes: number, locale?: string) {
  * @tag tc-file-details
  * @fires tc-flag-change - The file's flag was picked or cleared ({ flag, value }: FileDetailsFlagChange); cancelable – prevented, `flag` stays as it was
  * @fires tc-open - Open was pressed, when there's no `href` (detail: null)
+ * @fires tc-share - The share panel was sent, bubbled from tc-share-panel (detail: ShareSubmit)
  */
 export class TcFileDetails extends TcElement {
   static override ui = "fld";
