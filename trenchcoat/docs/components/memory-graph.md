@@ -9,7 +9,7 @@
 What an agent remembers and the tools it can reach, around it – each memory a card with the file, chat or email it came from, each tool with what it may do where, joined by rounded connectors; a light runs out to the tool in use and in from what it recalls or learns, and you can switch any card off, forget a memory with Undo, or add a file or connect a tool from the agent
 
 - **Element:** `<tc-memory-graph>`
-- **Size:** 13.2 KB gzip · 45.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.5 KB gzip · 46.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -219,7 +219,7 @@ export class MemoryGraphExample {
 | `selected` | – | `string \| null` | `null` | The card whose details are open (a memory's or tool's id, or MEMORY_GRAPH_MORE). Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `undoFor` | `undo-for` | `number` | `5000` | How long Undo stays after a memory is forgotten, in ms |
 | `kindLabels` | – | `Partial<Record<MemoryGraphSourceKind, string>>` | `{}` | The source kinds' words, merged over defaultMemoryGraphKindLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

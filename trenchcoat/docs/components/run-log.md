@@ -9,7 +9,7 @@
 Every agent run on one line – status as a mark and a word, agent, trigger, when, duration, steps, tokens, cost and user; status, agent and trigger chips, search and a time range, failed runs that open to their error, and in live mode new runs held behind "Show 3 new runs" instead of shifting the list
 
 - **Element:** `<tc-run-log>`
-- **Size:** 10.2 KB gzip · 32.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 34.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class RunLogExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for dates, numbers and amounts |
 | `maxHeight` | `max-height` | `number` | `420` | Height in px at which the list scrolls |
 | `labels` | – | `Partial<RunLogLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

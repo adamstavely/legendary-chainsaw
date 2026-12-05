@@ -43,7 +43,7 @@ export class OutputSchemaBuilder {
   @Input() set disabled(v: TcOutputSchemaBuilder["disabled"] | "" | "true" | "false") {
     this.#el.disabled = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcOutputSchemaBuilder["look"]) {
     this.#el.look = v;
   }

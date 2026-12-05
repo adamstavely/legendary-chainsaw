@@ -9,8 +9,8 @@
 One chart repeated in a grid, a panel per value of a field – any chart a spec can draw – on a shared scale, with one legend, linked pointing and columns that fit the width.
 
 - **Element:** `<tc-small-multiples>`
-- **Size:** 149.4 KB gzip · 466.9 KB min, on a page that has Lit · [Performance](#performance)
-- **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
+- **Size:** 157.1 KB gzip · 491.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
 | --- | --- |
@@ -197,7 +197,7 @@ export class SmallMultiplesExample {
 | `shared` | `shared` | `SmallMultiplesShared` | `"y"` | Which scales the panels share: the value axis ("y"), x too ("both"), or none |
 | `panelHeight` | `panel-height` | `number \| undefined` | `undefined` | Each panel's chart height, in px; by default the chart's own for its width |
 | `smallMultiplesLabels` | – | `Partial<SmallMultiplesLabels>` | `{}` | The grid's own words, merged over defaultSmallMultiplesLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -316,7 +316,7 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | Browser | Works fully from | Set by |
 | --- | --- | --- |
 | Chrome / Edge | **123** | light-dark() |
-| Firefox | **120** | light-dark() |
+| Firefox | **121** | :has() |
 | Safari (macOS) | **17.5** | light-dark() |
 | Safari (iOS, iPadOS) | **17.5** | light-dark() |
 
@@ -330,6 +330,7 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | internal/chart/element, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | internal/chart/element | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/chart/element | Focus rings for keyboard users. |
+| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 

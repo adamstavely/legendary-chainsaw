@@ -9,7 +9,7 @@
 The endless “Trusted by” strip – a seamless loop that eases to a stop on hover, scrubs with inertia and lifts the hovered logo to colour, with a Pause / Play button (uses `button`)
 
 - **Element:** `<tc-logo-marquee>`
-- **Size:** 12.0 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 39.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class LogoMarqueeExample {
 | `labels` | `labels` | `MarqueeLabels` | `"none"` | Show the brand name under each mark or beside it, like a wordmark |
 | `label` | `label` | `string` | `"Logos of companies using the product"` | Accessible name of the strip |
 | `buttonLabels` | – | `{ pause: string; play: string }` | `{ pause: "Pause logos", play: "Play logos" }` | The Pause button's name, and the Play button's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

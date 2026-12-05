@@ -59,7 +59,7 @@ export class CoverageRing {
   @Input() set locale(v: TcCoverageRing["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcCoverageRing["look"]) {
     this.#el.look = v;
   }

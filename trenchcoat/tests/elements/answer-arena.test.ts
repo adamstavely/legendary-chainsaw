@@ -32,7 +32,7 @@ const finishAnimations = (root: Element) =>
 
 describe("tc-answer-arena", () => {
   test("the host is the root, in both looks; prompt and two labelled panes", async () => {
-    const el = await fixture<TcAnswerArena>(html`<tc-answer-arena prompt="Explain RAG" .answers=${done}></tc-answer-arena>`);
+    const el = await fixture<TcAnswerArena>(html`<tc-answer-arena look="standard" prompt="Explain RAG" .answers=${done}></tc-answer-arena>`);
     expect(el.dataset.ui).toBe("arena");
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Prompt: Explain RAG");

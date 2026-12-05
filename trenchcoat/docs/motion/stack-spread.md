@@ -9,7 +9,7 @@
 An overlapping row – reviewers' initials, file chips, tags – that fans apart on hover or focus, each item lifting as the pointer passes, with "+N" past a maximum
 
 - **Element:** `<tc-stack-spread>`
-- **Size:** 5.4 KB gzip · 15.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.7 KB gzip · 16.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

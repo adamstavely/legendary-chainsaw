@@ -9,7 +9,7 @@
 Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
 
 - **Element:** `<tc-code-block>`
-- **Size:** 22.9 KB gzip · 84.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.3 KB gzip · 86.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class CodeBlockExample {
 | `wrap` | `wrap` | `boolean` | `false` | Wrap long lines instead of scrolling sideways |
 | `maxHeight` | `max-height` | `number` | `0` | Cap the body's height in px (0: grow with the code); a capped body scrolls and follows the end while streaming |
 | `bare` | `bare` | `boolean` | `false` | No tray or card around it – for use inside another component's card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/bar-chart";
 import type { TcBarChart } from "../../src/elements/bar-chart";
 import { BarChart } from "../../src/elements/react/bar-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -130,7 +130,7 @@ describe("tc-bar-chart", () => {
     expect(el.heading).toBe("Labs");
     expect(el.view).toBe("table");
     // Controlled: the Table button asks, the parent keeps "table"
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(BarChart, { title: "Labs", data: LABS, still: true, onMarkClick: (e) => clicks.push(e.label) })));

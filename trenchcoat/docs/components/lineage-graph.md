@@ -9,7 +9,7 @@
 Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 
 - **Element:** `<tc-lineage-graph>`
-- **Size:** 13.8 KB gzip · 50.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.1 KB gzip · 51.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class LineageGraphExample {
 | `view` | `view` | `LineageView` | `"graph"` | "graph" or "chain" (the event chain). Changed by the user unless a tc-view-change listener calls preventDefault() |
 | `weakLabel` | `weak-label` | `string` | `"Truncated context"` | What a weak link means – in the legend, and in a node's links when the link has no note of its own |
 | `emptyText` | `empty-text` | `string` | `"No lineage recorded yet"` | Shown when there are no nodes |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

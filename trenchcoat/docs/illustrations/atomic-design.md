@@ -9,7 +9,7 @@
 Atomic design one stage at a time – the five stages from abstract to concrete, then atoms, a search-form molecule, a header organism, a wireframe template and the finished page (`stage`)
 
 - **Element:** `<tc-atomic-design>`
-- **Size:** 8.4 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -13,7 +13,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/radial-bar-chart";
 import type { TcRadialBarChart } from "../../src/elements/radial-bar-chart";
 import { RadialBarChart } from "../../src/elements/react/radial-bar-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -100,7 +100,7 @@ describe("tc-radial-bar-chart", () => {
     expect(el.heading).toBe("Labs");
     expect(el.sweep).toBe(180);
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(RadialBarChart, props)));

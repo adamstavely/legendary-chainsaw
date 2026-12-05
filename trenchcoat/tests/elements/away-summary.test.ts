@@ -48,6 +48,9 @@ describe("tc-away-summary", () => {
   test("the host is the root in both looks", async () => {
     const el = await summary();
     expect(el.dataset.ui).toBe("aws");
+    expect(el.dataset.look).toBe("clean");
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(".ui-aws__root > .tc-head")).not.toBeNull();
     el.look = "clean";

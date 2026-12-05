@@ -513,6 +513,8 @@ export class TcStageBars extends TcElement {
 .ui-stgb__table th, .ui-stgb__table td { padding: var(--tc-space-1-5) var(--tc-space-2); border-bottom: 1px solid var(--tc-border-subtle); text-align: right; white-space: nowrap; }
 .ui-stgb__table th { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
 .ui-stgb__table th[scope="row"], .ui-stgb__table thead th:first-child { text-align: left; color: var(--tc-text-secondary); }
+/* The column headings in bold, like the total at the foot */
+.ui-stgb__table thead th, .ui-stgb__table thead th:first-child { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary);  border-bottom: 2px solid var(--tc-border-strong); }
 .ui-stgb__table td { color: var(--tc-text-primary); }
 .ui-stgb__empty { padding: var(--tc-space-6) var(--tc-space-4); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); text-align: center; }
 /* Narrow: the shares go first, then the tiles drop to two a row, then one */

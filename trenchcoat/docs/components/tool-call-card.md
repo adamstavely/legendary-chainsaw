@@ -9,7 +9,7 @@
 An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up
 
 - **Element:** `<tc-tool-call-card>`, `<tc-tool-call-group>`
-- **Size:** 13.5 KB gzip · 53.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 55.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,7 +205,7 @@ export class ToolCallCardExample {
 | `openOnError` | `open-on-error` | `boolean` | `true` | Opens the card when the call fails and closes it again on the next run, unless someone toggled it |
 | `onRetry` | – | `(() => void \| Promise<unknown>) \| undefined` | `undefined` | Shows a Retry button next to the error – may return a promise: Retry waits for it, a rejection is shown |
 | `maxCodeHeight` | `max-code-height` | `number` | `220` | Height in px after which arguments and result are capped with a fade and "Show all" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -243,7 +243,7 @@ export class ToolCallCardExample {
 | `duration` | `duration` | `number \| undefined` | `undefined` | Total duration in ms – otherwise the sum of the cards' durations, or the time measured while running |
 | `open` | `open` | `boolean` | `false` | Expanded. Changed by the user unless a tc-open-change listener calls preventDefault() |
 | `cards` | – | `TcToolCallCard[]` | – | The cards in this group, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

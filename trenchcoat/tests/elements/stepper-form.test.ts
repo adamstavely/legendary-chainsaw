@@ -71,7 +71,7 @@ describe("tc-stepper-form", () => {
   test("the host is the root; the steps and the first pane show", async () => {
     const el = await fixture<TcStepperForm>(html`<tc-stepper-form .steps=${steps} .values=${start}></tc-stepper-form>`);
     expect(el.dataset.ui).toBe("sf");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.style.getPropertyValue("--tc-stepper-form-n")).toBe("2");
     expect(currentStep(el)).toBe(0);
     expect(current(el).querySelector(".ui-sf__heading")!.textContent).toBe("Name");

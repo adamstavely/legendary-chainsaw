@@ -9,7 +9,7 @@
 A number that briefly highlights when it changes, tinted by direction with an arrow and a word for screen readers, and never on first render
 
 - **Element:** `<tc-number-change>`
-- **Size:** 4.7 KB gzip · 12.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.1 KB gzip · 13.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

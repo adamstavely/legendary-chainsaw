@@ -9,7 +9,7 @@
 One state's mark changing into the next with its word – pending, checking, done, failed or warning – with polite announcing on request
 
 - **Element:** `<tc-status-morph>`
-- **Size:** 4.9 KB gzip · 13.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.3 KB gzip · 14.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -55,7 +55,7 @@ const finishAnimations = () => document.getAnimations().forEach((a) => a.effect?
 
 describe("tc-clarifying-questions", () => {
   test("the host is the root, in both looks; Clean puts Send inside the card", async () => {
-    const el = await ask();
+    const el = await fixture<TcClarifyingQuestions>(html`<tc-clarifying-questions look="standard" intro="I'll draft once I know." .questions=${QUESTIONS}></tc-clarifying-questions>`);
     expect(el.dataset.ui).toBe("clq");
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(".ui-clq__form > .ui-clq__foot")).not.toBeNull();

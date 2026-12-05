@@ -178,14 +178,9 @@ export class TcEvidenceList extends TcElement {
     if (new Set(hashes.map((h) => h.algo).filter(Boolean)).size > 1) return "unchecked";
     return hashes.every((h) => h.hex === hashes[0].hex) ? "verified" : "mismatch";
   }
-  private day(ms: number) {
-    return formatDate(ms, this.locale, { day: "numeric", month: "short", year: "numeric" });
-  }
-  private shortDay(ms: number) {
-    return formatDate(ms, this.locale, { day: "numeric", month: "short" });
-  }
-  private stamp(ms: number) {
-    return formatDate(ms, this.locale, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  /** A date as "4 Mar 2024", with `more` options added – `{}` drops the year */
+  private day(ms: number, more: Intl.DateTimeFormatOptions = { year: "numeric" }) {
+    return formatDate(ms, this.locale, { day: "numeric", month: "short", ...more });
   }
   /** The tab stop: the active row, else the open one, else the first */
   private get stop() {
@@ -281,7 +276,7 @@ export class TcEvidenceList extends TcElement {
                 <span class="ui-evl__step-dot" aria-hidden="true"></span>
                 <div class="ui-evl__step-body">
                   <p class="ui-evl__step-line"><span class="ui-evl__step-action">${c.action}</span><span class="ui-evl__step-actor">${c.actor}</span></p>
-                  <p class="ui-evl__step-meta"><time datetime=${ifDefined(isoDate(c.at))}>${this.stamp(c.at)}</time>${c.location ? html`<span>${c.location}</span>` : nothing}</p>
+                  <p class="ui-evl__step-meta"><time datetime=${ifDefined(isoDate(c.at))}>${this.day(c.at, { year: "numeric", hour: "2-digit", minute: "2-digit" })}</time>${c.location ? html`<span>${c.location}</span>` : nothing}</p>
                   ${c.hash
                     ? html`<p class="ui-evl__hash">
                         <code class="ui-evl__hash-text">${c.hash}</code>
@@ -335,7 +330,7 @@ export class TcEvidenceList extends TcElement {
           <span class="ui-evl__meta" aria-hidden="true">
             <span>${TYPE_LABEL[type]}</span>
             ${e.source ? this.renderTag(e.source) : nothing}
-            ${e.date !== undefined ? html`<span>${this.shortDay(e.date)}</span>` : nothing}
+            ${e.date !== undefined ? html`<span>${this.day(e.date, {})}</span>` : nothing}
             ${e.holder ? html`<span>${e.holder}</span>` : nothing}
           </span>
         </span>
@@ -357,7 +352,7 @@ export class TcEvidenceList extends TcElement {
         title: this.heading,
         subtitle: this.description,
         id: `${id}-title`,
-        aside: html`<span class="ui-evl__count">${n} linked${this.synced !== undefined ? html` · synced ${this.shortDay(this.synced)}` : nothing}</span>`,
+        aside: html`<span class="ui-evl__count">${n} linked${this.synced !== undefined ? html` · synced ${this.day(this.synced, {})}` : nothing}</span>`,
       })}
       <div class="ui-evl__card">
         ${this.note ? html`<p class="ui-evl__note">${this.note}</p>` : nothing}
@@ -435,9 +430,9 @@ export class TcEvidenceList extends TcElement {
 .ui-evl__item[data-open] .ui-evl__meta { color: var(--tc-text-secondary); }
 /* The source tag: mono, tinted by band, with a three-bar mark so the band isn't colour alone */
 .ui-evl__tag { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-radius-badge); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; white-space: nowrap; }
-.ui-evl__tag[data-band="high"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-.ui-evl__tag[data-band="medium"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
-.ui-evl__tag[data-band="low"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
+.ui-evl__tag[data-band="high"] { background: linear-gradient(var(--tc-status-success-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-success-fg); }
+.ui-evl__tag[data-band="medium"] { background: linear-gradient(var(--tc-status-info-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-info-fg); }
+.ui-evl__tag[data-band="low"] { background: linear-gradient(var(--tc-status-warning-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-warning-fg); }
 .ui-evl__tag[data-band="unknown"] { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
 .ui-evl__tag-bars { display: inline-flex; align-items: flex-end; gap: var(--tc-space-0-5); height: 9px; }
 .ui-evl__tag-bar { width: 2px; border-radius: var(--tc-radius-2xs); background: currentColor; opacity: 0.25; }

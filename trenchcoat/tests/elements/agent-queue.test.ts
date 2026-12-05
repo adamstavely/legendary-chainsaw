@@ -56,7 +56,7 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 describe("tc-agent-queue", () => {
   test("the host is the root, with the look and the state", async () => {
     const t = Date.now();
-    const el = await fixture<TcAgentQueue>(html`<tc-agent-queue .jobs=${jobs(30_000, t)} .workers=${WORKERS} .now=${t}></tc-agent-queue>`);
+    const el = await fixture<TcAgentQueue>(html`<tc-agent-queue look="standard" .jobs=${jobs(30_000, t)} .workers=${WORKERS} .now=${t}></tc-agent-queue>`);
     expect(el.dataset.ui).toBe("agq");
     expect(el.dataset.look).toBe("standard");
     expect(el.dataset.state).toBe("live");

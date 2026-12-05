@@ -14,7 +14,7 @@ import { forceLayout } from "../../src/elements/internal/chart/force";
 import "../../src/elements/network-graph";
 import type { NetworkNode, TcNetworkGraph } from "../../src/elements/network-graph";
 import { NetworkGraph } from "../../src/elements/react/network-graph";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -221,7 +221,7 @@ describe("tc-network-graph", () => {
     expect(el.dragNodes).toBe(true);
     expect(el.maxLabels).toBe(4);
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(NetworkGraph, { title: "Co-authors", nodes, links: ls, still: true, onMarkClick: (e) => clicks.push(e.label) })));

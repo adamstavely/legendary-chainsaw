@@ -9,7 +9,7 @@
 The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, while the tray rolls the first-token time and price
 
 - **Element:** `<tc-model-picker>`
-- **Size:** 11.9 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 47.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class ModelPickerExample {
 | `open` | `open` | `boolean` | `false` | Whether the menu is open |
 | `align` | `align` | `"start" \| "end"` | `"start"` | Which edge of the trigger the menu lines up with |
 | `side` | `side` | `"bottom" \| "top"` | `"bottom"` | Whether the menu opens below or above the trigger – above suits a composer at the bottom of the screen |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

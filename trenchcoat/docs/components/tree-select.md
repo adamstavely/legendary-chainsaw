@@ -9,7 +9,7 @@
 Pick one or many from a nested hierarchy: the picked path in the field, a filterable tree with the parents of every match kept, ARIA tree keys, and parent checkboxes that check what's beneath them
 
 - **Element:** `<tc-tree-select>`
-- **Size:** 10.7 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class TreeSelectExample {
 | `disabled` | `disabled` | `boolean` | `false` | Can't be changed or focused; also disabled inside a disabled &lt;fieldset> |
 | `required` | `required` | `boolean` | `false` | Something must be picked before the form submits |
 | `invalid` | `invalid` | `boolean` | `false` | Shows the field as invalid |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

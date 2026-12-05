@@ -61,7 +61,7 @@ export class EvalScorecard {
   @Input() set baseline(v: TcEvalScorecard["baseline"]) {
     this.#el.baseline = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcEvalScorecard["look"]) {
     this.#el.look = v;
   }

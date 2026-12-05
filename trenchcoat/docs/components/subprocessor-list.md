@@ -9,7 +9,7 @@
 Every vendor that touches customer data – name, purpose, data categories as chips, location and transfer mechanism, when added, and Active, New (with when it takes effect) or Removed in words; search, data-category and location filters, Export CSV, and Subscribe to changes with the email checked in words
 
 - **Element:** `<tc-subprocessor-list>`
-- **Size:** 9.1 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 31.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class SubprocessorListExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<SubprocessorListLabels>` | `{}` | The words used, merged over defaultSubprocessorListLabels |
 | `shown` | – | `Subprocessor[]` | – | The vendors that pass the search and filters |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

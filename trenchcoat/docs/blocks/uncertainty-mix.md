@@ -9,7 +9,7 @@
 Where an answer's uncertainty comes from – the overall mix with what each kind means and a short reading of what to do, and the same mix per part in a breakdown chart (uses `@adamstavely/trenchcoat/react`: `breakdown-chart`)
 
 - **Element:** `<tc-uncertainty-mix>`
-- **Size:** 15.3 KB gzip · 57.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.7 KB gzip · 58.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,7 +179,7 @@ export class UncertaintyMixExample {
 | `heading` | `heading` | `string` | `"Uncertainty mix"` | The reading card's heading |
 | `subtitle` | `subtitle` | `string \| undefined` | `undefined` | The line under the heading, e.g. the question the answer is to |
 | `chartTitle` | `chart-title` | `string` | `"By part of the answer"` | The chart's heading |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

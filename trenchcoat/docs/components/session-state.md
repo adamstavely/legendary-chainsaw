@@ -9,7 +9,7 @@
 Where a long LLM session stands – a health pill, tiles for the primary goal, open loops, pending artifacts and context pressure with a meter that warns as it fills, and status chips, the tiles optionally opening what they count
 
 - **Element:** `<tc-session-state>`
-- **Size:** 7.3 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class SessionStateExample {
 | `dangerAt` | `danger-at` | `number` | `0.9` | A meter at or above this share turns danger |
 | `actionable` | `actionable` | `boolean` | `false` | Makes the tiles buttons that fire tc-action |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

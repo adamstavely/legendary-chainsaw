@@ -9,7 +9,7 @@
 What agents say to each other in a run, as a quiet chat – who to whom on every message, handoffs as slim rows, questions for you with an answer box, files that preview, details with tool calls, filter tabs and an @-composer
 
 - **Element:** `<tc-collaboration-stream>`
-- **Size:** 24.6 KB gzip · 87.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.0 KB gzip · 88.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,7 +202,7 @@ export class CollaborationStreamExample {
 | `onSend` | – | `((message: CollabSend) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with every message sent (as well as tc-send). May return a promise: the box waits, and keeps the text if it rejects |
 | `hideComposer` | `hide-composer` | `boolean` | `false` | Hides the composer – a read-only stream |
 | `labels` | – | `Partial<CollabLabels>` | `{}` | Words the page can rename, merged over defaultCollabLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 ISBN numbers in text, validated and marked – hover or focus one for the book's cover, title, authors, publisher, year and pages
 
 - **Element:** `<tc-isbn-details>`
-- **Size:** 13.3 KB gzip · 39.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 40.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -174,7 +174,7 @@ export class IsbnDetailsExample {
 | `notFoundText` | `not-found-text` | `string` | `"No details for this ISBN"` | What the card says when there are no details for an ISBN |
 | `errorText` | `error-text` | `string` | `"Couldn't load the details."` | What the card says when the lookup failed |
 | `isbns` | – | `IsbnMatch[]` | – | The valid ISBNs in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

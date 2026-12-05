@@ -56,6 +56,9 @@ describe("tc-region-overlay", () => {
   test("the host is the root, in both looks; Clean puts the header inside the card", async () => {
     const el = await overlay();
     expect(el.dataset.ui).toBe("rgo");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(":scope > .tc-head")).not.toBeNull();
     el.look = "clean";

@@ -883,8 +883,9 @@ export class TcConversationAnnotation extends TcElement {
 .ui-cva__fixed-title { display: inline-flex; align-items: center; gap: var(--tc-space-1); margin-right: auto; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-status-success-fg); }
 .ui-cva__fixed-count { margin-right: var(--tc-space-1); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-cva__diff { color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-relaxed); white-space: pre-wrap; overflow-wrap: anywhere; }
-.ui-cva__del { border-radius: var(--tc-radius-2xs); background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); text-decoration: line-through; }
-.ui-cva__ins { border-radius: var(--tc-radius-2xs); background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); text-decoration: underline; text-underline-offset: 2px; }
+/* Status fills sit on the card surface: Clean's are see-through and would take on a row's tint */
+.ui-cva__del { border-radius: var(--tc-radius-2xs); background: linear-gradient(var(--tc-status-danger-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-danger-fg); text-decoration: line-through; }
+.ui-cva__ins { border-radius: var(--tc-radius-2xs); background: linear-gradient(var(--tc-status-success-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-success-fg); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ----- The annotation list ----- */
 /* Transcript and list: stacked when narrow, side by side from 760 px */

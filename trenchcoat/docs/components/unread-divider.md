@@ -9,7 +9,7 @@
 The "New" line where a conversation's unread messages begin when you come back to it – wavy, zigzag, straight, dashed or dotted, with a count; it brings itself into view, floats a pill back to it while it's out of view, offers Mark as read, and says what's new once
 
 - **Element:** `<tc-unread-divider>`
-- **Size:** 9.5 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,7 +187,7 @@ export class UnreadDividerExample {
 | `noJump` | `no-jump` | `boolean` | `false` | No pill while the line is out of view |
 | `noMarkRead` | `no-mark-read` | `boolean` | `false` | No Mark as read on the pill |
 | `labels` | – | `Partial<UnreadDividerLabels>` | `{}` | Rename the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

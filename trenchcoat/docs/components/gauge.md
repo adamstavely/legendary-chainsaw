@@ -9,7 +9,7 @@
 One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 
 - **Element:** `<tc-gauge>`
-- **Size:** 9.1 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,7 +204,7 @@ export class GaugeExample {
 | `editable` | `editable` | `boolean` | `false` | Makes it a slider the user can move |
 | `step` | `step` | `number` | `1` | How far an arrow key moves it, when editable |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

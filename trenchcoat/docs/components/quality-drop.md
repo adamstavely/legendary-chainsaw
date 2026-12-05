@@ -9,7 +9,7 @@
 One drop in a judge score on live chats – what fell and since when, a small chart round it, the likely cause with how sure in words and failing chats as quotes, the topics it clusters in, and Roll back (after saying what reverts), Investigate or Dismiss as expected
 
 - **Element:** `<tc-quality-drop>`
-- **Size:** 8.9 KB gzip · 30.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,7 +199,7 @@ export class QualityDropExample {
 | `status` | `status` | `QualityDropStatus` | `"open"` | "open", "rolled-back" or "dismissed" |
 | `locale` | `locale` | `string` | `"en-US"` | Formats dates and numbers |
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone dates are read in |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

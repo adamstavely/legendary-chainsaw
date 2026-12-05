@@ -9,7 +9,7 @@
 Sales overview – KPI cards pick the metric, one chart switches between dotted line and bars, with top products and channels (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-metrics-dashboard>`
-- **Size:** 22.7 KB gzip · 88.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.1 KB gzip · 90.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -165,7 +165,7 @@ export class MetricsDashboardExample {
 | `compare` | `compare` | `boolean` | `false` | Shows the previous period beside the current one |
 | `now` | `now` | `number \| undefined` | `undefined` | Last day of the sample data, as epoch ms – today by default |
 | `onExport` | – | `((range: RangeKey, metric: MetricKey) => void \| Promise<unknown>) \| undefined` | `undefined` | Called when Export is pressed, with the current range and metric. Return a promise to show Exporting… until it settles |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -51,7 +51,7 @@ export class BreakdownChart {
   @Input() set hiddenSegments(v: TcBreakdownChart["hiddenSegments"]) {
     this.#el.hiddenSegments = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcBreakdownChart["look"]) {
     this.#el.look = v;
   }

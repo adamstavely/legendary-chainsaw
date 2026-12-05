@@ -390,6 +390,9 @@ export class TcReviewConflict extends TcElement {
 .ui-rcf__badge { display: inline-flex; align-items: center; max-width: 100%; min-height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); overflow-wrap: anywhere; }
 .ui-rcf__badge[data-tone="positive"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-rcf__badge[data-tone="negative"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
+/* Clean's status tints are see-through: on the gray well they'd lose contrast, so lay them on the card's own surface */
+:where([data-look="clean"], [data-look="clean"] *).ui-rcf__badge[data-tone="positive"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-rcf__badge[data-tone="negative"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
 .ui-rcf__badge[data-tone="neutral"] { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-rcf__badge[data-tone="sealed"] { background: var(--tc-fill-default); color: var(--tc-text-muted); }
 .ui-rcf__reason { color: var(--tc-text-secondary); overflow-wrap: anywhere; }

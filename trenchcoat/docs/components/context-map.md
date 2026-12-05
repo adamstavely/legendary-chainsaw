@@ -9,7 +9,7 @@
 What fills an agent's context window, as a living treemap – system prompt, tools, memory, every file, the chat and tool results as tiles that glide as it grows, the free space dashed, and compaction squeezing old turns into a summary
 
 - **Element:** `<tc-context-map>`
-- **Size:** 16.4 KB gzip · 68.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.8 KB gzip · 70.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class ContextMapExample {
 | `view` | `view` | `ContextMapView` | `"after"` | Which side of the compaction shows |
 | `status` | `status` | `string` | `""` | A short status in the bar – e.g. "Compacting" |
 | `heading` | `heading` | `string` | `"Context"` | The title in the bar, and the map's name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -90,6 +90,7 @@ export class TcHistogram<T = Row> extends TcChartElement<Bin, T> {
   @property({ attribute: false }) accessor histogramLabels: Partial<HistogramLabels> = {};
 
   protected override readonly kind = "Histogram";
+  protected override sums = true;
   protected override readonly icon = histogramIcon;
   protected override defaultDuration = 750;
   protected override stagger = 28;

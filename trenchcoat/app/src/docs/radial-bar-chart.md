@@ -36,7 +36,7 @@ tile isolates its ring, and pointing at a ring marks its tile. Values are plain 
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Track** `.ui-rbr__track` – the full sweep each ring could fill
 3. **Ring** `.ui-rbr__bar` – the value, filled round the track; the emphasised one in the accent
 4. **Name** `.tc-chart__value` – the item and its value where its ring starts (or the value in the middle)
@@ -81,11 +81,16 @@ With `variant="rings"`, the tiles are a second tab stop:
 ## Screen readers
 
 - The plot is a group named by the heading, with the chart described in words (each item and its value).
-- A table of every value is always there for screen readers; the Table button shows it to everyone.
+- A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the ring with its value and position ("Imaging: 64%, 2 of 5").
 - Rings: the description and each announcement give the value against the target ("Reviews 6 of 8"); the tiles are a
   list named "Rings" of buttons, each named by its label and its value against its target.
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

@@ -9,7 +9,7 @@
 Pin or box parts of an image and ask about them – numbered marks you drag, nudge and resize from the keyboard, a question per mark and one over all, and answers streamed back under each
 
 - **Element:** `<tc-point-and-ask>`
-- **Size:** 10.2 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -207,7 +207,7 @@ export class PointAndAskExample {
 | `answer` | `answer` | `string` | `""` | The answer to the overall question |
 | `busy` | `busy` | `boolean` | `false` | Holds everything while the page answers; Ask turns it on unless tc-ask is prevented |
 | `labels` | – | `Partial<PointAndAskLabels>` | `{}` | Words the page can rename (merged over defaultPointAndAskLabels) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

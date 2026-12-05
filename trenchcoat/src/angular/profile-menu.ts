@@ -35,7 +35,7 @@ export class ProfileMenu {
   @Input() set setup(v: TcProfileMenu["setup"]) {
     this.#el.setup = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcProfileMenu["look"]) {
     this.#el.look = v;
   }

@@ -9,7 +9,7 @@
 How an LLM judge picks the best of several attempts, as a tournament – matches that fill as verdicts stream in, the winner moving on along its connector and the loser stepping back, any match's two answers with the judge's reason and confidence, and the champion to use
 
 - **Element:** `<tc-judge-bracket>`
-- **Size:** 11.0 KB gzip · 35.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 37.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class JudgeBracketExample {
 | `match` | `match` | `string \| null` | `null` | The match whose comparison is open – its key, "&lt;round>-&lt;match>" (both from 1) – or null |
 | `accepted` | `accepted` | `string \| null` | `null` | The id of the attempt in use, once "Use this answer" was chosen |
 | `labels` | – | `Partial<JudgeBracketLabels>` | `{}` | Words the page can rename, merged over defaultJudgeBracketLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

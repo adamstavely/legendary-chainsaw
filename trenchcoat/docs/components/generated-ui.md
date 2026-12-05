@@ -9,7 +9,7 @@
 A model's answer drawn as real components – tables, charts, metrics, forms and callouts from a spec, checked as it arrives, with plain text for anything unknown
 
 - **Element:** `<tc-generated-ui>`
-- **Size:** 3103.6 KB gzip · 12557.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 3119.3 KB gzip · 12603.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,7 +177,7 @@ export class GeneratedUiExample {
 | `allowedOrigins` | – | `readonly string[] \| undefined` | `undefined` | Origins that images in placed components may load from ("https://cdn.example.com"); unset, any http(s) origin |
 | `headingLevel` | `heading-level` | `number` | `3` | The heading level of text headings, group and form titles (2–6); the tables' own titles stay h3 |
 | `issues` | – | `GeneratedUiIssue[]` | – | What fell back to text, and why, and the props of a component that were left out – by JSON Pointer path |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

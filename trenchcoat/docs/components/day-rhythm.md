@@ -9,7 +9,7 @@
 A typical day as a strip of blocks by kind of place or activity – Home, Work, Transit – one row per kind of day, with hour ticks, a now marker, a legend and the block under the pointer named in full
 
 - **Element:** `<tc-day-rhythm>`
-- **Size:** 7.7 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class DayRhythmExample {
 | `kinds` | – | `RhythmKind[]` | `[]` | The kinds of place or activity, in legend order |
 | `rows` | – | `RhythmRow[]` | `[]` | The strips, top to bottom |
 | `now` | `now` | `number \| undefined` | `undefined` | A marker at this time, in minutes from midnight; none when unset |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -2,7 +2,7 @@
 import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcCalendarHeatmap, type CalendarCategoriesChange } from "../../calendar-heatmap";
-import type { ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
+import type { ChartExport, ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
 
 /** <tc-calendar-heatmap> as React sees it: every property a prop, every event an on… prop */
 export const RawCalendarHeatmap = createComponent({
@@ -14,5 +14,6 @@ export const RawCalendarHeatmap = createComponent({
     onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
     onTcCategoriesChange: "tc-categories-change" as EventName<CustomEvent<CalendarCategoriesChange>>,
+    onTcExport: "tc-export" as EventName<CustomEvent<ChartExport>>,
   },
 });

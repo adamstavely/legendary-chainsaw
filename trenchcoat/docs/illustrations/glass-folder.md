@@ -9,7 +9,7 @@
 Glassy blue folder with documents behind a frosted pocket that tips open on hover
 
 - **Element:** `<tc-glass-folder>`
-- **Size:** 6.1 KB gzip · 17.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.4 KB gzip · 18.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

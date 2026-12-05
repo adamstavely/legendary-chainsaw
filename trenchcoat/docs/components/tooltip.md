@@ -9,7 +9,7 @@
 Keyboard, pointer and touch help text
 
 - **Element:** `<tc-tooltip>`
-- **Size:** 7.1 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -115,7 +115,7 @@ export class TooltipExample {
 | --- | --- | --- | --- | --- |
 | `label` | `label` | `string` | `"More information"` | Accessible name of the help trigger. |
 | `text` | `text` | `string` | `""` | Plain-text help content. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 ## Frameworks
 

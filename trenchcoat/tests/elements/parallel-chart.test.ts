@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/parallel-chart";
 import type { TcParallelChart } from "../../src/elements/parallel-chart";
 import { ParallelChart } from "../../src/elements/react/parallel-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -146,7 +146,7 @@ describe("tc-parallel-chart", () => {
     const el = host.querySelector<TcParallelChart>("tc-parallel-chart")!;
     expect(el.heading).toBe("Instruments");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(ParallelChart, { title: "Instruments", data: INSTRUMENTS, still: true, invert: ["queue"], onMarkClick: (e) => clicks.push(e.label) })));

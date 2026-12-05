@@ -47,7 +47,7 @@ export class BeforeAfter {
   @Input() set hideMode(v: TcBeforeAfter["hideMode"] | "" | "true" | "false") {
     this.#el.hideMode = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcBeforeAfter["look"]) {
     this.#el.look = v;
   }

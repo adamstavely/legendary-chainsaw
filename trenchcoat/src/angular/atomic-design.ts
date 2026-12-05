@@ -39,7 +39,7 @@ export class AtomicDesign {
   @Input() set decorative(v: TcAtomicDesign["decorative"] | "" | "true" | "false") {
     this.#el.decorative = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAtomicDesign["look"]) {
     this.#el.look = v;
   }

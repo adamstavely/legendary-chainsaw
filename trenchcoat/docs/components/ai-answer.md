@@ -9,7 +9,7 @@
 Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 - **Element:** `<tc-ai-answer>`
-- **Size:** 18.5 KB gzip · 75.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.9 KB gzip · 76.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -244,7 +244,7 @@ export class AiAnswerExample {
 | `interrupted` | – | `AnswerInterruption \| null` | `null` | The answer stopped part way – the text so far stays, with why and Continue / Retry (null: it didn't) |
 | `unavailable` | – | `AnswerUnavailable \| null` | `null` | The model can't answer right now – busy or down, when it tries again, Try now and a fallback (null: it can) |
 | `now` | `now` | `number \| undefined` | `undefined` | The time for the retry countdown, epoch ms – the element keeps its own clock when unset |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 Where a session runs, as rows of machine, folders, repository and branch, each with an optional small action or a switch.
 
 - **Element:** `<tc-environment-list>`
-- **Size:** 9.2 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,7 +169,7 @@ export class EnvironmentListExample {
 | `items` | – | `EnvironmentItem[]` | `[]` | The rows, in order |
 | `toggles` | – | `Record<string, boolean>` | `{}` | The switches' values by row id. Changed by the user unless a tc-toggles-change listener calls preventDefault() |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -87,7 +87,7 @@ export class Sparkline {
   @Input() set showValue(v: TcSparkline["showValue"] | "" | "true" | "false") {
     this.#el.showValue = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcSparkline["look"]) {
     this.#el.look = v;
   }

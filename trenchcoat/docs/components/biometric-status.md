@@ -9,7 +9,7 @@
 Where someone's biometric enrolment stands – face, fingerprints, iris, voice and more, each with its status, detail and quality meter, the count enrolled and an optional match score
 
 - **Element:** `<tc-biometric-status>`
-- **Size:** 8.2 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class BiometricStatusExample {
 | `statusLabels` | – | `Partial<Record<BiometricState, string>>` | `{}` | The statuses' names, merged over the defaults (Enrolled, On file, Partial, In progress, Missing, Expired) |
 | `enrolledStatuses` | – | `BiometricState[]` | `["enrolled", "on-file"]` | The statuses that count as enrolled in the header |
 | `qualityLabel` | `quality-label` | `string` | `"Quality"` | What a row's meter measures when the row doesn't say |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
