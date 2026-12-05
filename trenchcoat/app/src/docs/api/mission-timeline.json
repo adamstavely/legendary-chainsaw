@@ -261,7 +261,6 @@
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
      "agent-lanes",
-     "agent-recap",
      "internal/mission"
     ]
    },
@@ -297,8 +296,7 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "agent-lanes",
-     "internal/kit",
-     "agent-recap"
+     "internal/kit"
     ]
    },
    {
@@ -331,8 +329,7 @@
     },
     "progressive": false,
     "via": [
-     "agent-lanes",
-     "agent-recap"
+     "agent-lanes"
     ]
    },
    {
@@ -367,7 +364,6 @@
     "via": [
      "agent-lanes",
      "internal/base",
-     "agent-recap",
      "internal/mission",
      "tokens.css"
     ]
@@ -385,8 +381,7 @@
     },
     "progressive": false,
     "via": [
-     "agent-lanes",
-     "agent-recap"
+     "agent-lanes"
     ]
    },
    {
@@ -439,7 +434,6 @@
     "via": [
      "internal/card-head",
      "internal/kit",
-     "agent-recap",
      "internal/mission",
      "tokens.css"
     ]
@@ -451,22 +445,17 @@
    "setTimeout (agent-lanes)"
   ],
   "frames": [
-   "requestAnimationFrame, cancelled (agent-lanes)",
-   "requestAnimationFrame (internal/chart/motion › subscribeTick)",
-   "requestAnimationFrame (internal/chart/motion › loop)"
+   "requestAnimationFrame, cancelled (agent-lanes)"
   ],
   "animations": 3,
   "observers": [
    "IntersectionObserver (agent-lanes)",
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
-   "MutationObserver (internal/controllers › FocusRescueController)",
-   "IntersectionObserver (agent-recap)"
+   "MutationObserver (internal/controllers › FocusRescueController)"
   ],
   "clock": [
-   "Date.now() (agent-lanes)",
-   "Date.now() (agent-recap)",
-   "performance.now() (internal/chart/motion-controller › clock)"
+   "Date.now() (agent-lanes)"
   ],
   "listeners": [
    "document visibilitychange (agent-lanes)",
@@ -474,22 +463,20 @@
   ],
   "pauses": {
    "offscreen": [
-    "agent-lanes",
-    "agent-recap"
+    "agent-lanes"
    ],
    "hidden": [
     "agent-lanes"
    ],
    "reducedMotion": [
     "CSS (agent-lanes)",
-    "CSS (internal/kit › kitCss)",
-    "CSS (agent-recap)"
+    "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 139293,
-  "gzip": 36172
+  "min": 109377,
+  "gzip": 27686
  }
 }

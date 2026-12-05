@@ -4,7 +4,7 @@ import { TcMissionControl, type MissionFilter, type MissionFilterChange } from "
 import type { TreeAgent } from "../agent-tree";
 import { h, useControlled } from "./internal";
 
-export type { MissionAgent, MissionDecision, MissionEvent, MissionFilter, MissionFilterChange, MissionLabels } from "../mission-control";
+export type { MissionAgent, MissionDecision, MissionEvent, MissionFilter, MissionFilterChange, MissionLabels, RecapKind } from "../mission-control";
 export { defaultMissionLabels, filterAgentTree } from "../mission-control";
 
 const RawMissionControl = createComponent({

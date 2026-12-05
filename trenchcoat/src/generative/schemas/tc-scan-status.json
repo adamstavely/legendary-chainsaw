@@ -52,10 +52,10 @@
     "labels": {
       "type": "object",
       "properties": {
-        "failed": {
+        "queued": {
           "type": "string"
         },
-        "queued": {
+        "failed": {
           "type": "string"
         },
         "clean": {

@@ -30,13 +30,13 @@
     "labels": {
       "type": "object",
       "properties": {
-        "waiting": {
+        "running": {
           "type": "string"
         },
         "failed": {
           "type": "string"
         },
-        "running": {
+        "waiting": {
           "type": "string"
         },
         "tabs": {
