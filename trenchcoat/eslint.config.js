@@ -17,7 +17,7 @@ export default tseslint.config(
   {
     // The libraries predate the gate: exhaustive-deps stays a warning there until Phase 2 rewrites the effects.
     // New suppressions are policed by scripts/check-ratchet.mjs instead.
-    files: ["src/components/**", "blocks/**", "screens/**", "illustrations/**", "motion/**"],
+    files: ["src/components/**", "blocks/**", "illustrations/**", "motion/**"],
     rules: { "react-hooks/exhaustive-deps": "warn" },
   },
   {

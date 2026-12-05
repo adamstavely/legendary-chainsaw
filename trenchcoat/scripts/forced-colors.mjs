@@ -20,7 +20,7 @@ const list = await context.newPage();
 await list.goto(`http://localhost:${PORT}/#/`);
 await list.waitForSelector(".sidebar a");
 const ids = (await list.$$eval(".sidebar a", (as) => as.map((a) => a.getAttribute("href").slice(2))))
-  .filter((id) => id && !id.startsWith("library/") && !id.startsWith("blocks/") && !id.startsWith("screens/"))
+  .filter((id) => id && !id.startsWith("library/") && !id.startsWith("blocks/"))
   .filter((id) => !filter || id.includes(filter));
 await list.close();
 

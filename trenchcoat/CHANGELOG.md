@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## Unreleased – Screens removed; shared internals and a size budget; a React prop for every event
+
+### Screens removed; shared internals and a size budget
+
+- **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
+- **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
 
 ### React: a prop for every event
 

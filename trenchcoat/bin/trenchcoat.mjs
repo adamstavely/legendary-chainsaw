@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The Trenchcoat CLI: find components, see how to use them, and copy React blocks and screens into a project.
+// The Trenchcoat CLI: find components, see how to use them, and copy React blocks into a project.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { charts, limitedFetch, rowsFrom, tokensCss } from "./lib/charts.mjs";
@@ -8,10 +8,10 @@ import { DIST, findEntry, loadRegistry, searchEntries, usageFor } from "./lib/re
 
 const HELP = `trenchcoat <command>
 
-  list [words] [--type component|block|screen|illustration|motion] [--json]
+  list [words] [--type component|block|illustration|motion] [--json]
   info <name> [--json]        what it is and how to import it in each framework
   add <name...> [--dir components/ui] [--overwrite] [--dry-run]
-                              copy React blocks and screens, with the files they need
+                              copy React blocks, with the files they need
   init                        how to set up this project
   lint [paths] [--json] [--strict] [--rules]
                               check how this project uses Trenchcoat: exits 1 on errors, or on warnings with --strict
@@ -23,7 +23,7 @@ const HELP = `trenchcoat <command>
                               charts that suit some data, each with a spec to draw it
 
 Components, illustrations and motion are imported from the package, so there's nothing to copy.
-Blocks and screens are also copyable as React files you can edit.`;
+Blocks are also copyable as React files you can edit.`;
 
 const args = process.argv.slice(2);
 const VALUED = ["--type", "--dir", "--out", "--width", "--height", "--theme", "--look", "--limit"];

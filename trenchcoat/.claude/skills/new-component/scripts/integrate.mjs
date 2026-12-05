@@ -61,7 +61,7 @@ const sameTree = (a, b) => {
   return la.length === lb.length && la.every(([p, dir], i) => p === lb[i][0] && dir === lb[i][1] && (dir || same(a + p, b + p)));
 };
 let removed = 0;
-for (const root of ["src", "app", "tests", "scripts", "tokens", "blocks", "screens"].filter(existsSync)) {
+for (const root of ["src", "app", "tests", "scripts", "tokens", "blocks"].filter(existsSync)) {
   for (const [file, dir] of walk(root)) {
     if (!existsSync(file)) continue; // inside a copied folder that's already gone
     const name = file.slice(file.lastIndexOf("/") + 1);

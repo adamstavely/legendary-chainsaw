@@ -36,9 +36,6 @@
       "@blocks/*": [
         "blocks/*"
       ],
-      "@screens/*": [
-        "screens/*"
-      ],
       "@illustrations/*": [
         "illustrations/*"
       ],
@@ -53,7 +50,6 @@
       ],
       "@/components/ui/*": [
         "src/components/*",
-        "screens/*",
         "blocks/*",
         "illustrations/*",
         "motion/*"

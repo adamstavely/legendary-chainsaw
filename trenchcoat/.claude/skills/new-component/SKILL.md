@@ -1,6 +1,6 @@
 ---
 name: new-component
-description: Build new Trenchcoat components end to end, the way the library's existing ~240 were built. Covers each component as a Lit element with both looks, plus its React wrapper, gallery demo, docs page and browser tests, then the gallery, Angular, generative-UI and docs integration, checks, and the PR. Use this whenever someone asks for a new component, widget, card, chart, panel or "a component like this screenshot / this app" in trenchcoat or legendary-chainsaw, even if they don't say "component" – and when adding several at once from a review of another app.
+description: Build new Trenchcoat components end to end, the way the library's existing ~500 were built. Covers each component as a Lit element with both looks, plus its React wrapper, gallery demo, docs page and browser tests, then the gallery, Angular, generative-UI and docs integration, checks, and the PR. Use this whenever someone asks for a new component, widget, card, chart, panel or "a component like this screenshot / this app" in trenchcoat or legendary-chainsaw, even if they don't say "component" – and when adding several at once from a review of another app.
 ---
 
 # Building a Trenchcoat component
@@ -24,6 +24,15 @@ Work from `trenchcoat/` (the package root). Paths below are relative to it.
 - **Check it doesn't exist.** Search `src/components/README.md`, the gallery's list with one line per component, for
   the idea and its neighbours. A close match is often a variant or a prop on an existing element, not a new one; say
   so before building.
+- **Pass the composition gate.** Before scaffolding a new tag, say which of these it is, and only build a new element
+  for the last:
+  1. a value of an existing element's `status` or `variant` (state scenes go in `<tc-page-state>` or `<tc-doc-status>`);
+  2. a prop or mode on an existing element;
+  3. an existing element composed with others in a block;
+  4. a new element. Build it from the shared modules in `src/elements/internal/` (`ls` it; `audit/shared-internals-adr.md`
+     lists what each one covers) rather than copying another element's version of the same behaviour.
+- **Stay under the size budget.** `check:ratchet` fails a new element module over 30 KB. Past that, move shared parts
+  into `src/elements/internal/` or split the element.
 - **Pick the slug and prefix.** The slug is kebab-case and becomes `tc-<slug>`. The prefix is a short, unique
   `static ui` value, used as `ui-<prefix>__…` in CSS. Check the prefix is free:
   `grep -h 'static override ui = "' src/elements/*.ts`.

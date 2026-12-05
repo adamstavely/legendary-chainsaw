@@ -56,7 +56,7 @@ export class ConversationBranches {
     this.#el.look = v;
   }
   /**
-   * A branch was picked in a switcher, or a new branch was made; detail `{ selected, messageId, index, count }: BranchSelectedChange`. Cancelable: prevent it to control `selected`
+   * A branch was picked in a switcher, or a new branch was made ({ selected, messageId, index, count }: BranchSelectedChange). Cancelable: prevent it to control `selected`
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-selected-change") readonly tcSelectedChange = new EventEmitter<CustomEvent<BranchSelectedChange>>();
@@ -66,7 +66,7 @@ export class ConversationBranches {
    */
   @Output("tc-messages-change") readonly tcMessagesChange = new EventEmitter<CustomEvent<{ messages: BranchMessage[] }>>();
   /**
-   * Send was pressed on an edited message; detail `{ messageId, text, message, respondWith }: BranchEditDetail`. Cancelable: prevent it to drop the edit. Call `respondWith(replies | promise)` to answer the new branch
+   * Send was pressed on an edited message ({ messageId, text, message, respondWith }: BranchEditDetail). Cancelable: prevent it to drop the edit. Call `respondWith(replies | promise)` to answer the new branch
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-edit") readonly tcEdit = new EventEmitter<CustomEvent<BranchEditDetail>>();

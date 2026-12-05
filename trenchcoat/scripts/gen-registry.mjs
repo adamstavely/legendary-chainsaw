@@ -9,7 +9,6 @@ const DIST = join(ROOT, "dist");
 const LIBS = [
   ["component", "src/components"],
   ["block", "blocks"],
-  ["screen", "screens"],
   ["illustration", "illustrations"],
   ["motion", "motion"],
 ];

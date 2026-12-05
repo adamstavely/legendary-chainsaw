@@ -199,7 +199,7 @@ export class ContextMapExample {
 | --- | --- | --- | --- |
 | `tc-agent-change` | – | Yes | The user picked another agent ({ agent }: ContextAgentChange); cancelable |
 | `tc-view-change` | – | Yes | Before / After switched ({ view, reset }: ContextViewChange – reset when a new compaction asks for "after"); cancelable |
-| `tc-select` | – | No | A tile was clicked; `detail` is the `ContextBlock`, or null for the free space (detail: ContextBlock \| null) |
+| `tc-select` | – | No | A tile was clicked (detail: ContextBlock \| null – null for the free space) |
 
 #### Component tokens
 

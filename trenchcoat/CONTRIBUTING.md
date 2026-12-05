@@ -112,7 +112,7 @@ token defined once (`--tc-<comp>-x: light-dark(…)`). Dark is then the same whe
 
 - `node scripts/tokens.mjs --check` – `tokens/fallbacks.json` and the generated fallback section of `tokens.css` are
   current. After editing `tokens/tokens.css`, run `node scripts/tokens.mjs`, then `node scripts/check-tokens.mjs --fix`
-  (rewrites the literal fallbacks in blocks/screens/illustrations/motion).
+  (rewrites the literal fallbacks in blocks/illustrations/motion).
 - `node scripts/contrast.mjs` – every required token pair meets its minimum in both looks and themes;
   `--write` regenerates `audit/design-tokens/contrast.md`.
 - `node scripts/check-ratchet.mjs` – per-file counts that may only go down: literal durations, literal easings,
