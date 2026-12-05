@@ -3,7 +3,6 @@
 // Node, where the demos can't load.
 import componentsReadme from "../../src/components/README.md?raw";
 import blocksReadme from "../../blocks/README.md?raw";
-import screensReadme from "../../screens/README.md?raw";
 import illustrationsReadme from "../../illustrations/README.md?raw";
 import motionReadme from "../../motion/README.md?raw";
 
@@ -59,14 +58,6 @@ export const LIBRARY_META: LibraryMeta[] = [
     layout: "wide",
   },
   {
-    key: "screens",
-    tagline: "Complete app pages inside an app shell",
-    about: "Full screens – analytics, CRM, files, onboarding, settings – plus the App Shell frames (sidebar, workspace panel) they sit in. Use them as starting points for an entire page.",
-    label: "Screens",
-    readme: screensReadme,
-    layout: "screen",
-  },
-  {
     key: "illustrations",
     tagline: "Animated visuals for empty states and marketing",
     about: "Decorative, lightly interactive artwork – clouds, folders, orbits, integration diagrams, world maps. Use them in empty states, onboarding and landing pages.",
@@ -89,7 +80,7 @@ export const LIBRARY_INFO: LibraryInfo[] = LIBRARY_META.map(({ key, label, tagli
 /** Sidebar and page sections, in order: the component categories, then one section per other library */
 export const CATEGORIES: string[] = LIBRARY_META.flatMap((lib) => lib.categories?.map(([c]) => c) ?? [lib.label]);
 
-/** Libraries whose pieces are elements and get a design-system page; blocks and screens keep the plain focus view */
+/** Libraries whose pieces are elements and get a design-system page; blocks keep the plain focus view */
 export const DOCUMENTED = new Set(["components", "illustrations", "motion"]);
 
 export type ReadmeLine = { label: string; file: string; description: string };

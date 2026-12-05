@@ -9,12 +9,12 @@ import { findEntry, loadRegistry, readApi, readDoc, searchEntries, usageFor } fr
 
 const registry = loadRegistry();
 const PROTOCOL = "2025-06-18";
-const TYPES = ["component", "block", "screen", "illustration", "motion"];
+const TYPES = ["component", "block", "illustration", "motion"];
 
 const TOOLS = [
   {
     name: "search_components",
-    description: "Find Trenchcoat components, blocks, screens, illustrations and motion by what they do. Returns names to pass to get_component.",
+    description: "Find Trenchcoat components, blocks, illustrations and motion by what they do. Returns names to pass to get_component.",
     inputSchema: {
       type: "object",
       properties: {

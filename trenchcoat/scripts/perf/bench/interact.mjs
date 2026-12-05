@@ -24,7 +24,7 @@ for (const id of OPENERS) {
 }
 // resize with several demos mounted
 await page.evaluate(() => window.bench.unmount());
-for (const id of ["chat-composer", "segmented-control", "data-table", "review-center", "agent-graph", "context-map", "screens/crm"]) {
+for (const id of ["chat-composer", "segmented-control", "data-table", "review-center", "agent-graph", "context-map"]) {
   await page.evaluate((id) => window.bench.mountDemo(id), id);
   await page.waitForTimeout(300);
   const r = await traced(async () => { for (const w of [1000, 760, 1280, 900, 1280]) { await page.setViewportSize({ width: w, height: 900 }); await page.evaluate(() => new Promise((r) => requestAnimationFrame(r))); } });
