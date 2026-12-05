@@ -9,7 +9,7 @@
 AI edits to prose shown inline – struck and added words you accept or reject one by one, with keys, a popover and undo
 
 - **Element:** `<tc-inline-diff>`
-- **Size:** 12.9 KB gzip · 51.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 52.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,7 +178,7 @@ export class InlineDiffExample {
 | `decisions` | – | `InlineDiffDecisions` | `{}` | The verdicts so far. Changed by the user unless a tc-decisions-change listener calls preventDefault(); new text resets them (reported as {}) |
 | `label` | `label` | `string` | `""` | Small line above the card (Clean: at the top of the card), e.g. "Suggested by AI · Make it shorter" |
 | `fill` | `fill` | `boolean` | `false` | Grow to the container's height: the card fills the rest below the label, the toolbar staying in place |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

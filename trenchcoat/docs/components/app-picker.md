@@ -9,7 +9,7 @@
 The app launcher for a suite header – a grid button that opens your apps as tiles, with pinned and recent apps, search, the current app marked and arrow keys that move in two dimensions
 
 - **Element:** `<tc-app-picker>`
-- **Size:** 16.6 KB gzip · 54.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.0 KB gzip · 55.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -209,7 +209,7 @@ export class AppPickerExample {
 | `error` | `error` | `string` | `""` | Fetching the apps failed: this message shows, with Retry |
 | `emptyText` | `empty-text` | `string` | `"No apps yet"` | Shown when there are no apps |
 | `labels` | – | `Partial<AppPickerLabels>` | `{}` | Replaces any of the panel's words (Pinned, Recent, Search apps, Edit pins…) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

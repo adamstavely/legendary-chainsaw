@@ -9,7 +9,7 @@
 Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first
 
 - **Element:** `<tc-delegate-board>`
-- **Size:** 13.9 KB gzip · 49.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,7 +197,7 @@ export class DelegateBoardExample {
 | `suggestion` | – | `{ taskId: string; agentId: string } \| null \| undefined` | `undefined` | A suggested hand-off, e.g. from your router: the agent lights up and previews the new time, the task is marked |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats a cost from rate × minutes – defaults to dollars, e.g. "$0.60" |
 | `heading` | `heading` | `string` | `"Delegate"` | The heading in the bar |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

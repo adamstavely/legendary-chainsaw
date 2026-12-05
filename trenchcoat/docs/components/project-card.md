@@ -9,7 +9,7 @@
 A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
 
 - **Element:** `<tc-project-card>`
-- **Size:** 11.6 KB gzip · 44.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class ProjectCardExample {
 | `hint` | – | `string \| Element \| undefined` | `undefined` | Replaces the line on the tray while nothing is hovered: text, or an element (cloned) |
 | `trigger` | `trigger` | `"hover" \| "click"` | `"hover"` | "hover" opens under the pointer (taps and the keyboard still toggle), "click" only on click |
 | `open` | `open` | `boolean` | `false` | Whether the card is unfolded, showing the subtasks, the people filter and the tray |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

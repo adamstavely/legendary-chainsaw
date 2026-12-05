@@ -9,7 +9,7 @@
 An agent's plan against what really happens – every step's bar grows over its dashed planned ghost, overruns turn amber, the steps after it slide right, and the expected finish moves away from the planned one
 
 - **Element:** `<tc-plan-vs-actual>`
-- **Size:** 12.7 KB gzip · 45.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 47.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,7 +169,7 @@ export class PlanVsActualExample {
 | `heading` | `heading` | `string` | `"Plan vs actual"` | The heading, and the list's name |
 | `formatTime` | – | `(ms: number) => string` | `clock` | Formats a time – defaults to 0:42 / 1:05 |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats a cost – defaults to dollars |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Component tokens
 

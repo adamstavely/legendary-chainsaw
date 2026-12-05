@@ -9,7 +9,7 @@
 Set up a routine: name, frequency and start time in a time zone with the next run worked out, first run now or on schedule, email notifications and instructions, with Dismiss and Create routine
 
 - **Element:** `<tc-routine-form>`
-- **Size:** 16.8 KB gzip · 63.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 65.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class RoutineFormExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for days and times, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<RoutineLabels>` | `{}` | The form's words, merged over defaultRoutineLabels |
 | `nextRun` | – | `number \| null` | – | The next scheduled run, epoch ms |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

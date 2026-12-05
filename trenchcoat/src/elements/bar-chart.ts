@@ -73,6 +73,7 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
   @property({ attribute: "live-label" }) accessor liveLabel = "so far";
 
   protected override readonly kind = "Bar chart";
+  protected override sums = true;
   protected override readonly icon = barIcon;
   protected override defaultDuration = 750;
   protected override stagger = 60;

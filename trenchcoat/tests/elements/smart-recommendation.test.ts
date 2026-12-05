@@ -31,7 +31,7 @@ describe("tc-smart-recommendation", () => {
   test("the host is the root and the region, named by the heading", async () => {
     const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     expect(el.dataset.ui).toBe("sr");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Smart recommendation");
     el.heading = "Recommended";

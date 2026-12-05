@@ -52,7 +52,7 @@ describe("tc-agent-cursors", () => {
     await wait(100);
     await settle();
     expect(el.dataset.ui).toBe("agc");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.querySelector(".ui-agc__title")!.textContent).toBe("Brief");
     expect(el.querySelector(".ui-agc__sum")!.textContent).toContain("1 here");
     expect(el.querySelector(".ui-agc__spent")!.textContent).toBe("$0.50");

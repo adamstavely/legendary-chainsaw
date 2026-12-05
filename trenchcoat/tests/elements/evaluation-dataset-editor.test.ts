@@ -530,9 +530,10 @@ describe("tc-evaluation-dataset-editor", () => {
     test(`axe: no violations in either look (${theme})`, async () => {
       const broken: EvaluationDatasetValue = { cases: [...CASES, { id: "e", input: "", assertions: [{ id: "k", type: "schema", value: "{" }], tags: ["x"], split: "nowhere" }] };
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
-        <tc-evaluation-dataset-editor .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
+        <tc-evaluation-dataset-editor look="standard" .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
         <tc-evaluation-dataset-editor look="clean" heading="Clean" .value=${VALUE} .versions=${[V1]} compare="v1" .open=${"a"}></tc-evaluation-dataset-editor>
         <tc-evaluation-dataset-editor look="clean" heading="Empty"></tc-evaluation-dataset-editor>
+        <tc-evaluation-dataset-editor look="clean" .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
       </div>`);
       await settle();
       wrap.querySelector<HTMLButtonElement>(".ui-eds__toggle[aria-expanded]")!.click();

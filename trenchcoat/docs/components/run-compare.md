@@ -9,7 +9,7 @@
 Two runs or two prompt versions side by side – outputs, steps, cost and time, with every difference highlighted
 
 - **Element:** `<tc-run-compare>`
-- **Size:** 20.0 KB gzip · 79.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.4 KB gzip · 80.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,7 +172,7 @@ export class RunCompareExample {
 | `canPick` | `can-pick` | `boolean` | `false` | Shows "Use this" on each finished run (fires tc-pick) |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.03" |
 | `formatDuration` | – | `(ms: number) => string` | `took` | Formats every duration in ms – defaults to e.g. "4.2s" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

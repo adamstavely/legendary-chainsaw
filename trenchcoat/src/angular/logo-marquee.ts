@@ -63,7 +63,7 @@ export class LogoMarquee {
   @Input() set buttonLabels(v: TcLogoMarquee["buttonLabels"]) {
     this.#el.buttonLabels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcLogoMarquee["look"]) {
     this.#el.look = v;
   }

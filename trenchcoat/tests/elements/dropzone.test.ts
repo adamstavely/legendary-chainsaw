@@ -60,7 +60,7 @@ describe("tc-dropzone", () => {
   test("the host is the root; the hint says the types and size", async () => {
     const el = await fixture<TcDropzone>(html`<tc-dropzone demo .accept=${["image/*", "application/pdf"]}></tc-dropzone>`);
     expect(el.dataset.ui).toBe("dz");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.querySelector(".ui-dz__hint")!.textContent).toBe("Images, PDF · up to 25 MB each");
     expect(el.querySelector(".ui-dz__foot")!.textContent!.trim()).toBe("No files yet");
   });

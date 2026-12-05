@@ -9,7 +9,7 @@
 A like or save toggle whose icon fills with a spring and a small ring and particle burst when it's pressed on, with a count that rolls by one
 
 - **Element:** `<tc-like-burst>`
-- **Size:** 5.8 KB gzip · 17.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.2 KB gzip · 18.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -51,6 +51,9 @@ describe("tc-image-grid", () => {
   test("the host is the root, in both looks; Clean puts the header and the summary inside the card", async () => {
     const el = await grid();
     expect(el.dataset.ui).toBe("igrid");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(":scope > .tc-head:first-child + .ui-igrid__card")).not.toBeNull();
     expect(el.querySelector(":scope > .ui-igrid__foot")).not.toBeNull();

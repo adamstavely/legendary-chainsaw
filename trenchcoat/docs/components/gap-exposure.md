@@ -9,7 +9,7 @@
 Gaps or risks and whether anyone is working on them – severity in words and a mark, the item and its priority, coverage, owner and what's invested, with the severe uncovered ones called out, grouping by priority or severity and an uncovered-only switch
 
 - **Element:** `<tc-gap-exposure>`
-- **Size:** 9.2 KB gzip · 31.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class GapExposureExample {
 | `currency` | `currency` | `string` | `"USD"` | The currency of `budget`, as an ISO code |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and money, e.g. "de"; by default the browser's |
 | `empty` | `empty` | `string` | `"No gaps to show."` | Shown when nothing matches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -203,7 +203,7 @@ export class GapExposureExample {
 
 | Custom property | Value | Look |
 | --- | --- | --- |
-| `--tc-gexp-cols` | `minmax(0, 1fr) auto` | both |
+| `--tc-gexp-cols` | `92px minmax(0, 1fr) 84px 28px 168px 16px` | both |
 
 #### Design tokens it reads (83)
 

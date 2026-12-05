@@ -29,7 +29,7 @@ ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Box** `.ui-bxp__box` – the first to third quartile; the emphasised group's in the accent
 3. **Median** `.ui-bxp__median` – the line across the box
 4. **Whisker** `.ui-bxp__whisker` – out to the furthest values within 1.5 IQR
@@ -59,10 +59,15 @@ whiskers and outliers `--tc-plot-line-rest`. The median's ink is a component tok
 ## Screen readers
 
 - The plot is a group named by the heading, described in words (each group and its median).
-- A table of every group's median and quartiles is always there for screen readers; the Table button shows it to
+- A table of every group's median and quartiles is always there for screen readers; View table in the ⋮ menu shows it to
   everyone.
 - Moving with the arrows announces the group ("Imaging: median 8, IQR 7.5 to 9.5, 2 of 3").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

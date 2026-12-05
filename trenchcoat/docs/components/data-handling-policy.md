@@ -9,7 +9,7 @@
 Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 
 - **Element:** `<tc-data-handling-policy>`
-- **Size:** 21.1 KB gzip · 86.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 88.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,7 +203,7 @@ export class DataHandlingPolicyExample {
 | `deletionNote` | `deletion-note` | `string` | `"Deletion can't be undone. It can take a while; the request's status shows here."` | Said in the deletion dialog, under the scope |
 | `name` | `name` | `string` | `""` | Submitted with the form: the policy as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the policy out of the form; a disabled fieldset does the same |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

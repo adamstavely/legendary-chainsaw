@@ -27,7 +27,7 @@ ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Ridge** `.ui-rdl__ridge` – the group's density; the emphasised one in the accent
 3. **Outline** `.ui-rdl__line` – the ridge's edge
 4. **Median** `.ui-rdl__median` – a tick on the baseline at the group's median
@@ -56,10 +56,15 @@ setting) draws everything at once.
 ## Screen readers
 
 - The plot is a group named by the heading, described in words (how many groups, each with its median).
-- A table of every group's median and sample size is always there for screen readers; the Table button shows it to
+- A table of every group's median and sample size is always there for screen readers; View table in the ⋮ menu shows it to
   everyone.
 - Moving with the arrows announces the ridge ("Clinical cohort: median 1.6 h (60 values), 2 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

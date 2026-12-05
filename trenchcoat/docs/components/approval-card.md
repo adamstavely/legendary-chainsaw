@@ -9,7 +9,7 @@
 An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 
 - **Element:** `<tc-approval-card>`
-- **Size:** 18.9 KB gzip · 68.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.4 KB gzip · 70.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -289,7 +289,7 @@ export class ApprovalCardExample {
 | `changesLabel` | `changes-label` | `string` | `"Your changes"` | The heading of the diff of changed arguments |
 | `editedArgs` | – | `ApprovalArgs \| undefined` | – | The arguments as they'd be approved now: `args` with the person's changes |
 | `argsEdited` | – | `` | – | Some argument differs from `args` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

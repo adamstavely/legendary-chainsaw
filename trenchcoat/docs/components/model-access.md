@@ -9,7 +9,7 @@
 Which models a workspace may use – grouped by provider with capabilities, price tier and where data is kept, a switch to allow or block each and Require approval, a warning in words when a blocked model is still used by agents, the default model picked from the allowed ones, a rule that blocks new models until an admin allows them, and who changed it last
 
 - **Element:** `<tc-model-access>`
-- **Size:** 8.3 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class ModelAccessExample {
 | `changedBy` | – | `ModelAccessEditor \| undefined` | `undefined` | Who changed the policy last, shown in the footer |
 | `labels` | – | `Partial<ModelAccessLabels>` | `{}` | The words, merged over defaultModelAccessLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | For the footer's date |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

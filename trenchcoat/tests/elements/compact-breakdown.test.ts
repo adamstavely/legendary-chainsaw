@@ -23,7 +23,7 @@ const checked = (el: Element) => el.querySelector('[role="radio"][aria-checked="
 
 describe("tc-compact-breakdown", () => {
   test("the host is the root and the group, named by the heading", async () => {
-    const el = await fixture<TcCompactBreakdown>(html`<tc-compact-breakdown heading="Revenue" .items=${items}></tc-compact-breakdown>`);
+    const el = await fixture<TcCompactBreakdown>(html`<tc-compact-breakdown look="standard" heading="Revenue" .items=${items}></tc-compact-breakdown>`);
     expect(el.dataset.ui).toBe("cb");
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("group");

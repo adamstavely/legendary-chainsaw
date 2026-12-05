@@ -19,6 +19,15 @@ export async function drawn<T extends Element>(el: T) {
 }
 
 export const plot = (el: Element) => el.querySelector<HTMLElement>(".tc-chart__plot")!;
+/** Opens the chart's ⋮ menu and presses the item matching `item` (".tc-chart__toggle", '[data-format="csv"]', …) */
+export async function chartMenu(el: Element, item: string) {
+  const more = el.querySelector<HTMLButtonElement>(".tc-chart__more")!;
+  // A menu whose button is scrolled out of view stays hidden – the test window is narrower than some charts
+  more.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (more.getAttribute("aria-expanded") !== "true") more.click();
+  await settle();
+  el.querySelector<HTMLElement>(`.tc-chart__menu ${item}`)!.click();
+}
 export const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent!.trim();
 
@@ -36,8 +45,8 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
       expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe(el.heading);
       expect(document.getElementById(p.getAttribute("aria-describedby")!)!.textContent!.length).toBeGreaterThan(10);
       expect(el.querySelector(".tc-chart__svg")!.getAttribute("aria-hidden")).toBe("true");
-      // The plot and the Table button
-      expect([...el.querySelectorAll("button, [tabindex]")].map((b) => (b.tagName === "BUTTON" ? b.textContent!.trim() : b.className))).toEqual(["Table", "tc-chart__plot"]);
+      // The plot and the ⋮ menu button, named Chart options
+      expect([...el.querySelectorAll("button, [tabindex]")].map((b) => (b.tagName === "BUTTON" ? b.getAttribute("aria-label") : b.className))).toEqual(["Chart options", "tc-chart__plot"]);
     });
   }
 
@@ -70,31 +79,67 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
     expect(key(p, "Escape")).toBe(true);
   });
 
-  test("the Table button swaps the drawing for the numbers; a prevented tc-view-change keeps the chart", async () => {
+  test("the ⋮ menu: View table swaps the drawing for the numbers, and says View as chart; a prevented tc-view-change keeps the chart", async () => {
     const el = await drawn(await o.make({ still: true }));
     // A screen reader always has the table
     expect(el.querySelectorAll(".tc-sr-only table tbody tr").length).toBe(o.marks);
-    const btn = el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!;
+    const more = el.querySelector<HTMLButtonElement>(".tc-chart__more")!;
+    expect(more.getAttribute("aria-haspopup")).toBe("menu");
+    expect(more.getAttribute("aria-expanded")).toBe("false");
+    expect(more.getAttribute("aria-label")).toBe("Chart options");
+    more.scrollIntoView({ block: "nearest", inline: "nearest" });
+    more.click();
+    await settle();
+    expect(more.getAttribute("aria-expanded")).toBe("true");
+    const menu = el.querySelector<HTMLElement>(".tc-chart__menu")!;
+    expect(menu.getAttribute("role")).toBe("menu");
+    expect(more.getAttribute("aria-controls")).toBe(menu.id);
+    expect([...menu.querySelectorAll("[role='menuitem']")].map((b) => b.textContent!.trim())).toEqual(["View table", "Download as CSV", "Download as SVG"]);
+    expect(document.activeElement).toBe(menu.querySelector("[role='menuitem']"));
     const stop = (e: Event) => e.preventDefault();
     el.addEventListener("tc-view-change", stop);
-    btn.click();
+    menu.querySelector<HTMLElement>(".tc-chart__toggle")!.click();
     await settle();
     expect(el.view).toBe("chart");
+    expect(el.querySelector(".tc-chart__menu")).toBeNull();
+    expect(document.activeElement).toBe(more);
     el.removeEventListener("tc-view-change", stop);
-    btn.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
-    expect(btn.getAttribute("aria-pressed")).toBe("true");
     expect(el.querySelector(".tc-chart__svg")).toBeNull();
     expect(el.querySelectorAll(".tc-chart__scroll tbody tr").length).toBe(o.marks);
+    el.querySelector<HTMLButtonElement>(".tc-chart__more")!.click();
+    await settle();
+    expect(el.querySelector(".tc-chart__menu .tc-chart__toggle")!.textContent!.trim()).toBe("View as chart");
   });
 
-  test("empty data: a sentence, no tab stop on the plot, no Table button", async () => {
+  test("the ⋮ menu by keyboard: ↓ opens on the first item, arrows wrap, Escape closes back to the button", async () => {
+    const el = await drawn(await o.make({ still: true }));
+    const more = el.querySelector<HTMLButtonElement>(".tc-chart__more")!;
+    more.scrollIntoView({ block: "nearest", inline: "nearest" });
+    more.focus();
+    key(more, "ArrowDown");
+    await settle();
+    const items = () => [...el.querySelectorAll<HTMLElement>(".tc-chart__menu [role='menuitem']")];
+    expect(document.activeElement).toBe(items()[0]);
+    key(items()[0], "ArrowUp");
+    expect(document.activeElement).toBe(items()[2]);
+    key(items()[2], "Home");
+    expect(document.activeElement).toBe(items()[0]);
+    key(items()[0], "Escape");
+    await settle();
+    expect(el.querySelector(".tc-chart__menu")).toBeNull();
+    expect(more.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(more);
+  });
+
+  test("empty data: a sentence, no tab stop on the plot, no menu", async () => {
     const el = await o.make({ data: [] });
     await settle();
     expect(el.querySelector(".tc-chart__empty")!.textContent).toBe("No data to show.");
     expect(plot(el).hasAttribute("tabindex")).toBe(false);
-    expect(el.querySelector(".tc-chart__toggle")).toBeNull();
+    expect(el.querySelector(".tc-chart__more")).toBeNull();
   });
 
   test("bare: no card, the plot named directly", async () => {

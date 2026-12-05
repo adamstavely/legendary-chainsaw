@@ -25,7 +25,7 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 
 describe("tc-voice-mode", () => {
   test("the host is the root, in both looks; the orb shows the state", async () => {
-    const el = await fixture<TcVoiceMode>(html`<tc-voice-mode state="listening" .turns=${turns}></tc-voice-mode>`);
+    const el = await fixture<TcVoiceMode>(html`<tc-voice-mode look="standard" state="listening" .turns=${turns}></tc-voice-mode>`);
     expect(el.dataset.ui).toBe("vm");
     expect(el.dataset.look).toBe("standard");
     expect(el.dataset.state).toBe("listening");

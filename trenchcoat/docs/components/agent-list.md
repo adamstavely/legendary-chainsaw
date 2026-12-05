@@ -9,7 +9,7 @@
 Every agent in a workspace, with the failing ones lifted into Needs attention and why in words – search, status chips, sort by name, last run, failures or cost, and a row that opens the agent
 
 - **Element:** `<tc-agent-list>`
-- **Size:** 8.8 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -170,7 +170,7 @@ export class AgentListExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates, numbers and money |
 | `labels` | – | `Partial<AgentListLabels>` | `{}` | Rename any of the words |
 | `visible` | – | `{ attention: AgentListItem[]; others: AgentListItem[] }` | – | The agents the search and filter let through, in order: Needs attention first, then the rest |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 Email addresses, phone numbers, links and @handles in text, found and marked – hover, focus or right-click one for its domain, country or site (with an http warning), Copy, Write email / Call / Open, and what your directory knows about it
 
 - **Element:** `<tc-entity-details>`
-- **Size:** 15.6 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.0 KB gzip · 46.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class EntityDetailsExample {
 | `notFoundText` | `not-found-text` | `string` | `"Nothing more known."` | What the card says when the app knows nothing more |
 | `errorText` | `error-text` | `string` | `"Couldn't load the details."` | What the card says when the lookup failed |
 | `entities` | – | `EntityMatch[]` | – | The addresses, numbers, links and handles found in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

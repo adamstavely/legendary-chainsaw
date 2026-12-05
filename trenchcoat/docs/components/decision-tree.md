@@ -9,7 +9,7 @@
 An agent stuck on a decision lays out its options as a tree – the consequences of each branch, the risky ones marked, its own pick highlighted – and you choose a path or write your own
 
 - **Element:** `<tc-decision-tree>`
-- **Size:** 17.5 KB gzip · 65.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.9 KB gzip · 67.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,7 +198,7 @@ export class DecisionTreeExample {
 | `onChoose` | – | `((decision: TreeDecision, choice: TreeDecisionChoice) => string \| void \| Promise<string \| void>) \| undefined` | `undefined` | A branch was picked or an instruction written – return the agent's short answer to an instruction (or a promise of it). A promise holds the picked path until it settles; a rejection lets go of the pick and says so |
 | `allowOther` | `allow-other` | `boolean` | `true` | Shows the "Other…" branch; allow-other="false" hides it |
 | `heading` | `heading` | `string` | `"Decisions"` | The heading in the bar, before how many decisions wait |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

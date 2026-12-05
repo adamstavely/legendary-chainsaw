@@ -9,7 +9,7 @@
 The session's declared terms kept in view – intent, knowledge mode, scope, review, posture, limits, deadline and budget
 
 - **Element:** `<tc-session-context-bar>`
-- **Size:** 12.0 KB gzip · 37.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class SessionContextBarExample {
 | `meterWarn` | `meter-warn` | `number` | `0.75` | The meter's tone turns warning from this share used (default 0.75) |
 | `meterDanger` | `meter-danger` | `number` | `0.9` | … and danger from this share (default 0.9) |
 | `visibleCount` | – | `` | – | How many chips show: what fits, capped by `maxVisible` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

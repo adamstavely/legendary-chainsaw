@@ -75,7 +75,7 @@ export class ApiKeys {
   @Input() set hideAfter(v: TcApiKeys["hideAfter"] | `${number}`) {
     this.#el.hideAfter = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcApiKeys["look"]) {
     this.#el.look = v;
   }

@@ -9,7 +9,7 @@
 A task passed along a chain of agents – at each handoff how much carried over and, in words, what got lost, with the total in the header
 
 - **Element:** `<tc-agent-handoff>`
-- **Size:** 10.2 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 37.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,7 +178,7 @@ export class AgentHandoffExample {
 | `labels` | – | `Partial<AgentHandoffLabels>` | `{}` | Rename any of the words |
 | `log` | – | `AgentHandoffLogEntry[]` | `[]` | The run log: who did what and when, shown under the handoffs as a list that opens and closes, oldest first, with handoffs marked. Nothing is shown without it |
 | `logExpanded` | `log-expanded` | `boolean` | `false` | Whether the run log is open. Changed by the user unless a tc-log-expanded-change listener calls preventDefault() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 A native keyboard-operated single choice
 
 - **Element:** `<tc-radio-group>`
-- **Size:** 7.0 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 26.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -144,7 +144,7 @@ export class RadioGroupExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

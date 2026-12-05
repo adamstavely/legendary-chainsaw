@@ -9,7 +9,7 @@
 Years to choose one from, newest first – a column, or a row that scrolls – with a count on each, keyboard moves that don't choose, and typing a year to jump to it
 
 - **Element:** `<tc-year-list>`
-- **Size:** 5.9 KB gzip · 16.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.2 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -167,7 +167,7 @@ export class YearListExample {
 | `orientation` | `orientation` | `YearListOrientation` | `"vertical"` | A column ("vertical") or a row that scrolls ("horizontal") |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for counts, e.g. "de"; by default the browser's |
 | `list` | – | `number[]` | – | The years shown, in order (read-only): `years`, or `to` down to `from` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

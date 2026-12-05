@@ -92,6 +92,12 @@ export class TcSunburstChart<T = Row> extends TcChartElement<Item<T>, T> {
   @property({ type: Number }) accessor hole = 0.3;
 
   protected override readonly kind = "Sunburst chart";
+  protected override sums = true;
+  /** Each amount once: the inner ring holds everything */
+  protected override totalValue() {
+    const top = this.arcs.filter((a) => a.depth === 1);
+    return top.length ? top.reduce((s, a) => s + a.node.value, 0) : null;
+  }
   protected override readonly icon = sunburstIcon;
   protected override defaultDuration = 900;
   protected override modelKeys = ["label", "value", "group", "path", "childrenField", "sort", "hole"];

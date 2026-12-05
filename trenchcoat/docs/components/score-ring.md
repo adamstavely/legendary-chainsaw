@@ -9,7 +9,7 @@
 One overall score from weighted sub-scores – a ring with a segment per part as long as its weight and filled to its score, the score and its band in the middle, a row per part that isolates its segment, and the metrics behind the score
 
 - **Element:** `<tc-score-ring>`
-- **Size:** 11.2 KB gzip · 33.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class ScoreRingExample {
 | `subscore` | `subscore` | `string \| null` | `null` | The selected sub-score's id, isolated until cleared. Changed by the user unless a tc-subscore-change listener calls preventDefault() |
 | `still` | `still` | `boolean` | `false` | Draw without motion |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

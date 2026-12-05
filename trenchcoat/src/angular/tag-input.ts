@@ -63,7 +63,7 @@ export class TagInput {
   @Input() set invalid(v: TcTagInput["invalid"] | "" | "true" | "false") {
     this.#el.invalid = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTagInput["look"]) {
     this.#el.look = v;
   }

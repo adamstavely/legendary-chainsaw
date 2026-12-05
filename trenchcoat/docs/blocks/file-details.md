@@ -9,7 +9,7 @@
 One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)
 
 - **Element:** `<tc-file-details>`
-- **Size:** 34.0 KB gzip · 125.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.4 KB gzip · 126.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class FileDetailsExample {
 | `levels` | – | `ShareLevel[] \| undefined` | `undefined` | The levels of access, least first |
 | `checkEntitlement` | – | `ShareEntitlementCheck \| undefined` | `undefined` | Asks whether a recipient may see this file at a level. Without it nobody can be added |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for sizes and dates |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -9,7 +9,7 @@
 A model provider connection read as a path – endpoint, credential, deployment – with each hop's health from an app-run test, the last check and the models it reports
 
 - **Element:** `<tc-provider-connection>`
-- **Size:** 13.4 KB gzip · 49.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 51.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class ProviderConnectionExample {
 | `name` | `name` | `string` | `""` | Submitted with the form: the connection as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the connection out of the form; a disabled fieldset does the same |
 | `health` | – | `ProviderConnectionState` | – | The health shown now |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

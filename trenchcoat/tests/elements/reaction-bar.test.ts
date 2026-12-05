@@ -21,6 +21,9 @@ describe("tc-reaction-bar", () => {
   test("the host is the root and the group, named Reactions", async () => {
     const el = await fixture<TcReactionBar>(html`<tc-reaction-bar></tc-reaction-bar>`);
     expect(el.dataset.ui).toBe("rb");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Reactions");

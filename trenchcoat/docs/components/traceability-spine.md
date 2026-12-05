@@ -9,7 +9,7 @@
 The chain from open questions to outcomes – a column per stage from questions and gaps to work, papers and who cites them, linked cards joined by lines, and a card's whole path traced on click with the rest dimmed
 
 - **Element:** `<tc-traceability-spine>`
-- **Size:** 9.5 KB gzip · 30.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class TraceabilitySpineExample {
 | `stages` | – | `SpineStage[]` | `[ { id: "question", label: "Questions", noun: ["question", "questions"] }, { id: "gap", label: "Gaps", noun: ["gap", "gaps"] }, { id: "work", label: "Work in flight", noun: ["work item", "work items"] }, { id: "paper", label: "Papers", noun: ["paper", "papers"] }, { id: "cited", label: "Cited by", noun: ["citing work", "citing works"] }, ]` | The stages, a column each, left to right |
 | `nodes` | – | `SpineNode[]` | `[]` | The items, each in a stage, with the ids it links to |
 | `selected` | – | `string \| null` | `null` | The card whose path is traced. Changed by the user unless a tc-selected-change listener calls preventDefault() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

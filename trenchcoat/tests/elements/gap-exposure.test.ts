@@ -136,13 +136,19 @@ describe("tc-gap-exposure", () => {
     expect(el.querySelector(".ui-gexp__empty")!.textContent).toBe("No gaps to show.");
   });
 
-  test("narrow: the investment goes and rows stack without scrolling sideways", async () => {
-    const wrap = await fixture(html`<div style="width: 380px"><tc-gap-exposure .gaps=${GAPS}></tc-gap-exposure></div>`);
-    const el = wrap.querySelector("tc-gap-exposure")!;
-    await settle();
-    expect(getComputedStyle(row(el, "g1").querySelector(".ui-gexp__c-money")!).display).toBe("none");
-    expect(el.scrollWidth).toBeLessThanOrEqual(el.clientWidth + 1);
-  });
+  for (const look of ["standard", "clean"] as const) {
+    test(`${look}: narrow: the investment goes and rows stack without scrolling sideways`, async () => {
+      const wrap = await fixture(html`<div style="width: 380px"><tc-gap-exposure look=${look} .gaps=${GAPS}></tc-gap-exposure></div>`);
+      const el = wrap.querySelector("tc-gap-exposure")!;
+      await settle();
+      expect(getComputedStyle(row(el, "g1").querySelector(".ui-gexp__c-money")!).display).toBe("none");
+      expect(el.scrollWidth).toBeLessThanOrEqual(el.clientWidth + 1);
+      // The row itself fits (a card that clips could otherwise hide it running over)
+      const r = row(el, "g1");
+      expect(r.scrollWidth).toBeLessThanOrEqual(r.clientWidth + 1);
+      expect(r.getBoundingClientRect().right).toBeLessThanOrEqual(el.getBoundingClientRect().right + 1);
+    });
+  }
 
   test("React wrapper: uncontrolled grouping survives re-renders; controlled filter stays; onOpen gets the gap", async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

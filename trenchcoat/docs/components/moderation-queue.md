@@ -9,7 +9,7 @@
 Reported replies judged one at a time – who reported it or which classifier flagged it with its score in a word, the policy it may break, the conversation with the reported reply marked, and Keep, Remove reply, Restrict user or Escalate from buttons or single keys, a note required to remove or restrict, progress, the next waiting item opening, and Undo
 
 - **Element:** `<tc-moderation-queue>`
-- **Size:** 9.0 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class ModerationQueueExample {
 | `decisionLabels` | – | `Partial<ModerationDecisionLabels>` | `{}` | The buttons' words, merged over defaultModerationDecisionLabels |
 | `noShortcuts` | `no-shortcuts` | `boolean` | `false` | Turns off the single-letter keys |
 | `locale` | `locale` | `string \| undefined` | `undefined` | For dates |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

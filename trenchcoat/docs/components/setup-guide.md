@@ -9,7 +9,7 @@
 Onboarding panel with a progress bar and collapsible task groups that strike through when done
 
 - **Element:** `<tc-setup-guide>`
-- **Size:** 9.3 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 38.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class SetupGuideExample {
 | `minimized` | `minimized` | `boolean` | `false` | The body is collapsed to the header |
 | `editable` | `editable` | `boolean` | `false` | Shows an "Edit" link in the header (fires tc-edit) |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button in the header (fires tc-close) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

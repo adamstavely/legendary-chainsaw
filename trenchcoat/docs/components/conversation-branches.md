@@ -9,7 +9,7 @@
 Edit a past message and the conversation forks – a 2 / 3 switcher on the edited message, and each branch's replies below it
 
 - **Element:** `<tc-conversation-branches>`
-- **Size:** 22.7 KB gzip · 91.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.1 KB gzip · 92.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class ConversationBranchesExample {
 | `userName` | `user-name` | `string` | `"You"` | Who "you" are, for screen readers |
 | `assistantName` | `assistant-name` | `string` | `"Assistant"` | Who answers, for screen readers |
 | `caption` | `caption` | `string \| undefined` | `undefined` | The caption line (Standard: on the tray, Clean: the card's last row); unset, it sums up the branches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

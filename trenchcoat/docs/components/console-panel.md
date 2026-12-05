@@ -9,7 +9,7 @@
 A web page's browser console: level chips with counts, a text filter, repeat badges, sources, and stacks that fold open.
 
 - **Element:** `<tc-console-panel>`
-- **Size:** 8.7 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 28.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,7 +176,7 @@ export class ConsolePanelExample {
 | `maxHeight` | `max-height` | `number` | `360` | Height in px at which the list scrolls |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times |
 | `labels` | – | `Partial<ConsolePanelLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

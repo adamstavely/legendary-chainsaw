@@ -168,9 +168,12 @@
         "trend": {
           "type": "array",
           "items": {
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ]
           },
-          "description": "Recent values for the momentum line, oldest first"
+          "description": "Recent values for the momentum line, oldest first; a null or missing value leaves a gap in the line"
         },
         "change": {
           "type": "number",

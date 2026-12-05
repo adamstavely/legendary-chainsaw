@@ -9,7 +9,7 @@
 An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 
 - **Element:** `<tc-permission-request>`
-- **Size:** 14.2 KB gzip · 55.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.6 KB gzip · 57.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -231,7 +231,7 @@ export class PermissionRequestExample {
 | `emergencyRemaining` | `emergency-remaining` | `string` | `""` | Emergency access: the time left as the app reports it, e.g. "3 h 12 min" – shown in the banner, never computed here |
 | `emergencyEnded` | `emergency-ended` | `boolean` | `false` | Emergency access: the app says it has ended – the banner turns into the review-due note |
 | `reviewDue` | `review-due` | `string` | `""` | Emergency access: when the review afterwards is due, as text, e.g. "by Fri 31 Oct" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

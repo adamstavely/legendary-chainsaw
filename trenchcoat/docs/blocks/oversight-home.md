@@ -9,7 +9,7 @@
 A role's home dashboard – the headline that needs doing, the one thing first, KPI charts against last week and the service posture table with a state filter; switch roles at the top (uses `@adamstavely/trenchcoat/react`: `segmented-control`, `kpi-chart`, `data-table`, `button`)
 
 - **Element:** `<tc-oversight-home>`
-- **Size:** 34.7 KB gzip · 145.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 35.1 KB gzip · 147.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class OversightHomeExample {
 | `currentLabel` | `current-label` | `string` | `"This week"` | Name of this period's line in each chart |
 | `previousLabel` | `previous-label` | `string` | `"Last week"` | Name of the last period's line in each chart |
 | `hideFocusAction` | `hide-focus-action` | `boolean` | `false` | Hide the focus card's action – nothing opens it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

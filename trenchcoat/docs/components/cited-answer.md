@@ -9,7 +9,7 @@
 An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
 
 - **Element:** `<tc-cited-answer>`
-- **Size:** 16.8 KB gzip · 72.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -208,7 +208,7 @@ export class CitedAnswerExample {
 | `actionLabel` | `action-label` | `string` | `""` | A button on the tray that fires tc-action, e.g. "Follow up" |
 | `documents` | – | `Record<string, string>` | `{}` | Full text of the sources' documents, by document id (a source's `document`, else its id) – turns on View in document |
 | `loadDocument` | – | `CitedDocumentLoader \| undefined` | `undefined` | Loads a document's full text when `documents` doesn't have it – turns on View in document for every source |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

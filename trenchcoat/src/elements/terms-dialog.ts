@@ -5,6 +5,7 @@ import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { shieldCheck } from "./internal/icons";
 import { RequestController, type RequestState } from "./internal/controllers";
 import type { Look } from "./internal/look";
 import { ModalController } from "./internal/modal";
@@ -64,8 +65,6 @@ export type TermsRecorder = (detail: TermsAcceptDetail, signal: AbortSignal) => 
 /** What's still missing before Accept, for `describeBlocked` */
 export type TermsBlocked = { unread: boolean; missing: TermsConsent[] };
 
-/* After Lucide: scroll-text – the header's icon */
-const headIcon = svg`<path d="M15 12h-5"></path><path d="M15 8h-5"></path><path d="M19 17V5a2 2 0 0 0-2-2H4"></path><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path>`;
 const printIcon = svg`<path d="M4.5 5.75V2.5h7v3.25"></path><path d="M4.5 11.5H3.25a1.25 1.25 0 0 1-1.25-1.25v-3.25a1.25 1.25 0 0 1 1.25-1.25h9.5a1.25 1.25 0 0 1 1.25 1.25v3.25a1.25 1.25 0 0 1-1.25 1.25H11.5"></path><path d="M4.5 9.25h7v4.25h-7z"></path>`;
 const downloadIcon = svg`<path d="M8 2.5v8"></path><path d="M4.75 7.5 8 10.75l3.25-3.25"></path><path d="M2.75 13.25h10.5"></path>`;
 const closeIcon = svg`<path d="m4.25 4.25 7.5 7.5M11.75 4.25l-7.5 7.5"></path>`;
@@ -136,6 +135,10 @@ export class TcTermsDialog extends TcElement {
   @property() accessor version = "";
   /** When this version takes effect or was last updated, shown as given: "1 November 2026" */
   @property({ attribute: "effective-date" }) accessor effectiveDate = "";
+  /** The reader's name: set, the header says "I, {name}, Acknowledge & Agree that:" before the version and date */
+  @property() accessor acknowledger = "";
+  /** The words after the reader's name */
+  @property({ attribute: "acknowledge-label" }) accessor acknowledgeLabel = "Acknowledge & Agree that:";
   /** The word before the date – "Effective", or "Last updated" */
   @property({ attribute: "date-label" }) accessor dateLabel = "Effective";
   /** The version the reader agreed to before; set, the dialog asks them to agree again and says what changed */
@@ -499,7 +502,9 @@ export class TcTermsDialog extends TcElement {
     const aside = html`${this.reaccept ? html`<span class="ui-tdlg__pill">Updated</span>` : nothing}${tools.length || !this.blocking
       ? html`<span class="ui-tdlg__tools">${tools}${this.blocking ? nothing : this.tool(look, "ui-tdlg__close", this.closeLabel, closeIcon, () => this.dismiss(), this.busy)}</span>`
       : nothing}`;
-    return cardHead({ icon: headIcon, title: this.heading, subtitle: meta, id: `${this.uid}-title`, level: 2, aside });
+    const ack = this.acknowledger.trim();
+    const subtitle = ack ? html`<span class="ui-tdlg__ack">I, <strong class="ui-tdlg__who">${ack}</strong>, ${this.acknowledgeLabel}</span>` : "";
+    return cardHead({ icon: shieldCheck, iconSize: "lg", title: this.heading, subtitle, id: `${this.uid}-title`, level: 2, aside, meta });
   }
 
   private toc(look: Look) {
@@ -698,6 +703,8 @@ export class TcTermsDialog extends TcElement {
 
 /* The panel: header, the text card (it takes the room), the foot */
 .ui-tdlg__panel { display: flex; flex-direction: column; height: 100%; min-height: 0; container-type: inline-size; }
+.ui-tdlg__ack { color: var(--tc-text-primary); }
+.ui-tdlg__who { font-weight: var(--tc-font-weight-semibold); }
 .ui-tdlg__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }
 .ui-tdlg__tools { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); }
 .ui-tdlg__tool { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }

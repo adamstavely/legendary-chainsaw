@@ -9,7 +9,7 @@
 When a request falls where the AI is only partly proven or not proven – a capped confidence, who was notified, and how far the request is from the usual
 
 - **Element:** `<tc-capability-notice>`
-- **Size:** 7.7 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,7 +181,7 @@ export class CapabilityNoticeExample {
 | `distanceLabel` | `distance-label` | `string` | `"Distance from usual"` | The name of the score – the toggle's label and the scale's name |
 | `distanceNote` | `distance-note` | `string` | `"How far this request is from the ones the AI usually handles. Higher means less familiar."` | A sentence under the scale saying what the score means |
 | `open` | `open` | `boolean` | `false` | Whether the distance detail is open |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
