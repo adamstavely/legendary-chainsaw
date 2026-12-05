@@ -9,7 +9,7 @@
 Rows a model reads off an invoice, receipt or claim, to fix, total and confirm – rows that stream in, "Check" on the cells it wasn't sure of, every cell edited in place with locale numbers, a subtotal, tax and total that recompute as you type, and a warning when the total doesn't match the document's
 
 - **Element:** `<tc-line-items>`
-- **Size:** 10.9 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

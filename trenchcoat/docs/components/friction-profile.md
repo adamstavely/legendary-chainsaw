@@ -9,7 +9,7 @@
 Switch between standard, elevated and deadline modes and see how each safeguard changes – shortened, deferred or tightened
 
 - **Element:** `<tc-friction-profile>`
-- **Size:** 16.0 KB gzip · 65.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.2 KB gzip · 67.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Fields pulled from a document, each linked to its place on the page – confidence per field, accept, correct or reject, field by field from the keyboard
 
 - **Element:** `<tc-extraction-review>`
-- **Size:** 12.0 KB gzip · 41.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 42.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

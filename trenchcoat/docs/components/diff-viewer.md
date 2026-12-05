@@ -9,7 +9,7 @@
 The changes to a set of files – totals, a row per file with its status and lines added and removed, opening to a line diff
 
 - **Element:** `<tc-diff-viewer>`
-- **Size:** 27.1 KB gzip · 101.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.3 KB gzip · 103.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

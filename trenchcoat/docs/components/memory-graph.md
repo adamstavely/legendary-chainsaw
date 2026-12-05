@@ -9,7 +9,7 @@
 What an agent remembers and the tools it can reach, around it – each memory a card with the file, chat or email it came from, each tool with what it may do where, joined by rounded connectors; a light runs out to the tool in use and in from what it recalls or learns, and you can switch any card off, forget a memory with Undo, or add a file or connect a tool from the agent
 
 - **Element:** `<tc-memory-graph>`
-- **Size:** 13.1 KB gzip · 45.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 46.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A short text message drafted in two to four tones – edit in place with its length in characters and SMS messages (GSM or Unicode), then Copy, Send or Open in Messages; sending folds it into a receipt
 
 - **Element:** `<tc-message-drafts>`
-- **Size:** 8.0 KB gzip · 23.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 25.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

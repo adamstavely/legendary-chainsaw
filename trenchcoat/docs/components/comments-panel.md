@@ -9,7 +9,7 @@
 Comment feed with filters, runnable /edit commands, resolve and a composer
 
 - **Element:** `<tc-comments-panel>`
-- **Size:** 13.7 KB gzip · 52.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 53.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

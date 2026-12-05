@@ -9,7 +9,7 @@
 Recent and saved searches – tabs with counts, a filter, searches grouped by day with scope chips, result counts and times, and Run again, a save star and Remove with Undo on each
 
 - **Element:** `<tc-search-history>`
-- **Size:** 9.7 KB gzip · 30.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

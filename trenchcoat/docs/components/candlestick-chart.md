@@ -9,7 +9,7 @@
 A reading's open, high, low and close per period as candles – hollow when it rose, solid when it fell – with moving averages, a volume strip, the latest close tagged, a range to pick or zoom into, and a table view
 
 - **Element:** `<tc-candlestick-chart>`
-- **Size:** 29.3 KB gzip · 84.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.5 KB gzip · 85.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

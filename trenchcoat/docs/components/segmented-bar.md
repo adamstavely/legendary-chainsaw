@@ -9,7 +9,7 @@
 Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 
 - **Element:** `<tc-segmented-bar>`
-- **Size:** 22.9 KB gzip · 66.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.1 KB gzip · 67.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

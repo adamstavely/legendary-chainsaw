@@ -359,8 +359,6 @@
     "--tc-font-weight-regular",
     "--tc-font-weight-semibold",
     "--tc-hairline",
-    "--tc-head-glyph",
-    "--tc-head-icon-size",
     "--tc-line-height-normal",
     "--tc-line-height-relaxed",
     "--tc-line-height-tight",
@@ -394,9 +392,6 @@
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
-    "--tc-subtitle-color",
-    "--tc-subtitle-font-size",
-    "--tc-subtitle-line-height",
     "--tc-surface-control",
     "--tc-surface-on-tray",
     "--tc-surface-overlay",
@@ -950,7 +945,7 @@
   "windowed": false
  },
  "size": {
-  "min": 52998,
-  "gzip": 14727
+  "min": 53089,
+  "gzip": 14767
  }
 }

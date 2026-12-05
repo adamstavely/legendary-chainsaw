@@ -9,7 +9,7 @@
 Coordinates made useful – decimal or degrees-minutes-seconds, Copy, Open in Google Maps, Apple Maps, OpenStreetMap, Bing or your own tools, and an embedded map that loads nothing until Show map
 
 - **Element:** `<tc-geo-location>`
-- **Size:** 9.8 KB gzip · 29.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

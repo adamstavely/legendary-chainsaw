@@ -4,12 +4,12 @@
 
 # Deploy Channels
 
-**AI configuration** · New
+**Deploy & release** · New
 
 Where an agent can be reached, one row per channel – live first, status as a mark and a word, the version it serves, last week's messages, and Set up, Configure, Pause or Resume
 
 - **Element:** `<tc-deploy-channels>`
-- **Size:** 7.4 KB gzip · 22.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

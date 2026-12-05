@@ -4,12 +4,12 @@
 
 # Channel Setup
 
-**AI configuration** · New
+**Deploy & release** · New
 
 Connect one channel and set when an agent replies there – Connect, Where (a searchable pick of channels or inboxes), When it replies (every message, mentions, direct messages or business hours), Test and Go live, each checked in words before the next
 
 - **Element:** `<tc-channel-setup>`
-- **Size:** 10.5 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

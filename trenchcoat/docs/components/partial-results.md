@@ -9,7 +9,7 @@
 A bulk run that partly finished – "34 of 40 finished · 6 didn't" over a bar split into finished, failed and skipped, the unfinished grouped by reason with Retry, Retry failed, Continue with what finished and Download the list, or a one-line notice
 
 - **Element:** `<tc-partial-results>`
-- **Size:** 8.7 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

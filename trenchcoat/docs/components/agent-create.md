@@ -9,7 +9,7 @@
 Describe an agent and get a working draft – a request with example chips, Generate, then the draft streamed in to edit: name, instructions, tools as switches, model, triggers, and the model's open questions to answer before Create
 
 - **Element:** `<tc-agent-create>`
-- **Size:** 8.2 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

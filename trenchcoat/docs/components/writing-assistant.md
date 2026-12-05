@@ -9,7 +9,7 @@
 AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 
 - **Element:** `<tc-writing-assistant>`
-- **Size:** 12.9 KB gzip · 51.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.2 KB gzip · 52.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

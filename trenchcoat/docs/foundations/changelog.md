@@ -27,6 +27,7 @@
 ### Terms and Conditions: a shield, and the reader's acknowledgement
 - **[Header Nav](../blocks/header-nav.md) and [Terms Dialog](../components/terms-dialog.md):** the account card's Terms and Conditions item and the Terms dialog's header use Lucide's shield-check instead of the scroll.
 - **Terms Dialog: `acknowledger`.** Set it to the reader's name and the header reads "I, {name}, Acknowledge & Agree that:" under the title, with the version and date under the close button on the same line (they sit there without a name too). `acknowledgeLabel` changes the words. The Header Nav demo's Terms and Conditions passes the signed-in name.
+- **Internals, within the 30 KB element budget:** the card header gains `meta` (a quiet line under the aside, level with the subtitle) and `iconSize: "lg"`, which the Terms dialog now uses; Priority List's gap-aware momentum line moves to `internal/trend-line.ts`; shield-check joins a shared `internal/icons.ts`. Clean's see-through status fills in Co-occurrence, Conversation Annotation, Evaluation Dataset Editor and Evidence List now always sit on the card surface. Terms Dialog's version and date are `.tc-head__meta`, no longer `.ui-tdlg__meta`.
 
 ## Unreleased – Screens removed; shared internals and a size budget
 

@@ -9,7 +9,7 @@
 The NPS or CSAT question a person answers – eleven numbers with the bands shown quietly, or five faces with words; number keys pick, a follow-up per band, Submit and a thank-you with Change answer
 
 - **Element:** `<tc-score-survey>`
-- **Size:** 9.1 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 30.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Who is behind most of the AI spend, ranked – members, teams, API keys and agents with their share as a bar, the amount, the change on the previous period in words ("Up 42%"), the model they used most and a daily sparkline; kind chips, the long tail folded into "and 38 others – $1,204", and a row that opens
 
 - **Element:** `<tc-top-spenders>`
-- **Size:** 8.0 KB gzip · 24.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 25.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

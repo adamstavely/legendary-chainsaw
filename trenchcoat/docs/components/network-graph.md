@@ -9,7 +9,7 @@
 Any nodes and links laid out by force, so clusters and bridges show for themselves, with groups in their own inks, the most-linked named, a node's neighbourhood lit on hover or focus, and nodes that can be dragged into place.
 
 - **Element:** `<tc-network-graph>`
-- **Size:** 27.9 KB gzip · 79.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.1 KB gzip · 80.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Speed reading one word at a time in a fixed frame – the recognition point on a guide mark, longer pauses at sentence ends, 100–1000 words a minute, 1–3 words at a time, a scrubber with the time left, and the sentence around the word when paused
 
 - **Element:** `<tc-speed-reader>`
-- **Size:** 9.9 KB gzip · 31.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 32.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

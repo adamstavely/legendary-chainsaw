@@ -9,7 +9,7 @@
 Several series flowing over time, stacked round a moving centre line – the largest emphasised against shades of the quiet ink, layers ordered inside-out and named beside their ends – every series read at the nearest x
 
 - **Element:** `<tc-stream-graph>`
-- **Size:** 27.3 KB gzip · 77.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.5 KB gzip · 78.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

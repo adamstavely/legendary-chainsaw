@@ -9,7 +9,7 @@
 Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 
 - **Element:** `<tc-agent-lanes>`
-- **Size:** 13.7 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 47.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

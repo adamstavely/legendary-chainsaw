@@ -9,7 +9,7 @@
 What a bulk AI run will cost before it starts – the cost as a low–high range, cells, tokens, web lookups and time in words and figures, a table of where the money goes, the budget left with a warning when the run could go over it, Run on 50 rows first, a spend cap, and Start
 
 - **Element:** `<tc-run-estimate>`
-- **Size:** 10.4 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 36.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

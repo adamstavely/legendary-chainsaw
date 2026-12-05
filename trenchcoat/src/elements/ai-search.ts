@@ -5,6 +5,7 @@ import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
 import { HotkeyController } from "./internal/controllers";
 import { isMac } from "./internal/util";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-ai-search> – one search box with two modes. In search mode it's a single-line field with suggestions – the
@@ -45,8 +46,6 @@ export type AiSearchScopeRemove = { id: string };
 let uidCount = 0;
 
 /* search, sparkles, x, arrow-up, clock, corner-down-left: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const searchIcon = () => lucide(16, svg`<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>`);
 const sparkleIcon = (size = 16) =>
   lucide(size, svg`<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>`);

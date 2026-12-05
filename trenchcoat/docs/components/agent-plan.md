@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 15.9 KB gzip · 71.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.2 KB gzip · 72.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

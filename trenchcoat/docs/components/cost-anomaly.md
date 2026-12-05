@@ -9,7 +9,7 @@
 One spend spike and what caused it – how far over expected and when, daily spend with the normal range as a band and the spike marked (or as a table), what drove the extra cost with each one's share, the costliest runs as evidence, and Set a limit, Investigate and Mark as expected with Undo
 
 - **Element:** `<tc-cost-anomaly>`
-- **Size:** 8.5 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

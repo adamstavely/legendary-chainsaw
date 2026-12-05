@@ -4,12 +4,12 @@
 
 # Embed Configurator
 
-**AI configuration** · New
+**Deploy & release** · New
 
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 
 - **Element:** `<tc-embed-configurator>`
-- **Size:** 51.8 KB gzip · 202.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 52.1 KB gzip · 203.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

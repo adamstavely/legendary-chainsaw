@@ -9,7 +9,7 @@
 A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
 
 - **Element:** `<tc-access-review>`
-- **Size:** 8.1 KB gzip · 24.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

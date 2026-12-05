@@ -4,12 +4,12 @@
 
 # Evaluation Dataset Editor
 
-**AI configuration** · New
+**Evaluation & quality** · New
 
 Edit an eval set's cases, checks, tags and splits, compare it with an earlier version, and import or export it as JSON Lines
 
 - **Element:** `<tc-evaluation-dataset-editor>`
-- **Size:** 21.9 KB gzip · 85.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.0 KB gzip · 86.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 One agent at work as a compact card – its current step with a clock and the cost so far, a strip of steps sized by duration, the finished steps, and Pause and Stop
 
 - **Element:** `<tc-agent-monitor>`
-- **Size:** 8.6 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

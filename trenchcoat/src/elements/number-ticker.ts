@@ -2,6 +2,7 @@ import { html, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-number-ticker> – the Lit port of motion/number-ticker.tsx: animated numbers like an odometer. Every digit is a
@@ -35,7 +36,6 @@ function split(text: string): TickerPart[] {
 
 const mod10 = (n: number) => ((n % 10) + 10) % 10;
 const ease = (t: number) => 1 - Math.pow(1 - t, 4);
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 /** Position → transform; the stack holds 0–9 plus a trailing 0, so 9 → 0 rolls seamlessly */
 const place = (col: HTMLElement, pos: number) => {
   const stack = col.firstElementChild as HTMLElement | null;

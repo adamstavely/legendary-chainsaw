@@ -4,12 +4,12 @@
 
 # Judge Sampling
 
-**AI configuration** · New
+**Evaluation & quality** · New
 
 How much of an agent's traffic an LLM judge reads, and what it costs – a stepped rate per segment, rules that always include a chat, the judge model, and live estimates of chats judged a day, the monthly cost and what the sample can see, with a budget cap that warns
 
 - **Element:** `<tc-judge-sampling>`
-- **Size:** 8.6 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

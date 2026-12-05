@@ -9,7 +9,7 @@
 How items' ranks change step to step, one line each with first place on top – ranks given or worked out from values, the biggest climber in the accent, names at both ends, lines that draw in and glide
 
 - **Element:** `<tc-bump-chart>`
-- **Size:** 25.0 KB gzip · 71.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.2 KB gzip · 72.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

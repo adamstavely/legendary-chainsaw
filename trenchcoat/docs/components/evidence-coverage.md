@@ -9,7 +9,7 @@
 What an answer could and couldn't see – each source category current, stale or missing, with a request for coverage
 
 - **Element:** `<tc-evidence-coverage>`
-- **Size:** 8.6 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

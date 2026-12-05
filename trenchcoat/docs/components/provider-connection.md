@@ -4,12 +4,12 @@
 
 # Provider connection
 
-**AI configuration** · New
+**Models & providers** · New
 
 A model provider connection read as a path – endpoint, credential, deployment – with each hop's health from an app-run test, the last check and the models it reports
 
 - **Element:** `<tc-provider-connection>`
-- **Size:** 13.4 KB gzip · 49.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.6 KB gzip · 50.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

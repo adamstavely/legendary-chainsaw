@@ -9,7 +9,7 @@
 Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled
 
 - **Element:** `<tc-prompt-library>`
-- **Size:** 13.5 KB gzip · 57.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 58.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A web page's browser console: level chips with counts, a text filter, repeat badges, sources, and stacks that fold open.
 
 - **Element:** `<tc-console-panel>`
-- **Size:** 8.6 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Whether reviews are genuine – an index from reused text, time on the source, batch dismissals and repeated commitments, shown as quality, not a violation
 
 - **Element:** `<tc-engagement-quality>`
-- **Size:** 9.7 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

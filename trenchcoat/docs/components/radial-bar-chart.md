@@ -9,7 +9,7 @@
 A few ratios as rings round a centre, each filled towards its target – the largest emphasised, each named with its value where its ring starts, or activity rings with a lap past each target and a tile per ring – rings that sweep round in turn
 
 - **Element:** `<tc-radial-bar-chart>`
-- **Size:** 24.2 KB gzip · 72.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.5 KB gzip · 73.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

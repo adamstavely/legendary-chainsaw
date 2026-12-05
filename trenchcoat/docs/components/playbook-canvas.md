@@ -9,7 +9,7 @@
 An agent workflow, phase by phase – triggers, intake, context, analysis and review as steps you add and order, with review gates, versions and a dry run
 
 - **Element:** `<tc-playbook-canvas>`
-- **Size:** 28.2 KB gzip · 114.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.4 KB gzip · 115.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

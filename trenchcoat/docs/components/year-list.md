@@ -9,7 +9,7 @@
 Years to choose one from, newest first – a column, or a row that scrolls – with a count on each, keyboard moves that don't choose, and typing a year to jump to it
 
 - **Element:** `<tc-year-list>`
-- **Size:** 5.8 KB gzip · 16.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.0 KB gzip · 17.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

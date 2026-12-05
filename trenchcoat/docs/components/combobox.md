@@ -9,7 +9,7 @@
 Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
 
 - **Element:** `<tc-combobox>`
-- **Size:** 14.9 KB gzip · 52.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.1 KB gzip · 53.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

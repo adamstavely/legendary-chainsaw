@@ -9,7 +9,7 @@
 Work with a team of agents while they work – their conversation with a composer in the middle, the team's plan ticking off beside it, the shared context under it; picking an agent points at its steps and its messages (uses `collaboration-stream`, `meter-row`, `segmented-control`)
 
 - **Element:** `<tc-live-session>`
-- **Size:** 35.8 KB gzip · 138.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 36.0 KB gzip · 139.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

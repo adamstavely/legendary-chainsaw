@@ -9,7 +9,7 @@
 One multi-agent run on one screen – its status, duration, cost, tokens, calls and errors on top, who started whom as agent cards with each agent's calls as small bars, and a call opened right under its row with its error first (uses `tool-call-card`)
 
 - **Element:** `<tc-run-inspector>`
-- **Size:** 17.9 KB gzip · 69.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.2 KB gzip · 70.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

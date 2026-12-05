@@ -9,7 +9,7 @@
 A command line for a panel – output in colour above a prompt with history, Ctrl+C and Ctrl+L; the page runs the commands
 
 - **Element:** `<tc-terminal>`
-- **Size:** 9.8 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

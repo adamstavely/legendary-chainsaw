@@ -9,7 +9,7 @@
 The steps an agent works through as one quiet trail – the task and "3/5" on top, done steps with a check and their time, the current one with what it's doing and its sub-steps under a live timer, a waiting step on a dashed ring with Needs your OK, Approve and Decline, and a light running down to where it is
 
 - **Element:** `<tc-agent-trail>`
-- **Size:** 7.6 KB gzip · 23.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 24.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

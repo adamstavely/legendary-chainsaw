@@ -9,7 +9,7 @@
 Webhook endpoints: address, events, an on/off switch and delivery health in words ("3 of 48 failed in the last 24 hours"), recent deliveries with status, timing, attempt and Retry, Add and Edit in place (https only, events with All events), Send test event, Delete asked in place, and a masked signing secret
 
 - **Element:** `<tc-webhooks>`
-- **Size:** 10.5 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 37.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

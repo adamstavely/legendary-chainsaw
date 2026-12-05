@@ -9,7 +9,7 @@
 A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
 
 - **Element:** `<tc-compact-breakdown>`
-- **Size:** 10.3 KB gzip · 36.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 37.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

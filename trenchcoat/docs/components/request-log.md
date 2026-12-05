@@ -9,7 +9,7 @@
 Every request an app made to a model provider, one line each – time, provider and model, endpoint, status with errors in words ("429 Rate limited"), latency with a bar, tokens in and out, cost and cache hit; status-class and model chips, and a request that opens to its bodies and headers with secrets masked and Copy as cURL
 
 - **Element:** `<tc-request-log>`
-- **Size:** 23.8 KB gzip · 83.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.1 KB gzip · 85.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

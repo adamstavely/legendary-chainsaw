@@ -9,7 +9,7 @@
 Open decisions with two quick answers each – answered ones confirm and fold away
 
 - **Element:** `<tc-decision-inbox>`
-- **Size:** 8.2 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

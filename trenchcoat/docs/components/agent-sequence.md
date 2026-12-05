@@ -9,7 +9,7 @@
 One agent run as a sequence diagram – a lifeline for you, every agent and every tool, calls as solid arrows, replies dashed and failures in words, work bars on the lifelines, labelled frames round parallel and retried messages; new messages draw themselves across in a live run, and a click opens a message's or participant's details
 
 - **Element:** `<tc-agent-sequence>`
-- **Size:** 10.3 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 An operations overview in one dense strip – a status line, a health pill and count tiles, each with its change since the last period in words and green or red by which way is good, an optional sparkline and tone, optionally opening what it counts
 
 - **Element:** `<tc-ops-overview>`
-- **Size:** 7.1 KB gzip · 21.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 22.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

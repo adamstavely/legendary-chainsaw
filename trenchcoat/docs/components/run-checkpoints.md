@@ -9,7 +9,7 @@
 A run's restore points on a timeline – what each one captured, what going back discards, and “go back to step 4 and try again”, with earlier attempts kept as branches
 
 - **Element:** `<tc-run-checkpoints>`
-- **Size:** 14.5 KB gzip · 54.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.8 KB gzip · 55.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

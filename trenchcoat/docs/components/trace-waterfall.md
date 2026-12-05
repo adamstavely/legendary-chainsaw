@@ -9,7 +9,7 @@
 Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 
 - **Element:** `<tc-trace-waterfall>`
-- **Size:** 20.2 KB gzip · 76.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.4 KB gzip · 77.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

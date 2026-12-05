@@ -9,7 +9,7 @@
 dev servers and background jobs with status, port link, uptime, CPU and memory, and last output, with Stop, Start, Restart and View output.
 
 - **Element:** `<tc-process-list>`
-- **Size:** 11.1 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 34.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

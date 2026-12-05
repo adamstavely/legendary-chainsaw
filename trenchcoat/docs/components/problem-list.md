@@ -9,7 +9,7 @@
 diagnostics from a build, type check or linter, grouped by file, with a severity filter with counts, a text filter, severity marks that aren't colour alone, and quick fixes.
 
 - **Element:** `<tc-problem-list>`
-- **Size:** 9.6 KB gzip · 31.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 32.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

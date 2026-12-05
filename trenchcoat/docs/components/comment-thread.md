@@ -9,7 +9,7 @@
 One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 
 - **Element:** `<tc-comment-thread>`
-- **Size:** 12.0 KB gzip · 40.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 41.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

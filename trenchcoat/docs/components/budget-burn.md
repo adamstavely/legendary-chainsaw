@@ -9,7 +9,7 @@
 How fast each budget is being spent – spent against budget, the burn as a bar with a pace marker and Ahead, On or Behind pace in words, people and team, totals in the header and a sort by budget or burn
 
 - **Element:** `<tc-budget-burn>`
-- **Size:** 8.0 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Two shares in one picture – columns as wide as their share of the whole, each stacked to 100% by series – one series emphasised and named in a legend, blocks that rise and glide when the data changes, and a table view
 
 - **Element:** `<tc-marimekko-chart>`
-- **Size:** 23.5 KB gzip · 67.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.7 KB gzip · 68.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

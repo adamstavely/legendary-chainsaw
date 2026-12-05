@@ -9,7 +9,7 @@
 Which breakpoint the page is at – a corner badge that opens a scale and list of every breakpoint with its media query, and a ruler across the window; follows the window or an element – ⌥⇧O to open it
 
 - **Element:** `<tc-breakpoint-overlay>`
-- **Size:** 9.3 KB gzip · 29.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

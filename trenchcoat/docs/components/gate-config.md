@@ -9,7 +9,7 @@
 When a person decides – the conditions that pause a run, who reviews, what they see, and what they're allowed to do
 
 - **Element:** `<tc-gate-config>`
-- **Size:** 16.6 KB gzip · 66.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.8 KB gzip · 67.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

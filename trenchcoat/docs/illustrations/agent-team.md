@@ -9,7 +9,7 @@
 A prompt types itself and branches out into three agents, each with a role and overlapping tool logos – three times, then the team stays
 
 - **Element:** `<tc-agent-team>`
-- **Size:** 12.7 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

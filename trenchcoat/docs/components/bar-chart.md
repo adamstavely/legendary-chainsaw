@@ -9,7 +9,7 @@
 Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 
 - **Element:** `<tc-bar-chart>`
-- **Size:** 28.1 KB gzip · 80.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.4 KB gzip · 81.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

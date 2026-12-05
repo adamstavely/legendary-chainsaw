@@ -9,7 +9,7 @@
 The financial accounts linked to a person or a company – institution, type, an IBAN-style identifier masked until shown one at a time, a balance or flagged amount and a status each (Monitored, Flagged, Under review, Closed or your own), with your own stats above
 
 - **Element:** `<tc-account-list>`
-- **Size:** 8.5 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

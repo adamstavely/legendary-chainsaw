@@ -9,7 +9,7 @@
 A workspace's API keys: each key's name, masked value, permissions, who made it, last use and status in words (Active, Expires in 5 days, Expired, Revoked), Create key with name, permissions and expiry and the new secret shown once with Copy, Revoke asked in place, and inactive keys folded away
 
 - **Element:** `<tc-api-keys>`
-- **Size:** 11.2 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 39.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -7,6 +7,7 @@ import { HotkeyController } from "./internal/controllers";
 import { safeUrl } from "./internal/safe-url";
 import { isMac } from "./internal/util";
 import { breakpointApplies, breakpointRange, breakpointTone, currentBreakpoint, defaultBreakpoints, type ViewBreakpoint } from "./internal/breakpoints";
+import { lucideLight as lucide } from "./internal/icons";
 
 export { breakpointApplies, breakpointRange };
 
@@ -67,8 +68,6 @@ const MAX_SCAN = 4000;
 const RESCAN_MS = 150;
 
 /* scan-eye, x, book-open, code, pen-tool, external-link, layout-grid, columns, rows: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const scanEye = svg`<path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path>`;
 const xIcon = () => lucide(16, svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`);
 const linkIcons: Record<string, ReturnType<typeof svg>> = {

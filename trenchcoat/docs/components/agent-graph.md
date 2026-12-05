@@ -9,7 +9,7 @@
 Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 
 - **Element:** `<tc-agent-graph>`
-- **Size:** 22.7 KB gzip · 90.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.9 KB gzip · 91.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

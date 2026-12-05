@@ -9,7 +9,7 @@
 The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 
 - **Element:** `<tc-handoff>`
-- **Size:** 11.4 KB gzip · 43.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 44.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

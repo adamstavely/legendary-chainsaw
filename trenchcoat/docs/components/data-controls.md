@@ -4,12 +4,12 @@
 
 # Data Controls
 
-**AI configuration** · New
+**Governance & spend** · New
 
 A person's own data in an AI product – switches for improving the model with their chats, saving chat history and memory, each saying what it means and when it last changed, Export my data with its status, Delete all chats behind a confirmation that names how many go, and Delete account
 
 - **Element:** `<tc-data-controls>`
-- **Size:** 9.1 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

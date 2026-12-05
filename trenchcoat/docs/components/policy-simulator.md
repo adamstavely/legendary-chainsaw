@@ -9,7 +9,7 @@
 Try an action against the policy before it's real – allow, needs approval, deny or hard stop, the rule that decided it and why
 
 - **Element:** `<tc-policy-simulator>`
-- **Size:** 12.0 KB gzip · 43.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 44.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

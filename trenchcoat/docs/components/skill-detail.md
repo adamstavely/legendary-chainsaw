@@ -4,12 +4,12 @@
 
 # Skill Detail
 
-**AI configuration** · New
+**Agent definition** · New
 
 One skill in full – who made it and its version with Update, when a model picks it, the tools it may use with what each can do in words (read-only, writes files, runs commands, uses the network), its files to read in a code block, recent runs, and Enable, Export and Remove – asking first before turning on anything risky or removing it
 
 - **Element:** `<tc-skill-detail>`
-- **Size:** 29.4 KB gzip · 112.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.7 KB gzip · 113.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

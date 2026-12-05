@@ -9,7 +9,7 @@
 Several people signing off in order – who's next and who's overdue in words, with Approve, Decline with a note, and Delegate for the person it's waiting on
 
 - **Element:** `<tc-approval-chain>`
-- **Size:** 7.7 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

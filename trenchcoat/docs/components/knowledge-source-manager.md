@@ -4,12 +4,12 @@
 
 # Knowledge Source Manager
 
-**AI configuration** · New
+**Agent definition** · New
 
 Sources a knowledge base answers from – ingestion state and progress, docs and chunks, sync schedule, stale and duplicate warnings, and a handoff to chunk review
 
 - **Element:** `<tc-knowledge-source-manager>`
-- **Size:** 17.7 KB gzip · 62.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.9 KB gzip · 64.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

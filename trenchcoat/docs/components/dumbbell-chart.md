@@ -9,7 +9,7 @@
 Two values per item, before and after or target and actual, as a hollow and a solid dot joined by a bar, ordered by the second, the biggest move emphasised, bars that stretch in, and a table view
 
 - **Element:** `<tc-dumbbell-chart>`
-- **Size:** 23.8 KB gzip · 69.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.1 KB gzip · 70.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

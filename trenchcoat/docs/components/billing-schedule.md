@@ -9,7 +9,7 @@
 Build a billing phase – start date, duration, products with repeats and timing, discount, minimum and live totals
 
 - **Element:** `<tc-billing-schedule>`
-- **Size:** 13.8 KB gzip · 58.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 59.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 One image while it's generated – its place in the queue, then the picture taking shape in a frame of the image's own shape as a blurred preview or colour field clears, the step, percentage and time left, the image fading in when it's done or why it failed with Try again, the prompt with Show more, and Cancel, Download, Regenerate and Copy prompt
 
 - **Element:** `<tc-image-generation>`
-- **Size:** 11.1 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

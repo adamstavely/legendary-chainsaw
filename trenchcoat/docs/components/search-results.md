@@ -9,7 +9,7 @@
 results of a search across files, grouped by file with the matched text marked, with match case, whole word and regular expression toggles, collapse all, and an optional replace preview.
 
 - **Element:** `<tc-search-results>`
-- **Size:** 10.8 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 34.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

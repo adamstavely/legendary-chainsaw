@@ -9,7 +9,7 @@
 Ask for access to one piece of data – the resource with its owner and classification in words, the level, how long, a required justification and the fields needed – then where it stands: pending with who decides, approved with the time left, denied with the reason, or expired
 
 - **Element:** `<tc-access-request>`
-- **Size:** 11.5 KB gzip · 39.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 40.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

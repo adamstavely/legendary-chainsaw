@@ -4,12 +4,12 @@
 
 # Conversation annotation
 
-**AI configuration** · New
+**Evaluation & quality** · New
 
 Label and redact spans in a conversation, rate turns, correct answers as a diff, and send the reviewed example to a dataset
 
 - **Element:** `<tc-conversation-annotation>`
-- **Size:** 25.2 KB gzip · 96.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.4 KB gzip · 97.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

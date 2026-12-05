@@ -4,12 +4,12 @@
 
 # Trigger Builder
 
-**Agents** · New
+**Workflows & triggers** · New
 
 “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 
 - **Element:** `<tc-trigger-builder>`
-- **Size:** 43.1 KB gzip · 182.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 43.4 KB gzip · 183.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

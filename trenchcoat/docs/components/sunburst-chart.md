@@ -9,7 +9,7 @@
 A hierarchy as rings, top level innermost – the largest leaf and its path to the centre emphasised, outer names and shares beside the circle, inner names on card-coloured chips, rings that sweep round in turn
 
 - **Element:** `<tc-sunburst-chart>`
-- **Size:** 24.7 KB gzip · 70.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.9 KB gzip · 72.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

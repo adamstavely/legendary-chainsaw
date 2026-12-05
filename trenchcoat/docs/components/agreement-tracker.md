@@ -9,7 +9,7 @@
 How often the AI agreed with you versus pushed back this session – it turns amber on a run of agreement and points to the counter-argument
 
 - **Element:** `<tc-agreement-tracker>`
-- **Size:** 8.8 KB gzip · 29.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 30.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -6,6 +6,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { safeUrl } from "./internal/safe-url";
 import { copyText } from "./internal/util";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-schema-fields> – the fields of an API's request or response, for a reference page: each field's name, its type
@@ -220,8 +221,6 @@ function inline(text: string): (string | TemplateResult)[] {
 }
 
 /* list-tree, chevron-right, link, search: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const headIcon = svg`<path d="M21 12h-8"></path><path d="M21 6H8"></path><path d="M21 18h-8"></path><path d="M3 6v4c0 1.1.9 2 2 2h3"></path><path d="M3 10v6c0 1.1.9 2 2 2h3"></path>`;
 const chevron = () => lucide(14, svg`<path d="m9 18 6-6-6-6"></path>`);
 const linkIcon = () => lucide(14, svg`<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>`);

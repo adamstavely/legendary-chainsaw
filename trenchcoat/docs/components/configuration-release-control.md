@@ -4,12 +4,12 @@
 
 # Configuration release control
 
-**AI configuration** · New
+**Deploy & release** · New
 
 A configuration version moving through environments: the pipeline, a gate on evidence and approvals, confirmed promote and rollback
 
 - **Element:** `<tc-configuration-release-control>`
-- **Size:** 16.0 KB gzip · 66.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.2 KB gzip · 67.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

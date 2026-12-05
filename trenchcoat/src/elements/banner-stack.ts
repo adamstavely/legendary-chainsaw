@@ -1,6 +1,7 @@
 import { html, nothing, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-banner-stack> – notices that pile up instead of pushing the page down. Put the banners inside it, newest first:
@@ -27,7 +28,6 @@ export type BannerStackDismiss = { id: string };
 export type BannerStackExpandedChange = { expanded: boolean };
 
 const GHOST = "data-bst-ghost";
-const reduced = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Stacked notices – the newest on top, older ones peeking behind – that spread into a list on hover or focus.

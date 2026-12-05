@@ -4,12 +4,12 @@
 
 # Tool Configuration
 
-**AI configuration** · New
+**Agent definition** · New
 
 A tool as its API reference entry: name as the title, signature and description, a doc table of parameters edited in place, an example call and the JSON Schema, with the approval it needs
 
 - **Element:** `<tc-tool-configuration>`
-- **Size:** 34.6 KB gzip · 136.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.8 KB gzip · 137.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

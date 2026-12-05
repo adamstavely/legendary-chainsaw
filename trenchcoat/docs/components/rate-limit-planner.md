@@ -4,12 +4,12 @@
 
 # Rate Limit Planner
 
-**AI configuration** · New
+**Models & providers** · New
 
 Plan when agent runs happen under one API rate limit – the day's load as a stepped area against the limit with the overflow hatched, the peak and time over in words, a bar per run to drag or move with the arrow keys, fixed runs, and Spread out to lower the peak
 
 - **Element:** `<tc-rate-limit-planner>`
-- **Size:** 9.9 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

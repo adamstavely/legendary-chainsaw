@@ -9,7 +9,7 @@
 Where work stands in a fixed sequence of steps – gates or stages on a line, each cleared, pending, blocked or not reached in words and marks, the line filling as they clear, the current step marked, a legend, and a step's evidence record on click
 
 - **Element:** `<tc-status-tracker>`
-- **Size:** 10.1 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 34.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

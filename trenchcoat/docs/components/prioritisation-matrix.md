@@ -9,7 +9,7 @@
 Value against effort as a 2 × 2 – numbered points you drag or move with the arrow keys, gathered when they overlap, and the items listed by quadrant beside it
 
 - **Element:** `<tc-prioritisation-matrix>`
-- **Size:** 8.8 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 29.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

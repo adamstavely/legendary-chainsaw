@@ -5,6 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { copyText, formatDate, isoDate } from "./internal/util";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-evidence-list> – the exhibits linked to a matter: each with its reference ("E-101"), title, type (photo,
@@ -23,8 +24,6 @@ import { copyText, formatDate, isoDate } from "./internal/util";
 
 /* Archive box, exhibit types, statuses, chevron, copy: Lucide (ISC, lucide.dev) */
 const boxIcon = svg`<rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
 export type ExhibitType = "photo" | "document" | "audio" | "video" | "forensic" | "financial" | "other";
 export type ExhibitTone = "neutral" | "info" | "success" | "warning" | "danger";

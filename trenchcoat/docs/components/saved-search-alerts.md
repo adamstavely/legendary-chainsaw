@@ -9,7 +9,7 @@
 Saved searches that tell you about new matches – “12 new since Tue”, how often and where each one checks, pause, Run now, remove with Undo, and Add alert from the current search
 
 - **Element:** `<tc-saved-search-alerts>`
-- **Size:** 9.1 KB gzip · 29.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

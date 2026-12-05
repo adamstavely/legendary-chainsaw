@@ -4,12 +4,12 @@
 
 # Data handling policy
 
-**AI configuration** · New
+**Governance & spend** · New
 
 Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 
 - **Element:** `<tc-data-handling-policy>`
-- **Size:** 21.0 KB gzip · 86.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.3 KB gzip · 87.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

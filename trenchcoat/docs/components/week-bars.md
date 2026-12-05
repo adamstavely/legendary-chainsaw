@@ -9,7 +9,7 @@
 A week of daily totals as rounded bars against a dashed goal line – days that reach it in the accent, the week's total counting up with the average per day, a week switcher the bars glide between, today marked, and a table view
 
 - **Element:** `<tc-week-bars>`
-- **Size:** 11.8 KB gzip · 36.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

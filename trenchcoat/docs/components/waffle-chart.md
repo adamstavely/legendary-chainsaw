@@ -9,7 +9,7 @@
 Shares of a whole as a grid of 100 cells, one category emphasised with its share written large beside it, the rest in the chart inks with a legend, cells that pop in one by one and a share that counts up, and a table view
 
 - **Element:** `<tc-waffle-chart>`
-- **Size:** 23.4 KB gzip · 68.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.6 KB gzip · 69.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

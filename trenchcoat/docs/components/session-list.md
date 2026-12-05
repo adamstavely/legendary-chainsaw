@@ -9,7 +9,7 @@
 sessions in a sidebar, pinned first and grouped by project or status, with status, unread dot, branch, time, Pin and Archive.
 
 - **Element:** `<tc-session-list>`
-- **Size:** 9.4 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 30.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

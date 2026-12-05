@@ -6,6 +6,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
 import { diffWords } from "./inline-diff";
+import { plural } from "./internal/util";
 
 /*
  * <tc-feedback-rubric> – rate an answer the useful way: a score per rubric criterion, what kind of failure it was,
@@ -93,7 +94,6 @@ export const FEEDBACK_FAILURES: FeedbackFailureType[] = [
 ];
 
 const EMPTY: FeedbackRating = { scores: {}, failures: [], correction: null };
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /* ---------- Icons (Lucide, ISC – lucide.dev) ---------- */
 const glyph = (d: TemplateResult, cls = "ui-fbr__glyph") => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;

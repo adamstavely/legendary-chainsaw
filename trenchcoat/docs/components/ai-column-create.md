@@ -4,12 +4,12 @@
 
 # AI Column Create
 
-**AI configuration** · New
+**Data & charts** · New
 
 One prompt filled in for every row of a table – the column's name and what it holds (text, number, yes or no, choices, link or JSON), the prompt with the table's columns as {{variables}} inserted from chips and unknown ones called out, the model and web search, Try on 3 rows with the answers shown, and Create column beside the run's estimate
 
 - **Element:** `<tc-ai-column-create>`
-- **Size:** 9.2 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 31.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

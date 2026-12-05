@@ -9,7 +9,7 @@
 Grok tile inside two rings with comets and data nodes orbiting around it – a few rounds, then they rest
 
 - **Element:** `<tc-enrichment-orbit>`
-- **Size:** 6.8 KB gzip · 17.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.0 KB gzip · 18.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

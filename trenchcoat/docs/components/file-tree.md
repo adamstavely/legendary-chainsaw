@@ -9,7 +9,7 @@
 A project's files – folders that fold, a filter, an icon per kind of file and a Git status, with search inside files left to the page
 
 - **Element:** `<tc-file-tree>`
-- **Size:** 9.4 KB gzip · 27.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

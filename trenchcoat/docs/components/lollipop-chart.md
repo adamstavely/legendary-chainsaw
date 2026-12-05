@@ -9,7 +9,7 @@
 One value per item as a thin stem and dot, ordered from the largest, lying down or upright, the largest emphasised, values past the dots, missing ones written "–", stems that grow in and glide when the data changes, and a table view
 
 - **Element:** `<tc-lollipop-chart>`
-- **Size:** 24.1 KB gzip · 69.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.4 KB gzip · 70.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

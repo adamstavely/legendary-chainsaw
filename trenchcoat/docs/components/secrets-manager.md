@@ -4,12 +4,12 @@
 
 # Secrets Manager
 
-**AI configuration** · New
+**Agent definition** · New
 
 The secrets agents run on, write-only – missing ones first with the agents that need them, expired and expiring next, Set value or Replace in a password field that's handed to the page and forgotten, Delete that names what will stop working, and new secrets by UPPER_SNAKE name
 
 - **Element:** `<tc-secrets-manager>`
-- **Size:** 12.2 KB gzip · 45.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

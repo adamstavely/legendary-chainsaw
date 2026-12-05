@@ -9,7 +9,7 @@
 Agent tasks placed into a week's sessions under usage limits – pinned first, big tasks split into linked parts, small ones filling gaps, and an Unscheduled list
 
 - **Element:** `<tc-scheduled-runs>`
-- **Size:** 16.6 KB gzip · 65.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.9 KB gzip · 66.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

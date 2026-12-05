@@ -4,12 +4,12 @@
 
 # Model Access
 
-**AI configuration** · New
+**Models & providers** · New
 
 Which models a workspace may use – grouped by provider with capabilities, price tier and where data is kept, a switch to allow or block each and Require approval, a warning in words when a blocked model is still used by agents, the default model picked from the allowed ones, a rule that blocks new models until an admin allows them, and who changed it last
 
 - **Element:** `<tc-model-access>`
-- **Size:** 8.3 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

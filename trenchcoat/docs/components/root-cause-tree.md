@@ -9,7 +9,7 @@
 How an agent finds out why something failed, as a fault tree – hypotheses with their evidence ruled out one by one, OR and AND branches, and the way from the confirmed cause up to the failure lit
 
 - **Element:** `<tc-root-cause-tree>`
-- **Size:** 9.6 KB gzip · 30.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

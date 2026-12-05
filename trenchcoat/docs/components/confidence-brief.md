@@ -9,7 +9,7 @@
 An answer explained for someone who wasn't there – what we conclude, the kind of uncertainty, what would change it, assumptions, signs to watch and the track record
 
 - **Element:** `<tc-confidence-brief>`
-- **Size:** 9.1 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 30.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

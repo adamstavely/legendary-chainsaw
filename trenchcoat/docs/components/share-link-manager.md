@@ -9,7 +9,7 @@
 The links that already share something – status in words, expiry, opens and who made them, with Copy, Change expiry and Revoke, which says how many opens it's had
 
 - **Element:** `<tc-share-link-manager>`
-- **Size:** 7.6 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 23.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

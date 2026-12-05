@@ -9,7 +9,7 @@
 How a starting figure becomes an ending one – steps up and down bridged by dashed connectors, totals on the baseline, rises and falls in the status inks with a legend, signed changes beside each bar and a table view
 
 - **Element:** `<tc-waterfall-chart>`
-- **Size:** 24.6 KB gzip · 70.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.8 KB gzip · 71.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

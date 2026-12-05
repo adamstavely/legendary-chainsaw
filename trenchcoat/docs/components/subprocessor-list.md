@@ -9,7 +9,7 @@
 Every vendor that touches customer data – name, purpose, data categories as chips, location and transfer mechanism, when added, and Active, New (with when it takes effect) or Removed in words; search, data-category and location filters, Export CSV, and Subscribe to changes with the email checked in words
 
 - **Element:** `<tc-subprocessor-list>`
-- **Size:** 9.0 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

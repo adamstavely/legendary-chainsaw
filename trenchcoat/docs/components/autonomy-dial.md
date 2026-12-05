@@ -9,7 +9,7 @@
 How much an agent may do on its own – a three-stop dial, and its real actions gliding between “Runs on its own” and “Asks you first”, with a lock for what always asks
 
 - **Element:** `<tc-autonomy-dial>`
-- **Size:** 9.3 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 32.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

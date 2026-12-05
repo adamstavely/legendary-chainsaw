@@ -9,7 +9,7 @@
 Where to begin, and what to ask next – suggestions for an empty chat and follow-ups after an answer, from the conversation's context
 
 - **Element:** `<tc-prompt-starters>`
-- **Size:** 8.7 KB gzip · 26.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 27.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

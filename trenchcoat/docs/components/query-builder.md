@@ -9,7 +9,7 @@
 A search query built from conditions – a field, an operator that fits its type and a value per condition, AND / OR per group with one level of nesting, and the query read back in words and as a query string with Copy and Run
 
 - **Element:** `<tc-query-builder>`
-- **Size:** 10.2 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

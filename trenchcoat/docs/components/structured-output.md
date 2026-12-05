@@ -9,7 +9,7 @@
 Streaming JSON as a typed tree, checked against its schema as it arrives – missing and invalid fields flagged, copy as JSON or code
 
 - **Element:** `<tc-structured-output>`
-- **Size:** 14.0 KB gzip · 43.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 44.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

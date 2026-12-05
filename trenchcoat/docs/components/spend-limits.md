@@ -4,12 +4,12 @@
 
 # Spend Limits
 
-**AI configuration** · New
+**Governance & spend** · New
 
 Spend caps per member, team or API key – the workspace default on top, each row's spent of its cap in words and a meter, over-limit rows first, the cap edited in place, Block / Warn / Notify at the cap, Remove and Add limit
 
 - **Element:** `<tc-spend-limits>`
-- **Size:** 8.6 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

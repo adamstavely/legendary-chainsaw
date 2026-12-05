@@ -9,7 +9,7 @@
 Spend and token limits for a live run – progress against the cap, a warning as it nears it, a hard stop at it, and raising the cap right from the warning
 
 - **Element:** `<tc-budget-guard>`
-- **Size:** 10.7 KB gzip · 38.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

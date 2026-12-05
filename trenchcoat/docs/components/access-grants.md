@@ -9,7 +9,7 @@
 The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 
 - **Element:** `<tc-access-grants>`
-- **Size:** 10.9 KB gzip · 34.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

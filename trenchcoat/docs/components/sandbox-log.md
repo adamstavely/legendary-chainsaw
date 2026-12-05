@@ -9,7 +9,7 @@
 Command output from the agent's sandbox – a block per step with the command, exit code and time, streaming text in colour, copy and search, fast with long logs
 
 - **Element:** `<tc-sandbox-log>`
-- **Size:** 14.9 KB gzip · 48.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.1 KB gzip · 49.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A picture pixelated into an obscured grid with a warning sign on it, with the words Sensitive content, to sit on an overlay covering obscene, sexual or graphic content
 
 - **Element:** `<tc-content-hidden>`
-- **Size:** 5.3 KB gzip · 14.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 14.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

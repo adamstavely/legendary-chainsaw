@@ -9,7 +9,7 @@
 All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
 
 - **Element:** `<tc-agent-inbox>`
-- **Size:** 15.0 KB gzip · 59.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.2 KB gzip · 60.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

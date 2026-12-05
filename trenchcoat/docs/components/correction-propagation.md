@@ -9,7 +9,7 @@
 How far a correction reaches – every artifact and released package that cites the corrected claim, each sent for review, nothing rewritten behind your back
 
 - **Element:** `<tc-correction-propagation>`
-- **Size:** 9.4 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 34.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

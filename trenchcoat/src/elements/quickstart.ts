@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { copyText } from "./internal/util";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-quickstart> – a first API request with the key already filled in. Language tabs (cURL, Python, TypeScript, Go)
@@ -178,8 +179,6 @@ export function quickstartInstall(language: QuickstartLanguage) {
 
 /* Rocket, copy, check, eye, eye-off, play and triangle-alert: Lucide (ISC, lucide.dev) */
 const rocket = svg`<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const copyIcon = () => lucide(14, svg`<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>`);
 const checkIcon = () => lucide(14, svg`<path d="M20 6 9 17l-5-5"></path>`);
 const eyeIcon = () => lucide(14, svg`<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle>`);

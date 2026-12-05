@@ -9,7 +9,7 @@
 Everything an agent changed in your systems, each change with an undo – before and after per row, and pointing at Undo shows what builds on it: what would be undone too, and what can't be taken back
 
 - **Element:** `<tc-agent-ledger>`
-- **Size:** 10.8 KB gzip · 40.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 41.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

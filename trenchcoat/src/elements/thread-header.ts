@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-thread-header> – the bar at the top of a chat thread: its title, which you rename in place, the model and the
@@ -71,8 +72,6 @@ export const defaultThreadHeaderActions: ThreadHeaderAction[] = [
 ];
 
 /* Icons: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const paths = (d: string | string[]) => (Array.isArray(d) ? d : [d]).map((p) => svg`<path d=${p}></path>`);
 const panelIcon = svg`<rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path>`;
 const shareIcon = svg`<path d="M12 2v13"></path><path d="m16 6-4-4-4 4"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>`;

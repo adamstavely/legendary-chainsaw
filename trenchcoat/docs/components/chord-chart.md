@@ -9,7 +9,7 @@
 What a handful of groups exchange with each other – an arc per group sized by what it sends and receives, a ribbon per pair showing both directions, the largest group and its ribbons in the accent, and a table view
 
 - **Element:** `<tc-chord-chart>`
-- **Size:** 23.7 KB gzip · 69.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.0 KB gzip · 70.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

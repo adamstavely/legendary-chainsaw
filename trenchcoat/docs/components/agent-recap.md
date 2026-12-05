@@ -9,7 +9,7 @@
 What your agents did while you were away, for a home page – a small chart of the period with a bar per 15 or 30 minutes stacked by done, failed and needs you and a marker on each notable event, then Needs you, Failed and Done as columns acted on in place, items gliding out as they're handled, and Clear done
 
 - **Element:** `<tc-agent-recap>`
-- **Size:** 13.1 KB gzip · 40.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 41.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

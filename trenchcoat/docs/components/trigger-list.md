@@ -4,12 +4,12 @@
 
 # Trigger List
 
-**AI configuration** · New
+**Workflows & triggers** · New
 
 Every way an agent starts, one row each – schedule, webhook, event, email or manual in words, when it last fired and how often this week, errors in words, a switch to turn it off, Edit, and Add trigger by kind
 
 - **Element:** `<tc-trigger-list>`
-- **Size:** 8.0 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 25.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

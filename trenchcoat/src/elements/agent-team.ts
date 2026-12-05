@@ -6,6 +6,7 @@ import { TcElement } from "./internal/base";
 import { OnScreenController } from "./internal/controllers";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { safeMediaUrl } from "./internal/safe-media";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-agent-team> – the Lit port of illustrations/agent-team.tsx: a prompt types itself into a pill and is sent;
@@ -45,8 +46,6 @@ type Phase = "typing" | "sent" | "team" | "reset";
 
 const lines = ["M300 110C300 162 102 152 102 196", "M300 110V196", "M300 110C300 162 498 152 498 196"];
 
-/** Whether the user asked for reduced motion */
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 let seq = 0;
 

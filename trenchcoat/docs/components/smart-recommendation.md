@@ -9,7 +9,7 @@
 Suggestion card with a confidence signal, alternatives to switch to and accept with undo
 
 - **Element:** `<tc-smart-recommendation>`
-- **Size:** 10.0 KB gzip · 40.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 41.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

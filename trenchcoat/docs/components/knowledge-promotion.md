@@ -9,7 +9,7 @@
 Promote a verified fact into shared team knowledge against a checklist, with disputed facts side by side
 
 - **Element:** `<tc-knowledge-promotion>`
-- **Size:** 9.8 KB gzip · 34.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -4,12 +4,12 @@
 
 # Retrieval Settings
 
-**AI configuration** · New
+**Agent definition** · New
 
 Chunking, top-k, a score threshold, keyword ↔ vector balance, reranking and metadata filters, edited on a picture of the pipeline, with the app's cost and latency
 
 - **Element:** `<tc-retrieval-settings>`
-- **Size:** 12.8 KB gzip · 44.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 45.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

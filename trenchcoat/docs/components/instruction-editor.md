@@ -4,12 +4,12 @@
 
 # Instruction Editor
 
-**AI configuration** · New
+**Agent definition** · New
 
 System and developer instructions with variable chips, missing and unused warnings, an app-supplied token count, versions and a word diff
 
 - **Element:** `<tc-instruction-editor>`
-- **Size:** 27.9 KB gzip · 119.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.1 KB gzip · 120.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
