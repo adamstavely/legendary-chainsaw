@@ -22689,8 +22689,8 @@
    }
   },
   "generated-ui": {
-   "measuredAt": "2026-11-30",
-   "hash": "c6dea7cd8b8988d2",
+   "measuredAt": "2026-12-05",
+   "hash": "bdc10089ffd828f7",
    "bundle": {
     "own": {
      "min": 34126,
@@ -24515,7 +24515,7 @@
      {
       "name": "assignee-picker",
       "kind": "element",
-      "min": 16619
+      "min": 16627
      },
      {
       "name": "file-tree",
@@ -24998,6 +24998,11 @@
       "min": 9149
      },
      {
+      "name": "unread-divider",
+      "kind": "element",
+      "min": 9087
+     },
+     {
       "name": "help-guide",
       "kind": "element",
       "min": 9021
@@ -25400,7 +25405,7 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 81442
+      "min": 81605
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
@@ -27498,6 +27503,11 @@
       "min": 1291
      },
      {
+      "name": "src/generative/schemas/tc-unread-divider.json",
+      "kind": "other",
+      "min": 1289
+     },
+     {
       "name": "src/generative/schemas/tc-time-details.json",
       "kind": "other",
       "min": 1284
@@ -27854,20 +27864,20 @@
      }
     ],
     "withoutLit": {
-     "min": 12878022,
-     "gzip": 3220175
+     "min": 12888716,
+     "gzip": 3223082
     },
     "withLit": {
-     "min": 12789976,
-     "gzip": 3187290
+     "min": 12800523,
+     "gzip": 3190214
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 9.8,
-    "first": 1,
+    "cold": 6.7,
+    "first": 0.5,
     "update": 0.2,
     "updateKind": "re-render with the same data",
     "nodes": 9,
@@ -58104,6 +58114,92 @@
     "update": 0.4,
     "updateKind": "re-render with the same data",
     "nodes": 87,
+    "scale": null,
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
+  "unread-divider": {
+   "measuredAt": "2026-12-05",
+   "hash": "440f62126c4a5b11",
+   "bundle": {
+    "own": {
+     "min": 11089,
+     "gzip": 4411
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 18973
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9274
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 2359
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 1864
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 435
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     }
+    ],
+    "withoutLit": {
+     "min": 27244,
+     "gzip": 9511
+    },
+    "withLit": {
+     "min": 47329,
+     "gzip": 15934
+    }
+   },
+   "render": {
+    "tag": "tc-unread-divider",
+    "source": "demo",
+    "runs": 7,
+    "cold": 12.9,
+    "first": 0.3,
+    "update": 0.1,
+    "updateKind": "re-render with the same data",
+    "nodes": 14,
     "scale": null,
     "idle": {
      "visible": {

@@ -8,7 +8,7 @@
 
 Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs and feedback. Each one ships in a Standard and a Clean style with the same props. Start here when you need a single control or widget.
 
-427 items · 427 files
+428 items · 428 files
 
 ## Agents (70)
 
@@ -123,7 +123,7 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Trigger List](trigger-list.md) – Every way an agent starts, one row each – schedule, webhook, event, email or manual in words, when it last fired and how often this week, errors in words, a switch to turn it off, Edit, and Add trigger by kind
 - [Workflow Canvas](workflow-canvas.md) – An agent workflow as a node graph – step cards with their kind, status in a mark and a word, and curved labelled connectors; pan and zoom, drag steps and connect them from their ports or the keyboard (M moves, C connects, A adds), a flowing connector into the running step, and the same graph as a list
 
-## AI & chat (56)
+## AI & chat (57)
 
 - [Agent Face](agent-face.md) – Donovan's animated face, which shows what the agent is doing – nine states that blend on springs, blinks and glances, a nod or a hop, sharp from 16 to 256 px and resting when it isn't busy
 - [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
@@ -179,6 +179,7 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Text To Speech](text-to-speech.md) – Reads a passage aloud with the browser's voices – the sentence and the spoken word marked as it goes, click a sentence to read from there, play, pause, skip and stop, and a voice, speed and pitch picker
 - [Thinking Loader](thinking-loader.md) – A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 - [Thinking State](thinking-state.md) – AI working panel with a live timer, searched sources and thinking steps that appear one by one
+- [Unread Divider](unread-divider.md) – The "New" line where a conversation's unread messages begin when you come back to it – wavy, zigzag, straight, dashed or dotted, with a count; it brings itself into view, floats a pill back to it while it's out of view, offers Mark as read, and says what's new once
 - [Voice Mode](voice-mode.md) – A spoken conversation with the model – live transcript, listening and speaking states, interrupt, mute and end, with captions for every turn
 - [Writing Assistant](writing-assistant.md) – AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 

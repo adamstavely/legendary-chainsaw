@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased – Screens removed; shared internals and a size budget
+## Unreleased – Screens removed; shared internals and a size budget; an unread divider
 
+- **New: [Unread Divider](#/unread-divider)** (`tc-unread-divider`) – the "New" line where a conversation's unread messages begin when the reader comes back to it. The line is wavy, zigzag, straight, dashed or dotted (`variant`), with the count when given. On arrival it brings itself into view in its scrolling thread so the reader starts at the first unread message, and says once, politely, how many messages are new. While it's out of view a pill at that edge of the thread jumps back to it (focus too), with Mark as read beside it. `tc-seen` fires the first time it's on screen, `tc-jump` and `tc-mark-read` are cancelable. The page keeps the last-read point and places the line.
 - **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
 

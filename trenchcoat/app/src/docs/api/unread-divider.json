@@ -1,0 +1,518 @@
+{
+ "elements": [
+  {
+   "tag": "tc-unread-divider",
+   "className": "TcUnreadDivider",
+   "description": "Marks where the unread messages begin in a conversation – the \"New\" line – brings it into view on arrival, and\noffers a way back to it while it's out of view.",
+   "properties": [
+    {
+     "name": "count",
+     "attribute": "count",
+     "type": "number | undefined",
+     "default": "undefined",
+     "description": "How many messages are new; shown on the line and the pill, and said on arrival. Leave it out to say only \"New\"",
+     "readonly": false
+    },
+    {
+     "name": "variant",
+     "attribute": "variant",
+     "type": "UnreadDividerVariant",
+     "default": "\"wavy\"",
+     "description": "The line's style: \"wavy\" (default), \"zigzag\", \"line\" (straight), \"dashed\" or \"dotted\"",
+     "readonly": false
+    },
+    {
+     "name": "read",
+     "attribute": "read",
+     "type": "boolean",
+     "default": "false",
+     "description": "Everything is read: the line, the pill and the announcement go",
+     "readonly": false
+    },
+    {
+     "name": "noScroll",
+     "attribute": "no-scroll",
+     "type": "boolean",
+     "default": "false",
+     "description": "Leave the thread's scroll alone on arrival",
+     "readonly": false
+    },
+    {
+     "name": "noJump",
+     "attribute": "no-jump",
+     "type": "boolean",
+     "default": "false",
+     "description": "No pill while the line is out of view",
+     "readonly": false
+    },
+    {
+     "name": "noMarkRead",
+     "attribute": "no-mark-read",
+     "type": "boolean",
+     "default": "false",
+     "description": "No Mark as read on the pill",
+     "readonly": false
+    },
+    {
+     "name": "labels",
+     "attribute": null,
+     "type": "Partial<UnreadDividerLabels>",
+     "default": "{}",
+     "description": "Rename the words",
+     "readonly": false
+    },
+    {
+     "name": "look",
+     "attribute": "look",
+     "type": "Look | undefined",
+     "default": "undefined",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "readonly": false
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-seen",
+     "detail": "",
+     "description": "The line was on screen for the first time; detail `{}`. The page can move its last-read point.",
+     "cancelable": false
+    },
+    {
+     "name": "tc-jump",
+     "detail": "",
+     "description": "The pill was pressed; detail `{ place }` (UnreadDividerJump). Cancelable – prevented, nothing scrolls.",
+     "cancelable": true
+    },
+    {
+     "name": "tc-mark-read",
+     "detail": "",
+     "description": "Mark as read was pressed; detail `{}`. Cancelable – prevented, the line stays.",
+     "cancelable": true
+    }
+   ],
+   "slots": [],
+   "methods": [
+    {
+     "name": "jumpToNew",
+     "params": "",
+     "returns": "void",
+     "description": "Back to the line: scrolls it into view in its thread and puts focus on it"
+    },
+    {
+     "name": "markRead",
+     "params": "",
+     "returns": "void",
+     "description": "Mark everything read: the line and the pill go"
+    }
+   ],
+   "ui": "unr",
+   "cssProperties": [
+    {
+     "name": "--tc-unr-color",
+     "value": "var(--tc-accent)",
+     "looks": [
+      "both"
+     ]
+    },
+    {
+     "name": "--tc-unr-word",
+     "value": "var(--tc-text-secondary)",
+     "looks": [
+      "both",
+      "clean"
+     ]
+    },
+    {
+     "name": "--tc-unr-wave-h",
+     "value": "6px",
+     "looks": [
+      "both"
+     ]
+    },
+    {
+     "name": "--tc-unr-line-w",
+     "value": "var(--tc-hairline)",
+     "looks": [
+      "both"
+     ]
+    },
+    {
+     "name": "--tc-unr-dot",
+     "value": "2px",
+     "looks": [
+      "both"
+     ]
+    }
+   ],
+   "tokens": [
+    "--tc-accent",
+    "--tc-accent-text",
+    "--tc-control-h-sm",
+    "--tc-control-px-sm",
+    "--tc-focus-outline",
+    "--tc-focus-ring-offset",
+    "--tc-font-sans",
+    "--tc-font-size-sm",
+    "--tc-font-weight-medium",
+    "--tc-font-weight-normal",
+    "--tc-hairline",
+    "--tc-line-height-normal",
+    "--tc-menu-item-hover",
+    "--tc-radius-full",
+    "--tc-radius-sm",
+    "--tc-space-0-5",
+    "--tc-space-1-5",
+    "--tc-space-3",
+    "--tc-space-4",
+    "--tc-surface-inverse",
+    "--tc-surface-inverse-active",
+    "--tc-surface-inverse-hover",
+    "--tc-text-on-inverse",
+    "--tc-text-primary",
+    "--tc-text-secondary"
+   ]
+  }
+ ],
+ "functions": [],
+ "react": [
+  {
+   "component": "UnreadDivider",
+   "exported": true,
+   "props": [
+    {
+     "name": "onSeen",
+     "type": "() => void",
+     "optional": true,
+     "description": "The line was on screen for the first time – a good moment to move the last-read point"
+    },
+    {
+     "name": "onJump",
+     "type": "(place: UnreadDividerJump[\"place\"], event: CustomEvent<UnreadDividerJump>) => void",
+     "optional": true,
+     "description": "The pill was pressed; call `event.preventDefault()` to scroll your own way"
+    },
+    {
+     "name": "onMarkRead",
+     "type": "(event: CustomEvent<Record<string, never>>) => void",
+     "optional": true,
+     "description": "Mark as read was pressed; record it, or call `event.preventDefault()` to keep the line"
+    }
+   ],
+   "hides": [
+    "children"
+   ],
+   "events": {
+    "tc-seen": "onSeen",
+    "tc-jump": "onJump",
+    "tc-mark-read": "onMarkRead"
+   }
+  }
+ ],
+ "changelog": [
+  "**New: [Unread Divider](#/unread-divider)** (`tc-unread-divider`) – the \"New\" line where a conversation's unread messages begin when the reader comes back to it. The line is wavy, zigzag, straight, dashed or dotted (`variant`), with the count when given. On arrival it brings itself into view in its scrolling thread so the reader starts at the first unread message, and says once, politely, how many messages are new. While it's out of view a pill at that edge of the thread jumps back to it (focus too), with Mark as read beside it. `tc-seen` fires the first time it's on screen, `tc-jump` and `tc-mark-read` are cancelable. The page keeps the last-read point and places the line."
+ ],
+ "frameworks": [
+  {
+   "tag": "tc-unread-divider",
+   "className": "TcUnreadDivider",
+   "module": "@adamstavely/trenchcoat/unread-divider",
+   "data": [
+    "labels"
+   ],
+   "attributes": [
+    {
+     "name": "count",
+     "attribute": "count"
+    },
+    {
+     "name": "variant",
+     "attribute": "variant"
+    },
+    {
+     "name": "read",
+     "attribute": "read"
+    },
+    {
+     "name": "noScroll",
+     "attribute": "no-scroll"
+    },
+    {
+     "name": "noJump",
+     "attribute": "no-jump"
+    },
+    {
+     "name": "noMarkRead",
+     "attribute": "no-mark-read"
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-seen",
+     "cancelable": false
+    },
+    {
+     "name": "tc-jump",
+     "cancelable": true
+    },
+    {
+     "name": "tc-mark-read",
+     "cancelable": true
+    }
+   ],
+   "controlled": [],
+   "form": null,
+   "slots": []
+  }
+ ],
+ "browser": {
+  "floor": {
+   "chrome": "123",
+   "edge": "123",
+   "firefox": "120",
+   "safari": "17.5",
+   "safari_ios": "17.5"
+  },
+  "setBy": {
+   "chrome": [
+    "light-dark"
+   ],
+   "edge": [
+    "light-dark"
+   ],
+   "firefox": [
+    "light-dark"
+   ],
+   "safari": [
+    "light-dark"
+   ],
+   "safari_ios": [
+    "light-dark"
+   ]
+  },
+  "features": [
+   {
+    "id": "light-dark",
+    "name": "light-dark()",
+    "bcd": "css.types.color.light-dark",
+    "versions": {
+     "chrome": "123",
+     "edge": "123",
+     "firefox": "120",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": false,
+    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "color-mix",
+    "name": "color-mix()",
+    "bcd": "css.types.color.color-mix",
+    "versions": {
+     "chrome": "111",
+     "edge": "111",
+     "firefox": "113",
+     "safari": "16.2",
+     "safari_ios": "16.2"
+    },
+    "progressive": false,
+    "why": "Tints and washes mixed from the tokens.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "internal/popover"
+    ]
+   },
+   {
+    "id": "focus-visible",
+    "name": ":focus-visible",
+    "bcd": "css.selectors.focus-visible",
+    "versions": {
+     "chrome": "86",
+     "edge": "86",
+     "firefox": "85",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Focus rings for keyboard users.",
+    "via": [
+     "itself",
+     "internal/kit"
+    ]
+   },
+   {
+    "id": "inset",
+    "name": "inset",
+    "bcd": "css.properties.inset",
+    "versions": {
+     "chrome": "87",
+     "edge": "87",
+     "firefox": "66",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "internal/popover"
+    ]
+   },
+   {
+    "id": "is-where",
+    "name": ":is() and :where()",
+    "bcd": "css.selectors.where",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "78",
+     "safari": "14",
+     "safari_ios": "14"
+    },
+    "progressive": false,
+    "why": "Every rule is keyed on :where() so the page can override it.",
+    "via": [
+     "itself",
+     "internal/base",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "resize-observer",
+    "name": "ResizeObserver",
+    "bcd": "api.ResizeObserver",
+    "versions": {
+     "chrome": "64",
+     "edge": "79",
+     "firefox": "69",
+     "safari": "13.1",
+     "safari_ios": "13.4"
+    },
+    "progressive": false,
+    "via": [
+     "internal/popover"
+    ]
+   },
+   {
+    "id": "intersection-observer",
+    "name": "IntersectionObserver",
+    "bcd": "api.IntersectionObserver",
+    "versions": {
+     "chrome": "51",
+     "edge": "15",
+     "firefox": "55",
+     "safari": "12.1",
+     "safari_ios": "12.2"
+    },
+    "progressive": false,
+    "via": [
+     "itself"
+    ]
+   },
+   {
+    "id": "popover",
+    "name": "Popover API",
+    "bcd": "api.HTMLElement.popover",
+    "versions": {
+     "chrome": "114",
+     "edge": "114",
+     "firefox": "125",
+     "safari": "17",
+     "safari_ios": "18.3"
+    },
+    "progressive": true,
+    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
+    "via": [
+     "internal/popover"
+    ]
+   },
+   {
+    "id": "adopted-stylesheets",
+    "name": "adoptedStyleSheets",
+    "bcd": "api.Document.adoptedStyleSheets",
+    "versions": {
+     "chrome": "73",
+     "edge": "79",
+     "firefox": "101",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": true,
+    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
+    "via": [
+     "internal/styles"
+    ]
+   },
+   {
+    "id": "forced-colors",
+    "name": "forced-colors media query",
+    "bcd": "css.at-rules.media.forced-colors",
+    "versions": {
+     "chrome": "89",
+     "edge": "79",
+     "firefox": "89",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
+    "via": [
+     "itself",
+     "internal/card-head",
+     "internal/kit",
+     "internal/popover",
+     "tokens.css"
+    ]
+   }
+  ]
+ },
+ "runtime": {
+  "timers": [
+   "setTimeout (internal/popover › PopoverController)"
+  ],
+  "frames": [
+   "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
+  ],
+  "animations": 0,
+  "observers": [
+   "IntersectionObserver",
+   "MutationObserver (internal/base › TcElement)",
+   "MutationObserver (internal/controllers › AriaForwardController)",
+   "ResizeObserver (internal/popover › PopoverController)"
+  ],
+  "clock": [],
+  "listeners": [],
+  "pauses": {
+   "offscreen": [
+    "itself"
+   ],
+   "hidden": [],
+   "reducedMotion": [
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/popover › popoverCss)"
+   ]
+  },
+  "windowed": false
+ },
+ "size": {
+  "min": 27670,
+  "gzip": 9610
+ }
+}
