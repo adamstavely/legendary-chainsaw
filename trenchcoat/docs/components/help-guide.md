@@ -9,7 +9,7 @@
 Point-in-time help from the help center – a small guide icon to put beside a heading, a field label or a toolbar, linking to one written tutorial, with a tooltip naming the guide and its reading time, a check once read and a dot when it's been updated
 
 - **Element:** `<tc-help-guide>`
-- **Size:** 6.2 KB gzip · 17.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 19.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class HelpGuideExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time to measure `new-days` from, in milliseconds; unset, the clock's |
 | `labels` | – | `Partial<HelpGuideLabels>` | `{}` | Rename any of the words |
 | `showsUpdate` | – | `boolean` | – | Whether the Updated dot shows: a change in the last `new-days` days this person hasn't opened yet |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -9,7 +9,7 @@
 Sets a file's classification – a mark and word on a small button, a list of labels with what each means, and a reason asked before lowering it
 
 - **Element:** `<tc-sensitivity-label-picker>`
-- **Size:** 9.9 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -158,7 +158,7 @@ export class SensitivityLabelPickerExample {
 | `fileName` | `file-name` | `string` | `""` | The file's name, so the control says which file it's for |
 | `disabled` | `disabled` | `boolean` | `false` | Show the label without letting it change |
 | `labels` | – | `Partial<SensitivityLabelPickerWords>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

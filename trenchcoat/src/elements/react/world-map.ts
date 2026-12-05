@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcWorldMap, type Continent, type WorldMapContinentChange } from "../world-map";
+import { type Continent, type WorldMapContinentChange } from "../world-map";
 import { h, useControlled } from "./internal";
+import { RawWorldMap } from "./raw/world-map";
 
 export type { Continent } from "../world-map";
 
-const RawWorldMap = createComponent({
-  tagName: "tc-world-map",
-  elementClass: TcWorldMap,
-  react: React,
-  events: { onTcContinentChange: "tc-continent-change" as EventName<CustomEvent<WorldMapContinentChange>> },
-});
 type RawWorldMapProps = React.ComponentProps<typeof RawWorldMap>;
 export type WorldMapProps = Omit<RawWorldMapProps, "continent" | "onTcContinentChange"> & {
   /** Highlighted continent (controlled when defined; pass onContinentChange so the menu can change it) */

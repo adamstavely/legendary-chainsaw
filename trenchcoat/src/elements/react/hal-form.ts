@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcHalForm, type HalFormError, type HalFormResponse, type HalFormSubmit, type HalFormValues, type HalFormValuesChange } from "../hal-form";
+import { type HalFormValues, type HalFormValuesChange } from "../hal-form";
 import { h, useControlled } from "./internal";
+import { RawHalForm } from "./raw/hal-form";
 
 export type {
   HalFormError,
@@ -20,17 +20,6 @@ export type {
   HalRequest,
 } from "../hal-form";
 
-const RawHalForm = createComponent({
-  tagName: "tc-hal-form",
-  elementClass: TcHalForm,
-  react: React,
-  events: {
-    onTcValuesChange: "tc-values-change" as EventName<CustomEvent<HalFormValuesChange>>,
-    onTcSubmit: "tc-submit" as EventName<CustomEvent<HalFormSubmit>>,
-    onTcResponse: "tc-response" as EventName<CustomEvent<HalFormResponse>>,
-    onTcError: "tc-error" as EventName<CustomEvent<HalFormError>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawHalForm>;
 type Owned = "heading" | "values" | "onTcValuesChange" | "children";
 export type HalFormProps = Omit<RawProps, Owned> & {

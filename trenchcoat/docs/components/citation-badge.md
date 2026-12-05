@@ -9,7 +9,7 @@
 A small badge of how a work is cited – publications, supporting, mentioning and contrasting counts with their marks, labelled or compact, a tooltip saying what each means and an optional link to the details
 
 - **Element:** `<tc-citation-badge>`
-- **Size:** 6.9 KB gzip · 20.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.2 KB gzip · 21.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -167,7 +167,7 @@ export class CitationBadgeExample {
 | `openable` | `openable` | `boolean` | `false` | Without `href`, makes the badge a button that fires tc-open |
 | `detailsLabel` | `details-label` | `string` | `"See more details"` | The link's hint in the tooltip |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -1,24 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcComboChart } from "../combo-chart";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
+import { RawComboChart } from "./raw/combo-chart";
 
 export type { ComboChartLabels, ComboLineAxis } from "../combo-chart";
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 
-const RawComboChart = createComponent({
-  tagName: "tc-combo-chart",
-  elementClass: TcComboChart,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawComboChart>;
 type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "children";
 export type ComboChartProps = Omit<RawProps, Owned> & {
@@ -28,7 +17,7 @@ export type ComboChartProps = Omit<RawProps, Owned> & {
   view?: ChartView;
   /** The view on mount when `view` isn't controlled */
   defaultView?: ChartView;
-  /** The Table button was pressed */
+  /** View table or View as chart was picked in the ⋮ menu */
   onViewChange?: (view: ChartView) => void;
   /** The pointer or keyboard moved to an x (null: off them) */
   onMarkHover?: (event: ChartEvent | null) => void;

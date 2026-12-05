@@ -9,7 +9,7 @@
 The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 
 - **Element:** `<tc-notifications>`
-- **Size:** 18.4 KB gzip · 62.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.8 KB gzip · 63.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,21 +205,21 @@ export class NotificationsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates and weekdays; unset uses the browser's |
 | `labels` | – | `Partial<NotificationsLabels>` | `{}` | Any of the panel's texts, to change the wording or the language |
 | `announce` | – | `((items: NotificationItem[]) => string) \| undefined` | `undefined` | What's announced when notifications arrive; default “New notification: &lt;actor> &lt;title>” or “3 new notifications” |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-read-change` | – | Yes | A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }`. Cancelable: preventDefault() and the app changes it |
-| `tc-mark-all-read` | – | Yes | Mark all as read was chosen; detail `{ ids, items }`. Cancelable: preventDefault() and the app marks them |
-| `tc-dismiss` | – | Yes | A notification's dismiss button was used; detail `{ id, item, items }` (`items` without it). Cancelable: preventDefault() and the app removes it |
-| `tc-action` | – | Yes | An inline action was chosen; detail `{ id, action, item }`. Cancelable: preventDefault() keeps the notification unread |
-| `tc-item-open` | – | Yes | A notification was opened (clicked, or Enter on it); detail `{ id, item }`. Cancelable: preventDefault() stops its link being followed (route it yourself) |
+| `tc-read-change` | – | Yes | A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }: NotificationsReadChange`. Cancelable: preventDefault() and the app changes it |
+| `tc-mark-all-read` | – | Yes | Mark all as read was chosen; detail `{ ids, items }: NotificationsMarkAllRead`. Cancelable: preventDefault() and the app marks them |
+| `tc-dismiss` | – | Yes | A notification's dismiss button was used; detail `{ id, item, items }: NotificationsDismiss` (`items` without it). Cancelable: preventDefault() and the app removes it |
+| `tc-action` | – | Yes | An inline action was chosen; detail `{ id, action, item }: NotificationsAction`. Cancelable: preventDefault() keeps the notification unread |
+| `tc-item-open` | – | Yes | A notification was opened (clicked, or Enter on it); detail `{ id, item }: NotificationsItemOpen`. Cancelable: preventDefault() stops its link being followed (route it yourself) |
 | `tc-filter-change` | – | Yes | A tab was picked; detail `{ filter }` – "all", "unread" or a category's id. Cancelable: preventDefault() and the app sets `filter` |
 | `tc-open-change` | – | Yes | The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is |
-| `tc-load-more` | – | Yes | Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself |
+| `tc-load-more` | – | Yes | Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }: NotificationsLoadMore`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself |
 | `tc-retry` | – | Yes | Try again was chosen after an error; detail `{}`. Cancelable: preventDefault() and the element doesn't clear `error` and show loading itself |
 | `tc-settings` | – | Yes | The settings link or button was chosen; detail `{}`. Cancelable: preventDefault() stops `settingsHref` being followed |
 

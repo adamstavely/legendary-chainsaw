@@ -77,7 +77,7 @@ const same = (a: SessionTerm, b: SessionTerm) => a.value === b.value && (a.tone 
  * budget – as labelled chips, with "+N more" for the rest.
  * @tag tc-session-context-bar
  * @fires tc-term-edit - An editable term's chip was pressed; detail `{ term, anchor }` (SessionTermEditDetail) – open your editor at `anchor`
- * @fires tc-terms-changed - `terms` changed one or more values; detail `{ changes }` (SessionTermChange[]) – after the flash and announcement start
+ * @fires tc-terms-changed - `terms` changed one or more values; detail `{ changes: SessionTermChange[] }` – after the flash and announcement start
  */
 export class TcSessionContextBar extends TcElement {
   static override ui = "scxb";

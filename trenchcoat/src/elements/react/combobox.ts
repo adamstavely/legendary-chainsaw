@@ -1,21 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCombobox, type ComboboxOption, type ComboboxValueChange } from "../combobox";
+import { type ComboboxOption, type ComboboxValueChange } from "../combobox";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawCombobox } from "./raw/combobox";
 
 /** React nodes in place of elements: icons and logos */
 export type ComboboxOptionNode = Omit<ComboboxOption, "icon"> & { icon?: React.ReactNode };
 export type { ComboboxOptionNode as ComboboxOption };
 
-const RawCombobox = createComponent({
-  tagName: "tc-combobox",
-  elementClass: TcCombobox,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ComboboxValueChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ open: boolean }>>,
-  },
-});
 type RawComboboxProps = React.ComponentProps<typeof RawCombobox>;
 export type ComboboxProps = Omit<RawComboboxProps, "value" | "open" | "onTcValueChange" | "onTcOpenChange" | "single" | "onChange" | "options"> & {
   /** Every option; icons and avatars may be React nodes */

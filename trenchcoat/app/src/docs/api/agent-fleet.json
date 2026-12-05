@@ -66,7 +66,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -253,7 +253,9 @@
     "onAnswer"
    ],
    "events": {
-    "tc-open-change": null
+    "tc-open-change": null,
+    "tc-answer": "onTcAnswer",
+    "tc-resolve": "onTcResolve"
    }
   }
  ],
@@ -630,7 +632,7 @@
   "windowed": false
  },
  "size": {
-  "min": 80915,
-  "gzip": 20972
+  "min": 82445,
+  "gzip": 21381
  }
 }

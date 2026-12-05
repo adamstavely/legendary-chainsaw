@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCoverageRing, type CoverageSegment, type CoverageSelect } from "../coverage-ring";
+import { type CoverageSegment, type CoverageSelect } from "../coverage-ring";
 import { h } from "./internal";
+import { RawCoverageRing } from "./raw/coverage-ring";
 
 export type { CoverageSegment, CoverageTone } from "../coverage-ring";
 
-const RawCoverageRing = createComponent({
-  tagName: "tc-coverage-ring",
-  elementClass: TcCoverageRing,
-  react: React,
-  events: {
-    onTcSelect: "tc-select" as EventName<CustomEvent<CoverageSelect>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCoverageRing>;
 type Owned = "heading" | "onTcSelect" | "onSelect" | "children";
 export type CoverageRingProps = Omit<RawProps, Owned> & {

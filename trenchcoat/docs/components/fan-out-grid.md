@@ -9,7 +9,7 @@
 One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 
 - **Element:** `<tc-fan-out-grid>`
-- **Size:** 12.2 KB gzip · 41.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 43.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class FanOutGridExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.014" |
 | `heading` | `heading` | `string` | `"Fan-out"` | The title in the header |
 | `icon` | – | `Element \| undefined` | `undefined` | The header's icon (cloned); unset shows the default |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 Build a billing phase – start date, duration, products with repeats and timing, discount, minimum and live totals
 
 - **Element:** `<tc-billing-schedule>`
-- **Size:** 13.9 KB gzip · 58.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 59.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class BillingScheduleExample {
 | `duration` | `duration` | `BillingDuration` | `"milestone"` | Phase length |
 | `name` | `name` | `string \| undefined` | `undefined` | Form field name: a hidden input carries the schedule as JSON for native form submission |
 | `disabled` | `disabled` | `boolean` | `false` | Disables every field and button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

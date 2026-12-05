@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/box-plot";
 import type { TcBoxPlot } from "../../src/elements/box-plot";
 import { BoxPlot } from "../../src/elements/react/box-plot";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -98,7 +98,7 @@ describe("tc-box-plot", () => {
     expect(el.heading).toBe("Turnaround");
     expect(el.variant).toBe("both");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(BoxPlot, { title: "Turnaround", data: DATA, still: true, onMarkClick: (e) => clicks.push(e.label) })));

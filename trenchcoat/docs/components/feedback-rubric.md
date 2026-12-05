@@ -9,7 +9,7 @@
 Rate an answer the useful way – rubric criteria, what kind of failure it was, and the answer it should have been, ready for training and evals
 
 - **Element:** `<tc-feedback-rubric>`
-- **Size:** 19.5 KB gzip · 77.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.9 KB gzip · 79.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class FeedbackRubricExample {
 | `sending` | `sending` | `boolean` | `false` | Shows Send as busy while the app saves the rating |
 | `submitLabel` | `submit-label` | `string` | `"Send rating"` | The label on the send button |
 | `payload` | – | `FeedbackRubricSubmit` | – | The payload Send fires with tc-submit – the rating, the answer and `meta` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

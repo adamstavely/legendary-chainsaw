@@ -49,7 +49,7 @@ describe("tc-validity-badge – badge", () => {
   test("the host is the root; the band, the age and its words", async () => {
     const el = await fixture<TcValidityBadge>(html`<tc-validity-badge lang="en" .now=${NOW} .observed=${ago(250)}></tc-validity-badge>`);
     expect(el.dataset.ui).toBe("vb");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.currentBand).toBe("aging");
     expect(el.querySelector(".ui-vb__mark")!.getAttribute("data-band")).toBe("aging");
     expect(text(el.querySelector(".ui-vb__text"))).toBe("Aging·8 mo. ago");

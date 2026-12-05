@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcCompactBreakdown, type BreakdownPeriodChange } from "../compact-breakdown";
 import { h, isNode, useStaged } from "./internal";
+import { RawCompactBreakdown } from "./raw/compact-breakdown";
 
 export type { BreakdownItem, BreakdownPeriod } from "../compact-breakdown";
 
-const RawCompactBreakdown = createComponent({
-  tagName: "tc-compact-breakdown",
-  elementClass: TcCompactBreakdown,
-  react: React,
-  events: { onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<BreakdownPeriodChange>> },
-});
 type RawCompactBreakdownProps = React.ComponentProps<typeof RawCompactBreakdown>;
 export type CompactBreakdownProps = Omit<RawCompactBreakdownProps, "heading" | "footer" | "period" | "onTcPeriodChange" | "items"> & {
   /** The heading, and the group's accessible name (the element's `heading`) */

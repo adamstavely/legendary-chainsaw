@@ -9,7 +9,7 @@
 An invoice and its credit note stacked like paper – switch between them, pick lines to credit, adjust amounts and issue (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-invoice-credit>`
-- **Size:** 20.1 KB gzip · 81.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.4 KB gzip · 82.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,7 +187,7 @@ export class InvoiceCreditExample {
 | `payHref` | `pay-href` | `string` | `""` | Where "Pay online" goes; unset, the link only fires tc-pay |
 | `view` | `view` | `InvoiceView` | `"invoice"` | The sheet in front |
 | `onIssue` | – | `InvoiceIssueHandler \| undefined` | `undefined` | Issues the credit note, with the credited amount per line (before tax). Return a promise to show Issuing… until it settles; a rejection keeps the note editable and shows its message so it can be issued again |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -50,7 +50,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -66,7 +66,7 @@
     {
      "name": "tc-picked-change",
      "detail": "",
-     "description": "The attempt in use changed; detail `{ picked, attempt, auto }`. Cancelable when picked by hand (`auto: false`): preventDefault() keeps the current pick (controlled use). `auto: true` reports the best one taken on its own once all are through.",
+     "description": "The attempt in use changed; detail `{ picked, attempt, auto }: ParallelAttemptPick`. Cancelable when picked by hand (`auto: false`): preventDefault() keeps the current pick (controlled use). `auto: true` reports the best one taken on its own once all are through.",
      "cancelable": true
     }
    ],
@@ -486,7 +486,7 @@
   "windowed": false
  },
  "size": {
-  "min": 38776,
-  "gzip": 9780
+  "min": 40281,
+  "gzip": 10180
  }
 }

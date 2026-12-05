@@ -107,7 +107,7 @@ export class AiSummary {
   @Input() set disclaimer(v: TcAiSummary["disclaimer"]) {
     this.#el.disclaimer = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAiSummary["look"]) {
     this.#el.look = v;
   }
@@ -141,10 +141,10 @@ export class AiSummary {
    */
   @Output("tc-feedback") readonly tcFeedback = new EventEmitter<CustomEvent<AiSummaryFeedback>>();
   /**
-   * The summary is on the clipboard ({ text })
+   * The summary is on the clipboard ({ text: string })
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: unknown }>>();
+  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: string }>>();
   /**
    * A follow-up question was sent with Enter or Send ({ question }: AiSummaryAsk), trimmed; cancelable – prevented, the question stays in the box
    * Types $event; the element dispatches the event itself.

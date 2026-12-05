@@ -9,7 +9,7 @@
 Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
 
 - **Element:** `<tc-citation-sections>`
-- **Size:** 7.0 KB gzip · 19.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 21.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class CitationSectionsExample {
 | `openable` | `openable` | `boolean` | `false` | Without `href`, adds a button that fires tc-open |
 | `detailsLabel` | `details-label` | `string` | `"See more details"` | The link's or button's text |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

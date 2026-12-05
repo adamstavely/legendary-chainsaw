@@ -9,7 +9,7 @@
 The quiet row under a sent message – a read receipt from sending to delivered to read (or Not sent with Retry), a relative time that keeps itself fresh, and Copy, Send again, Branch into a new chat and Edit
 
 - **Element:** `<tc-message-status>`
-- **Size:** 8.7 KB gzip · 26.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class MessageStatusExample {
 | `quiet` | `quiet` | `boolean` | `true` | Controls stay hidden until the message is hovered or focused (default true; quiet="false" shows them always). Put data-ui-message on the message wrapper |
 | `labels` | – | `Partial<MessageStatusLabels>` | `{}` | Every word the row shows or says, merged over the defaults |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates older than yesterday |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

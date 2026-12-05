@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAutonomyDial, type AgentAction as ElementAction, type AutonomyLevel } from "../autonomy-dial";
+import { type AgentAction as ElementAction, type AutonomyLevel } from "../autonomy-dial";
 import { h, isNode, useStaged } from "./internal";
+import { RawAutonomyDial } from "./raw/autonomy-dial";
 
 /**
  * useControlled, except an uncontrolled value is mirrored here: @lit/react sets every prop on every render, so passing
@@ -23,15 +23,6 @@ export { asksFirst } from "../autonomy-dial";
 /** An action, its icon a React node */
 export type AgentAction = Omit<ElementAction, "icon"> & { icon?: React.ReactNode };
 
-const RawAutonomyDial = createComponent({
-  tagName: "tc-autonomy-dial",
-  elementClass: TcAutonomyDial,
-  react: React,
-  events: {
-    onTcLevelChange: "tc-level-change" as EventName<CustomEvent<{ level: AutonomyLevel }>>,
-    onTcPinnedChange: "tc-pinned-change" as EventName<CustomEvent<{ pinned: string[] }>>,
-  },
-});
 type RawAutonomyDialProps = React.ComponentProps<typeof RawAutonomyDial>;
 export type AutonomyDialProps = Omit<RawAutonomyDialProps, "actions" | "level" | "pinned" | "heading" | "onTcLevelChange" | "onTcPinnedChange"> & {
   /** The agent's actions; each sorts into "Runs on its own" or "Asks you first" – `icon` takes a React node */

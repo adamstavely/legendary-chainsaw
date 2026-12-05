@@ -9,7 +9,7 @@
 The people linked to a person or an account – role, an ID or second line, and how strong each link is in words and bars, with a count, a "View network" action and "Show all"
 
 - **Element:** `<tc-person-links>`
-- **Size:** 8.0 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class PersonLinksExample {
 | `networkLabel` | `network-label` | `string \| undefined` | `undefined` | The header action's label, e.g. "View network"; unset hides it |
 | `countLabel` | `count-label` | `string` | `"linked"` | What the count says after the number: "6 linked" |
 | `strengthLabels` | – | `Partial<Record<LinkStrength, string>>` | `{}` | The strengths' names, merged over the defaults (Strong, Medium, Weak, Unknown) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

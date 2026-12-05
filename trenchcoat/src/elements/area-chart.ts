@@ -34,6 +34,15 @@ export class TcAreaChart<T = Row> extends XYChart<T> {
   @property() accessor stack: AreaStack | undefined = undefined;
 
   protected override readonly kind = "Area chart";
+  /** Stacked areas are amounts that add up; overlapping or 100% stacks aren't */
+  protected override addsUp() {
+    return this.stackMode() === "stacked";
+  }
+  /** Every series at every point, the whole data (not just a zoomed part) */
+  protected override totalValue() {
+    const values = this.fullModel?.values.flat().filter((v) => Number.isFinite(v)) ?? [];
+    return values.length ? values.reduce((s, v) => s + v, 0) : null;
+  }
   protected override readonly icon = areaIcon;
   protected override readonly isArea = true;
   protected override extraKeys() {

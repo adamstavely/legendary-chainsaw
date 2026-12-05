@@ -9,7 +9,7 @@
 Grid of short tips with one action each – taken tips turn into a done state
 
 - **Element:** `<tc-tips-panel>`
-- **Size:** 7.3 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -207,14 +207,14 @@ export class TipsPanelExample {
 | `done` | – | `string[]` | `[]` | Ids of the tips whose action was taken |
 | `closable` | `closable` | `boolean` | `false` | Shows the Close button in the footer |
 | `closeLabel` | `close-label` | `string` | `"Close"` | Text of the Close button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-done-change` | – | Yes | A tip's action was taken; detail `{ done: string[], tip }` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use) |
+| `tc-done-change` | – | Yes | A tip's action was taken; detail `{ done: string[], tip }: TipsPanelDoneChange` is the new list of done ids. Cancelable: preventDefault() keeps `done` as it is (controlled use) |
 | `tc-tip-action` | – | No | A tip's action was taken; detail `{ id: string }` |
 | `tc-close` | – | No | The Close button was pressed; detail: null |
 

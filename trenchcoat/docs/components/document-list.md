@@ -9,7 +9,7 @@
 Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
 
 - **Element:** `<tc-document-list>`
-- **Size:** 8.3 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class DocumentListExample {
 | `masked` | `masked` | `boolean` | `true` | Masks numbers to their last four characters until revealed; set false to show them in full |
 | `revealed` | – | `string[]` | `[]` | The ids whose numbers are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for expiry dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -13,7 +13,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/calendar-heatmap";
 import type { TcCalendarHeatmap } from "../../src/elements/calendar-heatmap";
 import { CalendarHeatmap } from "../../src/elements/react/calendar-heatmap";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -265,7 +265,7 @@ describe("tc-calendar-heatmap", () => {
     const el = host.querySelector<TcCalendarHeatmap>("tc-calendar-heatmap")!;
     expect(el.heading).toBe("Samples");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(CalendarHeatmap, { title: "Samples", data: DAYS, still: true, weekStart: 1, onMarkClick: (e) => clicks.push(e.label) })));

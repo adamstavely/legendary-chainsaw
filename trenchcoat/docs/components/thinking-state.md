@@ -9,7 +9,7 @@
 AI working panel with a live timer, searched sources and thinking steps that appear one by one
 
 - **Element:** `<tc-thinking-state>`
-- **Size:** 13.1 KB gzip · 52.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.5 KB gzip · 53.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,7 +206,7 @@ export class ThinkingStateExample {
 | `sectionsLabel` | `sections-label` | `string` | `"Report outline"` | The heading over `sections` |
 | `variant` | `variant` | `"trace" \| "summary"` | `"trace"` | "trace" shows every step; "summary", once finished, adds a small card – time per step, the models used and the sources – and folds the steps away, a click on the header from the full trace |
 | `tally` | – | `string` | – | "12 sources": every source the searches turned up, the folded ones too; empty without searches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

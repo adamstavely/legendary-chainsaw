@@ -9,7 +9,7 @@
 Browse, search and connect integrations – categories, filters and app cards with a connect flow (uses `button`)
 
 - **Element:** `<tc-app-directory>`
-- **Size:** 25.2 KB gzip · 76.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.6 KB gzip · 77.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class AppDirectoryExample {
 | `connected` | – | `string[] \| undefined` | `undefined` | Ids of the connected apps; unset, it starts from each app's `connected` |
 | `onToggle` | – | `DirectoryToggle \| undefined` | `undefined` | Connects or disconnects an app. Return a promise for the real work: the card shows Connecting… until it settles, and a rejection leaves the app as it was with its message to retry from. Without a promise, connecting shows a short Connecting… state first |
 | `connectedIds` | – | `string[]` | – | The connected ids in effect |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

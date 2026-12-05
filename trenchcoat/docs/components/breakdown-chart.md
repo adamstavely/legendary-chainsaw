@@ -9,7 +9,7 @@
 Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 
 - **Element:** `<tc-breakdown-chart>`
-- **Size:** 12.7 KB gzip · 48.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 49.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class BreakdownChartExample {
 | `slice` | `slice` | `string \| undefined` | `undefined` | Dimension key the bars are sliced by; unset is the first dimension |
 | `segment` | `segment` | `string \| undefined` | `undefined` | Dimension key the bars are segmented by, or "none" for single-color bars; unset is the second dimension |
 | `hiddenSegments` | – | `string[]` | `[]` | Segment values hidden from the bars and totals; picking another segment clears it (`hidden` is the HTML attribute) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

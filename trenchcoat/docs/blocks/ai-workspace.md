@@ -9,7 +9,7 @@
 Complete assistant app – sidebar, welcome, streaming chat and projects, built on the Chat Composer (uses `chat-composer`, `button`)
 
 - **Element:** `<tc-ai-workspace>`
-- **Size:** 105.1 KB gzip · 448.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 105.4 KB gzip · 450.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class AiWorkspaceExample {
 | `conversations` | – | `AiWorkspaceConversation[]` | `[ { id: "c1", title: "Summarize interview notes", messages: [ { id: "m1", role: "user", text: "Summarize the notes from this week's customer interviews." }, { id: "m2", role: "assistant", text: "Three themes stood out:\n\n1. People compare plans in a table before they read anything else.\n2. Seat pricing feels fair once the per-seat price is visible.\n3. Two interviewees asked for an annual invoice for their finance team.", }, ], }, { id: "c2", title: "Draft launch email", messages: [ { id: "m3", role: "user", text: "Draft a launch email for the new pricing." }, { id: "m4", role: "assistant", text: "Subject: Pricing is live\n\nHi everyone – our new plans are out today. Existing customers keep their price." }, ], }, { id: "c3", title: "Rewrite onboarding copy", messages: [ { id: "m5", role: "user", text: "Make the onboarding copy shorter." }, { id: "m6", role: "assistant", text: "Here's a tighter version: “Create your first project – it takes a minute.”" }, ], }, { id: "c4", title: "Plan sprint goals", messages: [ { id: "m7", role: "user", text: "Help me plan goals for the next sprint." }, { id: "m8", role: "assistant", text: "Pick one outcome per team and two stretch goals. Want a template?" }, ], }, ]` | The conversations, newest first |
 | `projects` | – | `AiWorkspaceProject[]` | `[ { id: "p1", name: "Brand Refresh", description: "Logo, colors and type for the new identity", updatedDaysAgo: 2 }, { id: "p2", name: "Customer Research", description: "Interview notes and survey results", updatedDaysAgo: 5 }, { id: "p3", name: "Pricing Page", description: "Plans, copy and the comparison table", updatedDaysAgo: 7 }, { id: "p4", name: "Mobile App", description: "Navigation patterns and offline mode", updatedDaysAgo: 10 }, { id: "p5", name: "Help Center", description: "Guides, FAQs and release notes", updatedDaysAgo: 12 }, { id: "p6", name: "Q4 Planning", description: "Goals, budgets and the launch calendar", updatedDaysAgo: 14 }, ]` | The projects |
 | `respond` | – | `AiWorkspaceRespond \| undefined` | `undefined` | Your model call – resolve with the full answer; a rejection shows an error with Try again. The demo answers without it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

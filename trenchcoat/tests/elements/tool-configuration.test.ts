@@ -418,13 +418,16 @@ describe("tc-tool-configuration", () => {
     test(`axe: no violations in either look (${theme})`, async () => {
       const bad: ToolConfigurationValue = { ...VALUE, parameters: [...VALUE.parameters, { name: "query", type: "number", required: false, description: "", enum: ["x"] }] };
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-tool-configuration .value=${VALUE} description="Orders"></tc-tool-configuration>
+        <tc-tool-configuration look="standard" .value=${VALUE} description="Orders"></tc-tool-configuration>
         <tc-tool-configuration look="clean" heading="Clean" .value=${bad}></tc-tool-configuration>
+        <tc-tool-configuration look="clean" heading="Clean chips" .value=${VALUE}></tc-tool-configuration>
         <tc-tool-configuration heading="Blank"></tc-tool-configuration>
       </div>`);
-      const [a, b] = wrap.querySelectorAll<TcToolConfiguration>("tc-tool-configuration");
+      const [a, b, c] = wrap.querySelectorAll<TcToolConfiguration>("tc-tool-configuration");
+      // The row with allowed values is edited in both looks: its chips sit on the shaded edit row
       await editRow(a, 1);
       await editRow(b, 3);
+      await editRow(c, 1);
       a.querySelector<HTMLButtonElement>(".ui-tdef__schema-toggle")!.click();
       await settle();
       for (const x of document.getAnimations()) if (x.effect?.getTiming().iterations !== Infinity) x.finish();

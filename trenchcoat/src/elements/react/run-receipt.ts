@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRunReceipt, type RunReceiptCopy, type RunReceiptDownload, type RunReceiptTraceOpen } from "../run-receipt";
+import { type RunReceiptCopy, type RunReceiptDownload, type RunReceiptTraceOpen } from "../run-receipt";
 import { h } from "./internal";
+import { RawRunReceipt } from "./raw/run-receipt";
 
 export type { RunReceiptCopy, RunReceiptCount, RunReceiptDownload, RunReceiptLabels, RunReceiptModel, RunReceiptStatus, RunReceiptStep, RunReceiptTool, RunReceiptTotals, RunReceiptTraceOpen } from "../run-receipt";
 export { defaultRunReceiptLabels, receiptCsv, receiptTotals } from "../run-receipt";
 
-const RawRunReceipt = createComponent({
-  tagName: "tc-run-receipt",
-  elementClass: TcRunReceipt,
-  react: React,
-  events: {
-    onTcCopy: "tc-copy" as EventName<CustomEvent<RunReceiptCopy>>,
-    onTcTraceOpen: "tc-trace-open" as EventName<CustomEvent<RunReceiptTraceOpen>>,
-    onTcDownload: "tc-download" as EventName<CustomEvent<RunReceiptDownload>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRunReceipt>;
 type Owned = "heading" | "onTcCopy" | "onTcTraceOpen" | "onTcDownload" | "children";
 export type RunReceiptProps = Omit<RawProps, Owned> & {

@@ -50,7 +50,7 @@ describe("tc-verification-queue", () => {
   test("the host is the root and a region named by the heading; the head counts what's reviewed", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("vq");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Verification queue");
     expect(text(el.querySelector(".ui-vq__progress-text"))).toBe("2 of 5 reviewed");

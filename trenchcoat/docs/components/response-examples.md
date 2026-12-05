@@ -9,7 +9,7 @@
 An endpoint's example responses, one tab per status – the code, its reason and its class as a mark, a colour and a word, what the response means, its headers folded behind a disclosure, and the body pretty-printed with syntax colours and Copy, with a media-type pick when there are several
 
 - **Element:** `<tc-response-examples>`
-- **Size:** 26.5 KB gzip · 99.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.1 KB gzip · 101.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,7 +175,7 @@ export class ResponseExamplesExample {
 | `headersOpen` | `headers-open` | `boolean` | `false` | Shows the headers open |
 | `maxHeight` | `max-height` | `number` | `360` | The tallest the body gets before it scrolls, in px; 0 for no limit |
 | `labels` | – | `Partial<ResponseExamplesLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

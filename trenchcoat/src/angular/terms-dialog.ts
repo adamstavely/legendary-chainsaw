@@ -31,6 +31,14 @@ export class TermsDialog {
   @Input() set effectiveDate(v: TcTermsDialog["effectiveDate"]) {
     this.#el.effectiveDate = v;
   }
+  /** The reader's name: set, the header says "I, {name}, Acknowledge & Agree that:" before the version and date */
+  @Input() set acknowledger(v: TcTermsDialog["acknowledger"]) {
+    this.#el.acknowledger = v;
+  }
+  /** The words after the reader's name */
+  @Input() set acknowledgeLabel(v: TcTermsDialog["acknowledgeLabel"]) {
+    this.#el.acknowledgeLabel = v;
+  }
   /** The word before the date – "Effective", or "Last updated" */
   @Input() set dateLabel(v: TcTermsDialog["dateLabel"]) {
     this.#el.dateLabel = v;
@@ -131,7 +139,7 @@ export class TermsDialog {
   @Input() set closeLabel(v: TcTermsDialog["closeLabel"]) {
     this.#el.closeLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTermsDialog["look"]) {
     this.#el.look = v;
   }

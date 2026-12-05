@@ -98,7 +98,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -106,13 +106,13 @@
     {
      "name": "tc-value-change",
      "detail": "",
-     "description": "Apply; detail `{ value, compare, mode }` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use)",
+     "description": "Apply; detail `{ value, compare, mode }: DateRangeValueChange` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use)",
      "cancelable": true
     },
     {
      "name": "tc-compare-change",
      "detail": "",
-     "description": "Apply with another compare mode; detail `{ mode }`. Cancelable: preventDefault() keeps `compareMode` as it is",
+     "description": "Apply with another compare mode; detail `{ mode: CompareMode }`. Cancelable: preventDefault() keeps `compareMode` as it is",
      "cancelable": true
     },
     {
@@ -622,7 +622,7 @@
   "windowed": false
  },
  "size": {
-  "min": 66270,
-  "gzip": 14380
+  "min": 67604,
+  "gzip": 14723
  }
 }

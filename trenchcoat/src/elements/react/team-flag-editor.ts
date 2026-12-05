@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTeamFlagEditor, type TeamFlag, type TeamFlagsChange } from "../team-flag-editor";
+import { type TeamFlag, type TeamFlagsChange } from "../team-flag-editor";
 import { h, useControlled } from "./internal";
+import { RawTeamFlagEditor } from "./raw/team-flag-editor";
 
 export type { TeamFlagEditorLabels, TeamFlagsChange, TeamFlagsChangeKind } from "../team-flag-editor";
 export { defaultTeamFlagEditorLabels, defaultTeamFlagPalette } from "../team-flag-editor";
 
-const RawTeamFlagEditor = createComponent({
-  tagName: "tc-team-flag-editor",
-  elementClass: TcTeamFlagEditor,
-  react: React,
-  events: {
-    onTcFlagsChange: "tc-flags-change" as EventName<CustomEvent<TeamFlagsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTeamFlagEditor>;
 type Owned = "heading" | "flags" | "onTcFlagsChange" | "children";
 export type TeamFlagEditorProps = Omit<RawProps, Owned> & {

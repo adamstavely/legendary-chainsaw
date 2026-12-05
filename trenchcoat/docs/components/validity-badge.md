@@ -9,7 +9,7 @@
 How fresh a piece of evidence is – a band from high to stale that ages over time, contested and superseded marks, and a margin strip for a document
 
 - **Element:** `<tc-validity-badge>`
-- **Size:** 9.1 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -218,7 +218,7 @@ export class ValidityBadgeExample {
 | `stripLabel` | `strip-label` | `string` | `"Evidence freshness"` | Strip: the name of the list of bars |
 | `paragraphLabel` | `paragraph-label` | `string` | `"Paragraph"` | Strip: what an item without a `label` is called, before its number |
 | `currentBand` | – | `ValidityBand` | – | The band as shown: `band`, else worked out from `observed`, the profile and `now` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

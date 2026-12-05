@@ -39,7 +39,7 @@ export class ReviewQueue {
   @Input() set noShortcuts(v: TcReviewQueue["noShortcuts"] | "" | "true" | "false") {
     this.#el.noShortcuts = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcReviewQueue["look"]) {
     this.#el.look = v;
   }
@@ -53,15 +53,15 @@ export class ReviewQueue {
    */
   @Output("tc-grade") readonly tcGrade = new EventEmitter<CustomEvent<ReviewQueueGrade>>();
   /**
-   * An item was skipped ({ id }); cancelable
+   * An item was skipped ({ id: string }); cancelable
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-skip") readonly tcSkip = new EventEmitter<CustomEvent<{ id: unknown }>>();
+  @Output("tc-skip") readonly tcSkip = new EventEmitter<CustomEvent<{ id: string }>>();
   /**
-   * The last submit was undone ({ id }); cancelable
+   * The last submit was undone ({ id: string }); cancelable
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-undo") readonly tcUndo = new EventEmitter<CustomEvent<{ id: unknown }>>();
+  @Output("tc-undo") readonly tcUndo = new EventEmitter<CustomEvent<{ id: string }>>();
   /**
    * Another item came up ({ index, item }: ReviewQueueIndexChange); cancelable
    * Types $event; the element dispatches the event itself.

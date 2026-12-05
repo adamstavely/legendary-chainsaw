@@ -9,7 +9,7 @@
 A person's own data in an AI product – switches for improving the model with their chats, saving chat history and memory, each saying what it means and when it last changed, Export my data with its status, Delete all chats behind a confirmation that names how many go, and Delete account
 
 - **Element:** `<tc-data-controls>`
-- **Size:** 9.1 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 29.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class DataControlsExample {
 | `hideDeleteAccount` | `hide-delete-account` | `boolean` | `false` | Hides Delete account |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<DataControlsLabels>` | `{}` | The card's words, merged over defaultDataControlsLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

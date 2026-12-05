@@ -1,9 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentFleet, type AgentFleetAnswer as ElementAgentFleetAnswer, type AgentFleetOpenChange } from "../agent-fleet";
+import { type AgentFleetAnswer as ElementAgentFleetAnswer, type AgentFleetOpenChange } from "../agent-fleet";
 import type { AgentTreeResolution, TreeAgent as ElementTreeAgent } from "../agent-tree";
 import type { TreeAgent } from "./agent-tree";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAgentFleet } from "./raw/agent-fleet";
 
 export { fleetBranchSummary } from "../agent-fleet";
 
@@ -12,14 +12,6 @@ export type FleetAgent = TreeAgent;
 /** Answer was pressed on a card: the agent, and the agents in its branch that wait for you */
 export type AgentFleetAnswer = { agent: FleetAgent; waiting: FleetAgent[] };
 
-const RawAgentFleet = createComponent({
-  tagName: "tc-agent-fleet",
-  elementClass: TcAgentFleet,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<AgentFleetOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentFleet>;
 export type AgentFleetProps = Omit<RawProps, "heading" | "agents" | "open" | "resolver" | "onAnswer" | "onTcOpenChange"> & {
   /** The top-level agents, each with its sub-agents nested in `children` */

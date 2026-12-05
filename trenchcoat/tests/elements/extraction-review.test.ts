@@ -56,7 +56,7 @@ const finishAnimations = () => document.getAnimations().forEach((a) => a.effect?
 
 describe("tc-extraction-review", () => {
   test("the host is the root, in both looks; Clean puts the progress inside the card", async () => {
-    const el = await review();
+    const el = await fixture<TcExtractionReview>(html`<tc-extraction-review look="standard" heading="Invoice INV-2041" source="inv-2041.pdf" .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review>`);
     expect(el.dataset.ui).toBe("xrev");
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(":scope > .ui-xrev__foot")).not.toBeNull();

@@ -90,7 +90,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -106,13 +106,13 @@
     {
      "name": "tc-send",
      "detail": "",
-     "description": "A suggestion was chosen to send as it is ({ text, item, group })",
+     "description": "A suggestion was chosen to send as it is ({ text, item, group }: PromptStarterPick)",
      "cancelable": false
     },
     {
      "name": "tc-fill",
      "detail": "",
-     "description": "A suggestion was chosen to put in the composer and edit first ({ text, item, group })",
+     "description": "A suggestion was chosen to put in the composer and edit first ({ text, item, group }: PromptStarterPick)",
      "cancelable": false
     }
    ],
@@ -506,7 +506,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27231,
-  "gzip": 9027
+  "min": 28736,
+  "gzip": 9432
  }
 }

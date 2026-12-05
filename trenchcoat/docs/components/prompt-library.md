@@ -9,7 +9,7 @@
 Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled
 
 - **Element:** `<tc-prompt-library>`
-- **Size:** 13.6 KB gzip · 58.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 59.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class PromptLibraryExample {
 | `onUse` | – | `PromptUseHandler \| undefined` | `undefined` | Called with the finished prompt when Use is pressed (only once every variable is filled). A promise keeps Use pending until it settles; a rejection says so on the tray and Use can be pressed again |
 | `heading` | `heading` | `string` | `"Prompts"` | The heading over the list, and the group's name |
 | `useLabel` | `use-label` | `string` | `"Use prompt"` | Label of the use button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcMenuMorph, type MenuMorphOpenChange } from "../menu-morph";
+import { type MenuMorphOpenChange } from "../menu-morph";
 import { h, useControlled } from "./internal";
+import { RawMenuMorph } from "./raw/menu-morph";
 
 export type { MenuMorphOpenChange, MenuMorphAlign, MenuMorphSide } from "../menu-morph";
 
-const RawMenuMorph = createComponent({
-  tagName: "tc-menu-morph",
-  elementClass: TcMenuMorph,
-  react: React,
-  events: { onTcOpenChange: "tc-open-change" as EventName<CustomEvent<MenuMorphOpenChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawMenuMorph>;
 export type MenuMorphProps = Omit<RawProps, "open" | "onTcOpenChange"> & {
   /** Whether the menu is open – controlled when given */

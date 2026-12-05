@@ -2,11 +2,83 @@
 
 # Changelog
 
-## Unreleased – Screens removed; shared internals and a size budget
+## Unreleased – Clean by default, chart totals, a shield on the terms
+
+### Clean is the default look
+- **Every component:** with no `look` set and no `<tc-look-provider>` around it, a component now draws in **Clean**, not Standard. To keep Standard, set `look="standard"` on the component or wrap the app in `<tc-look-provider look="standard">`. The React, Angular, Vue and Svelte wrappers follow the elements, so they default to Clean too. The gallery opens on Clean.
+
+### An overall total on charts
+- **Charts whose values add up** – [Bar](../components/bar-chart.md), [Lollipop](../components/lollipop-chart.md), [Pie](../components/pie-chart.md), [Donut](../components/donut-chart.md), [Rose](../components/rose-chart.md), [Segmented Bar](../components/segmented-bar.md), [Waffle](../components/waffle-chart.md), [Marimekko](../components/marimekko-chart.md), [Treemap](../components/treemap.md), [Sunburst](../components/sunburst-chart.md), [Sankey](../components/sankey-chart.md), [Histogram](../components/histogram.md), [Pareto](../components/pareto-chart.md), [Streamgraph](../components/stream-graph.md), [Calendar Heatmap](../components/calendar-heatmap.md) and a stacked [Area chart](../components/area-chart.md) – show the overall total above the plot and as a **Total** row at the foot of the table view. Hierarchies and flows count each amount once: a Sunburst sums its inner ring, a Sankey what leaves its sources.
+- Charts where a sum means nothing – percentages, prices, scores, ranks, positions, funnels and box plots – leave it off. The new `overall-total` property (`"auto"`, `"on"` or `"off"`) overrides either way; `"auto"` also leaves it off when `format` is `"percent"` or the unit is `%`. Rename it through `labels.total`.
+- **[Week Bars](../components/week-bars.md):** the table view ends with the week's total, as the headline already showed.
+- **Table views:** every chart's table – the charts above, plus [Heatmap](../components/heatmap.md), [Radar](../components/radar-chart.md), [Stage Bars](../components/stage-bars.md), [Spend Breakdown](../components/spend-breakdown.md) and [Quality Trend](../components/quality-trend.md) – sets its column headings in bold, as the Total row is, in both looks; the rules under the headings and above the Total row are twice as thick as the lines between rows. The total above the plot is bold too, its word and its figure.
+
+### Priority List: momentum lines with gaps
+- **[Priority List](../components/priority-list.md):** a trend with a missing value no longer loses its whole line (`undefined`) or drops to 0 there (`null` or `""`); the line breaks at the gap and carries on. A flat trend runs through the middle of the line's box rather than along its floor, and a trend with fewer than two known values shows no line. `trend` now accepts `null` for a missing value.
+
+### A ⋮ menu on charts: view the table, download CSV or SVG; your own text alternative
+- **Every chart on the shared base** (the ones above, and Line, Scatter, Box Plot, Funnel and the rest): the Table button becomes a **⋮ Chart options** menu at the right of the header – **View table** (**View as chart** while the table shows), **Download as CSV** and **Download as SVG**, each available in either view. It's a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last, the arrows move through it, Escape closes it with focus back on ⋮. A screen reader still has the table without opening anything.
+- **Download as CSV** – the table's columns, every row (not only the first 60 it shows), raw numbers a spreadsheet can sum, and the Total row when there is one; a line or area chart gets a column per series. Text that would start a spreadsheet formula (`=`, `+`, `-`, `@`) is defused with a leading `'`.
+- **Download as SVG** – the drawing as a file for slides and documents, its colours and type written into it so it looks the same in PowerPoint or Keynote, with the heading, total and legend above it and the pointer's hit areas left out. From the table view it draws the chart off screen.
+- Both fire `tc-export` (`{ format, content, filename }`), cancelable: prevent it to save or send the file your own way. `toCsv()` and `toSvg()` return the same text. Rename the menu through `labels.options`, `labels.viewTable`, `labels.viewChart`, `labels.download` and `labels.downloadSvg`.
+- **`altText` (`alt-text`)** – your own sentence for the point a chart makes ("Genomics processed nearly twice as many samples as Imaging"). Screen readers hear it with the chart, before the summary made from the data, and the SVG download carries it as its `<desc>`.
+- **Breaking:** `tc-chart__toggle` is now a menu item inside the ⋮ menu (rendered while the menu is open), not a button in the header; `labels.table` is no longer shown.
+
+### Terms and Conditions: a shield, and the reader's acknowledgement
+- **[Header Nav](../blocks/header-nav.md) and [Terms Dialog](../components/terms-dialog.md):** the account card's Terms and Conditions item and the Terms dialog's header use Lucide's shield-check instead of the scroll.
+- **Terms Dialog: `acknowledger`.** Set it to the reader's name and the header reads "I, {name}, Acknowledge & Agree that:" under the title, with the version and date under the close button on the same line (they sit there without a name too). `acknowledgeLabel` changes the words. The Header Nav demo's Terms and Conditions passes the signed-in name.
+- **Internals, within the 30 KB element budget:** the card header gains `meta` (a quiet line under the aside, level with the subtitle) and `iconSize: "lg"`, which the Terms dialog now uses; Priority List's gap-aware momentum line moves to `internal/trend-line.ts`; shield-check joins a shared `internal/icons.ts`. Clean's see-through status fills in Co-occurrence, Conversation Annotation, Evaluation Dataset Editor and Evidence List now always sit on the card surface. Terms Dialog's version and date are `.tc-head__meta`, no longer `.ui-tdlg__meta`.
+
+## Unreleased – Screens, Agent Recap and Agent Crew removed; shared internals and a size budget; a React prop for every event
+
+### Screens removed; shared internals and a size budget
 
 - **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
 - **`hide-icon` on every component with a header icon.** `hide-icon` (`hideIcon`) turns off the boxed icon in a component's card header – all 331 components that draw one, charts included – and the header closes up around the title. A header picture (an avatar) stays, and an element nested inside keeps its own icon unless it sets `hide-icon` too.
+- **[AI Search](../components/ai-search.md) and [Command Menu](../components/command-menu.md) on one page.** Both default to ⌘K, and the element connected last takes it. The other one used to keep showing a ⌘K hint that did nothing. Now only the element that has the key shows the hint, and the hint comes back if the other element leaves the page. To give each one a working key, set a different `hotkey` on one of them.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
+
+### Two agent elements removed
+
+**Breaking:** `tc-agent-recap` and `tc-agent-crew` are removed. Each repeated an element that stays.
+
+- **Agent Recap is removed** – use [Agent Inbox](../components/agent-inbox.md) with `view="recap"`, which shows what changed since `since` as a chart of the period and Needs you, Failed and Done, acted on in place (and Undo on undoable done tasks). The inbox draws its chart from the tasks, so there are no separate `events`; Clear done, `bin-minutes`, `still` and `labels` have no counterpart. `recapBins` is no longer exported; `RecapKind` comes from Mission Control.
+
+  | Agent Recap | Agent Inbox |
+  |---|---|
+  | `<tc-agent-recap .since=${t} .items=${items}>` | `<tc-agent-inbox view="recap" .since=${t} .tasks=${tasks}>` |
+  | item `status: "needs-you"` | task `status: "waiting"` |
+  | item `detail`, `at` | task `description`, `finishedAt` (`agent` is required) |
+  | `tc-item-action` with `approve` / `retry` | `onApprove` / `onRetry` – may return a promise |
+  | Open on an item with `href` | `openable` and `tc-open` |
+
+- **Agent Crew is removed** – use [Agent Tree](../components/agent-tree.md) for the crew, and [Agent Steering](../components/agent-steering.md) for the agent picked in it: with `selectable` each agent can be picked, and the steering card holds the note, Pause and Resume. The light along a connector on each handoff, the context bar and the project tabs have no counterpart.
+
+  | Agent Crew | Agent Tree + Agent Steering |
+  |---|---|
+  | `projects[n].lead` (a `CrewAgent` with `children`) | `root` (a `TreeAgent` with `children`) |
+  | agent `doing` / `task` | `task` |
+  | status `working` / `resting` / `paused` | `running` / `queued` / `stopped` |
+  | `opened`, `tc-opened-change` | `selectable`, `tc-select` – the page shows Agent Steering for the agent |
+  | `tc-steer` | Agent Steering's `onQueue` (or `onInterrupt` to apply it now) |
+  | `tc-pause` / `tc-resume` | Agent Steering's `pausable` / `resumable` and its `tc-pause` / `tc-resume` |
+
+### React: a prop for every event
+
+Each React wrapper now takes an `onTc…` prop for every event its element fires, generated from the element, so an event added to an element reaches React with no change to its wrapper. Sixteen events that React apps could only hear through a ref and `addEventListener` are now props:
+
+- **[Agent Fleet](../components/agent-fleet.md):** `onTcAnswer` – Answer was pressed on a card (cancelable: prevented, the card's tree doesn't open) – and `onTcResolve`, an answer from an open tree's "needs you" or "failed" window.
+- **[Agent Ledger](../components/agent-ledger.md):** `onTcUndo` and `onTcRedo`, with the ids of the changes undone or redone.
+- **[Agent Plan](../components/agent-plan.md):** `onTcRun` – "Run plan" or "Run again", with the steps in their final order – and `onTcRetry`, "Retry from here" on a failed step.
+- **[Agent Tree](../components/agent-tree.md):** `onTcResolve`, an answer from the "needs you" or "failed" window.
+- **[Chat Composer](../components/chat-composer.md):** `onTcSend`, `onTcConnectApps` and `onTcRequestApproval`, alongside the `onSend`, `onConnectApps` and `onRequestApproval` callbacks, which can still return a promise to wait for.
+- **[Collaboration Stream](../components/collaboration-stream.md):** `onTcSend`, a message or an answer was sent (cancelable).
+- **[Context Window](../components/context-window.md):** `onTcCompact`, Compact was pressed on a part.
+- **[Facet Sidebar](../components/facet-sidebar.md):** `onTcQueryChange`, the search text on every keystroke and on Clear.
+- **[Message Actions](../components/message-actions.md):** `onTcFeedback`, a thumb pressed or taken back, or the feedback row sent (`{ feedback, reason? }`). The wrapper used to hide this event and offer nothing in its place.
+- **[Metrics Dashboard](../blocks/metrics-dashboard.md):** `onTcExport`, Export was pressed (`{ range, metric }`).
+- **[Voice Orb](../illustrations/voice-orb.md):** `onTcPress`, the orb was pressed (with `pressable`).
+- **[Integration Picker](../components/integration-picker.md):** `onTcBack` and `onTcClose` now carry `CustomEvent<Record<string, never>>` rather than `CustomEvent<object>`; handlers written for the old type still type-check.
 
 ## 0.37.1 – Lanes, routing, critical paths and more; settings controls enabled again
 

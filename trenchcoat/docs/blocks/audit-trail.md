@@ -9,7 +9,7 @@
 Who did what and when, for the record – grouped by day, with search, a filter by outcome, details on demand and a safe CSV export
 
 - **Element:** `<tc-audit-trail>`
-- **Size:** 8.7 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,7 +177,7 @@ export class AuditTrailExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates and times |
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone for dates and times; by default the browser's |
 | `labels` | – | `Partial<AuditTrailLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

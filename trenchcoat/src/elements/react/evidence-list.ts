@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEvidenceList, type EvidenceCopy, type EvidenceSelectedChange, type Exhibit } from "../evidence-list";
+import { type EvidenceCopy, type EvidenceSelectedChange, type Exhibit } from "../evidence-list";
 import { h, useControlled } from "./internal";
+import { RawEvidenceList } from "./raw/evidence-list";
 
 export type { CustodyEvent, Exhibit, ExhibitMark, ExhibitSource, ExhibitStatusDef, ExhibitTone, ExhibitType } from "../evidence-list";
 export { defaultExhibitStatuses } from "../evidence-list";
 
-const RawEvidenceList = createComponent({
-  tagName: "tc-evidence-list",
-  elementClass: TcEvidenceList,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<EvidenceSelectedChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<EvidenceCopy>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEvidenceList>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "onTcCopy" | "onCopy" | "children";
 export type EvidenceListProps = Omit<RawProps, Owned> & {

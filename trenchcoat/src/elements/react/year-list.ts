@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcYearList, type YearListSelectedChange } from "../year-list";
+import { type YearListSelectedChange } from "../year-list";
 import { h, useControlled } from "./internal";
+import { RawYearList } from "./raw/year-list";
 
 export type { YearListOrientation, YearListSelectedChange } from "../year-list";
 
-const RawYearList = createComponent({
-  tagName: "tc-year-list",
-  elementClass: TcYearList,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<YearListSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawYearList>;
 type Owned = "selected" | "onTcSelectedChange" | "children";
 export type YearListProps = Omit<RawProps, Owned> & {

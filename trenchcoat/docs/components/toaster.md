@@ -9,7 +9,7 @@
 Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss
 
 - **Element:** `<tc-toaster>`
-- **Size:** 13.3 KB gzip · 43.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.6 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class ToasterExample {
 | `hairline` | `hairline` | `boolean` | `true` | A 1px line along the bottom of a toast that runs down with its timer |
 | `closeButton` | `closeButton` | `boolean` | `true` | Show a close button on hover and focus (always on touch screens) |
 | `label` | `label` | `string` | `"Notifications"` | Name of the region for screen readers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Component tokens
 

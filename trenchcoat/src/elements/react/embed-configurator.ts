@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEmbedConfigurator, defaultEmbedConfig, type EmbedConfig, type EmbedConfigChange, type EmbedConfigField } from "../embed-configurator";
+import { defaultEmbedConfig, type EmbedConfig, type EmbedConfigChange, type EmbedConfigField } from "../embed-configurator";
 import { h, useControlled } from "./internal";
+import { RawEmbedConfigurator } from "./raw/embed-configurator";
 
 export type { EmbedConfig, EmbedConfigChange, EmbedConfigField, EmbedConfiguratorLabels } from "../embed-configurator";
 export { MAX_EMBED_STARTERS, checkEmbedDomain, defaultEmbedConfig, defaultEmbedConfiguratorLabels, describeEmbedAccent, embedSnippet } from "../embed-configurator";
 
-const RawEmbedConfigurator = createComponent({
-  tagName: "tc-embed-configurator",
-  elementClass: TcEmbedConfigurator,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<EmbedConfigChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<{ text: string }>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEmbedConfigurator>;
 type Owned = "heading" | "value" | "defaultValue" | "onTcValueChange" | "onTcCopy" | "children";
 export type EmbedConfiguratorProps = Omit<RawProps, Owned> & {

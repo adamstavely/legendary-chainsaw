@@ -9,7 +9,7 @@
 A first API request with the key filled in – cURL, Python, TypeScript and Go tabs over four numbered steps (Install, Set your key, Send a request, See the response), the key in an environment variable shown masked until revealed, Copy that warns when it copies the key, and Run it with the response the page passes back
 
 - **Element:** `<tc-quickstart>`
-- **Size:** 9.9 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,7 +212,7 @@ export class QuickstartExample {
 | `running` | `running` | `boolean` | `false` | A request is on its way: Run it waits and the response area is busy |
 | `hideRun` | `hide-run` | `boolean` | `false` | Hides Run it and step 4 |
 | `labels` | – | `QuickstartLabelsInput` | `{}` | The element's words, merged over defaultQuickstartLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

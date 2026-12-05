@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRadialBarChart } from "../radial-bar-chart";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
+import { RawRadialBarChart } from "./raw/radial-bar-chart";
 
 export type { RadialBarVariant } from "../radial-bar-chart";
 
-const RawRadialBarChart = createComponent({
-  tagName: "tc-radial-bar-chart",
-  elementClass: TcRadialBarChart,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRadialBarChart>;
 type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "children";
 export type RadialBarChartProps = Omit<RawProps, Owned> & {
@@ -26,7 +15,7 @@ export type RadialBarChartProps = Omit<RawProps, Owned> & {
   view?: ChartView;
   /** The view on mount when `view` isn't controlled */
   defaultView?: ChartView;
-  /** The Table button was pressed */
+  /** View table or View as chart was picked in the ⋮ menu */
   onViewChange?: (view: ChartView) => void;
   /** The pointer or keyboard moved to a mark (null: off them) */
   onMarkHover?: (event: ChartEvent | null) => void;

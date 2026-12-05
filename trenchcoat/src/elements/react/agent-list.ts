@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentList, type AgentListFilterChange, type AgentListItem, type AgentListOpen, type AgentListQueryChange, type AgentListSort, type AgentListSortChange, type AgentListStatus } from "../agent-list";
+import { type AgentListFilterChange, type AgentListItem, type AgentListOpen, type AgentListQueryChange, type AgentListSort, type AgentListSortChange, type AgentListStatus } from "../agent-list";
 import { h, useControlled } from "./internal";
+import { RawAgentList } from "./raw/agent-list";
 
 export type { AgentListFilterChange, AgentListItem, AgentListLabels, AgentListOpen, AgentListQueryChange, AgentListRunStatus, AgentListSort, AgentListSortChange, AgentListStatus } from "../agent-list";
 export { defaultAgentListLabels, needsAttention, sortAgents } from "../agent-list";
 
-const RawAgentList = createComponent({
-  tagName: "tc-agent-list",
-  elementClass: TcAgentList,
-  react: React,
-  events: {
-    onTcAgentOpen: "tc-agent-open" as EventName<CustomEvent<AgentListOpen>>,
-    onTcSortChange: "tc-sort-change" as EventName<CustomEvent<AgentListSortChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<AgentListFilterChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<AgentListQueryChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentList>;
 type Owned = "heading" | "sort" | "filter" | "query" | "onTcSortChange" | "onTcFilterChange" | "onTcQueryChange" | "onTcAgentOpen" | "children";
 export type AgentListProps = Omit<RawProps, Owned> & {

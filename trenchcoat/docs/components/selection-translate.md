@@ -9,7 +9,7 @@
 Select text and translate it – the translation in a card with the detected language, copy, replace in place and show original
 
 - **Element:** `<tc-selection-translate>`
-- **Size:** 16.5 KB gzip · 51.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.8 KB gzip · 53.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class SelectionTranslateExample {
 | `languages` | – | `TranslateLanguage[]` | `[ { code: "en", name: "English" }, { code: "es", name: "Spanish" }, { code: "fr", name: "French" }, { code: "de", name: "German" }, { code: "it", name: "Italian" }, { code: "pt", name: "Portuguese" }, { code: "nl", name: "Dutch" }, { code: "pl", name: "Polish" }, { code: "ja", name: "Japanese" }, { code: "ko", name: "Korean" }, { code: "zh", name: "Chinese" }, { code: "ar", name: "Arabic" }, { code: "hi", name: "Hindi" }, ]` | The languages the card offers |
 | `resolveTranslate` | – | `SelectionTranslateResolver \| undefined` | `undefined` | Translates when no tc-translate listener answers: (text, target, signal) => { text, source? } |
 | `textLabel` | `text-label` | `string` | `"Text"` | The text's accessible name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

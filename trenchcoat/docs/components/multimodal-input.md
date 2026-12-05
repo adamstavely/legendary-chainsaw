@@ -9,7 +9,7 @@
 Attach mixed media with local previews, upload state, format limits, and token estimates.
 
 - **Element:** `<tc-multimodal-input>`
-- **Size:** 11.6 KB gzip · 37.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class MultimodalInputExample {
 | `budget` | `budget` | `number \| undefined` | `undefined` | The token budget for the attachments; over it, Send waits. Unset shows the total alone |
 | `sendLabel` | `send-label` | `string` | `"Send"` | The Send button's name |
 | `disabled` | `disabled` | `boolean` | `false` | Turns the box off |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

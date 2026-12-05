@@ -1,20 +1,9 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcModelRouting, type ModelRoutingChange, type ModelRoutingValue, type RouteTestRequest, type RouteTrafficView, type RouteViewChange } from "../model-routing";
+import { type ModelRoutingChange, type ModelRoutingValue, type RouteTestRequest, type RouteTrafficView, type RouteViewChange } from "../model-routing";
 import { h, useControlled } from "./internal";
+import { RawModelRouting } from "./raw/model-routing";
 
 export type { ModelRoutingValue, RouteBreakerState, RouteEscalation, RouteHealthStatus, RouteRule, RouteTarget, RouteTargetHealth, RouteTargetKind, RouteTestResult, RouteTraffic, RouteTrafficView } from "../model-routing";
-
-const RawModelRouting = createComponent({
-  tagName: "tc-model-routing",
-  elementClass: TcModelRouting,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ModelRoutingChange>>,
-    onTcRouteTest: "tc-route-test" as EventName<CustomEvent<RouteTestRequest>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<RouteViewChange>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawModelRouting>;
 export type ModelRoutingProps = Omit<RawProps, "value" | "defaultValue" | "heading" | "view" | "onTcValueChange" | "onTcRouteTest" | "onTcViewChange" | "onChange"> & {

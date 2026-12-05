@@ -1,21 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcContextTray, type ContextTrayChange, type ContextTrayItem, type ContextTrayItemsChange } from "../context-tray";
+import { type ContextTrayChange, type ContextTrayItem, type ContextTrayItemsChange } from "../context-tray";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawContextTray } from "./raw/context-tray";
 
 export type { ContextTrayChange } from "../context-tray";
 
 /** A React node (or an element) for the icon */
 export type ContextTrayEntry = Omit<ContextTrayItem, "icon"> & { icon?: React.ReactNode | Element };
 
-const RawContextTray = createComponent({
-  tagName: "tc-context-tray",
-  elementClass: TcContextTray,
-  react: React,
-  events: {
-    onTcItemsChange: "tc-items-change" as EventName<CustomEvent<ContextTrayItemsChange>>,
-  },
-});
 type RawContextTrayProps = React.ComponentProps<typeof RawContextTray>;
 export type ContextTrayOwnProps = {
   /** The heading, and the group's name (default "In context") */

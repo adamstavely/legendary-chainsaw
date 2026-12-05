@@ -9,7 +9,7 @@
 Whether trust in the AI matches how it performs – a reliance index with its trend, signals against review thresholds, and overtrust and undertrust caught
 
 - **Element:** `<tc-reliance-gauge>`
-- **Size:** 14.1 KB gzip · 54.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 55.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -237,7 +237,7 @@ export class RelianceGaugeExample {
 | `agents` | – | `RelianceAgent[]` | `[]` | Agents to rank by the rating the app gives each; empty hides the ranking |
 | `agentsLabel` | `agents-label` | `string` | `"Agents by rating"` | The ranking's caption |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

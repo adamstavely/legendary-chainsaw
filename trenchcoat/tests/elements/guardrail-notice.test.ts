@@ -41,6 +41,9 @@ describe("tc-guardrail-notice", () => {
   test("the host is the root, a group named by the heading, in both looks", async () => {
     const el = await notice();
     expect(el.dataset.ui).toBe("grn");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Redacted by policy");

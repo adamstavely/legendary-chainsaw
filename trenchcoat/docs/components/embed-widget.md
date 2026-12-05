@@ -9,7 +9,7 @@
 The chat a visitor opens on a website – a corner launcher with an unread count, and a panel with the agent's name and reply time, a greeting, starter questions, the conversation with a person taking over, a message field and a privacy line, styled by the site's accent, radius and side
 
 - **Element:** `<tc-embed-widget>`
-- **Size:** 9.1 KB gzip · 28.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,7 +217,7 @@ export class EmbedWidgetExample {
 | `privacy` | `privacy` | `string` | `"AI answers can be wrong. Don't share passwords or payment details."` | The privacy line under the message field; empty hides it |
 | `privacyHref` | `privacy-href` | `string \| undefined` | `undefined` | Where the privacy line's link goes; none hides the link |
 | `labels` | – | `Partial<EmbedWidgetLabels>` | `{}` | The widget's words, merged over defaultEmbedWidgetLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

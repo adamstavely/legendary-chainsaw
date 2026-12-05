@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcClarifyingQuestions, type ClarifyingAnswers, type ClarifyingAnswersChange } from "../clarifying-questions";
+import { type ClarifyingAnswers, type ClarifyingAnswersChange } from "../clarifying-questions";
 import { h, useControlled } from "./internal";
+import { RawClarifyingQuestions } from "./raw/clarifying-questions";
 
 export type { ClarifyingAnswer, ClarifyingAnswers, ClarifyingKind, ClarifyingOption, ClarifyingQuestion } from "../clarifying-questions";
 
-const RawClarifyingQuestions = createComponent({
-  tagName: "tc-clarifying-questions",
-  elementClass: TcClarifyingQuestions,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ClarifyingAnswersChange>>,
-    onTcSend: "tc-send" as EventName<CustomEvent<ClarifyingAnswersChange>>,
-  },
-});
 type RawClarifyingQuestionsProps = React.ComponentProps<typeof RawClarifyingQuestions>;
 
 export type ClarifyingQuestionsOwnProps = {

@@ -9,7 +9,7 @@
 The assets on record for a person, an account or a company, in groups – each with its kind, name, an identifier masked to its last four characters until shown, a detail line, what it's linked to and a status in words, with Open per row
 
 - **Element:** `<tc-asset-list>`
-- **Size:** 8.7 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class AssetListExample {
 | `masked` | `masked` | `boolean` | `true` | Masks identifiers to their last four characters until revealed; set false to show them in full |
 | `revealed` | – | `string[]` | `[]` | The ids whose identifiers are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault() |
 | `openLabel` | `open-label` | `string` | `"Open"` | The label of each row's open button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -324,6 +324,11 @@ export class TcRedTeamFinding extends TcElement {
 .ui-rtf__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-rtf__pill[data-tone="info"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-rtf__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
+/* Clean's status tints are see-through: on a selected or hovered finding they'd stack on its fill and lose contrast, so lay them on the card's own surface */
+:where([data-look="clean"], [data-look="clean"] *).ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="danger"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="warning"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="info"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="success"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
 .ui-rtf__count { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-rtf__tag, .ui-rtf__chip { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size); white-space: nowrap; }
 .ui-rtf__chip { font-family: var(--tc-font-mono); }

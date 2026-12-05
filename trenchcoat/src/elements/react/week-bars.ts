@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcWeekBars, type WeekBarsView, type WeekBarsViewChange, type WeekBarsWeekChange } from "../week-bars";
+import { type WeekBarsView, type WeekBarsViewChange, type WeekBarsWeekChange } from "../week-bars";
 import { h, useControlled } from "./internal";
+import { RawWeekBars } from "./raw/week-bars";
 
 export type { WeekBarsDay, WeekBarsLabels, WeekBarsView, WeekBarsViewChange, WeekBarsWeek, WeekBarsWeekChange } from "../week-bars";
 export { defaultWeekBarsLabels } from "../week-bars";
 
-const RawWeekBars = createComponent({
-  tagName: "tc-week-bars",
-  elementClass: TcWeekBars,
-  react: React,
-  events: {
-    onTcWeekChange: "tc-week-change" as EventName<CustomEvent<WeekBarsWeekChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<WeekBarsViewChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawWeekBars>;
 type Owned = "heading" | "week" | "view" | "onTcWeekChange" | "onTcViewChange" | "children";
 export type WeekBarsProps = Omit<RawProps, Owned> & {

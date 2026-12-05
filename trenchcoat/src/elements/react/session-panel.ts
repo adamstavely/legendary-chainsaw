@@ -1,28 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import type { ChangeAction, ChangeOpen } from "../change-list";
-import type { EnvironmentAction, EnvironmentTogglesChange } from "../environment-list";
-import type { IconRailAction, IconRailSelectedChange } from "../icon-rail";
-import { TcSessionPanel, type SessionPanelSection, type SessionPanelSectionOpen, type SessionPanelSectionsChange, type SessionPanelSubagentChange } from "../session-panel";
+import type { EnvironmentTogglesChange } from "../environment-list";
+import type { IconRailSelectedChange } from "../icon-rail";
+import { type SessionPanelSection, type SessionPanelSectionsChange, type SessionPanelSubagentChange } from "../session-panel";
 import type { Subagent } from "../subagent-list";
 import { h, useControlled } from "./internal";
+import { RawSessionPanel } from "./raw/session-panel";
 
 export type { SessionPanelLabels, SessionPanelSection, SessionPanelSectionOpen, SessionPanelSectionsChange, SessionPanelSubagentChange } from "../session-panel";
 
-const RawSessionPanel = createComponent({
-  tagName: "tc-session-panel",
-  elementClass: TcSessionPanel,
-  react: React,
-  events: {
-    onTcSectionsChange: "tc-sections-change" as EventName<CustomEvent<SessionPanelSectionsChange>>,
-    onTcSectionOpen: "tc-section-open" as EventName<CustomEvent<SessionPanelSectionOpen>>,
-    onTcSubagentChange: "tc-subagent-change" as EventName<CustomEvent<SessionPanelSubagentChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<IconRailSelectedChange>>,
-    onTcTogglesChange: "tc-toggles-change" as EventName<CustomEvent<EnvironmentTogglesChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<IconRailAction | ChangeAction | EnvironmentAction>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<ChangeOpen>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSessionPanel>;
 type Owned = "tool" | "toggles" | "sections" | "subagent" | "onTcSelectedChange" | "onTcTogglesChange" | "onTcSectionsChange" | "onTcSubagentChange" | "children";
 export type SessionPanelProps = Omit<RawProps, Owned> & {

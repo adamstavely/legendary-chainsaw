@@ -9,7 +9,7 @@
 “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 
 - **Element:** `<tc-trigger-builder>`
-- **Size:** 43.2 KB gzip · 182.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 43.6 KB gzip · 184.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,7 +204,7 @@ export class TriggerBuilderExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the definition out of the form; a disabled fieldset does the same |
 | `nextRuns` | – | `number[]` | – | The upcoming runs of a schedule (empty for an event trigger) |
 | `summary` | – | `string` | – | The trigger in one sentence |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -213,7 +213,7 @@ export class TriggerBuilderExample {
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | The trigger changed ({ value: TriggerValue }); cancelable – prevent it to control `value` |
 | `tc-webhook-test` | – | Yes | Send test request was pressed ({ url, method, secretHeader, payload }: TriggerWebhookTest); cancelable – prevented, the button doesn't wait for `webhookLast` |
-| `tc-copy` | – | Yes | Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard |
+| `tc-copy` | – | Yes | Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard |
 
 #### Design tokens it reads (73)
 

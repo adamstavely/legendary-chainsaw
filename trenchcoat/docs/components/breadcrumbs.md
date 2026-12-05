@@ -9,7 +9,7 @@
 Where you are in a hierarchy as a trail of links: the current page last, the middle folding into "…" when it doesn't fit or passes `max`, a cancelable `tc-navigate` for routing, and Copy path
 
 - **Element:** `<tc-breadcrumbs>`
-- **Size:** 7.7 KB gzip · 22.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 23.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class BreadcrumbsExample {
 | `copyPath` | `copy-path` | `boolean` | `false` | Adds a button that copies the trail as text |
 | `pathSeparator` | `path-separator` | `string` | `" / "` | What the copied trail is joined with |
 | `label` | `label` | `string` | `"Breadcrumb"` | The navigation landmark's name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

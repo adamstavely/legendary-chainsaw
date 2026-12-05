@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSkillDetail, type SkillDetailEnabledChange, type SkillDetailFileChange, type SkillDetailRemove, type SkillDetailUpdate } from "../skill-detail";
+import { type SkillDetailEnabledChange, type SkillDetailFileChange, type SkillDetailRemove, type SkillDetailUpdate } from "../skill-detail";
 import { h, useControlled } from "./internal";
+import { RawSkillDetail } from "./raw/skill-detail";
 
 export type {
   SkillDetailEnabledChange,
@@ -16,19 +16,6 @@ export type {
   SkillRunOutcome,
 } from "../skill-detail";
 export { defaultSkillDetailLabels, skillRisks } from "../skill-detail";
-
-const RawSkillDetail = createComponent({
-  tagName: "tc-skill-detail",
-  elementClass: TcSkillDetail,
-  react: React,
-  events: {
-    onTcEnabledChange: "tc-enabled-change" as EventName<CustomEvent<SkillDetailEnabledChange>>,
-    onTcFileChange: "tc-file-change" as EventName<CustomEvent<SkillDetailFileChange>>,
-    onTcUpdate: "tc-update" as EventName<CustomEvent<SkillDetailUpdate>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<Record<string, never>>>,
-    onTcRemove: "tc-remove" as EventName<CustomEvent<SkillDetailRemove>>,
-  },
-});
 
 type Owned = "heading" | "enabled" | "file" | "onTcEnabledChange" | "onTcFileChange" | "onTcUpdate" | "onTcExport" | "onTcRemove" | "children";
 export type SkillDetailProps = Omit<React.ComponentProps<typeof RawSkillDetail>, Owned> & {

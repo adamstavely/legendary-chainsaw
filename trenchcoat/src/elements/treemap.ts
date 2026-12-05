@@ -65,6 +65,7 @@ export class TcTreemap<T = Row> extends TcChartElement<Cell<T>, T> {
   @property({ converter: { fromAttribute: (v: string | null) => v !== "false" } }) accessor sort = true;
 
   protected override readonly kind = "Treemap";
+  protected override sums = true;
   protected override readonly icon = treemapIcon;
   protected override defaultDuration = 700;
   protected override stagger = 45;

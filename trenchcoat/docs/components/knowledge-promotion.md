@@ -9,7 +9,7 @@
 Promote a verified fact into shared team knowledge against a checklist, with disputed facts side by side
 
 - **Element:** `<tc-knowledge-promotion>`
-- **Size:** 9.9 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,14 +201,14 @@ export class KnowledgePromotionExample {
 | `noDispute` | `no-dispute` | `boolean` | `false` | Hides Dispute, for people who can promote but not dispute |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
 | `ready` | – | `` | – | Every required condition is met |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-promote` | – | Yes | Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }); cancelable – prevent it to save first and set `status` yourself |
+| `tc-promote` | – | Yes | Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }: KnowledgePromote); cancelable – prevent it to save first and set `status` yourself |
 | `tc-dispute` | – | Yes | The dispute form was sent (KnowledgeDispute – detail: { reason, version: the corrected wording, or "" }); cancelable – prevent it to keep the form open, e.g. while saving |
 
 #### Design tokens it reads (89)

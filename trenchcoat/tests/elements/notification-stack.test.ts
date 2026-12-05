@@ -22,6 +22,9 @@ describe("tc-notification-stack", () => {
   test("the host is the root and the region, named Notifications", async () => {
     const el = await fixture<TcNotificationStack>(html`<tc-notification-stack .notices=${[a]}></tc-notification-stack>`);
     expect(el.dataset.ui).toBe("ns");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Notifications");

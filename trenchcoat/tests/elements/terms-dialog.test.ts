@@ -3,7 +3,7 @@ import axe from "axe-core";
 import * as React from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/index";
 import { TermsDialog } from "../../src/elements/react";
@@ -58,11 +58,11 @@ describe("tc-terms-dialog", () => {
   test("host, both looks, and closed by default", async () => {
     const el = await fixture<TcTermsDialog>(html`<tc-terms-dialog></tc-terms-dialog>`);
     expect(el.dataset.ui).toBe("tdlg");
-    expect(el.dataset.look).toBe("standard");
-    expect(dlg(el).open).toBe(false);
-    el.look = "clean";
-    await settle();
     expect(el.dataset.look).toBe("clean");
+    expect(dlg(el).open).toBe(false);
+    el.look = "standard";
+    await settle();
+    expect(el.dataset.look).toBe("standard");
   });
 
   test("opens as a modal named by its heading, with the version and date, and focus on the text", async () => {
@@ -75,7 +75,7 @@ describe("tc-terms-dialog", () => {
     const title = el.querySelector("h2.tc-head__title")!;
     expect(title.textContent).toBe("Terms of Service");
     expect(d.getAttribute("aria-labelledby")).toBe(title.id);
-    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Version 4.0 · Effective 1 November 2026");
+    expect(el.querySelector(".tc-head__meta")!.textContent).toBe("Version 4.0 · Effective 1 November 2026");
     expect(document.activeElement).toBe(doc(el));
     expect(doc(el).getAttribute("role")).toBe("region");
     expect(doc(el).getAttribute("aria-label")).toBe("Terms of Service text");
@@ -87,6 +87,43 @@ describe("tc-terms-dialog", () => {
     expect(document.documentElement.style.overflow).toBe("");
     expect(document.activeElement).toBe(opener);
   });
+
+  for (const look of ["standard", "clean"] as const) {
+    test(`${look}: acknowledger – "I, {name}, Acknowledge & Agree that:", the version and date under the close button on the same line`, async () => {
+      const was = [innerWidth, innerHeight] as const;
+      const right = (e: Element) => e.getBoundingClientRect().right;
+      const lineOf = (e: Element) => e.getBoundingClientRect().bottom;
+      try {
+        await page.viewport(1000, 800);
+        const el = await opened({ acknowledger: "Rowan Reyes", look });
+        const ack = el.querySelector<HTMLElement>(".tc-head__sub .ui-tdlg__ack")!;
+        const meta = el.querySelector<HTMLElement>(".tc-head__aside .tc-head__meta")!;
+        const close = el.querySelector<HTMLElement>(".ui-tdlg__close")!;
+        expect(ack.textContent!.replace(/\s+/g, " ").trim()).toBe("I, Rowan Reyes, Acknowledge & Agree that:");
+        expect(meta.textContent).toBe("Version 4.0 · Effective 1 November 2026");
+        // Under the close button, its right edge with the button's, and level with the acknowledgement
+        expect(meta.getBoundingClientRect().top).toBeGreaterThanOrEqual(close.getBoundingClientRect().bottom - 1);
+        expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
+        expect(Math.abs(lineOf(meta) - lineOf(ack))).toBeLessThan(3);
+        // Without a name: no acknowledgement, the version and date still under the close button
+        el.acknowledger = "";
+        await settle();
+        expect(el.querySelector(".ui-tdlg__ack")).toBeNull();
+        expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
+        // Narrow: still under the close button, against the right edge
+        el.acknowledger = "Rowan Reyes";
+        await page.viewport(360, 800);
+        await settle();
+        await frame();
+        expect(meta.getBoundingClientRect().top).toBeGreaterThanOrEqual(close.getBoundingClientRect().bottom - 1);
+        expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
+        el.open = false;
+        await settle();
+      } finally {
+        await page.viewport(was[0], was[1]);
+      }
+    });
+  }
 
   test("sections: numbered headings, text as paragraphs and lists, rich bodies, Updated marks", async () => {
     const node = document.createElement("p");

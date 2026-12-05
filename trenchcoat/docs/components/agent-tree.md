@@ -9,7 +9,7 @@
 Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 
 - **Element:** `<tc-agent-tree>`
-- **Size:** 15.7 KB gzip · 59.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.1 KB gzip · 60.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,7 +197,7 @@ export class AgentTreeExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.42" |
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with each answer (as well as tc-resolve). May return a promise: the answer's buttons wait, and if it rejects the window stays open and says so |
 | `selectable` | `selectable` | `boolean` | `false` | The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -260,9 +260,7 @@ export class AgentTreeExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `onCollapsedChange={…}` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
 | `tc-select` | No | `el.addEventListener("tc-select", (e) => …)` | `onSelect={…}` | `@tc-select="…"` | `(tc-select)="…($event)"` | `el.addEventListener("tc-select", …)` |
-| `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `ref.current.addEventListener("tc-resolve", …)` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `onTcResolve={…}` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
 
 ### Controlled
 
@@ -529,6 +527,8 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 - Set `started` and `ended` so the cards show how long each agent took; pass `now` to drive the clock yourself.
 - Return a promise from `resolver` (`onResolve` in React) so the buttons wait and a failure is shown.
 - Set `selectable` (`onSelect` in React) when a card can open the agent's log.
+- To steer one agent of the run, pair it with `agent-steering`: on `tc-select`, show an Agent Steering for that agent
+  beside or under the tree – its plan, a note box, and Pause and Resume (`pausable`, `resumable`).
 
 ### Don't
 
@@ -540,6 +540,7 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 - [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 - [Agent Lanes](agent-lanes.md) – Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
+- [Agent Steering](agent-steering.md) – Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 - [Fan-out Grid](fan-out-grid.md) – One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 

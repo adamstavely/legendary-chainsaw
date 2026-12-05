@@ -9,7 +9,7 @@
 A form the server describes – a HAL-FORMS document drawn as controls, every type and inline or linked options, checked by its rules and sent as its template asks, as JSON, form encoding or a query string
 
 - **Element:** `<tc-hal-form>`
-- **Size:** 25.1 KB gzip · 90.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.5 KB gzip · 91.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,7 +187,7 @@ export class HalFormExample {
 | `variables` | – | `Record<string, unknown>` | `{}` | Values for templated `value`s and `options.link.href`s |
 | `fetcher` | – | `HalFormFetcher \| undefined` | `undefined` | Replaces fetch for every request it makes, e.g. to add auth |
 | `labels` | – | `Partial<HalFormLabels>` | `{}` | Replaces any of the words: "Submit", the messages… |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -58,7 +58,7 @@ describe("tc-session-context-bar", () => {
   test("the host is the root, a region named by its label; it sticks by default", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("scxb");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Session terms");
     expect(el.hasAttribute("data-sticky")).toBe(true);

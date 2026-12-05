@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTaskBoard, type Task, type TaskBoardTasksChange, type TaskStatus as ElementStatus } from "../task-board";
+import { type Task, type TaskBoardTasksChange, type TaskStatus as ElementStatus } from "../task-board";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawTaskBoard } from "./raw/task-board";
 
 export type { Task, TaskBoardTasksChange, TaskChangeKind, TaskLabel, TaskPerson } from "../task-board";
 export { taskPriorityNames } from "../task-board";
@@ -9,12 +9,6 @@ export { taskPriorityNames } from "../task-board";
 /** A column: its icon may be a React node */
 export type TaskStatus = Omit<ElementStatus, "icon"> & { icon?: React.ReactNode };
 
-const RawTaskBoard = createComponent({
-  tagName: "tc-task-board",
-  elementClass: TcTaskBoard,
-  react: React,
-  events: { onTcTasksChange: "tc-tasks-change" as EventName<CustomEvent<TaskBoardTasksChange>> },
-});
 type RawTaskBoardProps = React.ComponentProps<typeof RawTaskBoard>;
 export type TaskBoardProps = Omit<RawTaskBoardProps, "tasks" | "statuses" | "onTcTasksChange" | "onChange"> & {
   /** The tasks (controlled) – pass `onTasksChange` with it. Leave undefined to start from `defaultTasks` */

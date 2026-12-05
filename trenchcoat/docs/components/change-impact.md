@@ -9,7 +9,7 @@
 Did a change make the agent better or worse – before against after per judge criterion as a dumbbell, the difference and a verdict in words (Better, likely · No clear change · Worse, likely) from the counts, cost and latency, sample sizes, a summing-up line and a segment switch
 
 - **Element:** `<tc-change-impact>`
-- **Size:** 8.7 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class ChangeImpactExample {
 | `z` | `z` | `number` | `1.96` | How many standard errors make a difference "likely" |
 | `currency` | `currency` | `string` | `"USD"` | The currency of `cost` |
 | `locale` | `locale` | `string` | `"en-US"` | Formats numbers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 Work passing from one person to another – summary, open items and commitments, each acknowledged by the receiver, blocked when they lack access
 
 - **Element:** `<tc-handoff-brief>`
-- **Size:** 11.7 KB gzip · 42.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 43.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -235,7 +235,7 @@ export class HandoffBriefExample {
 | `handoffState` | `handoff-state` | `HandoffBriefHandoffState` | `""` | "sent" once the run is handed off and waiting for the receiver; the element sets it when tc-handoff isn't prevented |
 | `takesOver` | – | `string[]` | `["Its pending approvals", "Its notifications", "Stopping or pausing it"]` | What the receiver takes over with the run, one line each |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the run's start time |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -74,7 +74,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -96,13 +96,13 @@
     {
      "name": "tc-skip",
      "detail": "",
-     "description": "An item was skipped ({ id }); cancelable",
+     "description": "An item was skipped ({ id: string }); cancelable",
      "cancelable": true
     },
     {
      "name": "tc-undo",
      "detail": "",
-     "description": "The last submit was undone ({ id }); cancelable",
+     "description": "The last submit was undone ({ id: string }); cancelable",
      "cancelable": true
     },
     {
@@ -573,7 +573,7 @@
   "windowed": false
  },
  "size": {
-  "min": 42584,
-  "gzip": 12647
+  "min": 44089,
+  "gzip": 13061
  }
 }

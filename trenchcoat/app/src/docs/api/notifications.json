@@ -186,7 +186,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -202,31 +202,31 @@
     {
      "name": "tc-read-change",
      "detail": "",
-     "description": "A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }`. Cancelable: preventDefault() and the app changes it",
+     "description": "A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }: NotificationsReadChange`. Cancelable: preventDefault() and the app changes it",
      "cancelable": true
     },
     {
      "name": "tc-mark-all-read",
      "detail": "",
-     "description": "Mark all as read was chosen; detail `{ ids, items }`. Cancelable: preventDefault() and the app marks them",
+     "description": "Mark all as read was chosen; detail `{ ids, items }: NotificationsMarkAllRead`. Cancelable: preventDefault() and the app marks them",
      "cancelable": true
     },
     {
      "name": "tc-dismiss",
      "detail": "",
-     "description": "A notification's dismiss button was used; detail `{ id, item, items }` (`items` without it). Cancelable: preventDefault() and the app removes it",
+     "description": "A notification's dismiss button was used; detail `{ id, item, items }: NotificationsDismiss` (`items` without it). Cancelable: preventDefault() and the app removes it",
      "cancelable": true
     },
     {
      "name": "tc-action",
      "detail": "",
-     "description": "An inline action was chosen; detail `{ id, action, item }`. Cancelable: preventDefault() keeps the notification unread",
+     "description": "An inline action was chosen; detail `{ id, action, item }: NotificationsAction`. Cancelable: preventDefault() keeps the notification unread",
      "cancelable": true
     },
     {
      "name": "tc-item-open",
      "detail": "",
-     "description": "A notification was opened (clicked, or Enter on it); detail `{ id, item }`. Cancelable: preventDefault() stops its link being followed (route it yourself)",
+     "description": "A notification was opened (clicked, or Enter on it); detail `{ id, item }: NotificationsItemOpen`. Cancelable: preventDefault() stops its link being followed (route it yourself)",
      "cancelable": true
     },
     {
@@ -244,7 +244,7 @@
     {
      "name": "tc-load-more",
      "detail": "",
-     "description": "Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself",
+     "description": "Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }: NotificationsLoadMore`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself",
      "cancelable": true
     },
     {
@@ -1183,7 +1183,7 @@
   "windowed": false
  },
  "size": {
-  "min": 63781,
-  "gzip": 18891
+  "min": 65285,
+  "gzip": 19300
  }
 }

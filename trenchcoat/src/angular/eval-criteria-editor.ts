@@ -35,7 +35,7 @@ export class EvalCriteriaEditor {
   @Input() set trying(v: TcEvalCriteriaEditor["trying"] | "" | "true" | "false") {
     this.#el.trying = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcEvalCriteriaEditor["look"]) {
     this.#el.look = v;
   }
@@ -54,8 +54,8 @@ export class EvalCriteriaEditor {
    */
   @Output("tc-try") readonly tcTry = new EventEmitter<CustomEvent<EvalCriteriaTry>>();
   /**
-   * The judge prompt was copied ({ prompt }); cancelable – prevented, nothing is copied
+   * The judge prompt was copied ({ prompt: string }); cancelable – prevented, nothing is copied
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-prompt-copy") readonly tcPromptCopy = new EventEmitter<CustomEvent<{ prompt: unknown }>>();
+  @Output("tc-prompt-copy") readonly tcPromptCopy = new EventEmitter<CustomEvent<{ prompt: string }>>();
 }

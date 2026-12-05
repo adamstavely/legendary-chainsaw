@@ -57,6 +57,7 @@ export class TcStreamGraph<T = Row> extends TcChartElement<Layer, T> {
   @property({ converter: { fromAttribute: (v: string | null) => v !== "false" } }) accessor reorder = true;
 
   protected override readonly kind = "Streamgraph";
+  protected override sums = true;
   protected override readonly icon = streamIcon;
   protected override defaultDuration = 1100;
   protected override stagger = 60;

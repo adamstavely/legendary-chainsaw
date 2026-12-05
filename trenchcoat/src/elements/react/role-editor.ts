@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRoleEditor, type Role, type RoleDiff, type RoleEditCause, type RolesChange, type RolesSave } from "../role-editor";
+import { type Role, type RoleDiff, type RoleEditCause, type RolesChange, type RolesSave } from "../role-editor";
 import { h, useControlled } from "./internal";
+import { RawRoleEditor } from "./raw/role-editor";
 
 export type { Role, RoleDiff, RoleEditCause, RolePermission, RolePermissionGroup, RolesChange, RolesSave } from "../role-editor";
 export { defaultRolePermissionGroups } from "../role-editor";
 
-const RawRoleEditor = createComponent({
-  tagName: "tc-role-editor",
-  elementClass: TcRoleEditor,
-  react: React,
-  events: {
-    onTcRolesChange: "tc-roles-change" as EventName<CustomEvent<RolesChange>>,
-    onTcRolesSave: "tc-roles-save" as EventName<CustomEvent<RolesSave>>,
-  },
-});
 type Owned = "heading" | "roles" | "saved" | "onTcRolesChange" | "onTcRolesSave" | "children";
 export type RoleEditorProps = Omit<React.ComponentProps<typeof RawRoleEditor>, Owned> & {
   /** The heading, and the grid's name */

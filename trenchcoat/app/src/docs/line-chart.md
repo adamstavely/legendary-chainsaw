@@ -45,7 +45,7 @@ keyboard keeps its own place. It works on every chart.
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading, description and the Table button
+1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Line** `.tc-xy__line` – one per series; the emphasised one thicker, in the accent
 3. **Dot** `.tc-xy__dot` – the points, when there are few
 4. **Band** `.tc-xy__band` – the range round a line, from `lower` to `upper`
@@ -75,9 +75,14 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
 ## Screen readers
 
 - The plot is a group named by the heading, with the chart described in words (the series, the range of x and the number of points).
-- A table of every value is always there for screen readers; the Table button shows it to everyone.
+- A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the point with its value and position ("Imaging: 96, 2 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

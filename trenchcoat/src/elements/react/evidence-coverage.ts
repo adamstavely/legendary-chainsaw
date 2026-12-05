@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEvidenceCoverage, type EvidenceCoverageOpenChange, type CoverageRequestDetail, type CoverageSource } from "../evidence-coverage";
+import { type EvidenceCoverageOpenChange, type CoverageRequestDetail, type CoverageSource } from "../evidence-coverage";
 import { h, useControlled } from "./internal";
+import { RawEvidenceCoverage } from "./raw/evidence-coverage";
 
 export type { CoverageRequest, CoverageRequestDetail, CoverageRequestResolver, CoverageSource, EvidenceCoverageStatus } from "../evidence-coverage";
 
-const RawEvidenceCoverage = createComponent({
-  tagName: "tc-evidence-coverage",
-  elementClass: TcEvidenceCoverage,
-  react: React,
-  events: {
-    onTcCoverageRequest: "tc-coverage-request" as EventName<CustomEvent<CoverageRequestDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<EvidenceCoverageOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEvidenceCoverage>;
 type Owned = "heading" | "open" | "onTcCoverageRequest" | "onTcOpenChange" | "children";
 export type EvidenceCoverageProps = Omit<RawProps, Owned> & {

@@ -1,24 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcImageGrid, type ImageGridCompareChange, type ImageGridSplitChange, type ImageGridTile, type ImageGridTileEvent, type ImageGridTilesChange } from "../image-grid";
+import { type ImageGridCompareChange, type ImageGridSplitChange, type ImageGridTile, type ImageGridTileEvent, type ImageGridTilesChange } from "../image-grid";
 import { h, useControlled } from "./internal";
+import { RawImageGrid } from "./raw/image-grid";
 
 export type { ImageGridAction, ImageGridBadgeTone, ImageGridTile, ImageGridTileStatus } from "../image-grid";
 
-const RawImageGrid = createComponent({
-  tagName: "tc-image-grid",
-  elementClass: TcImageGrid,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<ImageGridTileEvent>>,
-    onTcRegenerate: "tc-regenerate" as EventName<CustomEvent<ImageGridTileEvent>>,
-    onTcUpscale: "tc-upscale" as EventName<CustomEvent<ImageGridTileEvent>>,
-    onTcDownload: "tc-download" as EventName<CustomEvent<ImageGridTileEvent>>,
-    onTcTilesChange: "tc-tiles-change" as EventName<CustomEvent<ImageGridTilesChange>>,
-    onTcCompareChange: "tc-compare-change" as EventName<CustomEvent<ImageGridCompareChange>>,
-    onTcSplitChange: "tc-split-change" as EventName<CustomEvent<ImageGridSplitChange>>,
-  },
-});
 type RawImageGridProps = React.ComponentProps<typeof RawImageGrid>;
 
 export type ImageGridOwnProps = {

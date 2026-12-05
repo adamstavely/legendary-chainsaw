@@ -130,7 +130,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -158,7 +158,7 @@
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard",
+     "description": "Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard",
      "cancelable": true
     }
    ],
@@ -785,7 +785,7 @@
   "windowed": false
  },
  "size": {
-  "min": 186953,
-  "gzip": 44228
+  "min": 188465,
+  "gzip": 44626
  }
 }

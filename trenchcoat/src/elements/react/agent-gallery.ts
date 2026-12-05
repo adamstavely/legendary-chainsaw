@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentGallery, type GalleryIndexChange } from "../agent-gallery";
+import { type GalleryIndexChange } from "../agent-gallery";
 import { h, useControlled } from "./internal";
+import { RawAgentGallery } from "./raw/agent-gallery";
 
 export type { GalleryIndexChange, GalleryItem } from "../agent-gallery";
 export { defaultGalleryItems } from "../agent-gallery";
 
-const RawAgentGallery = createComponent({
-  tagName: "tc-agent-gallery",
-  elementClass: TcAgentGallery,
-  react: React,
-  events: {
-    onTcIndexChange: "tc-index-change" as EventName<CustomEvent<GalleryIndexChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentGallery>;
 type Owned = "heading" | "index" | "onTcIndexChange" | "children";
 export type AgentGalleryProps = Omit<RawProps, Owned> & {

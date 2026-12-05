@@ -9,7 +9,7 @@
 One question an agent needs answered before it carries on, docked above the composer – how long it has waited, numbered options with one recommended (focused, never picked), 1–9 to pick, Something else, or Approve and Decline with a reason, a queue to step through, and a receipt with Undo
 
 - **Element:** `<tc-decision-card>`
-- **Size:** 11.2 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 40.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -219,7 +219,7 @@ export class DecisionCardExample {
 | `decision` | – | `DecisionCardMade \| null` | `null` | What was sent – the receipt reads it |
 | `undoMs` | `undo-ms` | `number` | `6000` | How long Undo stays on the receipt, in ms (0 hides it) |
 | `labels` | – | `Partial<DecisionCardLabels>` | `{}` | Words the page can change, merged over defaultDecisionCardLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

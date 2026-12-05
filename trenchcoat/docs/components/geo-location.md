@@ -9,7 +9,7 @@
 Coordinates made useful – decimal or degrees-minutes-seconds, Copy, Open in Google Maps, Apple Maps, OpenStreetMap, Bing or your own tools, and an embedded map that loads nothing until Show map
 
 - **Element:** `<tc-geo-location>`
-- **Size:** 9.9 KB gzip · 29.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,7 +197,7 @@ export class GeoLocationExample {
 | `embed` | `embed` | `GeoEmbed` | `"click"` | The embedded map: "click" waits for Show map (nothing loads until then), "auto" shows it at once, "off" has none |
 | `embedSrc` | `embed-src` | `string` | `"https://www.openstreetmap.org/export/embed.html?bbox={bbox}&layer=mapnik&marker={lat},{lng}"` | The embedded map's address as a template with {lat} {lng} {zoom} {label} {bbox}; by default OpenStreetMap's embed |
 | `embedNote` | `embed-note` | `string \| undefined` | `undefined` | Says where the map loads from under Show map, e.g. "The map loads from openstreetmap.org" – by default the embed's host |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

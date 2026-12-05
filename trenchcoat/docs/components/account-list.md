@@ -9,7 +9,7 @@
 The financial accounts linked to a person or a company – institution, type, an IBAN-style identifier masked until shown one at a time, a balance or flagged amount and a status each (Monitored, Flagged, Under review, Closed or your own), with your own stats above
 
 - **Element:** `<tc-account-list>`
-- **Size:** 8.5 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class AccountListExample {
 | `revealed` | – | `string[]` | `[]` | The ids whose identifiers are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault() |
 | `currency` | `currency` | `string` | `"EUR"` | The currency for amounts that don't name their own, e.g. "EUR" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for amounts, e.g. "fr-FR"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

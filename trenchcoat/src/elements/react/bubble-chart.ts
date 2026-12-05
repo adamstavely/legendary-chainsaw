@@ -1,25 +1,14 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBubbleChart, type BubbleGroupsChange } from "../bubble-chart";
+import { type BubbleGroupsChange } from "../bubble-chart";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
+import { RawBubbleChart } from "./raw/bubble-chart";
 
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 export type { ChartEvent } from "../internal/chart/types";
 export type { BubbleGroupsChange, BubbleStat, BubbleTrend } from "../bubble-chart";
 
-const RawBubbleChart = createComponent({
-  tagName: "tc-bubble-chart",
-  elementClass: TcBubbleChart,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
-    onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
-    onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
-    onTcGroupsChange: "tc-groups-change" as EventName<CustomEvent<BubbleGroupsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawBubbleChart>;
 type Owned = "heading" | "view" | "groups" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcGroupsChange" | "children";
 export type BubbleChartProps = Omit<RawProps, Owned> & {
@@ -29,7 +18,7 @@ export type BubbleChartProps = Omit<RawProps, Owned> & {
   view?: ChartView;
   /** The view on mount when `view` isn't controlled */
   defaultView?: ChartView;
-  /** The Table button was pressed */
+  /** View table or View as chart was picked in the ⋮ menu */
   onViewChange?: (view: ChartView) => void;
   /** The pointer or keyboard moved to a mark (null: off them) */
   onMarkHover?: (event: ChartEvent | null) => void;

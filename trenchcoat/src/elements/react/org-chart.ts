@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcOrgChart, type OrgChartExpandedChange, type OrgChartFilterChange, type OrgChartPerson, type OrgChartSelectedChange } from "../org-chart";
+import { type OrgChartExpandedChange, type OrgChartFilterChange, type OrgChartPerson, type OrgChartSelectedChange } from "../org-chart";
 import { h, useControlled } from "./internal";
+import { RawOrgChart } from "./raw/org-chart";
 
 export type { OrgChartEscalation, OrgChartLayout, OrgChartNodeKind, OrgChartPerson, OrgChartPersonStatus } from "../org-chart";
 
-const RawOrgChart = createComponent({
-  tagName: "tc-org-chart",
-  elementClass: TcOrgChart,
-  react: React,
-  events: {
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<OrgChartExpandedChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<OrgChartSelectedChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<OrgChartFilterChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawOrgChart>;
 type Owned = "heading" | "expanded" | "selected" | "filter" | "onTcExpandedChange" | "onTcSelectedChange" | "onTcFilterChange" | "children";
 export type OrgChartProps = Omit<RawProps, Owned> & {

@@ -1,17 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcModelSettings, type ModelSettingsChange, type ModelSettingsValue } from "../model-settings";
+import { type ModelSettingsChange, type ModelSettingsValue } from "../model-settings";
 import { h, useControlled } from "./internal";
+import { RawModelSettings } from "./raw/model-settings";
 
 export type { ModelParam, ModelParamValue, ModelSettingsConflict, ModelSettingsModel, ModelSettingsPreset, ModelSettingsValue } from "../model-settings";
 export { defaultModelConflicts, defaultModelParams, defaultModelPresets, formatModelParam } from "../model-settings";
-
-const RawModelSettings = createComponent({
-  tagName: "tc-model-settings",
-  elementClass: TcModelSettings,
-  react: React,
-  events: { onTcValueChange: "tc-value-change" as EventName<CustomEvent<ModelSettingsChange>> },
-});
 
 type RawProps = React.ComponentProps<typeof RawModelSettings>;
 export type ModelSettingsProps = Omit<RawProps, "value" | "defaultValue" | "heading" | "onTcValueChange" | "onChange"> & {

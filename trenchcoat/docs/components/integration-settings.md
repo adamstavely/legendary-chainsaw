@@ -9,7 +9,7 @@
 Settings card for a connected service – on/off switch, API key, validated site address, time zone and a save bar
 
 - **Element:** `<tc-integration-settings>`
-- **Size:** 14.0 KB gzip · 54.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 55.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class IntegrationSettingsExample {
 | `saveValues` | – | `IntegrationSaver \| undefined` | `undefined` | Called with all values when Save is pressed |
 | `toggleEnabled` | – | `IntegrationToggler \| undefined` | `undefined` | Called when the switch flips |
 | `demo` | `demo` | `boolean` | `false` | Demo mode: keys are made up silently when generateKey is missing |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

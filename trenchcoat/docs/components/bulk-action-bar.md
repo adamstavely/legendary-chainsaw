@@ -9,7 +9,7 @@
 What can be done to everything selected – how many, the page's actions, Select all and Clear, a question before danger, and Undo for a few seconds afterwards
 
 - **Element:** `<tc-bulk-action-bar>`
-- **Size:** 6.2 KB gzip · 17.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.6 KB gzip · 19.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -161,7 +161,7 @@ export class BulkActionBarExample {
 | `undoSeconds` | `undo-seconds` | `number` | `8` | How long Undo stays, in seconds |
 | `sticky` | `sticky` | `boolean` | `false` | Stay at the bottom of the scrolling area |
 | `labels` | – | `Partial<BulkActionBarLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSpendLimits, type SpendDefaultLimit, type SpendDefaultLimitChange, type SpendLimit, type SpendLimitsChange } from "../spend-limits";
+import { type SpendDefaultLimit, type SpendDefaultLimitChange, type SpendLimit, type SpendLimitsChange } from "../spend-limits";
 import { h, useControlled } from "./internal";
+import { RawSpendLimits } from "./raw/spend-limits";
 
 export type { SpendDefaultLimit, SpendLimit, SpendLimitAction, SpendLimitKind, SpendLimitPeriod, SpendLimitTarget, SpendLimitsChange } from "../spend-limits";
 
-const RawSpendLimits = createComponent({
-  tagName: "tc-spend-limits",
-  elementClass: TcSpendLimits,
-  react: React,
-  events: {
-    onTcLimitsChange: "tc-limits-change" as EventName<CustomEvent<SpendLimitsChange>>,
-    onTcDefaultLimitChange: "tc-default-limit-change" as EventName<CustomEvent<SpendDefaultLimitChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSpendLimits>;
 type Owned = "heading" | "limits" | "defaultLimit" | "onTcLimitsChange" | "onTcDefaultLimitChange" | "children";
 export type SpendLimitsProps = Omit<RawProps, Owned> & {

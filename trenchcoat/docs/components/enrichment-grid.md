@@ -9,7 +9,7 @@
 A table a model fills in, cell by cell – source columns and sparkle-marked AI columns with their prompt on the header, each cell queued, filling, done with its confidence and source, failed with Retry, or to review; the run counted in words with the time left, Pause / Resume and Retry failed, and only the rows in view drawn
 
 - **Element:** `<tc-enrichment-grid>`
-- **Size:** 10.4 KB gzip · 32.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,7 +202,7 @@ export class EnrichmentGridExample {
 | `selected` | – | `EnrichmentSelection \| null` | `null` | The picked cell (null: none). Changed by picking a cell unless a tc-cell-select listener calls preventDefault() |
 | `threshold` | `threshold` | `number` | `0.6` | Confidence below this (0–1) is called low |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for the counts and percentages |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

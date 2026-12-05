@@ -9,7 +9,7 @@
 Comment feed with filters, runnable /edit commands, resolve and a composer
 
 - **Element:** `<tc-comments-panel>`
-- **Size:** 13.8 KB gzip · 52.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 54.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class CommentsPanelExample {
 | `resolved` | – | `string[]` | `[]` | Ids of resolved comments |
 | `filter` | `filter` | `CommentsFilter` | `"all"` | The filter tab |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button in the header, which fires tc-close |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

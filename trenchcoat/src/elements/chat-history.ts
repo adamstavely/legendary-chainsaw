@@ -133,11 +133,11 @@ const historyIcon = svg`<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3
  * @tag tc-chat-history
  * @fires tc-value-change - A chat was opened (click, Enter); detail `{ value: string | null }`. Cancelable: prevent it to control `value`
  * @fires tc-conversations-change - The list changed (renamed, pinned, moved, deleted, restored); detail `{ conversations }`. Cancelable: prevent it to control `conversations`
- * @fires tc-rename - A chat was renamed; detail `{ id, title }`
- * @fires tc-pin - A chat was pinned or unpinned; detail `{ id, pinned }`
- * @fires tc-move - A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }`
- * @fires tc-delete - A chat was deleted (Undo may still bring it back); detail `{ id, conversation }`
- * @fires tc-restore - Undo brought a deleted chat back; detail `{ id, conversation }`
+ * @fires tc-rename - A chat was renamed; detail `{ id, title }: ChatRenameDetail`
+ * @fires tc-pin - A chat was pinned or unpinned; detail `{ id, pinned }: ChatPinDetail`
+ * @fires tc-move - A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }: ChatMoveDetail`
+ * @fires tc-delete - A chat was deleted (Undo may still bring it back); detail `{ id, conversation }: ChatDeleteDetail`
+ * @fires tc-restore - Undo brought a deleted chat back; detail `{ id, conversation }: ChatDeleteDetail`
  * @fires tc-new-chat - New chat was pressed; detail: null
  * @fires tc-context-change - A chat's summary was loaded as context, or items were removed; detail `{ context, action, chat, items }`: ChatContextChange. Cancelable: prevent it to control `context`
  */
@@ -198,6 +198,8 @@ export class TcChatHistory extends TcElement {
   private typedTimer = 0;
   private deletes = 0;
   private readonly win: RowWindowController;
+  /** The look the window's row height was last set for */
+  private rowLook: string | null = null;
 
   constructor() {
     super();
@@ -621,6 +623,12 @@ export class TcChatHistory extends TcElement {
     }
     if (this.renaming && !this.find(this.renaming)) this.renaming = null;
     if (this.menu && !this.find(this.menu.id)) this.closeMenu();
+    // Each look has its own row height (CSS below): the spacers start from it until a row has been measured
+    const look = this.resolvedLook;
+    if (look !== this.rowLook) {
+      this.rowLook = look;
+      this.win.rowHeight = look === "clean" ? 32 : 34;
+    }
     this.win.compute();
   }
 

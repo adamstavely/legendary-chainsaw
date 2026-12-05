@@ -22,7 +22,7 @@ describe("tc-tips-panel", () => {
   test("the host is the root and the region, named by the heading", async () => {
     const el = await fixture<TcTipsPanel>(html`<tc-tips-panel .tips=${tips}></tc-tips-panel>`);
     expect(el.dataset.ui).toBe("tp");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Tips");
     expect(el.querySelector("h3")!.textContent).toBe("Tips");

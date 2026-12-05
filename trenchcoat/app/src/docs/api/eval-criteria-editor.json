@@ -50,7 +50,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -78,7 +78,7 @@
     {
      "name": "tc-prompt-copy",
      "detail": "",
-     "description": "The judge prompt was copied ({ prompt }); cancelable – prevented, nothing is copied",
+     "description": "The judge prompt was copied ({ prompt: string }); cancelable – prevented, nothing is copied",
      "cancelable": true
     }
    ],
@@ -521,7 +521,7 @@
   "windowed": false
  },
  "size": {
-  "min": 40621,
-  "gzip": 11981
+  "min": 42126,
+  "gzip": 12389
  }
 }

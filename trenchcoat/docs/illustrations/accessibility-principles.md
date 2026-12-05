@@ -9,7 +9,7 @@
 Visual, hearing, motor and cognitive needs on pastel tiles, with arrows up from the four principles that serve them – perceivable, operable, understandable and robust – for an accessibility statement or design guide
 
 - **Element:** `<tc-accessibility-principles>`
-- **Size:** 6.3 KB gzip · 17.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.7 KB gzip · 19.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

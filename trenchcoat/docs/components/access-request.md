@@ -9,7 +9,7 @@
 Ask for access to one piece of data – the resource with its owner and classification in words, the level, how long, a required justification and the fields needed – then where it stands: pending with who decides, approved with the time left, denied with the reason, or expired
 
 - **Element:** `<tc-access-request>`
-- **Size:** 11.6 KB gzip · 39.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 41.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -208,7 +208,7 @@ export class AccessRequestExample {
 | `reason` | `reason` | `string \| undefined` | `undefined` | Why the request was denied |
 | `now` | `now` | `number \| undefined` | `undefined` | The clock for "time left", epoch ms – unset uses an internal clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

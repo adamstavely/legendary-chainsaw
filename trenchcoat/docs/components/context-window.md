@@ -9,7 +9,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - **Element:** `<tc-context-window>`
-- **Size:** 14.0 KB gzip · 55.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.4 KB gzip · 57.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,7 +196,7 @@ export class ContextWindowExample {
 | `cells` | `cells` | `number` | `216` | Number of cells and how many sit in one row |
 | `columns` | `columns` | `number` | `36` | How many cells sit in one row (two thirds of it, at least 8, in a narrow container) |
 | `onCompact` | – | `ContextCompactAction \| undefined` | `undefined` | Called when Compact is pressed; the cells shimmer until the returned promise settles, and a rejection says so and leaves Compact to press again. The signal aborts when the element is removed. Once it settles the part shows its `compact` share at once, until `parts` brings a new size for it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -253,10 +253,8 @@ export class ContextWindowExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-remove-item` | No | `el.addEventListener("tc-remove-item", (e) => …)` | `onRemoveItem={…}` | `@tc-remove-item="…"` | `(tc-remove-item)="…($event)"` | `el.addEventListener("tc-remove-item", …)` |
-| `tc-compact` | No | `el.addEventListener("tc-compact", (e) => …)` | `ref.current.addEventListener("tc-compact", …)` | `@tc-compact="…"` | `(tc-compact)="…($event)"` | `el.addEventListener("tc-compact", …)` |
+| `tc-compact` | No | `el.addEventListener("tc-compact", (e) => …)` | `onTcCompact={…}` | `@tc-compact="…"` | `(tc-compact)="…($event)"` | `el.addEventListener("tc-compact", …)` |
 | `tc-action` | No | `el.addEventListener("tc-action", (e) => …)` | `onClick={…}` | `@tc-action="…"` | `(tc-action)="…($event)"` | `el.addEventListener("tc-action", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 

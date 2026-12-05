@@ -9,7 +9,7 @@
 Rows of an import, checked before they land – cell problems in words (missing, not an email, not a date, not a number, or the page's own), duplicates by a key with Keep this and Merge, All / With problems / Duplicates tabs with counts, cells edited in place, skip and restore, and Import held with the reason until nothing's left to fix or problem rows are skipped
 
 - **Element:** `<tc-import-review>`
-- **Size:** 11.7 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class ImportReviewExample {
 | `skipProblems` | `skip-problems` | `boolean` | `false` | Import leaves out rows with problems and extra duplicates instead of waiting for them. Changed by its checkbox unless a tc-skip-problems-change listener calls preventDefault() |
 | `pageSize` | `page-size` | `number` | `50` | Rows shown at first, and added by Show more rows |
 | `labels` | – | `Partial<ImportReviewLabels>` | `{}` | Words the page can rename, merged over defaultImportReviewLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

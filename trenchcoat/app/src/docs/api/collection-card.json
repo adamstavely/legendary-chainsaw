@@ -114,7 +114,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -122,7 +122,7 @@
     {
      "name": "tc-open",
      "detail": "",
-     "description": "The card or its link was pressed (detail: { href }); cancelable – prevented, a link isn't followed",
+     "description": "The card or its link was pressed (detail: { href: string | null }); cancelable – prevented, a link isn't followed",
      "cancelable": true
     }
    ],
@@ -530,7 +530,7 @@
   "windowed": false
  },
  "size": {
-  "min": 18982,
-  "gzip": 6722
+  "min": 20314,
+  "gzip": 7070
  }
 }

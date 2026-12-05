@@ -67,13 +67,13 @@ export class CollectionCard {
   @Input() set locale(v: TcCollectionCard["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcCollectionCard["look"]) {
     this.#el.look = v;
   }
   /**
-   * The card or its link was pressed (detail: { href }); cancelable – prevented, a link isn't followed
+   * The card or its link was pressed (detail: { href: string | null }); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-open") readonly tcOpen = new EventEmitter<CustomEvent<{ href: TcCollectionCard["href"] }>>();
+  @Output("tc-open") readonly tcOpen = new EventEmitter<CustomEvent<{ href: string | null }>>();
 }

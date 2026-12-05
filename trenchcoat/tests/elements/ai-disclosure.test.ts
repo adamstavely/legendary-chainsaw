@@ -41,6 +41,9 @@ describe("tc-ai-disclosure", () => {
   test("the mark: a button named by its words, in both looks; kind and label set the words", async () => {
     const el = await mark();
     expect(el.dataset.ui).toBe("aid");
+    expect(el.dataset.look).toBe("clean");
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("variant")).toBe("mark");
     const b = markBtn(el);

@@ -9,7 +9,7 @@
 The changes to a set of files – totals, a row per file with its status and lines added and removed, opening to a line diff
 
 - **Element:** `<tc-diff-viewer>`
-- **Size:** 27.2 KB gzip · 102.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.6 KB gzip · 103.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class DiffViewerExample {
 | `steps` | – | `DiffStep[]` | `[]` | A run of edits to walk one at a time, oldest first; set, it shows the current edit's files in place of `files` |
 | `step` | `step` | `number` | `0` | With `steps`, the edit shown – its place in `steps`, from 0 |
 | `playMs` | `play-ms` | `number` | `2500` | With `steps`, how long Play shows each edit, in ms |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

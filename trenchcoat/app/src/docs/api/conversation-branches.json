@@ -82,7 +82,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -90,7 +90,7 @@
     {
      "name": "tc-selected-change",
      "detail": "",
-     "description": "A branch was picked in a switcher, or a new branch was made; detail `{ selected, messageId, index, count }`. Cancelable: prevent it to control `selected`",
+     "description": "A branch was picked in a switcher, or a new branch was made ({ selected, messageId, index, count }: BranchSelectedChange). Cancelable: prevent it to control `selected`",
      "cancelable": true
     },
     {
@@ -102,7 +102,7 @@
     {
      "name": "tc-edit",
      "detail": "",
-     "description": "Send was pressed on an edited message; detail `{ messageId, text, message, respondWith }`. Cancelable: prevent it to drop the edit. Call `respondWith(replies | promise)` to answer the new branch",
+     "description": "Send was pressed on an edited message ({ messageId, text, message, respondWith }: BranchEditDetail). Cancelable: prevent it to drop the edit. Call `respondWith(replies | promise)` to answer the new branch",
      "cancelable": true
     }
    ],
@@ -559,7 +559,7 @@
   "windowed": false
  },
  "size": {
-  "min": 93520,
-  "gzip": 23286
+  "min": 94855,
+  "gzip": 23637
  }
 }

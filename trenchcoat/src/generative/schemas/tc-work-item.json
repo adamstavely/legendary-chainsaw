@@ -26,10 +26,10 @@
         "review": {
           "type": "string"
         },
-        "paused": {
+        "done": {
           "type": "string"
         },
-        "done": {
+        "paused": {
           "type": "string"
         },
         "active": {

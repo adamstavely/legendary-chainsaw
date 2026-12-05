@@ -9,7 +9,7 @@
 An API reference's side navigation – endpoints grouped by resource, each a link with its method as a badge in a colour and a word, its name or (with the Paths switch) its path, deprecated ones struck through; a filter by name, path or method, the current page in view, and tree keys with type-ahead
 
 - **Element:** `<tc-api-reference-nav>`
-- **Size:** 8.9 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,7 +210,7 @@ export class ApiReferenceNavExample {
 | `collapsed` | – | `string[]` | `[]` | The ids of closed groups. Changed by opening and closing unless a tc-collapsed-change listener calls preventDefault() |
 | `hideFilter` | `hide-filter` | `boolean` | `false` | Hide the filter field (for a short reference) |
 | `labels` | – | `Partial<ApiNavLabels>` | `{}` | The words, merged over defaultApiNavLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

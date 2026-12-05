@@ -9,7 +9,7 @@
 Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 
 - **Element:** `<tc-usage-meter>`
-- **Size:** 14.9 KB gzip · 55.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.3 KB gzip · 57.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,7 +206,7 @@ export class UsageMeterExample {
 | `warnAt` | `warn-at` | `number` | `0.8` | Share from which the meter warns (0–1) |
 | `upgradeLabel` | `upgrade-label` | `string` | `"Upgrade"` | Button text while there is room left |
 | `topUpLabel` | `top-up-label` | `string` | `"Add credits"` | Button text near and at the limit |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

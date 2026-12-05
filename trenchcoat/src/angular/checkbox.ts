@@ -51,7 +51,7 @@ export class Checkbox {
   @Input() set required(v: TcCheckbox["required"] | "" | "true" | "false") {
     this.#el.required = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcCheckbox["look"]) {
     this.#el.look = v;
   }

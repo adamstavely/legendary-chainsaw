@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcAiWorkspace,
   defaultAiWorkspaceConversations,
   defaultAiWorkspaceProjects,
   type AiWorkspaceConversationsChange,
@@ -11,20 +9,11 @@ import {
   type AiWorkspaceProject,
 } from "../ai-workspace";
 import { h, useControlled } from "./internal";
+import { RawAiWorkspace } from "./raw/ai-workspace";
 
 export type { AiWorkspaceRespond, AiWorkspaceMessage, AiWorkspaceConversation, AiWorkspaceProject } from "../ai-workspace";
 export { defaultAiWorkspaceConversations, defaultAiWorkspaceProjects } from "../ai-workspace";
 
-const RawAiWorkspace = createComponent({
-  tagName: "tc-ai-workspace",
-  elementClass: TcAiWorkspace,
-  react: React,
-  events: {
-    onTcConversationsChange: "tc-conversations-change" as EventName<CustomEvent<AiWorkspaceConversationsChange>>,
-    onTcProjectsChange: "tc-projects-change" as EventName<CustomEvent<AiWorkspaceProjectsChange>>,
-    onTcShareChat: "tc-share-chat" as EventName<CustomEvent<AiWorkspaceShare>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAiWorkspace>;
 type Owned = "conversations" | "projects" | "onTcConversationsChange" | "onTcProjectsChange" | "onTcShareChat" | "children";
 export type AiWorkspaceProps = Omit<RawProps, Owned> & {

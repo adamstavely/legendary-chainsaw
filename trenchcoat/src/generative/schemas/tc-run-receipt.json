@@ -105,10 +105,10 @@
     "labels": {
       "type": "object",
       "properties": {
-        "failed": {
+        "running": {
           "type": "string"
         },
-        "running": {
+        "failed": {
           "type": "string"
         },
         "succeeded": {
@@ -165,13 +165,13 @@
         "total": {
           "type": "string"
         },
+        "download": {
+          "type": "string"
+        },
         "other": {
           "type": "string"
         },
         "when": {
-          "type": "string"
-        },
-        "download": {
           "type": "string"
         },
         "costliest": {

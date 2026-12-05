@@ -9,7 +9,7 @@
 Fields pulled from a document, each linked to its place on the page – confidence per field, accept, correct or reject, field by field from the keyboard
 
 - **Element:** `<tc-extraction-review>`
-- **Size:** 12.1 KB gzip · 41.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.5 KB gzip · 43.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class ExtractionReviewExample {
 | `source` | `source` | `string \| undefined` | `undefined` | The document the fields came from, e.g. "invoice-2041.pdf" – shown under the heading and in page alt texts |
 | `threshold` | `threshold` | `number` | `0.8` | Confidence below this (0–1) marks a field "Low" so people check it first |
 | `confirmLabel` | `confirm-label` | `string` | `"Confirm"` | The label of the button that hands the reviewed fields back |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

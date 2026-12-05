@@ -114,7 +114,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -130,7 +130,7 @@
     {
      "name": "tc-promote",
      "detail": "",
-     "description": "Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }); cancelable – prevent it to save first and set `status` yourself",
+     "description": "Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }: KnowledgePromote); cancelable – prevent it to save first and set `status` yourself",
      "cancelable": true
     },
     {
@@ -528,7 +528,7 @@
   "windowed": false
  },
  "size": {
-  "min": 35561,
-  "gzip": 10130
+  "min": 37066,
+  "gzip": 10527
  }
 }

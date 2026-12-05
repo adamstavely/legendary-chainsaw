@@ -9,7 +9,7 @@
 One multi-agent run on one screen – its status, duration, cost, tokens, calls and errors on top, who started whom as agent cards with each agent's calls as small bars, and a call opened right under its row with its error first (uses `tool-call-card`)
 
 - **Element:** `<tc-run-inspector>`
-- **Size:** 18.0 KB gzip · 70.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.4 KB gzip · 71.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -45,7 +45,7 @@ calls and “Show N more”. The data is a Trace Waterfall span tree: agents and
 - Where the time of a run went, on one shared axis – use [Trace Waterfall](../components/trace-waterfall.md).
 - Who started whom, without the calls – use [Agent Tree](../components/agent-tree.md).
 - A single call on its own – use [Tool Call Card](../components/tool-call-card.md).
-- What happened across many runs while you were away – use [Agent Recap](../components/agent-recap.md).
+- What happened across many runs while you were away – use [Agent Inbox](../components/agent-inbox.md) with `view="recap"`.
 
 ## Anatomy
 
@@ -220,7 +220,7 @@ export class RunInspectorExample {
 | `callLimit` | `call-limit` | `number` | `6` | How many calls each card shows before "Show N more" |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – dollars by default, e.g. "$0.42" |
 | `labels` | – | `Partial<RunInspectorLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -558,4 +558,4 @@ is a word, never only a colour.
 - [Trace Waterfall](../components/trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 - [Agent Tree](../components/agent-tree.md) – Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 - [Tool Call Card](../components/tool-call-card.md) – An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up
-- [Agent Recap](../components/agent-recap.md) – What your agents did while you were away, for a home page – a small chart of the period with a bar per 15 or 30 minutes stacked by done, failed and needs you and a marker on each notable event, then Needs you, Failed and Done as columns acted on in place, items gliding out as they're handled, and Clear done
+- [Agent Inbox](../components/agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo

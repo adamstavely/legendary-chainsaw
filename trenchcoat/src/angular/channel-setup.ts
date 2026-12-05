@@ -75,7 +75,7 @@ export class ChannelSetup {
   @Input() set labels(v: TcChannelSetup["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcChannelSetup["look"]) {
     this.#el.look = v;
   }
@@ -84,10 +84,10 @@ export class ChannelSetup {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
   }
   /**
-   * Connect was pressed; the page authorizes, then sets `account` ({ step }: { step: "connect" })
+   * Connect was pressed; the page authorizes, then sets `account` ({ step: "connect" })
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-connect") readonly tcConnect = new EventEmitter<CustomEvent<{ step: TcChannelSetup["step"] }>>();
+  @Output("tc-connect") readonly tcConnect = new EventEmitter<CustomEvent<{ step: "connect" }>>();
   /**
    * The step is changing ({ step, previous }: ChannelStepChange); cancelable – prevented, the step stays
    * Types $event; the element dispatches the event itself.

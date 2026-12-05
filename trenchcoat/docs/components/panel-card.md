@@ -9,7 +9,7 @@
 One section of a side panel – a heading, a short value and content that glides open and shut, or a row that opens something else.
 
 - **Element:** `<tc-panel-card>`
-- **Size:** 5.5 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.9 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -164,7 +164,7 @@ export class PanelCardExample {
 | `mode` | `mode` | `PanelCardMode` | `"fold"` | "fold" opens and shuts the content; "link" makes the whole row a button that fires tc-open |
 | `expanded` | `expanded` | `boolean` | `false` | Whether the content shows, in "fold" mode |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a card that sits in something else's surface |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

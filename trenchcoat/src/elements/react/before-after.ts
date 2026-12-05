@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBeforeAfter, type BeforeAfterMode, type BeforeAfterModeChange, type BeforeAfterPositionChange } from "../before-after";
+import { type BeforeAfterMode, type BeforeAfterModeChange, type BeforeAfterPositionChange } from "../before-after";
 import { h, useControlled } from "./internal";
+import { RawBeforeAfter } from "./raw/before-after";
 
 export type { BeforeAfterImage, BeforeAfterMode, BeforeAfterOrientation } from "../before-after";
 
-const RawBeforeAfter = createComponent({
-  tagName: "tc-before-after",
-  elementClass: TcBeforeAfter,
-  react: React,
-  events: {
-    onTcPositionChange: "tc-position-change" as EventName<CustomEvent<BeforeAfterPositionChange>>,
-    onTcModeChange: "tc-mode-change" as EventName<CustomEvent<BeforeAfterModeChange>>,
-  },
-});
 type RawBeforeAfterProps = React.ComponentProps<typeof RawBeforeAfter>;
 
 export type BeforeAfterOwnProps = {

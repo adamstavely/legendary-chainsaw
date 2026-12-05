@@ -29,7 +29,7 @@ const mixed: FanoutTask[] = [
 
 describe("tc-fan-out-grid", () => {
   test("the host is the root, with the look", async () => {
-    const el = await fixture<TcFanOutGrid>(html`<tc-fan-out-grid .tasks=${mixed} .now=${20}></tc-fan-out-grid>`);
+    const el = await fixture<TcFanOutGrid>(html`<tc-fan-out-grid look="standard" .tasks=${mixed} .now=${20}></tc-fan-out-grid>`);
     expect(el.dataset.ui).toBe("fog");
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Fan-out");

@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSynthesisNotes, type SynthesisExport, type SynthesisNote, type SynthesisNotesChange } from "../synthesis-notes";
+import { type SynthesisExport, type SynthesisNote, type SynthesisNotesChange } from "../synthesis-notes";
 import { h, useControlled } from "./internal";
+import { RawSynthesisNotes } from "./raw/synthesis-notes";
 
 export { DEFAULT_SYNTHESIS_SECTIONS, synthesisMarkdown } from "../synthesis-notes";
 export type { SynthesisExport, SynthesisNote, SynthesisSection } from "../synthesis-notes";
 
-const RawSynthesisNotes = createComponent({
-  tagName: "tc-synthesis-notes",
-  elementClass: TcSynthesisNotes,
-  react: React,
-  events: {
-    onTcNotesChange: "tc-notes-change" as EventName<CustomEvent<SynthesisNotesChange>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<SynthesisExport>>,
-  },
-});
 type RawSynthesisNotesProps = React.ComponentProps<typeof RawSynthesisNotes>;
 
 export type SynthesisNotesProps = Omit<RawSynthesisNotesProps, "notes" | "heading" | "noExport" | "onChange" | "onTcNotesChange" | "onTcExport"> & {

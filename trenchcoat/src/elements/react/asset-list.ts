@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAssetList, type Asset, type AssetOpen, type AssetRevealedChange } from "../asset-list";
+import { type Asset, type AssetOpen, type AssetRevealedChange } from "../asset-list";
 import { h, useControlled } from "./internal";
+import { RawAssetList } from "./raw/asset-list";
 
 export type { Asset, AssetGroup, AssetKind, AssetOpen, AssetRevealedChange, AssetTone } from "../asset-list";
 export { defaultAssetStatuses } from "../asset-list";
 
-const RawAssetList = createComponent({
-  tagName: "tc-asset-list",
-  elementClass: TcAssetList,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<AssetOpen>>,
-    onTcRevealedChange: "tc-revealed-change" as EventName<CustomEvent<AssetRevealedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAssetList>;
 type Owned = "heading" | "revealed" | "onTcOpen" | "onTcRevealedChange" | "children";
 export type AssetListProps = Omit<RawProps, Owned> & {

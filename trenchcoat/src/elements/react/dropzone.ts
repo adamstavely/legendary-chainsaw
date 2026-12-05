@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDropzone, type DropzoneUpload, type UploadItem } from "../dropzone";
+import { type DropzoneUpload, type UploadItem } from "../dropzone";
 import { h, useControlled } from "./internal";
+import { RawDropzone } from "./raw/dropzone";
 
 export type { UploadItem, UploadStatus } from "../dropzone";
 
-const RawDropzone = createComponent({
-  tagName: "tc-dropzone",
-  elementClass: TcDropzone,
-  react: React,
-  events: { onTcValueChange: "tc-value-change" as EventName<CustomEvent<{ value: UploadItem[] }>> },
-});
 type RawDropzoneProps = React.ComponentProps<typeof RawDropzone>;
 
 export type DropzoneOwnProps = {

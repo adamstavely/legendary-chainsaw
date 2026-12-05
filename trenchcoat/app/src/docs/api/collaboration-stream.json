@@ -106,7 +106,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -307,7 +307,8 @@
     "onSend"
    ],
    "events": {
-    "tc-filter-change": "onFilterChange"
+    "tc-filter-change": "onFilterChange",
+    "tc-send": "onTcSend"
    }
   }
  ],
@@ -681,7 +682,7 @@
   "windowed": false
  },
  "size": {
-  "min": 89446,
-  "gzip": 25189
+  "min": 90950,
+  "gzip": 25594
  }
 }

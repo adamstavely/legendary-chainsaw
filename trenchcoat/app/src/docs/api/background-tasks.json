@@ -90,7 +90,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -106,25 +106,25 @@
     {
      "name": "tc-task-cancel",
      "detail": "",
-     "description": "Cancel was chosen; detail `{ task, tasks }` (`tasks` without it). Cancelable: preventDefault() and the app cancels it",
+     "description": "Cancel was chosen; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` without it). Cancelable: preventDefault() and the app cancels it",
      "cancelable": true
     },
     {
      "name": "tc-task-retry",
      "detail": "",
-     "description": "Retry was chosen on a failed task; detail `{ task, tasks }` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it",
+     "description": "Retry was chosen on a failed task; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it",
      "cancelable": true
     },
     {
      "name": "tc-task-open",
      "detail": "",
-     "description": "Open was chosen on a done task; detail `{ task, tasks }`. Cancelable: preventDefault() stops a `result.href` link being followed",
+     "description": "Open was chosen on a done task; detail `{ task, tasks }: BackgroundTaskActionDetail`. Cancelable: preventDefault() stops a `result.href` link being followed",
      "cancelable": true
     },
     {
      "name": "tc-clear-finished",
      "detail": "",
-     "description": "Clear finished was chosen; detail `{ cleared, tasks }` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them",
+     "description": "Clear finished was chosen; detail `{ cleared, tasks }: BackgroundTasksClearDetail` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them",
      "cancelable": true
     },
     {
@@ -878,7 +878,7 @@
   "windowed": true
  },
  "size": {
-  "min": 55798,
-  "gzip": 17300
+  "min": 57307,
+  "gzip": 17716
  }
 }

@@ -9,7 +9,7 @@
 Pricing section with a monthly / yearly switch, three plan cards and collapsible details (uses `segmented-control` and `button`)
 
 - **Element:** `<tc-pricing-plans>`
-- **Size:** 21.1 KB gzip · 78.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 80.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,7 +179,7 @@ export class PricingPlansExample {
 | `details` | `details` | `boolean` | `true` | Whether every card's details are open |
 | `currency` | `currency` | `string` | `"$"` | Put before the amount – "$" by default |
 | `billingLabel` | `billing-label` | `string` | `"Billing period"` | The billing switch's accessible name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

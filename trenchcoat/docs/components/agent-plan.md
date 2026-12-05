@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 16.0 KB gzip · 71.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 72.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -200,7 +200,7 @@ export class AgentPlanExample {
 | `rerunnable` | `rerunnable` | `boolean` | `false` | Shows "Run again" once the plan is done (fires tc-run) |
 | `runner` | – | `((steps: AgentPlanStep[]) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on run (as well as tc-run). May return a promise: the button waits, and if it rejects the plan stays in review and says so |
 | `retrier` | – | `((stepId: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on retry (as well as tc-retry). May return a promise: the button waits, and says so if it rejects |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -259,11 +259,9 @@ export class AgentPlanExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-steps-change` | Yes | `el.addEventListener("tc-steps-change", (e) => …)` | `onChange={…}` | `@tc-steps-change="…"` | `(tc-steps-change)="…($event)"` | `el.addEventListener("tc-steps-change", …)` |
-| `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `ref.current.addEventListener("tc-run", …)` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
-| `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `ref.current.addEventListener("tc-retry", …)` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
+| `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `onTcRun={…}` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
+| `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `onTcRetry={…}` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
 | `tc-cancel` | No | `el.addEventListener("tc-cancel", (e) => …)` | `onCancel={…}` | `@tc-cancel="…"` | `(tc-cancel)="…($event)"` | `el.addEventListener("tc-cancel", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 

@@ -27,7 +27,7 @@ Ported from ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Bar** `.ui-fnl__bar` – one per step, as wide as its count; the emphasised one in the accent
 3. **Neck** `.ui-fnl__neck` – the curve joining a step to the next
 4. **Name and count** `.tc-chart__value` – at the left of each bar; the rate at the right
@@ -55,10 +55,15 @@ setting) draws everything at once.
 ## Screen readers
 
 - The plot is a group named by the heading, described in words ("6 steps: Ideas logged 212, Drafted 148 (70%), …").
-- A table of every step's count and rate is always there for screen readers; the Table button shows it to everyone.
+- A table of every step's count and rate is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the step with its count, rate and position ("Drafted: 148 · 70% of previous step,
   2 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

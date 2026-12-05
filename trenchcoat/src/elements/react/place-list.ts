@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPlaceList, type PlaceRecord, type PlaceSelectedChange } from "../place-list";
+import { type PlaceRecord, type PlaceSelectedChange } from "../place-list";
 import { h, useControlled } from "./internal";
+import { RawPlaceList } from "./raw/place-list";
 
 export type { PlaceIcon, PlaceRecord, PlaceSelectedChange, PlaceTone } from "../place-list";
 export { defaultPlaceStatuses, defaultPlaceTypes } from "../place-list";
 
-const RawPlaceList = createComponent({
-  tagName: "tc-place-list",
-  elementClass: TcPlaceList,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<PlaceSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPlaceList>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type PlaceListProps = Omit<RawProps, Owned> & {

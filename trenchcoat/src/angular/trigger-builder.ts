@@ -67,7 +67,7 @@ export class TriggerBuilder {
   @Input() set disabled(v: TcTriggerBuilder["disabled"] | "" | "true" | "false") {
     this.#el.disabled = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTriggerBuilder["look"]) {
     this.#el.look = v;
   }
@@ -86,8 +86,8 @@ export class TriggerBuilder {
    */
   @Output("tc-webhook-test") readonly tcWebhookTest = new EventEmitter<CustomEvent<TriggerWebhookTest>>();
   /**
-   * Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard
+   * Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: unknown }>>();
+  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: string }>>();
 }

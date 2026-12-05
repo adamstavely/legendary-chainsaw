@@ -40,7 +40,7 @@ Unlike [Relationship Graph](#/relationship-graph), nothing is put in the middle,
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the legend of groups, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the legend of groups, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Link** `.ui-nwg__link` – one per pair of nodes, as wide as its value
 3. **Node** `.ui-nwg__node` – a circle sized by `size` or its links, in its group's ink or the emphasis inks; a pinned
    one has a dashed ring
@@ -73,10 +73,15 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 - The plot is a group named by the heading, described in words: how many nodes, links and groups, and the most-linked
   node.
 - A table of every node with its group, number of links and neighbours is always there for screen readers (the first
-  60, and how many more); the Table button shows it to everyone.
+  60, and how many more); View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces each node with its group and who it's linked to ("I. Ko Genomics: 5 links: R.
   Mehta, S. Varga, …, 1 of 40").
 - The drawing itself is hidden; groups are named in the legend and the table, never by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

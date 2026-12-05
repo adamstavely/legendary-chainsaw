@@ -9,7 +9,7 @@
 A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 
 - **Element:** `<tc-thinking-loader>`
-- **Size:** 9.4 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class ThinkingLoaderExample {
 | `size` | `size` | `"sm" \| "md"` | `"md"` | "md" is the default pill; "sm" is smaller, e.g. inside a chat bubble |
 | `variant` | `variant` | `"pill" \| "plain"` | `"pill"` | "pill" = bordered capsule, "plain" = just the mark and the label, e.g. inside a chat bubble |
 | `status` | – | `ThinkingLoaderState` | – | How the work stands, from `state` or the older `done` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

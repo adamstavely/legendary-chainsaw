@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPrioritisationMatrix, type PrioritisationItem, type PrioritisationItemsChange } from "../prioritisation-matrix";
+import { type PrioritisationItem, type PrioritisationItemsChange } from "../prioritisation-matrix";
 import { h, useControlled } from "./internal";
+import { RawPrioritisationMatrix } from "./raw/prioritisation-matrix";
 
 export type { PrioritisationItem, PrioritisationLabels, PrioritisationQuadrant } from "../prioritisation-matrix";
 
-const RawPrioritisationMatrix = createComponent({
-  tagName: "tc-prioritisation-matrix",
-  elementClass: TcPrioritisationMatrix,
-  react: React,
-  events: { onTcItemsChange: "tc-items-change" as EventName<CustomEvent<PrioritisationItemsChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawPrioritisationMatrix>;
 type Owned = "heading" | "items" | "onTcItemsChange" | "children";
 export type PrioritisationMatrixProps = Omit<RawProps, Owned> & {

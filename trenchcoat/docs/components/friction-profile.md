@@ -9,7 +9,7 @@
 Switch between standard, elevated and deadline modes and see how each safeguard changes – shortened, deferred or tightened
 
 - **Element:** `<tc-friction-profile>`
-- **Size:** 16.1 KB gzip · 66.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 67.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,14 +191,14 @@ export class FrictionProfileExample {
 | `safeguards` | – | `FrictionSafeguard[]` | `[]` | The safeguards and their state in each mode |
 | `stateLabels` | – | `Partial<Record<FrictionState, string>>` | `{}` | Names of the states |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for the end time |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-mode-change` | – | Yes | Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }); cancelable – prevent it to keep `mode` yourself |
+| `tc-mode-change` | – | Yes | Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }: FrictionModeChange); cancelable – prevent it to keep `mode` yourself |
 
 #### Design tokens it reads (84)
 

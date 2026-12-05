@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcScoreSummary, type ScoreSummaryScoreSelect } from "../score-summary";
+import { type ScoreSummaryScoreSelect } from "../score-summary";
 import { h, useControlled } from "./internal";
+import { RawScoreSummary } from "./raw/score-summary";
 
 export { defaultScoreSummaryLabels, percentsTo100, scoreCounts, summarizeScores } from "../score-summary";
 export type { ScoreBand, ScoreBandKey, ScoreSummaryLabels, ScoreSummaryResult, ScoreTrendPoint } from "../score-summary";
 
-const RawScoreSummary = createComponent({
-  tagName: "tc-score-summary",
-  elementClass: TcScoreSummary,
-  react: React,
-  events: {
-    onTcScoreSelect: "tc-score-select" as EventName<CustomEvent<ScoreSummaryScoreSelect>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawScoreSummary>;
 type Owned = "heading" | "selected" | "onTcScoreSelect" | "children";
 

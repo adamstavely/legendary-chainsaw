@@ -9,7 +9,7 @@
 Checking what's been redacted before a document's shared – solid bars with reasons, reveal one at a time, approve or reject, and Share once none are left
 
 - **Element:** `<tc-redaction-review>`
-- **Size:** 7.2 KB gzip · 21.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -161,7 +161,7 @@ export class RedactionReviewExample {
 | `blocks` | – | `RedactionBlock[]` | `[]` | The document's text, in order |
 | `redactions` | – | `Redaction[]` | `[]` | What's redacted. Changed by the user unless a tc-redactions-change listener calls preventDefault() |
 | `labels` | – | `Partial<RedactionReviewLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

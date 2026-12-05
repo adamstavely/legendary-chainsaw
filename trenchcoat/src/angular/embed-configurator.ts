@@ -43,7 +43,7 @@ export class EmbedConfigurator {
   @Input() set labels(v: TcEmbedConfigurator["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcEmbedConfigurator["look"]) {
     this.#el.look = v;
   }
@@ -57,8 +57,8 @@ export class EmbedConfigurator {
    */
   @Output("tc-value-change") readonly tcValueChange = new EventEmitter<CustomEvent<EmbedConfigChange>>();
   /**
-   * The snippet was copied ({ text }), from its code block
+   * The snippet was copied ({ text: string }), from its code block
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: unknown }>>();
+  @Output("tc-copy") readonly tcCopy = new EventEmitter<CustomEvent<{ text: string }>>();
 }

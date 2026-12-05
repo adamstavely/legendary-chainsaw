@@ -10,7 +10,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/lollipop-chart";
 import type { TcLollipopChart } from "../../src/elements/lollipop-chart";
 import { LollipopChart } from "../../src/elements/react/lollipop-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -104,7 +104,7 @@ describe("tc-lollipop-chart", () => {
     expect(el.heading).toBe("Labs");
     expect(el.orientation).toBe("vertical");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(LollipopChart, { title: "Labs", data: LABS, still: true, onMarkClick: (e) => clicks.push(e.label) })));

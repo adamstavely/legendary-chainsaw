@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcEditRegion,
   type EditRegionEdit,
   type EditRegionInstructionChange,
   type EditRegionMaskChange,
@@ -10,6 +8,7 @@ import {
   type EditRegionToolChange,
 } from "../edit-region";
 import { h, useControlled } from "./internal";
+import { RawEditRegion } from "./raw/edit-region";
 
 export type {
   EditRegionBounds,
@@ -24,17 +23,6 @@ export type {
 } from "../edit-region";
 export { defaultEditRegionLabels, measureMask, paintMask } from "../edit-region";
 
-const RawEditRegion = createComponent({
-  tagName: "tc-edit-region",
-  elementClass: TcEditRegion,
-  react: React,
-  events: {
-    onTcMaskChange: "tc-mask-change" as EventName<CustomEvent<EditRegionMaskChange>>,
-    onTcToolChange: "tc-tool-change" as EventName<CustomEvent<EditRegionToolChange>>,
-    onTcInstructionChange: "tc-instruction-change" as EventName<CustomEvent<EditRegionInstructionChange>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<EditRegionEdit>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEditRegion>;
 
 export type EditRegionOwnProps = {

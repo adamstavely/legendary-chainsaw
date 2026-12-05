@@ -114,7 +114,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -154,13 +154,13 @@
     {
      "name": "tc-entity-select",
      "detail": "",
-     "description": "A person, organisation, date or amount was picked ({ entity }: { entity: FileSummaryEntity })",
+     "description": "A person, organisation, date or amount was picked ({ entity: FileSummaryEntity })",
      "cancelable": false
     },
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "The summary is on the clipboard ({ text })",
+     "description": "The summary is on the clipboard ({ text: string })",
      "cancelable": false
     },
     {
@@ -688,7 +688,7 @@
   "windowed": false
  },
  "size": {
-  "min": 37684,
-  "gzip": 11798
+  "min": 39189,
+  "gzip": 12203
  }
 }

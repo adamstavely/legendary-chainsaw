@@ -59,13 +59,13 @@ export class PreviewCard {
   @Input() set loading(v: TcPreviewCard["loading"] | "" | "true" | "false") {
     this.#el.loading = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcPreviewCard["look"]) {
     this.#el.look = v;
   }
   /**
-   * The card was pressed (detail: { href }); cancelable – prevented, a link isn't followed
+   * The card was pressed (detail: { href: string | null }); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.
    */
-  @Output("tc-open") readonly tcOpen = new EventEmitter<CustomEvent<{ href: TcPreviewCard["href"] }>>();
+  @Output("tc-open") readonly tcOpen = new EventEmitter<CustomEvent<{ href: string | null }>>();
 }

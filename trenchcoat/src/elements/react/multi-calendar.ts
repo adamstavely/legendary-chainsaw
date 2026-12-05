@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcMultiCalendar,
   type MultiCalendarDateChange,
   type MultiCalendarEventCreate,
   type MultiCalendarEventDelete,
@@ -11,6 +9,7 @@ import {
   type MultiCalendarVisibleChange,
 } from "../multi-calendar";
 import { h, useControlled } from "./internal";
+import { RawMultiCalendar } from "./raw/multi-calendar";
 
 export type {
   CalendarEvent,
@@ -25,19 +24,6 @@ export type {
 } from "../multi-calendar";
 export { defaultMultiCalendarLabels } from "../multi-calendar";
 
-const RawMultiCalendar = createComponent({
-  tagName: "tc-multi-calendar",
-  elementClass: TcMultiCalendar,
-  react: React,
-  events: {
-    onTcEventCreate: "tc-event-create" as EventName<CustomEvent<MultiCalendarEventCreate>>,
-    onTcEventUpdate: "tc-event-update" as EventName<CustomEvent<MultiCalendarEventUpdate>>,
-    onTcEventDelete: "tc-event-delete" as EventName<CustomEvent<MultiCalendarEventDelete>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<MultiCalendarViewChange>>,
-    onTcDateChange: "tc-date-change" as EventName<CustomEvent<MultiCalendarDateChange>>,
-    onTcVisibleChange: "tc-visible-change" as EventName<CustomEvent<MultiCalendarVisibleChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawMultiCalendar>;
 type Owned =
   | "heading"
