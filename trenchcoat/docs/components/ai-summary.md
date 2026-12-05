@@ -538,7 +538,7 @@ its placeholder.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -564,11 +564,11 @@ its placeholder.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of sources replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.9 ms | sources: first render, 114 nodes; update 0.4 ms |
-| 1,000 items | 3.0 ms | sources: first render, 114 nodes; update 0.6 ms |
+| First render | **1.7 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of sources replaced |
+| First on the page | 84 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | sources: first render, 114 nodes; update 0.2 ms |
+| 1,000 items | 1.5 ms | sources: first render, 114 nodes; update 0.3 ms |
 
 What it renders doesn't grow with sources (tested to 1,000 items).
 

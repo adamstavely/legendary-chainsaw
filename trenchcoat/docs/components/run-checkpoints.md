@@ -481,7 +481,7 @@ earlier attempt, First attempt: 6 steps.”
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -495,8 +495,9 @@ earlier attempt, First attempt: 6 steps.”
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | **Added to a page that already has Lit** | **53.8 KB** | **14.5 KB** |
-| With Lit – the first component on a page | 76.5 KB | 22.0 KB |
+| With Lit – the first component on a page | 76.5 KB | 22.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -504,13 +505,13 @@ earlier attempt, First attempt: 6 steps.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.9 ms** | the gallery demo's data, 164 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of checkpoints replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | checkpoints: first render, 1,491 nodes; update 1.5 ms |
-| 1,000 items | 122 ms | checkpoints: first render, 14,241 nodes; update 6.7 ms |
+| First render | **2.0 ms** | the gallery demo's data, 164 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of checkpoints replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | checkpoints: first render, 1,491 nodes; update 1.1 ms |
+| 1,000 items | 111 ms | checkpoints: first render, 14,241 nodes; update 8.3 ms |
 
-1,000 items of checkpoints: 122 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
+1,000 items of checkpoints: 111 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

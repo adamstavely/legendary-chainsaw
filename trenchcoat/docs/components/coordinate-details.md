@@ -374,7 +374,7 @@ are "Copy decimal" and "Copy DMS"; each link says it opens in a new tab. A polit
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -392,9 +392,10 @@ are "Copy decimal" and "Copy DMS"; each link says it opens in a new tab. A polit
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [geo-location](geo-location.md) · Element it renders | 18.8 KB | – |
+| [geo-location](geo-location.md) · Element it renders | 18.7 KB | – |
 | **Added to a page that already has Lit** | **64.1 KB** | **19.6 KB** |
 | With Lit – the first component on a page | 85.6 KB | 26.6 KB |
 
@@ -404,11 +405,11 @@ are "Copy decimal" and "Copy DMS"; each link says it opens in a new tab. A polit
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 6 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of providers replaced |
+| First render | **0.6 ms** | the gallery demo's data, 6 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of providers replaced |
 | First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | providers: first render, 6 nodes; update 0.1 ms |
-| 1,000 items | 0.7 ms | providers: first render, 6 nodes; update 0.1 ms |
+| 100 items | 0.6 ms | providers: first render, 6 nodes; update 0.1 ms |
+| 1,000 items | 0.5 ms | providers: first render, 6 nodes; update 0.1 ms |
 
 What it renders doesn't grow with providers (tested to 1,000 items).
 

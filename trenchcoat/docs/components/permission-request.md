@@ -496,7 +496,7 @@ Review due by Fri 31 Oct”. The time left is on screen, not announced, as with 
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -510,8 +510,9 @@ Review due by Fri 31 Oct”. The time left is on screen, not announced, as with 
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **55.3 KB** | **14.1 KB** |
-| With Lit – the first component on a page | 78.0 KB | 21.6 KB |
+| With Lit – the first component on a page | 78.0 KB | 21.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -519,11 +520,11 @@ Review due by Fri 31 Oct”. The time left is on screen, not announced, as with 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of preview replaced |
-| First on the page | 29 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | preview: first render, 68 nodes; update 0.8 ms |
-| 1,000 items | 2.6 ms | preview: first render, 68 nodes; update 0.8 ms |
+| First render | **1.4 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of preview replaced |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | preview: first render, 68 nodes; update 0.3 ms |
+| 1,000 items | 1.1 ms | preview: first render, 68 nodes; update 0.1 ms |
 
 What it renders doesn't grow with preview (tested to 1,000 items).
 

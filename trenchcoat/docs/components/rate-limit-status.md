@@ -9,7 +9,7 @@
 How close each model is to its provider's rate limits – requests, input and output tokens a minute as meters, the headroom in words (Plenty, Near limit, Limited with a reset countdown), 429s in the last hour, the tier and a sparkline of the last hour's peak, tightest first
 
 - **Element:** `<tc-rate-limit-status>`
-- **Size:** 8.1 KB gzip · 25.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 25.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -449,7 +449,7 @@ headroom has a mark (a tick, a warning sign or a no-entry sign) and a word.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.7 KB | 5.8 KB |
+| **This component alone** | 16.6 KB | 5.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -457,10 +457,11 @@ headroom has a mark (a tick, a warning sign or a no-entry sign) and a word.
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **25.0 KB** | **8.2 KB** |
+| **Added to a page that already has Lit** | **25.1 KB** | **8.2 KB** |
 | With Lit – the first component on a page | 46.8 KB | 15.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
@@ -469,13 +470,13 @@ headroom has a mark (a tick, a warning sign or a no-entry sign) and a word.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.6 ms** | the gallery demo's data, 121 DOM nodes – to layout, median of 7 |
-| Typical update | **2.0 ms** | one item of rows replaced |
-| First on the page | 481 ms | default properties; includes adding its CSS to the document |
-| 100 items | 52 ms | rows: first render, 3,419 nodes; update 11 ms |
-| 1,000 items | 696 ms | rows: first render, 34,019 nodes; update 70 ms |
+| First render | **1.6 ms** | the gallery demo's data, 121 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of rows replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 23 ms | rows: first render, 3,419 nodes; update 8.1 ms |
+| 1,000 items | 231 ms | rows: first render, 34,019 nodes; update 82 ms |
 
-1,000 items of rows: 696 ms. It renders every item, so a first render passes 50 ms (a long task) at about 70 items – page or filter longer lists.
+1,000 items of rows: 231 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

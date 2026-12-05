@@ -380,8 +380,8 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.1 KB | – |
-| `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | **Added to a page that already has Lit** | **55.7 KB** | **14.0 KB** |
 | With Lit – the first component on a page | 78.3 KB | 21.5 KB |
 
@@ -391,13 +391,13 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of parts replaced |
-| First on the page | 616 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | parts: first render, 2,468 nodes; update 2.4 ms |
-| 1,000 items | 125 ms | parts: first render, 22,448 nodes; update 12 ms |
+| First render | **3.3 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of parts replaced |
+| First on the page | 30 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | parts: first render, 2,468 nodes; update 2.5 ms |
+| 1,000 items | 129 ms | parts: first render, 22,448 nodes; update 12 ms |
 
-1,000 items of parts: 125 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of parts: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

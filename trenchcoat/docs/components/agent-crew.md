@@ -9,7 +9,7 @@
 A lead agent and its sub-agents as one live tree of cards, every agent on screen – what each does now, its context in words and a bar, its tools and the last thing it was handed; handoffs run as a light along the connectors and light up the card they reach, a click opens the agent to steer, pause or resume it, and tabs switch between projects
 
 - **Element:** `<tc-agent-crew>`
-- **Size:** 10.9 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -451,7 +451,7 @@ switcher is a tablist.
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -465,7 +465,8 @@ switcher is a tablist.
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.2 KB** | **10.9 KB** |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **36.3 KB** | **10.9 KB** |
 | With Lit – the first component on a page | 58.9 KB | 18.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
@@ -474,13 +475,13 @@ switcher is a tablist.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 156 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of projects replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.9 ms | projects: first render, 254 nodes; update 0.2 ms |
-| 1,000 items | 12 ms | projects: first render, 1,154 nodes; update 1.2 ms |
+| First render | **2.4 ms** | the gallery demo's data, 156 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of projects replaced |
+| First on the page | 52 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.8 ms | projects: first render, 254 nodes; update 0.2 ms |
+| 1,000 items | 29 ms | projects: first render, 1,154 nodes; update 4.0 ms |
 
-1,000 items of projects: 12 ms, 1,154 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of projects: 29 ms, 1,154 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 A search query built from conditions – a field, an operator that fits its type and a value per condition, AND / OR per group with one level of nesting, and the query read back in words and as a query string with Copy and Run
 
 - **Element:** `<tc-query-builder>`
-- **Size:** 10.1 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -483,13 +483,13 @@ polite status message, as is Copy. The query string is labelled “Query string�
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.7 KB | 7.9 KB |
+| **This component alone** | 25.6 KB | 7.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -497,9 +497,10 @@ polite status message, as is Copy. The query string is labelled “Query string�
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.6 KB** | **10.1 KB** |
-| With Lit – the first component on a page | 56.0 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **33.7 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 56.0 KB | 17.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -507,13 +508,13 @@ polite status message, as is Copy. The query string is labelled “Query string�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.4 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of fields replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.7 ms | fields: first render, 435 nodes; update 0.9 ms |
-| 1,000 items | 30 ms | fields: first render, 3,135 nodes; update 3.0 ms |
+| First render | **2.1 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of fields replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | fields: first render, 435 nodes; update 0.5 ms |
+| 1,000 items | 23 ms | fields: first render, 3,135 nodes; update 3.1 ms |
 
-1,000 items of fields: 30 ms, 3,135 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of fields: 23 ms, 3,135 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -476,13 +476,13 @@ The chip is a button named by the label and the assignee – "Assignee: Noor Had
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.2 KB | 6.3 KB |
+| **This component alone** | 18.1 KB | 6.3 KB |
 | Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
@@ -490,6 +490,7 @@ The chip is a button named by the label and the assignee – "Assignee: Noor Had
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **34.0 KB** | **11.2 KB** |
 | With Lit – the first component on a page | 53.6 KB | 17.5 KB |
@@ -500,11 +501,11 @@ The chip is a button named by the label and the assignee – "Assignee: Noor Had
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of people replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First render | **0.4 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of people replaced |
+| First on the page | 36 ms | default properties; includes adding its CSS to the document |
 | 100 items | 0.4 ms | people: first render, 8 nodes; update 0.0 ms |
-| 1,000 items | 0.4 ms | people: first render, 8 nodes; update 0.1 ms |
+| 1,000 items | 0.4 ms | people: first render, 8 nodes; update 0.0 ms |
 
 What it renders doesn't grow with people (tested to 1,000 items).
 

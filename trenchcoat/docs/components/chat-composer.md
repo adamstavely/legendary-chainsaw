@@ -799,7 +799,7 @@ the token's tint is hidden from screen readers.
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
@@ -814,7 +814,7 @@ the token's tint is hidden from screen readers.
 | [context-tray](context-tray.md) · Element it renders | 25.0 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **386.8 KB** | **90.3 KB** |
+| **Added to a page that already has Lit** | **386.8 KB** | **90.2 KB** |
 | With Lit – the first component on a page | 408.2 KB | 97.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
@@ -823,11 +823,11 @@ the token's tint is hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.5 ms** | the gallery demo's data, 304 DOM nodes – to layout, median of 7 |
+| First render | **4.6 ms** | the gallery demo's data, 304 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of skills replaced |
-| First on the page | 560 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.0 ms | skills: first render, 304 nodes; update 0.4 ms |
-| 1,000 items | 6.5 ms | skills: first render, 304 nodes; update 0.4 ms |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.8 ms | skills: first render, 304 nodes; update 0.3 ms |
+| 1,000 items | 5.2 ms | skills: first render, 304 nodes; update 0.4 ms |
 
 What it renders doesn't grow with skills (tested to 1,000 items).
 

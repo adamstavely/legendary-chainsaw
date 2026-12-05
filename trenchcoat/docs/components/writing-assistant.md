@@ -472,14 +472,14 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](chat-composer.md) · Element it renders | 148.4 KB | – |
+| [chat-composer](chat-composer.md) · Element it renders | 148.3 KB | – |
 | [prompt-library](prompt-library.md) · Element it renders | 47.7 KB | – |
 | [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
 | [model-picker](model-picker.md) · Element it renders | 36.3 KB | – |
@@ -498,13 +498,13 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of suggestions replaced |
-| First on the page | 86 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | suggestions: first render, 1,279 nodes; update 0.8 ms |
-| 1,000 items | 95 ms | suggestions: first render, 12,079 nodes; update 7.3 ms |
+| First render | **2.1 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of suggestions replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.5 ms | suggestions: first render, 1,279 nodes; update 0.7 ms |
+| 1,000 items | 74 ms | suggestions: first render, 12,079 nodes; update 7.0 ms |
 
-1,000 items of suggestions: 95 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
+1,000 items of suggestions: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -441,7 +441,7 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -465,13 +465,13 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 148 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 148 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of edges replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.9 ms | edges: first render, 419 nodes; update 0.6 ms |
-| 1,000 items | 24 ms | edges: first render, 3,245 nodes; update 5.1 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | edges: first render, 419 nodes; update 0.4 ms |
+| 1,000 items | 16 ms | edges: first render, 3,245 nodes; update 2.1 ms |
 
-1,000 items of edges: 24 ms, 3,245 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of edges: 16 ms, 3,245 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

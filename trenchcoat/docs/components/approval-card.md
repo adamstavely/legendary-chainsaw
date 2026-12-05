@@ -604,10 +604,11 @@ Approving then is held back: a status message says which field to fix, and focus
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/decision-bar` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/decision-bar` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **68.5 KB** | **19.0 KB** |
 | With Lit – the first component on a page | 89.1 KB | 25.6 KB |
 
@@ -617,13 +618,13 @@ Approving then is held back: a status message says which field to fix, and focus
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of details replaced |
-| First on the page | 1963 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | details: first render, 350 nodes; update 0.6 ms |
-| 1,000 items | 19 ms | details: first render, 3,050 nodes; update 2.0 ms |
+| First on the page | 81 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.8 ms | details: first render, 350 nodes; update 0.4 ms |
+| 1,000 items | 30 ms | details: first render, 3,050 nodes; update 1.6 ms |
 
-1,000 items of details: 19 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of details: 30 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -577,11 +577,11 @@ receipt, a `group` named by it. Previous and next in the queue are named "Previo
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 61 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 61 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of options replaced |
-| First on the page | 281 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.6 ms | options: first render, 806 nodes; update 0.4 ms |
-| 1,000 items | 34 ms | options: first render, 7,706 nodes; update 31 ms |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.7 ms | options: first render, 806 nodes; update 0.5 ms |
+| 1,000 items | 34 ms | options: first render, 7,706 nodes; update 3.5 ms |
 
 1,000 items of options: 34 ms, 7,706 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

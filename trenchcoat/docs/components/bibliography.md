@@ -433,7 +433,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -450,7 +450,7 @@ No slots: everything it shows comes from its properties.
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **39.7 KB** | **12.6 KB** |
-| With Lit – the first component on a page | 62.1 KB | 19.9 KB |
+| With Lit – the first component on a page | 62.1 KB | 20.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -458,13 +458,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 177 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of references replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | references: first render, 1,746 nodes; update 1.9 ms |
-| 1,000 items | 119 ms | references: first render, 16,919 nodes; update 8.0 ms |
+| First render | **2.1 ms** | the gallery demo's data, 177 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of references replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | references: first render, 1,746 nodes; update 1.3 ms |
+| 1,000 items | 102 ms | references: first render, 16,919 nodes; update 14 ms |
 
-1,000 items of references: 119 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
+1,000 items of references: 102 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

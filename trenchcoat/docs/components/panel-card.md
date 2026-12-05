@@ -396,7 +396,7 @@ isn't drawn, so it's neither read nor reached.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -412,7 +412,7 @@ isn't drawn, so it's neither read nor reached.
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **15.1 KB** | **5.4 KB** |
-| With Lit – the first component on a page | 34.6 KB | 11.7 KB |
+| With Lit – the first component on a page | 34.6 KB | 11.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -420,9 +420,9 @@ isn't drawn, so it's neither read nor reached.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| First on the page | 3.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

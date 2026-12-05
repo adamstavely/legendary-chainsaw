@@ -444,7 +444,7 @@ switch. Each group is a region named by its tier or severity.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -460,7 +460,7 @@ switch. Each group is a region named by its tier or severity.
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **31.3 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 53.1 KB | 16.3 KB |
+| With Lit – the first component on a page | 53.1 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,13 +468,13 @@ switch. Each group is a region named by its tier or severity.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.9 ms** | the gallery demo's data, 289 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of gaps replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | gaps: first render, 2,413 nodes; update 3.2 ms |
-| 1,000 items | 126 ms | gaps: first render, 23,653 nodes; update 17 ms |
+| First render | **2.0 ms** | the gallery demo's data, 289 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of gaps replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | gaps: first render, 2,413 nodes; update 2.3 ms |
+| 1,000 items | 112 ms | gaps: first render, 23,653 nodes; update 21 ms |
 
-1,000 items of gaps: 126 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of gaps: 112 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

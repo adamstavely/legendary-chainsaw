@@ -9,7 +9,7 @@
 A vendor's security page on one card – certifications and frameworks with their status in words (Certified, In progress, Planned), period and auditor; security documents to view or request, with NDA required noted; the Data Processing Agreement to review and sign, or when and by whom it was signed; and common questions as disclosures
 
 - **Element:** `<tc-trust-center>`
-- **Size:** 9.1 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 28.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -455,13 +455,13 @@ headings, controlling their answers. Requesting access is confirmed in a polite 
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.8 KB | 6.7 KB |
+| **This component alone** | 20.7 KB | 6.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -470,9 +470,10 @@ headings, controlling their answers. Requesting access is confirmed in a polite 
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.8 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 50.7 KB | 16.3 KB |
+| **Added to a page that already has Lit** | **28.9 KB** | **9.1 KB** |
+| With Lit – the first component on a page | 50.7 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -480,13 +481,13 @@ headings, controlling their answers. Requesting access is confirmed in a polite 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 203 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of certifications replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.8 ms | certifications: first render, 1,475 nodes; update 0.8 ms |
-| 1,000 items | 49 ms | certifications: first render, 13,400 nodes; update 5.0 ms |
+| First render | **1.5 ms** | the gallery demo's data, 203 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of certifications replaced |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.0 ms | certifications: first render, 1,475 nodes; update 0.7 ms |
+| 1,000 items | 51 ms | certifications: first render, 13,400 nodes; update 5.2 ms |
 
-1,000 items of certifications: 49 ms, 13,400 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of certifications: 51 ms. It renders every item, so a first render passes 50 ms (a long task) at about 980 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

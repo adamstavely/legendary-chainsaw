@@ -455,7 +455,7 @@ off”). Blocker links read the blocker and where it is.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -471,7 +471,8 @@ off”). Blocker links read the blocker and where it is.
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [progress-tracker](../components/progress-tracker.md) · Element it renders | 20.9 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| [progress-tracker](../components/progress-tracker.md) · Element it renders | 20.8 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | [dialog](../components/dialog.md) · Element it renders | 5.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
@@ -484,9 +485,9 @@ off”). Blocker links read the blocker and where it is.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
+| First render | **1.0 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

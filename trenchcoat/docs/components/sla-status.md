@@ -434,13 +434,13 @@ period chooser is a radio group labelled “Period”.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.6 KB | 5.9 KB |
+| **This component alone** | 16.5 KB | 5.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -448,6 +448,7 @@ period chooser is a radio group labelled “Period”.
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
 | **Added to a page that already has Lit** | **57.4 KB** | **14.6 KB** |
 | With Lit – the first component on a page | 79.1 KB | 21.8 KB |
@@ -458,13 +459,13 @@ period chooser is a radio group labelled “Period”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 98 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of rows replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | rows: first render, 746 nodes; update 9.1 ms |
-| 1,000 items | 86 ms | rows: first render, 6,821 nodes; update 52 ms |
+| First render | **1.8 ms** | the gallery demo's data, 98 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of rows replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.6 ms | rows: first render, 746 nodes; update 6.0 ms |
+| 1,000 items | 90 ms | rows: first render, 6,821 nodes; update 60 ms |
 
-1,000 items of rows: 86 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
+1,000 items of rows: 90 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

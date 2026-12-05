@@ -12,27 +12,27 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 3138.1 KB | 12527.2 KB | 10.7 KB |
-| [ai-side-pane](../blocks/ai-side-pane.md) | 175.7 KB | 735.8 KB | 11.3 KB |
+| [generated-ui](../components/generated-ui.md) | 3134.7 KB | 12516.6 KB | 10.7 KB |
+| [ai-side-pane](../blocks/ai-side-pane.md) | 175.6 KB | 735.7 KB | 11.3 KB |
 | [small-multiples](../components/small-multiples.md) | 150.0 KB | 466.6 KB | 6.0 KB |
 | [chart](../components/chart.md) | 146.5 KB | 456.6 KB | 2.4 KB |
-| [ai-workspace](../blocks/ai-workspace.md) | 105.5 KB | 448.6 KB | 13.7 KB |
+| [ai-workspace](../blocks/ai-workspace.md) | 105.4 KB | 448.5 KB | 13.7 KB |
 | [writing-assistant](../components/writing-assistant.md) | 101.1 KB | 429.4 KB | 8.6 KB |
-| [chat-composer](../components/chat-composer.md) | 90.3 KB | 386.8 KB | 34.3 KB |
+| [chat-composer](../components/chat-composer.md) | 90.2 KB | 386.8 KB | 34.3 KB |
 | [embed-configurator](../components/embed-configurator.md) | 51.9 KB | 202.6 KB | 7.5 KB |
 
 ### Slowest first render
 
 | Component | First render | Update | DOM nodes |
 | --- | --- | --- | --- |
-| [eval-scorecard](../components/eval-scorecard.md) | 25.6 ms | 2.1 ms | 2074 |
-| [activity-calendar](../components/activity-calendar.md) | 14.4 ms | 11.6 ms | 964 |
+| [activity-calendar](../components/activity-calendar.md) | 17 ms | 12.3 ms | 964 |
+| [active-days](../components/active-days.md) | 16 ms | 6.1 ms | 718 |
+| [eval-scorecard](../components/eval-scorecard.md) | 10.7 ms | 1.8 ms | 2074 |
 | [multi-calendar](../components/multi-calendar.md) | 9 ms | 1.5 ms | 1368 |
 | [retrieval-inspector](../components/retrieval-inspector.md) | 9 ms | 0.7 ms | 1336 |
 | [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 8.1 ms | 2.4 ms | 1049 |
-| [active-days](../components/active-days.md) | 7.9 ms | 5.2 ms | 718 |
-| [agent-fleet](../components/agent-fleet.md) | 7.8 ms | 0.3 ms | 230 |
 | [network-graph](../components/network-graph.md) | 6.8 ms | 3.5 ms | 157 |
+| [fan-out-grid](../components/fan-out-grid.md) | 6.1 ms | 2.1 ms | 176 |
 
 ## Bundle
 

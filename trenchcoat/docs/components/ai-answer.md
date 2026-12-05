@@ -621,7 +621,7 @@ people move to it.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 60.6 KB | 14.8 KB |
+| **This component alone** | 60.6 KB | 14.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/answer-passage` · Shared Trenchcoat code | 27.8 KB | – |
 | `internal/answer-mark` · Shared Trenchcoat code | 3.8 KB | – |
@@ -634,6 +634,7 @@ people move to it.
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [message-actions](message-actions.md) · Element it renders | 56.5 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | **Added to a page that already has Lit** | **162.0 KB** | **39.2 KB** |
@@ -645,11 +646,11 @@ people move to it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of feedbackReasons replaced |
-| First on the page | 316 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | feedbackReasons: first render, 96 nodes; update 0.4 ms |
-| 1,000 items | 1.7 ms | feedbackReasons: first render, 96 nodes; update 0.4 ms |
+| First render | **1.8 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of feedbackReasons replaced |
+| First on the page | 30 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | feedbackReasons: first render, 96 nodes; update 0.1 ms |
+| 1,000 items | 1.5 ms | feedbackReasons: first render, 96 nodes; update 0.3 ms |
 
 What it renders doesn't grow with feedbackReasons (tested to 1,000 items).
 

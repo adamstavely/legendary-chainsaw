@@ -535,7 +535,7 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -548,8 +548,8 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [date-range-picker](date-range-picker.md) · Element it renders | 55.3 KB | – |
@@ -565,11 +565,11 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of events replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | events: first render, 143 nodes; update 0.5 ms |
-| 1,000 items | 3.3 ms | events: first render, 143 nodes; update 0.5 ms |
+| First render | **2.4 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of events replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | events: first render, 143 nodes; update 0.3 ms |
+| 1,000 items | 2.5 ms | events: first render, 143 nodes; update 0.3 ms |
 
 What it renders doesn't grow with events (tested to 1,000 items).
 

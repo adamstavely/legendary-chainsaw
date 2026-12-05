@@ -470,7 +470,7 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 39.2 KB | 10.4 KB |
+| **This component alone** | 39.1 KB | 10.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
@@ -479,6 +479,7 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 | `internal/queued-notes` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **49.4 KB** | **13.4 KB** |
 | With Lit – the first component on a page | 71.6 KB | 20.7 KB |
 
@@ -488,19 +489,19 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.2 ms** | the gallery demo's data, 91 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of steps replaced |
-| First on the page | 213 ms | default properties; includes adding its CSS to the document |
-| 100 items | 26 ms | steps: first render, 927 nodes; update 1.5 ms |
-| 1,000 items | 545 ms | steps: first render, 8,847 nodes; update 122 ms |
+| First render | **1.8 ms** | the gallery demo's data, 91 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of steps replaced |
+| First on the page | 38 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.2 ms | steps: first render, 927 nodes; update 0.7 ms |
+| 1,000 items | 77 ms | steps: first render, 8,847 nodes; update 13 ms |
 
-1,000 items of steps: 545 ms. It renders every item, so a first render passes 50 ms (a long task) at about 90 items – page or filter longer lists.
+1,000 items of steps: 77 ms. It renders every item, so a first render passes 50 ms (a long task) at about 650 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
-- At rest with the demo's data: **8 timer callbacks/s** on screen, **nothing** scrolled away, **9 timer callbacks/s** under reduced motion (measured).
+- At rest with the demo's data: **9 timer callbacks/s** on screen, **nothing** scrolled away, **9 timer callbacks/s** under reduced motion (measured).
 - No animation-frame loop.
 - Timers: `setInterval, cleared`.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
