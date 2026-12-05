@@ -9,7 +9,7 @@
 How raw numbers spread, as touching bars on round bin edges, with the tallest bin emphasised, a running total, a density curve and mean and median lines if wanted.
 
 - **Element:** `<tc-histogram>`
-- **Size:** 19.0 KB gzip · 53.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.1 KB gzip · 53.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class HistogramExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -247,7 +248,7 @@ export class HistogramExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-histogram :format="…">` | `<tc-histogram [format]="…">` | `<tc-histogram {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-histogram :labels="…">` | `<tc-histogram [labels]="…">` | `<tc-histogram {labels}>` |
 
-*Also attributes: `bins`, `bin-width`, `cumulative`, `density`, `markers`, `heading`, `description`, `unit` and 10 more – see the API table.*
+*Also attributes: `bins`, `bin-width`, `cumulative`, `density`, `markers`, `heading`, `description`, `unit` and 11 more – see the API table.*
 
 ### Events
 

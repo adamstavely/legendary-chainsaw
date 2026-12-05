@@ -9,7 +9,7 @@
 Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 
 - **Element:** `<tc-segmented-control>`
-- **Size:** 10.2 KB gzip · 42.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 42.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

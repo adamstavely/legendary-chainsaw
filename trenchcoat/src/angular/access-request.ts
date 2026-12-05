@@ -99,6 +99,10 @@ export class AccessRequest {
   @Input() set look(v: TcAccessRequest["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAccessRequest["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The form was sent ({ level, duration, until, justification, reference, fields }: AccessRequestDetail); cancelable – prevented, the form stays as it is
    * Types $event; the element dispatches the event itself.

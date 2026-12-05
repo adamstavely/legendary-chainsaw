@@ -9,7 +9,7 @@
 An invoice and its credit note stacked like paper – switch between them, pick lines to credit, adjust amounts and issue (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-invoice-credit>`
-- **Size:** 20.0 KB gzip · 81.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.1 KB gzip · 81.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

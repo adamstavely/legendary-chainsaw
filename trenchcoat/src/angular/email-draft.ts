@@ -82,6 +82,10 @@ export class EmailDraft {
   @Input() set look(v: TcEmailDraft["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcEmailDraft["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Another contact is picked ({ email, recipient, contact }: DraftRecipientChange – recipient is the email). Cancelable: prevent it to control `recipient`
    * Types $event; the element dispatches the event itself.

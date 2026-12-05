@@ -91,7 +91,7 @@
   },
   "src/elements/access-request.ts": {
     "clock/environment read": 1,
-    "KB over the 30 KB element budget": 10
+    "KB over the 30 KB element budget": 9
   },
   "src/elements/active-days.ts": {
     "clock/environment read": 1
@@ -385,7 +385,7 @@
   },
   "src/elements/decision-card.ts": {
     "clock/environment read": 1,
-    "KB over the 30 KB element budget": 8
+    "KB over the 30 KB element budget": 7
   },
   "src/elements/decision-inbox.ts": {
     "literal spacing": 2
@@ -542,7 +542,7 @@
   },
   "src/elements/inline-diff.ts": {
     "literal spacing": 3,
-    "KB over the 30 KB element budget": 27
+    "KB over the 30 KB element budget": 25
   },
   "src/elements/instruction-editor.ts": {
     "KB over the 30 KB element budget": 15
@@ -866,7 +866,7 @@
     "clock/environment read": 1
   },
   "src/elements/saved-views.ts": {
-    "KB over the 30 KB element budget": 9
+    "KB over the 30 KB element budget": 8
   },
   "src/elements/schedule-card.ts": {
     "clock/environment read": 1
@@ -939,7 +939,7 @@
   },
   "src/elements/team-roster.ts": {
     "clock/environment read": 1,
-    "KB over the 30 KB element budget": 11
+    "KB over the 30 KB element budget": 10
   },
   "src/elements/terms-dialog.ts": {
     "KB over the 30 KB element budget": 22

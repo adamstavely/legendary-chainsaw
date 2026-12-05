@@ -9,7 +9,7 @@
 Every vendor that touches customer data – name, purpose, data categories as chips, location and transfer mechanism, when added, and Active, New (with when it takes effect) or Removed in words; search, data-category and location filters, Export CSV, and Subscribe to changes with the email checked in words
 
 - **Element:** `<tc-subprocessor-list>`
-- **Size:** 9.0 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class SubprocessorListExample {
 | `labels` | – | `Partial<SubprocessorListLabels>` | `{}` | The words used, merged over defaultSubprocessorListLabels |
 | `shown` | – | `Subprocessor[]` | – | The vendors that pass the search and filters |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class SubprocessorListExample {
 | `location` | `el.location = …;` | `<… location={…} />` | `<tc-subprocessor-list :location="…">` | `<tc-subprocessor-list [location]="…">` | `<tc-subprocessor-list {location}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-subprocessor-list :labels="…">` | `<tc-subprocessor-list [labels]="…">` | `<tc-subprocessor-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `query`, `hide-subscribe`, `filename`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `query`, `hide-subscribe`, `filename`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

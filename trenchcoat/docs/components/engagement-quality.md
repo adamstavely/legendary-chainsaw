@@ -9,7 +9,7 @@
 Whether reviews are genuine – an index from reused text, time on the source, batch dismissals and repeated commitments, shown as quality, not a violation
 
 - **Element:** `<tc-engagement-quality>`
-- **Size:** 9.6 KB gzip · 32.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class EngagementQualityExample {
 | `browsable` | `browsable` | `boolean` | `false` | Each signal's example offers "Show these reviews", which fires tc-signal-open |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -244,7 +245,7 @@ export class EngagementQualityExample {
 | `trend` | `el.trend = …;` | `<… trend={…} />` | `<tc-engagement-quality :trend="…">` | `<tc-engagement-quality [trend]="…">` | `<tc-engagement-quality {trend}>` |
 | `bandLabels` | `el.bandLabels = …;` | `<… bandLabels={…} />` | `<tc-engagement-quality :bandLabels="…">` | `<tc-engagement-quality [bandLabels]="…">` | `<tc-engagement-quality {bandLabels}>` |
 
-*Also attributes: `heading`, `scope`, `index`, `strong-at`, `mixed-at`, `summary`, `shared-with`, `shared-note` and 2 more – see the API table.*
+*Also attributes: `heading`, `scope`, `index`, `strong-at`, `mixed-at`, `summary`, `shared-with`, `shared-note` and 3 more – see the API table.*
 
 ### Events
 

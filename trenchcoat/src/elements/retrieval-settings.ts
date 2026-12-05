@@ -7,6 +7,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { compact, dollars, duration } from "./internal/format";
+import { clamp } from "./internal/util";
 
 /*
  * <tc-retrieval-settings> – how a retrieval pipeline finds what the model answers with, edited on a picture of the
@@ -97,7 +98,6 @@ const OPERATOR_LABEL: Record<RetrievalFilterOperator, string> = { is: "is", "is-
 const LIMITS = { chunkSize: [32, 8192], chunkOverlap: [0, 4096], topK: [1, 500], topN: [1, 500] } as const;
 type NumberKey = keyof typeof LIMITS;
 
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const percent = (n: number) => `${Math.round(n * 100)}%`;
 /** "70% vector", "Keyword only", "Even" */
 const balance = (hybrid: number) => {

@@ -9,7 +9,7 @@
 Where to begin, and what to ask next – suggestions for an empty chat and follow-ups after an answer, from the conversation's context
 
 - **Element:** `<tc-prompt-starters>`
-- **Size:** 8.7 KB gzip · 26.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,6 +190,7 @@ export class PromptStartersExample {
 | `fillLabel` | `fill-label` | `string` | `"Edit first"` | The word for filling the composer in the key hint and the screen-reader text |
 | `emptyText` | `empty-text` | `string` | `""` | Text when there are no suggestions (and not loading); empty hides the element's list entirely |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -223,7 +224,7 @@ export class PromptStartersExample {
 | `groups` | `el.groups = …;` | `<… groups={…} />` | `<tc-prompt-starters :groups="…">` | `<tc-prompt-starters [groups]="…">` | `<tc-prompt-starters {groups}>` |
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-prompt-starters :items="…">` | `<tc-prompt-starters [items]="…">` | `<tc-prompt-starters {items}>` |
 
-*Also attributes: `heading`, `variant`, `mode`, `loading`, `hints`, `send-label`, `fill-label`, `empty-text` – see the API table.*
+*Also attributes: `heading`, `variant`, `mode`, `loading`, `hints`, `send-label`, `fill-label`, `empty-text` and 1 more – see the API table.*
 
 ### Events
 

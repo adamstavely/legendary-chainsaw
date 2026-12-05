@@ -9,7 +9,7 @@
 Why one AI-filled cell says what it says – the value with its confidence in a word and a percentage, the model and when, the column's prompt with the row's values marked, the reasoning folded away, sources with their site and quoted passage, tokens and cost, and earlier values with who set them; Accept, Edit value, Re-run this cell and Mark as wrong
 
 - **Element:** `<tc-cell-inspector>`
-- **Size:** 10.6 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 37.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -216,6 +216,7 @@ export class CellInspectorExample {
 | `currency` | `currency` | `string` | `"USD"` | ISO 4217 currency of the cost |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers, money and dates |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -263,7 +264,7 @@ export class CellInspectorExample {
 | `history` | `el.history = …;` | `<… history={…} />` | `<tc-cell-inspector :history="…">` | `<tc-cell-inspector [history]="…">` | `<tc-cell-inspector {history}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-cell-inspector :statusLabels="…">` | `<tc-cell-inspector [statusLabels]="…">` | `<tc-cell-inspector {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `value`, `status`, `prompt`, `model`, `at`, `now` and 8 more – see the API table.*
+*Also attributes: `heading`, `description`, `value`, `status`, `prompt`, `model`, `at`, `now` and 9 more – see the API table.*
 
 ### Events
 

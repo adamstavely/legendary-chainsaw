@@ -8,6 +8,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
 import { safeMediaUrl } from "./internal/safe-media";
+import { clamp, prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-extraction-review> – fields extracted from a document, checked by a person before they're used. The page image
@@ -80,9 +81,7 @@ export type ExtractionConfirm = { fields: ExtractionField[] };
 /* ---------- Helpers ---------- */
 
 const statusOf = (f: ExtractionField): ExtractionFieldStatus => f.status ?? "pending";
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const pct = (c: number) => `${Math.round(clamp(c, 0, 1) * 100)}%`;
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const STATUS_TEXT: Record<ExtractionFieldStatus, string> = { pending: "To review", accepted: "Accepted", corrected: "Corrected", rejected: "Rejected" };
 /** The columns of a row: the field, then its three buttons */
 const COLS = 4;

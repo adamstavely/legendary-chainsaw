@@ -9,7 +9,7 @@
 Where work stands in a fixed sequence of steps – gates or stages on a line, each cleared, pending, blocked or not reached in words and marks, the line filling as they clear, the current step marked, a legend, and a step's evidence record on click
 
 - **Element:** `<tc-status-tracker>`
-- **Size:** 10.1 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,6 +191,7 @@ export class StatusTrackerExample {
 | `selected` | – | `string \| null` | `null` | The step whose record is open. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class StatusTrackerExample {
 | `statuses` | `el.statuses = …;` | `<… statuses={…} />` | `<tc-status-tracker :statuses="…">` | `<tc-status-tracker [statuses]="…">` | `<tc-status-tracker {statuses}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-status-tracker :selected="…">` | `<tc-status-tracker [selected]="…">` | `<tc-status-tracker {selected}>` |
 
-*Also attributes: `heading`, `description`, `hint`, `noun`, `noun-plural`, `orientation`, `legend`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `hint`, `noun`, `noun-plural`, `orientation`, `legend`, `locale` and 1 more – see the API table.*
 
 ### Events
 

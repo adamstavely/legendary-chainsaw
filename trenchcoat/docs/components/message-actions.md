@@ -9,7 +9,7 @@
 The quiet bar under an AI message – copy turns into a check, regenerate spins and unfolds a version switcher, thumbs pop and ask why, read aloud becomes a tiny equalizer
 
 - **Element:** `<tc-message-actions>`, `<tc-message-text>`
-- **Size:** 17.0 KB gzip · 66.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 67.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

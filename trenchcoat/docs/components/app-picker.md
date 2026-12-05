@@ -9,7 +9,7 @@
 The app launcher for a suite header – a grid button that opens your apps as tiles, with pinned and recent apps, search, the current app marked and arrow keys that move in two dimensions
 
 - **Element:** `<tc-app-picker>`
-- **Size:** 16.5 KB gzip · 54.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.6 KB gzip · 54.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,6 +210,7 @@ export class AppPickerExample {
 | `emptyText` | `empty-text` | `string` | `"No apps yet"` | Shown when there are no apps |
 | `labels` | – | `Partial<AppPickerLabels>` | `{}` | Replaces any of the panel's words (Pinned, Recent, Search apps, Edit pins…) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -266,7 +267,7 @@ export class AppPickerExample {
 | `recent` | `el.recent = …;` | `<… recent={…} />` | `<tc-app-picker :recent="…">` | `<tc-app-picker [recent]="…">` | `<tc-app-picker {recent}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-app-picker :labels="…">` | `<tc-app-picker [labels]="…">` | `<tc-app-picker {labels}>` |
 
-*Also attributes: `current`, `pinnable`, `search`, `search-threshold`, `columns`, `layout`, `open`, `label` and 6 more – see the API table.*
+*Also attributes: `current`, `pinnable`, `search`, `search-threshold`, `columns`, `layout`, `open`, `label` and 7 more – see the API table.*
 
 ### Events
 

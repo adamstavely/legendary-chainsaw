@@ -9,7 +9,7 @@
 A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
 
 - **Element:** `<tc-pie-chart>`
-- **Size:** 17.3 KB gzip · 48.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.4 KB gzip · 49.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Are dollars and people following priority? – each tier's share of items, budget and people side by side as numbers and bars, over- and under-invested tiers flagged in words, and the biggest mismatch said in one line
 
 - **Element:** `<tc-investment-balance>`
-- **Size:** 7.9 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 24.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class InvestmentBalanceExample {
 | `finding` | `finding` | `string \| undefined` | `undefined` | The finding at the top, in place of the one worked out; an empty string hides it |
 | `selected` | `selected` | `string \| null` | `null` | The selected tier's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -215,7 +216,7 @@ export class InvestmentBalanceExample {
 | --- | --- | --- | --- | --- | --- |
 | `tiers` | `el.tiers = …;` | `<… tiers={…} />` | `<tc-investment-balance :tiers="…">` | `<tc-investment-balance [tiers]="…">` | `<tc-investment-balance {tiers}>` |
 
-*Also attributes: `heading`, `description`, `item-label`, `people-unit`, `currency`, `locale`, `threshold`, `finding` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `item-label`, `people-unit`, `currency`, `locale`, `threshold`, `finding` and 2 more – see the API table.*
 
 ### Events
 

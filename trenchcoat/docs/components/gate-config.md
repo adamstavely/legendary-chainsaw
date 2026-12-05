@@ -9,7 +9,7 @@
 When a person decides – the conditions that pause a run, who reviews, what they see, and what they're allowed to do
 
 - **Element:** `<tc-gate-config>`
-- **Size:** 16.6 KB gzip · 66.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.7 KB gzip · 67.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class GateConfigExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the config out of the form; a disabled fieldset does the same |
 | `summary` | – | `string` | – | The config in one sentence |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class GateConfigExample {
 | `views` | `el.views = …;` | `<… views={…} />` | `<tc-gate-config :views="…">` | `<tc-gate-config [views]="…">` | `<tc-gate-config {views}>` |
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-gate-config :actions="…">` | `<tc-gate-config [actions]="…">` | `<tc-gate-config {actions}>` |
 
-*Also attributes: `heading`, `description`, `placeholder`, `flat`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `placeholder`, `flat`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 

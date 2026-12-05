@@ -4,6 +4,7 @@ import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-todo-list> – a to-do list people keep themselves: add a to-do in the box at the top (Enter), tick it off, change
@@ -71,8 +72,6 @@ const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? c
 
 /* list-checks, plus, x: Lucide (ISC, lucide.dev) */
 const listIcon = svg`<path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const plusIcon = () => lucide(16, svg`<path d="M5 12h14"></path><path d="M12 5v14"></path>`);
 const xIcon = () => lucide(14, svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`);
 const tick = () => html`<svg class="ui-todo__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>`;

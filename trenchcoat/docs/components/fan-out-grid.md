@@ -9,7 +9,7 @@
 One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 
 - **Element:** `<tc-fan-out-grid>`
-- **Size:** 12.1 KB gzip · 41.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 41.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,6 +181,7 @@ export class FanOutGridExample {
 | `heading` | `heading` | `string` | `"Fan-out"` | The title in the header |
 | `icon` | – | `Element \| undefined` | `undefined` | The header's icon (cloned); unset shows the default |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class FanOutGridExample {
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-fan-out-grid :formatCost="…">` | `<tc-fan-out-grid [formatCost]="…">` | `<tc-fan-out-grid {formatCost}>` |
 | `icon` | `el.icon = …;` | `<… icon={…} />` | `<tc-fan-out-grid :icon="…">` | `<tc-fan-out-grid [icon]="…">` | `<tc-fan-out-grid {icon}>` |
 
-*Also attributes: `job`, `workers`, `now`, `started-at`, `elapsed`, `heading` – see the API table.*
+*Also attributes: `job`, `workers`, `now`, `started-at`, `elapsed`, `heading`, `hide-icon` – see the API table.*
 
 ### Events
 

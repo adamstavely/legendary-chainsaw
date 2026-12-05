@@ -9,7 +9,7 @@
 Where you are in a hierarchy as a trail of links: the current page last, the middle folding into "…" when it doesn't fit or passes `max`, a cancelable `tc-navigate` for routing, and Copy path
 
 - **Element:** `<tc-breadcrumbs>`
-- **Size:** 7.6 KB gzip · 22.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 22.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

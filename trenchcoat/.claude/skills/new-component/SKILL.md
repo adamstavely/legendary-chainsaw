@@ -87,7 +87,7 @@ When a fork reports back, note:
 
 1. **Register in the gallery.** `node .claude/skills/new-component/scripts/add-to-gallery.mjs` adds the README line in
    alphabetical order and the slug to its category – in alphabetical place when the category is alphabetical, at the
-   end when it's kept in a deliberate order ("AI configuration"); run it with `--help` for the arguments. Then add a changelog
+   end when it's kept in a deliberate order; run it with `--help` for the arguments. Then add a changelog
    entry at the top of `CHANGELOG.md`: an `## Unreleased – …` section listing what was added.
 2. **Run the integration pass.**
    `node .claude/skills/new-component/scripts/integrate.mjs --slugs <slug,slug,…>`. It:

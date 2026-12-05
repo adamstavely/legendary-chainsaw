@@ -9,7 +9,7 @@
 How values spread within each group – quartile boxes with medians, whiskers to 1.5 IQR and outlier rings, or violins, or both – the highest median emphasised, boxes that open from their medians, and a table view
 
 - **Element:** `<tc-box-plot>`
-- **Size:** 18.3 KB gzip · 51.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.4 KB gzip · 52.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class BoxPlotExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -257,7 +258,7 @@ export class BoxPlotExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-box-plot :format="…">` | `<tc-box-plot [format]="…">` | `<tc-box-plot {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-box-plot :labels="…">` | `<tc-box-plot [labels]="…">` | `<tc-box-plot {labels}>` |
 
-*Also attributes: `variant`, `hide-outliers`, `zero`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `variant`, `hide-outliers`, `zero`, `heading`, `description`, `unit`, `locale`, `height` and 9 more – see the API table.*
 
 ### Events
 

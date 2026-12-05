@@ -20,6 +20,7 @@ import { compact } from "./internal/format";
 import type { Look } from "./internal/look";
 import { PopoverController } from "./internal/popover";
 import { hushTip, unhushTip } from "./internal/trigger-tip";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 // The detail types of the events it passes on from the elements it renders
 export type { ContextTrayItemsChange } from "./context-tray";
@@ -216,7 +217,6 @@ const silentTrace = () => Array.from({ length: TRACE }, () => 0);
 /** Clean: the message grows with the text up to this many lines, then scrolls (Standard: up to two) */
 const MAX_LINES = 4;
 
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 // Warns once per page – not per instance or per feature – when a missing handler is simulated
 let warnedSimulation = false;

@@ -9,7 +9,7 @@
 The financial accounts linked to a person or a company – institution, type, an IBAN-style identifier masked until shown one at a time, a balance or flagged amount and a status each (Monitored, Flagged, Under review, Closed or your own), with your own stats above
 
 - **Element:** `<tc-account-list>`
-- **Size:** 8.4 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,6 +190,7 @@ export class AccountListExample {
 | `currency` | `currency` | `string` | `"EUR"` | The currency for amounts that don't name their own, e.g. "EUR" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for amounts, e.g. "fr-FR"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class AccountListExample {
 | `statuses` | `el.statuses = …;` | `<… statuses={…} />` | `<tc-account-list :statuses="…">` | `<tc-account-list [statuses]="…">` | `<tc-account-list {statuses}>` |
 | `revealed` | `el.revealed = …;` | `<… revealed={…} />` | `<tc-account-list :revealed="…">` | `<tc-account-list [revealed]="…">` | `<tc-account-list {revealed}>` |
 
-*Also attributes: `heading`, `description`, `masked`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `masked`, `currency`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

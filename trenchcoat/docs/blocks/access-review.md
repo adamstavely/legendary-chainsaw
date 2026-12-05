@@ -9,7 +9,7 @@
 A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
 
 - **Element:** `<tc-access-review>`
-- **Size:** 8.1 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 25.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,6 +166,7 @@ export class AccessReviewExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<AccessReviewLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -209,7 +210,7 @@ export class AccessReviewExample {
 | `decisions` | `el.decisions = …;` | `<… decisions={…} />` | `<tc-access-review :decisions="…">` | `<tc-access-review [decisions]="…">` | `<tc-access-review {decisions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-access-review :labels="…">` | `<tc-access-review [labels]="…">` | `<tc-access-review {labels}>` |
 
-*Also attributes: `heading`, `description`, `filter`, `sending`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `filter`, `sending`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

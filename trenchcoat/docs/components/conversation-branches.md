@@ -9,7 +9,7 @@
 Edit a past message and the conversation forks – a 2 / 3 switcher on the edited message, and each branch's replies below it
 
 - **Element:** `<tc-conversation-branches>`
-- **Size:** 22.6 KB gzip · 91.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.7 KB gzip · 91.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

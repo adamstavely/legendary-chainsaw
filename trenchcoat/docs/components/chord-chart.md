@@ -9,7 +9,7 @@
 What a handful of groups exchange with each other – an arc per group sized by what it sends and receives, a ribbon per pair showing both directions, the largest group and its ribbons in the accent, and a table view
 
 - **Element:** `<tc-chord-chart>`
-- **Size:** 16.9 KB gzip · 48.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 48.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class ChordChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -253,7 +254,7 @@ export class ChordChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-chord-chart :format="…">` | `<tc-chord-chart [format]="…">` | `<tc-chord-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-chord-chart :labels="…">` | `<tc-chord-chart [labels]="…">` | `<tc-chord-chart {labels}>` |
 
-*Also attributes: `pad-angle`, `heading`, `description`, `unit`, `locale`, `height`, `still`, `easing` and 6 more – see the API table.*
+*Also attributes: `pad-angle`, `heading`, `description`, `unit`, `locale`, `height`, `still`, `easing` and 7 more – see the API table.*
 
 ### Events
 

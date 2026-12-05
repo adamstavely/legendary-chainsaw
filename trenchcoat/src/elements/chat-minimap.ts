@@ -1,6 +1,7 @@
 import { html, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-chat-minimap> – a slim rail beside a long chat with a tick for each thing the person asked, longer for longer
@@ -39,7 +40,6 @@ const JUMP_MS = 900;
 /** The most of a message shown on hover */
 const TIP_CHARS = 140;
 
-const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * A rail of ticks beside a long chat, one per message the person sent – the one in view lit, the message on hover, a

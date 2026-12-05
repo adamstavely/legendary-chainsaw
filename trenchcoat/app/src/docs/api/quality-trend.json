@@ -124,6 +124,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -395,6 +403,10 @@
     {
      "name": "timeZone",
      "attribute": "time-zone"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -640,7 +652,7 @@
   "windowed": false
  },
  "size": {
-  "min": 33703,
-  "gzip": 10821
+  "min": 34063,
+  "gzip": 10964
  }
 }

@@ -59,6 +59,10 @@ export class SlaStatus {
   @Input() set look(v: TcSlaStatus["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSlaStatus["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A period was picked ({ period }: SlaPeriodChange); cancelable – prevented, `period` stays as it was
    * Types $event; the element dispatches the event itself.

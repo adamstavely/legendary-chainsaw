@@ -9,7 +9,7 @@
 Command output from the agent's sandbox – a block per step with the command, exit code and time, streaming text in colour, copy and search, fast with long logs
 
 - **Element:** `<tc-sandbox-log>`
-- **Size:** 14.8 KB gzip · 47.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.9 KB gzip · 48.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,6 +179,7 @@ export class SandboxLogExample {
 | `lineNumbers` | `line-numbers` | `boolean` | `true` | Shows a line-number gutter |
 | `hideSummary` | `hide-summary` | `boolean` | `false` | Hides the summary line under the log |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class SandboxLogExample {
 | `steps` | `el.steps = …;` | `<… steps={…} />` | `<tc-sandbox-log :steps="…">` | `<tc-sandbox-log [steps]="…">` | `<tc-sandbox-log {steps}>` |
 | `open` | `el.open = …;` | `<… open={…} />` | `<tc-sandbox-log :open="…">` | `<tc-sandbox-log [open]="…">` | `<tc-sandbox-log {open}>` |
 
-*Also attributes: `heading`, `environment`, `query`, `max-height`, `follow`, `line-numbers`, `hide-summary` – see the API table.*
+*Also attributes: `heading`, `environment`, `query`, `max-height`, `follow`, `line-numbers`, `hide-summary`, `hide-icon` – see the API table.*
 
 ### Events
 

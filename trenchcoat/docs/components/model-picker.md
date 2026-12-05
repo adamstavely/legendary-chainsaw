@@ -9,7 +9,7 @@
 The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, while the tray rolls the first-token time and price
 
 - **Element:** `<tc-model-picker>`
-- **Size:** 11.8 KB gzip · 46.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

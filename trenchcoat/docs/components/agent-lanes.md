@@ -9,7 +9,7 @@
 Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 
 - **Element:** `<tc-agent-lanes>`
-- **Size:** 13.7 KB gzip · 46.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 46.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -207,6 +207,7 @@ export class AgentLanesExample {
 | `expanded` | – | `string \| null` | `null` | The id of the block whose decision or details are open (null: none). Changed by the user unless a tc-expanded-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `"Agents"` | The title on the summary bar |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -244,7 +245,7 @@ export class AgentLanesExample {
 | `onReject` | `el.onReject = …;` | `<… onReject={…} />` | `<tc-agent-lanes :onReject="…">` | `<tc-agent-lanes [onReject]="…">` | `<tc-agent-lanes {onReject}>` |
 | `expanded` | `el.expanded = …;` | `<… expanded={…} />` | `<tc-agent-lanes :expanded="…">` | `<tc-agent-lanes [expanded]="…">` | `<tc-agent-lanes {expanded}>` |
 
-*Also attributes: `span`, `now`, `rate`, `openable`, `paused`, `heading` – see the API table.*
+*Also attributes: `span`, `now`, `rate`, `openable`, `paused`, `heading`, `hide-icon` – see the API table.*
 
 ### Events
 

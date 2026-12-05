@@ -9,7 +9,7 @@
 When a request falls where the AI is only partly proven or not proven – a capped confidence, who was notified, and how far the request is from the usual
 
 - **Element:** `<tc-capability-notice>`
-- **Size:** 7.6 KB gzip · 25.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

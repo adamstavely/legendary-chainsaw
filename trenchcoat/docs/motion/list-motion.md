@@ -9,7 +9,7 @@
 Rows that glide when reordered, added or removed, in any framework, instead of jumping
 
 - **Element:** `<tc-list-motion>`
-- **Size:** 4.6 KB gzip · 11.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.7 KB gzip · 11.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

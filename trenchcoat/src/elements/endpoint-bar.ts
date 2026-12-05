@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { hushTip, unhushTip } from "./internal/trigger-tip";
 import { copyText, pick } from "./internal/util";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-endpoint-bar> – one API endpoint on one line, the way a reference page heads it: the method as a badge in its
@@ -78,8 +79,6 @@ export function endpointPathParts(path: string) {
 }
 
 /* Copy, check, play and triangle-alert: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const copyIcon = () => lucide(14, svg`<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>`);
 const checkIcon = () => lucide(14, svg`<path d="M20 6 9 17l-5-5"></path>`);
 const playIcon = () => lucide(14, svg`<polygon points="6 3 20 12 6 21 6 3"></polygon>`);

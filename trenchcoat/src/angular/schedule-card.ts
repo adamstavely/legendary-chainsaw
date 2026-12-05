@@ -59,6 +59,10 @@ export class ScheduleCard {
   @Input() set look(v: TcScheduleCard["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcScheduleCard["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Run now was pressed (detail: {})
    * Types $event; the element dispatches the event itself.

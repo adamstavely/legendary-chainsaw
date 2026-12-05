@@ -9,7 +9,7 @@
 Metric card with a multi-line chart and a tooltip that follows the pointer
 
 - **Element:** `<tc-kpi-chart>`
-- **Size:** 10.0 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -213,6 +213,7 @@ export class KpiChartExample {
 | `fill` | `fill` | `boolean` | `false` | Fill the container: no max-width, the card stretches and the plot grows with its height |
 | `forecastLabel` | `forecast-label` | `string` | `"Forecast"` | The word for forecast points: the label at the rule where the forecast starts, in the legend and tooltip |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -256,7 +257,7 @@ export class KpiChartExample {
 | `series` | `el.series = …;` | `<… series={…} />` | `<tc-kpi-chart :series="…">` | `<tc-kpi-chart [series]="…">` | `<tc-kpi-chart {series}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-kpi-chart :format="…">` | `<tc-kpi-chart [format]="…">` | `<tc-kpi-chart {format}>` |
 
-*Also attributes: `heading`, `value`, `delta`, `lower-is-better`, `footer`, `legend`, `default-index`, `index` and 2 more – see the API table.*
+*Also attributes: `heading`, `value`, `delta`, `lower-is-better`, `footer`, `legend`, `default-index`, `index` and 3 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 a browser pane around a page the app supplies: address, back, forward and reload, phone, tablet and desktop widths zoomed to fit, a console count, tabs, and loading, error and empty states.
 
 - **Element:** `<tc-preview-frame>`
-- **Size:** 13.3 KB gzip · 43.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.4 KB gzip · 43.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -209,6 +209,7 @@ export class PreviewFrameExample {
 | `address` | – | `` | – | The address shown |
 | `errors` | – | `PreviewError[]` | – | The errors the sandboxed `html` reported since it last loaded |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -279,7 +280,7 @@ export class PreviewFrameExample {
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-preview-frame :labels="…">` | `<tc-preview-frame [labels]="…">` | `<tc-preview-frame {labels}>` |
 | `html` | `el.html = …;` | `<… html={…} />` | `<tc-preview-frame :html="…">` | `<tc-preview-frame [html]="…">` | `<tc-preview-frame {html}>` |
 
-*Also attributes: `heading`, `description`, `src`, `url`, `sandbox`, `viewport`, `height`, `loading` and 8 more – see the API table.*
+*Also attributes: `heading`, `description`, `src`, `url`, `sandbox`, `viewport`, `height`, `loading` and 9 more – see the API table.*
 
 ### Events
 

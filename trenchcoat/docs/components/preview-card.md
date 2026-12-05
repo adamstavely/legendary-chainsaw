@@ -9,7 +9,7 @@
 A gallery tile – a large preview above a one-line title and a two-line description; a picture or a live component scaled down from its design width, a badge, a horizontal list form and a loading skeleton, the whole card one link
 
 - **Element:** `<tc-preview-card>`
-- **Size:** 6.3 KB gzip · 19.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.4 KB gzip · 19.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

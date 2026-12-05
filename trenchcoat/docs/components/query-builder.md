@@ -9,7 +9,7 @@
 A search query built from conditions – a field, an operator that fits its type and a value per condition, AND / OR per group with one level of nesting, and the query read back in words and as a query string with Copy and Run
 
 - **Element:** `<tc-query-builder>`
-- **Size:** 10.1 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class QueryBuilderExample {
 | `query` | – | `` | – | The query string, as Run sends it |
 | `summary` | – | `` | – | The query in words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -234,7 +235,7 @@ export class QueryBuilderExample {
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-query-builder :value="…">` | `<tc-query-builder [value]="…">` | `<tc-query-builder {value}>` |
 | `operatorLabels` | `el.operatorLabels = …;` | `<… operatorLabels={…} />` | `<tc-query-builder :operatorLabels="…">` | `<tc-query-builder [operatorLabels]="…">` | `<tc-query-builder {operatorLabels}>` |
 
-*Also attributes: `heading`, `description`, `run-label`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `run-label`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

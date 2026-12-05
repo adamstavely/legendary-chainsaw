@@ -9,7 +9,7 @@
 An API reference's side navigation – endpoints grouped by resource, each a link with its method as a badge in a colour and a word, its name or (with the Paths switch) its path, deprecated ones struck through; a filter by name, path or method, the current page in view, and tree keys with type-ahead
 
 - **Element:** `<tc-api-reference-nav>`
-- **Size:** 8.8 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -211,6 +211,7 @@ export class ApiReferenceNavExample {
 | `hideFilter` | `hide-filter` | `boolean` | `false` | Hide the filter field (for a short reference) |
 | `labels` | – | `Partial<ApiNavLabels>` | `{}` | The words, merged over defaultApiNavLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -266,7 +267,7 @@ export class ApiReferenceNavExample {
 | `collapsed` | `el.collapsed = …;` | `<… collapsed={…} />` | `<tc-api-reference-nav :collapsed="…">` | `<tc-api-reference-nav [collapsed]="…">` | `<tc-api-reference-nav {collapsed}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-api-reference-nav :labels="…">` | `<tc-api-reference-nav [labels]="…">` | `<tc-api-reference-nav {labels}>` |
 
-*Also attributes: `heading`, `description`, `current`, `query`, `show-paths`, `hide-filter` – see the API table.*
+*Also attributes: `heading`, `description`, `current`, `query`, `show-paths`, `hide-filter`, `hide-icon` – see the API table.*
 
 ### Events
 

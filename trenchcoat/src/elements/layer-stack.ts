@@ -2,6 +2,7 @@ import { html, nothing, svg, type PropertyValues, type SVGTemplateResult } from 
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { OnScreenController } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-layer-stack> – the Lit port of illustrations/layer-stack.tsx: an isometric stack of five layers next to a list of
@@ -59,8 +60,6 @@ const icons: Record<LayerIcon, SVGTemplateResult> = {
   pulse: svg`<path d="M3 12h4l2.5-6 5 12 2.5-6h4"></path>`,
 };
 
-/** Whether the user asked for reduced motion */
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 let serial = 0;
 

@@ -9,7 +9,7 @@
 How far a correction reaches – every artifact and released package that cites the corrected claim, each sent for review, nothing rewritten behind your back
 
 - **Element:** `<tc-correction-propagation>`
-- **Size:** 9.4 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 33.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class CorrectionPropagationExample {
 | `note` | `note` | `string` | `"Nothing is changed automatically – each item waits for a person."` | The line under the list – what the component won't do |
 | `emptyText` | `empty-text` | `string` | `"Nothing else cites this claim."` | Shown when nothing cites the claim |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class CorrectionPropagationExample {
 | `candidates` | `el.candidates = …;` | `<… candidates={…} />` | `<tc-correction-propagation :candidates="…">` | `<tc-correction-propagation [candidates]="…">` | `<tc-correction-propagation {candidates}>` |
 | `states` | `el.states = …;` | `<… states={…} />` | `<tc-correction-propagation :states="…">` | `<tc-correction-propagation [states]="…">` | `<tc-correction-propagation {states}>` |
 
-*Also attributes: `heading`, `claim`, `correction`, `reason`, `meta`, `note`, `empty-text` – see the API table.*
+*Also attributes: `heading`, `claim`, `correction`, `reason`, `meta`, `note`, `empty-text`, `hide-icon` – see the API table.*
 
 ### Events
 

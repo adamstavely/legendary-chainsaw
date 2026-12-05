@@ -9,7 +9,7 @@
 A polar area (Nightingale rose) chart: equal-angle wedges whose area shows each value, the largest emphasised, stacked by series with a legend if wanted, with round-value rings.
 
 - **Element:** `<tc-rose-chart>`
-- **Size:** 17.3 KB gzip · 48.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.4 KB gzip · 49.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class RoseChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class RoseChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-rose-chart :format="…">` | `<tc-rose-chart [format]="…">` | `<tc-rose-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-rose-chart :labels="…">` | `<tc-rose-chart [labels]="…">` | `<tc-rose-chart {labels}>` |
 
-*Also attributes: `start-angle`, `inner-radius`, `heading`, `description`, `unit`, `locale`, `height`, `still` and 7 more – see the API table.*
+*Also attributes: `start-angle`, `inner-radius`, `heading`, `description`, `unit`, `locale`, `height`, `still` and 8 more – see the API table.*
 
 ### Events
 

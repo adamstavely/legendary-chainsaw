@@ -9,7 +9,7 @@
 Highlight text in a document in a colour and comment on it – marks in the text, comments in the margin, edit, resolve and filter
 
 - **Element:** `<tc-text-annotator>`
-- **Size:** 21.2 KB gzip · 70.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.4 KB gzip · 70.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,6 +181,7 @@ export class TextAnnotatorExample {
 | `textLabel` | `text-label` | `string` | `"Document text"` | The text's accessible name |
 | `emptyText` | `empty-text` | `string` | `"Select text to highlight it or add a comment."` | Shown in the rail before there are any annotations |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class TextAnnotatorExample {
 | `filter` | `el.filter = …;` | `<… filter={…} />` | `<tc-text-annotator :filter="…">` | `<tc-text-annotator [filter]="…">` | `<tc-text-annotator {filter}>` |
 | `timestamp` | `el.timestamp = …;` | `<… timestamp={…} />` | `<tc-text-annotator :timestamp="…">` | `<tc-text-annotator [timestamp]="…">` | `<tc-text-annotator {timestamp}>` |
 
-*Also attributes: `heading`, `description`, `text`, `author`, `readonly`, `locale`, `text-label`, `empty-text` – see the API table.*
+*Also attributes: `heading`, `description`, `text`, `author`, `readonly`, `locale`, `text-label`, `empty-text` and 1 more – see the API table.*
 
 ### Events
 

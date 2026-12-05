@@ -50,6 +50,10 @@ export class CommentThread {
   @Input() set look(v: TcCommentThread["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcCommentThread["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A reply was posted here or the assistant answered; detail `{ messages: ThreadMessage[] }` is the whole thread. Cancelable: preventDefault() keeps the new message out until the app passes it back.
    * Types $event; the element dispatches the event itself.

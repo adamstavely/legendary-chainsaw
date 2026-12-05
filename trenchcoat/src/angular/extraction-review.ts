@@ -43,6 +43,10 @@ export class ExtractionReview {
   @Input() set look(v: TcExtractionReview["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcExtractionReview["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A field was accepted, corrected, rejected or set back to review. Cancelable. Detail: ExtractionFieldsChange ({ fields, field, action })
    * Types $event; the element dispatches the event itself.

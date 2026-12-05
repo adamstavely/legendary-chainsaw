@@ -9,7 +9,7 @@
 What fills an agent's context window, as a living treemap – system prompt, tools, memory, every file, the chat and tool results as tiles that glide as it grows, the free space dashed, and compaction squeezing old turns into a summary
 
 - **Element:** `<tc-context-map>`
-- **Size:** 16.2 KB gzip · 68.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 68.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class ContextMapExample {
 | `status` | `status` | `string` | `""` | A short status in the bar – e.g. "Compacting" |
 | `heading` | `heading` | `string` | `"Context"` | The title in the bar, and the map's name |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -256,7 +257,7 @@ export class ContextMapExample {
 | `agents` | `el.agents = …;` | `<… agents={…} />` | `<tc-context-map :agents="…">` | `<tc-context-map [agents]="…">` | `<tc-context-map {agents}>` |
 | `compaction` | `el.compaction = …;` | `<… compaction={…} />` | `<tc-context-map :compaction="…">` | `<tc-context-map [compaction]="…">` | `<tc-context-map {compaction}>` |
 
-*Also attributes: `limit`, `model`, `agent`, `view`, `status`, `heading` – see the API table.*
+*Also attributes: `limit`, `model`, `agent`, `view`, `status`, `heading`, `hide-icon` – see the API table.*
 
 ### Events
 

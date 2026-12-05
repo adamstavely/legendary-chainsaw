@@ -9,7 +9,7 @@
 Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 
 - **Element:** `<tc-tool-permissions>`
-- **Size:** 12.1 KB gzip · 45.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class ToolPermissionsExample {
 | `saveLabel` | `save-label` | `string` | `"Save"` | The Save button's text; the number of changes is shown beside it |
 | `resetLabel` | `reset-label` | `string` | `"Reset"` | The text of the button that puts back what was last saved |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -246,7 +247,7 @@ export class ToolPermissionsExample {
 | `saved` | `el.saved = …;` | `<… saved={…} />` | `<tc-tool-permissions :saved="…">` | `<tc-tool-permissions [saved]="…">` | `<tc-tool-permissions {saved}>` |
 | `presets` | `el.presets = …;` | `<… presets={…} />` | `<tc-tool-permissions :presets="…">` | `<tc-tool-permissions [presets]="…">` | `<tc-tool-permissions {presets}>` |
 
-*Also attributes: `heading`, `description`, `default-level`, `changes-limit`, `save-label`, `reset-label` – see the API table.*
+*Also attributes: `heading`, `description`, `default-level`, `changes-limit`, `save-label`, `reset-label`, `hide-icon` – see the API table.*
 
 ### Events
 
