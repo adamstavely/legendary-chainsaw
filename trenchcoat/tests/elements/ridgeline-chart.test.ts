@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/ridgeline-chart";
 import type { TcRidgelineChart } from "../../src/elements/ridgeline-chart";
 import { RidgelineChart } from "../../src/elements/react/ridgeline-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -100,7 +100,7 @@ describe("tc-ridgeline-chart", () => {
     expect(el.heading).toBe("Hold");
     expect(el.sort).toBe("median");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(RidgelineChart, { title: "Hold", data: DATA, still: true, onMarkClick: (e) => clicks.push(e.label) })));

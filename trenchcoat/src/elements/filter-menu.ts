@@ -467,7 +467,6 @@ export class TcFilterMenu extends TcElement {
   box-sizing: border-box;
   width: 100%;
   max-width: 400px;
-  container-type: inline-size;
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -516,6 +515,9 @@ export class TcFilterMenu extends TcElement {
 :where([data-look="clean"], [data-look="clean"] *).ui-fm__clear:disabled { color: var(--tc-text-disabled) !important; cursor: default; }
 /* ---------- Chips ---------- */
 .ui-fm__chips-outer { overflow: hidden; }
+/* The chips' narrow layout reads this row's width. Not the host's: WebKit resets the page's scroll when a container
+   that holds a long windowed group re-renders */
+:where([data-look="clean"], [data-look="clean"] *).ui-fm__chips-outer { container-type: inline-size; }
 .ui-fm__chips-outer[data-smooth] { transition: height var(--tc-duration-slow) var(--tc-ease-move); }
 :where([data-look="standard"], [data-look="standard"] *).ui-fm__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
 :where([data-look="standard"], [data-look="standard"] *).ui-fm__chips:not(:empty) { padding-bottom: var(--tc-space-3); }

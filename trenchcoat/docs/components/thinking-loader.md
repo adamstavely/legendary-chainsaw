@@ -9,7 +9,7 @@
 A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 
 - **Element:** `<tc-thinking-loader>`
-- **Size:** 9.4 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class ThinkingLoaderExample {
 | `size` | `size` | `"sm" \| "md"` | `"md"` | "md" is the default pill; "sm" is smaller, e.g. inside a chat bubble |
 | `variant` | `variant` | `"pill" \| "plain"` | `"pill"` | "pill" = bordered capsule, "plain" = just the mark and the label, e.g. inside a chat bubble |
 | `status` | – | `ThinkingLoaderState` | – | How the work stands, from `state` or the older `done` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -455,15 +455,15 @@ the moving labels and the time are hidden from assistive technology.
 | --- | --- | --- |
 | **This component alone** | 19.3 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/pixel-mark` · Shared Trenchcoat code | 3.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **30.2 KB** | **9.4 KB** |
-| With Lit – the first component on a page | 50.3 KB | 16.0 KB |
+| **Added to a page that already has Lit** | **31.5 KB** | **9.8 KB** |
+| With Lit – the first component on a page | 51.6 KB | 16.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -471,11 +471,11 @@ the moving labels and the time are hidden from assistive technology.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 19 DOM nodes – to layout, median of 7 |
+| First render | **0.6 ms** | the gallery demo's data, 19 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of phases replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.6 ms | phases: first render, 19 nodes; update 0.0 ms |
-| 1,000 items | 0.6 ms | phases: first render, 19 nodes; update 0.0 ms |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | phases: first render, 19 nodes; update 0.1 ms |
+| 1,000 items | 0.5 ms | phases: first render, 19 nodes; update 0.0 ms |
 
 What it renders doesn't grow with phases (tested to 1,000 items).
 

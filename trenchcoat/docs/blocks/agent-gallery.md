@@ -9,7 +9,7 @@
 Slim gradient panels with one open product screen in the middle – pick a panel and it glides open (uses `button`)
 
 - **Element:** `<tc-agent-gallery>`
-- **Size:** 15.3 KB gzip · 51.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.6 KB gzip · 53.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -164,7 +164,7 @@ export class AgentGalleryExample {
 | `items` | – | `GalleryItem[]` | `[ { id: "triage", name: "Support triage", description: "Sorts new tickets by urgency and routes them to the right team.", colors: ["#8b5cf6", "#e9d5ff"], trigger: "Ticket created", steps: ["Read the ticket and detect the product area.", "Set priority from customer plan and sentiment.", "Assign the team and post a summary in the thread."], skills: ["Classify ticket", "Summarize thread"], guardrail: "Cannot close tickets", }, { id: "enrich", name: "Lead enrichment", description: "Fills in company data for every new lead before sales picks it up.", colors: ["#2f6bff", "#c7d7ff"], trigger: "Lead added", steps: ["Look up the company by email domain.", "Add size, industry and location to the record.", "Score the lead and notify the owner above 80."], skills: ["Find company", "Score lead"], guardrail: "Cannot change lead owner", }, { id: "recap", name: "Meeting recap", description: "Turns call transcripts into notes, decisions and next steps.", colors: ["#ec4899", "#fbcfe8"], trigger: "Call ended", steps: ["Pull the transcript from the recording.", "Write a short recap with decisions and owners.", "Create follow-up tasks and share the notes."], skills: ["Write recap", "Create tasks"], guardrail: "Cannot email external guests", }, { id: "churn", name: "Churn watch", description: "Spots accounts that go quiet and suggests a save play.", colors: ["#f97316", "#fed7aa"], trigger: "Usage drops 30%", steps: ["Compare weekly usage against the last quarter.", "Check open tickets and recent NPS answers.", "Draft a check-in for the account manager."], skills: ["Read usage", "Draft check-in"], guardrail: "Cannot offer discounts", }, { id: "onboard", name: "Onboarding coach", description: "Guides new customers through setup and nudges when they get stuck.", colors: ["#14b8a6", "#ccfbf1"], trigger: "Workspace created", steps: ["Send a welcome note with the first three steps.", "Watch for steps that stay open for two days.", "Offer a short call when setup stalls."], skills: ["Send nudge", "Book call"], guardrail: "Cannot change billing", }, { id: "review", name: "Content review", description: "Checks drafts for tone, claims and brand terms before they ship.", colors: ["#6366f1", "#e0e7ff"], trigger: "Draft submitted", steps: ["Check tone against the brand guide.", "Flag claims that need a source.", "Suggest fixes inline and tag the author."], skills: ["Check tone", "Flag claims"], guardrail: "Cannot publish", }, { id: "release", name: "Release notes", description: "Writes customer-facing notes from merged pull requests.", colors: ["#d946ef", "#f5d0fe"], trigger: "Release tagged", steps: ["Collect merged pull requests since the last tag.", "Group them into features, fixes and changes.", "Draft notes in plain language for review."], skills: ["Group changes", "Write notes"], guardrail: "Cannot post without review", }, ]` | The agents |
 | `index` | `index` | `number \| undefined` | `undefined` | The open agent's index – unset, the middle one. The gallery glides there the short way round |
 | `activeIndex` | – | `` | – | The open agent's index |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -447,16 +447,16 @@ The arrows are named "Previous agent" and "Next agent".
 | --- | --- | --- |
 | **This piece alone** | 30.7 KB | 9.9 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **51.9 KB** | **15.4 KB** |
-| With Lit – the first component on a page | 73.6 KB | 22.6 KB |
+| **Added to a page that already has Lit** | **53.2 KB** | **15.7 KB** |
+| With Lit – the first component on a page | 74.9 KB | 22.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -464,9 +464,9 @@ The arrows are named "Previous agent" and "Next agent".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.8 ms** | default properties, 865 DOM nodes – to layout, median of 7 |
+| First render | **4.6 ms** | default properties, 865 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

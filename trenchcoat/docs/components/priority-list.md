@@ -9,7 +9,7 @@
 A portfolio's topics or projects by priority – a tier badge, owner and team, health in words, momentum as a line with its change, coverage as a bar, what's open and the work in flight, with health filters and groups per priority
 
 - **Element:** `<tc-priority-list>`
-- **Size:** 11.8 KB gzip · 39.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 41.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -220,7 +220,7 @@ export class PriorityListExample {
 | `coverageWarn` | `coverage-warn` | `number` | `0.45` | Coverage under this share, from 0 to 1, is drawn in the danger colour |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `empty` | `empty` | `string` | `"Nothing to show."` | Shown when nothing matches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -484,18 +484,19 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.5 KB | 9.3 KB |
+| **This component alone** | 31.3 KB | 9.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/trend-line` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.7 KB** | **11.8 KB** |
-| With Lit – the first component on a page | 61.4 KB | 19.0 KB |
+| **Added to a page that already has Lit** | **41.6 KB** | **12.4 KB** |
+| With Lit – the first component on a page | 63.3 KB | 19.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -503,13 +504,13 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 363 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of items replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | items: first render, 3,730 nodes; update 5.9 ms |
-| 1,000 items | 193 ms | items: first render, 37,030 nodes; update 50 ms |
+| First render | **4.8 ms** | the gallery demo's data, 363 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of items replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | items: first render, 3,730 nodes; update 6.6 ms |
+| 1,000 items | 179 ms | items: first render, 37,030 nodes; update 54 ms |
 
-1,000 items of items: 193 ms. It renders every item, so a first render passes 50 ms (a long task) at about 260 items – page or filter longer lists.
+1,000 items of items: 179 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

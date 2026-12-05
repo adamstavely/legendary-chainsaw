@@ -9,7 +9,7 @@
 Who is behind most of the AI spend, ranked – members, teams, API keys and agents with their share as a bar, the amount, the change on the previous period in words ("Up 42%"), the model they used most and a daily sparkline; kind chips, the long tail folded into "and 38 others – $1,204", and a row that opens
 
 - **Element:** `<tc-top-spenders>`
-- **Size:** 8.0 KB gzip · 24.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 25.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class TopSpendersExample {
 | `currency` | `currency` | `string` | `"USD"` | The spend's currency, an ISO 4217 code |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `kindLabels` | – | `Partial<Record<SpenderKind, { one: string; many: string }>>` | `{}` | The words for each kind, merged over defaultSpenderKindLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -432,14 +432,14 @@ group labelled “Show” of toggle buttons (`aria-pressed`), and a change is co
 | --- | --- | --- |
 | **This component alone** | 16.4 KB | 5.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **24.2 KB** | **8.1 KB** |
-| With Lit – the first component on a page | 46.0 KB | 15.3 KB |
+| **Added to a page that already has Lit** | **25.7 KB** | **8.5 KB** |
+| With Lit – the first component on a page | 47.4 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -447,11 +447,11 @@ group labelled “Show” of toggle buttons (`aria-pressed`), and a change is co
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 140 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of spenders replaced |
-| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.5 ms | spenders: first render, 140 nodes; update 0.5 ms |
-| 1,000 items | 2.1 ms | spenders: first render, 140 nodes; update 1.0 ms |
+| First render | **1.5 ms** | the gallery demo's data, 140 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of spenders replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | spenders: first render, 140 nodes; update 0.7 ms |
+| 1,000 items | 2.4 ms | spenders: first render, 140 nodes; update 1.3 ms |
 
 What it renders doesn't grow with spenders (tested to 1,000 items).
 

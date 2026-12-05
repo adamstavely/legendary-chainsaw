@@ -9,7 +9,7 @@
 The session's declared terms kept in view – intent, knowledge mode, scope, review, posture, limits, deadline and budget
 
 - **Element:** `<tc-session-context-bar>`
-- **Size:** 12.0 KB gzip · 37.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class SessionContextBarExample {
 | `meterWarn` | `meter-warn` | `number` | `0.75` | The meter's tone turns warning from this share used (default 0.75) |
 | `meterDanger` | `meter-danger` | `number` | `0.9` | … and danger from this share (default 0.9) |
 | `visibleCount` | – | `` | – | How many chips show: what fits, capped by `maxVisible` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -367,15 +367,15 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 | **This component alone** | 20.7 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.7 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 60.2 KB | 19.4 KB |
+| **Added to a page that already has Lit** | **39.0 KB** | **12.4 KB** |
+| With Lit – the first component on a page | 61.5 KB | 19.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -383,13 +383,13 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of terms replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.3 ms | terms: first render, 1,238 nodes; update 2.0 ms |
-| 1,000 items | 76 ms | terms: first render, 12,590 nodes; update 15 ms |
+| First render | **0.9 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of terms replaced |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.1 ms | terms: first render, 1,238 nodes; update 1.5 ms |
+| 1,000 items | 68 ms | terms: first render, 12,590 nodes; update 16 ms |
 
-1,000 items of terms: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of terms: 68 ms. It renders every item, so a first render passes 50 ms (a long task) at about 740 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

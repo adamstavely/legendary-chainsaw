@@ -9,7 +9,7 @@
 One agent's profile – status, model, tools, owner, live and draft versions, two weeks of runs as a daily chart that switches to a table, success rate, median run and cost, recent failures with their errors, and Edit, Run test and Pause
 
 - **Element:** `<tc-agent-summary>`
-- **Size:** 8.2 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class AgentSummaryExample {
 | `actions` | `actions` | `boolean` | `true` | Offer Edit, Run test and Pause / Resume; set actions="false" to only show |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates, numbers and money |
 | `labels` | – | `Partial<AgentSummaryLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -339,15 +339,15 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 | --- | --- | --- |
 | **This component alone** | 18.8 KB | 5.7 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.8 KB** | **8.3 KB** |
-| With Lit – the first component on a page | 46.6 KB | 14.7 KB |
+| **Added to a page that already has Lit** | **28.3 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 48.1 KB | 15.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -357,11 +357,11 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 | --- | --- | --- |
 | First render | **1.6 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of days replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.9 ms | days: first render, 689 nodes; update 2.6 ms |
-| 1,000 items | 34 ms | days: first render, 6,089 nodes; update 26 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.4 ms | days: first render, 689 nodes; update 2.6 ms |
+| 1,000 items | 31 ms | days: first render, 6,089 nodes; update 23 ms |
 
-1,000 items of days: 34 ms, 6,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of days: 31 ms, 6,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

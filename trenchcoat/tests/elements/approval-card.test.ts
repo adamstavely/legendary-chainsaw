@@ -48,7 +48,7 @@ const updates = async (el: TcApprovalCard) => {
 
 describe("tc-approval-card", () => {
   test("the host is the root and the group, named by the heading, described by the description", async () => {
-    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Send campaign email" .description=${"To every customer"} risk="high"></tc-approval-card>`);
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card look="standard" heading="Send campaign email" .description=${"To every customer"} risk="high"></tc-approval-card>`);
     expect(el.dataset.ui).toBe("ap");
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("group");

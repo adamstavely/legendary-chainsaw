@@ -9,7 +9,7 @@
 A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state
 
 - **Element:** `<tc-stepper-form>`, `<tc-stepper-field>`, `<tc-stepper-input>`, `<tc-stepper-tags>`, `<tc-stepper-choices>`, `<tc-stepper-review>`, `<tc-stepper-success>`
-- **Size:** 19.8 KB gzip · 88.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.2 KB gzip · 89.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,7 +217,7 @@ export class StepperFormExample {
 | `submittingLabel` | `submitting-label` | `string` | `"Creating…"` | Label while onComplete runs |
 | `success` | – | `((values: Values, reset: () => void) => unknown) \| null \| undefined` | `undefined` | What shows once onComplete is done: a render function, unset for a short "All set", or null to leave the pane empty for the app |
 | `panes` | – | `StepperPane[]` | – | The panes shown: the current one, and one sliding out |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -262,7 +262,7 @@ the messages.*
 | `label` | `label` | `string` | `""` | The field's label, tied to its control |
 | `hint` | `hint` | `string \| Element \| undefined` | `undefined` | A hint under the control: text, or an element (cloned) |
 | `optional` | `optional` | `boolean` | `false` | Shows “Optional” after the label |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Design tokens it reads (126)
 
@@ -281,7 +281,7 @@ the messages.*
 | `describedby` | `describedby` | `string` | `""` | More ids that describe the input, after the field's message or hint |
 | `controlId` | `control-id` | `string` | `""` | The input's id when it isn't in a field |
 | `controlInvalid` | `control-invalid` | `boolean` | `false` | Marks the input invalid on its own (the field's verdict wins) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Design tokens it reads (126)
 
@@ -304,7 +304,7 @@ Form-associated: the entries are submitted comma-separated under `name`.*
 | `disabled` | `disabled` | `boolean` | `false` | Turns off typing and removing entries |
 | `required` | `required` | `boolean` | `false` | Marks the field as required for assistive tech – checking it is up to the step's validate |
 | `autocomplete` | `autocomplete` | `string` | `"off"` | The input's autocomplete – "off" by default, since the entries are usually other people's addresses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -332,7 +332,7 @@ chosen value is submitted under `name`.*
 | `name` | `name` | `string` | `""` | Name for form submission |
 | `disabled` | `disabled` | `boolean` | `false` | Turns off choosing |
 | `required` | `required` | `boolean` | `false` | Marks the group as required for assistive tech – checking it is up to the step's validate |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -354,7 +354,7 @@ chosen value is submitted under `name`.*
 | --- | --- | --- | --- | --- |
 | `rows` | – | `StepperReviewRow[]` | `[]` | The rows: a label, the value entered and the step that sets it |
 | `editable` | `editable` | `boolean` | `false` | Shows the Edit links |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -376,7 +376,7 @@ chosen value is submitted under `name`.*
 | --- | --- | --- | --- | --- |
 | `heading` | `heading` | `string` | `""` | The success heading, e.g. “All set” |
 | `description` | `description` | `string \| Element \| undefined` | `undefined` | Text, or an element (cloned) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Design tokens it reads (126)
 
@@ -697,15 +697,15 @@ group named by `label`.
 | --- | --- | --- |
 | **This component alone** | 80.4 KB | 17.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **88.5 KB** | **19.9 KB** |
-| With Lit – the first component on a page | 110.9 KB | 27.3 KB |
+| **Added to a page that already has Lit** | **89.8 KB** | **20.3 KB** |
+| With Lit – the first component on a page | 112.2 KB | 27.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -713,13 +713,13 @@ group named by `label`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 46 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of steps replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.8 ms | steps: first render, 622 nodes; update 0.4 ms |
-| 1,000 items | 38 ms | steps: first render, 6,022 nodes; update 3.3 ms |
+| First render | **2.5 ms** | the gallery demo's data, 50 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of steps replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | steps: first render, 722 nodes; update 1.0 ms |
+| 1,000 items | 79 ms | steps: first render, 7,022 nodes; update 3.4 ms |
 
-1,000 items of steps: 38 ms, 6,022 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of steps: 79 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

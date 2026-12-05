@@ -9,7 +9,7 @@
 A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
 
 - **Element:** `<tc-heatmap>`
-- **Size:** 12.3 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.8 KB gzip · 42.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -216,7 +216,7 @@ export class HeatmapExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `legendLabels` | – | `[string, string] \| undefined` | `undefined` | Words at the two ends of the legend, low then high, e.g. ["Fewer", "More"]; by default the end values |
 | `canvasThreshold` | `canvas-threshold` | `number` | `2500` | Above this many cells (rows × columns) they're painted on a canvas; the focused cell stays in the DOM |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -241,9 +241,9 @@ export class HeatmapExample {
 | `--tc-heat-gap` | `2px` | both |
 | `--tc-heat-bg` | `var(--tc-surface-raised)` | standard, clean |
 
-#### Design tokens it reads (49)
+#### Design tokens it reads (50)
 
-`--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-3`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-heat-min`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-3`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-heat-min`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -493,18 +493,18 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 32.2 KB | 9.7 KB |
+| **This component alone** | 32.4 KB | 9.7 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/canvas` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **40.6 KB** | **12.4 KB** |
-| With Lit – the first component on a page | 60.4 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **42.4 KB** | **12.8 KB** |
+| With Lit – the first component on a page | 62.1 KB | 19.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -512,13 +512,13 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
-| Typical update | **1.2 ms** | one item of columns replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | columns: first render, 1,659 nodes; update 2.6 ms |
-| 1,000 items | 2.6 ms | columns: first render, 155 nodes; update 0.5 ms |
+| First render | **5.0 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
+| Typical update | **2.0 ms** | one item of columns replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | columns: first render, 1,659 nodes; update 3.6 ms |
+| 1,000 items | 4.6 ms | columns: first render, 155 nodes; update 0.6 ms |
 
-1,000 items of columns: 2.6 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 4.6 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

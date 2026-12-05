@@ -9,7 +9,7 @@
 One chat thread shared by several people and one model – grouped messages with names, joins and leaves, who's here and typing, @-mentions, a switch for whether the model answers every message or only when mentioned, and "Replying to" on its answers
 
 - **Element:** `<tc-multiplayer-thread>`
-- **Size:** 21.4 KB gzip · 73.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.9 KB gzip · 75.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,7 +205,7 @@ export class MultiplayerThreadExample {
 | `hideMode` | `hide-mode` | `boolean` | `false` | Hides the mode switch – the page decides when the model answers |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for times |
 | `labels` | – | `Partial<MultiplayerThreadLabels>` | `{}` | Words the page can rename, merged over defaultMultiplayerThreadLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -496,8 +496,8 @@ fieldset of two radios named "Assistant answers"; the field is described by the 
 | --- | --- | --- |
 | **This component alone** | 24.3 KB | 7.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -506,8 +506,8 @@ fieldset of two radios named "Assistant answers"; the field is described by the 
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
-| **Added to a page that already has Lit** | **73.6 KB** | **21.5 KB** |
-| With Lit – the first component on a page | 95.8 KB | 28.8 KB |
+| **Added to a page that already has Lit** | **75.1 KB** | **21.9 KB** |
+| With Lit – the first component on a page | 97.3 KB | 29.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -515,13 +515,13 @@ fieldset of two radios named "Assistant answers"; the field is described by the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of items replaced |
-| First on the page | 35 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | items: first render, 750 nodes; update 2.6 ms |
-| 1,000 items | 110 ms | items: first render, 6,921 nodes; update 22 ms |
+| First render | **2.8 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of items replaced |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | items: first render, 749 nodes; update 3.2 ms |
+| 1,000 items | 104 ms | items: first render, 6,920 nodes; update 20 ms |
 
-1,000 items of items: 110 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
+1,000 items of items: 104 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

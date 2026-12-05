@@ -9,7 +9,7 @@
 The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.
 
 - **Element:** `<tc-network-log>`
-- **Size:** 22.1 KB gzip · 79.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.5 KB gzip · 80.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,7 +175,7 @@ export class NetworkLogExample {
 | `maxHeight` | `max-height` | `number` | `320` | Height in px at which the list scrolls |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for sizes and times |
 | `labels` | – | `Partial<NetworkLogLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -448,8 +448,8 @@ are hidden from screen readers, since the time column says the same. A `role="st
 | --- | --- | --- |
 | **This component alone** | 21.1 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
@@ -458,8 +458,8 @@ are hidden from screen readers, since the time column says the same. A `role="st
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [json-viewer](json-viewer.md) · Element it renders | 47.6 KB | – |
-| **Added to a page that already has Lit** | **79.1 KB** | **22.2 KB** |
-| With Lit – the first component on a page | 100.4 KB | 29.0 KB |
+| **Added to a page that already has Lit** | **80.6 KB** | **22.6 KB** |
+| With Lit – the first component on a page | 101.8 KB | 29.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -467,13 +467,13 @@ are hidden from screen readers, since the time column says the same. A `role="st
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 176 DOM nodes – to layout, median of 7 |
+| First render | **1.7 ms** | the gallery demo's data, 176 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of requests replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.6 ms | requests: first render, 1,188 nodes; update 2.1 ms |
-| 1,000 items | 62 ms | requests: first render, 11,088 nodes; update 22 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.1 ms | requests: first render, 1,188 nodes; update 3.0 ms |
+| 1,000 items | 59 ms | requests: first render, 11,088 nodes; update 19 ms |
 
-1,000 items of requests: 62 ms. It renders every item, so a first render passes 50 ms (a long task) at about 810 items – page or filter longer lists.
+1,000 items of requests: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 850 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

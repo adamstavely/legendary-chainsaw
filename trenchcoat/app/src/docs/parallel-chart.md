@@ -32,7 +32,7 @@ under the drawing, fainter the more there are, so the density shows. Ported from
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description and the Table button
+1. **Header** `.tc-head` – the icon, heading and description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Axis** `.ui-pcc__axis` – one per measure, with its name above and its range at the ends (`.tc-chart__tick`)
 3. **Line** `.ui-pcc__line` – one per row; the emphasised one in the accent, the active one in the strong ink
 4. **Name** `.tc-chart__value` – the emphasised or active row's name, right of the last axis
@@ -60,11 +60,16 @@ tokens. `still` (or the system's reduced-motion setting) draws everything at onc
 ## Screen readers
 
 - The plot is a group named by the heading, described in words (how many rows and the axes' names).
-- A table of every row with all its measures is always there for screen readers; the Table button shows it to
+- A table of every row with all its measures is always there for screen readers; View table in the ⋮ menu shows it to
   everyone.
 - Moving with the arrows announces the row with every measure and its position ("Cryo-EM: uptime 97, cost 41,
   queue 6, 1 of 5").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

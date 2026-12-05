@@ -9,7 +9,7 @@
 A table a model fills in, cell by cell – source columns and sparkle-marked AI columns with their prompt on the header, each cell queued, filling, done with its confidence and source, failed with Retry, or to review; the run counted in words with the time left, Pause / Resume and Retry failed, and only the rows in view drawn
 
 - **Element:** `<tc-enrichment-grid>`
-- **Size:** 10.4 KB gzip · 32.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,7 +202,7 @@ export class EnrichmentGridExample {
 | `selected` | – | `EnrichmentSelection \| null` | `null` | The picked cell (null: none). Changed by picking a cell unless a tc-cell-select listener calls preventDefault() |
 | `threshold` | `threshold` | `number` | `0.6` | Confidence below this (0–1) is called low |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for the counts and percentages |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -496,15 +496,15 @@ confidence as a percentage; the cell's keys are in a hidden description. While c
 | --- | --- | --- |
 | **This component alone** | 24.2 KB | 8.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.3 KB** | **10.5 KB** |
-| With Lit – the first component on a page | 52.9 KB | 17.3 KB |
+| **Added to a page that already has Lit** | **33.7 KB** | **10.9 KB** |
+| With Lit – the first component on a page | 54.3 KB | 17.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -512,11 +512,11 @@ confidence as a percentage; the cell's keys are in a hidden description. While c
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | the gallery demo's data, 610 DOM nodes – to layout, median of 7 |
+| First render | **4.2 ms** | the gallery demo's data, 610 DOM nodes – to layout, median of 7 |
 | Typical update | **1.4 ms** | one item of rows replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | rows: first render, 607 nodes; update 1.0 ms |
-| 1,000 items | 3.8 ms | rows: first render, 610 nodes; update 1.3 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.1 ms | rows: first render, 607 nodes; update 1.1 ms |
+| 1,000 items | 3.8 ms | rows: first render, 610 nodes; update 1.2 ms |
 
 1,000 items of rows: 3.8 ms, 610 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

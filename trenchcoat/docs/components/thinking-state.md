@@ -9,7 +9,7 @@
 AI working panel with a live timer, searched sources and thinking steps that appear one by one
 
 - **Element:** `<tc-thinking-state>`
-- **Size:** 13.1 KB gzip · 52.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.5 KB gzip · 53.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,7 +206,7 @@ export class ThinkingStateExample {
 | `sectionsLabel` | `sections-label` | `string` | `"Report outline"` | The heading over `sections` |
 | `variant` | `variant` | `"trace" \| "summary"` | `"trace"` | "trace" shows every step; "summary", once finished, adds a small card – time per step, the models used and the sources – and folds the steps away, a click on the header from the full trace |
 | `tally` | – | `string` | – | "12 sources": every source the searches turned up, the folded ones too; empty without searches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -478,16 +478,16 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 | --- | --- | --- |
 | **This component alone** | 44.3 KB | 10.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **52.1 KB** | **13.2 KB** |
-| With Lit – the first component on a page | 73.1 KB | 20.1 KB |
+| **Added to a page that already has Lit** | **53.4 KB** | **13.5 KB** |
+| With Lit – the first component on a page | 74.4 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -495,11 +495,11 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of steps replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.6 ms | steps: first render, 10 nodes; update 0.1 ms |
-| 1,000 items | 1.3 ms | steps: first render, 10 nodes; update 0.1 ms |
+| First render | **0.8 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of steps replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | steps: first render, 26 nodes; update 0.1 ms |
+| 1,000 items | 1.2 ms | steps: first render, 26 nodes; update 0.0 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 
@@ -507,7 +507,7 @@ What it renders doesn't grow with steps (tested to 1,000 items).
 
 ### Runtime
 
-- At rest with the demo's data: **4 timer callbacks/s** on screen, **4 timer callbacks/s** scrolled away, **4 timer callbacks/s** under reduced motion (measured).
+- At rest with the demo's data: **3 timer callbacks/s** on screen, **3 timer callbacks/s** scrolled away, **3 timer callbacks/s** under reduced motion (measured).
 - No animation-frame loop.
 - Timers: `setInterval, cleared`, `setTimeout`.
 - 1 infinite CSS animation.

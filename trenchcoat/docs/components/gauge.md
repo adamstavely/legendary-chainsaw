@@ -9,7 +9,7 @@
 One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 
 - **Element:** `<tc-gauge>`
-- **Size:** 9.1 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,7 +204,7 @@ export class GaugeExample {
 | `editable` | `editable` | `boolean` | `false` | Makes it a slider the user can move |
 | `step` | `step` | `number` | `1` | How far an arrow key moves it, when editable |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -499,15 +499,15 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 | --- | --- | --- |
 | **This component alone** | 21.9 KB | 7.0 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.3 KB** | **9.2 KB** |
-| With Lit – the first component on a page | 49.0 KB | 15.6 KB |
+| **Added to a page that already has Lit** | **30.6 KB** | **9.5 KB** |
+| With Lit – the first component on a page | 50.3 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -515,13 +515,13 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of bands replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.6 ms | bands: first render, 24 nodes; update 0.0 ms |
-| 1,000 items | 0.9 ms | bands: first render, 24 nodes; update 0.3 ms |
+| First render | **1.7 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of bands replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | bands: first render, 24 nodes; update 0.4 ms |
+| 1,000 items | 2.4 ms | bands: first render, 24 nodes; update 1.1 ms |
 
-1,000 items of bands: 0.9 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of bands: 2.4 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

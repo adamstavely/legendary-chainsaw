@@ -9,7 +9,7 @@
 An answer you can check claim by claim – where each came from (a source, the model's knowledge, an inference), how sure it is, and the strongest case against it
 
 - **Element:** `<tc-claim-answer>`
-- **Size:** 17.7 KB gzip · 63.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.0 KB gzip · 64.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -222,7 +222,7 @@ export class ClaimAnswerExample {
 | `counterLabel` | `counter-label` | `string` | `"Strongest case against"` | The counter-position's toggle |
 | `verifyLabel` | `verify-label` | `string` | `"Send to verification"` | The button that sends a claim to verification |
 | `queuedLabel` | `queued-label` | `string` | `"In verification queue"` | What that button says once the claim is queued |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -490,8 +490,8 @@ Each source's freshness badge says, for example, “Aging source, observed 5 mon
 | --- | --- | --- |
 | **This component alone** | 36.3 KB | 10.3 KB |
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/source-line` · Shared Trenchcoat code | 0.5 KB | – |
@@ -499,8 +499,8 @@ Each source's freshness badge says, for example, “Aging source, observed 5 mon
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | [validity-badge](validity-badge.md) · Element it renders | 17.8 KB | – |
-| **Added to a page that already has Lit** | **63.3 KB** | **17.8 KB** |
-| With Lit – the first component on a page | 84.1 KB | 24.6 KB |
+| **Added to a page that already has Lit** | **64.6 KB** | **18.2 KB** |
+| With Lit – the first component on a page | 85.3 KB | 24.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -508,13 +508,13 @@ Each source's freshness badge says, for example, “Aging source, observed 5 mon
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 101 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of claims replaced |
-| First on the page | 39 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.9 ms | claims: first render, 338 nodes; update 0.9 ms |
-| 1,000 items | 36 ms | claims: first render, 2,705 nodes; update 4.9 ms |
+| First render | **1.6 ms** | the gallery demo's data, 101 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of claims replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.6 ms | claims: first render, 338 nodes; update 0.4 ms |
+| 1,000 items | 20 ms | claims: first render, 2,705 nodes; update 2.9 ms |
 
-1,000 items of claims: 36 ms, 2,705 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of claims: 20 ms, 2,705 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

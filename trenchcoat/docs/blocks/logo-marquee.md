@@ -9,7 +9,7 @@
 The endless “Trusted by” strip – a seamless loop that eases to a stop on hover, scrubs with inertia and lifts the hovered logo to colour, with a Pause / Play button (uses `button`)
 
 - **Element:** `<tc-logo-marquee>`
-- **Size:** 12.0 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 39.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class LogoMarqueeExample {
 | `labels` | `labels` | `MarqueeLabels` | `"none"` | Show the brand name under each mark or beside it, like a wordmark |
 | `label` | `label` | `string` | `"Logos of companies using the product"` | Accessible name of the strip |
 | `buttonLabels` | – | `{ pause: string; play: string }` | `{ pause: "Pause logos", play: "Play logos" }` | The Pause button's name, and the Play button's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -455,8 +455,8 @@ The strip is a `region` named by `label`. Only the first set is read and reachab
 | --- | --- | --- |
 | **This piece alone** | 16.8 KB | 6.4 KB |
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -465,8 +465,8 @@ The strip is a `region` named by `label`. Only the first set is read and reachab
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.3 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 59.2 KB | 18.9 KB |
+| **Added to a page that already has Lit** | **39.6 KB** | **12.4 KB** |
+| With Lit – the first component on a page | 60.4 KB | 19.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -474,9 +474,9 @@ The strip is a `region` named by `label`. Only the first set is read and reachab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | default properties, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First render | **1.3 ms** | default properties, 10 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

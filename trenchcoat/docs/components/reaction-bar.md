@@ -9,7 +9,7 @@
 Like, comment, repost and share in one pill – icons pop and fill, counts roll in digit by digit
 
 - **Element:** `<tc-reaction-bar>`
-- **Size:** 6.7 KB gzip · 20.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 21.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,7 +173,7 @@ export class ReactionBarExample {
 | --- | --- | --- | --- | --- |
 | `reactions` | – | `Partial<Record<ReactionKey, ReactionState>>` | `{}` | Counts and whether each action is already taken; a tap applies locally until an action's value here changes |
 | `actions` | – | `ReactionKey[]` | `["like", "comment", "repost", "share"]` | The actions to show, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -321,14 +321,14 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 | --- | --- | --- |
 | **This component alone** | 13.4 KB | 4.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **20.4 KB** | **6.8 KB** |
-| With Lit – the first component on a page | 42.3 KB | 14.1 KB |
+| **Added to a page that already has Lit** | **21.7 KB** | **7.1 KB** |
+| With Lit – the first component on a page | 43.6 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -336,13 +336,13 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of actions replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | actions: first render, 925 nodes; update 1.0 ms |
-| 1,000 items | 531 ms | actions: first render, 9,250 nodes; update 8.1 ms |
+| First render | **2.5 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of actions replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.7 ms | actions: first render, 925 nodes; update 0.9 ms |
+| 1,000 items | 506 ms | actions: first render, 9,250 nodes; update 7.0 ms |
 
-1,000 items of actions: 531 ms. It renders every item, so a first render passes 50 ms (a long task) at about 90 items – page or filter longer lists.
+1,000 items of actions: 506 ms. It renders every item, so a first render passes 50 ms (a long task) at about 100 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

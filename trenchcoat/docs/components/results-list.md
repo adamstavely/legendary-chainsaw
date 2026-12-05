@@ -9,7 +9,7 @@
 Search results to read and open – kind, title, a snippet with the query's words marked, source and date, grouped by kind with counts, Relevance / Date, “Did you mean” and Show more
 
 - **Element:** `<tc-results-list>`
-- **Size:** 9.4 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 30.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -170,7 +170,7 @@ export class ResultsListExample {
 | `pageSize` | `page-size` | `number` | `10` | How many show at first, and how many Show more adds |
 | `hasMore` | `has-more` | `boolean` | `false` | There are more than `results` holds: Show more stays, for the page to load them (tc-more) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -437,17 +437,17 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | **This component alone** | 20.1 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.6 KB** | **9.5 KB** |
-| With Lit – the first component on a page | 48.4 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **30.3 KB** | **10.0 KB** |
+| With Lit – the first component on a page | 50.0 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -455,11 +455,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 107 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of results replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | results: first render, 107 nodes; update 0.3 ms |
-| 1,000 items | 1.3 ms | results: first render, 107 nodes; update 0.3 ms |
+| First render | **1.3 ms** | the gallery demo's data, 107 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of results replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | results: first render, 107 nodes; update 0.1 ms |
+| 1,000 items | 1.1 ms | results: first render, 107 nodes; update 0.2 ms |
 
 What it renders doesn't grow with results (tested to 1,000 items).
 

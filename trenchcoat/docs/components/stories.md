@@ -9,7 +9,7 @@
 Avatars for people and accounts with a gradient ring for something new – open one for a "what changed" brief: a bento grid of metric, status, note, list, image and link tiles
 
 - **Element:** `<tc-stories>`
-- **Size:** 14.5 KB gzip · 49.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.9 KB gzip · 51.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -219,7 +219,7 @@ export class StoriesExample {
 | `previousLabel` | `previous-label` | `string` | `"Previous"` | The word over the previous entry's name |
 | `nextLabel` | `next-label` | `string` | `"Next"` | The word over the next entry's name |
 | `people` | – | `StoryEntry[]` | – | The same list as `entries`, by its earlier name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -527,8 +527,8 @@ stays, marked unavailable. Pictures take their `alt`; sparklines are hidden.
 | --- | --- | --- |
 | **This component alone** | 39.3 KB | 11.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
@@ -537,8 +537,8 @@ stays, marked unavailable. Pictures take their `alt`; sparklines are hidden.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **49.9 KB** | **14.6 KB** |
-| With Lit – the first component on a page | 71.6 KB | 21.7 KB |
+| **Added to a page that already has Lit** | **51.4 KB** | **14.9 KB** |
+| With Lit – the first component on a page | 73.0 KB | 22.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -547,10 +547,10 @@ stays, marked unavailable. Pictures take their `alt`; sparklines are hidden.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of entries replaced |
-| First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | entries: first render, 44 nodes; update 0.0 ms |
-| 1,000 items | 0.5 ms | entries: first render, 44 nodes; update 0.0 ms |
+| Typical update | **0.1 ms** | one item of entries replaced |
+| First on the page | 7.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | entries: first render, 44 nodes; update 0.0 ms |
+| 1,000 items | 0.3 ms | entries: first render, 44 nodes; update 0.1 ms |
 
 What it renders doesn't grow with entries (tested to 1,000 items).
 

@@ -9,7 +9,7 @@
 Where an answer's uncertainty comes from – the overall mix with what each kind means and a short reading of what to do, and the same mix per part in a breakdown chart (uses `@adamstavely/trenchcoat/react`: `breakdown-chart`)
 
 - **Element:** `<tc-uncertainty-mix>`
-- **Size:** 15.3 KB gzip · 57.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.7 KB gzip · 58.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,7 +179,7 @@ export class UncertaintyMixExample {
 | `heading` | `heading` | `string` | `"Uncertainty mix"` | The reading card's heading |
 | `subtitle` | `subtitle` | `string \| undefined` | `undefined` | The line under the heading, e.g. the question the answer is to |
 | `chartTitle` | `chart-title` | `string` | `"By part of the answer"` | The chart's heading |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -335,15 +335,15 @@ a kind announces the new reading. The chart reads as it does on its own.
 | --- | --- | --- |
 | **This piece alone** | 11.5 KB | 4.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [breakdown-chart](../components/breakdown-chart.md) · Element it renders | 37.5 KB | – |
-| **Added to a page that already has Lit** | **57.5 KB** | **15.4 KB** |
-| With Lit – the first component on a page | 79.8 KB | 22.8 KB |
+| **Added to a page that already has Lit** | **58.9 KB** | **15.8 KB** |
+| With Lit – the first component on a page | 81.2 KB | 23.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -351,8 +351,8 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | default properties, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | re-render with the same data |
+| First render | **1.2 ms** | default properties, 86 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
 | First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*

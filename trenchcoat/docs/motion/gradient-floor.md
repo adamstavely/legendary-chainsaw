@@ -9,7 +9,7 @@
 A blurred colour gradient that glows up from the bottom edge – two layers that drift and morph, then settle
 
 - **Element:** `<tc-gradient-floor>`
-- **Size:** 6.4 KB gzip · 16.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.7 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -292,14 +292,14 @@ Both layers are `aria-hidden="true"`, so screen readers skip the floor and read 
 | --- | --- | --- |
 | **This piece alone** | 9.3 KB | 4.2 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **16.3 KB** | **6.4 KB** |
-| With Lit – the first component on a page | 36.1 KB | 12.9 KB |
+| **Added to a page that already has Lit** | **17.6 KB** | **6.8 KB** |
+| With Lit – the first component on a page | 37.4 KB | 13.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -307,11 +307,11 @@ Both layers are `aria-hidden="true"`, so screen readers skip the floor and read 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of colors replaced |
-| First on the page | 2.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | colors: first render, 13 nodes; update 0.1 ms |
-| 1,000 items | 0.5 ms | colors: first render, 13 nodes; update 0.0 ms |
+| First on the page | 6.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | colors: first render, 13 nodes; update 0.0 ms |
+| 1,000 items | 0.4 ms | colors: first render, 13 nodes; update 0.0 ms |
 
 What it renders doesn't grow with colors (tested to 1,000 items).
 

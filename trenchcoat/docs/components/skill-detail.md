@@ -9,7 +9,7 @@
 One skill in full – who made it and its version with Update, when a model picks it, the tools it may use with what each can do in words (read-only, writes files, runs commands, uses the network), its files to read in a code block, recent runs, and Enable, Export and Remove – asking first before turning on anything risky or removing it
 
 - **Element:** `<tc-skill-detail>`
-- **Size:** 29.5 KB gzip · 112.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.9 KB gzip · 114.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class SkillDetailExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms, for "3 h ago"; without it, runs show their date |
 | `locale` | `locale` | `string \| undefined` | `undefined` | For dates and relative times |
 | `labels` | – | `Partial<SkillDetailLabels>` | `{}` | Words to rename, merged over defaultSkillDetailLabels; {name}, {version} and {agents} are filled in |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -490,8 +490,8 @@ announced politely: "Contract reviewer is on.", "Contract reviewer removed."
 | --- | --- | --- |
 | **This component alone** | 27.9 KB | 8.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
@@ -500,8 +500,8 @@ announced politely: "Contract reviewer is on.", "Contract reviewer removed."
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
 | [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
 | [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **112.6 KB** | **29.6 KB** |
-| With Lit – the first component on a page | 133.1 KB | 36.4 KB |
+| **Added to a page that already has Lit** | **114.0 KB** | **30.0 KB** |
+| With Lit – the first component on a page | 134.6 KB | 36.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -509,13 +509,13 @@ announced politely: "Contract reviewer is on.", "Contract reviewer removed."
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 182 DOM nodes – to layout, median of 7 |
+| First render | **2.2 ms** | the gallery demo's data, 182 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of tools replaced |
-| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.1 ms | tools: first render, 662 nodes; update 0.3 ms |
-| 1,000 items | 17 ms | tools: first render, 5,162 nodes; update 1.6 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | tools: first render, 662 nodes; update 0.4 ms |
+| 1,000 items | 21 ms | tools: first render, 5,162 nodes; update 1.7 ms |
 
-1,000 items of tools: 17 ms, 5,162 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tools: 21 ms, 5,162 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

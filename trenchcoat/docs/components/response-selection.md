@@ -9,7 +9,7 @@
 Select part of a model's answer and act on it – reply quoting it, ask why, or request an edit that comes back as a diff to accept or reject
 
 - **Element:** `<tc-response-selection>`
-- **Size:** 27.3 KB gzip · 102.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.6 KB gzip · 103.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,7 +199,7 @@ export class ResponseSelectionExample {
 | `presets` | – | `ResponseEditPreset[]` | `[ { id: "shorter", label: "Shorter", instruction: "Make this shorter" }, { id: "simpler", label: "Simpler", instruction: "Make this simpler" }, { id: "formal", label: "More formal", instruction: "Make this more formal" }, ]` | The edit menu's presets, before "Your own words…" |
 | `textLabel` | `text-label` | `string` | `"Answer"` | The text's accessible name |
 | `replyLabel` | `reply-label` | `string` | `"Reply with {n}"` | The label of the action that hands the quotes to the app; {n} is the count |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -485,8 +485,8 @@ named after its quote. A polite status region says what happened:
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 10.2 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/selection-toolbar` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
@@ -495,8 +495,8 @@ named after its quote. A polite status region says what happened:
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| **Added to a page that already has Lit** | **102.2 KB** | **27.5 KB** |
-| With Lit – the first component on a page | 124.3 KB | 34.6 KB |
+| **Added to a page that already has Lit** | **103.5 KB** | **27.8 KB** |
+| With Lit – the first component on a page | 125.6 KB | 34.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -504,11 +504,11 @@ named after its quote. A polite status region says what happened:
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of actions replaced |
-| First on the page | 2.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | actions: first render, 5 nodes; update 0.0 ms |
-| 1,000 items | 0.5 ms | actions: first render, 5 nodes; update 0.1 ms |
+| First on the page | 2.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | actions: first render, 5 nodes; update 0.1 ms |
+| 1,000 items | 0.3 ms | actions: first render, 5 nodes; update 0.1 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).
 

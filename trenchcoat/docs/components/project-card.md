@@ -9,7 +9,7 @@
 A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
 
 - **Element:** `<tc-project-card>`
-- **Size:** 11.6 KB gzip · 44.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class ProjectCardExample {
 | `hint` | – | `string \| Element \| undefined` | `undefined` | Replaces the line on the tray while nothing is hovered: text, or an element (cloned) |
 | `trigger` | `trigger` | `"hover" \| "click"` | `"hover"` | "hover" opens under the pointer (taps and the keyboard still toggle), "click" only on click |
 | `open` | `open` | `boolean` | `false` | Whether the card is unfolded, showing the subtasks, the people filter and the tray |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -473,16 +473,16 @@ repeats what's on screen. While closed, everything but the head is inert.
 | --- | --- | --- |
 | **This component alone** | 35.7 KB | 9.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **44.2 KB** | **11.7 KB** |
-| With Lit – the first component on a page | 65.2 KB | 18.5 KB |
+| **Added to a page that already has Lit** | **45.5 KB** | **12.0 KB** |
+| With Lit – the first component on a page | 66.5 KB | 18.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -490,13 +490,13 @@ repeats what's on screen. While closed, everything but the head is inert.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 109 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of tasks replaced |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.8 ms | tasks: first render, 955 nodes; update 0.8 ms |
-| 1,000 items | 35 ms | tasks: first render, 9,055 nodes; update 5.2 ms |
+| First render | **1.3 ms** | the gallery demo's data, 102 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of tasks replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | tasks: first render, 948 nodes; update 1.3 ms |
+| 1,000 items | 48 ms | tasks: first render, 9,048 nodes; update 5.6 ms |
 
-1,000 items of tasks: 35 ms, 9,055 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tasks: 48 ms, 9,048 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

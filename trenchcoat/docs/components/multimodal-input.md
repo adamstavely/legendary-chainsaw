@@ -9,7 +9,7 @@
 Attach mixed media with local previews, upload state, format limits, and token estimates.
 
 - **Element:** `<tc-multimodal-input>`
-- **Size:** 11.6 KB gzip · 37.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class MultimodalInputExample {
 | `budget` | `budget` | `number \| undefined` | `undefined` | The token budget for the attachments; over it, Send waits. Unset shows the total alone |
 | `sendLabel` | `send-label` | `string` | `"Send"` | The Send button's name |
 | `disabled` | `disabled` | `boolean` | `false` | Turns the box off |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -509,8 +509,8 @@ the budget”.
 | --- | --- | --- |
 | **This component alone** | 28.6 KB | 9.2 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -518,8 +518,8 @@ the budget”.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.0 KB** | **11.7 KB** |
-| With Lit – the first component on a page | 60.0 KB | 19.3 KB |
+| **Added to a page that already has Lit** | **38.3 KB** | **12.0 KB** |
+| With Lit – the first component on a page | 61.3 KB | 19.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -527,11 +527,11 @@ the budget”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 14 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of accept replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | accept: first render, 14 nodes; update 0.1 ms |
-| 1,000 items | 0.5 ms | accept: first render, 14 nodes; update 0.1 ms |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | accept: first render, 13 nodes; update 0.1 ms |
+| 1,000 items | 1.0 ms | accept: first render, 13 nodes; update 0.1 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 

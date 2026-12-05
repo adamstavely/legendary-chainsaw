@@ -9,7 +9,7 @@
 Highlight text in a document in a colour and comment on it – marks in the text, comments in the margin, edit, resolve and filter
 
 - **Element:** `<tc-text-annotator>`
-- **Size:** 21.4 KB gzip · 70.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.8 KB gzip · 71.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class TextAnnotatorExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale times are written in (default: the browser's) |
 | `textLabel` | `text-label` | `string` | `"Document text"` | The text's accessible name |
 | `emptyText` | `empty-text` | `string` | `"Select text to highlight it or add a comment."` | Shown in the rail before there are any annotations |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -509,16 +509,16 @@ A polite status region says what happened:
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 10.2 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/selection-toolbar` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **70.4 KB** | **21.5 KB** |
-| With Lit – the first component on a page | 92.7 KB | 28.7 KB |
+| **Added to a page that already has Lit** | **71.9 KB** | **21.9 KB** |
+| With Lit – the first component on a page | 94.1 KB | 29.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -526,11 +526,11 @@ A polite status region says what happened:
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of colors replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | colors: first render, 359 nodes; update 0.4 ms |
-| 1,000 items | 10 ms | colors: first render, 2,519 nodes; update 1.4 ms |
+| First render | **1.4 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of colors replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | colors: first render, 359 nodes; update 0.3 ms |
+| 1,000 items | 10 ms | colors: first render, 2,519 nodes; update 1.3 ms |
 
 1,000 items of colors: 10 ms, 2,519 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

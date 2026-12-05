@@ -9,7 +9,7 @@
 A role's home dashboard – the headline that needs doing, the one thing first, KPI charts against last week and the service posture table with a state filter; switch roles at the top (uses `@adamstavely/trenchcoat/react`: `segmented-control`, `kpi-chart`, `data-table`, `button`)
 
 - **Element:** `<tc-oversight-home>`
-- **Size:** 34.7 KB gzip · 145.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 35.1 KB gzip · 147.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class OversightHomeExample {
 | `currentLabel` | `current-label` | `string` | `"This week"` | Name of this period's line in each chart |
 | `previousLabel` | `previous-label` | `string` | `"Last week"` | Name of the last period's line in each chart |
 | `hideFocusAction` | `hide-focus-action` | `boolean` | `false` | Hide the focus card's action – nothing opens it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -355,8 +355,8 @@ is a word in the table, never only a colour.
 | **This piece alone** | 12.3 KB | 4.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -367,8 +367,8 @@ is a word in the table, never only a colour.
 | [kpi-chart](../components/kpi-chart.md) · Element it renders | 25.3 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **145.9 KB** | **34.8 KB** |
-| With Lit – the first component on a page | 167.7 KB | 42.0 KB |
+| **Added to a page that already has Lit** | **147.4 KB** | **35.2 KB** |
+| With Lit – the first component on a page | 169.1 KB | 42.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -376,9 +376,9 @@ is a word in the table, never only a colour.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | default properties, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 1.2 ms | default properties; includes adding its CSS to the document |
+| First render | **0.4 ms** | default properties, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 3.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

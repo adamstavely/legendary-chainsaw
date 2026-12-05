@@ -9,7 +9,7 @@
 An agent workflow, phase by phase – triggers, intake, context, analysis and review as steps you add and order, with review gates, versions and a dry run
 
 - **Element:** `<tc-playbook-canvas>`
-- **Size:** 28.3 KB gzip · 114.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.7 KB gzip · 116.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,7 +197,7 @@ export class PlaybookCanvasExample {
 | `gateReviewers` | – | `GateReviewer[] \| undefined` | `undefined` | Reviewers offered by review steps' gates; unset: the gate's defaults |
 | `gateViews` | – | `GateView[] \| undefined` | `undefined` | What a reviewer can see, offered by review steps' gates; unset: the gate's defaults |
 | `gateActions` | – | `GateActionOption[] \| undefined` | `undefined` | Actions offered by review steps' gates; unset: the gate's defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -552,17 +552,17 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 | --- | --- | --- |
 | **This component alone** | 48.2 KB | 13.4 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
 | [gate-config](gate-config.md) · Element it renders | 23.4 KB | – |
-| **Added to a page that already has Lit** | **114.8 KB** | **28.4 KB** |
-| With Lit – the first component on a page | 137.5 KB | 35.9 KB |
+| **Added to a page that already has Lit** | **116.2 KB** | **28.8 KB** |
+| With Lit – the first component on a page | 139.0 KB | 36.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -570,13 +570,13 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 425 DOM nodes – to layout, median of 7 |
+| First render | **5.0 ms** | the gallery demo's data, 418 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of stepTypes replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.6 ms | stepTypes: first render, 477 nodes; update 0.3 ms |
-| 1,000 items | 12 ms | stepTypes: first render, 992 nodes; update 3.5 ms |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.9 ms | stepTypes: first render, 470 nodes; update 0.5 ms |
+| 1,000 items | 15 ms | stepTypes: first render, 985 nodes; update 4.1 ms |
 
-1,000 items of stepTypes: 12 ms, 992 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of stepTypes: 15 ms, 985 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 A search query built from conditions – a field, an operator that fits its type and a value per condition, AND / OR per group with one level of nesting, and the query read back in words and as a query string with Copy and Run
 
 - **Element:** `<tc-query-builder>`
-- **Size:** 10.3 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 35.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class QueryBuilderExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers in the read-back, e.g. "en-GB"; by default the browser's |
 | `query` | – | `` | – | The query string, as Run sends it |
 | `summary` | – | `` | – | The query in words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -492,16 +492,16 @@ polite status message, as is Copy. The query string is labelled “Query string�
 | --- | --- | --- |
 | **This component alone** | 25.6 KB | 7.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.0 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 56.3 KB | 17.7 KB |
+| **Added to a page that already has Lit** | **35.7 KB** | **10.9 KB** |
+| With Lit – the first component on a page | 58.0 KB | 18.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -509,13 +509,13 @@ polite status message, as is Copy. The query string is labelled “Query string�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of fields replaced |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | fields: first render, 435 nodes; update 0.5 ms |
-| 1,000 items | 21 ms | fields: first render, 3,135 nodes; update 2.9 ms |
+| First render | **3.3 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of fields replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.0 ms | fields: first render, 435 nodes; update 0.8 ms |
+| 1,000 items | 27 ms | fields: first render, 3,135 nodes; update 3.0 ms |
 
-1,000 items of fields: 21 ms, 3,135 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of fields: 27 ms, 3,135 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

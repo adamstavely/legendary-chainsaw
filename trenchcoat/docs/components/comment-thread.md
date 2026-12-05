@@ -9,7 +9,7 @@
 One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 
 - **Element:** `<tc-comment-thread>`
-- **Size:** 12.1 KB gzip · 40.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 42.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class CommentThreadExample {
 | `onReply` | – | `((text: string) => ThreadReplyResult) \| undefined` | `undefined` | Called with every new reply. Return a message (or a promise of one) to let the assistant answer; return nothing to just post the reply. |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button, which fires tc-close |
 | `readonly` | `readonly` | `boolean` | `false` | Hides the reply field: for people who may read the thread but not reply |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -469,16 +469,16 @@ discount… Edited 3 cells in Pricing”), and a failure as
 | --- | --- | --- |
 | **This component alone** | 30.8 KB | 9.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **40.5 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 61.1 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **42.0 KB** | **12.5 KB** |
+| With Lit – the first component on a page | 62.6 KB | 19.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,13 +486,13 @@ discount… Edited 3 cells in Pricing”), and a failure as
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of messages replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | messages: first render, 1,281 nodes; update 2.4 ms |
-| 1,000 items | 179 ms | messages: first render, 12,681 nodes; update 27 ms |
+| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of messages replaced |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | messages: first render, 1,281 nodes; update 2.5 ms |
+| 1,000 items | 116 ms | messages: first render, 12,681 nodes; update 18 ms |
 
-1,000 items of messages: 179 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
+1,000 items of messages: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/stream-graph";
 import type { TcStreamGraph } from "../../src/elements/stream-graph";
 import { StreamGraph } from "../../src/elements/react/stream-graph";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -107,7 +107,7 @@ describe("tc-stream-graph", () => {
     const el = host.querySelector<TcStreamGraph>("tc-stream-graph")!;
     expect(el.heading).toBe("GPU");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(StreamGraph, props)));

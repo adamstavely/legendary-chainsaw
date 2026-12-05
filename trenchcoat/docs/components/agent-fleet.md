@@ -9,7 +9,7 @@
 Several top-level agents side by side – each card sums up its sub-agents in words, with status, cost and time, and a click opens its tree beside it while the last one folds back into its card
 
 - **Element:** `<tc-agent-fleet>`
-- **Size:** 20.5 KB gzip · 79.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.9 KB gzip · 80.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class AgentFleetExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.42" |
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Passed to the open tree: called with each answer from its "needs you" or "failed" window; may return a promise |
 | `onAnswer` | – | `((answer: AgentFleetAnswer) => void) \| undefined` | `undefined` | Called when Answer is pressed (as well as tc-answer) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -466,8 +466,8 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 | --- | --- | --- |
 | **This component alone** | 22.0 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -476,8 +476,8 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | [agent-tree](agent-tree.md) · Element it renders | 47.0 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **79.0 KB** | **20.6 KB** |
-| With Lit – the first component on a page | 101.5 KB | 28.0 KB |
+| **Added to a page that already has Lit** | **80.5 KB** | **21.0 KB** |
+| With Lit – the first component on a page | 102.9 KB | 28.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,13 +485,13 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of agents replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | agents: first render, 2,174 nodes; update 1.1 ms |
-| 1,000 items | 123 ms | agents: first render, 20,399 nodes; update 9.6 ms |
+| First render | **2.8 ms** | the gallery demo's data, 225 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of agents replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | agents: first render, 2,169 nodes; update 1.0 ms |
+| 1,000 items | 129 ms | agents: first render, 20,394 nodes; update 10 ms |
 
-1,000 items of agents: 123 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
+1,000 items of agents: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

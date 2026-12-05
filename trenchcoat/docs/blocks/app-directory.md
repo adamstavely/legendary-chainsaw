@@ -9,7 +9,7 @@
 Browse, search and connect integrations – categories, filters and app cards with a connect flow (uses `button`)
 
 - **Element:** `<tc-app-directory>`
-- **Size:** 25.2 KB gzip · 76.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.6 KB gzip · 77.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class AppDirectoryExample {
 | `connected` | – | `string[] \| undefined` | `undefined` | Ids of the connected apps; unset, it starts from each app's `connected` |
 | `onToggle` | – | `DirectoryToggle \| undefined` | `undefined` | Connects or disconnects an app. Return a promise for the real work: the card shows Connecting… until it settles, and a rejection leaves the app as it was with its message to retry from. Without a promise, connecting shows a short Connecting… state first |
 | `connectedIds` | – | `string[]` | – | The connected ids in effect |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -461,8 +461,8 @@ alert. One status region, there from the start, announces each change: "Slack co
 | --- | --- | --- |
 | **This piece alone** | 55.0 KB | 19.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -471,8 +471,8 @@ alert. One status region, there from the start, announces each change: "Slack co
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **76.6 KB** | **25.2 KB** |
-| With Lit – the first component on a page | 98.3 KB | 32.0 KB |
+| **Added to a page that already has Lit** | **77.9 KB** | **25.6 KB** |
+| With Lit – the first component on a page | 99.6 KB | 32.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -480,9 +480,9 @@ alert. One status region, there from the start, announces each change: "Slack co
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | default properties, 256 DOM nodes – to layout, median of 7 |
+| First render | **3.5 ms** | default properties, 256 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

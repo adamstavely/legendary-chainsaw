@@ -9,7 +9,7 @@
 Drop a spreadsheet and see what was read – the rows and columns found, the delimiter and encoding, a "First row is headers" switch, the first rows with each column's type in words, problems in words (rows of the wrong length, empty columns, a header named twice), and Continue; CSV and TSV read in the browser, Excel through the page
 
 - **Element:** `<tc-file-import>`
-- **Size:** 11.3 KB gzip · 34.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,7 +176,7 @@ export class FileImportExample {
 | `previewRows` | `preview-rows` | `number` | `10` | How many rows the preview shows |
 | `labels` | – | `Partial<FileImportLabels>` | `{}` | Words the page can rename, merged over defaultFileImportLabels |
 | `parsed` | – | `FileImportResult \| null` | – | What was read: the columns, the data rows and the problems – null until a file is read |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -459,14 +459,14 @@ Continue is `aria-disabled` and described by “No rows to import” until there
 | --- | --- | --- |
 | **This component alone** | 27.0 KB | 9.2 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.8 KB** | **11.4 KB** |
-| With Lit – the first component on a page | 55.4 KB | 18.1 KB |
+| **Added to a page that already has Lit** | **36.3 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 56.9 KB | 18.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -474,9 +474,9 @@ Continue is `aria-disabled` and described by “No rows to import” until there
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | re-render with the same data |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| First render | **1.0 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | re-render with the same data |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

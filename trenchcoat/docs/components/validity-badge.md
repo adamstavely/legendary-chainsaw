@@ -9,7 +9,7 @@
 How fresh a piece of evidence is – a band from high to stale that ages over time, contested and superseded marks, and a margin strip for a document
 
 - **Element:** `<tc-validity-badge>`
-- **Size:** 9.1 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -218,7 +218,7 @@ export class ValidityBadgeExample {
 | `stripLabel` | `strip-label` | `string` | `"Evidence freshness"` | Strip: the name of the list of bars |
 | `paragraphLabel` | `paragraph-label` | `string` | `"Paragraph"` | Strip: what an item without a `label` is called, before its number |
 | `currentBand` | – | `ValidityBand` | – | The band as shown: `band`, else worked out from `observed`, the profile and `now` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -376,14 +376,14 @@ observed 5 months ago, contested”. The tooltip repeats this for sighted people
 | --- | --- | --- |
 | **This component alone** | 20.1 KB | 7.2 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.2 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 47.9 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **28.5 KB** | **9.5 KB** |
+| With Lit – the first component on a page | 49.1 KB | 16.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -393,7 +393,7 @@ observed 5 months ago, contested”. The tooltip repeats this for sighted people
 | --- | --- | --- |
 | First render | **0.3 ms** | the gallery demo's data, 11 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

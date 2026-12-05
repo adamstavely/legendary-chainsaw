@@ -9,7 +9,7 @@
 Build a structured-output schema as a tree beside a rendered preview of the answer – types visible, problems flagged on their rows – with raw JSON and the JSON Schema as tabs
 
 - **Element:** `<tc-output-schema-builder>`
-- **Size:** 40.6 KB gzip · 162.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 41.0 KB gzip · 163.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class OutputSchemaBuilderExample {
 | `schema` | – | `OutputJsonSchema` | – | The JSON Schema the fields generate |
 | `sample` | – | `Record<string, unknown>` | – | A sample object of the schema's shape |
 | `issues` | – | `OutputSchemaIssue[]` | – | Every problem with the fields, errors and warnings |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -549,9 +549,9 @@ item reads its key, value and type, with “?” after an optional key.
 | --- | --- | --- |
 | **This component alone** | 43.7 KB | 12.3 KB |
 | Lit · the library every element is built on, the parts it uses | 22.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -560,8 +560,8 @@ item reads its key, value and type, with “?” after an optional key.
 | [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
 | [code-block](code-block.md) · Element it renders | 32.3 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **162.3 KB** | **40.8 KB** |
-| With Lit – the first component on a page | 185.1 KB | 48.4 KB |
+| **Added to a page that already has Lit** | **163.7 KB** | **41.2 KB** |
+| With Lit – the first component on a page | 186.6 KB | 48.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -569,13 +569,13 @@ item reads its key, value and type, with “?” after an optional key.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 271 DOM nodes – to layout, median of 7 |
+| First render | **3.5 ms** | the gallery demo's data, 264 DOM nodes – to layout, median of 7 |
 | Typical update | **0.9 ms** | one item of value replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | value: first render, 3,357 nodes; update 3.2 ms |
-| 1,000 items | 184 ms | value: first render, 33,478 nodes; update 24 ms |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 23 ms | value: first render, 3,350 nodes; update 3.3 ms |
+| 1,000 items | 163 ms | value: first render, 33,471 nodes; update 21 ms |
 
-1,000 items of value: 184 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
+1,000 items of value: 163 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

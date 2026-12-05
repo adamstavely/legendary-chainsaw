@@ -9,7 +9,7 @@
 The formatting bar that floats over selected text: quick actions, toggles like bold and italic that show what's on, menus for text style, colour and list, and a link – it fires commands for the page's editor to apply.
 
 - **Element:** `<tc-selection-toolbar>`
-- **Size:** 14.4 KB gzip · 45.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -234,7 +234,7 @@ export class SelectionToolbarExample {
 | `selectedText` | `selected-text` | `string` | `""` | The text a rewrite works on – read from the page's selection when empty |
 | `rewrite` | – | `SelectionToolbarRewriter \| string \| null` | `null` | The rewrite's answer: a function the bar calls after tc-rewrite, or the new text the page sets in reply to it |
 | `quickRewrites` | – | `SelectionToolbarQuickRewrite[]` | `[ { label: "Shorter", instruction: "Make it shorter" }, { label: "Clearer", instruction: "Make it clearer" }, { label: "More formal", instruction: "Make it more formal" }, { label: "Fix grammar", instruction: "Fix spelling and grammar" }, ]` | The chips under the rewrite field |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -541,14 +541,14 @@ changes. Accept or reject it” (focus moves to Accept) or “Couldn't rewrite t
 | **This component alone** | 28.4 KB | 9.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.7 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **45.4 KB** | **14.5 KB** |
-| With Lit – the first component on a page | 66.0 KB | 21.2 KB |
+| **Added to a page that already has Lit** | **46.7 KB** | **14.9 KB** |
+| With Lit – the first component on a page | 67.3 KB | 21.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -556,11 +556,11 @@ changes. Accept or reject it” (focus moves to Accept) or “Couldn't rewrite t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of items replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.6 ms | items: first render, 0 nodes; update 0.0 ms |
-| 1,000 items | 21 ms | items: first render, 0 nodes; update 0.0 ms |
+| First render | **0.5 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.0 ms** | one item of items replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | items: first render, 0 nodes; update 0.1 ms |
+| 1,000 items | 14 ms | items: first render, 0 nodes; update 0.0 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

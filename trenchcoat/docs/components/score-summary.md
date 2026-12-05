@@ -9,7 +9,7 @@
 NPS or CSAT results – the score in big type, the change since last time with a sparkline, the target, the bands with shares and counts, and a bar per score you can pick to filter comments
 
 - **Element:** `<tc-score-summary>`
-- **Size:** 13.5 KB gzip · 49.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class ScoreSummaryExample {
 | `labels` | – | `Partial<ScoreSummaryLabels>` | `{}` | Words the page can rename, merged over `defaultScoreSummaryLabels` |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `summary` | – | `ScoreSummaryResult` | – | The numbers shown: the total, NPS or CSAT, the bands and the counts |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -455,15 +455,15 @@ share and its count. The distribution is a `toolbar` named “Answers by score�
 | --- | --- | --- |
 | **This component alone** | 22.0 KB | 7.2 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [score-survey](score-survey.md) · Element it renders | 18.0 KB | – |
-| **Added to a page that already has Lit** | **49.1 KB** | **13.5 KB** |
-| With Lit – the first component on a page | 69.5 KB | 20.2 KB |
+| **Added to a page that already has Lit** | **50.5 KB** | **13.9 KB** |
+| With Lit – the first component on a page | 71.0 KB | 20.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -471,11 +471,11 @@ share and its count. The distribution is a `toolbar` named “Answers by score�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
-| Typical update | **1.2 ms** | one item of responses replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | responses: first render, 127 nodes; update 0.9 ms |
-| 1,000 items | 3.2 ms | responses: first render, 127 nodes; update 0.9 ms |
+| First render | **1.5 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of responses replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.5 ms | responses: first render, 127 nodes; update 0.4 ms |
+| 1,000 items | 1.4 ms | responses: first render, 127 nodes; update 0.4 ms |
 
 What it renders doesn't grow with responses (tested to 1,000 items).
 

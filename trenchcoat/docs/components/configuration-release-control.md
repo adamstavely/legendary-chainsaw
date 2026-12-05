@@ -9,7 +9,7 @@
 A configuration version moving through environments: the pipeline, a gate on evidence and approvals, confirmed promote and rollback
 
 - **Element:** `<tc-configuration-release-control>`
-- **Size:** 16.1 KB gzip · 66.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.5 KB gzip · 67.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -221,7 +221,7 @@ export class ConfigurationReleaseControlExample {
 | `suites` | – | `ReleaseSuite[]` | `[]` | Gate suites and their results; unset, the gate doesn't ask for any |
 | `findings` | – | `ReleaseFinding[]` | `[]` | Open findings linked to the candidate; blocking ones hold promotion unless waived |
 | `waivers` | – | `ReleaseWaiver[]` | `[]` | Waivers for conditional suites and blocking findings, with who granted them and when they expire |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -401,15 +401,15 @@ open.” Gate suites and Open findings are sections named by their headings; eac
 | --- | --- | --- |
 | **This component alone** | 58.3 KB | 13.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **66.2 KB** | **16.1 KB** |
-| With Lit – the first component on a page | 88.0 KB | 23.3 KB |
+| **Added to a page that already has Lit** | **67.7 KB** | **16.6 KB** |
+| With Lit – the first component on a page | 89.5 KB | 23.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -417,13 +417,13 @@ open.” Gate suites and Open findings are sections named by their headings; eac
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 154 DOM nodes – to layout, median of 7 |
+| First render | **3.2 ms** | the gallery demo's data, 154 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of changes replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.7 ms | changes: first render, 610 nodes; update 0.4 ms |
-| 1,000 items | 50 ms | changes: first render, 4,885 nodes; update 10 ms |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | changes: first render, 610 nodes; update 0.6 ms |
+| 1,000 items | 44 ms | changes: first render, 4,885 nodes; update 2.4 ms |
 
-1,000 items of changes: 50 ms, 4,885 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of changes: 44 ms, 4,885 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

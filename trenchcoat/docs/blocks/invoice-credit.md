@@ -9,7 +9,7 @@
 An invoice and its credit note stacked like paper – switch between them, pick lines to credit, adjust amounts and issue (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-invoice-credit>`
-- **Size:** 20.1 KB gzip · 81.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.4 KB gzip · 82.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,7 +187,7 @@ export class InvoiceCreditExample {
 | `payHref` | `pay-href` | `string` | `""` | Where "Pay online" goes; unset, the link only fires tc-pay |
 | `view` | `view` | `InvoiceView` | `"invoice"` | The sheet in front |
 | `onIssue` | – | `InvoiceIssueHandler \| undefined` | `undefined` | Issues the credit note, with the credited amount per line (before tax). Return a promise to show Issuing… until it settles; a rejection keeps the note editable and shows its message so it can be issued again |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -468,8 +468,8 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 | --- | --- | --- |
 | **This piece alone** | 27.2 KB | 8.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -478,8 +478,8 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **81.3 KB** | **20.2 KB** |
-| With Lit – the first component on a page | 103.3 KB | 27.5 KB |
+| **Added to a page that already has Lit** | **82.6 KB** | **20.5 KB** |
+| With Lit – the first component on a page | 104.6 KB | 27.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -487,9 +487,9 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | default properties, 185 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | re-render with the same data |
-| First on the page | 31 ms | default properties; includes adding its CSS to the document |
+| First render | **2.7 ms** | default properties, 181 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | re-render with the same data |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

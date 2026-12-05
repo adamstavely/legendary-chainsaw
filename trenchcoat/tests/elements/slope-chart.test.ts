@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/slope-chart";
 import type { TcSlopeChart } from "../../src/elements/slope-chart";
 import { SlopeChart } from "../../src/elements/react/slope-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -107,7 +107,7 @@ describe("tc-slope-chart", () => {
     expect(el.heading).toBe("Grants");
     expect(el.start).toBe("y2024");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(SlopeChart, { title: "Grants", data: WIDE, start: "y2024", end: "y2025", still: true, onMarkClick: (e) => clicks.push(e.label) })));

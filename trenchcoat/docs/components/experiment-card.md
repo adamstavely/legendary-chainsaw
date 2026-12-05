@@ -9,7 +9,7 @@
 An A/B test in two lines that quietly unfolds on hover – variants linked to a tiny chart, a metric switch with rolling numbers, and a winner you pick with a click
 
 - **Element:** `<tc-experiment-card>`
-- **Size:** 11.9 KB gzip · 49.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 50.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,7 +199,7 @@ export class ExperimentCardExample {
 | `hint` | `hint` | `string \| Element \| undefined` | `undefined` | Replaces the line on the tray while nothing is hovered or picked: text, or an element (cloned) |
 | `trigger` | `trigger` | `"hover" \| "click"` | `"hover"` | "hover" opens under the pointer (taps and the keyboard still toggle), "click" only on click |
 | `open` | `open` | `boolean` | `false` | Whether the card is unfolded, showing the metric switch, the variants and the tray |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -471,18 +471,18 @@ try again” when the action's promise rejects; while it runs the action button 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 40.9 KB | 9.6 KB |
+| **This component alone** | 41.3 KB | 9.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **49.1 KB** | **12.0 KB** |
-| With Lit – the first component on a page | 71.7 KB | 19.5 KB |
+| **Added to a page that already has Lit** | **50.8 KB** | **12.5 KB** |
+| With Lit – the first component on a page | 73.4 KB | 19.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -490,13 +490,13 @@ try again” when the action's promise rejects; while it runs the action button 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of variants replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.3 ms | variants: first render, 1,263 nodes; update 1.1 ms |
-| 1,000 items | 108 ms | variants: first render, 12,363 nodes; update 21 ms |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.5 ms | variants: first render, 1,263 nodes; update 2.6 ms |
+| 1,000 items | 142 ms | variants: first render, 12,363 nodes; update 25 ms |
 
-1,000 items of variants: 108 ms. It renders every item, so a first render passes 50 ms (a long task) at about 460 items – page or filter longer lists.
+1,000 items of variants: 142 ms. It renders every item, so a first render passes 50 ms (a long task) at about 350 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 The landing-page wall of quotes – columns that scroll endlessly in opposite directions, ease to a stop on hover and scrub with inertia, with a Pause / Play button (uses `button`)
 
 - **Element:** `<tc-testimonial-wall>`
-- **Size:** 12.6 KB gzip · 39.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 40.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,7 +172,7 @@ export class TestimonialWallExample {
 | `pauseButton` | `pause-button` | `boolean` | `true` | Show the Pause / Play button (on by default – moving content needs a way to stop it, WCAG 2.2.2) |
 | `label` | `label` | `string` | `"What customers say"` | Accessible name of the wall |
 | `buttonLabels` | – | `{ pause: string; play: string }` | `{ pause: "Pause testimonials", play: "Play testimonials" }` | The Pause button's name, and the Play button's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -450,8 +450,8 @@ reads “Rated 4 out of 5”, the verified mark “Verified customer”.
 | --- | --- | --- |
 | **This piece alone** | 17.8 KB | 7.0 KB |
 | Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -460,8 +460,8 @@ reads “Rated 4 out of 5”, the verified mark “Verified customer”.
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.4 KB** | **12.7 KB** |
-| With Lit – the first component on a page | 59.3 KB | 19.1 KB |
+| **Added to a page that already has Lit** | **40.7 KB** | **13.0 KB** |
+| With Lit – the first component on a page | 60.6 KB | 19.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,9 +469,9 @@ reads “Rated 4 out of 5”, the verified mark “Verified customer”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | default properties, 21 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | default properties, 21 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

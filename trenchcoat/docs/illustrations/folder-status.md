@@ -9,7 +9,7 @@
 A folder scene for where a folder stands – empty, shared, syncing, archived, locked or restricted – each with its own badge, colour, finite motion and words, which follow the status unless `caption` sets its own
 
 - **Element:** `<tc-folder-status>`
-- **Size:** 6.4 KB gzip · 18.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.8 KB gzip · 19.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -267,14 +267,14 @@ The host is `role="img"`, named by `label` or else by its words, so where the fo
 | --- | --- | --- |
 | **This piece alone** | 10.7 KB | 4.0 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **18.3 KB** | **6.5 KB** |
-| With Lit – the first component on a page | 38.0 KB | 12.9 KB |
+| **Added to a page that already has Lit** | **19.6 KB** | **6.8 KB** |
+| With Lit – the first component on a page | 39.3 KB | 13.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -282,9 +282,9 @@ The host is `role="img"`, named by `label` or else by its words, so where the fo
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 6 DOM nodes – to layout, median of 7 |
+| First render | **1.0 ms** | the gallery demo's data, 6 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 Saved views as tabs above a list or table – counts, shared and default marks, rename in place, duplicate, share, set as default and delete with a confirmation, and Save changes, Save as new view and Reset when the view on screen has been edited
 
 - **Element:** `<tc-saved-views>`
-- **Size:** 13.2 KB gzip · 44.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 46.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class SavedViewsExample {
 | `controls` | `controls` | `string \| undefined` | `undefined` | The id of the list or table the views filter, for aria-controls |
 | `hideCreate` | `hide-create` | `boolean` | `false` | Hides "+ New view" |
 | `labels` | – | `Partial<SavedViewsLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -468,15 +468,15 @@ The views are a tablist named "Saved views"; each tab is named by its view, then
 | **This component alone** | 28.5 KB | 8.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **44.7 KB** | **13.3 KB** |
-| With Lit – the first component on a page | 66.4 KB | 20.4 KB |
+| **Added to a page that already has Lit** | **46.3 KB** | **13.8 KB** |
+| With Lit – the first component on a page | 67.9 KB | 20.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -484,13 +484,13 @@ The views are a tablist named "Saved views"; each tab is named by its view, then
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of views replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.0 ms | views: first render, 1,222 nodes; update 1.7 ms |
-| 1,000 items | 50 ms | views: first render, 12,022 nodes; update 11 ms |
+| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.7 ms | views: first render, 1,222 nodes; update 1.4 ms |
+| 1,000 items | 51 ms | views: first render, 12,022 nodes; update 12 ms |
 
-1,000 items of views: 50 ms. It renders every item, so a first render passes 50 ms (a long task) at about 990 items – page or filter longer lists.
+1,000 items of views: 51 ms. It renders every item, so a first render passes 50 ms (a long task) at about 990 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

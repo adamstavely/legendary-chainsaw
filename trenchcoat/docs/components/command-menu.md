@@ -9,7 +9,7 @@
 Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 
 - **Element:** `<tc-command-menu>`
-- **Size:** 19.8 KB gzip · 61.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.1 KB gzip · 63.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -230,7 +230,7 @@ export class CommandMenuExample {
 | `emptyText` | `empty-text` | `string` | `"Nothing matches “{query}”"` | What shows when the typed text matches nothing; {query} is replaced with it |
 | `label` | `label` | `string` | `"Command"` | The search field's accessible name |
 | `inverse` | `inverse` | `boolean` | `false` | In popover layout, on a dark header bar: the field takes the dark theme's colours, the popover keeps the page's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -518,14 +518,14 @@ when results arrive the status region says how many (“5 results”), or the em
 | **This component alone** | 44.6 KB | 14.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **61.9 KB** | **20.0 KB** |
-| With Lit – the first component on a page | 84.3 KB | 27.3 KB |
+| **Added to a page that already has Lit** | **63.2 KB** | **20.4 KB** |
+| With Lit – the first component on a page | 85.6 KB | 27.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,13 +533,13 @@ when results arrive the status region says how many (“5 results”), or the em
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
+| First render | **3.6 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of groups replaced |
-| First on the page | 76 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.7 ms | groups: first render, 1,384 nodes; update 1.3 ms |
-| 1,000 items | 34 ms | groups: first render, 1,384 nodes; update 2.7 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | groups: first render, 1,384 nodes; update 1.8 ms |
+| 1,000 items | 14 ms | groups: first render, 1,384 nodes; update 2.1 ms |
 
-1,000 items of groups: 34 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of groups: 14 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

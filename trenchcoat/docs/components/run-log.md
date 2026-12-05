@@ -9,7 +9,7 @@
 Every agent run on one line – status as a mark and a word, agent, trigger, when, duration, steps, tokens, cost and user; status, agent and trigger chips, search and a time range, failed runs that open to their error, and in live mode new runs held behind "Show 3 new runs" instead of shifting the list
 
 - **Element:** `<tc-run-log>`
-- **Size:** 10.2 KB gzip · 32.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 34.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class RunLogExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for dates, numbers and amounts |
 | `maxHeight` | `max-height` | `number` | `420` | Height in px at which the list scrolls |
 | `labels` | – | `Partial<RunLogLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -474,14 +474,14 @@ moves focus to the newest run.
 | --- | --- | --- |
 | **This component alone** | 25.0 KB | 8.0 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.8 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 53.4 KB | 17.1 KB |
+| **Added to a page that already has Lit** | **34.3 KB** | **10.7 KB** |
+| With Lit – the first component on a page | 54.8 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,13 +489,13 @@ moves focus to the newest run.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 198 DOM nodes – to layout, median of 7 |
+| First render | **2.0 ms** | the gallery demo's data, 198 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of runs replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.7 ms | runs: first render, 1,532 nodes; update 4.3 ms |
-| 1,000 items | 84 ms | runs: first render, 14,582 nodes; update 43 ms |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.5 ms | runs: first render, 1,532 nodes; update 4.6 ms |
+| 1,000 items | 90 ms | runs: first render, 14,582 nodes; update 43 ms |
 
-1,000 items of runs: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
+1,000 items of runs: 90 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

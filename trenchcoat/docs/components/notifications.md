@@ -9,7 +9,7 @@
 The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 
 - **Element:** `<tc-notifications>`
-- **Size:** 18.4 KB gzip · 62.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.8 KB gzip · 63.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,7 +205,7 @@ export class NotificationsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates and weekdays; unset uses the browser's |
 | `labels` | – | `Partial<NotificationsLabels>` | `{}` | Any of the panel's texts, to change the wording or the language |
 | `announce` | – | `((items: NotificationItem[]) => string) \| undefined` | `undefined` | What's announced when notifications arrive; default “New notification: &lt;actor> &lt;title>” or “3 new notifications” |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -530,8 +530,8 @@ and “Notification dismissed” after those actions.
 | **This component alone** | 43.6 KB | 12.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -540,8 +540,8 @@ and “Notification dismissed” after those actions.
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **62.3 KB** | **18.6 KB** |
-| With Lit – the first component on a page | 84.1 KB | 25.7 KB |
+| **Added to a page that already has Lit** | **63.8 KB** | **19.0 KB** |
+| With Lit – the first component on a page | 85.6 KB | 26.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -549,11 +549,11 @@ and “Notification dismissed” after those actions.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | items: first render, 9 nodes; update 0.1 ms |
-| 1,000 items | 1.1 ms | items: first render, 9 nodes; update 0.2 ms |
+| First render | **1.2 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.5 ms | items: first render, 9 nodes; update 0.3 ms |
+| 1,000 items | 3.0 ms | items: first render, 9 nodes; update 0.8 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

@@ -12,27 +12,27 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 2961.4 KB | 11811.3 KB | 10.7 KB |
-| [ai-side-pane](../blocks/ai-side-pane.md) | 168.2 KB | 705.5 KB | 11.3 KB |
-| [small-multiples](../components/small-multiples.md) | 150.2 KB | 466.9 KB | 6.0 KB |
-| [chart](../components/chart.md) | 146.7 KB | 457.0 KB | 2.4 KB |
-| [ai-workspace](../blocks/ai-workspace.md) | 105.5 KB | 448.6 KB | 13.7 KB |
-| [chat-composer](../components/chat-composer.md) | 90.3 KB | 387.0 KB | 34.2 KB |
-| [embed-configurator](../components/embed-configurator.md) | 52.1 KB | 203.0 KB | 7.5 KB |
-| [trigger-builder](../components/trigger-builder.md) | 43.3 KB | 182.6 KB | 12.3 KB |
+| [generated-ui](../components/generated-ui.md) | 2976.1 KB | 11857.5 KB | 10.7 KB |
+| [ai-side-pane](../blocks/ai-side-pane.md) | 168.7 KB | 707.1 KB | 11.3 KB |
+| [small-multiples](../components/small-multiples.md) | 157.9 KB | 491.1 KB | 6.0 KB |
+| [chart](../components/chart.md) | 154.5 KB | 481.1 KB | 2.4 KB |
+| [ai-workspace](../blocks/ai-workspace.md) | 105.9 KB | 450.1 KB | 13.7 KB |
+| [chat-composer](../components/chat-composer.md) | 90.7 KB | 388.5 KB | 34.2 KB |
+| [embed-configurator](../components/embed-configurator.md) | 52.5 KB | 204.4 KB | 7.5 KB |
+| [trigger-builder](../components/trigger-builder.md) | 43.7 KB | 184.0 KB | 12.3 KB |
 
 ### Slowest first render
 
 | Component | First render | Update | DOM nodes |
 | --- | --- | --- | --- |
-| [activity-calendar](../components/activity-calendar.md) | 16.7 ms | 13.1 ms | 964 |
-| [eval-scorecard](../components/eval-scorecard.md) | 9.5 ms | 1.6 ms | 2074 |
-| [retrieval-inspector](../components/retrieval-inspector.md) | 8.7 ms | 0.6 ms | 1336 |
-| [multi-calendar](../components/multi-calendar.md) | 8.6 ms | 1.8 ms | 1368 |
-| [network-graph](../components/network-graph.md) | 7.9 ms | 5 ms | 157 |
-| [active-days](../components/active-days.md) | 7.6 ms | 4.8 ms | 718 |
-| [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 7.1 ms | 1.9 ms | 1049 |
-| [chat-composer](../components/chat-composer.md) | 6.1 ms | 0.6 ms | 304 |
+| [activity-calendar](../components/activity-calendar.md) | 15.4 ms | 12.2 ms | 964 |
+| [retrieval-inspector](../components/retrieval-inspector.md) | 9.3 ms | 0.6 ms | 1336 |
+| [eval-scorecard](../components/eval-scorecard.md) | 9.1 ms | 1.5 ms | 2074 |
+| [multi-calendar](../components/multi-calendar.md) | 8.7 ms | 1.5 ms | 1368 |
+| [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 8.3 ms | 2 ms | 1049 |
+| [network-graph](../components/network-graph.md) | 7.1 ms | 4.3 ms | 161 |
+| [active-days](../components/active-days.md) | 7 ms | 4.6 ms | 718 |
+| [chat-composer](../components/chat-composer.md) | 6.4 ms | 0.3 ms | 303 |
 
 ## Bundle
 

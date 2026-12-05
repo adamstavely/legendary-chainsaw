@@ -9,7 +9,7 @@
 Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
 
 - **Element:** `<tc-document-list>`
-- **Size:** 8.3 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class DocumentListExample {
 | `masked` | `masked` | `boolean` | `true` | Masks numbers to their last four characters until revealed; set false to show them in full |
 | `revealed` | – | `string[]` | `[]` | The ids whose numbers are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for expiry dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -438,16 +438,16 @@ a polite status message, “Passport number shown”. The counts are a list labe
 | --- | --- | --- |
 | **This component alone** | 15.5 KB | 5.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/masked-rows` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **25.3 KB** | **8.3 KB** |
-| With Lit – the first component on a page | 47.1 KB | 15.6 KB |
+| **Added to a page that already has Lit** | **26.8 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 48.5 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -455,13 +455,13 @@ a polite status message, “Passport number shown”. The counts are a list labe
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of documents replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | documents: first render, 3,246 nodes; update 3.4 ms |
-| 1,000 items | 136 ms | documents: first render, 32,226 nodes; update 25 ms |
+| First render | **3.6 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of documents replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | documents: first render, 3,246 nodes; update 4.2 ms |
+| 1,000 items | 127 ms | documents: first render, 32,226 nodes; update 24 ms |
 
-1,000 items of documents: 136 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
+1,000 items of documents: 127 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 A week of daily totals as rounded bars against a dashed goal line – days that reach it in the accent, the week's total counting up with the average per day, a week switcher the bars glide between, today marked, and a table view
 
 - **Element:** `<tc-week-bars>`
-- **Size:** 11.7 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 38.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class WeekBarsExample {
 | `still` | `still` | `boolean` | `false` | Draws everything where it ends, with no entrance or glide |
 | `labels` | – | `Partial<WeekBarsLabels>` | `{}` | Words the page can rename, merged over `defaultWeekBarsLabels` |
 | `shownWeek` | – | `number` | – | The shown week's index (the last when `week` is unset or out of range) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -213,9 +213,9 @@ export class WeekBarsExample {
 | `--tc-wkb-goal` | `var(--tc-text-muted)` | both |
 | `--tc-wkb-plot-h` | `168px` | both |
 
-#### Design tokens it reads (52)
+#### Design tokens it reads (53)
 
-`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-neutral`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-radius`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-neutral`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-radius`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -448,19 +448,19 @@ No slots: everything it shows comes from its properties.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.5 KB | 6.8 KB |
+| **This component alone** | 21.1 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.9 KB** | **11.8 KB** |
-| With Lit – the first component on a page | 56.6 KB | 18.5 KB |
+| **Added to a page that already has Lit** | **38.1 KB** | **12.3 KB** |
+| With Lit – the first component on a page | 58.7 KB | 19.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,11 +468,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 79 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of weeks replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | weeks: first render, 79 nodes; update 0.0 ms |
-| 1,000 items | 1.0 ms | weeks: first render, 79 nodes; update 0.2 ms |
+| First render | **1.7 ms** | the gallery demo's data, 79 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of weeks replaced |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.6 ms | weeks: first render, 79 nodes; update 0.5 ms |
+| 1,000 items | 3.2 ms | weeks: first render, 79 nodes; update 0.9 ms |
 
 What it renders doesn't grow with weeks (tested to 1,000 items).
 

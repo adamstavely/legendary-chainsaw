@@ -9,7 +9,7 @@
 Agreeing to terms in a modal designed for reading – version and date, a jump list, what changed since you last agreed, required and optional consents, and Accept that says why it waits
 
 - **Element:** `<tc-terms-dialog>`
-- **Size:** 14.0 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 52.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,7 +53,7 @@ version and the consents and stores nothing.
 
 *Turn on “Show anatomy” on the example to see each part numbered on the live component.*
 
-1. **Header** `.tc-head` – the title, version and date, Updated when agreeing again, Print, Download and Close
+1. **Header** `.tc-head` – the title; under it "I, {name}, Acknowledge & Agree that:" when `acknowledger` is set, with the version and date under the close button, level with it; Updated when agreeing again, Print, Download and Close
 2. **Jump list** `.ui-tdlg__toc` – the sections, the one being read marked; a Contents button when narrow
 3. **What's changed** `.ui-tdlg__changes` – when agreeing again: each change, linked to its section
 4. **Text** `.ui-tdlg__doc` – the sections, with a hairline above that fills as the reader goes
@@ -207,6 +207,8 @@ export class TermsDialogExample {
 | `heading` | `heading` | `string` | `"Terms of Service"` | The title, and the dialog's accessible name |
 | `version` | `version` | `string` | `""` | The version being agreed to, e.g. "4.0"; it travels on tc-accept |
 | `effectiveDate` | `effective-date` | `string` | `""` | When this version takes effect or was last updated, shown as given: "1 November 2026" |
+| `acknowledger` | `acknowledger` | `string` | `""` | The reader's name: set, the header says "I, {name}, Acknowledge & Agree that:" before the version and date |
+| `acknowledgeLabel` | `acknowledge-label` | `string` | `"Acknowledge & Agree that:"` | The words after the reader's name |
 | `dateLabel` | `date-label` | `string` | `"Effective"` | The word before the date – "Effective", or "Last updated" |
 | `previousVersion` | `previous-version` | `string` | `""` | The version the reader agreed to before; set, the dialog asks them to agree again and says what changed |
 | `previousDate` | `previous-date` | `string` | `""` | When the reader agreed to `previousVersion`, shown as given |
@@ -232,7 +234,7 @@ export class TermsDialogExample {
 | `contentsLabel` | `contents-label` | `string` | `"Contents"` | The jump list's name |
 | `changesLabel` | `changes-label` | `string` | `"What's changed"` | The heading over what changed |
 | `closeLabel` | `close-label` | `string` | `"Close"` | The close button's name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -284,7 +286,7 @@ export class TermsDialogExample {
 | `recordAcceptance` | `el.recordAcceptance = …;` | `<… recordAcceptance={…} />` | `<tc-terms-dialog :recordAcceptance="…">` | `<tc-terms-dialog [recordAcceptance]="…">` | `<tc-terms-dialog {recordAcceptance}>` |
 | `describeBlocked` | `el.describeBlocked = …;` | `<… describeBlocked={…} />` | `<tc-terms-dialog :describeBlocked="…">` | `<tc-terms-dialog [describeBlocked]="…">` | `<tc-terms-dialog {describeBlocked}>` |
 
-*Also attributes: `open`, `heading`, `version`, `effective-date`, `date-label`, `previous-version`, `previous-date`, `require-scroll` and 15 more – see the API table.*
+*Also attributes: `open`, `heading`, `version`, `effective-date`, `acknowledger`, `acknowledge-label`, `date-label`, `previous-version` and 17 more – see the API table.*
 
 ### Events
 
@@ -528,17 +530,18 @@ While saving, the dialog is `aria-busy`.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 40.8 KB | 11.3 KB |
+| **This component alone** | 41.1 KB | 11.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **50.5 KB** | **14.1 KB** |
-| With Lit – the first component on a page | 72.7 KB | 21.4 KB |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| **Added to a page that already has Lit** | **52.5 KB** | **14.7 KB** |
+| With Lit – the first component on a page | 74.7 KB | 22.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -546,13 +549,13 @@ While saving, the dialog is `aria-busy`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 156 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 155 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of sections replaced |
-| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | sections: first render, 1,147 nodes; update 0.5 ms |
-| 1,000 items | 13 ms | sections: first render, 10,820 nodes; update 4.8 ms |
+| First on the page | 4.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | sections: first render, 1,146 nodes; update 0.5 ms |
+| 1,000 items | 13 ms | sections: first render, 10,819 nodes; update 4.8 ms |
 
-1,000 items of sections: 13 ms, 10,820 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of sections: 13 ms, 10,819 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -573,6 +576,8 @@ While saving, the dialog is `aria-busy`.
 - Title the dialog with the document's name – "Terms of Service", "AI acceptable use policy" – not "Please read".
 - Give `version` and `effectiveDate` as people should read them ("4.0", "1 November 2026"); use `dateLabel="Last
   updated"` when that's the date you have.
+- Set `acknowledger` to the signed-in person's name when the dialog is their own agreement – "I, Ada Lovelace,
+  Acknowledge & Agree that:" reads as their statement above the text. Change the words with `acknowledgeLabel`.
 - Write each change as one plain sentence of what it means for the reader – "Messages sent to more than 100 people
   now need a person to review them first" – and link it to its section with `section`.
 - Keep section headings short – they are the jump list. Put the detail in the body.

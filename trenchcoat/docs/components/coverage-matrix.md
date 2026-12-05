@@ -9,7 +9,7 @@
 Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
 
 - **Element:** `<tc-coverage-matrix>`
-- **Size:** 9.9 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 35.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class CoverageMatrixExample {
 | `statusLabels` | – | `Partial<Record<CoverageStatus, string>>` | `{}` | The statuses' names, merged over the defaults (Covered, Partial, Gap, Not applicable) |
 | `checkLabel` | `check-label` | `string` | `"Check"` | The heading of the checks column |
 | `totalLabel` | `total-label` | `string` | `"Coverage"` | The heading of the totals column and row |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -456,16 +456,16 @@ The legend is a list labelled “Legend”; the marks are hidden, the words read
 | --- | --- | --- |
 | **This component alone** | 25.0 KB | 7.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.0 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 55.7 KB | 17.2 KB |
+| **Added to a page that already has Lit** | **35.7 KB** | **10.5 KB** |
+| With Lit – the first component on a page | 57.4 KB | 17.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -475,11 +475,11 @@ The legend is a list labelled “Legend”; the marks are hidden, the words read
 | --- | --- | --- |
 | First render | **2.0 ms** | the gallery demo's data, 293 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of checks replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | checks: first render, 3,998 nodes; update 2.3 ms |
-| 1,000 items | 162 ms | checks: first render, 39,098 nodes; update 20 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | checks: first render, 3,998 nodes; update 2.1 ms |
+| 1,000 items | 174 ms | checks: first render, 39,098 nodes; update 14 ms |
 
-1,000 items of checks: 162 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
+1,000 items of checks: 174 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

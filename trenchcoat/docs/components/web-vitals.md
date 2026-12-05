@@ -9,7 +9,7 @@
 A tile per measure (LCP, INP, CLS, FCP, TTFB or the page's own) with its value, a Good / Needs improvement / Poor word, a three-zone track and earlier readings, plus an optional Mobile / Desktop switch.
 
 - **Element:** `<tc-web-vitals>`
-- **Size:** 7.3 KB gzip · 20.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 22.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,7 +173,7 @@ export class WebVitalsExample {
 | `device` | `device` | `WebVitalDevice \| null` | `null` | Which device the numbers are for; set, the header shows the switch |
 | `labels` | – | `Partial<WebVitalsLabels>` | `{}` | Renames the words it uses |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -431,14 +431,14 @@ named "Device".
 | --- | --- | --- |
 | **This component alone** | 13.1 KB | 5.0 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **20.9 KB** | **7.3 KB** |
-| With Lit – the first component on a page | 41.5 KB | 14.1 KB |
+| **Added to a page that already has Lit** | **22.4 KB** | **7.8 KB** |
+| With Lit – the first component on a page | 43.0 KB | 14.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -446,13 +446,13 @@ named "Device".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 106 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 106 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of metrics replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | metrics: first render, 1,721 nodes; update 6.4 ms |
-| 1,000 items | 129 ms | metrics: first render, 17,021 nodes; update 60 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | metrics: first render, 1,721 nodes; update 6.0 ms |
+| 1,000 items | 125 ms | metrics: first render, 17,021 nodes; update 59 ms |
 
-1,000 items of metrics: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
+1,000 items of metrics: 125 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

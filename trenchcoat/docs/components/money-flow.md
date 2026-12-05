@@ -9,7 +9,7 @@
 How money moved between entities – people, companies, shells and banks in columns, transfers as bands sized by amount with flag chips, an entity's or a transfer's flows lit with a readout in words, a list of every transfer and a table view
 
 - **Element:** `<tc-money-flow>`
-- **Size:** 11.2 KB gzip · 36.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,7 +199,7 @@ export class MoneyFlowExample {
 | `selected` | – | `FlowRef \| null` | `null` | The selected entity or transfer. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `table` | `table` | `boolean` | `false` | Shows a table of every transfer in place of the drawing |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for amounts and dates, e.g. "fr-FR"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -468,16 +468,16 @@ status message, and clearing with “Selection cleared”. The table has a capti
 | --- | --- | --- |
 | **This component alone** | 28.4 KB | 8.9 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.6 KB** | **11.3 KB** |
-| With Lit – the first component on a page | 58.4 KB | 18.4 KB |
+| **Added to a page that already has Lit** | **38.3 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 60.1 KB | 19.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,13 +485,13 @@ status message, and clearing with “Selection cleared”. The table has a capti
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of nodes replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.8 ms | nodes: first render, 1,238 nodes; update 1.4 ms |
-| 1,000 items | 87 ms | nodes: first render, 11,588 nodes; update 22 ms |
+| First render | **2.8 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of nodes replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | nodes: first render, 1,238 nodes; update 2.1 ms |
+| 1,000 items | 80 ms | nodes: first render, 11,588 nodes; update 20 ms |
 
-1,000 items of nodes: 87 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
+1,000 items of nodes: 80 ms. It renders every item, so a first render passes 50 ms (a long task) at about 620 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

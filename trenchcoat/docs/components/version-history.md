@@ -9,7 +9,7 @@
 The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour
 
 - **Element:** `<tc-version-history>`
-- **Size:** 13.5 KB gzip · 47.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 49.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,7 +201,7 @@ export class VersionHistoryExample {
 | `cancelLabel` | `cancel-label` | `string` | `"Cancel"` | The confirmation's cancel button |
 | `activeVersion` | – | `` | – | The version in use, if any |
 | `current` | – | `` | – | The version the detail shows |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -386,14 +386,14 @@ changes.”, “Couldn't compare v1.2 with v1.3.”, “Restore of v1.1 requeste
 | --- | --- | --- |
 | **This component alone** | 37.3 KB | 10.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **47.7 KB** | **13.6 KB** |
-| With Lit – the first component on a page | 70.2 KB | 21.0 KB |
+| **Added to a page that already has Lit** | **49.2 KB** | **14.0 KB** |
+| With Lit – the first component on a page | 71.7 KB | 21.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -403,10 +403,10 @@ changes.”, “Couldn't compare v1.2 with v1.3.”, “Restore of v1.1 requeste
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of versions replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 4.3 ms | versions: first render, 590 nodes; update 0.9 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 4.5 ms | versions: first render, 590 nodes; update 0.7 ms |
 
-Windowed: 10,000 items of versions render 590 nodes in 4.3 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of versions render 590 nodes in 4.5 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

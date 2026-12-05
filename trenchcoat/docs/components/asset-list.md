@@ -9,7 +9,7 @@
 The assets on record for a person, an account or a company, in groups – each with its kind, name, an identifier masked to its last four characters until shown, a detail line, what it's linked to and a status in words, with Open per row
 
 - **Element:** `<tc-asset-list>`
-- **Size:** 8.7 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class AssetListExample {
 | `masked` | `masked` | `boolean` | `true` | Masks identifiers to their last four characters until revealed; set false to show them in full |
 | `revealed` | – | `string[]` | `[]` | The ids whose identifiers are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault() |
 | `openLabel` | `open-label` | `string` | `"Open"` | The label of each row's open button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -441,16 +441,16 @@ plate shown”.
 | --- | --- | --- |
 | **This component alone** | 17.1 KB | 5.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/masked-rows` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.7 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 48.4 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **28.2 KB** | **9.1 KB** |
+| With Lit – the first component on a page | 49.9 KB | 16.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -458,13 +458,13 @@ plate shown”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 217 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of groups replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 45 ms | groups: first render, 10,066 nodes; update 5.4 ms |
-| 1,000 items | 414 ms | groups: first render, 100,516 nodes; update 37 ms |
+| First render | **3.3 ms** | the gallery demo's data, 217 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of groups replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 54 ms | groups: first render, 10,066 nodes; update 4.9 ms |
+| 1,000 items | 330 ms | groups: first render, 100,516 nodes; update 28 ms |
 
-1,000 items of groups: 414 ms. It renders every item, so a first render passes 50 ms (a long task) at about 120 items – page or filter longer lists.
+1,000 items of groups: 330 ms. It renders every item, so a first render passes 50 ms (a long task) at about 150 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

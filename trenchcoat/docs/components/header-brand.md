@@ -9,7 +9,7 @@
 The product's logo and name at the start of a full-width app header – a link home an app's router can take over, sized from the page, never clipped, with an inverse look for a dark bar
 
 - **Element:** `<tc-header-brand>`
-- **Size:** 4.7 KB gzip · 12.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.1 KB gzip · 13.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -171,7 +171,7 @@ export class HeaderBrandExample {
 | `href` | `href` | `string \| undefined` | `undefined` | Where the brand links to; without it (or when it isn't a safe link) the brand is plain text |
 | `icon` | – | `Element \| undefined` | `undefined` | The logo – an SVG or img element, cloned before the name |
 | `inverse` | `inverse` | `boolean` | `false` | On a dark header bar: draw the brand in the dark theme's colours whatever the page's theme |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -319,15 +319,15 @@ same. Without `href` the name is plain text.
 | --- | --- | --- |
 | **This component alone** | 4.8 KB | 2.4 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **12.1 KB** | **4.7 KB** |
-| With Lit – the first component on a page | 31.9 KB | 11.2 KB |
+| **Added to a page that already has Lit** | **13.4 KB** | **5.1 KB** |
+| With Lit – the first component on a page | 33.2 KB | 11.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -337,7 +337,7 @@ same. Without `href` the name is plain text.
 | --- | --- | --- |
 | First render | **0.3 ms** | the gallery demo's data, 6 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 4.2 ms | default properties; includes adding its CSS to the document |
+| First on the page | 3.2 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

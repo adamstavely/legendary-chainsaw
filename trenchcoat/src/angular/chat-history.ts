@@ -58,7 +58,7 @@ export class ChatHistory {
   @Input() set context(v: TcChatHistory["context"]) {
     this.#el.context = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcChatHistory["look"]) {
     this.#el.look = v;
   }

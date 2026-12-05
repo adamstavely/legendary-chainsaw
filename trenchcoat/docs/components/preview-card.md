@@ -9,7 +9,7 @@
 A gallery tile – a large preview above a one-line title and a two-line description; a picture or a live component scaled down from its design width, a badge, a horizontal list form and a loading skeleton, the whole card one link
 
 - **Element:** `<tc-preview-card>`
-- **Size:** 6.4 KB gzip · 19.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.8 KB gzip · 21.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class PreviewCardExample {
 | `href` | `href` | `string` | `""` | Where the card goes; without it the card is a button that fires tc-open |
 | `orientation` | `orientation` | `PreviewCardOrientation` | `"vertical"` | "vertical" puts the preview above the words; "horizontal" beside them, for a list |
 | `loading` | `loading` | `boolean` | `false` | Shows a placeholder while the card's content loads |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -316,14 +316,14 @@ be reached or read. While `loading`, the card is `aria-busy`.
 | --- | --- | --- |
 | **This component alone** | 12.3 KB | 4.2 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **19.9 KB** | **6.5 KB** |
-| With Lit – the first component on a page | 39.6 KB | 12.8 KB |
+| **Added to a page that already has Lit** | **21.2 KB** | **6.8 KB** |
+| With Lit – the first component on a page | 40.9 KB | 13.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -331,9 +331,9 @@ be reached or read. While `loading`, the card is `aria-busy`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 5.7 ms | default properties; includes adding its CSS to the document |
+| First render | **3.1 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

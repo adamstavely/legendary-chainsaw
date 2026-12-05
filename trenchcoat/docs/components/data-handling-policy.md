@@ -9,7 +9,7 @@
 Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 
 - **Element:** `<tc-data-handling-policy>`
-- **Size:** 21.1 KB gzip · 86.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 88.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,7 +203,7 @@ export class DataHandlingPolicyExample {
 | `deletionNote` | `deletion-note` | `string` | `"Deletion can't be undone. It can take a while; the request's status shows here."` | Said in the deletion dialog, under the scope |
 | `name` | `name` | `string` | `""` | Submitted with the form: the policy as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the policy out of the form; a disabled fieldset does the same |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -533,15 +533,15 @@ named “Request deletion?”. A polite status message confirms “Deletion of c
 | --- | --- | --- |
 | **This component alone** | 45.6 KB | 12.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **86.7 KB** | **21.2 KB** |
-| With Lit – the first component on a page | 108.4 KB | 28.4 KB |
+| **Added to a page that already has Lit** | **88.2 KB** | **21.6 KB** |
+| With Lit – the first component on a page | 109.8 KB | 28.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -550,10 +550,10 @@ named “Request deletion?”. A polite status message confirms “Deletion of c
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of retentionOptions replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | retentionOptions: first render, 104 nodes; update 0.0 ms |
-| 1,000 items | 1.0 ms | retentionOptions: first render, 104 nodes; update 0.1 ms |
+| Typical update | **0.3 ms** | one item of retentionOptions replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | retentionOptions: first render, 104 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | retentionOptions: first render, 104 nodes; update 0.1 ms |
 
 What it renders doesn't grow with retentionOptions (tested to 1,000 items).
 

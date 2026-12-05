@@ -9,7 +9,7 @@
 Grade real outputs one at a time from the keyboard – the input, output and reference, pass or fail and 1–5 grades per criterion, a note and a suggested verdict, P / F / 1–5 / Enter / J / K / S / U shortcuts with a list on ?, progress with skipped ones counted, and Undo
 
 - **Element:** `<tc-review-queue>`
-- **Size:** 12.4 KB gzip · 41.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.8 KB gzip · 43.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,7 +187,7 @@ export class ReviewQueueExample {
 | `noShortcuts` | `no-shortcuts` | `boolean` | `false` | Turns the single-key shortcuts off (buttons still work) |
 | `current` | – | `ReviewQueueItem \| undefined` | – | The item showing |
 | `counts` | – | `` | – | How many are graded and skipped |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -481,15 +481,15 @@ moves between items. The keys open in a modal `dialog` named "Keyboard shortcuts
 | --- | --- | --- |
 | **This component alone** | 31.3 KB | 9.3 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **41.6 KB** | **12.4 KB** |
-| With Lit – the first component on a page | 62.2 KB | 19.1 KB |
+| **Added to a page that already has Lit** | **43.1 KB** | **12.8 KB** |
+| With Lit – the first component on a page | 63.7 KB | 19.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -497,11 +497,11 @@ moves between items. The keys open in a modal `dialog` named "Keyboard shortcuts
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | items: first render, 147 nodes; update 0.1 ms |
-| 1,000 items | 1.5 ms | items: first render, 147 nodes; update 0.2 ms |
+| First render | **1.2 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.3 ms | items: first render, 147 nodes; update 0.1 ms |
+| 1,000 items | 1.4 ms | items: first render, 147 nodes; update 0.1 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

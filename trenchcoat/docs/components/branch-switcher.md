@@ -9,7 +9,7 @@
 the current branch with ahead/behind counts and a filterable list of worktrees, local and remote branches to switch to or create from.
 
 - **Element:** `<tc-branch-switcher>`
-- **Size:** 12.3 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.8 KB gzip · 39.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class BranchSwitcherExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms; by default the element's own clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times, e.g. "en-GB"; by default the browser's |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -476,16 +476,16 @@ grouped by section, and the current branch is the selected option. Picking or cr
 | **This component alone** | 20.3 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.4 KB** | **12.4 KB** |
-| With Lit – the first component on a page | 58.0 KB | 19.0 KB |
+| **Added to a page that already has Lit** | **39.1 KB** | **12.9 KB** |
+| With Lit – the first component on a page | 59.7 KB | 19.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -493,11 +493,11 @@ grouped by section, and the current branch is the selected option. Picking or cr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of branches replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | branches: first render, 22 nodes; update 0.1 ms |
-| 1,000 items | 1.0 ms | branches: first render, 22 nodes; update 0.3 ms |
+| First render | **0.5 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of branches replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | branches: first render, 22 nodes; update 0.1 ms |
+| 1,000 items | 0.6 ms | branches: first render, 22 nodes; update 0.3 ms |
 
 What it renders doesn't grow with branches (tested to 1,000 items).
 

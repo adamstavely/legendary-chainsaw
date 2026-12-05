@@ -61,6 +61,7 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
   @property({ attribute: "color-mode" }) accessor colorMode: SegmentedBarColorMode = "emphasis";
 
   protected override readonly kind = "Segmented bar";
+  protected override sums = true;
   protected override readonly icon = segmentedIcon;
   protected override defaultDuration = 800;
   protected override stagger = 70;

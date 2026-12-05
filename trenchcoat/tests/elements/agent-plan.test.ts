@@ -35,7 +35,7 @@ describe("tc-agent-plan", () => {
   test("the host is the root and carries the phase", async () => {
     const el = await fixture<TcAgentPlan>(html`<tc-agent-plan heading="Ship it" estimate="~2 min" .steps=${steps}></tc-agent-plan>`);
     expect(el.dataset.ui).toBe("pl");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.dataset.status).toBe("draft");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Ship it");
     expect(el.querySelector(".ui-pl__list")!.getAttribute("aria-label")).toBe("Plan: Ship it");

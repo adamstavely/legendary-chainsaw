@@ -27,7 +27,7 @@ export class DocStatus {
   @Input() set label(v: TcDocStatus["label"]) {
     this.#el.label = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDocStatus["look"]) {
     this.#el.look = v;
   }

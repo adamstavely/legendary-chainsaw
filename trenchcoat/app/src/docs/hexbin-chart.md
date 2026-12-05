@@ -28,7 +28,7 @@ to right when the chart scrolls into view and change shade smoothly when the dat
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the shade legend and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the shade legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Hexagon** `.ui-hxb__hex` – one per hexagon with points, shaded from the track to the ink
 3. **Densest** `.ui-hxb__peak` – the ring round the hexagon with the most points
 4. **Legend** `.ui-hxb__legend` – what the shade shows, its lowest and highest value, and the ramp between
@@ -58,9 +58,14 @@ once.
 - The plot is a group named by the heading, described in words: how many points and hexagons, and where the densest
   is.
 - A table of the hexagons (the first 60, and how many more) is always there for screen readers, in the same reading
-  order as the keyboard; the Table button shows it to everyone.
+  order as the keyboard; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the hexagon ("x 20.5–21.4, y 0.1–0.2: 184, 12 of 210").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

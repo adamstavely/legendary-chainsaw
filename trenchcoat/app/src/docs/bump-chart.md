@@ -28,7 +28,7 @@ ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Line** `.ui-bmp__line` – one item's rank at each step; the emphasised one thicker, in the accent
 3. **Dot** `.ui-bmp__dot` – the item at one step
 4. **Column** `.ui-bmp__cursor` – the band behind the step under the pointer or keyboard
@@ -56,9 +56,14 @@ reduced-motion setting) draws everything at once.
 ## Screen readers
 
 - The plot is a group named by the heading, described in words (how many items, from which step to which).
-- A table of every step's ranking is always there for screen readers; the Table button shows it to everyone.
+- A table of every step's ranking is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the step with its ranking ("2025: #1 Proteomics, #2 Imaging …, 5 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

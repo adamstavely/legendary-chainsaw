@@ -9,7 +9,7 @@
 Gaps or risks and whether anyone is working on them – severity in words and a mark, the item and its priority, coverage, owner and what's invested, with the severe uncovered ones called out, grouping by priority or severity and an uncovered-only switch
 
 - **Element:** `<tc-gap-exposure>`
-- **Size:** 9.2 KB gzip · 31.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class GapExposureExample {
 | `currency` | `currency` | `string` | `"USD"` | The currency of `budget`, as an ISO code |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and money, e.g. "de"; by default the browser's |
 | `empty` | `empty` | `string` | `"No gaps to show."` | Shown when nothing matches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -203,7 +203,7 @@ export class GapExposureExample {
 
 | Custom property | Value | Look |
 | --- | --- | --- |
-| `--tc-gexp-cols` | `minmax(0, 1fr) auto` | both |
+| `--tc-gexp-cols` | `92px minmax(0, 1fr) 84px 28px 168px 16px` | both |
 
 #### Design tokens it reads (83)
 
@@ -451,17 +451,17 @@ switch. Each group is a region named by its tier or severity.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.8 KB | 6.9 KB |
+| **This component alone** | 23.8 KB | 7.0 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.7 KB** | **9.2 KB** |
-| With Lit – the first component on a page | 53.4 KB | 16.5 KB |
+| **Added to a page that already has Lit** | **33.2 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 55.0 KB | 16.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,13 +469,13 @@ switch. Each group is a region named by its tier or severity.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 289 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of gaps replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | gaps: first render, 2,413 nodes; update 2.2 ms |
-| 1,000 items | 108 ms | gaps: first render, 23,653 nodes; update 21 ms |
+| First render | **2.7 ms** | the gallery demo's data, 289 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of gaps replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 19 ms | gaps: first render, 2,413 nodes; update 3.2 ms |
+| 1,000 items | 101 ms | gaps: first render, 23,653 nodes; update 19 ms |
 
-1,000 items of gaps: 108 ms. It renders every item, so a first render passes 50 ms (a long task) at about 460 items – page or filter longer lists.
+1,000 items of gaps: 101 ms. It renders every item, so a first render passes 50 ms (a long task) at about 500 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

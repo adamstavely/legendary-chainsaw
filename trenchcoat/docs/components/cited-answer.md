@@ -9,7 +9,7 @@
 An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
 
 - **Element:** `<tc-cited-answer>`
-- **Size:** 16.8 KB gzip · 72.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -208,7 +208,7 @@ export class CitedAnswerExample {
 | `actionLabel` | `action-label` | `string` | `""` | A button on the tray that fires tc-action, e.g. "Follow up" |
 | `documents` | – | `Record<string, string>` | `{}` | Full text of the sources' documents, by document id (a source's `document`, else its id) – turns on View in document |
 | `loadDocument` | – | `CitedDocumentLoader \| undefined` | `undefined` | Loads a document's full text when `documents` doesn't have it – turns on View in document for every source |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -489,16 +489,16 @@ and “Couldn't load the document”. Previous and Next are named “Previous pa
 | --- | --- | --- |
 | **This component alone** | 62.2 KB | 13.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **72.1 KB** | **16.9 KB** |
-| With Lit – the first component on a page | 92.2 KB | 23.4 KB |
+| **Added to a page that already has Lit** | **73.4 KB** | **17.3 KB** |
+| With Lit – the first component on a page | 93.5 KB | 23.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -506,13 +506,13 @@ and “Couldn't load the document”. Previous and Next are named “Previous pa
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of segments replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | segments: first render, 562 nodes; update 0.6 ms |
-| 1,000 items | 116 ms | segments: first render, 5,242 nodes; update 4.6 ms |
+| First render | **1.6 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of segments replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.1 ms | segments: first render, 576 nodes; update 0.9 ms |
+| 1,000 items | 56 ms | segments: first render, 5,256 nodes; update 7.3 ms |
 
-1,000 items of segments: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
+1,000 items of segments: 56 ms. It renders every item, so a first render passes 50 ms (a long task) at about 890 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

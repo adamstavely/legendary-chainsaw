@@ -9,7 +9,7 @@
 Agent-written email for review – switch recipient and tone, edit inline, remove the attachment, send or discard with undo
 
 - **Element:** `<tc-email-draft>`
-- **Size:** 14.2 KB gzip · 59.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 60.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,7 +196,7 @@ export class EmailDraftExample {
 | `undoSend` | `undo-send` | `boolean \| undefined` | `undefined` | The receipt offers Undo for a send (tc-undo takes it back) – unset: only when there's no `onSend` |
 | `undoDiscard` | `undo-discard` | `boolean \| undefined` | `undefined` | The receipt offers Undo for a discard (tc-undo takes it back) – unset: yes |
 | `demo` | `demo` | `boolean` | `false` | Demo mode: sending without onSend is simulated silently. For galleries and prototypes |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -456,15 +456,15 @@ couldn't be sent. Try again.”
 | --- | --- | --- |
 | **This component alone** | 49.4 KB | 11.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **59.0 KB** | **14.2 KB** |
-| With Lit – the first component on a page | 81.4 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **60.5 KB** | **14.6 KB** |
+| With Lit – the first component on a page | 82.9 KB | 21.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -472,11 +472,11 @@ couldn't be sent. Try again.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 47 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of contacts replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | contacts: first render, 47 nodes; update 0.0 ms |
-| 1,000 items | 0.7 ms | contacts: first render, 47 nodes; update 0.1 ms |
+| First render | **1.9 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of contacts replaced |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | contacts: first render, 49 nodes; update 0.1 ms |
+| 1,000 items | 2.4 ms | contacts: first render, 49 nodes; update 0.2 ms |
 
 What it renders doesn't grow with contacts (tested to 1,000 items).
 

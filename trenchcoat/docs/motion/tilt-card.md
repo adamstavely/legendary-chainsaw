@@ -9,7 +9,7 @@
 A card that tilts in 3D towards the pointer, with a soft glare that follows it and a smooth spring back
 
 - **Element:** `<tc-tilt-card>`
-- **Size:** 5.5 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -292,14 +292,14 @@ order you wrote it.
 | --- | --- | --- |
 | **This piece alone** | 8.4 KB | 3.2 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **15.4 KB** | **5.5 KB** |
-| With Lit – the first component on a page | 35.2 KB | 11.9 KB |
+| **Added to a page that already has Lit** | **16.7 KB** | **5.8 KB** |
+| With Lit – the first component on a page | 36.5 KB | 12.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -307,9 +307,9 @@ order you wrote it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
+| First render | **0.2 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.5 ms | default properties; includes adding its CSS to the document |
+| First on the page | 3.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

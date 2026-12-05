@@ -9,7 +9,7 @@
 A daily goal month by month – each day's date in a small ring filled towards the goal, a check when it's met, months running on down with their names sticking, the month's days at goal, best streak and busiest weekday, and any day's value and share of the goal on hover or focus
 
 - **Element:** `<tc-active-days>`
-- **Size:** 9.7 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class ActiveDaysExample {
 | `unit` | `unit` | `string` | `"events"` | What the values count, after the number: "12 reviews" |
 | `date` | `date` | `string \| null` | `null` | The selected day, "YYYY-MM-DD". Changed by the user unless a tc-date-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for month, weekday and number names, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -449,15 +449,15 @@ repeats what the focused day says, so it's hidden from screen readers.
 | --- | --- | --- |
 | **This component alone** | 21.2 KB | 7.3 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.2 KB** | **9.8 KB** |
-| With Lit – the first component on a page | 49.0 KB | 16.1 KB |
+| **Added to a page that already has Lit** | **30.6 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 50.4 KB | 16.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -465,13 +465,13 @@ repeats what the focused day says, so it's hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **7.6 ms** | the gallery demo's data, 718 DOM nodes – to layout, median of 7 |
-| Typical update | **4.8 ms** | one item of days replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.8 ms | days: first render, 727 nodes; update 4.8 ms |
-| 1,000 items | 9.0 ms | days: first render, 898 nodes; update 5.9 ms |
+| First render | **7.0 ms** | the gallery demo's data, 718 DOM nodes – to layout, median of 7 |
+| Typical update | **4.6 ms** | one item of days replaced |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.1 ms | days: first render, 727 nodes; update 4.3 ms |
+| 1,000 items | 8.3 ms | days: first render, 898 nodes; update 5.5 ms |
 
-1,000 items of days: 9.0 ms, 898 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of days: 8.3 ms, 898 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

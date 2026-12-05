@@ -9,7 +9,7 @@
 Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 
 - **Element:** `<tc-tool-permissions>`
-- **Size:** 12.8 KB gzip · 46.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.2 KB gzip · 48.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -207,7 +207,7 @@ export class ToolPermissionsExample {
 | `resetLabel` | `reset-label` | `string` | `"Reset"` | The text of the button that puts back what was last saved |
 | `usage` | – | `ToolPermissionUsage \| undefined` | `undefined` | How much each agent used each scope, shown under its cell; unset shows none |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the dates in `usage` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -537,16 +537,16 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 | --- | --- | --- |
 | **This component alone** | 36.4 KB | 9.5 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/tool-usage` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **46.9 KB** | **12.9 KB** |
-| With Lit – the first component on a page | 68.6 KB | 20.0 KB |
+| **Added to a page that already has Lit** | **48.4 KB** | **13.2 KB** |
+| With Lit – the first component on a page | 70.0 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -554,13 +554,13 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | the gallery demo's data, 539 DOM nodes – to layout, median of 7 |
-| Typical update | **1.5 ms** | one item of presets replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.5 ms | presets: first render, 635 nodes; update 1.5 ms |
-| 1,000 items | 11 ms | presets: first render, 1,535 nodes; update 5.6 ms |
+| First render | **4.8 ms** | the gallery demo's data, 539 DOM nodes – to layout, median of 7 |
+| Typical update | **1.8 ms** | one item of presets replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.4 ms | presets: first render, 635 nodes; update 2.0 ms |
+| 1,000 items | 15 ms | presets: first render, 1,535 nodes; update 6.4 ms |
 
-1,000 items of presets: 11 ms, 1,535 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of presets: 15 ms, 1,535 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

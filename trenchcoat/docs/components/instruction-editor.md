@@ -9,7 +9,7 @@
 System and developer instructions with variable chips, missing and unused warnings, an app-supplied token count, versions and a word diff
 
 - **Element:** `<tc-instruction-editor>`
-- **Size:** 28.0 KB gzip · 119.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.4 KB gzip · 120.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class InstructionEditorExample {
 | `variableUses` | – | `InstructionVariableUse[]` | – | Every variable the text uses or the app defines, with its status |
 | `comparedVersion` | – | `InstructionVersion \| undefined` | – | The version the text is compared with |
 | `dirty` | – | `boolean` | – | The text differs from the latest version (or there is none yet and the text isn't empty) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -531,8 +531,8 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 | --- | --- | --- |
 | **This component alone** | 35.6 KB | 9.9 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
@@ -541,8 +541,8 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **119.3 KB** | **28.1 KB** |
-| With Lit – the first component on a page | 142.1 KB | 35.6 KB |
+| **Added to a page that already has Lit** | **120.8 KB** | **28.5 KB** |
+| With Lit – the first component on a page | 143.6 KB | 36.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -550,13 +550,13 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 171 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of variables replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.0 ms | variables: first render, 747 nodes; update 0.7 ms |
-| 1,000 items | 42 ms | variables: first render, 6,147 nodes; update 3.9 ms |
+| First render | **2.8 ms** | the gallery demo's data, 166 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of variables replaced |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.8 ms | variables: first render, 742 nodes; update 1.0 ms |
+| 1,000 items | 44 ms | variables: first render, 6,142 nodes; update 3.7 ms |
 
-1,000 items of variables: 42 ms, 6,147 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of variables: 44 ms, 6,142 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

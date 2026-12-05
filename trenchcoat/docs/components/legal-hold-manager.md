@@ -9,7 +9,7 @@
 Which items are on legal hold, who placed each hold, why and until when – overdue reviews marked, items added, and Release only with a written reason
 
 - **Element:** `<tc-legal-hold-manager>`
-- **Size:** 8.0 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -165,7 +165,7 @@ export class LegalHoldManagerExample {
 | `readonly` | `readonly` | `boolean` | `false` | Show the holds without letting them change |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<LegalHoldManagerLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -418,15 +418,15 @@ releasing.
 | --- | --- | --- |
 | **This component alone** | 16.8 KB | 5.6 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **24.8 KB** | **8.0 KB** |
-| With Lit – the first component on a page | 47.2 KB | 15.5 KB |
+| **Added to a page that already has Lit** | **26.3 KB** | **8.5 KB** |
+| With Lit – the first component on a page | 48.6 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -434,13 +434,13 @@ releasing.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 67 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of holds replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | holds: first render, 682 nodes; update 0.4 ms |
-| 1,000 items | 23 ms | holds: first render, 6,382 nodes; update 3.1 ms |
+| First render | **2.5 ms** | the gallery demo's data, 67 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of holds replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.8 ms | holds: first render, 682 nodes; update 1.1 ms |
+| 1,000 items | 41 ms | holds: first render, 6,382 nodes; update 4.6 ms |
 
-1,000 items of holds: 23 ms, 6,382 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of holds: 41 ms, 6,382 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

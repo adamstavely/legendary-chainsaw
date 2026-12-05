@@ -25,7 +25,7 @@ describe("tc-date-range-picker", () => {
   test("the host is the root; Previous year maps Feb 29 to Feb 28, not Mar 1", async () => {
     const el = await fixture<TcDateRangePicker>(html`<tc-date-range-picker .today=${today}></tc-date-range-picker>`);
     expect(el.dataset.ui).toBe("drp");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     const r = compareDateRange({ start: new Date(2028, 1, 1), end: new Date(2028, 1, 29) }, "year")!;
     expect(r.start).toEqual(new Date(2027, 1, 1));
     expect(r.end).toEqual(new Date(2027, 1, 28));

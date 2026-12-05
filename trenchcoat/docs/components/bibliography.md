@@ -9,7 +9,7 @@
 A reading list set in APA, MLA, Chicago (notes–bibliography), Harvard or IEEE, with live DOIs, tags, search and sort, Copy, and export as BibTeX, RIS or plain text
 
 - **Element:** `<tc-bibliography>`
-- **Size:** 12.7 KB gzip · 40.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 41.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -168,7 +168,7 @@ export class BibliographyExample {
 | `filter` | `filter` | `string` | `""` | Shows only references whose authors, title, container, year or tags hold this |
 | `filename` | `filename` | `string` | `"bibliography"` | The name exported files are saved under, before the extension |
 | `shown` | – | `Reference[]` | – | The references shown: filtered, then sorted |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -442,16 +442,16 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | **This component alone** | 31.7 KB | 10.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **40.0 KB** | **12.8 KB** |
-| With Lit – the first component on a page | 62.4 KB | 20.1 KB |
+| **Added to a page that already has Lit** | **41.5 KB** | **13.2 KB** |
+| With Lit – the first component on a page | 63.8 KB | 20.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -459,13 +459,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 177 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of references replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | references: first render, 1,746 nodes; update 1.4 ms |
-| 1,000 items | 107 ms | references: first render, 16,919 nodes; update 12 ms |
+| First render | **3.8 ms** | the gallery demo's data, 177 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of references replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | references: first render, 1,746 nodes; update 2.0 ms |
+| 1,000 items | 120 ms | references: first render, 16,919 nodes; update 8.6 ms |
 
-1,000 items of references: 107 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
+1,000 items of references: 120 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

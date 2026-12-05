@@ -20,7 +20,7 @@ describe("tc-change-summary", () => {
   test("the host is the root and the region, named by the heading", async () => {
     const el = await fixture<TcChangeSummary>(html`<tc-change-summary period="This week" .changes=${changes}></tc-change-summary>`);
     expect(el.dataset.ui).toBe("cs");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("What's changed");
     el.heading = "Since Monday";

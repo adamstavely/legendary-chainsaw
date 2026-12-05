@@ -9,7 +9,7 @@
 Select text and translate it – the translation in a card with the detected language, copy, replace in place and show original
 
 - **Element:** `<tc-selection-translate>`
-- **Size:** 16.5 KB gzip · 51.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.8 KB gzip · 53.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class SelectionTranslateExample {
 | `languages` | – | `TranslateLanguage[]` | `[ { code: "en", name: "English" }, { code: "es", name: "Spanish" }, { code: "fr", name: "French" }, { code: "de", name: "German" }, { code: "it", name: "Italian" }, { code: "pt", name: "Portuguese" }, { code: "nl", name: "Dutch" }, { code: "pl", name: "Polish" }, { code: "ja", name: "Japanese" }, { code: "ko", name: "Korean" }, { code: "zh", name: "Chinese" }, { code: "ar", name: "Arabic" }, { code: "hi", name: "Hindi" }, ]` | The languages the card offers |
 | `resolveTranslate` | – | `SelectionTranslateResolver \| undefined` | `undefined` | Translates when no tc-translate listener answers: (text, target, signal) => { text, source? } |
 | `textLabel` | `text-label` | `string` | `"Text"` | The text's accessible name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -466,16 +466,16 @@ target's `lang`, and the detected language reads “Detected: French”. Show or
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 10.2 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/selection-toolbar` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **51.9 KB** | **16.6 KB** |
-| With Lit – the first component on a page | 72.5 KB | 23.2 KB |
+| **Added to a page that already has Lit** | **53.2 KB** | **17.0 KB** |
+| With Lit – the first component on a page | 73.8 KB | 23.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -483,11 +483,11 @@ target's `lang`, and the detected language reads “Detected: French”. Show or
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of languages replaced |
-| First on the page | 3.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.6 ms | languages: first render, 5 nodes; update 0.1 ms |
-| 1,000 items | 0.6 ms | languages: first render, 5 nodes; update 0.1 ms |
+| First render | **0.4 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of languages replaced |
+| First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | languages: first render, 5 nodes; update 0.0 ms |
+| 1,000 items | 0.2 ms | languages: first render, 5 nodes; update 0.0 ms |
 
 What it renders doesn't grow with languages (tested to 1,000 items).
 

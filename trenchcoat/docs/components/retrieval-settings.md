@@ -9,7 +9,7 @@
 Chunking, top-k, a score threshold, keyword ↔ vector balance, reranking and metadata filters, edited on a picture of the pipeline, with the app's cost and latency
 
 - **Element:** `<tc-retrieval-settings>`
-- **Size:** 12.9 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 46.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class RetrievalSettingsExample {
 | `flat` | `flat` | `boolean` | `false` | Drops the tray and the card, for settings inside another card |
 | `name` | `name` | `string` | `""` | Submitted with the form: the config as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the config out of the form; a disabled fieldset does the same |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -518,16 +518,16 @@ than the chunk.”, “Context can't take more chunks than retrieval returns.”
 | --- | --- | --- |
 | **This component alone** | 36.9 KB | 10.6 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **45.0 KB** | **13.0 KB** |
-| With Lit – the first component on a page | 68.1 KB | 20.6 KB |
+| **Added to a page that already has Lit** | **46.5 KB** | **13.3 KB** |
+| With Lit – the first component on a page | 69.5 KB | 21.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -535,11 +535,11 @@ than the chunk.”, “Context can't take more chunks than retrieval returns.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of filterFields replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | filterFields: first render, 96 nodes; update 0.1 ms |
-| 1,000 items | 1.3 ms | filterFields: first render, 96 nodes; update 0.1 ms |
+| First render | **1.3 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of filterFields replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | filterFields: first render, 95 nodes; update 0.2 ms |
+| 1,000 items | 1.2 ms | filterFields: first render, 95 nodes; update 0.1 ms |
 
 What it renders doesn't grow with filterFields (tested to 1,000 items).
 

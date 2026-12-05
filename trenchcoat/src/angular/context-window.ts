@@ -67,7 +67,7 @@ export class ContextWindow {
   @Input() set compaction(v: TcContextWindow["compaction"]) {
     this.#el.compaction = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcContextWindow["look"]) {
     this.#el.look = v;
   }

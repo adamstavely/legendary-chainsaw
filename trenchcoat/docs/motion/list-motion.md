@@ -9,7 +9,7 @@
 Rows that glide when reordered, added or removed, in any framework, instead of jumping
 
 - **Element:** `<tc-list-motion>`
-- **Size:** 4.7 KB gzip · 11.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.1 KB gzip · 13.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -235,15 +235,15 @@ It adds no role, so use `role="list"` when the rows are a list. A removed row's 
 | --- | --- | --- |
 | **This piece alone** | 3.4 KB | 1.8 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/list-motion` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **11.8 KB** | **4.7 KB** |
-| With Lit – the first component on a page | 31.6 KB | 11.2 KB |
+| **Added to a page that already has Lit** | **13.1 KB** | **5.1 KB** |
+| With Lit – the first component on a page | 32.9 KB | 11.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -251,9 +251,9 @@ It adds no role, so use `role="list"` when the rows are a list. A removed row's 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 1.0 ms | default properties; includes adding its CSS to the document |
+| First on the page | 2.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

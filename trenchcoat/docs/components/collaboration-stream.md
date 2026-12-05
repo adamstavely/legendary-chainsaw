@@ -9,7 +9,7 @@
 What agents say to each other in a run, as a quiet chat – who to whom on every message, handoffs as slim rows, questions for you with an answer box, files that preview, details with tool calls, filter tabs and an @-composer
 
 - **Element:** `<tc-collaboration-stream>`
-- **Size:** 24.6 KB gzip · 87.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.0 KB gzip · 88.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,7 +201,7 @@ export class CollaborationStreamExample {
 | `onSend` | – | `((message: CollabSend) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with every message sent (as well as tc-send). May return a promise: the box waits, and keeps the text if it rejects |
 | `hideComposer` | `hide-composer` | `boolean` | `false` | Hides the composer – a read-only stream |
 | `labels` | – | `Partial<CollabLabels>` | `{}` | Words the page can rename, merged over defaultCollabLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -479,8 +479,8 @@ hidden.
 | --- | --- | --- |
 | **This component alone** | 36.6 KB | 10.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
@@ -490,8 +490,8 @@ hidden.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
-| **Added to a page that already has Lit** | **87.3 KB** | **24.7 KB** |
-| With Lit – the first component on a page | 109.0 KB | 31.7 KB |
+| **Added to a page that already has Lit** | **88.8 KB** | **25.1 KB** |
+| With Lit – the first component on a page | 110.4 KB | 32.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -499,13 +499,13 @@ hidden.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.5 ms** | the gallery demo's data, 256 DOM nodes – to layout, median of 7 |
+| First render | **2.9 ms** | the gallery demo's data, 255 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 32 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | messages: first render, 2,149 nodes; update 1.7 ms |
-| 1,000 items | 129 ms | messages: first render, 20,949 nodes; update 14 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | messages: first render, 2,148 nodes; update 1.4 ms |
+| 1,000 items | 111 ms | messages: first render, 20,948 nodes; update 9.2 ms |
 
-1,000 items of messages: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
+1,000 items of messages: 111 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

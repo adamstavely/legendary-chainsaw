@@ -9,7 +9,7 @@
 A native modal with interactive content and restored focus
 
 - **Element:** `<tc-dialog>`
-- **Size:** 8.6 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 31.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,7 +204,7 @@ export class DialogExample {
 | `actions` | – | `unknown` | `undefined` | The app's actions for the footer (a template or DOM node, e.g. tc-buttons); they sit after the Close button. |
 | `closeButton` | `close-button` | `DialogCloseButton` | `"auto"` | The built-in Close button: "auto" (primary alone, secondary beside actions), "primary", "secondary" or "hidden". Escape still closes when hidden. |
 | `closeLabel` | `close-label` | `string` | `"Close"` | The built-in button's text, e.g. "Cancel" beside a primary action. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -448,18 +448,18 @@ through `aria-describedby` when there is one. Close is a button named by `close-
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 7.3 KB | 3.1 KB |
+| **This component alone** | 7.6 KB | 3.2 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.2 KB** | **8.6 KB** |
-| With Lit – the first component on a page | 50.0 KB | 14.9 KB |
+| **Added to a page that already has Lit** | **31.8 KB** | **9.1 KB** |
+| With Lit – the first component on a page | 51.6 KB | 15.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,7 +469,7 @@ through `aria-describedby` when there is one. Close is a button named by `close-
 | --- | --- | --- |
 | First render | **0.3 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 2.9 ms | default properties; includes adding its CSS to the document |
+| First on the page | 6.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

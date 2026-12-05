@@ -9,7 +9,7 @@
 Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
 
 - **Element:** `<tc-travel-itinerary>`
-- **Size:** 12.6 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,7 +179,7 @@ export class TravelItineraryExample {
 | `order` | `order` | `"oldest" \| "newest"` | `"oldest"` | "oldest" first (the default) or "newest" first |
 | `lowConfidence` | `low-confidence` | `number` | `0.75` | Confidence below this reads as low and is drawn in warning; at or above 0.9 it reads as high |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -332,17 +332,17 @@ in words (“99% confidence, high”), the source and grade, and each flag's wor
 | --- | --- | --- |
 | **This component alone** | 20.4 KB | 7.0 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [fact-sheet](fact-sheet.md) · Element it renders | 16.1 KB | – |
-| **Added to a page that already has Lit** | **45.0 KB** | **12.7 KB** |
-| With Lit – the first component on a page | 66.6 KB | 19.9 KB |
+| **Added to a page that already has Lit** | **46.7 KB** | **13.2 KB** |
+| With Lit – the first component on a page | 68.3 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -350,10 +350,10 @@ in words (“99% confidence, high”), the source and grade, and each flag's wor
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 256 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of legs replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | legs: first render, 4,389 nodes; update 8.2 ms |
+| First render | **4.2 ms** | the gallery demo's data, 256 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of legs replaced |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 35 ms | legs: first render, 4,389 nodes; update 13 ms |
 | 1,000 items | 206 ms | legs: first render, 43,989 nodes; update 77 ms |
 
 1,000 items of legs: 206 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.

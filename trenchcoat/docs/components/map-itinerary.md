@@ -9,7 +9,7 @@
 A trip planned day by day – the days as tabs, each day's stops in order with times, kinds and travel between them, and the stops on a map drawn from their coordinates, the chosen day's route standing out and tiles loading only on request
 
 - **Element:** `<tc-map-itinerary>`
-- **Size:** 11.4 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -211,7 +211,7 @@ export class MapItineraryExample {
 | `tileAttribution` | `tile-attribution` | `string \| undefined` | `undefined` | The tiles' credit, shown on the map once they load, e.g. "© OpenStreetMap contributors" |
 | `tileNote` | `tile-note` | `string \| undefined` | `undefined` | Says where the tiles load from beside Show map tiles; by default the template's host |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -483,17 +483,17 @@ fit.
 | --- | --- | --- |
 | **This component alone** | 28.0 KB | 8.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.5 KB** | **11.4 KB** |
-| With Lit – the first component on a page | 58.2 KB | 18.6 KB |
+| **Added to a page that already has Lit** | **38.2 KB** | **12.0 KB** |
+| With Lit – the first component on a page | 59.9 KB | 19.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -501,13 +501,13 @@ fit.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of days replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.7 ms | days: first render, 937 nodes; update 2.8 ms |
-| 1,000 items | 53 ms | days: first render, 8,437 nodes; update 30 ms |
+| First render | **2.9 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of days replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | days: first render, 937 nodes; update 4.5 ms |
+| 1,000 items | 75 ms | days: first render, 8,437 nodes; update 25 ms |
 
-1,000 items of days: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 940 items – page or filter longer lists.
+1,000 items of days: 75 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

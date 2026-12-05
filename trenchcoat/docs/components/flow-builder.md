@@ -9,7 +9,7 @@
 An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
 
 - **Element:** `<tc-flow-builder>`
-- **Size:** 21.1 KB gzip · 79.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 81.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,7 +202,7 @@ export class FlowBuilderExample {
 | `statuses` | – | `Record<string, FlowStepStatus>` | `{}` | Each step's state in a test run, by step id – a light runs into the one that's "running" |
 | `statusLabels` | – | `Partial<Record<FlowStepStatus, string>>` | `{}` | The status words, merged over the defaults |
 | `readonly` | `readonly` | `boolean` | `false` | Leaves out the editing controls: no +, renaming, moving or removing |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -499,16 +499,16 @@ status message.
 | --- | --- | --- |
 | **This component alone** | 32.6 KB | 9.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [workflow-canvas](workflow-canvas.md) · Element it renders | 39.0 KB | – |
-| **Added to a page that already has Lit** | **79.5 KB** | **21.2 KB** |
-| With Lit – the first component on a page | 101.6 KB | 28.5 KB |
+| **Added to a page that already has Lit** | **81.0 KB** | **21.6 KB** |
+| With Lit – the first component on a page | 103.1 KB | 28.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -516,11 +516,11 @@ status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
+| First render | **2.7 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of options replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | options: first render, 257 nodes; update 0.2 ms |
-| 1,000 items | 1.9 ms | options: first render, 257 nodes; update 0.2 ms |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | options: first render, 257 nodes; update 0.2 ms |
+| 1,000 items | 2.9 ms | options: first render, 257 nodes; update 0.2 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 

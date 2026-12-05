@@ -9,7 +9,7 @@
 Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 - **Element:** `<tc-data-table>`
-- **Size:** 16.8 KB gzip · 64.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 65.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class DataTableExample {
 | `readonly` | `readonly` | `boolean` | `false` | Read only: no editing, adding or deleting; cell selection and copy still work, and the row checkboxes hide unless `selectable` is set |
 | `selectable` | `selectable` | `boolean \| undefined` | `undefined` | Whether rows have selection checkboxes; unset, they show unless the table is `readonly` |
 | `renderCell` | – | `((row: DataRow, column: DataColumn) => Node \| string \| undefined) \| undefined` | `undefined` | Draw a cell yourself: return a Node or a string, or undefined for the default |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -486,16 +486,16 @@ A status region says how many rows are checked and, for a range, its summary: �
 | --- | --- | --- |
 | **This component alone** | 52.9 KB | 13.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **64.3 KB** | **16.9 KB** |
-| With Lit – the first component on a page | 86.8 KB | 24.3 KB |
+| **Added to a page that already has Lit** | **65.7 KB** | **17.3 KB** |
+| With Lit – the first component on a page | 88.2 KB | 24.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,10 +505,10 @@ A status region says how many rows are checked and, for a range, its summary: �
 | --- | --- | --- |
 | First render | **2.1 ms** | the gallery demo's data, 247 DOM nodes – to layout, median of 7 |
 | Typical update | **1.0 ms** | one item of rows replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 6.3 ms | rows: first render, 809 nodes; update 2.1 ms |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 6.6 ms | rows: first render, 809 nodes; update 2.0 ms |
 
-Windowed: 10,000 items of rows render 809 nodes in 6.3 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of rows render 809 nodes in 6.6 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

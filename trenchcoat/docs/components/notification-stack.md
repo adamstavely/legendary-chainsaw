@@ -9,7 +9,7 @@
 Notice cards stacked behind each other – dismiss the front one to reveal the next
 
 - **Element:** `<tc-notification-stack>`
-- **Size:** 8.2 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,7 +181,7 @@ export class NotificationStackExample {
 | Property | Attribute | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `notices` | – | `Notice[]` | `[]` | The notices to show, front first |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -331,15 +331,15 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 | --- | --- | --- |
 | **This component alone** | 18.8 KB | 5.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **27.2 KB** | **8.3 KB** |
-| With Lit – the first component on a page | 48.9 KB | 15.4 KB |
+| **Added to a page that already has Lit** | **28.5 KB** | **8.6 KB** |
+| With Lit – the first component on a page | 50.2 KB | 15.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -347,13 +347,13 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of notices replaced |
-| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | notices: first render, 2,001 nodes; update 1.5 ms |
-| 1,000 items | 131 ms | notices: first render, 20,001 nodes; update 15 ms |
+| First render | **4.0 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of notices replaced |
+| First on the page | 4.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | notices: first render, 2,001 nodes; update 2.2 ms |
+| 1,000 items | 130 ms | notices: first render, 20,001 nodes; update 13 ms |
 
-1,000 items of notices: 131 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
+1,000 items of notices: 130 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

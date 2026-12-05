@@ -9,7 +9,7 @@
 AI chat input that types itself over a glass keyboard – every key press sends a wave up the gradient floor; after typing each prompt once the scene rests
 
 - **Element:** `<tc-glow-keyboard>`
-- **Size:** 12.5 KB gzip · 37.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -296,15 +296,15 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 | --- | --- | --- |
 | **This piece alone** | 30.2 KB | 10.5 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.3 KB** | **12.6 KB** |
-| With Lit – the first component on a page | 57.9 KB | 19.5 KB |
+| **Added to a page that already has Lit** | **38.6 KB** | **13.0 KB** |
+| With Lit – the first component on a page | 59.2 KB | 19.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -312,11 +312,11 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
+| First render | **2.3 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of prompts replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.7 ms | prompts: first render, 117 nodes; update 0.3 ms |
-| 1,000 items | 2.6 ms | prompts: first render, 117 nodes; update 0.3 ms |
+| First on the page | 26 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | prompts: first render, 117 nodes; update 0.3 ms |
+| 1,000 items | 2.2 ms | prompts: first render, 117 nodes; update 0.3 ms |
 
 What it renders doesn't grow with prompts (tested to 1,000 items).
 
@@ -324,7 +324,7 @@ What it renders doesn't grow with prompts (tested to 1,000 items).
 
 ### Runtime
 
-- At rest with the demo's data: **42 frames/s** on screen, **0 timer callbacks/s** scrolled away, **nothing** under reduced motion (measured).
+- At rest with the demo's data: **48 frames/s** on screen, **0 timer callbacks/s** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled`.
 - Timers: `setTimeout`.
 - 5 infinite CSS animations.

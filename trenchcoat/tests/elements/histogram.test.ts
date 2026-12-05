@@ -12,7 +12,7 @@ import "../../src/elements/histogram";
 import type { TcHistogram } from "../../src/elements/histogram";
 import { autoBinCount, binValues } from "../../src/elements/internal/chart/bins";
 import { Histogram } from "../../src/elements/react/histogram";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -143,7 +143,7 @@ describe("tc-histogram", () => {
     expect(el.markers).toBe("mean");
     expect(el.view).toBe("table");
     expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Range", "Count"]);
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(Histogram, { title: "Turnaround", data: DATA, still: true, binWidth: 2, onMarkClick: (e) => clicks.push(e.label) })));

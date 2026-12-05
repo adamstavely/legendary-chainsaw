@@ -9,7 +9,7 @@
 A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, Approve, Edit, Reject and Skip on single keys, a stamp as each one leaves and the next one rising in
 
 - **Element:** `<tc-review-center>`
-- **Size:** 25.2 KB gzip · 112.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.6 KB gzip · 113.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,7 +193,7 @@ export class ReviewCenterExample {
 | `heading` | `heading` | `string` | `"Review center"` | The heading |
 | `undoTimeout` | – | `number \| false` | `6000` | How long the Undo chip stays after a decision, in ms – false keeps it until the next decision |
 | `shortcuts` | `shortcuts` | `boolean` | `true` | The single-key shortcuts while focus is inside – false turns them off; Esc and ⌘/Ctrl combinations keep working |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -524,8 +524,8 @@ queue.” when saving fails.
 | --- | --- | --- |
 | **This component alone** | 102.5 KB | 22.1 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -533,8 +533,8 @@ queue.” when saving fails.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/decision-bar` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **112.2 KB** | **25.2 KB** |
-| With Lit – the first component on a page | 135.4 KB | 32.7 KB |
+| **Added to a page that already has Lit** | **113.7 KB** | **25.6 KB** |
+| With Lit – the first component on a page | 136.8 KB | 33.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -542,13 +542,13 @@ queue.” when saving fails.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 165 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of items replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | items: first render, 1,629 nodes; update 2.5 ms |
-| 1,000 items | 112 ms | items: first render, 15,354 nodes; update 24 ms |
+| First render | **2.2 ms** | the gallery demo's data, 165 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of items replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | items: first render, 1,629 nodes; update 1.8 ms |
+| 1,000 items | 98 ms | items: first render, 15,354 nodes; update 21 ms |
 
-1,000 items of items: 112 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
+1,000 items of items: 98 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

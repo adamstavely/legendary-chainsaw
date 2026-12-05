@@ -9,7 +9,7 @@
 A first API request with the key filled in – cURL, Python, TypeScript and Go tabs over four numbered steps (Install, Set your key, Send a request, See the response), the key in an environment variable shown masked until revealed, Copy that warns when it copies the key, and Run it with the response the page passes back
 
 - **Element:** `<tc-quickstart>`
-- **Size:** 9.9 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,7 +212,7 @@ export class QuickstartExample {
 | `running` | `running` | `boolean` | `false` | A request is on its way: Run it waits and the response area is busy |
 | `hideRun` | `hide-run` | `boolean` | `false` | Hides Run it and step 4 |
 | `labels` | – | `QuickstartLabelsInput` | `{}` | The element's words, merged over defaultQuickstartLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -481,16 +481,16 @@ the warning.
 | --- | --- | --- |
 | **This component alone** | 20.8 KB | 7.5 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.0 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 48.8 KB | 16.4 KB |
+| **Added to a page that already has Lit** | **30.7 KB** | **10.5 KB** |
+| With Lit – the first component on a page | 50.4 KB | 16.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -498,13 +498,13 @@ the warning.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of languages replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | languages: first render, 176 nodes; update 0.2 ms |
-| 1,000 items | 7.6 ms | languages: first render, 1,076 nodes; update 1.3 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | languages: first render, 176 nodes; update 0.4 ms |
+| 1,000 items | 13 ms | languages: first render, 1,076 nodes; update 1.8 ms |
 
-1,000 items of languages: 7.6 ms, 1,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of languages: 13 ms, 1,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

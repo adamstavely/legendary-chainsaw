@@ -9,7 +9,7 @@
 The home of an agent product on one clock – what happened since you looked, every agent on its own lane of a live timeline, and what needs you, under one status filter for all three (uses `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-timeline>`
-- **Size:** 27.2 KB gzip · 107.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.6 KB gzip · 108.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -215,7 +215,7 @@ export class MissionTimelineExample {
 | `onApprove` | – | `LaneTaskHandler \| undefined` | `undefined` | Approve on a waiting task; it may return a promise |
 | `onReject` | – | `LaneTaskHandler \| undefined` | `undefined` | Reject on a waiting task; it may return a promise |
 | `openable` | `openable` | `boolean` | `false` | A task's details show Open, which fires tc-open |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -379,17 +379,17 @@ The lanes and the inbox announce their own changes.
 | **This piece alone** | 4.0 KB | 2.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/mission` · Shared Trenchcoat code | 8.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [agent-lanes](../components/agent-lanes.md) · Element it renders | 35.6 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
-| **Added to a page that already has Lit** | **107.2 KB** | **27.2 KB** |
-| With Lit – the first component on a page | 129.2 KB | 34.7 KB |
+| **Added to a page that already has Lit** | **108.6 KB** | **27.6 KB** |
+| With Lit – the first component on a page | 130.6 KB | 35.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -397,9 +397,9 @@ The lanes and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | default properties, 93 DOM nodes – to layout, median of 7 |
+| First render | **2.0 ms** | default properties, 85 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First on the page | 27 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

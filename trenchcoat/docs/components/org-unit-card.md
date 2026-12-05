@@ -9,7 +9,7 @@
 An organisational unit at a glance – code, name, lead, On track / Watch / At risk counts, the page's stats with a spent-of-budget bar, and teams that fold open onto their topics' priority, coverage, open gaps and momentum
 
 - **Element:** `<tc-org-unit-card>`
-- **Size:** 9.7 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -220,7 +220,7 @@ export class OrgUnitCardExample {
 | `itemsLabel` | `items-label` | `string` | `"Topics"` | What a team's items are, for their list's name, e.g. "Topics" |
 | `expanded` | – | `string[]` | `[]` | The open teams' ids. Changed by the user unless a tc-expanded-change listener calls preventDefault() |
 | `actions` | – | `OrgAction[]` | `[]` | Buttons in the header |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -484,8 +484,8 @@ momentum, “Down 8%”. The marks, arrows and bars are hidden; their meaning is
 | --- | --- | --- |
 | **This component alone** | 26.4 KB | 7.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -493,8 +493,8 @@ momentum, “Down 8%”. The marks, arrows and bars are hidden; their meaning is
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.7 KB** | **9.7 KB** |
-| With Lit – the first component on a page | 56.4 KB | 16.9 KB |
+| **Added to a page that already has Lit** | **36.2 KB** | **10.1 KB** |
+| With Lit – the first component on a page | 57.9 KB | 17.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,13 +502,13 @@ momentum, “Down 8%”. The marks, arrows and bars are hidden; their meaning is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of stats replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | stats: first render, 605 nodes; update 0.3 ms |
-| 1,000 items | 25 ms | stats: first render, 4,655 nodes; update 2.2 ms |
+| First render | **3.8 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of stats replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.6 ms | stats: first render, 605 nodes; update 0.6 ms |
+| 1,000 items | 37 ms | stats: first render, 4,655 nodes; update 2.9 ms |
 
-1,000 items of stats: 25 ms, 4,655 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of stats: 37 ms, 4,655 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

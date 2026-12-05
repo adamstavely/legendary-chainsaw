@@ -9,7 +9,7 @@
 Sales overview – KPI cards pick the metric, one chart switches between dotted line and bars, with top products and channels (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-metrics-dashboard>`
-- **Size:** 22.7 KB gzip · 88.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.1 KB gzip · 90.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -165,7 +165,7 @@ export class MetricsDashboardExample {
 | `compare` | `compare` | `boolean` | `false` | Shows the previous period beside the current one |
 | `now` | `now` | `number \| undefined` | `undefined` | Last day of the sample data, as epoch ms – today by default |
 | `onExport` | – | `((range: RangeKey, metric: MetricKey) => void \| Promise<unknown>) \| undefined` | `undefined` | Called when Export is pressed, with the current range and metric. Return a promise to show Exporting… until it settles |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -460,8 +460,8 @@ previous period". Export says "Exported" or "Export failed" in a status message.
 | --- | --- | --- |
 | **This piece alone** | 35.2 KB | 11.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -469,8 +469,8 @@ previous period". Export says "Exported" or "Export failed" in a status message.
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **88.9 KB** | **22.8 KB** |
-| With Lit – the first component on a page | 111.1 KB | 30.3 KB |
+| **Added to a page that already has Lit** | **90.2 KB** | **23.2 KB** |
+| With Lit – the first component on a page | 112.4 KB | 30.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -478,9 +478,9 @@ previous period". Export says "Exported" or "Export failed" in a status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.2 ms** | default properties, 197 DOM nodes – to layout, median of 7 |
-| Typical update | **1.7 ms** | re-render with the same data |
-| First on the page | 29 ms | default properties; includes adding its CSS to the document |
+| First render | **4.5 ms** | default properties, 191 DOM nodes – to layout, median of 7 |
+| Typical update | **1.8 ms** | re-render with the same data |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
