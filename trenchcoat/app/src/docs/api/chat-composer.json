@@ -34,7 +34,7 @@
      "attribute": "hide-attach",
      "type": "boolean",
      "default": "false",
-     "description": "Leave out the plus button that adds an attachment (tc-attach)",
+     "description": "No plus (tc-attach)",
      "readonly": false
     },
     {
@@ -202,7 +202,7 @@
      "attribute": "model-switcher",
      "type": "\"card\" | \"toolbar\" | \"none\"",
      "default": "\"card\"",
-     "description": "Where the model switch is: in the card (the default), in the toolbar row as tc-model-picker's menu, or \"none\" – left\nout, for a composer that talks to one model",
+     "description": "Where the model switch is: in the card (default), in the toolbar row as tc-model-picker's menu, or \"none\"",
      "readonly": false
     },
     {
@@ -1569,7 +1569,7 @@
   "windowed": false
  },
  "size": {
-  "min": 396466,
-  "gzip": 92091
+  "min": 396386,
+  "gzip": 92108
  }
 }
