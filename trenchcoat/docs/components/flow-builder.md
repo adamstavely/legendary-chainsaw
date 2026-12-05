@@ -4,7 +4,7 @@
 
 # Flow Builder
 
-**AI configuration** · New
+**Workflows & triggers** · New
 
 An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
 

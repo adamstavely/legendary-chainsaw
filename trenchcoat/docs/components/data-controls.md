@@ -4,7 +4,7 @@
 
 # Data Controls
 
-**AI configuration** · New
+**Governance & spend** · New
 
 A person's own data in an AI product – switches for improving the model with their chats, saving chat history and memory, each saying what it means and when it last changed, Export my data with its status, Delete all chats behind a confirmation that names how many go, and Delete account
 

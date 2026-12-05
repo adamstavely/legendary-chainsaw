@@ -4,7 +4,7 @@
 
 # Deploy Channels
 
-**AI configuration** · New
+**Deploy & release** · New
 
 Where an agent can be reached, one row per channel – live first, status as a mark and a word, the version it serves, last week's messages, and Set up, Configure, Pause or Resume
 

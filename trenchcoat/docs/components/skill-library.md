@@ -4,7 +4,7 @@
 
 # Skill Library
 
-**AI configuration** · New
+**Agent definition** · New
 
 The skills a workspace has added, grouped by who made them – Built-in, your team, each plugin, the community – with a switch each, when it runs and when it was last used, Update when a newer version is out, search and source and on/off filters, and Add skill (Upload, From a URL, Create)
 

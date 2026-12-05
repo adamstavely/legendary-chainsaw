@@ -4,7 +4,7 @@
 
 # Multimodal input
 
-**AI configuration** · New
+**AI & chat** · New
 
 Attach mixed media with local previews, upload state, format limits, and token estimates.
 

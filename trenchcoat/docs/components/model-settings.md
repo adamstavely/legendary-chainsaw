@@ -4,7 +4,7 @@
 
 # Model Settings
 
-**AI configuration** · New
+**Models & providers** · New
 
 The parameters a model supports, explained, with presets, a value signature, incompatible-setting feedback and what differs from the defaults
 

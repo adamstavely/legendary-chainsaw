@@ -4,7 +4,7 @@
 
 # Channel Setup
 
-**AI configuration** · New
+**Deploy & release** · New
 
 Connect one channel and set when an agent replies there – Connect, Where (a searchable pick of channels or inboxes), When it replies (every message, mentions, direct messages or business hours), Test and Go live, each checked in words before the next
 

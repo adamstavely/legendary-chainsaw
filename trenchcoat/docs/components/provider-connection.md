@@ -4,7 +4,7 @@
 
 # Provider connection
 
-**AI configuration** · New
+**Models & providers** · New
 
 A model provider connection read as a path – endpoint, credential, deployment – with each hop's health from an app-run test, the last check and the models it reports
 

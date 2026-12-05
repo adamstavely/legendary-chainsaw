@@ -5,6 +5,7 @@ import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
+import { CONFIRM_KEYS, confirmHint, decisionKey, platformMod } from "./internal/decision-bar";
 import { safeUrl } from "./internal/safe-url";
 
 /*
@@ -310,7 +311,7 @@ export class TcApprovalCard extends TcElement {
   /** @internal */ @state() accessor focusIn = false;
   /** @internal */ @state() accessor tabHidden = false;
   /** @internal */ @state() accessor timerOff = false;
-  /** @internal */ @state() accessor mod = "⌘";
+  /** @internal */ @state() accessor mod: "⌘" | "Ctrl" = "⌘";
   /** @internal */ @state() accessor leaving = false;
   /** @internal */ @state() accessor entering = false;
   /** @internal Milliseconds left on the countdown */
@@ -390,9 +391,7 @@ export class TcApprovalCard extends TcElement {
     this.alive = true;
     if (!this.hasAttribute("role")) this.setAttribute("role", "group");
     if (this.ownDescribedBy === null) this.ownDescribedBy = this.getAttribute("aria-describedby") ?? "";
-    // ⌘ on Apple devices, Ctrl elsewhere
-    const p = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform;
-    if (!/mac|iphone|ipad|ipod/i.test(p || navigator.userAgent)) this.mod = "Ctrl";
+    this.mod = platformMod();
     document.addEventListener("visibilitychange", this.syncHidden);
     this.addEventListener("keydown", this.onKeyDown);
     this.addEventListener("pointerenter", this.onEnter);
@@ -440,14 +439,8 @@ export class TcApprovalCard extends TcElement {
     if (!this.contains(e.relatedTarget as Node | null)) this.focusIn = false;
   };
   private onKeyDown = (e: KeyboardEvent) => {
-    if (this.resolved || this.busy || e.defaultPrevented || e.isComposing) return;
-    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-      e.preventDefault();
-      void this.approve();
-    } else if (e.key === "Escape" && !ownsEscape(e.target as Element)) {
-      e.preventDefault();
-      this.deny("user");
-    }
+    if (this.resolved || this.busy || e.defaultPrevented) return;
+    decisionKey(e, { confirm: () => void this.approve(), cancel: () => this.deny("user"), ownsEscape });
   };
 
   private setStatus(next: ApprovalStatus) {
@@ -747,14 +740,14 @@ export class TcApprovalCard extends TcElement {
         <button
           type="button"
           class="ui-ap__btn ui-ap__btn--primary ui-ap__approve"
-          aria-keyshortcuts="Meta+Enter Control+Enter"
+          aria-keyshortcuts=${CONFIRM_KEYS}
           aria-disabled=${ifDefined(busy ? "true" : undefined)}
           @click=${() => void this.approve()}
         >
           ${this.argsEditable && this.argsEdited ? this.approveEditedLabel : this.approveLabel}${busy
             ? html`<svg class="ui-ap__spinner" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="6"></circle>`}</svg>`
             : this.shortcuts
-              ? html`<kbd class="ui-ap__kbd" aria-hidden="true">${this.mod === "⌘" ? "⌘↵" : "Ctrl ↵"}</kbd>`
+              ? confirmHint("ap", this.mod)
               : nothing}
         </button>
       </div>

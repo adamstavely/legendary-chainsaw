@@ -4,7 +4,7 @@
 
 # Data handling policy
 
-**AI configuration** · New
+**Governance & spend** · New
 
 Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 

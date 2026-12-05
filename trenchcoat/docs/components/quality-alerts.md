@@ -4,7 +4,7 @@
 
 # Quality Alerts
 
-**AI configuration** · New
+**Evaluation & quality** · New
 
 Alert rules that read as sentences – "Alert #ops-quality when Correctness drops below 3.5 over 24 hours on at least 50 chats", each slot a labelled field, with an on/off switch, when it last fired, how often it would have fired in the last 30 days, and problems in words
 

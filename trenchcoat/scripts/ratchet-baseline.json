@@ -385,7 +385,7 @@
   },
   "src/elements/decision-card.ts": {
     "clock/environment read": 1,
-    "KB over the 30 KB element budget": 8
+    "KB over the 30 KB element budget": 7
   },
   "src/elements/decision-inbox.ts": {
     "literal spacing": 2
