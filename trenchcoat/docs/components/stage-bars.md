@@ -9,7 +9,7 @@
 A funnel as a list – a rounded pill per stage sized to its share of the first, the count and share beside it, a headline that follows the pointer with the change chip, stat tiles, an optional period switch that re-grows the pills, and a table view
 
 - **Element:** `<tc-stage-bars>`
-- **Size:** 12.1 KB gzip · 38.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 38.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,6 +194,7 @@ export class StageBarsExample {
 | `labels` | – | `Partial<StageBarsLabels>` | `{}` | Words the page can rename, merged over `defaultStageBarsLabels` |
 | `shownStages` | – | `StageBarsStage[]` | – | The stages shown: the chosen range's, else `stages` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -247,7 +248,7 @@ export class StageBarsExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-stage-bars :format="…">` | `<tc-stage-bars [format]="…">` | `<tc-stage-bars {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-stage-bars :labels="…">` | `<tc-stage-bars [labels]="…">` | `<tc-stage-bars {labels}>` |
 
-*Also attributes: `heading`, `description`, `range`, `delta`, `stage`, `mono`, `show-icons`, `view` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `range`, `delta`, `stage`, `mono`, `show-icons`, `view` and 2 more – see the API table.*
 
 ### Events
 
@@ -458,7 +459,7 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -467,16 +468,16 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 | **This component alone** | 23.4 KB | 7.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.5 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 61.2 KB | 19.6 KB |
+| **Added to a page that already has Lit** | **38.9 KB** | **12.4 KB** |
+| With Lit – the first component on a page | 61.5 KB | 19.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -484,13 +485,13 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of ranges replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.9 ms | ranges: first render, 212 nodes; update 0.9 ms |
-| 1,000 items | 16 ms | ranges: first render, 1,112 nodes; update 1.9 ms |
+| First render | **1.0 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of ranges replaced |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.5 ms | ranges: first render, 212 nodes; update 0.2 ms |
+| 1,000 items | 6.4 ms | ranges: first render, 1,112 nodes; update 0.9 ms |
 
-1,000 items of ranges: 16 ms, 1,112 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of ranges: 6.4 ms, 1,112 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

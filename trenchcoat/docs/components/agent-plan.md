@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 18.6 KB gzip · 82.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.7 KB gzip · 82.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,6 +212,7 @@ export class AgentPlanExample {
 | `compact` | `compact` | `boolean` | `false` | A quiet, read-only trail for a chat answer or a side panel: "3/5" and Hide steps, no editing or footer |
 | `collapsed` | `collapsed` | `boolean` | `false` | The compact trail folded to its header. Changed by the user unless tc-collapsed-change is prevented |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -264,7 +265,7 @@ export class AgentPlanExample {
 | `runner` | `el.runner = …;` | `<… runner={…} />` | `<tc-agent-plan :runner="…">` | `<tc-agent-plan [runner]="…">` | `<tc-agent-plan {runner}>` |
 | `retrier` | `el.retrier = …;` | `<… retrier={…} />` | `<tc-agent-plan :retrier="…">` | `<tc-agent-plan [retrier]="…">` | `<tc-agent-plan {retrier}>` |
 
-*Also attributes: `status`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable`, `compact`, `collapsed` – see the API table.*
+*Also attributes: `status`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable`, `compact`, `collapsed` and 1 more – see the API table.*
 
 ### Events
 
@@ -512,15 +513,16 @@ steps done”, and Hide steps reports whether the trail is open (`aria-expanded`
 | **This component alone** | 60.8 KB | 12.9 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
 | `internal/agent-plan-trail` · Shared Trenchcoat code | 9.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/agent-plan-parts` · Shared Trenchcoat code | 2.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/agent-plan-parts` · Shared Trenchcoat code | 2.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **82.4 KB** | **18.6 KB** |
-| With Lit – the first component on a page | 104.1 KB | 25.7 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **82.8 KB** | **18.8 KB** |
+| With Lit – the first component on a page | 104.4 KB | 25.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -528,13 +530,13 @@ steps done”, and Hide steps reports whether the trail is open (`aria-expanded`
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of steps replaced |
-| First on the page | 53 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | steps: first render, 2,829 nodes; update 1.7 ms |
-| 1,000 items | 169 ms | steps: first render, 28,029 nodes; update 16 ms |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | steps: first render, 2,829 nodes; update 1.5 ms |
+| 1,000 items | 133 ms | steps: first render, 28,029 nodes; update 12 ms |
 
-1,000 items of steps: 169 ms. It renders every item, so a first render passes 50 ms (a long task) at about 300 items – page or filter longer lists.
+1,000 items of steps: 133 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

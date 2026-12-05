@@ -2,6 +2,7 @@ import { html, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { subscribeTick } from "./internal/chart/motion";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-confetti> – a celebration for a finished milestone: all checks passed, a review closed. Wrap what it celebrates
@@ -76,7 +77,6 @@ const parseOrigin = (v: string | null): ConfettiOrigin => {
   return m ? { x: Number(m[1]), y: Number(m[2]) } : "self";
 };
 
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * A celebration burst of confetti for a finished milestone.

@@ -9,7 +9,7 @@
 A week of daily totals as rounded bars against a dashed goal line – days that reach it in the accent, the week's total counting up with the average per day, a week switcher the bars glide between, today marked, and a table view
 
 - **Element:** `<tc-week-bars>`
-- **Size:** 11.6 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,6 +187,7 @@ export class WeekBarsExample {
 | `labels` | – | `Partial<WeekBarsLabels>` | `{}` | Words the page can rename, merged over `defaultWeekBarsLabels` |
 | `shownWeek` | – | `number` | – | The shown week's index (the last when `week` is unset or out of range) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class WeekBarsExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-week-bars :format="…">` | `<tc-week-bars [format]="…">` | `<tc-week-bars {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-week-bars :labels="…">` | `<tc-week-bars [labels]="…">` | `<tc-week-bars {labels}>` |
 
-*Also attributes: `heading`, `description`, `week`, `goal`, `today`, `view`, `still` – see the API table.*
+*Also attributes: `heading`, `description`, `week`, `goal`, `today`, `view`, `still`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -441,7 +442,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -450,16 +451,16 @@ No slots: everything it shows comes from its properties.
 | **This component alone** | 20.5 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.6 KB** | **11.6 KB** |
-| With Lit – the first component on a page | 56.3 KB | 18.3 KB |
+| **Added to a page that already has Lit** | **35.9 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 56.6 KB | 18.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -467,11 +468,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 79 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 79 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of weeks replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | weeks: first render, 79 nodes; update 0.2 ms |
-| 1,000 items | 1.2 ms | weeks: first render, 79 nodes; update 0.4 ms |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | weeks: first render, 79 nodes; update 0.0 ms |
+| 1,000 items | 1.0 ms | weeks: first render, 79 nodes; update 0.2 ms |
 
 What it renders doesn't grow with weeks (tested to 1,000 items).
 

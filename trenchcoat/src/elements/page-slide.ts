@@ -1,6 +1,7 @@
 import { nothing, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-page-slide> – moves between views by sliding them side by side: change `view` and the old view slides out
@@ -32,7 +33,6 @@ export type PageSlideDirection = "auto" | "forward" | "back";
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const HEADING = "h1, h2, h3, h4, h5, h6, [role='heading']";
 const FALLBACK_DURATION = 360;
-const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Moves between views by sliding them side by side as `view` changes, the height gliding along.

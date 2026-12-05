@@ -9,7 +9,7 @@
 Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 
 - **Element:** `<tc-trace-waterfall>`
-- **Size:** 20.1 KB gzip · 76.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.3 KB gzip · 77.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,6 +212,7 @@ export class TraceWaterfallExample {
 | `sort` | `sort` | `TraceSort` | `"time"` | "time" shows the timeline; "cost" lists the calls by cost, most expensive first. Changed by the user unless tc-sort-change is prevented |
 | `criticalSummary` | – | `string \| null` | – | "Critical path: 4 spans, 12.3s of 14.1s" – the spans at the bottom of the path, and the time they took; "Critical path so far: 3 spans" while the run is live |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -280,7 +281,7 @@ export class TraceWaterfallExample {
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-trace-waterfall :formatCost="…">` | `<tc-trace-waterfall [formatCost]="…">` | `<tc-trace-waterfall {formatCost}>` |
 | `criticalSpans` | `el.criticalSpans = …;` | `<… criticalSpans={…} />` | `<tc-trace-waterfall :criticalSpans="…">` | `<tc-trace-waterfall [criticalSpans]="…">` | `<tc-trace-waterfall {criticalSpans}>` |
 
-*Also attributes: `elapsed`, `now`, `started-at`, `open-id`, `mark-slowest`, `min-range`, `heading`, `critical-path` and 1 more – see the API table.*
+*Also attributes: `elapsed`, `now`, `started-at`, `open-id`, `mark-slowest`, `min-range`, `heading`, `critical-path` and 2 more – see the API table.*
 
 ### Events
 
@@ -505,7 +506,7 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -514,15 +515,15 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 | **This component alone** | 65.6 KB | 16.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **76.6 KB** | **20.2 KB** |
-| With Lit – the first component on a page | 99.2 KB | 27.5 KB |
+| **Added to a page that already has Lit** | **77.0 KB** | **20.3 KB** |
+| With Lit – the first component on a page | 99.5 KB | 27.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,9 +531,9 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | re-render with the same data |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| First render | **1.5 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | re-render with the same data |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 8 React commits (clean), 8 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

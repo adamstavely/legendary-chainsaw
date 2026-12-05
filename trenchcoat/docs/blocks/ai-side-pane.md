@@ -9,7 +9,7 @@
 An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 
 - **Element:** `<tc-ai-side-pane>`
-- **Size:** 167.1 KB gzip · 705.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 167.2 KB gzip · 705.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -209,6 +209,7 @@ export class AiSidePaneExample {
 | `side` | `side` | `"left" \| "right"` | `"right"` | Which side it docks on |
 | `launcher` | `launcher` | `boolean` | `true` | A floating "Ask AI" button while the pane is closed – false if your page has its own |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -282,7 +283,7 @@ export class AiSidePaneExample {
 | `onSend` | `el.onSend = …;` | `<… onSend={…} />` | `<tc-ai-side-pane :onSend="…">` | `<tc-ai-side-pane [onSend]="…">` | `<tc-ai-side-pane {onSend}>` |
 | `onRegenerate` | `el.onRegenerate = …;` | `<… onRegenerate={…} />` | `<tc-ai-side-pane :onRegenerate="…">` | `<tc-ai-side-pane [onRegenerate]="…">` | `<tc-ai-side-pane {onRegenerate}>` |
 
-*Also attributes: `heading`, `reflection-skippable`, `starters-title`, `disclaimer`, `placeholder`, `model`, `select-project`, `demo` and 10 more – see the API table.*
+*Also attributes: `heading`, `reflection-skippable`, `starters-title`, `disclaimer`, `placeholder`, `model`, `select-project`, `demo` and 11 more – see the API table.*
 
 ### Events
 
@@ -568,7 +569,7 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -578,10 +579,10 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | Lit · the library every element is built on, the parts it uses | 22.3 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 6.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/util` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/source-line` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -589,8 +590,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](../components/chat-composer.md) · Element it renders | 148.2 KB | – |
-| [ai-answer](../components/ai-answer.md) · Element it renders | 63.1 KB | – |
+| [chat-composer](../components/chat-composer.md) · Element it renders | 148.1 KB | – |
+| [ai-answer](../components/ai-answer.md) · Element it renders | 63.0 KB | – |
 | [message-actions](../components/message-actions.md) · Element it renders | 56.5 KB | – |
 | [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
 | [chat-history](../components/chat-history.md) · Element it renders | 45.1 KB | – |
@@ -606,8 +607,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **705.3 KB** | **168.2 KB** |
-| With Lit – the first component on a page | 724.0 KB | 174.4 KB |
+| **Added to a page that already has Lit** | **705.5 KB** | **168.2 KB** |
+| With Lit – the first component on a page | 724.2 KB | 174.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -615,9 +616,9 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 46 ms | default properties; includes adding its CSS to the document |
+| First render | **3.9 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | re-render with the same data |
+| First on the page | 32 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

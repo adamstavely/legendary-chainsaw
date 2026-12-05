@@ -39,6 +39,10 @@ export class ParallelAttempts {
   @Input() set look(v: TcParallelAttempts["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcParallelAttempts["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The attempt in use changed; detail `{ picked, attempt, auto }`. Cancelable when picked by hand (`auto: false`): preventDefault() keeps the current pick (controlled use). `auto: true` reports the best one taken on its own once all are through.
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 AI edits to prose shown inline – struck and added words you accept or reject one by one, with keys, a popover and undo
 
 - **Element:** `<tc-inline-diff>`
-- **Size:** 12.8 KB gzip · 51.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 51.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -462,22 +462,23 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 44.5 KB | 10.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 43.8 KB | 10.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **51.3 KB** | **12.8 KB** |
-| With Lit – the first component on a page | 70.8 KB | 19.1 KB |
+| **Added to a page that already has Lit** | **51.6 KB** | **13.0 KB** |
+| With Lit – the first component on a page | 71.4 KB | 19.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,9 +486,9 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| First render | **1.1 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

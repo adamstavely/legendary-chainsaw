@@ -5,6 +5,7 @@ import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-agent-steering> – the Lit port of src/components/agent-steering.tsx: steer an agent while it works, without
@@ -58,7 +59,6 @@ const clock = (time: number) => {
 };
 const seconds = (time: number) => `${(Math.max(0, time) / 1000).toFixed(1)}s`;
 const isMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent);
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const EASE = "cubic-bezier(0.32, 0.72, 0.24, 1)";
 const runLabel = (status: SteerRunStatus, runTime: number) => (status === "done" ? `Done in ${clock(runTime)}` : status === "paused" ? "Paused" : `Running · ${clock(runTime)}`);
 let uidSeq = 0;

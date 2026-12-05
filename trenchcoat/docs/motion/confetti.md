@@ -9,7 +9,7 @@
 A celebration for a finished milestone – paper that bursts out of what it wraps or rains from the top of the viewport, flutters and falls in the theme's chart colours on one canvas that's gone when it settles, with words for screen readers and a brief tint instead under reduced motion
 
 - **Element:** `<tc-confetti>`
-- **Size:** 6.2 KB gzip · 15.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.3 KB gzip · 16.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -292,23 +292,24 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 8.7 KB | 4.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **15.7 KB** | **6.2 KB** |
-| With Lit – the first component on a page | 35.4 KB | 12.5 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **16.1 KB** | **6.3 KB** |
+| With Lit – the first component on a page | 35.9 KB | 12.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -316,11 +317,11 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of colors replaced |
-| First on the page | 4.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | colors: first render, 1 nodes; update 0.1 ms |
-| 1,000 items | 0.7 ms | colors: first render, 1 nodes; update 0.0 ms |
+| First render | **0.3 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of colors replaced |
+| First on the page | 3.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.3 ms | colors: first render, 1 nodes; update 0.1 ms |
+| 1,000 items | 0.2 ms | colors: first render, 1 nodes; update 0.0 ms |
 
 What it renders doesn't grow with colors (tested to 1,000 items).
 

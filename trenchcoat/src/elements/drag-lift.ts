@@ -1,6 +1,7 @@
 import { nothing } from "lit";
 import { property } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
+import { prefersReducedMotion as reduced } from "./internal/util";
 
 /*
  * <tc-drag-lift> – picks its child up while it's dragged: it lifts, follows the pointer and leaves a gap where it was.
@@ -17,7 +18,6 @@ export type DragLiftMove = { x: number; y: number };
 const START_AFTER = 4;
 const CONTROLS = "a[href], button, input, select, textarea, label, [contenteditable]";
 const FALLBACK_DURATION = 320;
-const reduced = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Lifts its child while it's dragged, following the pointer and leaving a gap.

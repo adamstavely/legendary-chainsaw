@@ -9,7 +9,7 @@
 Any of the library's charts from a JSON spec – checked first, then drawn with the chart the spec names; what's wrong shown instead of a chart; the same specs draw as SVG on a server
 
 - **Element:** `<tc-chart>`
-- **Size:** 145.7 KB gzip · 456.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 145.9 KB gzip · 457.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -292,14 +292,14 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 4.8 KB | 2.4 KB |
-| Lit · the library every element is built on, the parts it uses | 20.0 KB | – |
+| Lit · the library every element is built on, the parts it uses | 20.1 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 19.4 KB | – |
 | `internal/chart/xy` · Shared Trenchcoat code | 18.2 KB | – |
 | `internal/chart/spec` · Shared Trenchcoat code | 16.7 KB | – |
@@ -310,15 +310,15 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | `internal/chart/stats` · Shared Trenchcoat code | 3.5 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 3.3 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/sankey` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/loaders` · Shared Trenchcoat code | 2.3 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/hierarchy` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -375,8 +375,8 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | [line-chart](line-chart.md) · Element it renders | 0.8 KB | – |
 | [pie-chart](pie-chart.md) · Element it renders | 0.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **456.6 KB** | **146.5 KB** |
-| With Lit – the first component on a page | 473.6 KB | 151.6 KB |
+| **Added to a page that already has Lit** | **457.0 KB** | **146.7 KB** |
+| With Lit – the first component on a page | 474.0 KB | 151.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -384,9 +384,9 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | re-render with the same data |
-| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
+| First render | **0.3 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | re-render with the same data |
+| First on the page | 2.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

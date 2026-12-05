@@ -8,6 +8,7 @@ import { cardHead } from "./internal/card-head";
 import { FocusRescueController, ToolbarController } from "./internal/controllers";
 import { diffWords } from "./inline-diff";
 import type { RubricLevel } from "./feedback-rubric";
+import { plural } from "./internal/util";
 
 /*
  * <tc-conversation-annotation> – review a conversation the way an annotator does: select a span inside a message and
@@ -144,7 +145,6 @@ export function prepareAnnotationExport(messages: readonly AnnotationMessage[], 
 }
 
 type Selection = { messageId: string; anchor: number; focus: number };
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const words = (t: string) => [...t.matchAll(/\S+/g)].map((m) => [m.index, m.index + m[0].length] as const);
 const shorten = (t: string, n = 48) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
 

@@ -9,7 +9,7 @@
 A typical day as a strip of blocks by kind of place or activity – Home, Work, Transit – one row per kind of day, with hour ticks, a now marker, a legend and the block under the pointer named in full
 
 - **Element:** `<tc-day-rhythm>`
-- **Size:** 7.6 KB gzip · 22.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class DayRhythmExample {
 | `rows` | – | `RhythmRow[]` | `[]` | The strips, top to bottom |
 | `now` | `now` | `number \| undefined` | `undefined` | A marker at this time, in minutes from midnight; none when unset |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -240,7 +241,7 @@ export class DayRhythmExample {
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-day-rhythm :kinds="…">` | `<tc-day-rhythm [kinds]="…">` | `<tc-day-rhythm {kinds}>` |
 | `rows` | `el.rows = …;` | `<… rows={…} />` | `<tc-day-rhythm :rows="…">` | `<tc-day-rhythm [rows]="…">` | `<tc-day-rhythm {rows}>` |
 
-*Also attributes: `heading`, `description`, `now` – see the API table.*
+*Also attributes: `heading`, `description`, `now`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -344,22 +345,22 @@ readout repeat what the buttons say, so they're hidden from screen readers; the 
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.4 KB | 5.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 15.4 KB | 5.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **22.9 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 42.5 KB | 13.9 KB |
+| **Added to a page that already has Lit** | **23.3 KB** | **7.7 KB** |
+| With Lit – the first component on a page | 43.1 KB | 14.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -367,13 +368,13 @@ readout repeat what the buttons say, so they're hidden from screen readers; the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of kinds replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | kinds: first render, 275 nodes; update 0.6 ms |
-| 1,000 items | 20 ms | kinds: first render, 2,075 nodes; update 5.2 ms |
+| First render | **0.9 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of kinds replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | kinds: first render, 275 nodes; update 0.2 ms |
+| 1,000 items | 9.2 ms | kinds: first render, 2,075 nodes; update 3.3 ms |
 
-1,000 items of kinds: 20 ms, 2,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of kinds: 9.2 ms, 2,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

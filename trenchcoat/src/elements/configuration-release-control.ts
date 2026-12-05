@@ -3,7 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
-import { initials } from "./internal/util";
+import { initials, plural } from "./internal/util";
 
 /*
  * <tc-configuration-release-control> – a configuration version on its way through the environments. The pipeline
@@ -156,7 +156,6 @@ const xIcon = () => lucide(12, svg`<path d="M18 6 6 18"></path><path d="m6 6 12 
 const clockIcon = () => lucide(12, svg`<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>`);
 const chevron = () => lucide(14, svg`<path d="m9 18 6-6-6-6"></path>`);
 const alertIcon = () => lucide(12, svg`<path d="M12 8v4"></path><path d="M12 16h.01"></path>`);
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /**
  * A configuration version moving through environments: the pipeline, what changed, the evaluation evidence, the

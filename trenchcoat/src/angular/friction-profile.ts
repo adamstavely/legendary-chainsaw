@@ -55,6 +55,10 @@ export class FrictionProfile {
   @Input() set look(v: TcFrictionProfile["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcFrictionProfile["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }); cancelable – prevent it to keep `mode` yourself
    * Types $event; the element dispatches the event itself.

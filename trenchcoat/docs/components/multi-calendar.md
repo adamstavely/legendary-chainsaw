@@ -9,7 +9,7 @@
 A calendar of calendars: many people's Google, Outlook, Exchange and iCal calendars in one Day, Week, Month, Agenda or People view, with show/hide per calendar, conflicts across a person's calendars, and create, edit, drag-to-move and delete on writable ones
 
 - **Element:** `<tc-multi-calendar>`
-- **Size:** 27.4 KB gzip · 101.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.5 KB gzip · 102.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -236,6 +236,7 @@ export class MultiCalendarExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The current time, epoch ms – for a fixed clock (tests, screenshots); by default the element keeps its own |
 | `labels` | – | `Partial<MultiCalendarLabels>` | `{}` | Any of the words it shows (see defaultMultiCalendarLabels) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -299,7 +300,7 @@ export class MultiCalendarExample {
 | `workingHours` | `el.workingHours = …;` | `<… workingHours={…} />` | `<tc-multi-calendar :workingHours="…">` | `<tc-multi-calendar [workingHours]="…">` | `<tc-multi-calendar {workingHours}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-multi-calendar :labels="…">` | `<tc-multi-calendar [labels]="…">` | `<tc-multi-calendar {labels}>` |
 
-*Also attributes: `heading`, `description`, `view`, `date`, `group-by`, `time-zone`, `locale`, `week-start` and 3 more – see the API table.*
+*Also attributes: `heading`, `description`, `view`, `date`, `group-by`, `time-zone`, `locale`, `week-start` and 4 more – see the API table.*
 
 ### Events
 
@@ -533,18 +534,18 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 82.5 KB | 20.9 KB |
+| **This component alone** | 82.5 KB | 21.0 KB |
 | Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/calendar-layout` · Shared Trenchcoat code | 2.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -552,8 +553,8 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **101.9 KB** | **27.4 KB** |
-| With Lit – the first component on a page | 123.7 KB | 34.4 KB |
+| **Added to a page that already has Lit** | **102.2 KB** | **27.6 KB** |
+| With Lit – the first component on a page | 124.0 KB | 34.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -561,13 +562,13 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **9.0 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
-| Typical update | **1.5 ms** | one item of events replaced |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | events: first render, 2,008 nodes; update 2.0 ms |
-| 1,000 items | 82 ms | events: first render, 9,208 nodes; update 8.6 ms |
+| First render | **8.6 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
+| Typical update | **1.8 ms** | one item of events replaced |
+| First on the page | 35 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | events: first render, 2,008 nodes; update 2.0 ms |
+| 1,000 items | 96 ms | events: first render, 9,208 nodes; update 9.9 ms |
 
-1,000 items of events: 82 ms. It renders every item, so a first render passes 50 ms (a long task) at about 610 items – page or filter longer lists.
+1,000 items of events: 96 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -63,6 +63,10 @@ export class McpConnectionManager {
   @Input() set look(v: TcMcpConnectionManager["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcMcpConnectionManager["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A server was added or removed, or a form reset put the list back ({ value, change }: McpValueChange); cancelable – prevent it to control `value`
    * Types $event; the element dispatches the event itself.

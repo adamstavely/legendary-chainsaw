@@ -5,6 +5,7 @@
 ## Unreleased – Screens removed; a leaner Agents category; shared internals and a size budget
 
 - **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
+- **`hide-icon` on every component with a header icon.** `hide-icon` (`hideIcon`) turns off the boxed icon in a component's card header – all 331 components that draw one, charts included – and the header closes up around the title. A header picture (an avatar) stays, and an element nested inside keeps its own icon unless it sets `hide-icon` too.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
 
 ### Agents: showcase elements removed
@@ -147,7 +148,7 @@
 
 ### Gallery: components moved out of Agents
 
-Eval Criteria Editor, Review Queue and Failure Clusters move to **AI configuration** beside the other evaluation pieces, and Fallback Chain beside Model Routing. Request Log and Test Run Result move to **Workspace & sessions** beside Network Log and Check Status. Their tags and APIs are unchanged.
+Review Queue and Failure Clusters move to **Evaluation & quality** beside Eval Criteria Editor, and Fallback Chain to **Models & providers** beside Model Routing. Request Log and Test Run Result move to **Workspace & sessions** beside Network Log and Check Status. Their tags and APIs are unchanged.
 
 ## 0.37.1 – Lanes, routing, critical paths and more; settings controls enabled again
 

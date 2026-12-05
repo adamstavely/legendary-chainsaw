@@ -2,6 +2,7 @@ import { html, nothing, svg, type ReactiveController, type ReactiveControllerHos
 import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import type { ApprovalArgSchema, ApprovalArgs, ApprovalArgsSchema, ApprovalConsequences, ApprovalDiff, ApprovalDiffLine, ApprovalEvidence, ApprovalScope } from "../approval-card";
+import { decisionKey } from "./decision-bar";
 import { safeUrl } from "./safe-url";
 
 /*
@@ -408,17 +409,7 @@ export function renderNote(o: { id: string; label: string; text: string; busy: b
       .value=${live(o.text)}
       ?disabled=${o.busy}
       @input=${(e: Event) => o.input((e.target as HTMLTextAreaElement).value)}
-      @keydown=${(e: KeyboardEvent) => {
-        if (e.isComposing) return;
-        if (e.key === "Escape") {
-          e.preventDefault();
-          o.cancel();
-        } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-          // Sends the note – not the card's ⌘↵ Approve
-          e.preventDefault();
-          o.send();
-        }
-      }}
+      @keydown=${(e: KeyboardEvent) => decisionKey(e, { confirm: o.send, cancel: o.cancel }) /* ⌘↵ sends the note, not the card's Approve */}
     ></textarea>
     <div class="ui-ap__note-actions">
       <button type="button" class="ui-ap__btn ui-ap__btn--ghost ui-ap__note-cancel" @click=${o.cancel}>${o.cancelLabel}</button>

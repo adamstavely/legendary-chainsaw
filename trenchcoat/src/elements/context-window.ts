@@ -8,6 +8,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
 import { arrowIcon, chevronIcon, closeIcon, compactIcon, chevronCss, compactionCss, compactionLine, compactionWords, doneIcon, plain, tokens } from "./internal/context-window-kit";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-context-window> – the Lit port of src/components/context-window.tsx: what fills an AI model's context right now,
@@ -77,7 +78,6 @@ const PALETTE = [
   "var(--tc-context-window-series-5)",
   "var(--tc-context-window-series-6)",
 ];
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
 
 type Part = Omit<ContextPart, "items" | "tokens" | "color"> & { items: ContextItem[] | undefined; raw: number; tokens: number; color: string };

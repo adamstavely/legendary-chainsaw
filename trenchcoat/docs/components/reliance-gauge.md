@@ -9,7 +9,7 @@
 Whether trust in the AI matches how it performs – a reliance index with its trend, signals against review thresholds, and overtrust and undertrust caught
 
 - **Element:** `<tc-reliance-gauge>`
-- **Size:** 13.9 KB gzip · 53.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.1 KB gzip · 54.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -238,6 +238,7 @@ export class RelianceGaugeExample {
 | `agentsLabel` | `agents-label` | `string` | `"Agents by rating"` | The ranking's caption |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -283,7 +284,7 @@ export class RelianceGaugeExample {
 | `calibrationLabels` | `el.calibrationLabels = …;` | `<… calibrationLabels={…} />` | `<tc-reliance-gauge :calibrationLabels="…">` | `<tc-reliance-gauge [calibrationLabels]="…">` | `<tc-reliance-gauge {calibrationLabels}>` |
 | `agents` | `el.agents = …;` | `<… agents={…} />` | `<tc-reliance-gauge :agents="…">` | `<tc-reliance-gauge [agents]="…">` | `<tc-reliance-gauge {agents}>` |
 
-*Also attributes: `heading`, `scope`, `index`, `reliance`, `accuracy`, `calibrated-at`, `drift-at`, `spot-check-at` and 11 more – see the API table.*
+*Also attributes: `heading`, `scope`, `index`, `reliance`, `accuracy`, `calibrated-at`, `drift-at`, `spot-check-at` and 12 more – see the API table.*
 
 ### Events
 
@@ -502,22 +503,22 @@ rating (“Clause summariser 412 answers, rated 0.91”).
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 45.4 KB | 11.4 KB |
+| **This component alone** | 45.4 KB | 11.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **53.6 KB** | **13.9 KB** |
-| With Lit – the first component on a page | 76.3 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **54.0 KB** | **14.1 KB** |
+| With Lit – the first component on a page | 76.6 KB | 21.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -525,13 +526,13 @@ rating (“Clause summariser 412 answers, rated 0.91”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.7 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of domains replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | domains: first render, 1,241 nodes; update 1.2 ms |
-| 1,000 items | 49 ms | domains: first render, 11,141 nodes; update 6.4 ms |
+| First render | **1.7 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of domains replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.1 ms | domains: first render, 1,241 nodes; update 0.5 ms |
+| 1,000 items | 38 ms | domains: first render, 11,141 nodes; update 3.8 ms |
 
-1,000 items of domains: 49 ms, 11,141 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of domains: 38 ms, 11,141 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

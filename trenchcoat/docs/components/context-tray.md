@@ -9,7 +9,7 @@
 What the model can see, as chips – files, @-mentions and sources, each with its token weight; pin or remove them and watch the total against the window
 
 - **Element:** `<tc-context-tray>`
-- **Size:** 11.2 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,6 +177,7 @@ export class ContextTrayExample {
 | `emptyText` | `empty-text` | `string` | `"Nothing in context yet – type @ to add files, people or sources"` | What the tray says with no items |
 | `used` | – | `` | – | Tokens in the window: the reserved part plus every item |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class ContextTrayExample {
 | --- | --- | --- | --- | --- | --- |
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-context-tray :items="…">` | `<tc-context-tray [items]="…">` | `<tc-context-tray {items}>` |
 
-*Also attributes: `heading`, `limit`, `reserved`, `warn-at`, `undo-timeout`, `empty-text` – see the API table.*
+*Also attributes: `heading`, `limit`, `reserved`, `warn-at`, `undo-timeout`, `empty-text`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -430,7 +431,7 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -438,15 +439,15 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 | --- | --- | --- |
 | **This component alone** | 27.7 KB | 8.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.1 KB** | **11.2 KB** |
-| With Lit – the first component on a page | 59.8 KB | 18.7 KB |
+| **Added to a page that already has Lit** | **37.4 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 60.0 KB | 18.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -454,13 +455,13 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of items replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 22 ms | items: first render, 1,423 nodes; update 2.5 ms |
-| 1,000 items | 97 ms | items: first render, 14,023 nodes; update 12 ms |
+| First render | **1.1 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.9 ms | items: first render, 1,423 nodes; update 1.4 ms |
+| 1,000 items | 78 ms | items: first render, 14,023 nodes; update 13 ms |
 
-1,000 items of items: 97 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of items: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

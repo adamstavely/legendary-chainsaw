@@ -9,7 +9,7 @@
 An original and its edit in one frame with a divider to drag between them – labelled sides, arrow keys on the divider, vertical stacking, and a switch to side by side
 
 - **Element:** `<tc-before-after>`
-- **Size:** 7.6 KB gzip · 22.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,6 +176,7 @@ export class BeforeAfterExample {
 | `mode` | `mode` | `BeforeAfterMode` | `"slider"` | "slider", or "side-by-side" for two columns |
 | `hideMode` | `hide-mode` | `boolean` | `false` | Hides the Side by side switch |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -217,7 +218,7 @@ export class BeforeAfterExample {
 | `beforeImage` | `el.beforeImage = …;` | `<… beforeImage={…} />` | `<tc-before-after :beforeImage="…">` | `<tc-before-after [beforeImage]="…">` | `<tc-before-after {beforeImage}>` |
 | `afterImage` | `el.afterImage = …;` | `<… afterImage={…} />` | `<tc-before-after :afterImage="…">` | `<tc-before-after [afterImage]="…">` | `<tc-before-after {afterImage}>` |
 
-*Also attributes: `heading`, `description`, `position`, `orientation`, `mode`, `hide-mode` – see the API table.*
+*Also attributes: `heading`, `description`, `position`, `orientation`, `mode`, `hide-mode`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -431,7 +432,7 @@ its label as the caption.
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -439,16 +440,17 @@ its label as the caption.
 | --- | --- | --- |
 | **This component alone** | 15.1 KB | 5.3 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **22.9 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 43.6 KB | 14.4 KB |
+| `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
+| **Added to a page that already has Lit** | **23.3 KB** | **7.8 KB** |
+| With Lit – the first component on a page | 43.9 KB | 14.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -456,9 +458,9 @@ its label as the caption.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 29 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First render | **0.8 ms** | the gallery demo's data, 29 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -23,6 +23,10 @@
     "picked": {
       "type": "string",
       "description": "The id of the attempt in use; null or an unknown id falls back to the best finished attempt once all are through"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

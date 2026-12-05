@@ -9,7 +9,7 @@
 A test run that shows only what failed – counts in words over a bar, each failure opening to its message, expected against received, the stack trimmed to the project's own frames and a link to the file and line, passed tests folded into one line, and Re-run failed
 
 - **Element:** `<tc-test-run-result>`
-- **Size:** 9.2 KB gzip · 28.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class TestRunResultExample {
 | `open` | – | `string[] \| undefined` | `undefined` | The failures that are open, by id. Unset: the first failure |
 | `noRerun` | `no-rerun` | `boolean` | `false` | Hides Re-run failed |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class TestRunResultExample {
 | `counts` | `el.counts = …;` | `<… counts={…} />` | `<tc-test-run-result :counts="…">` | `<tc-test-run-result [counts]="…">` | `<tc-test-run-result {counts}>` |
 | `open` | `el.open = …;` | `<… open={…} />` | `<tc-test-run-result :open="…">` | `<tc-test-run-result [open]="…">` | `<tc-test-run-result {open}>` |
 
-*Also attributes: `heading`, `command`, `total`, `duration`, `running`, `no-rerun` – see the API table.*
+*Also attributes: `heading`, `command`, `total`, `duration`, `running`, `no-rerun`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -442,7 +443,7 @@ through `role="status"`. While running, Re-run failed is `aria-disabled`.
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -450,14 +451,14 @@ through `role="status"`. While running, Re-run failed is `aria-disabled`.
 | --- | --- | --- |
 | **This component alone** | 20.5 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **28.9 KB** | **9.2 KB** |
-| With Lit – the first component on a page | 51.5 KB | 16.6 KB |
+| **Added to a page that already has Lit** | **29.3 KB** | **9.4 KB** |
+| With Lit – the first component on a page | 51.8 KB | 16.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -465,13 +466,13 @@ through `role="status"`. While running, Re-run failed is `aria-disabled`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 133 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of tests replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.4 ms | tests: first render, 1,599 nodes; update 1.7 ms |
-| 1,000 items | 46 ms | tests: first render, 15,399 nodes; update 8.7 ms |
+| First render | **1.1 ms** | the gallery demo's data, 133 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of tests replaced |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.8 ms | tests: first render, 1,599 nodes; update 0.7 ms |
+| 1,000 items | 29 ms | tests: first render, 15,399 nodes; update 7.8 ms |
 
-1,000 items of tests: 46 ms, 15,399 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tests: 29 ms, 15,399 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

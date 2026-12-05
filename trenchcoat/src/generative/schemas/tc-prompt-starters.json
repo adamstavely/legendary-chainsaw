@@ -58,6 +58,10 @@
     "emptyText": {
       "type": "string",
       "description": "Text when there are no suggestions (and not loading); empty hides the element's list entirely"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

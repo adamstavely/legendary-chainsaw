@@ -8,6 +8,7 @@ import { safeUrl } from "./internal/safe-url";
 import { formatDate } from "./internal/util";
 import type { CheckCounts } from "./check-status";
 import "./switch";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-pull-request> – one pull request at a glance, for a session's side panel: its title and number, which branch goes
@@ -142,8 +143,6 @@ export const defaultPullRequestLabels: PullRequestLabels = {
 const fill = (label: string, values: Record<string, string>) => label.replace(/\{(\w+)\}/g, (m, k: string) => (Object.hasOwn(values, k) ? values[k] : m));
 
 /* Marks and the header's icon: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const MARK: Record<PullRequestState, ReturnType<typeof svg>> = {
   open: svg`<circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><path d="M6 9v12"></path>`,
   draft: svg`<circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M18 6V5"></path><path d="M18 11v-1"></path><path d="M6 9v12"></path>`,

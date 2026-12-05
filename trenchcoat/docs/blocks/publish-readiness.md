@@ -9,7 +9,7 @@
 What must pass before something is released – a summary card that opens a dialog with the checks as a progress tracker, sign-offs to give, and each blocker linked (uses `@adamstavely/trenchcoat/react`: `dialog`, `progress-tracker`, `button`)
 
 - **Element:** `<tc-publish-readiness>`
-- **Size:** 21.2 KB gzip · 81.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.3 KB gzip · 82.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class PublishReadinessExample {
 | `publishDisabled` | `publish-disabled` | `boolean` | `false` | Keep the publish action off even when ready – nothing to publish to yet |
 | `plainBlockers` | `plain-blockers` | `boolean` | `false` | Show blockers as plain text instead of links (nothing opens them) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class PublishReadinessExample {
 | `checks` | `el.checks = …;` | `<… checks={…} />` | `<tc-publish-readiness :checks="…">` | `<tc-publish-readiness [checks]="…">` | `<tc-publish-readiness {checks}>` |
 | `confirmed` | `el.confirmed = …;` | `<… confirmed={…} />` | `<tc-publish-readiness :confirmed="…">` | `<tc-publish-readiness [confirmed]="…">` | `<tc-publish-readiness {confirmed}>` |
 
-*Also attributes: `subject`, `version`, `open`, `heading`, `description`, `note`, `publish-label`, `publish-disabled` and 1 more – see the API table.*
+*Also attributes: `subject`, `version`, `open`, `heading`, `description`, `note`, `publish-label`, `publish-disabled` and 2 more – see the API table.*
 
 ### Events
 
@@ -455,7 +456,7 @@ off”). Blocker links read the blocker and where it is.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -464,19 +465,20 @@ off”). Blocker links read the blocker and where it is.
 | **This piece alone** | 17.5 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [progress-tracker](../components/progress-tracker.md) · Element it renders | 20.9 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| [progress-tracker](../components/progress-tracker.md) · Element it renders | 20.8 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | [dialog](../components/dialog.md) · Element it renders | 5.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **81.9 KB** | **21.2 KB** |
-| With Lit – the first component on a page | 104.1 KB | 28.7 KB |
+| **Added to a page that already has Lit** | **82.3 KB** | **21.3 KB** |
+| With Lit – the first component on a page | 104.4 KB | 28.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -484,9 +486,9 @@ off”). Blocker links read the blocker and where it is.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
+| First render | **1.1 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

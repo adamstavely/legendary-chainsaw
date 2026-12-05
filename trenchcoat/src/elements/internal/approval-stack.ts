@@ -200,6 +200,7 @@ export class ApprovalStack implements ReactiveController {
         tabindex="-1"
         ?data-rise=${this.rising === r.id}
         .look=${host.look}
+        .hideIcon=${host.hideIcon}
         .heading=${r.heading}
         .description=${r.description}
         .risk=${r.risk}

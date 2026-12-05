@@ -79,6 +79,10 @@ export class ApiKeys {
   @Input() set look(v: TcApiKeys["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcApiKeys["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Create key was submitted ({ name, scopes, expiresIn }: ApiKeyCreate); cancelable – prevented, the form stays open. The page makes the key and sets `revealed`
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 A reading's open, high, low and close per period as candles – hollow when it rose, solid when it fell – with moving averages, a volume strip, the latest close tagged, a range to pick or zoom into, and a table view
 
 - **Element:** `<tc-candlestick-chart>`
-- **Size:** 22.1 KB gzip · 63.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.3 KB gzip · 64.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,6 +212,7 @@ export class CandlestickChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -278,7 +279,7 @@ export class CandlestickChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-candlestick-chart :format="…">` | `<tc-candlestick-chart [format]="…">` | `<tc-candlestick-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-candlestick-chart :labels="…">` | `<tc-candlestick-chart [labels]="…">` | `<tc-candlestick-chart {labels}>` |
 
-*Also attributes: `max-candles`, `brush`, `heading`, `description`, `unit`, `locale`, `height`, `still` and 7 more – see the API table.*
+*Also attributes: `max-candles`, `brush`, `heading`, `description`, `unit`, `locale`, `height`, `still` and 8 more – see the API table.*
 
 ### Events
 
@@ -486,22 +487,22 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 18.2 KB | 7.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 19.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 2.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 0.8 KB | – |
@@ -512,8 +513,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **63.8 KB** | **22.3 KB** |
-| With Lit – the first component on a page | 83.2 KB | 28.4 KB |
+| **Added to a page that already has Lit** | **64.1 KB** | **22.4 KB** |
+| With Lit – the first component on a page | 83.7 KB | 28.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -521,13 +522,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 124 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of data replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.8 ms | data: first render, 216 nodes; update 1.3 ms |
-| 1,000 items | 8.9 ms | data: first render, 216 nodes; update 4.0 ms |
+| First render | **1.4 ms** | the gallery demo's data, 124 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of data replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | data: first render, 216 nodes; update 0.5 ms |
+| 1,000 items | 3.9 ms | data: first render, 216 nodes; update 1.9 ms |
 
-1,000 items of data: 8.9 ms, 216 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 3.9 ms, 216 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

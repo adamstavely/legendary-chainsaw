@@ -79,6 +79,10 @@
     "qualityLabel": {
       "type": "string",
       "description": "What a row's meter measures when the row doesn't say"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

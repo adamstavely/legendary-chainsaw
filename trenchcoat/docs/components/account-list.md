@@ -9,7 +9,7 @@
 The financial accounts linked to a person or a company – institution, type, an IBAN-style identifier masked until shown one at a time, a balance or flagged amount and a status each (Monitored, Flagged, Under review, Closed or your own), with your own stats above
 
 - **Element:** `<tc-account-list>`
-- **Size:** 8.4 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,6 +190,7 @@ export class AccountListExample {
 | `currency` | `currency` | `string` | `"EUR"` | The currency for amounts that don't name their own, e.g. "EUR" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for amounts, e.g. "fr-FR"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class AccountListExample {
 | `statuses` | `el.statuses = …;` | `<… statuses={…} />` | `<tc-account-list :statuses="…">` | `<tc-account-list [statuses]="…">` | `<tc-account-list {statuses}>` |
 | `revealed` | `el.revealed = …;` | `<… revealed={…} />` | `<tc-account-list :revealed="…">` | `<tc-account-list [revealed]="…">` | `<tc-account-list {revealed}>` |
 
-*Also attributes: `heading`, `description`, `masked`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `masked`, `currency`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -436,7 +437,7 @@ The stats are a description list: each value with its label.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -444,16 +445,16 @@ The stats are a description list: each value with its label.
 | --- | --- | --- |
 | **This component alone** | 17.4 KB | 5.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/masked-rows` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.6 KB** | **8.5 KB** |
-| With Lit – the first component on a page | 48.4 KB | 15.7 KB |
+| **Added to a page that already has Lit** | **27.0 KB** | **8.6 KB** |
+| With Lit – the first component on a page | 48.7 KB | 15.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -461,13 +462,13 @@ The stats are a description list: each value with its label.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of accounts replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 24 ms | accounts: first render, 3,233 nodes; update 3.5 ms |
-| 1,000 items | 139 ms | accounts: first render, 32,033 nodes; update 16 ms |
+| First render | **1.4 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of accounts replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | accounts: first render, 3,233 nodes; update 2.4 ms |
+| 1,000 items | 122 ms | accounts: first render, 32,033 nodes; update 22 ms |
 
-1,000 items of accounts: 139 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
+1,000 items of accounts: 122 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

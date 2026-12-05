@@ -9,7 +9,7 @@
 Suggestion card with a confidence signal, alternatives to switch to and accept with undo
 
 - **Element:** `<tc-smart-recommendation>`
-- **Size:** 10.0 KB gzip · 40.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 40.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,6 +176,7 @@ export class SmartRecommendationExample {
 | `acceptOption` | – | `RecommendationAction \| undefined` | `undefined` | Called to accept an option; a returned promise keeps the button pending, a rejection says so |
 | `undoOption` | – | `RecommendationAction \| undefined` | `undefined` | Called to take an acceptance back, like acceptOption |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -212,7 +213,7 @@ export class SmartRecommendationExample {
 | `acceptOption` | `el.acceptOption = …;` | `<… acceptOption={…} />` | `<tc-smart-recommendation :acceptOption="…">` | `<tc-smart-recommendation [acceptOption]="…">` | `<tc-smart-recommendation {acceptOption}>` |
 | `undoOption` | `el.undoOption = …;` | `<… undoOption={…} />` | `<tc-smart-recommendation :undoOption="…">` | `<tc-smart-recommendation [undoOption]="…">` | `<tc-smart-recommendation {undoOption}>` |
 
-*Also attributes: `heading`, `value`, `open` – see the API table.*
+*Also attributes: `heading`, `value`, `open`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -471,22 +472,22 @@ Accept and Undo buttons are `aria-busy` and `aria-disabled` while the app works.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.5 KB | 7.5 KB |
+| **This component alone** | 31.5 KB | 7.6 KB |
 | Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **40.0 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 60.2 KB | 16.5 KB |
+| **Added to a page that already has Lit** | **40.4 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 60.5 KB | 16.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -494,11 +495,11 @@ Accept and Undo buttons are `aria-busy` and `aria-disabled` while the app works.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 28 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of options replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | options: first render, 28 nodes; update 0.5 ms |
-| 1,000 items | 1.8 ms | options: first render, 28 nodes; update 0.5 ms |
+| First render | **0.6 ms** | the gallery demo's data, 28 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of options replaced |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | options: first render, 28 nodes; update 0.1 ms |
+| 1,000 items | 0.6 ms | options: first render, 28 nodes; update 0.1 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 

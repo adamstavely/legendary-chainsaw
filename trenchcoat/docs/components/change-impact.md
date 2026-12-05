@@ -9,7 +9,7 @@
 Did a change make the agent better or worse – before against after per judge criterion as a dumbbell, the difference and a verdict in words (Better, likely · No clear change · Worse, likely) from the counts, cost and latency, sample sizes, a summing-up line and a segment switch
 
 - **Element:** `<tc-change-impact>`
-- **Size:** 8.5 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,6 +190,7 @@ export class ChangeImpactExample {
 | `currency` | `currency` | `string` | `"USD"` | The currency of `cost` |
 | `locale` | `locale` | `string` | `"en-US"` | Formats numbers |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -246,7 +247,7 @@ export class ChangeImpactExample {
 | `segments` | `el.segments = …;` | `<… segments={…} />` | `<tc-change-impact :segments="…">` | `<tc-change-impact [segments]="…">` | `<tc-change-impact {segments}>` |
 | `segment` | `el.segment = …;` | `<… segment={…} />` | `<tc-change-impact :segment="…">` | `<tc-change-impact [segment]="…">` | `<tc-change-impact {segment}>` |
 
-*Also attributes: `heading`, `min`, `max`, `spread`, `z`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `min`, `max`, `spread`, `z`, `currency`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -443,7 +444,7 @@ status region.
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -451,14 +452,14 @@ status region.
 | --- | --- | --- |
 | **This component alone** | 20.3 KB | 6.4 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.7 KB** | **8.5 KB** |
-| With Lit – the first component on a page | 48.4 KB | 15.4 KB |
+| **Added to a page that already has Lit** | **28.1 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 48.7 KB | 15.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,11 +469,11 @@ status region.
 | --- | --- | --- |
 | First render | **1.7 ms** | the gallery demo's data, 142 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of criteria replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | criteria: first render, 2,422 nodes; update 5.5 ms |
-| 1,000 items | 138 ms | criteria: first render, 23,797 nodes; update 40 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | criteria: first render, 2,422 nodes; update 4.7 ms |
+| 1,000 items | 162 ms | criteria: first render, 23,797 nodes; update 42 ms |
 
-1,000 items of criteria: 138 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
+1,000 items of criteria: 162 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

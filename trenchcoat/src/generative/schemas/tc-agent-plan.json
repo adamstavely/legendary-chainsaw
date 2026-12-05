@@ -48,6 +48,10 @@
     "collapsed": {
       "type": "boolean",
       "description": "The compact trail folded to its header. Changed by the user unless tc-collapsed-change is prevented"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

@@ -6,7 +6,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import { isMac, tokenMs } from "./internal/util";
+import { isMac, tokenMs, prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-handoff> – the agent hands the task to a person mid-run, with the context it has, and takes it back when
@@ -52,7 +52,6 @@ const initials = (name: string) =>
     .slice(0, 2)
     .toUpperCase();
 const clone = (node: Element | undefined) => node?.cloneNode(true);
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 let uidCount = 0;
 
 /* Hand, check, circle-check, undo and dot – hand, check, circle-check, undo-2: Lucide (ISC, lucide.dev) */

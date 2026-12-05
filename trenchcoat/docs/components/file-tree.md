@@ -9,7 +9,7 @@
 A project's files – folders that fold, a filter, an icon per kind of file and a Git status, with search inside files left to the page
 
 - **Element:** `<tc-file-tree>`
-- **Size:** 9.4 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,6 +172,7 @@ export class FileTreeExample {
 | `actions` | – | `FileTreeActionItem[]` | `[]` | Buttons in the header |
 | `labels` | – | `Partial<FileTreeLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -220,7 +221,7 @@ export class FileTreeExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-file-tree :actions="…">` | `<tc-file-tree [actions]="…">` | `<tc-file-tree {actions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-file-tree :labels="…">` | `<tc-file-tree [labels]="…">` | `<tc-file-tree {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `query`, `sort`, `hide-filter`, `searchable`, `max-height` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `query`, `sort`, `hide-filter`, `searchable`, `max-height` and 1 more – see the API table.*
 
 ### Events
 
@@ -433,7 +434,7 @@ A Git status is read as a word. `role="status"` says how many files match the fi
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -441,14 +442,14 @@ A Git status is read as a word. `role="status"` says how many files match the fi
 | --- | --- | --- |
 | **This component alone** | 18.1 KB | 6.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **27.2 KB** | **9.4 KB** |
-| With Lit – the first component on a page | 48.7 KB | 16.3 KB |
+| **Added to a page that already has Lit** | **27.6 KB** | **9.6 KB** |
+| With Lit – the first component on a page | 49.0 KB | 16.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -456,12 +457,12 @@ A Git status is read as a word. `role="status"` says how many files match the fi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 123 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of nodes replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 13 ms | nodes: first render, 379 nodes; update 9.6 ms |
+| First render | **1.1 ms** | the gallery demo's data, 123 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of nodes replaced |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 6.3 ms | nodes: first render, 379 nodes; update 4.0 ms |
 
-Windowed: 10,000 items of nodes render 379 nodes in 13 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of nodes render 379 nodes in 6.3 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

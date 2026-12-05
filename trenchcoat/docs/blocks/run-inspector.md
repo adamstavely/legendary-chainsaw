@@ -9,7 +9,7 @@
 One multi-agent run on one screen – its status, duration, cost, tokens, calls and errors on top, who started whom as agent cards with each agent's calls as small bars, and a call opened right under its row with its error first (uses `tool-call-card`)
 
 - **Element:** `<tc-run-inspector>`
-- **Size:** 17.9 KB gzip · 69.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.0 KB gzip · 70.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -221,6 +221,7 @@ export class RunInspectorExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – dollars by default, e.g. "$0.42" |
 | `labels` | – | `Partial<RunInspectorLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -270,7 +271,7 @@ export class RunInspectorExample {
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-run-inspector :formatCost="…">` | `<tc-run-inspector [formatCost]="…">` | `<tc-run-inspector {formatCost}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-run-inspector :labels="…">` | `<tc-run-inspector [labels]="…">` | `<tc-run-inspector {labels}>` |
 
-*Also attributes: `heading`, `elapsed`, `selected`, `call-limit` – see the API table.*
+*Also attributes: `heading`, `elapsed`, `selected`, `call-limit`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -484,7 +485,7 @@ is a word, never only a colour.
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -492,8 +493,8 @@ is a word, never only a colour.
 | --- | --- | --- |
 | **This piece alone** | 17.4 KB | 6.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -501,8 +502,8 @@ is a word, never only a colour.
 | `internal/format` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | [tool-call-card](../components/tool-call-card.md) · Element it renders | 42.9 KB | – |
-| **Added to a page that already has Lit** | **69.8 KB** | **17.9 KB** |
-| With Lit – the first component on a page | 92.2 KB | 25.3 KB |
+| **Added to a page that already has Lit** | **70.1 KB** | **18.1 KB** |
+| With Lit – the first component on a page | 92.5 KB | 25.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -510,9 +511,9 @@ is a word, never only a colour.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | default properties, 45 DOM nodes – to layout, median of 7 |
+| First render | **0.6 ms** | default properties, 45 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

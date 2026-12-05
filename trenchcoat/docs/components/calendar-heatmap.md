@@ -9,7 +9,7 @@
 An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 
 - **Element:** `<tc-calendar-heatmap>`
-- **Size:** 19.5 KB gzip · 56.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.7 KB gzip · 56.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,6 +210,7 @@ export class CalendarHeatmapExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -268,7 +269,7 @@ export class CalendarHeatmapExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-calendar-heatmap :format="…">` | `<tc-calendar-heatmap [format]="…">` | `<tc-calendar-heatmap {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-calendar-heatmap :labels="…">` | `<tc-calendar-heatmap [labels]="…">` | `<tc-calendar-heatmap {labels}>` |
 
-*Also attributes: `week-start`, `gap`, `canvas-threshold`, `color-by`, `heading`, `description`, `unit`, `locale` and 9 more – see the API table.*
+*Also attributes: `week-start`, `gap`, `canvas-threshold`, `color-by`, `heading`, `description`, `unit`, `locale` and 10 more – see the API table.*
 
 ### Events
 
@@ -480,7 +481,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -490,10 +491,10 @@ No slots: everything it shows comes from its properties.
 | Lit · the library every element is built on, the parts it uses | 19.1 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 19.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.3 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 0.8 KB | – |
@@ -508,8 +509,8 @@ No slots: everything it shows comes from its properties.
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **56.0 KB** | **19.6 KB** |
-| With Lit – the first component on a page | 76.0 KB | 26.0 KB |
+| **Added to a page that already has Lit** | **56.3 KB** | **19.8 KB** |
+| With Lit – the first component on a page | 76.3 KB | 26.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -517,11 +518,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 221 DOM nodes – to layout, median of 7 |
+| First render | **2.3 ms** | the gallery demo's data, 221 DOM nodes – to layout, median of 7 |
 | Typical update | **2.0 ms** | one item of data replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | data: first render, 221 nodes; update 0.6 ms |
-| 1,000 items | 3.1 ms | data: first render, 221 nodes; update 1.3 ms |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | data: first render, 221 nodes; update 0.6 ms |
+| 1,000 items | 2.9 ms | data: first render, 221 nodes; update 1.4 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

@@ -26,7 +26,7 @@ export const translateOf = (el: HTMLElement) => {
     return 0;
   }
 };
-export const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+export { prefersReducedMotion as reducedMotion } from "./util";
 
 /** 0.8s, 12s, 1m 05s */
 export const fmt = (ms: number) => {

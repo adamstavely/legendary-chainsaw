@@ -9,7 +9,7 @@
 One spend spike and what caused it – how far over expected and when, daily spend with the normal range as a band and the spike marked (or as a table), what drove the extra cost with each one's share, the costliest runs as evidence, and Set a limit, Investigate and Mark as expected with Undo
 
 - **Element:** `<tc-cost-anomaly>`
-- **Size:** 8.4 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class CostAnomalyExample {
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone the days are counted in |
 | `causeLabels` | – | `Partial<Record<AnomalyCauseKind, string>>` | `{}` | The words for each kind of cause, merged over defaultAnomalyCauseLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -231,7 +232,7 @@ export class CostAnomalyExample {
 | `evidence` | `el.evidence = …;` | `<… evidence={…} />` | `<tc-cost-anomaly :evidence="…">` | `<tc-cost-anomaly [evidence]="…">` | `<tc-cost-anomaly {evidence}>` |
 | `causeLabels` | `el.causeLabels = …;` | `<… causeLabels={…} />` | `<tc-cost-anomaly :causeLabels="…">` | `<tc-cost-anomaly [causeLabels]="…">` | `<tc-cost-anomaly {causeLabels}>` |
 
-*Also attributes: `heading`, `description`, `spike`, `status`, `currency`, `locale`, `time-zone` – see the API table.*
+*Also attributes: `heading`, `description`, `spike`, `status`, `currency`, `locale`, `time-zone`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -432,23 +433,23 @@ readers – “Set a limit on Invoice matcher”. A status change is confirmed p
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 20.2 KB | 6.2 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.9 KB** | **8.4 KB** |
-| With Lit – the first component on a page | 47.5 KB | 14.7 KB |
+| **Added to a page that already has Lit** | **28.2 KB** | **8.6 KB** |
+| With Lit – the first component on a page | 48.0 KB | 15.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -456,13 +457,13 @@ readers – “Set a limit on Invoice matcher”. A status change is confirmed p
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 97 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of days replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.0 ms | days: first render, 183 nodes; update 1.0 ms |
-| 1,000 items | 11 ms | days: first render, 1,083 nodes; update 2.3 ms |
+| First render | **1.5 ms** | the gallery demo's data, 97 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of days replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | days: first render, 183 nodes; update 0.7 ms |
+| 1,000 items | 6.5 ms | days: first render, 1,083 nodes; update 1.5 ms |
 
-1,000 items of days: 11 ms, 1,083 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of days: 6.5 ms, 1,083 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

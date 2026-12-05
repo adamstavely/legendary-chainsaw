@@ -9,7 +9,7 @@
 A few measures on axes round a centre, joined into a shape – one series with its value on each axis, or up to three compared – as a cross of axes or a web of rings, with a table view
 
 - **Element:** `<tc-radar-chart>`
-- **Size:** 10.6 KB gzip · 30.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 31.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class RadarChartExample {
 | `view` | `view` | `RadarView` | `"chart"` | The chart or the same numbers as a table. Changed by the Table button unless a tc-view-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class RadarChartExample {
 | `series` | `el.series = …;` | `<… series={…} />` | `<tc-radar-chart :series="…">` | `<tc-radar-chart [series]="…">` | `<tc-radar-chart {series}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-radar-chart :format="…">` | `<tc-radar-chart [format]="…">` | `<tc-radar-chart {format}>` |
 
-*Also attributes: `heading`, `description`, `max`, `grid`, `levels`, `still`, `unit`, `hide-values` and 3 more – see the API table.*
+*Also attributes: `heading`, `description`, `max`, `grid`, `levels`, `still`, `unit`, `hide-values` and 4 more – see the API table.*
 
 ### Events
 
@@ -447,25 +448,25 @@ caption, the axes as row headers and the series as column headers.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 16.5 KB | 5.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.8 KB** | **10.6 KB** |
-| With Lit – the first component on a page | 50.5 KB | 16.8 KB |
+| **Added to a page that already has Lit** | **31.2 KB** | **10.8 KB** |
+| With Lit – the first component on a page | 51.0 KB | 17.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -473,13 +474,13 @@ caption, the axes as row headers and the series as column headers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 41 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of axes replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.4 ms | axes: first render, 329 nodes; update 1.0 ms |
-| 1,000 items | 29 ms | axes: first render, 3,029 nodes; update 3.9 ms |
+| First render | **0.8 ms** | the gallery demo's data, 41 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of axes replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | axes: first render, 329 nodes; update 0.5 ms |
+| 1,000 items | 18 ms | axes: first render, 3,029 nodes; update 3.3 ms |
 
-1,000 items of axes: 29 ms, 3,029 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of axes: 18 ms, 3,029 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

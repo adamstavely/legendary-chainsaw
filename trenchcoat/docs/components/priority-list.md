@@ -9,7 +9,7 @@
 A portfolio's topics or projects by priority – a tier badge, owner and team, health in words, momentum as a line with its change, coverage as a bar, what's open and the work in flight, with health filters and groups per priority
 
 - **Element:** `<tc-priority-list>`
-- **Size:** 11.6 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 39.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -221,6 +221,7 @@ export class PriorityListExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `empty` | `empty` | `string` | `"Nothing to show."` | Shown when nothing matches |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -277,7 +278,7 @@ export class PriorityListExample {
 | `tiers` | `el.tiers = …;` | `<… tiers={…} />` | `<tc-priority-list :tiers="…">` | `<tc-priority-list [tiers]="…">` | `<tc-priority-list {tiers}>` |
 | `healthLabels` | `el.healthLabels = …;` | `<… healthLabels={…} />` | `<tc-priority-list :healthLabels="…">` | `<tc-priority-list [healthLabels]="…">` | `<tc-priority-list {healthLabels}>` |
 
-*Also attributes: `heading`, `description`, `hide`, `grouped`, `filter`, `no-filters`, `keep-trend-line`, `name-label` and 9 more – see the API table.*
+*Also attributes: `heading`, `description`, `hide`, `grouped`, `filter`, `no-filters`, `keep-trend-line`, `name-label` and 10 more – see the API table.*
 
 ### Events
 
@@ -477,7 +478,7 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -485,16 +486,16 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 | --- | --- | --- |
 | **This component alone** | 31.5 KB | 9.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.3 KB** | **11.6 KB** |
-| With Lit – the first component on a page | 61.1 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **39.7 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 61.4 KB | 19.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,13 +503,13 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.4 ms** | the gallery demo's data, 363 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of items replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 31 ms | items: first render, 3,730 nodes; update 7.7 ms |
-| 1,000 items | 183 ms | items: first render, 37,030 nodes; update 46 ms |
+| First render | **2.6 ms** | the gallery demo's data, 363 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of items replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 19 ms | items: first render, 3,730 nodes; update 5.9 ms |
+| 1,000 items | 193 ms | items: first render, 37,030 nodes; update 50 ms |
 
-1,000 items of items: 183 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
+1,000 items of items: 193 ms. It renders every item, so a first render passes 50 ms (a long task) at about 260 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

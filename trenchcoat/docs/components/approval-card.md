@@ -9,7 +9,7 @@
 An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 
 - **Element:** `<tc-approval-card>`
-- **Size:** 26.4 KB gzip · 96.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.7 KB gzip · 96.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -366,6 +366,7 @@ export class ApprovalCardExample {
 | `editedArgs` | – | `ApprovalArgs \| undefined` | – | The arguments as they'd be approved now: `args` with the person's changes |
 | `argsEdited` | – | `` | – | Some argument differs from `args` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -430,7 +431,7 @@ export class ApprovalCardExample {
 | `requests` | `el.requests = …;` | `<… requests={…} />` | `<tc-approval-card :requests="…">` | `<tc-approval-card [requests]="…">` | `<tc-approval-card {requests}>` |
 | `stackLabels` | `el.stackLabels = …;` | `<… stackLabels={…} />` | `<tc-approval-card :stackLabels="…">` | `<tc-approval-card [stackLabels]="…">` | `<tc-approval-card {stackLabels}>` |
 
-*Also attributes: `heading`, `risk`, `status`, `error-label`, `editable`, `expires-in`, `allow-stop-timer`, `stop-timer-label` and 34 more – see the API table.*
+*Also attributes: `heading`, `risk`, `status`, `error-label`, `editable`, `expires-in`, `allow-stop-timer`, `stop-timer-label` and 35 more – see the API table.*
 
 ### Events
 
@@ -713,19 +714,21 @@ embargo forward a week. Next: Run the station ID migration.”
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 46.5 KB | 13.6 KB |
-| Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/approval-parts` · Shared Trenchcoat code | 24.7 KB | – |
-| `internal/approval-stack` · Shared Trenchcoat code | 16.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 46.4 KB | 13.5 KB |
+| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
+| `internal/approval-parts` · Shared Trenchcoat code | 24.6 KB | – |
+| `internal/approval-stack` · Shared Trenchcoat code | 16.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/decision-bar` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **96.3 KB** | **26.5 KB** |
-| With Lit – the first component on a page | 118.5 KB | 34.1 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **96.8 KB** | **26.7 KB** |
+| With Lit – the first component on a page | 118.9 KB | 34.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -733,13 +736,13 @@ embargo forward a week. Next: Run the station ID migration.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of details replaced |
-| First on the page | 32 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | details: first render, 350 nodes; update 0.3 ms |
-| 1,000 items | 13 ms | details: first render, 3,050 nodes; update 1.4 ms |
+| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of details replaced |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.4 ms | details: first render, 350 nodes; update 0.5 ms |
+| 1,000 items | 22 ms | details: first render, 3,050 nodes; update 1.8 ms |
 
-1,000 items of details: 13 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of details: 22 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 Open chats as tabs above a thread – status as a mark and a word, unread dots, close, drag or Alt+Shift+arrows to reorder, and a menu of the tabs scrolled out of view
 
 - **Element:** `<tc-session-tabs>`
-- **Size:** 8.7 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -463,22 +463,23 @@ many tabs it holds and opens a `menu`.
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 21.2 KB | 6.9 KB |
+| **This component alone** | 21.1 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.0 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 49.8 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **28.3 KB** | **8.9 KB** |
+| With Lit – the first component on a page | 50.0 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,13 +487,13 @@ many tabs it holds and opens a `menu`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tabs replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | tabs: first render, 1,005 nodes; update 2.4 ms |
-| 1,000 items | 59 ms | tabs: first render, 9,855 nodes; update 9.7 ms |
+| First render | **0.9 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of tabs replaced |
+| First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.1 ms | tabs: first render, 1,005 nodes; update 1.5 ms |
+| 1,000 items | 44 ms | tabs: first render, 9,855 nodes; update 10 ms |
 
-1,000 items of tabs: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 840 items – page or filter longer lists.
+1,000 items of tabs: 44 ms, 9,855 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

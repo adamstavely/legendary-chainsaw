@@ -9,7 +9,7 @@
 What your agents did while you were away, for a home page – a small chart of the period with a bar per 15 or 30 minutes stacked by done, failed and needs you and a marker on each notable event, then Needs you, Failed and Done as columns acted on in place, items gliding out as they're handled, and Clear done
 
 - **Element:** `<tc-agent-recap>`
-- **Size:** 13.0 KB gzip · 40.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 40.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class AgentRecapExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times |
 | `labels` | – | `Partial<AgentRecapLabels>` | `{}` | Words the page can change, merged over defaultAgentRecapLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class AgentRecapExample {
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-agent-recap :items="…">` | `<tc-agent-recap [items]="…">` | `<tc-agent-recap {items}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-recap :labels="…">` | `<tc-agent-recap [labels]="…">` | `<tc-agent-recap {labels}>` |
 
-*Also attributes: `heading`, `since`, `now`, `bin-minutes`, `still`, `locale` – see the API table.*
+*Also attributes: `heading`, `since`, `now`, `bin-minutes`, `still`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -347,7 +348,7 @@ board.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -356,9 +357,9 @@ board.
 | **This component alone** | 24.3 KB | 8.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -366,8 +367,8 @@ board.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **40.0 KB** | **13.0 KB** |
-| With Lit – the first component on a page | 62.6 KB | 20.4 KB |
+| **Added to a page that already has Lit** | **40.4 KB** | **13.2 KB** |
+| With Lit – the first component on a page | 62.9 KB | 20.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -375,13 +376,13 @@ board.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.6 ms** | the gallery demo's data, 233 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of events replaced |
-| First on the page | 40 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | events: first render, 233 nodes; update 0.4 ms |
-| 1,000 items | 4.1 ms | events: first render, 389 nodes; update 0.8 ms |
+| First render | **1.7 ms** | the gallery demo's data, 233 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of events replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | events: first render, 233 nodes; update 0.2 ms |
+| 1,000 items | 2.5 ms | events: first render, 389 nodes; update 0.6 ms |
 
-1,000 items of events: 4.1 ms, 389 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of events: 2.5 ms, 389 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

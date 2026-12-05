@@ -4,6 +4,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-agent-crew> – a lead agent and its sub-agents as one live tree of cards, where every agent stays on screen.
@@ -111,7 +112,6 @@ export const defaultAgentCrewLabels: AgentCrewLabels = {
 };
 
 const walk = (a: CrewAgent): CrewAgent[] => [a, ...(a.children ?? []).flatMap(walk)];
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const initials = (name: string) =>
   name
     .split(/\s+/)

@@ -9,7 +9,7 @@
 The app launcher for a suite header – a grid button that opens your apps as tiles, with pinned and recent apps, search, the current app marked and arrow keys that move in two dimensions
 
 - **Element:** `<tc-app-picker>`
-- **Size:** 16.5 KB gzip · 54.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.6 KB gzip · 54.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,6 +210,7 @@ export class AppPickerExample {
 | `emptyText` | `empty-text` | `string` | `"No apps yet"` | Shown when there are no apps |
 | `labels` | – | `Partial<AppPickerLabels>` | `{}` | Replaces any of the panel's words (Pinned, Recent, Search apps, Edit pins…) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -266,7 +267,7 @@ export class AppPickerExample {
 | `recent` | `el.recent = …;` | `<… recent={…} />` | `<tc-app-picker :recent="…">` | `<tc-app-picker [recent]="…">` | `<tc-app-picker {recent}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-app-picker :labels="…">` | `<tc-app-picker [labels]="…">` | `<tc-app-picker {labels}>` |
 
-*Also attributes: `current`, `pinnable`, `search`, `search-threshold`, `columns`, `layout`, `open`, `label` and 6 more – see the API table.*
+*Also attributes: `current`, `pinnable`, `search`, `search-threshold`, `columns`, `layout`, `open`, `label` and 7 more – see the API table.*
 
 ### Events
 
@@ -493,17 +494,17 @@ A tile is a link named by the app's name, described by its `description`; the cu
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 36.2 KB | 10.8 KB |
+| **This component alone** | 36.2 KB | 10.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -512,8 +513,8 @@ A tile is a link named by the app's name, described by its `description`; the cu
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **54.1 KB** | **16.5 KB** |
-| With Lit – the first component on a page | 76.7 KB | 23.9 KB |
+| **Added to a page that already has Lit** | **54.4 KB** | **16.7 KB** |
+| With Lit – the first component on a page | 76.9 KB | 24.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -521,11 +522,11 @@ A tile is a link named by the app's name, described by its `description`; the cu
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of pinned replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | pinned: first render, 13 nodes; update 0.0 ms |
-| 1,000 items | 0.2 ms | pinned: first render, 13 nodes; update 0.0 ms |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | pinned: first render, 13 nodes; update 0.0 ms |
+| 1,000 items | 0.5 ms | pinned: first render, 13 nodes; update 0.1 ms |
 
 What it renders doesn't grow with pinned (tested to 1,000 items).
 

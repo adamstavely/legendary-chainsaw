@@ -8,7 +8,7 @@ import { cardHead } from "./internal/card-head";
 import { ToolbarController } from "./internal/controllers";
 import { segments, SelectionController, trimRange, type TextSelection } from "./internal/selection";
 import { SelectionToolbarController } from "./internal/selection-toolbar";
-import { copyText, isMac } from "./internal/util";
+import { copyText, isMac, plural } from "./internal/util";
 
 /*
  * <tc-text-annotator> – highlight and comment on a document's text. Select a passage with the pointer, or with the
@@ -71,7 +71,6 @@ const ALL: TextAnnotatorFilter = { colors: [], authors: [], resolved: true };
 /** Below this width the rail moves under the text */
 const NARROW = 600;
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const shorten = (t: string, n = 48) => {
   const s = t.replace(/\s+/g, " ").trim();
   return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s;

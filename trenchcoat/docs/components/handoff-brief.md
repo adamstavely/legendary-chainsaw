@@ -9,7 +9,7 @@
 Work passing from one person to another – summary, open items and commitments, each acknowledged by the receiver, blocked when they lack access
 
 - **Element:** `<tc-handoff-brief>`
-- **Size:** 11.6 KB gzip · 41.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 42.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -236,6 +236,7 @@ export class HandoffBriefExample {
 | `takesOver` | – | `string[]` | `["Its pending approvals", "Its notifications", "Stopping or pausing it"]` | What the receiver takes over with the run, one line each |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the run's start time |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -291,7 +292,7 @@ export class HandoffBriefExample {
 | `people` | `el.people = …;` | `<… people={…} />` | `<tc-handoff-brief :people="…">` | `<tc-handoff-brief [people]="…">` | `<tc-handoff-brief {people}>` |
 | `takesOver` | `el.takesOver = …;` | `<… takesOver={…} />` | `<tc-handoff-brief :takesOver="…">` | `<tc-handoff-brief [takesOver]="…">` | `<tc-handoff-brief {takesOver}>` |
 
-*Also attributes: `heading`, `at`, `summary`, `access-request`, `accepted`, `accept-label`, `handoff-to`, `pause-until-accepted` and 3 more – see the API table.*
+*Also attributes: `heading`, `at`, `summary`, `access-request`, `accepted`, `accept-label`, `handoff-to`, `pause-until-accepted` and 4 more – see the API table.*
 
 ### Events
 
@@ -530,7 +531,7 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -538,14 +539,14 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 | --- | --- | --- |
 | **This component alone** | 32.9 KB | 9.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **41.8 KB** | **11.6 KB** |
-| With Lit – the first component on a page | 64.2 KB | 18.9 KB |
+| **Added to a page that already has Lit** | **42.1 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 64.5 KB | 19.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -553,13 +554,13 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of unresolved replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | unresolved: first render, 501 nodes; update 0.2 ms |
-| 1,000 items | 28 ms | unresolved: first render, 4,401 nodes; update 2.4 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.6 ms | unresolved: first render, 501 nodes; update 0.4 ms |
+| 1,000 items | 39 ms | unresolved: first render, 4,401 nodes; update 1.9 ms |
 
-1,000 items of unresolved: 28 ms, 4,401 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of unresolved: 39 ms, 4,401 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

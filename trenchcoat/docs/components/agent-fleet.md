@@ -9,7 +9,7 @@
 Several top-level agents side by side – each card sums up its sub-agents in words, with status, cost and time, and a click opens its tree beside it while the last one folds back into its card
 
 - **Element:** `<tc-agent-fleet>`
-- **Size:** 20.3 KB gzip · 78.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.5 KB gzip · 79.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,6 +195,7 @@ export class AgentFleetExample {
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Passed to the open tree: called with each answer from its "needs you" or "failed" window; may return a promise |
 | `onAnswer` | – | `((answer: AgentFleetAnswer) => void) \| undefined` | `undefined` | Called when Answer is pressed (as well as tc-answer) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -249,7 +250,7 @@ export class AgentFleetExample {
 | `resolver` | `el.resolver = …;` | `<… resolver={…} />` | `<tc-agent-fleet :resolver="…">` | `<tc-agent-fleet [resolver]="…">` | `<tc-agent-fleet {resolver}>` |
 | `onAnswer` | `el.onAnswer = …;` | `<… onAnswer={…} />` | `<tc-agent-fleet :onAnswer="…">` | `<tc-agent-fleet [onAnswer]="…">` | `<tc-agent-fleet {onAnswer}>` |
 
-*Also attributes: `heading`, `now` – see the API table.*
+*Also attributes: `heading`, `now`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -457,26 +458,26 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.0 KB | 6.8 KB |
+| **This component alone** | 22.0 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| [agent-tree](agent-tree.md) · Element it renders | 47.1 KB | – |
+| [agent-tree](agent-tree.md) · Element it renders | 47.0 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **78.7 KB** | **20.3 KB** |
-| With Lit – the first component on a page | 101.2 KB | 27.8 KB |
+| **Added to a page that already has Lit** | **79.0 KB** | **20.6 KB** |
+| With Lit – the first component on a page | 101.5 KB | 28.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -484,13 +485,13 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.5 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of agents replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | agents: first render, 2,174 nodes; update 1.8 ms |
-| 1,000 items | 162 ms | agents: first render, 20,399 nodes; update 7.9 ms |
+| First render | **2.8 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of agents replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | agents: first render, 2,174 nodes; update 1.1 ms |
+| 1,000 items | 123 ms | agents: first render, 20,399 nodes; update 9.6 ms |
 
-1,000 items of agents: 162 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
+1,000 items of agents: 123 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

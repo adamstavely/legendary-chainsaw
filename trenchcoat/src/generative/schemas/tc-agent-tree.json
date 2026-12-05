@@ -78,6 +78,10 @@
     "selectable": {
       "type": "boolean",
       "description": "The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer)"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

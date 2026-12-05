@@ -6,6 +6,7 @@ import { cardHead } from "./internal/card-head";
 import { compact } from "./internal/format";
 import { pick } from "./internal/util";
 import { meterBar, meterTone } from "./internal/meter";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-rate-limit-status> – how close each model is to its provider's rate limits. One row per provider and model:
@@ -119,8 +120,6 @@ export function rateLimitCountdown(ms: number) {
 
 /* Gauge and the headroom marks: Lucide (ISC, lucide.dev) */
 const gauge = svg`<path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const MARK: Record<RateLimitHeadroom, () => ReturnType<typeof lucide>> = {
   plenty: () => lucide(12, svg`<path d="M20 6 9 17l-5-5"></path>`),
   near: () => lucide(12, svg`<path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>`),

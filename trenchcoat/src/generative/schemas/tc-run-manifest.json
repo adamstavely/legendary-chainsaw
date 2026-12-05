@@ -102,6 +102,10 @@
     "noun": {
       "type": "string",
       "description": "What the verified things are called, plural – \"claims\""
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

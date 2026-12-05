@@ -59,6 +59,10 @@ export class RegionOverlay {
   @Input() set look(v: TcRegionOverlay["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcRegionOverlay["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A region was selected or the selection cleared. Cancelable. Detail: RegionSelectedChange ({ selected, region })
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 
 - **Element:** `<tc-fan-out-grid>`
-- **Size:** 15.9 KB gzip · 54.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.0 KB gzip · 55.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class FanOutGridExample {
 | `findings` | – | `FanoutFinding[]` | `[]` | What the workers found, any order (newest first by `at`) – a feed under the grid, scoped to the kept task |
 | `openFinding` | – | `string \| null` | `null` | The open finding's id (null: none). Changed by the user unless a tc-open-finding-change listener calls preventDefault() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -242,7 +243,7 @@ export class FanOutGridExample {
 | `findings` | `el.findings = …;` | `<… findings={…} />` | `<tc-fan-out-grid :findings="…">` | `<tc-fan-out-grid [findings]="…">` | `<tc-fan-out-grid {findings}>` |
 | `openFinding` | `el.openFinding = …;` | `<… openFinding={…} />` | `<tc-fan-out-grid :openFinding="…">` | `<tc-fan-out-grid [openFinding]="…">` | `<tc-fan-out-grid {openFinding}>` |
 
-*Also attributes: `job`, `workers`, `now`, `started-at`, `elapsed`, `heading` – see the API table.*
+*Also attributes: `job`, `workers`, `now`, `started-at`, `elapsed`, `heading`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -487,16 +488,16 @@ that arrive – one by its title and severity, several as a count – never the 
 | **This component alone** | 31.1 KB | 9.6 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/fan-out-report` · Shared Trenchcoat code | 12.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/list-motion` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **54.7 KB** | **15.9 KB** |
-| With Lit – the first component on a page | 77.2 KB | 23.4 KB |
+| **Added to a page that already has Lit** | **55.0 KB** | **16.0 KB** |
+| With Lit – the first component on a page | 77.5 KB | 23.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -504,13 +505,13 @@ that arrive – one by its title and severity, several as a count – never the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.5 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of tasks replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.9 ms | tasks: first render, 140 nodes; update 0.3 ms |
-| 1,000 items | 35 ms | tasks: first render, 1,040 nodes; update 3.3 ms |
+| First render | **5.0 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of tasks replaced |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | tasks: first render, 140 nodes; update 0.3 ms |
+| 1,000 items | 32 ms | tasks: first render, 1,040 nodes; update 2.3 ms |
 
-1,000 items of tasks: 35 ms, 1,040 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tasks: 32 ms, 1,040 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 36 React commits (clean), 36 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

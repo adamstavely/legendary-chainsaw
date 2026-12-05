@@ -9,7 +9,7 @@
 Build a billing phase – start date, duration, products with repeats and timing, discount, minimum and live totals
 
 - **Element:** `<tc-billing-schedule>`
-- **Size:** 13.8 KB gzip · 57.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 58.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class BillingScheduleExample {
 | `name` | `name` | `string \| undefined` | `undefined` | Form field name: a hidden input carries the schedule as JSON for native form submission |
 | `disabled` | `disabled` | `boolean` | `false` | Disables every field and button |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -222,7 +223,7 @@ export class BillingScheduleExample {
 | `catalog` | `el.catalog = …;` | `<… catalog={…} />` | `<tc-billing-schedule :catalog="…">` | `<tc-billing-schedule [catalog]="…">` | `<tc-billing-schedule {catalog}>` |
 | `lines` | `el.lines = …;` | `<… lines={…} />` | `<tc-billing-schedule :lines="…">` | `<tc-billing-schedule [lines]="…">` | `<tc-billing-schedule {lines}>` |
 
-*Also attributes: `heading`, `phase`, `currency`, `start`, `duration`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `phase`, `currency`, `start`, `duration`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -455,7 +456,7 @@ region, so the first invoice and the phase total are read out after each change.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -463,14 +464,14 @@ region, so the first invoice and the phase total are read out after each change.
 | --- | --- | --- |
 | **This component alone** | 48.9 KB | 11.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **57.8 KB** | **13.8 KB** |
-| With Lit – the first component on a page | 80.3 KB | 21.1 KB |
+| **Added to a page that already has Lit** | **58.2 KB** | **14.0 KB** |
+| With Lit – the first component on a page | 80.6 KB | 21.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -478,11 +479,11 @@ region, so the first invoice and the phase total are read out after each change.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of catalog replaced |
-| First on the page | 33 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | catalog: first render, 143 nodes; update 0.3 ms |
-| 1,000 items | 3.0 ms | catalog: first render, 143 nodes; update 1.3 ms |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | catalog: first render, 143 nodes; update 0.4 ms |
+| 1,000 items | 2.5 ms | catalog: first render, 143 nodes; update 0.7 ms |
 
 What it renders doesn't grow with catalog (tested to 1,000 items).
 

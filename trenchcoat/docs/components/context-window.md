@@ -9,7 +9,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - **Element:** `<tc-context-window>`
-- **Size:** 14.5 KB gzip · 58.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 58.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,6 +205,7 @@ export class ContextWindowExample {
 | `status` | `status` | `string` | `""` | What the agent is doing, a word or two – e.g. "Compacting", "Reading files"; shown in the tray and announced |
 | `compaction` | – | `ContextCompactionSummary \| null \| undefined` | `undefined` | The last compaction, added up under the parts: before → now, and what was kept, summarized and dropped |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -254,7 +255,7 @@ export class ContextWindowExample {
 | `onCompact` | `el.onCompact = …;` | `<… onCompact={…} />` | `<tc-context-window :onCompact="…">` | `<tc-context-window [onCompact]="…">` | `<tc-context-window {onCompact}>` |
 | `compaction` | `el.compaction = …;` | `<… compaction={…} />` | `<tc-context-window :compaction="…">` | `<tc-context-window [compaction]="…">` | `<tc-context-window {compaction}>` |
 
-*Also attributes: `heading`, `limit`, `model`, `action-label`, `warn-at`, `cells`, `columns`, `status` – see the API table.*
+*Also attributes: `heading`, `limit`, `model`, `action-label`, `warn-at`, `cells`, `columns`, `status` and 1 more – see the API table.*
 
 ### Events
 
@@ -381,17 +382,18 @@ set, and a new `compaction` once, in words: “Last compaction: 186K to 54K toke
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 45.7 KB | 11.1 KB |
+| **This component alone** | 45.6 KB | 11.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/context-window-kit` · Shared Trenchcoat code | 3.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **58.1 KB** | **14.6 KB** |
-| With Lit – the first component on a page | 80.7 KB | 22.1 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **58.4 KB** | **14.8 KB** |
+| With Lit – the first component on a page | 81.0 KB | 22.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -399,13 +401,13 @@ set, and a new `compaction` once, in words: “Last compaction: 186K to 54K toke
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of parts replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | parts: first render, 2,468 nodes; update 2.4 ms |
-| 1,000 items | 115 ms | parts: first render, 22,448 nodes; update 11 ms |
+| First render | **2.7 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of parts replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | parts: first render, 2,468 nodes; update 2.3 ms |
+| 1,000 items | 122 ms | parts: first render, 22,448 nodes; update 11 ms |
 
-1,000 items of parts: 115 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
+1,000 items of parts: 122 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

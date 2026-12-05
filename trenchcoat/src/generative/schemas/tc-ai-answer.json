@@ -115,6 +115,10 @@
     "now": {
       "type": "number",
       "description": "The time for the retry countdown, epoch ms – the element keeps its own clock when unset"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

@@ -131,6 +131,9 @@ jobs:
     if: needs.changes.outputs.trenchcoat == 'true'
     name: elements (${{ matrix.browser }}${{ matrix.shard != '1/1' && format(' {0}', matrix.shard) || '' }})
     runs-on: ubuntu-latest
+    # A hung browser fails the job instead of holding the PR for GitHub's 6-hour default; the slowest of these jobs (Firefox) takes
+    # about 13 minutes
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:

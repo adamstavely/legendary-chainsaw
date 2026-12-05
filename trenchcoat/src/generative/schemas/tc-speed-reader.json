@@ -28,6 +28,10 @@
     "position": {
       "type": "number",
       "description": "The first word on screen (0-based). Changed by the element unless a tc-position-change listener calls preventDefault()"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false

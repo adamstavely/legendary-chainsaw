@@ -6,6 +6,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import "./segmented-control";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
+import { clamp } from "./internal/util";
 
 /*
  * <tc-color-picker> – a colour form control. A saturation and brightness square, a hue slider and, with `alpha`, an
@@ -110,7 +111,6 @@ export const defaultColorPickerLabels: ColorPickerLabels = {
 
 /* ---------- Colour maths (sRGB, no library) ---------- */
 
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const hex2 = (n: number) => Math.round(clamp(n, 0, 255)).toString(16).padStart(2, "0");
 
 /** "#3a6df0", "3a6df0", "#36f", "#3a6df080" → rgb with alpha 0–1, or null when it isn't a hex colour */
