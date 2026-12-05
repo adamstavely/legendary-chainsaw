@@ -9,7 +9,7 @@
 What can be done to everything selected – how many, the page's actions, Select all and Clear, a question before danger, and Undo for a few seconds afterwards
 
 - **Element:** `<tc-bulk-action-bar>`
-- **Size:** 6.1 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.2 KB gzip · 17.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

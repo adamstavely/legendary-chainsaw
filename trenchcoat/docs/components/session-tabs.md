@@ -9,7 +9,7 @@
 Open chats as tabs above a thread – status as a mark and a word, unread dots, close, drag or Alt+Shift+arrows to reorder, and a menu of the tabs scrolled out of view
 
 - **Element:** `<tc-session-tabs>`
-- **Size:** 8.7 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -91,6 +91,10 @@ export class DataHandlingPolicy {
   @Input() set look(v: TcDataHandlingPolicy["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcDataHandlingPolicy["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A setting changed, or a form reset put them all back with field null ({ value, field }: DataPolicyChange); cancelable – prevent it to control `value`
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Drag files in and watch them upload – fanning documents, colored type badges, progress with time left, errors with retry
 
 - **Element:** `<tc-dropzone>`
-- **Size:** 15.1 KB gzip · 56.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.2 KB gzip · 56.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

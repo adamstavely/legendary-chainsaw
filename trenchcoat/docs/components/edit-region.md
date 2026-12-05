@@ -9,7 +9,7 @@
 Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 
 - **Element:** `<tc-edit-region>`
-- **Size:** 11.1 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class EditRegionExample {
 | `busy` | `busy` | `boolean` | `false` | Holds everything while the page generates; Generate turns it on unless tc-edit is prevented |
 | `labels` | – | `Partial<EditRegionLabels>` | `{}` | Words the page can rename (merged over defaultEditRegionLabels) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -261,7 +262,7 @@ export class EditRegionExample {
 | `mask` | `el.mask = …;` | `<… mask={…} />` | `<tc-edit-region :mask="…">` | `<tc-edit-region [mask]="…">` | `<tc-edit-region {mask}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-edit-region :labels="…">` | `<tc-edit-region [labels]="…">` | `<tc-edit-region {labels}>` |
 
-*Also attributes: `heading`, `description`, `src`, `alt`, `tool`, `brush-size`, `min-brush`, `max-brush` and 2 more – see the API table.*
+*Also attributes: `heading`, `description`, `src`, `alt`, `tool`, `brush-size`, `min-brush`, `max-brush` and 3 more – see the API table.*
 
 ### Events
 

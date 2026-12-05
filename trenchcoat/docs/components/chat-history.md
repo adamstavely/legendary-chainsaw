@@ -9,7 +9,7 @@
 Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 
 - **Element:** `<tc-chat-history>`
-- **Size:** 16.2 KB gzip · 57.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 57.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,6 +217,7 @@ export class ChatHistoryExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the month names; unset uses the page's |
 | `context` | – | `ChatContextItem[]` | `[]` | What's loaded into the current chat as context – summary items from earlier chats. The app decides what's sent |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -267,7 +268,7 @@ export class ChatHistoryExample {
 | `now` | `el.now = …;` | `<… now={…} />` | `<tc-chat-history :now="…">` | `<tc-chat-history [now]="…">` | `<tc-chat-history {now}>` |
 | `context` | `el.context = …;` | `<… context={…} />` | `<tc-chat-history :context="…">` | `<tc-chat-history [context]="…">` | `<tc-chat-history {context}>` |
 
-*Also attributes: `value`, `heading`, `max-height`, `undo-for`, `hints`, `locale` – see the API table.*
+*Also attributes: `value`, `heading`, `max-height`, `undo-for`, `hints`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

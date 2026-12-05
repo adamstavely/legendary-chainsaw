@@ -55,6 +55,10 @@ export class ApiReferenceNav {
   @Input() set look(v: TcApiReferenceNav["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcApiReferenceNav["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An endpoint was chosen ({ id, href, endpoint, current }: ApiNavNavigate); cancelable – prevented, a link isn't followed and `current` stays
    * Types $event; the element dispatches the event itself.

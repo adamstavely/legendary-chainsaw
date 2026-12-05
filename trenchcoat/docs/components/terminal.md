@@ -9,7 +9,7 @@
 A command line for a panel – output in colour above a prompt with history, Ctrl+C and Ctrl+L; the page runs the commands
 
 - **Element:** `<tc-terminal>`
-- **Size:** 9.7 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,6 +189,7 @@ export class TerminalExample {
 | `stopLabel` | `stop-label` | `string` | `"Stop"` | Names the Stop button |
 | `text` | – | `` | – | The output's lines as plain text |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class TerminalExample {
 | --- | --- | --- | --- | --- | --- |
 | `history` | `el.history = …;` | `<… history={…} />` | `<tc-terminal :history="…">` | `<tc-terminal [history]="…">` | `<tc-terminal {history}>` |
 
-*Also attributes: `heading`, `description`, `output`, `prompt`, `value`, `running`, `disabled`, `masked` and 3 more – see the API table.*
+*Also attributes: `heading`, `description`, `output`, `prompt`, `value`, `running`, `disabled`, `masked` and 4 more – see the API table.*
 
 ### Events
 

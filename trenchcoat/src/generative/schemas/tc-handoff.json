@@ -98,6 +98,10 @@
     "shortcuts": {
       "type": "boolean",
       "description": "Show ⌘↵ hints on the main button (the shortcut works either way). Default true"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

@@ -9,7 +9,7 @@
 Webhook endpoints: address, events, an on/off switch and delivery health in words ("3 of 48 failed in the last 24 hours"), recent deliveries with status, timing, attempt and Retry, Add and Edit in place (https only, events with All events), Send test event, Delete asked in place, and a masked signing secret
 
 - **Element:** `<tc-webhooks>`
-- **Size:** 10.5 KB gzip · 36.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 36.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,6 +191,7 @@ export class WebhooksExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for times |
 | `labels` | – | `Partial<WebhooksLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class WebhooksExample {
 | `eventTypes` | `el.eventTypes = …;` | `<… eventTypes={…} />` | `<tc-webhooks :eventTypes="…">` | `<tc-webhooks [eventTypes]="…">` | `<tc-webhooks {eventTypes}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-webhooks :labels="…">` | `<tc-webhooks [labels]="…">` | `<tc-webhooks {labels}>` |
 
-*Also attributes: `heading`, `description`, `max-deliveries`, `read-only`, `now`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `max-deliveries`, `read-only`, `now`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

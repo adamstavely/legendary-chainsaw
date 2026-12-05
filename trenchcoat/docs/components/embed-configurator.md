@@ -9,7 +9,7 @@
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 
 - **Element:** `<tc-embed-configurator>`
-- **Size:** 51.7 KB gzip · 202.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 51.9 KB gzip · 202.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,6 +197,7 @@ export class EmbedConfiguratorExample {
 | `swatches` | – | `string[]` | `["#2563eb", "#0f766e", "#7c3aed", "#c2410c", "#be123c", "#18181b"]` | Colours offered under the colour picker |
 | `labels` | – | `Partial<EmbedConfiguratorLabels>` | `{}` | The configurator's words, merged over defaultEmbedConfiguratorLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -250,7 +251,7 @@ export class EmbedConfiguratorExample {
 | `swatches` | `el.swatches = …;` | `<… swatches={…} />` | `<tc-embed-configurator :swatches="…">` | `<tc-embed-configurator [swatches]="…">` | `<tc-embed-configurator {swatches}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-embed-configurator :labels="…">` | `<tc-embed-configurator [labels]="…">` | `<tc-embed-configurator {labels}>` |
 
-*Also attributes: `heading`, `description`, `script-src`, `widget-id` – see the API table.*
+*Also attributes: `heading`, `description`, `script-src`, `widget-id`, `hide-icon` – see the API table.*
 
 ### Events
 

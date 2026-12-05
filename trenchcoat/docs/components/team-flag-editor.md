@@ -9,7 +9,7 @@
 Where a team decides what its flags mean – each flag's colour, name, meaning and order, with a check on names and a question before removing a flag that's on files.
 
 - **Element:** `<tc-team-flag-editor>`
-- **Size:** 9.2 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -167,6 +167,7 @@ export class TeamFlagEditorExample {
 | `readonly` | `readonly` | `boolean` | `false` | Show the flags and what they mean without letting them change |
 | `labels` | – | `Partial<TeamFlagEditorLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -217,7 +218,7 @@ export class TeamFlagEditorExample {
 | `palette` | `el.palette = …;` | `<… palette={…} />` | `<tc-team-flag-editor :palette="…">` | `<tc-team-flag-editor [palette]="…">` | `<tc-team-flag-editor {palette}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-team-flag-editor :labels="…">` | `<tc-team-flag-editor [labels]="…">` | `<tc-team-flag-editor {labels}>` |
 
-*Also attributes: `heading`, `description`, `readonly` – see the API table.*
+*Also attributes: `heading`, `description`, `readonly`, `hide-icon` – see the API table.*
 
 ### Events
 

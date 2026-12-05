@@ -9,7 +9,7 @@
 How a set of assessments came out – a count over each grade (Outstanding to Dissatisfactory, or your own), how many were assessed, empty grades muted, an optional bar in proportion and a grade picked as a filter
 
 - **Element:** `<tc-grade-distribution>`
-- **Size:** 6.0 KB gzip · 17.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 18.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

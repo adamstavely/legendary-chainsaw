@@ -9,7 +9,7 @@
 Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
 
 - **Element:** `<tc-filter-menu>`
-- **Size:** 11.9 KB gzip · 44.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 44.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class FilterMenuExample {
 | `heading` | `heading` | `string` | `"Filters"` | The heading, next to Clear all |
 | `hints` | `hints` | `boolean` | `true` | Show the keyboard hints at the bottom (Clean: as the last row of the card); hints="false" hides them |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -212,7 +213,7 @@ export class FilterMenuExample {
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-filter-menu :value="…">` | `<tc-filter-menu [value]="…">` | `<tc-filter-menu {value}>` |
 | `open` | `el.open = …;` | `<… open={…} />` | `<tc-filter-menu :open="…">` | `<tc-filter-menu [open]="…">` | `<tc-filter-menu {open}>` |
 
-*Also attributes: `name`, `disabled`, `heading`, `hints` – see the API table.*
+*Also attributes: `name`, `disabled`, `heading`, `hints`, `hide-icon` – see the API table.*
 
 ### Events
 

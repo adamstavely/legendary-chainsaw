@@ -210,6 +210,10 @@
     "hideAfter": {
       "type": "number",
       "description": "Seconds a shown secret stays before it's masked again; 0 keeps it until Hide (default 30)"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

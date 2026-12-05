@@ -9,7 +9,7 @@
 Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled
 
 - **Element:** `<tc-prompt-library>`
-- **Size:** 13.4 KB gzip · 57.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.6 KB gzip · 58.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class PromptLibraryExample {
 | `heading` | `heading` | `string` | `"Prompts"` | The heading over the list, and the group's name |
 | `useLabel` | `use-label` | `string` | `"Use prompt"` | Label of the use button |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class PromptLibraryExample {
 | `values` | `el.values = …;` | `<… values={…} />` | `<tc-prompt-library :values="…">` | `<tc-prompt-library [values]="…">` | `<tc-prompt-library {values}>` |
 | `onUse` | `el.onUse = …;` | `<… onUse={…} />` | `<tc-prompt-library :onUse="…">` | `<tc-prompt-library [onUse]="…">` | `<tc-prompt-library {onUse}>` |
 
-*Also attributes: `value`, `heading`, `use-label` – see the API table.*
+*Also attributes: `value`, `heading`, `use-label`, `hide-icon` – see the API table.*
 
 ### Events
 

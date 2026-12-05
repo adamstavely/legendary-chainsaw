@@ -9,7 +9,7 @@
 Where an agent can be reached, one row per channel – live first, status as a mark and a word, the version it serves, last week's messages, and Set up, Configure, Pause or Resume
 
 - **Element:** `<tc-deploy-channels>`
-- **Size:** 7.3 KB gzip · 22.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,6 +190,7 @@ export class DeployChannelsExample {
 | `labels` | – | `DeployChannelsLabelsInput` | `{}` | Words the component uses, merged over defaultDeployChannelsLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers; unset follows the page |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class DeployChannelsExample {
 | `channels` | `el.channels = …;` | `<… channels={…} />` | `<tc-deploy-channels :channels="…">` | `<tc-deploy-channels [channels]="…">` | `<tc-deploy-channels {channels}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-deploy-channels :labels="…">` | `<tc-deploy-channels [labels]="…">` | `<tc-deploy-channels {labels}>` |
 
-*Also attributes: `heading`, `description`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

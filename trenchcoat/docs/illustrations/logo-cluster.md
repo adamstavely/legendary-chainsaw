@@ -9,7 +9,7 @@
 Your mark on a white disc in the middle – company logos bounce out of it and settle around it; the ring turns once
 
 - **Element:** `<tc-logo-cluster>`
-- **Size:** 15.8 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.9 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Dimmed AI suggestions after the caret as you write – Tab takes them, Ctrl/⌘ + → takes a word, Escape dismisses, and typing the same letters uses them up; asked from the page after typing pauses, aborted when it resumes
 
 - **Element:** `<tc-ghost-completion>`
-- **Size:** 7.0 KB gzip · 19.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 20.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class GhostCompletionExample {
 | `disabled` | `disabled` | `boolean` | `false` | No editing and no suggestions |
 | `labels` | – | `Partial<GhostCompletionLabels>` | `{}` | Words the page can rename, merged over defaultGhostCompletionLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class GhostCompletionExample {
 | `suggest` | `el.suggest = …;` | `<… suggest={…} />` | `<tc-ghost-completion :suggest="…">` | `<tc-ghost-completion [suggest]="…">` | `<tc-ghost-completion {suggest}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-ghost-completion :labels="…">` | `<tc-ghost-completion [labels]="…">` | `<tc-ghost-completion {labels}>` |
 
-*Also attributes: `heading`, `label`, `value`, `placeholder`, `rows`, `suggestion`, `debounce`, `disabled` – see the API table.*
+*Also attributes: `heading`, `label`, `value`, `placeholder`, `rows`, `suggestion`, `debounce`, `disabled` and 1 more – see the API table.*
 
 ### Events
 

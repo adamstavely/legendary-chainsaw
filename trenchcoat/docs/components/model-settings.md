@@ -9,7 +9,7 @@
 The parameters a model supports, explained, with presets, a value signature, incompatible-setting feedback and what differs from the defaults
 
 - **Element:** `<tc-model-settings>`
-- **Size:** 17.9 KB gzip · 74.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.1 KB gzip · 74.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class ModelSettingsExample {
 | `preset` | – | `string \| null` | – | The preset the shown values match, or null for custom values |
 | `issues` | – | `ModelSettingsIssue[]` | – | What to fix: conflicting changes, then values the model ignores |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class ModelSettingsExample {
 | `presets` | `el.presets = …;` | `<… presets={…} />` | `<tc-model-settings :presets="…">` | `<tc-model-settings [presets]="…">` | `<tc-model-settings {presets}>` |
 | `conflicts` | `el.conflicts = …;` | `<… conflicts={…} />` | `<tc-model-settings :conflicts="…">` | `<tc-model-settings [conflicts]="…">` | `<tc-model-settings {conflicts}>` |
 
-*Also attributes: `heading`, `name`, `disabled`, `signature` – see the API table.*
+*Also attributes: `heading`, `name`, `disabled`, `signature`, `hide-icon` – see the API table.*
 
 ### Events
 

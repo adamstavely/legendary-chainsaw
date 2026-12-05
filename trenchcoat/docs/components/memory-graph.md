@@ -9,7 +9,7 @@
 What an agent remembers and the tools it can reach, around it – each memory a card with the file, chat or email it came from, each tool with what it may do where, joined by rounded connectors; a light runs out to the tool in use and in from what it recalls or learns, and you can switch any card off, forget a memory with Undo, or add a file or connect a tool from the agent
 
 - **Element:** `<tc-memory-graph>`
-- **Size:** 13.0 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.2 KB gzip · 45.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -220,6 +220,7 @@ export class MemoryGraphExample {
 | `undoFor` | `undo-for` | `number` | `5000` | How long Undo stays after a memory is forgotten, in ms |
 | `kindLabels` | – | `Partial<Record<MemoryGraphSourceKind, string>>` | `{}` | The source kinds' words, merged over defaultMemoryGraphKindLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -280,7 +281,7 @@ export class MemoryGraphExample {
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-memory-graph :selected="…">` | `<tc-memory-graph [selected]="…">` | `<tc-memory-graph {selected}>` |
 | `kindLabels` | `el.kindLabels = …;` | `<… kindLabels={…} />` | `<tc-memory-graph :kindLabels="…">` | `<tc-memory-graph [kindLabels]="…">` | `<tc-memory-graph {kindLabels}>` |
 
-*Also attributes: `heading`, `description`, `using`, `learning`, `undo-for` – see the API table.*
+*Also attributes: `heading`, `description`, `using`, `learning`, `undo-for`, `hide-icon` – see the API table.*
 
 ### Events
 

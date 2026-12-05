@@ -9,7 +9,7 @@
 Draws the eye once – a soft ring passes around something new a single time, and never on page load
 
 - **Element:** `<tc-attention-pulse>`
-- **Size:** 4.0 KB gzip · 10.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.1 KB gzip · 10.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -65,6 +65,10 @@
     "forecastLabel": {
       "type": "string",
       "description": "The word for forecast points: the label at the rule where the forecast starts, in the legend and tooltip"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

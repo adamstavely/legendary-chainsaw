@@ -59,6 +59,10 @@ export class TrustCenter {
   @Input() set look(v: TcTrustCenter["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTrustCenter["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Request access was pressed on a document ({ id, document }: TrustRequest); cancelable – prevented, the document isn't marked Requested
    * Types $event; the element dispatches the event itself.

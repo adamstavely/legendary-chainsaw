@@ -9,7 +9,7 @@
 The secrets agents run on, write-only – missing ones first with the agents that need them, expired and expiring next, Set value or Replace in a password field that's handed to the page and forgotten, Delete that names what will stop working, and new secrets by UPPER_SNAKE name
 
 - **Element:** `<tc-secrets-manager>`
-- **Size:** 12.1 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 45.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,6 +175,7 @@ export class SecretsManagerExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<SecretsManagerLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class SecretsManagerExample {
 | `scopes` | `el.scopes = …;` | `<… scopes={…} />` | `<tc-secrets-manager :scopes="…">` | `<tc-secrets-manager [scopes]="…">` | `<tc-secrets-manager {scopes}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-secrets-manager :labels="…">` | `<tc-secrets-manager [labels]="…">` | `<tc-secrets-manager {labels}>` |
 
-*Also attributes: `heading`, `description`, `creatable`, `now`, `current-user`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `creatable`, `now`, `current-user`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

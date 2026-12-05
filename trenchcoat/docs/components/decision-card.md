@@ -9,7 +9,7 @@
 One question an agent needs answered before it carries on, docked above the composer – how long it has waited, numbered options with one recommended (focused, never picked), 1–9 to pick, Something else, or Approve and Decline with a reason, a queue to step through, and a receipt with Undo
 
 - **Element:** `<tc-decision-card>`
-- **Size:** 11.1 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -220,6 +220,7 @@ export class DecisionCardExample {
 | `undoMs` | `undo-ms` | `number` | `6000` | How long Undo stays on the receipt, in ms (0 hides it) |
 | `labels` | – | `Partial<DecisionCardLabels>` | `{}` | Words the page can change, merged over defaultDecisionCardLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -275,7 +276,7 @@ export class DecisionCardExample {
 | `decision` | `el.decision = …;` | `<… decision={…} />` | `<tc-decision-card :decision="…">` | `<tc-decision-card [decision]="…">` | `<tc-decision-card {decision}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-decision-card :labels="…">` | `<tc-decision-card [labels]="…">` | `<tc-decision-card {labels}>` |
 
-*Also attributes: `agent`, `avatar`, `question`, `context`, `kind`, `allow-other`, `value`, `other-text` and 6 more – see the API table.*
+*Also attributes: `agent`, `avatar`, `question`, `context`, `kind`, `allow-other`, `value`, `other-text` and 7 more – see the API table.*
 
 ### Events
 

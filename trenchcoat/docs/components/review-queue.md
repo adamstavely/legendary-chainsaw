@@ -9,7 +9,7 @@
 Grade real outputs one at a time from the keyboard – the input, output and reference, pass or fail and 1–5 grades per criterion, a note and a suggested verdict, P / F / 1–5 / Enter / J / K / S / U shortcuts with a list on ?, progress with skipped ones counted, and Undo
 
 - **Element:** `<tc-review-queue>`
-- **Size:** 12.2 KB gzip · 41.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 41.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,6 +188,7 @@ export class ReviewQueueExample {
 | `current` | – | `ReviewQueueItem \| undefined` | – | The item showing |
 | `counts` | – | `` | – | How many are graded and skipped |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class ReviewQueueExample {
 | `criteria` | `el.criteria = …;` | `<… criteria={…} />` | `<tc-review-queue :criteria="…">` | `<tc-review-queue [criteria]="…">` | `<tc-review-queue {criteria}>` |
 | `results` | `el.results = …;` | `<… results={…} />` | `<tc-review-queue :results="…">` | `<tc-review-queue [results]="…">` | `<tc-review-queue {results}>` |
 
-*Also attributes: `heading`, `index`, `no-shortcuts` – see the API table.*
+*Also attributes: `heading`, `index`, `no-shortcuts`, `hide-icon` – see the API table.*
 
 ### Events
 

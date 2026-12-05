@@ -9,7 +9,7 @@
 Honeycomb-like wall of integration logos around a bright centre tile with your product mark, fading out toward the edges
 
 - **Element:** `<tc-integration-grid>`
-- **Size:** 13.3 KB gzip · 32.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.4 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

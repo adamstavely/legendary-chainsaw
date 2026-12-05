@@ -9,7 +9,7 @@
 A configuration version moving through environments: the pipeline, a gate on evidence and approvals, confirmed promote and rollback
 
 - **Element:** `<tc-configuration-release-control>`
-- **Size:** 15.9 KB gzip · 65.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.1 KB gzip · 66.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -222,6 +222,7 @@ export class ConfigurationReleaseControlExample {
 | `findings` | – | `ReleaseFinding[]` | `[]` | Open findings linked to the candidate; blocking ones hold promotion unless waived |
 | `waivers` | – | `ReleaseWaiver[]` | `[]` | Waivers for conditional suites and blocking findings, with who granted them and when they expire |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -264,7 +265,7 @@ export class ConfigurationReleaseControlExample {
 | `findings` | `el.findings = …;` | `<… findings={…} />` | `<tc-configuration-release-control :findings="…">` | `<tc-configuration-release-control [findings]="…">` | `<tc-configuration-release-control {findings}>` |
 | `waivers` | `el.waivers = …;` | `<… waivers={…} />` | `<tc-configuration-release-control :waivers="…">` | `<tc-configuration-release-control [waivers]="…">` | `<tc-configuration-release-control {waivers}>` |
 
-*Also attributes: `heading`, `description`, `candidate`, `target`, `required-approvals`, `hold`, `promote-note`, `rollback-note` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `candidate`, `target`, `required-approvals`, `hold`, `promote-note`, `rollback-note` and 2 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 How close each model is to its provider's rate limits – requests, input and output tokens a minute as meters, the headroom in words (Plenty, Near limit, Limited with a reset countdown), 429s in the last hour, the tier and a sparkline of the last hour's peak, tightest first
 
 - **Element:** `<tc-rate-limit-status>`
-- **Size:** 8.1 KB gzip · 25.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,6 +197,7 @@ export class RateLimitStatusExample {
 | `labels` | – | `RateLimitStatusLabelsInput` | `{}` | The element's words, merged over defaultRateLimitStatusLabels |
 | `ordered` | – | `` | – | The rows in their order: tightest share first, or provider then model |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -245,7 +246,7 @@ export class RateLimitStatusExample {
 | `rows` | `el.rows = …;` | `<… rows={…} />` | `<tc-rate-limit-status :rows="…">` | `<tc-rate-limit-status [rows]="…">` | `<tc-rate-limit-status {rows}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-rate-limit-status :labels="…">` | `<tc-rate-limit-status [labels]="…">` | `<tc-rate-limit-status {labels}>` |
 
-*Also attributes: `heading`, `description`, `sort`, `hide-sort`, `now`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `sort`, `hide-sort`, `now`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 The skills a workspace has added, grouped by who made them – Built-in, your team, each plugin, the community – with a switch each, when it runs and when it was last used, Update when a newer version is out, search and source and on/off filters, and Add skill (Upload, From a URL, Create)
 
 - **Element:** `<tc-skill-library>`
-- **Size:** 10.1 KB gzip · 32.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,6 +182,7 @@ export class SkillLibraryExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | For dates and relative times |
 | `labels` | – | `Partial<SkillLibraryLabels>` | `{}` | Words to rename, merged over defaultSkillLibraryLabels; {n}, {on}, {name}, {version} and {when} are filled in |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class SkillLibraryExample {
 | `groups` | `el.groups = …;` | `<… groups={…} />` | `<tc-skill-library :groups="…">` | `<tc-skill-library [groups]="…">` | `<tc-skill-library {groups}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-skill-library :labels="…">` | `<tc-skill-library [labels]="…">` | `<tc-skill-library {labels}>` |
 
-*Also attributes: `heading`, `description`, `query`, `group`, `show`, `hide-add`, `now`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `query`, `group`, `show`, `hide-add`, `now`, `locale` and 1 more – see the API table.*
 
 ### Events
 

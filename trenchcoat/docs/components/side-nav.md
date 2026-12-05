@@ -9,7 +9,7 @@
 An app's main navigation down the side – brand, places with icons and badges in sections, the current page, real links with a cancelable `tc-navigate` for routing, a footer of the page's own and a fold into an icon-only rail
 
 - **Element:** `<tc-side-nav>`
-- **Size:** 7.4 KB gzip · 22.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 23.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

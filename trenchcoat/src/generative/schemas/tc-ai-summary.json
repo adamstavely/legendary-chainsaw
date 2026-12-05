@@ -121,6 +121,10 @@
     "disclaimer": {
       "type": "string",
       "description": "One quiet line under the ask box, above the footer – \"AI can make mistakes. Check important info.\" – unset, none"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

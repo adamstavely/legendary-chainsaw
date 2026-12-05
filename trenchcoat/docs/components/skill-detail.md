@@ -9,7 +9,7 @@
 One skill in full – who made it and its version with Update, when a model picks it, the tools it may use with what each can do in words (read-only, writes files, runs commands, uses the network), its files to read in a code block, recent runs, and Enable, Export and Remove – asking first before turning on anything risky or removing it
 
 - **Element:** `<tc-skill-detail>`
-- **Size:** 29.3 KB gzip · 112.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.5 KB gzip · 112.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class SkillDetailExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | For dates and relative times |
 | `labels` | – | `Partial<SkillDetailLabels>` | `{}` | Words to rename, merged over defaultSkillDetailLabels; {name}, {version} and {agents} are filled in |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -250,7 +251,7 @@ export class SkillDetailExample {
 | `usedBy` | `el.usedBy = …;` | `<… usedBy={…} />` | `<tc-skill-detail :usedBy="…">` | `<tc-skill-detail [usedBy]="…">` | `<tc-skill-detail {usedBy}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-skill-detail :labels="…">` | `<tc-skill-detail [labels]="…">` | `<tc-skill-detail {labels}>` |
 
-*Also attributes: `heading`, `description`, `author`, `version`, `available`, `enabled`, `file`, `no-remove` and 2 more – see the API table.*
+*Also attributes: `heading`, `description`, `author`, `version`, `available`, `enabled`, `file`, `no-remove` and 3 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 DACH map with fading neighbours and a pastel band along the border, switchable to the US, China, India, Brazil or Japan
 
 - **Element:** `<tc-region-dach>`
-- **Size:** 29.1 KB gzip · 79.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.2 KB gzip · 79.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

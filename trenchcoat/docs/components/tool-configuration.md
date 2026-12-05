@@ -9,7 +9,7 @@
 A tool as its API reference entry: name as the title, signature and description, a doc table of parameters edited in place, an example call and the JSON Schema, with the approval it needs
 
 - **Element:** `<tc-tool-configuration>`
-- **Size:** 34.4 KB gzip · 135.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.6 KB gzip · 136.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,6 +204,7 @@ export class ToolConfigurationExample {
 | `exampleCall` | – | `Record<string, unknown>` | – | The arguments Example call shows: `example`, or ones made from the parameters |
 | `signature` | – | `string` | – | The tool as the model sees it: name(param: type, optional?: type) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class ToolConfigurationExample {
 | `types` | `el.types = …;` | `<… types={…} />` | `<tc-tool-configuration :types="…">` | `<tc-tool-configuration [types]="…">` | `<tc-tool-configuration {types}>` |
 | `example` | `el.example = …;` | `<… example={…} />` | `<tc-tool-configuration :example="…">` | `<tc-tool-configuration [example]="…">` | `<tc-tool-configuration {example}>` |
 
-*Also attributes: `heading`, `description`, `show-schema`, `show-example`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `show-schema`, `show-example`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 

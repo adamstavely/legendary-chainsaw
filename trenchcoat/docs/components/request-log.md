@@ -9,7 +9,7 @@
 Every request an app made to a model provider, one line each – time, provider and model, endpoint, status with errors in words ("429 Rate limited"), latency with a bar, tokens in and out, cost and cache hit; status-class and model chips, and a request that opens to its bodies and headers with secrets masked and Copy as cURL
 
 - **Element:** `<tc-request-log>`
-- **Size:** 23.8 KB gzip · 83.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.9 KB gzip · 84.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,6 +181,7 @@ export class RequestLogExample {
 | `maxHeight` | `max-height` | `number` | `360` | Height in px at which the list scrolls |
 | `labels` | – | `Partial<RequestLogLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class RequestLogExample {
 | `redact` | `el.redact = …;` | `<… redact={…} />` | `<tc-request-log :redact="…">` | `<tc-request-log [redact]="…">` | `<tc-request-log {redact}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-request-log :labels="…">` | `<tc-request-log [labels]="…">` | `<tc-request-log {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `base-url`, `currency`, `locale`, `max-height` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `base-url`, `currency`, `locale`, `max-height`, `hide-icon` – see the API table.*
 
 ### Events
 

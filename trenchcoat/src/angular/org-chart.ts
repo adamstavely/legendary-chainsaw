@@ -51,6 +51,10 @@ export class OrgChart {
   @Input() set look(v: TcOrgChart["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcOrgChart["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A branch was opened or folded ({ expanded, id, open }: OrgChartExpandedChange); cancelable – prevented, `expanded` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 An agent improving its own work against a stated bar – "Round 3 of 5", each round's score against the bar up to the cap, the critic's remaining issues, what each round changed, and an end in words ("Met the bar in round 3", "Stopped at the cap – 2 issues remain") with Stop, Accept as is and Run another round
 
 - **Element:** `<tc-revision-loop>`
-- **Size:** 9.5 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -174,6 +174,7 @@ export class RevisionLoopExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `labels` | – | `Partial<RevisionLoopLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -219,7 +220,7 @@ export class RevisionLoopExample {
 | `rounds` | `el.rounds = …;` | `<… rounds={…} />` | `<tc-revision-loop :rounds="…">` | `<tc-revision-loop [rounds]="…">` | `<tc-revision-loop {rounds}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-revision-loop :labels="…">` | `<tc-revision-loop [labels]="…">` | `<tc-revision-loop {labels}>` |
 
-*Also attributes: `heading`, `description`, `cap`, `outcome`, `expanded`, `accepted`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `cap`, `outcome`, `expanded`, `accepted`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

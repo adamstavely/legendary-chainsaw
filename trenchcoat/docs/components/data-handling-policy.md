@@ -9,7 +9,7 @@
 Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 
 - **Element:** `<tc-data-handling-policy>`
-- **Size:** 21.0 KB gzip · 86.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.1 KB gzip · 86.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,6 +204,7 @@ export class DataHandlingPolicyExample {
 | `name` | `name` | `string` | `""` | Submitted with the form: the policy as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the policy out of the form; a disabled fieldset does the same |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -245,7 +246,7 @@ export class DataHandlingPolicyExample {
 | `deletions` | `el.deletions = …;` | `<… deletions={…} />` | `<tc-data-handling-policy :deletions="…">` | `<tc-data-handling-policy [deletions]="…">` | `<tc-data-handling-policy {deletions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-data-handling-policy :labels="…">` | `<tc-data-handling-policy [labels]="…">` | `<tc-data-handling-policy {labels}>` |
 
-*Also attributes: `heading`, `description`, `deleted-label`, `training-label`, `organization`, `deletion-note`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `deleted-label`, `training-label`, `organization`, `deletion-note`, `name`, `disabled` and 1 more – see the API table.*
 
 ### Events
 
