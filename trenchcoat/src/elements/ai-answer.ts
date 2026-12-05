@@ -14,6 +14,7 @@ import { blockStarts, edgeOf, firstIndex, keyOf, paintWords, parse, plain, segme
 import { adoptStyles } from "./internal/styles";
 import "./message-actions";
 import type { MessageActionKey, MessageFeedbackDetail } from "./message-actions";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-ai-answer> – the Lit port of src/components/ai-answer.tsx: an assistant's answer with its sources. The sources
@@ -120,7 +121,6 @@ type Pop = { ids: number[]; seg: number; left: number; top: number; width: numbe
 
 const messageOf = (e: unknown) => (e instanceof Error && e.message ? e.message : typeof e === "string" && e ? e : "something went wrong");
 
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 /** The one monotonic clock: how long reading and writing took */
 const elapsed = () => performance.now();
 /** The one wall clock: the retry countdown, when the page gives no `now` */

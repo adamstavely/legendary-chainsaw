@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-message-drafts> – a short text message an assistant drafted, in two to four variants (Friendly, Brief,
@@ -99,8 +100,6 @@ let uidCount = 0;
 
 /* message-square-text, copy, check, send, external-link: Lucide (ISC, lucide.dev) */
 const messageIcon = svg`<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M13 8H7"></path><path d="M17 12H7"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const copyIcon = () => lucide(15, svg`<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>`);
 const checkIcon = () => lucide(15, svg`<path d="M20 6 9 17l-5-5"></path>`);
 const sendIcon = () =>

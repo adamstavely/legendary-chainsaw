@@ -4,7 +4,7 @@
 
 # Budget Alerts
 
-**AI configuration** · New
+**Governance & spend** · New
 
 Spend alerts set by dragging markers along the month's budget – spent so far and the forecast hatched beyond it, a line at the budget, each alert a slider ("Alert at $4,000, 80% of budget") moved by pointer or keys, added by clicking the bar, with its channel, recipients and when the forecast crosses it
 

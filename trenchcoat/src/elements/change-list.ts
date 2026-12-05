@@ -6,6 +6,7 @@ import { cardHead } from "./internal/card-head";
 import { PopoverController } from "./internal/popover";
 import "./check-status";
 import type { CheckCounts } from "./check-status";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-change-list> – proposed code changes as compact rows, from any source: a mark for draft, open, merged or closed,
@@ -59,8 +60,6 @@ export const defaultChangeListLabels: ChangeListLabels = {
 };
 
 /* Marks, the header's icon and the ellipsis: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const MARK: Record<ChangeState, ReturnType<typeof svg>> = {
   open: svg`<circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><path d="M6 9v12"></path>`,
   draft: svg`<circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M18 6V5"></path><path d="M18 11v-1"></path><path d="M6 9v12"></path>`,

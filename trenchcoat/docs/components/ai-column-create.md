@@ -4,7 +4,7 @@
 
 # AI Column Create
 
-**AI configuration** · New
+**Data & charts** · New
 
 One prompt filled in for every row of a table – the column's name and what it holds (text, number, yes or no, choices, link or JSON), the prompt with the table's columns as {{variables}} inserted from chips and unknown ones called out, the model and web search, Try on 3 rows with the answers shown, and Create column beside the run's estimate
 

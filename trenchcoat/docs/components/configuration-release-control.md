@@ -4,7 +4,7 @@
 
 # Configuration release control
 
-**AI configuration** · New
+**Deploy & release** · New
 
 A configuration version moving through environments: the pipeline, a gate on evidence and approvals, confirmed promote and rollback
 

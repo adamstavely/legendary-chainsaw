@@ -6,6 +6,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-memory-panel> – the Lit port of src/components/memory-panel.tsx: what an AI assistant remembers about someone,
@@ -79,7 +80,6 @@ export type MemoryCallbackResult = void | Promise<unknown>;
 /* ---------- Helpers ---------- */
 
 const isPromise = (value: unknown): value is Promise<unknown> => !!value && typeof (value as Promise<unknown>).then === "function";
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 const today = () => new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });

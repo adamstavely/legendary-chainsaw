@@ -4,7 +4,7 @@
 
 # Eval Criteria Editor
 
-**Agents** · New
+**Evaluation & quality** · New
 
 What an LLM judge asks about each answer – criteria as questions answered pass or fail, on a scale with words at its ends, or with a label, weights shown as each one's share of the score, worked examples, problems in words beside the field, reorder from the keyboard, the assembled judge prompt to copy, and Try on sample
 

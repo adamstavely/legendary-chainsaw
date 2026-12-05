@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-panel-dock> – one side panel beside a chat, with a tab for each item open in it: an artifact, a file, a source, a
@@ -74,8 +75,6 @@ export const defaultPanelDockLabels: PanelDockLabels = {
 };
 
 /* Icons: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const paths = (d: string | string[]) => (Array.isArray(d) ? d : [d]).map((p) => svg`<path d=${p}></path>`);
 const fileIcon = svg`<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path>`;
 const xIcon = svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`;

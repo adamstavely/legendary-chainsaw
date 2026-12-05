@@ -11,6 +11,7 @@ import { GATE_ACTIONS, GATE_CONDITIONS, GATE_REVIEWERS, GATE_VIEWS } from "./gat
 import type { GateActionOption, GateCondition, GateConfigValue, GateReviewer, GateValueChange, GateView } from "./gate-config";
 import "./segmented-control";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
+import { plural, clamp } from "./internal/util";
 
 /*
  * <tc-playbook-canvas> – an agent workflow, phase by phase (decision N: an editor of phases and steps, not a free-form
@@ -112,8 +113,6 @@ const FAILURES: { value: PlaybookFailure; label: string; text: string }[] = [
 ];
 const NEW_GATE: GateConfigValue = { triggers: ["low-confidence"], reviewer: "lead", view: "evidence", actions: ["approve", "send-back", "reject"], reason: "" };
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 /* ---------- Icons ---------- */
 

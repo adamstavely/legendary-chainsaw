@@ -9,6 +9,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OffScreenController } from "./internal/controllers";
 import { safeMediaUrl } from "./internal/safe-media";
+import { clamp } from "./internal/util";
 
 /*
  * <tc-image-grid> – generated images as a grid of variations. Every tile is pending (a shimmer sweeps over it while it
@@ -83,7 +84,6 @@ const statusOf = (t: ImageGridTile): ImageGridTileStatus => t.status ?? "done";
 const TONES = new Set<ImageGridBadgeTone>(["neutral", "success", "warning", "danger", "info"]);
 const toneOf = (t: ImageGridTile): ImageGridBadgeTone => (t.badgeTone && TONES.has(t.badgeTone) ? t.badgeTone : "neutral");
 const labelOf = (t: ImageGridTile, i: number) => t.label ?? `Variation ${i + 1}`;
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const percent = (p: number) => `${Math.round(clamp(p, 0, 1) * 100)}%`;
 
 /** The file extension of an image URL: from a data: URL's type or the path, else png */

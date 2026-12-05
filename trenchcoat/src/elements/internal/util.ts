@@ -89,3 +89,12 @@ export function isoDate(ms: number | Date | undefined | null) {
   const t = ms instanceof Date ? ms.getTime() : ms;
   return typeof t === "number" && Number.isFinite(t) ? new Date(t).toISOString() : undefined;
 }
+
+/** "1 file", "3 files"; `many` for irregular plurals */
+export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** n kept within lo…hi */
+export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+
+/** Whether the reader asked for reduced motion; false outside a browser */
+export const prefersReducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

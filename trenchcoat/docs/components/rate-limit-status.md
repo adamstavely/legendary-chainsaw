@@ -4,7 +4,7 @@
 
 # Rate Limit Status
 
-**AI configuration** · New
+**Models & providers** · New
 
 How close each model is to its provider's rate limits – requests, input and output tokens a minute as meters, the headroom in words (Plenty, Near limit, Limited with a reset countdown), 429s in the last hour, the tier and a sparkline of the last hour's peak, tightest first
 

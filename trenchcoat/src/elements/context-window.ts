@@ -4,12 +4,12 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
-import { reducedMotion } from "../internal/reduced-motion";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
 import { tokenCount as tokens, tokenCountPlain as plain } from "./internal/format";
 import { meterTone } from "./internal/meter";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-context-window> – the Lit port of src/components/context-window.tsx: what fills an AI model's context right now,

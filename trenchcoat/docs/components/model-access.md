@@ -4,7 +4,7 @@
 
 # Model Access
 
-**AI configuration** · New
+**Models & providers** · New
 
 Which models a workspace may use – grouped by provider with capabilities, price tier and where data is kept, a switch to allow or block each and Require approval, a warning in words when a blocked model is still used by agents, the default model picked from the allowed ones, a rule that blocks new models until an admin allows them, and who changed it last
 

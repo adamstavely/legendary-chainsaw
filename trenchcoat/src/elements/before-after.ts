@@ -5,6 +5,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { safeMediaUrl } from "./internal/safe-media";
+import { clamp } from "./internal/util";
 
 /*
  * <tc-before-after> – an original and its edit in one frame, with a divider to drag between them: the original on one
@@ -46,7 +47,6 @@ export type BeforeAfterPositionChange = { position: number };
 /** Detail of tc-mode-change */
 export type BeforeAfterModeChange = { mode: BeforeAfterMode };
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 /** Captures or releases a pointer; a pointer that's already gone (or a synthetic one) has nothing to capture */
 const capture = (el: HTMLElement, id: number, on: boolean) => {
   try {

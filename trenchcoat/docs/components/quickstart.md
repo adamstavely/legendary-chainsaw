@@ -4,7 +4,7 @@
 
 # Quickstart
 
-**AI configuration** · New
+**Feedback & onboarding** · New
 
 A first API request with the key filled in – cURL, Python, TypeScript and Go tabs over four numbered steps (Install, Set your key, Send a request, See the response), the key in an environment variable shown masked until revealed, Copy that warns when it copies the key, and Run it with the response the page passes back
 

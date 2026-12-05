@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { clamp } from "./internal/util";
 
 /*
  * <tc-fine-tune-card> – an inspector where an agent tunes a design and the person can take over. Sections of fields –
@@ -66,7 +67,6 @@ const spark = html`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" s
 
 const bounds = (f: FineTuneField) =>
   f.kind === "percent" ? { min: 0, max: 100, step: 1, unit: "%" } : f.kind === "number" ? { min: f.min ?? -Infinity, max: f.max ?? Infinity, step: f.step ?? 1, unit: f.unit ?? "" } : null;
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const round = (n: number, step: number) => {
   const places = (String(step).split(".")[1] ?? "").length;
   return Number((Math.round(n / step) * step).toFixed(places));

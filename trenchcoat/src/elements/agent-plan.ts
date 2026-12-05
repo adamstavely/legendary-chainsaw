@@ -6,6 +6,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-agent-plan> – the Lit port of src/components/agent-plan.tsx: an AI agent proposes a step-by-step plan, the user
@@ -60,7 +61,6 @@ const translateOf = (el: HTMLElement) => {
     return 0;
   }
 };
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** 0.8s, 12s, 1m 05s */
 const fmt = (ms: number) => {

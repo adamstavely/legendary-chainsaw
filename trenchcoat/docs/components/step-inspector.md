@@ -4,7 +4,7 @@
 
 # Step Inspector
 
-**AI configuration** · New
+**Workflows & triggers** · New
 
 One workflow step's settings – its title and each input with where it comes from, typed in or mapped from an earlier step's output as a chip ("Extract fields › amount"), what's missing in words, Test with sample, and the last run's input and output as JSON
 

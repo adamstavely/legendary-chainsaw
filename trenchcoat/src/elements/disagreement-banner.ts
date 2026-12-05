@@ -2,6 +2,7 @@ import { html, nothing, svg, type PropertyValues, type TemplateResult } from "li
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { diffWords, type DiffSegment } from "./inline-diff";
+import { plural } from "./internal/util";
 
 /*
  * <tc-disagreement-banner> – today's answer contradicts an earlier answer to the same question. The two sit side by
@@ -75,7 +76,6 @@ function excerpt(segs: DiffSegment[], n: number): Piece[] {
   return segs.map((s, i) => (s.type === "change" ? s : trim(s.text, n, i === 0, i === segs.length - 1)));
 }
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /* ---------- Icons (Lucide, ISC – lucide.dev) ---------- */
 /* Two arrows parting – the answers went separate ways */
