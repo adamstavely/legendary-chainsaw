@@ -1,7 +1,7 @@
 ---
 pattern: radio
 status: stable
-related: tool-permissions, permission-request, approval-card, segmented-control
+related: tool-permissions, approval-card, segmented-control
 ---
 
 ## Overview
@@ -22,7 +22,6 @@ before they live with it.
 ## When not to use
 
 - Allow, ask or deny per tool and scope for several agents at once – use `tool-permissions`.
-- Asking for one permission at the moment the agent needs it – use `permission-request`.
 - Approving one action an agent is about to take – use `approval-card`.
 - A plain choice between a few options with no actions to show – use `segmented-control`.
 

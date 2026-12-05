@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: react-twin
-related: sandbox-log, trace-waterfall, agent-plan, permission-request
+related: sandbox-log, trace-waterfall, agent-plan
 ---
 
 ## Overview
@@ -22,7 +22,6 @@ transcript stays readable.
 
 - Long command output from a sandbox, streamed line by line – use `sandbox-log`.
 - Timing a whole run step by step – use `trace-waterfall`.
-- Asking permission before a tool runs – use `permission-request`.
 - The plan of steps an agent is working through – use `agent-plan`.
 
 ## Anatomy

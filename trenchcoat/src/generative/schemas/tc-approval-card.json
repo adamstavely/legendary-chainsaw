@@ -18,6 +18,22 @@
       ],
       "description": "Tinted badge in the header; leave out to hide it"
     },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "Who asks: their avatar (or initials) in the header tile, their name and model before the description"
+    },
     "details": {
       "type": "array",
       "items": {
@@ -29,6 +45,7 @@
       "type": "string",
       "enum": [
         "approved",
+        "changes-requested",
         "denied",
         "pending"
       ],
@@ -62,6 +79,34 @@
       "type": "string",
       "description": "The \"Always allow\" checkbox's label"
     },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ApprovalScope"
+      },
+      "description": "How long an approval may hold – \"once\", \"timed\" (`duration` minutes), \"always\" – offered as \"How long\" in place of \"Always allow\"; never \"always\" with risk=\"high\""
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "always",
+        "once",
+        "timed"
+      ],
+      "description": "The \"How long\" choice"
+    },
+    "duration": {
+      "type": "number",
+      "description": "Minutes a \"timed\" approval holds"
+    },
+    "scopesLabel": {
+      "type": "string",
+      "description": "The \"How long\" group's name"
+    },
+    "revokeLabel": {
+      "type": "string",
+      "description": "The resolved row's button that takes a timed or always approval back"
+    },
     "approveLabel": {
       "type": "string",
       "description": "The Approve button's label"
@@ -73,6 +118,26 @@
     "editLabel": {
       "type": "string",
       "description": "The Edit button's label (shown with `editable`)"
+    },
+    "allowChanges": {
+      "type": "boolean",
+      "description": "Shows \"Ask for changes\": a note, then the status \"changes-requested\" with it"
+    },
+    "askChangesLabel": {
+      "type": "string",
+      "description": "The \"Ask for changes\" button's label"
+    },
+    "noteLabel": {
+      "type": "string",
+      "description": "The note's label"
+    },
+    "sendLabel": {
+      "type": "string",
+      "description": "The note's Send button label"
+    },
+    "cancelLabel": {
+      "type": "string",
+      "description": "The note's Cancel button label"
     },
     "shortcuts": {
       "type": "boolean",
@@ -213,6 +278,81 @@
     "changesLabel": {
       "type": "string",
       "description": "The heading of the diff of changed arguments"
+    },
+    "stackLabels": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "changed": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        },
+        "approved": {
+          "type": "string"
+        },
+        "denied": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "waiting": {
+          "type": "string"
+        },
+        "changes-requested": {
+          "type": "string"
+        },
+        "diff": {
+          "type": "string"
+        },
+        "args": {
+          "type": "string"
+        },
+        "decided": {
+          "type": "string"
+        },
+        "run": {
+          "type": "string"
+        },
+        "allDecided": {
+          "type": "string"
+        },
+        "nothingWaits": {
+          "type": "string"
+        },
+        "blocking": {
+          "type": "string"
+        },
+        "holds": {
+          "type": "string"
+        },
+        "held": {
+          "type": "string"
+        },
+        "released": {
+          "type": "string"
+        },
+        "approvedEdited": {
+          "type": "string"
+        },
+        "asked": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The stack's words, merged over defaultApprovalStackLabels"
+    },
+    "now": {
+      "type": "number",
+      "description": "The clock, epoch ms, for the requests' \"6m ago\" and a timed approval's countdown – unset, request times show the time of day and the card keeps its own"
+    },
+    "locale": {
+      "type": "string",
+      "description": "Locale for the requests' time of day"
     }
   },
   "additionalProperties": false,
@@ -238,6 +378,15 @@
       "additionalProperties": false,
       "description": "A key-value row of the preview: the value is text or an element (cloned)"
     },
+    "ApprovalScope": {
+      "type": "string",
+      "enum": [
+        "always",
+        "once",
+        "timed"
+      ],
+      "description": "How long an approval holds: this once, `duration` minutes, or from now on"
+    },
     "ApprovalEvidence": {
       "type": "object",
       "properties": {
@@ -250,8 +399,7 @@
         },
         "href": {
           "type": "string",
-          "description": "Opens in a new tab",
-          "format": "uri-reference"
+          "description": "Opens in a new tab"
         }
       },
       "required": [

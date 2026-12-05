@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: session-context-bar, context-map, context-window, agent-plan
+related: session-context-bar, context-window, agent-plan
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ knows in a glance whether it's on track and what's still open.
 ## When not to use
 
 - The session's declared terms – intent, scope, limits, budget – use `session-context-bar`.
-- What fills the context, part by part – use `context-map` or `context-window`.
+- What fills the context, part by part – use or `context-window`.
 - The agent's steps and their progress – use `agent-plan`.
 
 ## Anatomy

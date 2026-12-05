@@ -19,6 +19,8 @@ export type {
   ToolPermissionPreset,
   ToolPermissionRisk,
   ToolPermissionScope,
+  ToolPermissionUsage,
+  ToolPermissionUse,
 } from "../tool-permissions";
 export { defaultToolPermissionPresets } from "../tool-permissions";
 /** A column, its avatar a React node */

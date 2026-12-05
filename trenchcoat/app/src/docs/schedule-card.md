@@ -1,7 +1,7 @@
 ---
 pattern: toolbar
 status: new
-related: routine-form, scheduled-runs, trigger-builder, background-tasks
+related: routine-form, trigger-builder, background-tasks
 ---
 
 ## Overview
@@ -21,7 +21,6 @@ words and shows no countdown.
 ## When not to use
 
 - Setting up or editing the schedule – use `routine-form`.
-- Fitting many tasks into a week under usage limits – use `scheduled-runs`.
 - Choosing what starts an agent, event or schedule – use `trigger-builder`.
 - Long jobs that are running now – use `background-tasks`.
 

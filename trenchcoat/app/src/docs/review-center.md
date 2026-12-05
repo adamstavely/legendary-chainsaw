@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: approval-card, decision-inbox, agent-inbox, permission-request
+related: approval-card, decision-inbox, agent-inbox
 ---
 
 ## Overview
@@ -24,7 +24,6 @@ and the last decision can be undone.
 - A single approval inside a chat or a run – use `approval-card`.
 - An inbox of decisions with more context per item and no single-key flow – use `decision-inbox`.
 - Messages and updates from agents rather than proposals to approve – use `agent-inbox`.
-- Asking for access to a tool or scope at run time – use `permission-request`.
 
 ## Anatomy
 

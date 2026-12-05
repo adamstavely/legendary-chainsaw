@@ -41,7 +41,6 @@ the page passes `problems` and a `status`, and decides what opening one or apply
 ### When not to use
 
 - Whether checks passed, without their details – use [Check Status](check-status.md).
-- A finding that needs evidence and a review, such as a security finding – use [Agent Findings](agent-findings.md).
 - Raw tool output – use [Terminal](terminal.md).
 
 ## Anatomy

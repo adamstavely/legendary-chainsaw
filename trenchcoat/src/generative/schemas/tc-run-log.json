@@ -98,13 +98,13 @@
         "failed": {
           "type": "string"
         },
-        "queued": {
+        "succeeded": {
           "type": "string"
         },
         "running": {
           "type": "string"
         },
-        "succeeded": {
+        "queued": {
           "type": "string"
         },
         "cancelled": {
@@ -134,12 +134,6 @@
         "error": {
           "type": "string"
         },
-        "agentFilter": {
-          "type": "string"
-        },
-        "steps": {
-          "type": "string"
-        },
         "agent": {
           "type": "string"
         },
@@ -158,13 +152,7 @@
         "keys": {
           "type": "string"
         },
-        "range": {
-          "type": "string"
-        },
-        "user": {
-          "type": "string"
-        },
-        "tokens": {
+        "steps": {
           "type": "string"
         },
         "show": {
@@ -173,10 +161,19 @@
         "run": {
           "type": "string"
         },
+        "range": {
+          "type": "string"
+        },
         "noMatches": {
           "type": "string"
         },
         "trigger": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        },
+        "tokens": {
           "type": "string"
         },
         "statusCol": {
@@ -186,6 +183,9 @@
           "type": "string"
         },
         "statusFilter": {
+          "type": "string"
+        },
+        "agentFilter": {
           "type": "string"
         },
         "triggerFilter": {

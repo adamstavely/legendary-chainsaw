@@ -39,6 +39,44 @@
     "columns": {
       "type": "number",
       "description": "How many cells sit in one row (two thirds of it, at least 8, in a narrow container)"
+    },
+    "status": {
+      "type": "string",
+      "description": "What the agent is doing, a word or two – e.g. \"Compacting\", \"Reading files\"; shown in the tray and announced"
+    },
+    "compaction": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "number"
+        },
+        "kept": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ContextItem"
+          }
+        },
+        "summarized": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ContextItem"
+          }
+        },
+        "summary": {
+          "type": "number"
+        },
+        "dropped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ContextItem"
+          }
+        }
+      },
+      "required": [
+        "before"
+      ],
+      "additionalProperties": false,
+      "description": "The last compaction, added up under the parts: before → now, and what was kept, summarized and dropped"
     }
   },
   "additionalProperties": false,

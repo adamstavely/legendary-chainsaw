@@ -3,7 +3,7 @@ import * as React from "react";
 import { TcContextWindow, type ContextPart } from "../context-window";
 import { h, isNode, useStaged } from "./internal";
 
-export type { ContextItem, ContextPart } from "../context-window";
+export type { ContextCompactionSummary, ContextItem, ContextPart } from "../context-window";
 
 const RawContextWindow = createComponent({
   tagName: "tc-context-window",

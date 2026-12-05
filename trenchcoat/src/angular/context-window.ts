@@ -59,6 +59,14 @@ export class ContextWindow {
   @Input() set onCompact(v: TcContextWindow["onCompact"]) {
     this.#el.onCompact = v;
   }
+  /** What the agent is doing, a word or two – e.g. "Compacting", "Reading files"; shown in the tray and announced */
+  @Input() set status(v: TcContextWindow["status"]) {
+    this.#el.status = v;
+  }
+  /** The last compaction, added up under the parts: before → now, and what was kept, summarized and dropped */
+  @Input() set compaction(v: TcContextWindow["compaction"]) {
+    this.#el.compaction = v;
+  }
   /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
   @Input() set look(v: TcContextWindow["look"]) {
     this.#el.look = v;

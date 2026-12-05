@@ -1,7 +1,7 @@
 ---
 pattern: button
 status: new
-related: step-picker, step-inspector, playbook-canvas, agent-graph
+related: step-picker, step-inspector, playbook-canvas
 ---
 
 ## Overview
@@ -25,7 +25,6 @@ readers and narrow screens.
 ## When not to use
 
 - A playbook set out phase by phase, without a free layout – use `playbook-canvas`.
-- Agents calling tools as a live network, laid out for you – use `agent-graph`.
 - Adding a step from a catalogue – use `step-picker`, opened from this canvas's `tc-add-request`.
 - Editing one step's inputs – use `step-inspector` for the selected step.
 

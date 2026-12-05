@@ -78,6 +78,22 @@
      "readonly": false
     },
     {
+     "name": "compact",
+     "attribute": "compact",
+     "type": "boolean",
+     "default": "false",
+     "description": "A quiet, read-only trail for a chat answer or a side panel: \"3/5\" and Hide steps, no editing or footer",
+     "readonly": false
+    },
+    {
+     "name": "collapsed",
+     "attribute": "collapsed",
+     "type": "boolean",
+     "default": "false",
+     "description": "The compact trail folded to its header. Changed by the user unless tc-collapsed-change is prevented",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -110,6 +126,18 @@
      "detail": "",
      "description": "\"Cancel\" pressed (shown with `cancellable`); detail: null",
      "cancelable": false
+    },
+    {
+     "name": "tc-decision",
+     "detail": "",
+     "description": "Approve or Decline on a step that waits for a person ({ decision, step, steps }: AgentPlanDecisionDetail); cancelable – prevented, the step stays as it was",
+     "cancelable": true
+    },
+    {
+     "name": "tc-collapsed-change",
+     "detail": "",
+     "description": "Hide steps or Show steps in the compact trail ({ collapsed }: AgentPlanCollapsedChange); cancelable – prevented, `collapsed` stays as it was",
+     "cancelable": true
     }
    ],
    "slots": [],
@@ -307,6 +335,30 @@
      "type": "string",
      "optional": true,
      "description": "Estimated run time shown in review, e.g. \"~2 min\""
+    },
+    {
+     "name": "onDecision",
+     "type": "(decision: AgentPlanDecision, step: PlanStep, steps: PlanStep[]) => void",
+     "optional": true,
+     "description": "Approve or Decline on a step that waits for a person – gets the steps as they'd be after it. With controlled\n`steps`, apply them yourself"
+    },
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "optional": true,
+     "description": "The compact trail folded to its header – controlled when given"
+    },
+    {
+     "name": "defaultCollapsed",
+     "type": "boolean",
+     "optional": true,
+     "description": "Folded on mount when `collapsed` isn't controlled"
+    },
+    {
+     "name": "onCollapsedChange",
+     "type": "(collapsed: boolean) => void",
+     "optional": true,
+     "description": "Hide steps or Show steps was pressed"
     }
    ],
    "hides": [
@@ -318,11 +370,14 @@
     "rerunnable",
     "runner",
     "retrier",
+    "collapsed",
     "onChange"
    ],
    "events": {
     "tc-steps-change": "onChange",
-    "tc-cancel": "onCancel"
+    "tc-cancel": "onCancel",
+    "tc-decision": "onDecision",
+    "tc-collapsed-change": null
    }
   }
  ],
@@ -361,6 +416,14 @@
     {
      "name": "rerunnable",
      "attribute": "rerunnable"
+    },
+    {
+     "name": "compact",
+     "attribute": "compact"
+    },
+    {
+     "name": "collapsed",
+     "attribute": "collapsed"
     }
    ],
    "events": [
@@ -379,12 +442,24 @@
     {
      "name": "tc-cancel",
      "cancelable": false
+    },
+    {
+     "name": "tc-decision",
+     "cancelable": true
+    },
+    {
+     "name": "tc-collapsed-change",
+     "cancelable": true
     }
    ],
    "controlled": [
     {
      "property": "steps",
      "event": "tc-steps-change"
+    },
+    {
+     "property": "collapsed",
+     "event": "tc-collapsed-change"
     }
    ],
    "form": null,
@@ -553,6 +628,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/agent-plan-trail",
      "tokens.css"
     ]
    },
@@ -638,6 +714,7 @@
     "via": [
      "internal/card-head",
      "internal/kit",
+     "internal/agent-plan-trail",
      "tokens.css"
     ]
    }
@@ -651,7 +728,7 @@
   "frames": [
    "requestAnimationFrame"
   ],
-  "animations": 2,
+  "animations": 3,
   "observers": [
    "ResizeObserver",
    "MutationObserver (internal/base › TcElement)",
@@ -677,13 +754,14 @@
    ],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/agent-plan-trail › trailCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 72693,
-  "gzip": 16272
+  "min": 84353,
+  "gzip": 19004
  }
 }

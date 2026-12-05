@@ -1,4 +1,4 @@
-import { html, nothing, svg, type PropertyValues } from "lit";
+import { html, nothing, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { keyed } from "lit/directives/keyed.js";
@@ -6,6 +6,8 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
+import { addIcon, clockIcon, doneMark, downIcon, failedMark, fmt, footMark, fmtWhole, gripIcon, move, planIcon, reducedMotion, removeIcon, retryIcon, runIcon, skippedMark, spinner, STATUS_TEXT, translateOf, upIcon } from "./internal/agent-plan-parts";
+import { decided, decision, substeps, trail, trailCss, type PlanParts } from "./internal/agent-plan-trail";
 
 /*
  * <tc-agent-plan> – the Lit port of src/components/agent-plan.tsx: an AI agent proposes a step-by-step plan, the user
@@ -19,6 +21,7 @@ import { FocusRescueController, OnScreenController, rescueFocus } from "./intern
  *
  * The phase (`status`) is always the app's: the plan never moves itself from one phase to the next. Live timers are
  * written into the DOM while the plan is on screen – no re-render per tick.
+ * `compact` shows it as one quiet trail for a chat answer or a side panel (internal/agent-plan-trail).
  */
 
 export type AgentPlanStepStatus = "pending" | "active" | "done" | "failed" | "skipped";
@@ -35,7 +38,20 @@ export type AgentPlanStep = {
   duration?: number;
   /** Shown under a failed step */
   error?: string;
+  /** When it started, epoch ms – the live timer counts from it (else from when the plan saw it go active) */
+  started?: number;
+  /** The smaller steps it branches into, shown while it's the current step */
+  substeps?: AgentPlanSubstep[];
+  /** Waiting for a person now: "Needs your OK" with Approve and Decline (tc-decision) */
+  approval?: boolean;
 };
+
+/** A smaller step inside a step */
+export type AgentPlanSubstep = Pick<AgentPlanStep, "id" | "title" | "status" | "duration" | "started">;
+export type AgentPlanDecision = "approve" | "decline";
+/** Detail of tc-decision: `steps` is what the plan becomes unless the listener calls preventDefault() */
+export type AgentPlanDecisionDetail = { decision: AgentPlanDecision; step: AgentPlanStep; steps: AgentPlanStep[] };
+export type AgentPlanCollapsedChange = { collapsed: boolean };
 
 export type AgentPlanStatus = "draft" | "running" | "done";
 
@@ -43,71 +59,9 @@ let uid = 0;
 const makeId = () => `step-${Date.now().toString(36)}-${(uid++).toString(36)}`;
 let instances = 0;
 
-const move = <T>(list: T[], from: number, to: number) => {
-  const next = list.slice();
-  const [item] = next.splice(from, 1);
-  next.splice(to, 0, item);
-  return next;
-};
-
-/** The current translateY of an element, including one mid-transition */
-const translateOf = (el: HTMLElement) => {
-  const t = getComputedStyle(el).transform;
-  if (!t || t === "none") return 0;
-  try {
-    return new DOMMatrixReadOnly(t).m42;
-  } catch {
-    return 0;
-  }
-};
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-/** 0.8s, 12s, 1m 05s */
-const fmt = (ms: number) => {
-  const s = Math.max(0, ms) / 1000;
-  if (s < 10) return `${s.toFixed(1)}s`;
-  if (s < 60) return `${Math.round(s)}s`;
-  const r = Math.round(s);
-  return `${Math.floor(r / 60)}m ${String(r % 60).padStart(2, "0")}s`;
-};
-/** 14s, 1m 05s – for totals */
-const fmtWhole = (ms: number) => {
-  const r = Math.max(1, Math.round(ms / 1000));
-  return r < 60 ? `${r}s` : `${Math.floor(r / 60)}m ${String(r % 60).padStart(2, "0")}s`;
-};
-
-const STATUS_TEXT: Record<AgentPlanStepStatus, string> = {
-  pending: "Pending",
-  active: "In progress",
-  done: "Done",
-  failed: "Failed",
-  skipped: "Skipped",
-};
-
 type Drag = { id: string; pointer: number; ids: string[]; from: number; to: number; startY: number; scale: number; dy: number; tops: number[]; heights: number[] };
 type Work = { kind: "run" | "retry"; id?: string; state: "pending" | "error" } | null;
 type Editing = { id: string; value: string } | null;
-
-/* ---------- Icons ---------- */
-
-/** Eight rays that fade one after another – the spinner turns without rotating */
-const spinner = html`<svg class="ui-pl__spinner" viewBox="0 0 16 16">${Array.from(
-  { length: 8 },
-  (_, i) => svg`<line x1="8" y1="1.75" x2="8" y2="4.75" transform=${`rotate(${i * 45} 8 8)`} style=${`animation-delay: ${(i - 8) * 100}ms`}></line>`,
-)}</svg>`;
-// The header icon: a checklist
-const planIcon = svg`<path d="m3 7 2 2 4-4"></path><path d="m3 17 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path>`;
-const clockIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="6"></circle><path d="M8 5v3.2l2 1.3"></path>`}</svg>`;
-const gripIcon = html`<svg viewBox="0 0 16 16">${svg`<circle cx="6" cy="4" r="1.1"></circle><circle cx="10" cy="4" r="1.1"></circle><circle cx="6" cy="8" r="1.1"></circle><circle cx="10" cy="8" r="1.1"></circle><circle cx="6" cy="12" r="1.1"></circle><circle cx="10" cy="12" r="1.1"></circle>`}</svg>`;
-const doneMark = html`<svg viewBox="0 0 16 16" class="ui-pl__mark">${svg`<path d="M4.2 8.4 6.8 11l5-5.6" pathLength="1" class="ui-pl__draw"></path>`}</svg>`;
-const failedMark = html`<svg viewBox="0 0 16 16" class="ui-pl__mark">${svg`<path d="M8 4.2v4.4M8 11.6h.01"></path>`}</svg>`;
-const skippedMark = html`<svg viewBox="0 0 16 16" class="ui-pl__mark">${svg`<path d="M5 8h6"></path>`}</svg>`;
-const retryIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M13 8a5 5 0 1 1-1.6-3.7"></path><path d="M13 3v2.6h-2.6"></path>`}</svg>`;
-const upIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M8 12V4M4.5 7.5 8 4l3.5 3.5"></path>`}</svg>`;
-const downIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M8 4v8M4.5 8.5 8 12l3.5-3.5"></path>`}</svg>`;
-const removeIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path>`}</svg>`;
-const addIcon = html`<svg viewBox="0 0 16 16">${svg`<path d="M8 4.5v7M4.5 8h7"></path>`}</svg>`;
-const runIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M5.5 3.8v8.4L12 8z"></path>`}</svg>`;
 
 /**
  * A step-by-step plan from an agent: reviewed and edited as a draft, then shown while it runs.
@@ -116,6 +70,8 @@ const runIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="
  * @fires tc-run - "Run plan" or "Run again" pressed (detail: { steps: AgentPlanStep[] }, in their final order)
  * @fires tc-retry - "Retry from here" pressed on a failed step (detail: { stepId: string })
  * @fires tc-cancel - "Cancel" pressed (shown with `cancellable`); detail: null
+ * @fires tc-decision - Approve or Decline on a step that waits for a person ({ decision, step, steps }: AgentPlanDecisionDetail); cancelable – prevented, the step stays as it was
+ * @fires tc-collapsed-change - Hide steps or Show steps in the compact trail ({ collapsed }: AgentPlanCollapsedChange); cancelable – prevented, `collapsed` stays as it was
  */
 export class TcAgentPlan extends TcElement {
   static override ui = "pl";
@@ -139,6 +95,10 @@ export class TcAgentPlan extends TcElement {
   @property({ attribute: false }) accessor runner: ((steps: AgentPlanStep[]) => void | Promise<unknown>) | undefined = undefined;
   /** Called on retry (as well as tc-retry). May return a promise: the button waits, and says so if it rejects */
   @property({ attribute: false }) accessor retrier: ((stepId: string) => void | Promise<unknown>) | undefined = undefined;
+  /** A quiet, read-only trail for a chat answer or a side panel: "3/5" and Hide steps, no editing or footer */
+  @property({ type: Boolean, reflect: true }) accessor compact = false;
+  /** The compact trail folded to its header. Changed by the user unless tc-collapsed-change is prevented */
+  @property({ type: Boolean, reflect: true }) accessor collapsed = false;
 
   /** @internal */ @state() accessor editing: Editing = null;
   /** @internal */ @state() accessor adding = "";
@@ -148,7 +108,8 @@ export class TcAgentPlan extends TcElement {
   /** @internal */ @state() accessor dragId: string | null = null;
   /** @internal */ @state() accessor total: number | null = null;
 
-  private readonly hintId = `tc-pl${++instances}-hint`;
+  private readonly uid = `tc-pl${++instances}`;
+  private readonly hintId = `${this.uid}-hint`;
   private onScreenCtl = new OnScreenController(this);
   private rows = new Map<string, HTMLLIElement>();
   private tops = new Map<string, number>();
@@ -156,7 +117,7 @@ export class TcAgentPlan extends TcElement {
   private ro?: ResizeObserver;
   private refocus: string | null = null;
   private born = new Set<string>();
-  private seen = new Map<string, AgentPlanStepStatus>();
+  private seen = new Map<string, string>();
   private timers = new Set<number>();
   private drag: Drag | null = null;
   private runStart: number | null = null;
@@ -479,19 +440,22 @@ export class TcAgentPlan extends TcElement {
         this.adding = "";
       }
     }
-    const statusKey = this.steps.map((s) => `${s.id}:${s.status ?? "pending"}`).join("\n");
+    // Sub-steps are timed the same way, keyed "step/sub"
+    const all = this.steps.flatMap((s) => [[s.id, s] as const, ...(s.substeps ?? []).map((x) => [`${s.id}/${x.id}`, x] as const)]);
+    const statusKey = all.map(([k, s]) => `${k}:${s.status ?? "pending"}:${s.started ?? ""}`).join("\n");
     if (statusKey !== this.statusKey) {
       this.statusKey = statusKey;
       const now = Date.now();
-      this.steps.forEach((s) => {
+      all.forEach(([k, s]) => {
         const st = s.status ?? "pending";
         if (st === "active") {
-          if (!this.starts.has(s.id)) this.starts.set(s.id, now);
-        } else if (this.starts.has(s.id)) {
-          if (st === "done") this.measured.set(s.id, now - this.starts.get(s.id)!);
-          this.starts.delete(s.id);
+          if (s.started !== undefined) this.starts.set(k, s.started);
+          else if (!this.starts.has(k)) this.starts.set(k, now);
+        } else if (this.starts.has(k)) {
+          if (st === "done") this.measured.set(k, now - this.starts.get(k)!);
+          this.starts.delete(k);
         }
-        if (st === "pending") this.measured.delete(s.id);
+        if (st === "pending") this.measured.delete(k);
       });
     }
   }
@@ -551,13 +515,17 @@ export class TcAgentPlan extends TcElement {
     const said: string[] = [];
     this.steps.forEach((s, i) => {
       const st = s.status ?? "pending";
+      const key = s.approval ? `${st}?` : st;
       const was = this.seen.get(s.id);
-      if (!this.draft && was !== undefined && was !== st) {
-        if (st === "done") said.push(`Step ${i + 1} done: ${s.title}`);
-        if (st === "failed") said.push(`Step ${i + 1} failed: ${s.title}${s.error ? `. ${s.error}` : ""}`);
-        if (st === "skipped") said.push(`Step ${i + 1} skipped`);
+      if (!this.draft && was !== undefined && was !== key) {
+        if (was.replace("?", "") !== st) {
+          if (st === "done") said.push(`Step ${i + 1} done: ${s.title}`);
+          if (st === "failed") said.push(`Step ${i + 1} failed: ${s.title}${s.error ? `. ${s.error}` : ""}`);
+          if (st === "skipped") said.push(`Step ${i + 1} skipped`);
+        }
+        if (s.approval && st !== "done" && st !== "failed") said.push(`Step ${i + 1} needs your OK: ${s.title}`);
       }
-      this.seen.set(s.id, st);
+      this.seen.set(s.id, key);
     });
     if (said.length) this.announce(said.join(". "));
     if (changed.has("status") || changed.has("total")) {
@@ -567,17 +535,31 @@ export class TcAgentPlan extends TcElement {
 
     // The live timers: active steps and the run's elapsed time
     this.live = [];
-    this.steps.forEach((s) => {
-      if (this.draft || (s.status ?? "pending") !== "active") return;
-      const el = this.rows.get(s.id)?.querySelector<HTMLElement>(".ui-pl__aside > .ui-pl__time");
-      if (el) this.live.push({ el, since: () => this.starts.get(s.id), format: fmt });
-    });
+    if (!this.draft && !(this.compact && this.collapsed))
+      this.querySelectorAll<HTMLElement>("[data-pl-live]").forEach((el) => {
+        const k = el.dataset.plLive!;
+        this.live.push({ el, since: () => this.starts.get(k), format: fmt });
+      });
     const elapsed = this.querySelector<HTMLElement>(".ui-pl__elapsed");
     if (elapsed) this.live.push({ el: elapsed, since: () => this.runStart ?? undefined, format: fmtWhole });
     this.syncTicker();
   }
 
   private hasUpdatedOrder = false;
+
+  private decide = (step: AgentPlanStep, decision: AgentPlanDecision) => {
+    const steps = decided(this.steps, step.id, decision);
+    if (this.emit<AgentPlanDecisionDetail>("tc-decision", { decision, step, steps }, { cancelable: true })) this.steps = steps;
+  };
+
+  private toggle = () => {
+    const collapsed = !this.collapsed;
+    if (this.emit<AgentPlanCollapsedChange>("tc-collapsed-change", { collapsed }, { cancelable: true })) this.collapsed = collapsed;
+  };
+
+  private get parts(): PlanParts {
+    return { p: "pl", took: (k, given) => given ?? this.measured.get(k), fmt, words: STATUS_TEXT, decide: this.decide };
+  }
 
   /* ---------- Render ---------- */
 
@@ -639,7 +621,7 @@ export class TcAgentPlan extends TcElement {
         ${s.detail || s.tool
           ? html`<span class="ui-pl__sub">${s.detail ? html`<span class="ui-pl__detail">${s.detail}</span>` : nothing}${s.tool ? html`<code class="ui-pl__tool">${s.tool}</code>` : nothing}</span>`
           : nothing}
-        ${!draft ? html`<span class="ui-pl__sr">, ${STATUS_TEXT[st]}</span>` : nothing}
+        ${!draft ? html`<span class="ui-pl__sr">, ${STATUS_TEXT[st]}</span>${substeps(this.parts, s)}${decision(this.parts, s, true)}` : nothing}
         ${!draft && st === "failed"
           ? html`<span class="ui-pl__fail">
               <span class="ui-pl__error">${work?.kind === "retry" && work.id === s.id && work.state === "error" ? "Couldn't retry – try again" : (s.error ?? "This step failed")}</span>
@@ -663,7 +645,7 @@ export class TcAgentPlan extends TcElement {
               </span>
               <button type="button" class="ui-pl__remove" aria-label=${`Remove step ${i + 1}: ${s.title}`} @click=${() => this.removeStep(s.id)}>${removeIcon}</button>`
           : st === "active"
-            ? keyed(`live-${s.id}`, html`<span class="ui-pl__time" aria-hidden="true"></span>`)
+            ? keyed(`live-${s.id}`, html`<span class="ui-pl__time" data-pl-live=${s.id} aria-hidden="true"></span>`)
             : st === "done" && ran !== undefined
               ? html`<span class="ui-pl__time ui-pl__time--done"><span class="ui-pl__sr">took </span>${fmt(ran)}</span>`
               : st === "skipped"
@@ -711,9 +693,7 @@ export class TcAgentPlan extends TcElement {
               <span class="ui-pl__status-icon" aria-hidden="true"
                 >${phase === "running"
                   ? spinner
-                  : phase === "done"
-                    ? html`<svg viewBox="0 0 16 16" class=${ifDefined(clean ? "ui-pl__badge" : undefined)}>${svg`<circle cx="8" cy="8" r=${clean ? 7 : 6.5}></circle><path d=${clean ? "M5.2 8.2 7.1 10l3.7-4" : "M5.4 8.2 7.2 10l3.4-3.8"} pathLength="1" class="ui-pl__draw"></path>`}</svg>`
-                    : html`<svg viewBox="0 0 16 16" class=${ifDefined(clean ? "ui-pl__badge" : undefined)}>${svg`<circle cx="8" cy="8" r=${clean ? 7 : 6.5}></circle><path d=${clean ? "M8 4.8v3.8M8 11.2h.01" : "M8 4.9v3.6M8 11h.01"}></path>`}</svg>`}</span
+                  : footMark(phase === "done", clean)}</span
               >
               <span class=${clean && phase === "running" ? "ui-pl__status-label ui-pl__shimmer" : "ui-pl__status-label"}
                 >${label}${clean && phase === "running" ? keyed(label, html`<span class="ui-pl__shine" aria-hidden="true"><span>${label}</span></span>`) : nothing}</span
@@ -734,6 +714,9 @@ export class TcAgentPlan extends TcElement {
     const n = steps.length;
     const draft = this.draft;
     const clean = this.resolvedLook === "clean";
+    if (this.compact)
+      return html`${trail({ ...this.parts, steps, heading: this.heading, icon: planIcon, clean, collapsed: this.collapsed, uid: this.uid, toggle: this.toggle, retry: this.retryable ? (id) => this.retry(id) : undefined })}
+        <p class="ui-pl__sr" role="status" aria-live="polite">${this.message}</p>`;
     const foot = this.renderFoot(clean);
     const estimate = draft ? this.estimate : "";
     const count = html`<span class="ui-pl__state-label">Plan · ${n} ${n === 1 ? "step" : "steps"}</span>`;
@@ -1979,7 +1962,7 @@ export class TcAgentPlan extends TcElement {
 :where([data-look="clean"], [data-look="clean"] *).ui-pl__draw { stroke-dashoffset: 0; }
 :where([data-look="clean"], [data-look="clean"] *).ui-pl__shimmer::after { display: none; }
 }
-`;
+` + trailCss("pl");
 }
 
 if (!customElements.get("tc-agent-plan")) customElements.define("tc-agent-plan", TcAgentPlan);

@@ -46,7 +46,6 @@ readers and narrow screens.
 ### When not to use
 
 - A playbook set out phase by phase, without a free layout – use [Playbook Canvas](playbook-canvas.md).
-- Agents calling tools as a live network, laid out for you – use [Agent Graph](agent-graph.md).
 - Adding a step from a catalogue – use [Step Picker](step-picker.md), opened from this canvas's `tc-add-request`.
 - Editing one step's inputs – use [Step Inspector](step-inspector.md) for the selected step.
 
@@ -561,4 +560,3 @@ is a numbered list of the same steps.
 - [Step Picker](step-picker.md) – What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 - [Step Inspector](step-inspector.md) – One workflow step's settings – its title and each input with where it comes from, typed in or mapped from an earlier step's output as a chip ("Extract fields › amount"), what's missing in words, Test with sample, and the last run's input and output as JSON
 - [Playbook Canvas](playbook-canvas.md) – An agent workflow, phase by phase – triggers, intake, context, analysis and review as steps you add and order, with review gates, versions and a dry run
-- [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you

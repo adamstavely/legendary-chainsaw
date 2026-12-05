@@ -108,10 +108,10 @@
         "failed": {
           "type": "string"
         },
-        "running": {
+        "succeeded": {
           "type": "string"
         },
-        "succeeded": {
+        "running": {
           "type": "string"
         },
         "cancelled": {
@@ -135,19 +135,10 @@
         "model": {
           "type": "string"
         },
-        "calls": {
-          "type": "string"
-        },
         "cost": {
           "type": "string"
         },
         "tool": {
-          "type": "string"
-        },
-        "input": {
-          "type": "string"
-        },
-        "output": {
           "type": "string"
         },
         "copy": {
@@ -174,13 +165,19 @@
         "download": {
           "type": "string"
         },
-        "costliest": {
+        "output": {
           "type": "string"
         },
         "lookups": {
           "type": "string"
         },
+        "calls": {
+          "type": "string"
+        },
         "retries": {
+          "type": "string"
+        },
+        "input": {
           "type": "string"
         },
         "cached": {
@@ -190,6 +187,9 @@
           "type": "string"
         },
         "savings": {
+          "type": "string"
+        },
+        "costliest": {
           "type": "string"
         },
         "ofTotal": {

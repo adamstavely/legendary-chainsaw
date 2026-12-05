@@ -31,6 +31,10 @@ export class ApprovalCard {
   @Input() set icon(v: TcApprovalCard["icon"]) {
     this.#el.icon = v;
   }
+  /** Who asks: their avatar (or initials) in the header tile, their name and model before the description */
+  @Input() set agent(v: TcApprovalCard["agent"]) {
+    this.#el.agent = v;
+  }
   /** Key-value rows in the preview, e.g. To, Subject, Scheduled */
   @Input() set details(v: TcApprovalCard["details"]) {
     this.#el.details = v;
@@ -78,6 +82,26 @@ export class ApprovalCard {
   @Input() set alwaysLabel(v: TcApprovalCard["alwaysLabel"]) {
     this.#el.alwaysLabel = v;
   }
+  /** How long an approval may hold – "once", "timed" (`duration` minutes), "always" – offered as "How long" in place of "Always allow"; never "always" with risk="high" */
+  @Input() set scopes(v: TcApprovalCard["scopes"]) {
+    this.#el.scopes = v;
+  }
+  /** The "How long" choice */
+  @Input() set scope(v: TcApprovalCard["scope"]) {
+    this.#el.scope = v;
+  }
+  /** Minutes a "timed" approval holds */
+  @Input() set duration(v: TcApprovalCard["duration"] | `${number}`) {
+    this.#el.duration = typeof v === "string" ? Number(v) : v;
+  }
+  /** The "How long" group's name */
+  @Input() set scopesLabel(v: TcApprovalCard["scopesLabel"]) {
+    this.#el.scopesLabel = v;
+  }
+  /** The resolved row's button that takes a timed or always approval back */
+  @Input() set revokeLabel(v: TcApprovalCard["revokeLabel"]) {
+    this.#el.revokeLabel = v;
+  }
   /** The Approve button's label */
   @Input() set approveLabel(v: TcApprovalCard["approveLabel"]) {
     this.#el.approveLabel = v;
@@ -89,6 +113,26 @@ export class ApprovalCard {
   /** The Edit button's label (shown with `editable`) */
   @Input() set editLabel(v: TcApprovalCard["editLabel"]) {
     this.#el.editLabel = v;
+  }
+  /** Shows "Ask for changes": a note, then the status "changes-requested" with it */
+  @Input() set allowChanges(v: TcApprovalCard["allowChanges"] | "" | "true" | "false") {
+    this.#el.allowChanges = typeof v === "string" ? v !== "false" : v;
+  }
+  /** The "Ask for changes" button's label */
+  @Input() set askChangesLabel(v: TcApprovalCard["askChangesLabel"]) {
+    this.#el.askChangesLabel = v;
+  }
+  /** The note's label */
+  @Input() set noteLabel(v: TcApprovalCard["noteLabel"]) {
+    this.#el.noteLabel = v;
+  }
+  /** The note's Send button label */
+  @Input() set sendLabel(v: TcApprovalCard["sendLabel"]) {
+    this.#el.sendLabel = v;
+  }
+  /** The note's Cancel button label */
+  @Input() set cancelLabel(v: TcApprovalCard["cancelLabel"]) {
+    this.#el.cancelLabel = v;
   }
   /** Show ⌘↵ / Esc hints on the buttons (the shortcuts work either way). Default true */
   @Input() set shortcuts(v: TcApprovalCard["shortcuts"] | "" | "true" | "false") {
@@ -186,12 +230,28 @@ export class ApprovalCard {
   @Input() set changesLabel(v: TcApprovalCard["changesLabel"]) {
     this.#el.changesLabel = v;
   }
+  /** One agent run's requests: set, the card is their stack – the first pending one on top as a card of its own (`heading` and `description` name the run), the decided ones listed below */
+  @Input() set requests(v: TcApprovalCard["requests"]) {
+    this.#el.requests = v;
+  }
+  /** The stack's words, merged over defaultApprovalStackLabels */
+  @Input() set stackLabels(v: TcApprovalCard["stackLabels"]) {
+    this.#el.stackLabels = v;
+  }
+  /** The clock, epoch ms, for the requests' "6m ago" and a timed approval's countdown – unset, request times show the time of day and the card keeps its own */
+  @Input() set now(v: TcApprovalCard["now"] | `${number}`) {
+    this.#el.now = typeof v === "string" ? Number(v) : v;
+  }
+  /** Locale for the requests' time of day */
+  @Input() set locale(v: TcApprovalCard["locale"]) {
+    this.#el.locale = v;
+  }
   /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
   @Input() set look(v: TcApprovalCard["look"]) {
     this.#el.look = v;
   }
   /**
-   * The card was approved, denied or expired; detail `{ status }`, plus `{ args, edited }` on approve with `editableArgs`. Cancelable: preventDefault() keeps the status (controlled use)
+   * The card was approved, denied, sent back with a note or expired; detail `{ status }`, plus `{ args, edited }` on approve with `editableArgs`, `{ scope, until }` with `scopes` and `{ note }` for "changes-requested". Cancelable: preventDefault() keeps the status (controlled use)
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-status-change") readonly tcStatusChange = new EventEmitter<CustomEvent<{ status: TcApprovalCard["status"] }>>();
@@ -220,4 +280,24 @@ export class ApprovalCard {
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-evidence-select") readonly tcEvidenceSelect = new EventEmitter<CustomEvent<{ evidence: TcApprovalCard["evidence"]; index: unknown }>>();
+  /**
+   * A "How long" choice was picked; detail `{ scope }`. Cancelable: preventDefault() keeps `scope`
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-scope-change") readonly tcScopeChange = new EventEmitter<CustomEvent<{ scope: TcApprovalCard["scope"] }>>();
+  /**
+   * Revoke was pressed on a timed or always approval; detail `{ scope }`. Cancelable: prevented, it stays approved; else the status goes back to "pending"
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-revoke") readonly tcRevoke = new EventEmitter<CustomEvent<{ scope: TcApprovalCard["scope"] }>>();
+  /**
+   * A timed approval ran out, once; detail `{ until }`
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-grant-expire") readonly tcGrantExpire = new EventEmitter<CustomEvent<{ until: unknown }>>();
+  /**
+   * With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }`. Cancelable: preventDefault() keeps `requests` (controlled use)
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-requests-change") readonly tcRequestsChange = new EventEmitter<CustomEvent<{ requests: TcApprovalCard["requests"]; request: unknown; status: TcApprovalCard["status"]; note?: unknown; args?: TcApprovalCard["args"]; edited?: unknown }>>();
 }

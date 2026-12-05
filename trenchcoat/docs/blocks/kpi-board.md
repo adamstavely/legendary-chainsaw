@@ -45,7 +45,6 @@ its new value while the lines draw in again.
 
 - One metric over time on its own – use [KPI Chart](../components/kpi-chart.md).
 - How a total splits into parts – use [Breakdown Chart](../components/breakdown-chart.md).
-- Progress against a target or plan – use [Plan vs Actual](../components/plan-vs-actual.md).
 - Consumption against a limit or quota – use [Usage Meter](../components/usage-meter.md).
 
 ## Anatomy
@@ -558,7 +557,6 @@ number, and reads the final one afterwards.
 
 - [KPI Chart](../components/kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 - [Breakdown Chart](../components/breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
-- [Plan vs Actual](../components/plan-vs-actual.md) – An agent's plan against what really happens – every step's bar grows over its dashed planned ghost, overruns turn amber, the steps after it slide right, and the expected finish moves away from the planned one
 - [Usage Meter](../components/usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 
 ## Changelog

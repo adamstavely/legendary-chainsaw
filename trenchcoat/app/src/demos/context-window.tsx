@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type * as UI from "../../../src/elements/react";
-import type { ContextPart } from "../../../src/elements/react";
+import type { ContextCompactionSummary, ContextPart } from "../../../src/elements/react";
 
 /* The conversation keeps growing while you watch, so the percentage creeps toward the amber warning. Remove files
    or tools to free room, press Compact on the conversation (the cells shimmer for a moment), or New chat to start
-   over. */
+   over. Left alone near the limit, the agent compacts on its own: the status says so, then the line under the parts
+   adds up what it kept, summarized and dropped. */
 
 const Logo = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
@@ -39,23 +40,52 @@ const initial = (): ContextPart[] => [
 ];
 
 const LIMIT = 200_000;
+const total = (ps: ContextPart[]) => ps.reduce((n, p) => n + (p.items ? p.items.reduce((m, i) => m + i.tokens, 0) : p.tokens ?? 0), 0);
 
 export default function Demo({ ui }: { ui: typeof UI }) {
   const { ContextWindow } = ui;
   const [parts, setParts] = useState<ContextPart[]>(initial);
+  const [status, setStatus] = useState("");
+  const [compaction, setCompaction] = useState<ContextCompactionSummary | null>(null);
+  const used = total(parts);
+  const latest = useRef(parts);
+  latest.current = parts;
 
   // Every turn adds to the conversation, up to just under the limit
   useEffect(() => {
     const id = setInterval(() => {
       setParts((ps) => {
-        const used = ps.reduce((n, p) => n + (p.items ? p.items.reduce((m, i) => m + i.tokens, 0) : p.tokens ?? 0), 0);
-        if (used > LIMIT * 0.97) return ps;
+        if (total(ps) > LIMIT * 0.9) return ps;
         const add = Math.round(1800 + Math.random() * 3200);
         return ps.map((p) => (p.id === "chat" ? { ...p, tokens: (p.tokens ?? 0) + add } : p));
       });
     }, 2000);
     return () => clearInterval(id);
   }, []);
+
+  // Near the limit the agent compacts on its own: the log is dropped, the conversation folded into a summary
+  useEffect(() => {
+    if (used > LIMIT * 0.9 && !status) setStatus("Compacting");
+  }, [used, status]);
+  useEffect(() => {
+    if (status !== "Compacting") return;
+    const id = setTimeout(() => {
+      const ps = latest.current;
+      const chat = ps.find((p) => p.id === "chat")?.tokens ?? 0;
+      const log = ps.find((p) => p.id === "files")?.items?.find((i) => i.id === "log");
+      const summary = Math.round(chat * 0.2);
+      setCompaction({
+        before: total(ps),
+        kept: ps.filter((p) => p.id !== "chat").flatMap((p) => p.items?.filter((i) => i !== log) ?? [{ id: p.id, label: p.label, tokens: p.tokens ?? 0 }]),
+        summarized: [{ id: "chat", label: "Conversation", tokens: chat }],
+        summary,
+        dropped: log ? [log] : [],
+      });
+      setParts(ps.map((p) => (p.id === "chat" ? { ...p, tokens: summary } : p.items ? { ...p, items: p.items.filter((i) => i !== log) } : p)));
+      setStatus("");
+    }, 1800);
+    return () => clearTimeout(id);
+  }, [status]);
 
   return (
     <div style={{ width: "100%", maxWidth: 480 }}>
@@ -65,6 +95,8 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         modelIcon={<Logo />}
         parts={parts}
         limit={LIMIT}
+        status={status}
+        compaction={compaction}
         warnAt={0.8}
         onRemoveItem={(partId, itemId) =>
           setParts((ps) => ps.map((p) => (p.id === partId && p.items ? { ...p, items: p.items.filter((i) => i.id !== itemId) } : p)))
@@ -77,7 +109,13 @@ export default function Demo({ ui }: { ui: typeof UI }) {
             }, 1600),
           )
         }
-        action={{ label: "New chat", onClick: () => setParts(initial()) }}
+        action={{
+          label: "New chat",
+          onClick: () => {
+            setParts(initial());
+            setCompaction(null);
+          },
+        }}
       />
     </div>
   );

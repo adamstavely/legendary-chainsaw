@@ -40,6 +40,14 @@
     "rerunnable": {
       "type": "boolean",
       "description": "Shows \"Run again\" once the plan is done (fires tc-run)"
+    },
+    "compact": {
+      "type": "boolean",
+      "description": "A quiet, read-only trail for a chat answer or a side panel: \"3/5\" and Hide steps, no editing or footer"
+    },
+    "collapsed": {
+      "type": "boolean",
+      "description": "The compact trail folded to its header. Changed by the user unless tc-collapsed-change is prevented"
     }
   },
   "additionalProperties": false,
@@ -71,6 +79,21 @@
         "error": {
           "type": "string",
           "description": "Shown under a failed step"
+        },
+        "started": {
+          "type": "number",
+          "description": "When it started, epoch ms – the live timer counts from it (else from when the plan saw it go active)"
+        },
+        "substeps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AgentPlanSubstep"
+          },
+          "description": "The smaller steps it branches into, shown while it's the current step"
+        },
+        "approval": {
+          "type": "boolean",
+          "description": "Waiting for a person now: \"Needs your OK\" with Approve and Decline (tc-decision)"
         }
       },
       "required": [
@@ -88,6 +111,35 @@
         "pending",
         "skipped"
       ]
+    },
+    "AgentPlanSubstep": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/AgentPlanStep"
+        },
+        "title": {
+          "$ref": "#/definitions/AgentPlanStep"
+        },
+        "status": {
+          "$ref": "#/definitions/AgentPlanStep"
+        },
+        "duration": {
+          "$ref": "#/definitions/AgentPlanStep"
+        },
+        "started": {
+          "$ref": "#/definitions/AgentPlanStep"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "duration",
+        "started"
+      ],
+      "additionalProperties": false,
+      "description": "A smaller step inside a step"
     }
   }
 }

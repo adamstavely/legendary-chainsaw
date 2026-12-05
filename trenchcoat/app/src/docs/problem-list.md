@@ -20,7 +20,6 @@ the page passes `problems` and a `status`, and decides what opening one or apply
 ## When not to use
 
 - Whether checks passed, without their details – use `check-status`.
-- A finding that needs evidence and a review, such as a security finding – use `agent-findings`.
 - Raw tool output – use `terminal`.
 
 ## Anatomy

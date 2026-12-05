@@ -43,13 +43,25 @@
         "failed",
         "queued",
         "retrying",
-        "running"
+        "running",
+        "skipped"
       ],
       "description": "The state every other cell steps back from (null: none). Changed by the user unless a tc-filter-change listener calls preventDefault()"
     },
     "heading": {
       "type": "string",
       "description": "The title in the header"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/FanoutFinding"
+      },
+      "description": "What the workers found, any order (newest first by `at`) – a feed under the grid, scoped to the kept task"
+    },
+    "openFinding": {
+      "type": "string",
+      "description": "The open finding's id (null: none). Changed by the user unless a tc-open-finding-change listener calls preventDefault()"
     }
   },
   "additionalProperties": false,
@@ -92,6 +104,10 @@
         "error": {
           "type": "string",
           "description": "What went wrong – shown in the window of a failed or retrying task"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why it didn't finish, in a few words – failed and skipped tasks are grouped by it once the job ends (default: `error`)"
         }
       },
       "required": [
@@ -108,7 +124,55 @@
         "failed",
         "queued",
         "retrying",
-        "running"
+        "running",
+        "skipped"
+      ]
+    },
+    "FanoutFinding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "task": {
+          "type": "string",
+          "description": "The id of the task that found it"
+        },
+        "severity": {
+          "$ref": "#/definitions/FanoutSeverity"
+        },
+        "title": {
+          "type": "string",
+          "description": "What's wrong, in a line"
+        },
+        "detail": {
+          "type": "string",
+          "description": "More about it, shown when it's opened"
+        },
+        "at": {
+          "type": "number",
+          "description": "When it was found, on the tasks' clock"
+        },
+        "location": {
+          "type": "string",
+          "description": "Where it is, such as a file and line"
+        }
+      },
+      "required": [
+        "id",
+        "severity",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "FanoutSeverity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "info",
+        "low",
+        "medium"
       ]
     }
   }

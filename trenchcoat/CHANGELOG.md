@@ -1,9 +1,151 @@
 # Changelog
 
-## Unreleased – Screens removed; shared internals and a size budget
+## Unreleased – Screens removed; a leaner Agents category; shared internals and a size budget
 
 - **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
+
+### Agents: showcase elements removed
+
+**Breaking:** fifteen agent elements are removed. Each one was mostly a visual showcase: no block or other element was built on it, and an element that stays covers the job. Their React and Angular wrappers, generative-UI schemas and docs pages go with them.
+
+| Removed | Use instead |
+|---|---|
+| `tc-agent-graph` | [Agent Tree](#/agent-tree) for who started whom, [Trace Waterfall](#/trace-waterfall) for the calls |
+| `tc-agent-cursors` | [Live View](#/live-view) to watch an agent work, [Inline Diff](#/inline-diff) for its suggestions |
+| `tc-agent-queue` | [Fan-out Grid](#/fan-out-grid) |
+| `tc-agent-sequence` | [Trace Waterfall](#/trace-waterfall) |
+| `tc-agent-handoff` | [Handoff Brief](#/handoff-brief), and [Collaboration Stream](#/collaboration-stream) for what agents pass each other |
+| `tc-cost-waterfall` | [Run Receipt](#/run-receipt), or [Trace Waterfall](#/trace-waterfall) for cost per span |
+| `tc-decision-tree` | [Decision Card](#/decision-card) |
+| `tc-delegate-board` | [Agent Inbox](#/agent-inbox) |
+| `tc-diff-timeline` | [Diff Viewer](#/diff-viewer) and [Change List](#/change-list) |
+| `tc-judge-bracket` | [Parallel Attempts](#/parallel-attempts) |
+| `tc-memory-graph` | [Memory Panel](#/memory-panel) |
+| `tc-plan-vs-actual` | [Agent Plan](#/agent-plan) |
+| `tc-revision-loop` | [Parallel Attempts](#/parallel-attempts) and [Eval Scorecard](#/eval-scorecard) |
+| `tc-root-cause-tree` | [Trace Waterfall](#/trace-waterfall) |
+| `tc-scheduled-runs` | [Schedule Card](#/schedule-card) and [Trigger Builder](#/trigger-builder) |
+
+### Agents: duplicates folded into the element they repeated
+
+**Breaking:** seven agent elements are removed. Each repeated an element that stays, and what it added that products need now lives in that element. As before, their wrappers, schemas and docs pages go with them.
+
+- **Approval Gates is removed** – use [Approval Card](#/approval-card) with `requests`: the run's requests as a stack, the first pending one on top as an approval card of its own (diff, arguments, Ask for changes), a strip in words above it and the Decided list below.
+
+  | Approval Gates | Approval Card |
+  |---|---|
+  | `<tc-approval-gates>` | `<tc-approval-card .requests=${…}>` |
+  | `run` | `description` |
+  | `gates: ApprovalGate[]` | `requests: ApprovalRequest[]` |
+  | gate `title` / `reason` | request `heading` / `description` |
+  | gate `agent: "Writer"` | request `agent: { name: "Writer" }` |
+  | gate `kind`, `at`, `diff`, `args`, `holds`, `blocking`, `decidedAt`, `note`, `edited`, `originalArgs` | the same names |
+  | status `"open"` / `"rejected"` | `"pending"` / `"denied"` (`"approved"`, `"changes-requested"` unchanged) |
+  | "Change it first" | `editable-args` on the card |
+  | `onDecide({ gate, decision, note, args, edited })` | `onApprove({ request, args, edited })` for approvals; denials and notes come through `tc-requests-change` |
+  | `tc-gates-change` | `tc-requests-change { requests, request, status, note?, args?, edited? }` |
+  | `labels`, `defaultApprovalGatesLabels` | `stackLabels`, `defaultApprovalStackLabels` |
+  | `--tc-approval-gates-peek` | `--tc-approval-card-peek` |
+  | React `gates` / `defaultGates` / `onGatesChange` | `requests` / `defaultRequests` / `onRequestsChange` |
+
+  No counterpart: the cancelable `tc-decide`; `onDecide` promises for Reject and Ask for changes (only approvals take a promise, through `onApprove`); "Full context" (`context.before` / `context.touches` – use the request's `why`, `details` or `evidence`); controlled `expanded` / `tc-expanded-change`; `--tc-approval-gates-mark` / `--tc-approval-gates-spin`.
+
+- **Permission Request is removed** – use [Approval Card](#/approval-card) with `scopes` and `agent`: "How long" – just once, for `duration` minutes, or always – in place of "Always allow". A timed approval counts down with a draining bar and Revoke. Approval Card also gains Ask for changes (`allow-changes`, status `"changes-requested"`), `now` and `locale`.
+
+  | Permission Request | Approval Card |
+  |---|---|
+  | `<tc-permission-request>` | `<tc-approval-card .scopes=${["once", "timed", "always"]}>` |
+  | `agent: { name, model, avatar }` | the same |
+  | `action="push to main"` | `heading="Push to main"` |
+  | `target`, `toolIcon` | `description`, `icon` |
+  | `reason` | `why` (or `description`) |
+  | `preview: [{ id, label, meta }]`, `previewTitle` | `details: [{ label, value }]` (or `preview` content) |
+  | `risk: "safe" / "risky" / "destructive"` | `risk: "low" / "medium" / "high"` (high never offers "always") |
+  | `scopes`, `scope`, `duration`, `tc-scope-change`, `now` | the same |
+  | `decision` / `tc-decision-change` | `status` / `tc-status-change { status, scope, until }` |
+  | Revoke (`tc-decision-change` with `null`) | `tc-revoke { scope }`, then status `"pending"` |
+  | `tc-expire { decision }` | `tc-grant-expire { until }` |
+  | Enter allows, Esc denies | ⌘↵ approves, Esc denies |
+  | React `onDecisionChange` | `onStatusChange(status, { scope, until })`, `onRevoke`, `onGrantExpire` |
+
+  No counterpart: emergency access (the `"emergency"` scope, `urgencies`, `emergencyNote`, `emergencyRemaining`, `emergencyEnded`, `reviewDue`, `tc-emergency-request`); the preview's "N more" (`previewLimit`); "Ask again" on an expired right (set `status="pending"`).
+
+- **Agent Trail is removed** – use [Agent Plan](#/agent-plan) with `compact` and `status="running"`. Agent Plan also gains `substeps`, `approval` (Approve / Decline with `tc-decision`) and `started` on its steps, in the full and the compact plan.
+
+  | Agent Trail | Agent Plan |
+  |---|---|
+  | `<tc-agent-trail>` | `<tc-agent-plan compact status="running">` |
+  | `steps: AgentTrailStep[]` | `steps: AgentPlanStep[]` |
+  | step `status: "running"` | `status: "active"` |
+  | step `status: "waiting"` | `approval: true` (the step's `status` stays as it is) |
+  | step `started` / `ended` | `started` and `duration` (ms); the plan also measures them itself |
+  | step `detail` | `detail` (and `error` on a failed step) |
+  | `substeps: AgentTrailSubstep[]` | `substeps: AgentPlanSubstep[]` (`id`, `title`, `status`, `duration`, `started`) |
+  | `collapsed`, `tc-collapsed-change`; React `defaultCollapsed`, `onCollapsedChange` | the same |
+  | `tc-decision` `{ decision, step }`; React `onTcDecision` | `tc-decision` `{ decision, step, steps }`; React `onDecision(decision, step, steps)` – a declined step's `error` is "Declined" |
+  | `--tc-atr-mark`, `--tc-atr-sub-mark`, `--tc-atr-light` | `--tc-pl-tmark`, `--tc-pl-submark`, `--tc-pl-light` |
+
+  `description`, `now` (a fixed clock), `labels` / `defaultAgentTrailLabels`, `agentTrailClock()` and the `ticking` getter have no counterpart: Agent Plan has no subtitle or renameable words, runs its own clock, and shows times as "12s" / "1m 05s".
+
+- **Context Map is removed** – use [Context Window](#/context-window) with `status` and `compaction`. `status` says what the agent is doing ("Compacting") in the tray and announces it; `compaction` sums up the last compaction under the parts – before → now, and what was kept, summarized and dropped. Context Window draws the window as a field of cells grouped into parts rather than a treemap of tiles.
+
+  | Context Map | Context Window |
+  |---|---|
+  | `blocks: ContextBlock[]` (`id`, `label`, `kind`, `tokens`) | `parts: ContextPart[]` – one part per kind, each file or tool an `items` entry (`{ id, label, tokens }`) |
+  | `limit`, `model`, `modelIcon`, `status`, `look` | the same |
+  | `heading` (default "Context") | `heading` (default "Context window"; `title` in React) |
+  | `compaction: ContextCompaction` (`before` blocks, `summarized` / `dropped` ids, `summary` id) | `compaction: ContextCompactionSummary` (`before` tokens, `kept` / `summarized` / `dropped` items, `summary` tokens) |
+  | `compaction={null}` ("Not compacted yet") | leave `compaction` unset |
+  | amber from 80%, red from 95% | `warn-at` (0.8 by default), red from 95% |
+
+  No counterpart: the treemap and its hover and pinned cards (`detail`, `icon`, `items`, `kind` on a block); `agents` / `agent` and `tc-agent-change` – put an agent picker beside the card and swap `parts`, `limit` and `model`; the Before/After toggle (`view`, `tc-view-change`), which the compaction line replaces; `tc-select` on a tile; the `--tc-context-map-*` kind colours.
+
+- **Partial Results is removed** – use [Fan-out Grid](#/fan-out-grid), which now says what didn't finish once a job ends – "34 of 40 finished · 6 didn't" – with the failed and skipped tasks grouped by `reason`, biggest group first, and a Retry on each failed one. Tasks gain a `skipped` status. Pass every item as a task.
+
+  | Partial Results | Fan-out Grid |
+  |---|---|
+  | `items: PartialResultItem[]` | `tasks: FanoutTask[]` (every task, not only the unfinished ones) |
+  | `item.status` `done` / `failed` / `skipped` | `task.status` `done` / `failed` / `skipped` |
+  | `item.reason` | `task.reason` (falls back to `task.error`) |
+  | `item.detail` | `task.error` |
+  | `heading` / `description` | `heading` / `job` |
+  | `tc-retry` `{ ids, items }` | `onRetry(ids)` – from a task's own Retry or Retry failed; return a promise to show them retrying |
+  | `collapsed` / `tc-collapsed-change` | groups open and close inside the element |
+
+  Continue (`tc-continue`), Download the list (`tc-export`), `hide-continue` / `hide-download`, `variant="notice"`, `labels` and `locale` have no counterpart: put Continue and Download on the page beside the grid.
+
+- **Agent Findings is removed** – use [Fan-out Grid](#/fan-out-grid) with `findings`: a feed under the grid of what the workers found, newest first, with severity in words and a mark, totals by severity, and new findings announced politely. Keeping a task's cell scopes the feed to that task.
+
+  | Agent Findings | Fan-out Grid |
+  |---|---|
+  | `agents: AgentFindingsAgent[]` | `tasks: FanoutTask[]` (`worker` names who did it) |
+  | `findings: AgentFinding[]` | `findings: FanoutFinding[]` |
+  | `finding.agent` | `finding.task` (the task's id) |
+  | `finding.severity` / `title` / `detail` / `at` / `location` | the same |
+  | `selected` / `tc-selected-change` `{ selected, finding }` | `openFinding` / `tc-open-finding-change` `{ openFinding, finding }` (React `onOpenFindingChange`) |
+  | `agentFilter` / `tc-agent-filter-change` | keep a task (`selected`) to scope the feed to it |
+  | `now` | `now` or `elapsed` – the grid's clock |
+  | `heading` / `description` | `heading` / `job` |
+
+  `severityFilter`, per-agent progress rows (`checked` / `total`, `activity`, per-agent severity counts), `layout="stacked"`, `labels` and `locale` have no counterpart.
+
+- **Tool Access Map is removed** – use [Tool Permissions](#/tool-permissions). It now takes `usage` (agent → `"tool/scope"` → `{ calls, last }`), so each cell says how much that agent has used the scope ("9× · Nov 27") or "Unused", and a right nobody uses can be taken away.
+
+  | Tool Access Map | Tool Permissions |
+  |---|---|
+  | `agent` + `tools` (one agent, its tools in a ring) | `agents` (columns) + `tools` with `scopes` (rows) |
+  | `access: "none"` / "No access" | Deny in `value` |
+  | a tool's `calls` – count and "Last call" | `usage[agent]["tool/scope"] = { calls, last }` |
+  | "Not used yet" | no `usage` entry – the cell reads "Unused" |
+  | `agents` / `agentId` tabs | every agent side by side as a column |
+  | `locale`, `heading`, `description`, `look` | the same |
+
+  Live-run state has no counterpart – running and failed tools, the list of calls with their arguments and results, Replay (`tc-replay`), `tc-selected-change`, the `calls` feed, and the ring with its links, pulse and `--tc-tam-*` properties: use [Trace Waterfall](#/trace-waterfall) and [Tool Call Card](#/tool-call-card) for a run.
+
+### Gallery: components moved out of Agents
+
+Eval Criteria Editor, Review Queue and Failure Clusters move to **AI configuration** beside the other evaluation pieces, and Fallback Chain beside Model Routing. Request Log and Test Run Result move to **Workspace & sessions** beside Network Log and Check Status. Their tags and APIs are unchanged.
 
 ## 0.37.1 – Lanes, routing, critical paths and more; settings controls enabled again
 

@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: stable
-related: context-tray, compact-breakdown, usage-meter, context-map
+related: context-tray, compact-breakdown, usage-meter, budget-guard
 ---
 
 ## Overview
@@ -10,20 +10,23 @@ What fills an AI model's context right now, and what someone can do about it. Th
 each a slice of the token limit, coloured by what sits in it – the system prompt, tools, files, the conversation,
 memory – with the empty cells as the room that's left. People can open a part to remove single files or tools, and
 compact the conversation: its cells shimmer while it works, then most of them clear. The percentage turns amber as
-the window nears its limit, and the caption says how much is left.
+the window nears its limit, and the caption says how much is left. When an agent works on its own, `status` says what
+it's doing ("Reading files", "Compacting"), and after a compaction `compaction` adds it up under the parts: how big the
+window was and is now, and how much was kept, folded into a summary or dropped.
 
 ## When to use
 
 - A chat or agent screen where long sessions run out of context and people need to see why.
 - Letting people free room themselves – dropping a large file, a tool they don't need, or compacting the history.
 - A settings or debug panel that explains what a model is being sent.
+- Long-running agents that compact their context, where people want to see what the compaction cost.
 
 ## When not to use
 
 - Showing each attachment as a chip in the composer, with its weight – use `context-tray`.
-- Explaining what a compaction kept and dropped – use `compact-breakdown`.
+- Going through what a compaction kept and dropped item by item – use `compact-breakdown`; `compaction` here is one line.
 - Usage against a plan or a billing limit – use `usage-meter`.
-- A map of which sources an answer drew on – use `context-map`.
+- Spend and token caps that stop a run – use `budget-guard`.
 
 ## Anatomy
 
@@ -31,8 +34,9 @@ the window nears its limit, and the caption says how much is left.
 2. **Figure** `.ui-cw__figure` – tokens used, “of 200K tokens” and the percentage
 3. **Field** `.ui-cw__field` – the cells, coloured by part, empty for the room left
 4. **Parts** `.ui-cw__parts` – one row per part, with its swatch, Compact and size
-5. **Caption** `.ui-cw__caption` – what's left, what was saved, or the hovered part's share
-6. **Action** `.ui-cw__action` – an optional button such as “New chat”
+5. **Compaction line** `.ui-cw__fates` – with `compaction`: before → now, then kept, summarized and dropped
+6. **Caption** `.ui-cw__caption` – the `status`, what's left, what was saved, or the hovered part's share
+7. **Action** `.ui-cw__action` – an optional button such as “New chat”
 
 ## Looks
 
@@ -59,7 +63,9 @@ percent”; the field, the rolling numbers and the hover caption are hidden. Par
 `aria-expanded` and `aria-controls`; closed item lists are inert. Compact is named “Compact Conversation”, then
 “Conversation is compacted”, and is `aria-disabled` while another compaction runs. A status region announces results
 and warnings: “Compacting Conversation…”, “Saved 18K tokens”, “Couldn't compact Conversation – try again”, “Removed
-billing-spec.md”, “Context window is almost full” and “Context window is full”.
+billing-spec.md”, “Context window is almost full” and “Context window is full”. It also reads out `status` while it's
+set, and a new `compaction` once, in words: “Last compaction: 186K to 54K tokens, 7 kept (112K), 3 summarized (66K into
+8.6K), 1 dropped (15.6K)”. The compaction line is a note with that same name.
 
 ## Content
 
@@ -67,6 +73,7 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 - Label items by the file or tool name people attached – “billing-spec.md”, “GitHub”.
 - Keep `model` to the model's short name, e.g. “Opus 5.5”.
 - Make the action a next step in two words or fewer: “New chat”.
+- Keep `status` to a word or two in the present: “Compacting”, “Reading files”. Clear it when the agent is idle.
 
 ## Do
 
@@ -76,6 +83,7 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 - Return a promise from `onCompact` and reject it on failure – the cells shimmer until it settles and the caption says
   when it failed.
 - Update `parts` when an item is removed or a compaction finishes; the card keeps its own change only until you do.
+- When the agent compacts on its own, set `status` while it runs, then pass the new `parts` and the `compaction` together.
 
 ## Don't
 
@@ -102,6 +110,8 @@ billing-spec.md”, “Context window is almost full” and “Context window is
     await fetch(`/api/compact/${partId}`, { method: "POST", signal });
   };
   ctx.addEventListener("tc-remove-item", (e) => console.log(e.detail.partId, e.detail.itemId));
+  // After the agent compacted on its own: what it was, and where things went
+  ctx.compaction = { before: 186000, summarized: [{ id: "r1", label: "run_tests", tokens: 26400 }], summary: 8600 };
 </script>
 ```
 

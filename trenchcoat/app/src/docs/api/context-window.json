@@ -86,6 +86,22 @@
      "readonly": false
     },
     {
+     "name": "status",
+     "attribute": "status",
+     "type": "string",
+     "default": "\"\"",
+     "description": "What the agent is doing, a word or two – e.g. \"Compacting\", \"Reading files\"; shown in the tray and announced",
+     "readonly": false
+    },
+    {
+     "name": "compaction",
+     "attribute": null,
+     "type": "ContextCompactionSummary | null | undefined",
+     "default": "undefined",
+     "description": "The last compaction, added up under the parts: before → now, and what was kept, summarized and dropped",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -326,7 +342,8 @@
    "data": [
     "parts",
     "modelIcon",
-    "onCompact"
+    "onCompact",
+    "compaction"
    ],
    "attributes": [
     {
@@ -356,6 +373,10 @@
     {
      "name": "columns",
      "attribute": "columns"
+    },
+    {
+     "name": "status",
+     "attribute": "status"
     }
    ],
    "events": [
@@ -649,7 +670,7 @@
   "windowed": false
  },
  "size": {
-  "min": 56828,
-  "gzip": 14217
+  "min": 59473,
+  "gzip": 14898
  }
 }

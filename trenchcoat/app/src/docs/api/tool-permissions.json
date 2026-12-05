@@ -94,6 +94,22 @@
      "readonly": false
     },
     {
+     "name": "usage",
+     "attribute": null,
+     "type": "ToolPermissionUsage | undefined",
+     "default": "undefined",
+     "description": "How much each agent used each scope, shown under its cell; unset shows none",
+     "readonly": false
+    },
+    {
+     "name": "locale",
+     "attribute": "locale",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "Locale for the dates in `usage`",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -315,7 +331,8 @@
     "tools",
     "value",
     "saved",
-    "presets"
+    "presets",
+    "usage"
    ],
    "attributes": [
     {
@@ -341,6 +358,10 @@
     {
      "name": "resetLabel",
      "attribute": "reset-label"
+    },
+    {
+     "name": "locale",
+     "attribute": "locale"
     }
    ],
    "events": [
@@ -591,7 +612,7 @@
   "windowed": false
  },
  "size": {
-  "min": 46237,
-  "gzip": 12419
+  "min": 47648,
+  "gzip": 12952
  }
 }

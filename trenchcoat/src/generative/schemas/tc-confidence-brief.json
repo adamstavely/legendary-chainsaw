@@ -33,10 +33,10 @@
     "confidenceLabels": {
       "type": "object",
       "properties": {
-        "low": {
+        "high": {
           "type": "string"
         },
-        "high": {
+        "low": {
           "type": "string"
         },
         "moderate": {

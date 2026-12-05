@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: relationship-graph, agent-graph, chord-chart, sankey-chart
+related: relationship-graph, chord-chart, sankey-chart
 ---
 
 ## Overview
@@ -22,8 +22,8 @@ double-click it, or call `unpin()`, to let it go. The layout has no randomness: 
 picture, and a changed graph starts from the last layout, so nodes glide rather than jump. Above `canvas-threshold`
 nodes (1,500 by default) the links are painted on a canvas under the drawing.
 
-Unlike [Relationship Graph](#/relationship-graph), nothing is put in the middle, and unlike
-[Agent Graph](#/agent-graph) it isn't about agents and their calls: the layout comes from the links alone.
+Unlike [Relationship Graph](#/relationship-graph), nothing is put in the middle: the layout comes from the links
+alone.
 
 ## When to use
 
@@ -34,7 +34,6 @@ Unlike [Relationship Graph](#/relationship-graph), nothing is put in the middle,
 ## When not to use
 
 - One person or organisation and their connections, ring by ring – use [Relationship Graph](#/relationship-graph).
-- Agents, their tools and live calls – use [Agent Graph](#/agent-graph).
 - How much a handful of groups exchange – use [Chord Chart](#/chord-chart).
 - Amounts flowing one way through stages – use [Sankey Chart](#/sankey-chart).
 

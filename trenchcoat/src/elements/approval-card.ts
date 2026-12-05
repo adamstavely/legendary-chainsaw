@@ -2,10 +2,14 @@ import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
+import { ApprovalArgsEditor, approvalPartsCss, checkIcon, infoIcon, initials, MINUTE, offeredScopes, pencilIcon, renderApprovalArgs, renderConsequences, renderDrain, renderEvidence, renderNote, renderScopes, renderApprovalDiff, span, timeLeft } from "./internal/approval-parts";
+import { ApprovalStack, approvalStackCss } from "./internal/approval-stack";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import { safeUrl } from "./internal/safe-url";
+
+export { renderApprovalArgs, renderApprovalDiff } from "./internal/approval-parts";
+export { defaultApprovalStackLabels } from "./internal/approval-stack";
 
 /*
  * <tc-approval-card> – the Lit port of src/components/approval-card.tsx: an AI agent asks before it does something
@@ -20,21 +24,22 @@ import { safeUrl } from "./internal/safe-url";
  * card: a risk tag, the preview as plain rows under a hairline, and – by default (actions="card") – a last row holding
  * "Always allow this action" and Deny / Approve; with actions="tray" the buttons sit on a gray tray below the card.
  *
- * Optional decision detail (all off unless set, so the card is unchanged without them): `why` – "Why you're seeing
- * this", one line; `consequences` – "If you approve / If you deny"; `editableDetails` – an "Edit arguments" mode that
- * turns the text details into fields (each change fires a cancelable tc-details-change); `evidence` – chips that open
- * the sources the request rests on. Two more show what exactly would change: `diff` – a file change as a small unified
- * diff (+ / −, and "Added:" / "Removed:" for screen readers) – and `args` – the call's arguments as a readable code block.
- * With `editableArgs`, Edit beside the arguments turns each one into a field – text, number, a yes / no box or a choice
- * from `argsSchema`, anything else as JSON checked as it's typed. Changed arguments say "Edited" and a diff against the
- * original sits under the block; Approve becomes "Approve with changes" and its events carry `args` and `edited`.
+ * Optional decision detail (all off unless set): `why`, `consequences`, `editableDetails`, `evidence`, `diff`, `args`
+ * and `editableArgs` (internal/approval-parts.ts draws them). `agent` puts who asks in the header. `scopes` swaps
+ * "Always allow" for "How long" – once, `duration` minutes, always – and a timed approval's row counts down with a
+ * draining bar and Revoke. `allowChanges` adds "Ask for changes" with a note. `requests` turns the card into the stack
+ * of one run's requests, the top one a card of its own (internal/approval-stack.ts).
  */
 
 // The header icon: a shield with a check – a request to approve
 const shieldIcon = svg`<path d="M12 3 5 5.8v5.4c0 4.3 2.9 8.2 7 9.8 4.1-1.6 7-5.5 7-9.8V5.8L12 3Z"></path><path d="m9.2 12.2 2 2 3.8-4"></path>`;
 
-export type ApprovalStatus = "pending" | "approved" | "denied";
+export type ApprovalStatus = "pending" | "approved" | "denied" | "changes-requested";
 export type ApprovalRisk = "low" | "medium" | "high";
+/** How long an approval holds: this once, `duration` minutes, or from now on */
+export type ApprovalScope = "once" | "timed" | "always";
+/** Who asks: an avatar or logo (cloned) – initials without one */
+export type ApprovalAgent = { name: string; model?: string; avatar?: Element };
 /** A key-value row of the preview: the value is text or an element (cloned) */
 export type ApprovalDetail = {
   label: string;
@@ -65,6 +70,32 @@ export type ApprovalArgSchema = { type?: "string" | "number" | "integer" | "bool
 /** The arguments' schema – a JSON Schema object's `properties`, the subset the editor reads */
 export type ApprovalArgsSchema = { properties?: Record<string, ApprovalArgSchema>; required?: string[] };
 
+/** One request of an agent run, for `requests`: the card's own fields, plus where it stands */
+export type ApprovalRequest = Pick<TcApprovalCard, "heading"> &
+  Partial<Pick<TcApprovalCard, "risk" | "agent" | "why" | "details" | "diff" | "args" | "argsSchema" | "consequences" | "evidence">> & {
+    id: string;
+    status: ApprovalStatus;
+    /** One line of context, e.g. what it changes */
+    description?: string;
+    /** What kind of request, e.g. "File change", "Command" */
+    kind?: string;
+    /** When it was asked, epoch ms */
+    at?: number;
+    /** The run's steps waiting on it */
+    holds?: string[];
+    /** It holds up the whole run */
+    blocking?: boolean;
+    /** When it was decided, epoch ms */
+    decidedAt?: number;
+    /** Sent with "Ask for changes" */
+    note?: string;
+    /** Approved with changes: `args` are as approved, `originalArgs` as asked */
+    edited?: boolean;
+    originalArgs?: ApprovalArgs;
+  };
+/** The stack's words – rename any through `stackLabels` */
+export type ApprovalStackLabels = Record<"heading" | "waiting" | "decided" | "run" | "allDecided" | "nothingWaits" | "empty" | "blocking" | "holds" | "held" | "released" | "approvedEdited" | "changed" | "asked" | "note" | "diff" | "args" | Exclude<ApprovalStatus, "pending">, string>;
+
 /** Details of the events */
 export type ApprovalStatusChange = {
   status: ApprovalStatus;
@@ -72,12 +103,21 @@ export type ApprovalStatusChange = {
   args?: ApprovalArgs;
   /** With `editableArgs`, on approve: whether any argument was changed */
   edited?: boolean;
+  /** "changes-requested": the note */
+  note?: string;
+  /** With `scopes`, on approve: how long it holds, and when a timed one ends (epoch ms) */
+  scope?: ApprovalScope;
+  until?: number;
 };
-/** What onApprove is called with */
-export type ApprovalDecision = { always: boolean; args?: ApprovalArgs; edited?: boolean };
+/** What onApprove is called with – `request` is the one approved in the stack */
+export type ApprovalDecision = { always: boolean; args?: ApprovalArgs; edited?: boolean; scope?: ApprovalScope; until?: number; request?: ApprovalRequest };
 export type ApprovalDeny = { reason: DenyReason };
 export type ApprovalDetailsChange = { details: ApprovalDetail[]; index: number; label: string; value: string };
 export type ApprovalEvidenceSelect = { evidence: ApprovalEvidence; index: number };
+export type ApprovalScopeChange = { scope: ApprovalScope };
+export type ApprovalRevoke = { scope: ApprovalScope };
+export type ApprovalGrantExpire = { until: number };
+export type ApprovalRequestsChange = { requests: ApprovalRequest[]; request: ApprovalRequest; status: ApprovalStatus; note?: string; args?: ApprovalArgs; edited?: boolean };
 
 const RISK_LABEL: Record<ApprovalRisk, string> = { low: "Low", medium: "Medium", high: "High" };
 /** The countdown announces itself once, this long before it runs out */
@@ -97,88 +137,6 @@ function ago(t: number, now: number) {
 }
 /** Text as it is, an element cloned */
 const content = (v: string | Element | undefined) => (v === undefined ? nothing : typeof v === "string" ? v : v.cloneNode(true));
-/** One line of JSON with its keys, strings, numbers and true / false / null coloured */
-const JSON_TOKEN = /("(?:[^"\\]|\\.)*")(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
-function jsonLine(line: string) {
-  const out: unknown[] = [];
-  let at = 0;
-  for (const m of line.matchAll(JSON_TOKEN)) {
-    const i = m.index ?? 0;
-    if (i > at) out.push(line.slice(at, i));
-    const kind = m[1] ? (m[2] ? "p" : "s") : /^[tfn]/.test(m[0]) ? "k" : "n";
-    out.push(html`<span class="ui-ap__t-${kind}">${m[1] ?? m[0]}</span>`);
-    if (m[2]) out.push(m[2]);
-    at = i + m[0].length;
-  }
-  if (at < line.length) out.push(line.slice(at));
-  return out;
-}
-/** The arguments as indented JSON, or as text when they can't be (a cycle, a BigInt) */
-function argsText(args: ApprovalArgs) {
-  try {
-    return JSON.stringify(args, null, 2) ?? String(args);
-  } catch {
-    return String(args);
-  }
-}
-
-/** JSON for a value on one line, for the edited-arguments diff */
-const oneLine = (v: unknown) => {
-  try {
-    return JSON.stringify(v) ?? String(v);
-  } catch {
-    return String(v);
-  }
-};
-/** Two argument values are the same, compared as JSON */
-const sameValue = (a: unknown, b: unknown) => a === b || oneLine(a) === oneLine(b);
-/** Which field an argument gets: from the schema first, else from its value */
-function fieldKind(value: unknown, schema?: ApprovalArgSchema): "choice" | "boolean" | "number" | "integer" | "text" | "json" {
-  if (schema?.enum?.length) return "choice";
-  const t = schema?.type;
-  if (t === "boolean" || (!t && typeof value === "boolean")) return "boolean";
-  if (t === "integer") return "integer";
-  if (t === "number" || (!t && typeof value === "number")) return "number";
-  if (t === "string" || (!t && typeof value === "string")) return "text";
-  return "json";
-}
-
-/**
- * @internal A file change as a small unified diff: a heading with the path and the +/− counts, then the lines with a
- * sign and screen-reader words – never colour alone. Shared with tc-approval-gates, which adopts this element's CSS
- */
-export function renderApprovalDiff(diff: ApprovalDiff, label: string) {
-  const added = diff.lines.filter((l) => l.kind === "add").length;
-  const removed = diff.lines.filter((l) => l.kind === "remove").length;
-  return html`<div class="ui-ap__code-sec">
-    <div class="ui-ap__code-head">
-      <span class="ui-ap__code-label">${label}</span>
-      <code class="ui-ap__path">${diff.path}</code>
-      <span class="ui-ap__stat"><span aria-hidden="true"><span class="ui-ap__plus">+${added}</span> <span class="ui-ap__minus">−${removed}</span></span><span class="tc-sr-only">${added} added, ${removed} removed</span></span>
-    </div>
-    <div class="ui-ap__code" role="region" tabindex="0" aria-label=${`${label}: ${diff.path}`} data-kind="diff">
-      <div class="ui-ap__lines">${diff.lines.map(
-        (l) => html`<div class="ui-ap__line" data-kind=${l.kind}><span class="ui-ap__sign" aria-hidden="true">${l.kind === "add" ? "+" : l.kind === "remove" ? "−" : " "}</span><span class="ui-ap__lc">${l.kind === "add"
-          ? html`<span class="tc-sr-only">Added: </span>`
-          : l.kind === "remove"
-            ? html`<span class="tc-sr-only">Removed: </span>`
-            : nothing}${l.text}</span></div>`,
-      )}</div>
-    </div>
-  </div>`;
-}
-
-/** @internal The call's arguments as a readable code block. Shared with tc-approval-gates */
-export function renderApprovalArgs(args: ApprovalArgs, label: string) {
-  return html`<div class="ui-ap__code-sec">
-    <div class="ui-ap__code-head"><span class="ui-ap__code-label">${label}</span></div>
-    <div class="ui-ap__code" role="region" tabindex="0" aria-label=${label} data-kind="args">
-      <div class="ui-ap__lines">${argsText(args)
-        .split("\n")
-        .map((line) => html`<div class="ui-ap__line"><span class="ui-ap__lc">${jsonLine(line)}</span></div>`)}</div>
-    </div>
-  </div>`;
-}
 
 /** A boolean attribute that defaults to true: "false" turns it off */
 const onByDefault = { fromAttribute: (v: string | null) => v !== "false" };
@@ -186,26 +144,21 @@ const onByDefault = { fromAttribute: (v: string | null) => v !== "false" };
 const clockIcon = (hidden: boolean) =>
   html`<svg viewBox="0 0 16 16" aria-hidden=${ifDefined(hidden ? "true" : undefined)}>${svg`<circle cx="8" cy="8" r="6"></circle><path d="M8 5v3.2l2 1.3"></path>`}</svg>`;
 
-/* Pencil, check, x, info and file-text: Lucide (ISC, lucide.dev) */
-const smallIcon = (body: ReturnType<typeof svg>) =>
-  html`<svg class="ui-ap__mini" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
-const pencilIcon = smallIcon(svg`<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"></path><path d="m15 5 4 4"></path>`);
-const checkIcon = smallIcon(svg`<path d="M20 6 9 17l-5-5"></path>`);
-const crossIcon = smallIcon(svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`);
-const infoIcon = smallIcon(svg`<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>`);
-const fileIcon = smallIcon(svg`<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 13H8"></path><path d="M16 17H8"></path>`);
-
 let uid = 0;
 
 /**
  * An agent's request for approval, with Approve / Deny, an optional countdown, and a compact row once decided.
  * @tag tc-approval-card
- * @fires tc-status-change - The card was approved, denied or expired; detail `{ status }`, plus `{ args, edited }` on approve with `editableArgs`. Cancelable: preventDefault() keeps the status (controlled use)
+ * @fires tc-status-change - The card was approved, denied, sent back with a note or expired; detail `{ status }`, plus `{ args, edited }` on approve with `editableArgs`, `{ scope, until }` with `scopes` and `{ note }` for "changes-requested". Cancelable: preventDefault() keeps the status (controlled use)
  * @fires tc-deny - Denied by the user or by the countdown; detail `{ reason: "user" | "timeout" }`
  * @fires tc-expire - The countdown ran out (tc-deny fires too); detail: null
  * @fires tc-edit - Edit was pressed (shown with `editable`); detail: null
  * @fires tc-details-change - An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }`. Cancelable: preventDefault() keeps the rows (controlled use)
  * @fires tc-evidence-select - An evidence chip without `href` was pressed; detail `{ evidence, index }`
+ * @fires tc-scope-change - A "How long" choice was picked; detail `{ scope }`. Cancelable: preventDefault() keeps `scope`
+ * @fires tc-revoke - Revoke was pressed on a timed or always approval; detail `{ scope }`. Cancelable: prevented, it stays approved; else the status goes back to "pending"
+ * @fires tc-grant-expire - A timed approval ran out, once; detail `{ until }`
+ * @fires tc-requests-change - With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }`. Cancelable: preventDefault() keeps `requests` (controlled use)
  */
 export class TcApprovalCard extends TcElement {
   static override ui = "ap";
@@ -218,6 +171,8 @@ export class TcApprovalCard extends TcElement {
   @property() accessor risk: ApprovalRisk | undefined = undefined;
   /** Icon element in the header tile (cloned) – defaults to a small shield */
   @property({ attribute: false }) accessor icon: Element | undefined = undefined;
+  /** Who asks: their avatar (or initials) in the header tile, their name and model before the description */
+  @property({ attribute: false }) accessor agent: ApprovalAgent | undefined = undefined;
   /** Key-value rows in the preview, e.g. To, Subject, Scheduled */
   @property({ attribute: false }) accessor details: ApprovalDetail[] | undefined = undefined;
   /** Anything to show above the details, e.g. a recipient list: text, or an element (cloned) */
@@ -243,12 +198,32 @@ export class TcApprovalCard extends TcElement {
   @property({ attribute: "allow-always", converter: onByDefault }) accessor allowAlways = true;
   /** The "Always allow" checkbox's label */
   @property({ attribute: "always-label" }) accessor alwaysLabel = "Always allow this action";
+  /** How long an approval may hold – "once", "timed" (`duration` minutes), "always" – offered as "How long" in place of "Always allow"; never "always" with risk="high" */
+  @property({ attribute: false }) accessor scopes: ApprovalScope[] | undefined = undefined;
+  /** The "How long" choice */
+  @property() accessor scope: ApprovalScope = "once";
+  /** Minutes a "timed" approval holds */
+  @property({ type: Number }) accessor duration = 60;
+  /** The "How long" group's name */
+  @property({ attribute: "scopes-label" }) accessor scopesLabel = "How long";
+  /** The resolved row's button that takes a timed or always approval back */
+  @property({ attribute: "revoke-label" }) accessor revokeLabel = "Revoke";
   /** The Approve button's label */
   @property({ attribute: "approve-label" }) accessor approveLabel = "Approve";
   /** The Deny button's label */
   @property({ attribute: "deny-label" }) accessor denyLabel = "Deny";
   /** The Edit button's label (shown with `editable`) */
   @property({ attribute: "edit-label" }) accessor editLabel = "Edit";
+  /** Shows "Ask for changes": a note, then the status "changes-requested" with it */
+  @property({ type: Boolean, attribute: "allow-changes" }) accessor allowChanges = false;
+  /** The "Ask for changes" button's label */
+  @property({ attribute: "ask-changes-label" }) accessor askChangesLabel = "Ask for changes";
+  /** The note's label */
+  @property({ attribute: "note-label" }) accessor noteLabel = "What should change?";
+  /** The note's Send button label */
+  @property({ attribute: "send-label" }) accessor sendLabel = "Send";
+  /** The note's Cancel button label */
+  @property({ attribute: "cancel-label" }) accessor cancelLabel = "Cancel";
   /** Show ⌘↵ / Esc hints on the buttons (the shortcuts work either way). Default true */
   @property({ converter: onByDefault }) accessor shortcuts = true;
   /** Small label on the gray tray above the card, e.g. "Step 4 · gmail.send": text, or an element (cloned) */
@@ -297,6 +272,14 @@ export class TcApprovalCard extends TcElement {
   @property({ attribute: "approve-edited-label" }) accessor approveEditedLabel = "Approve with changes";
   /** The heading of the diff of changed arguments */
   @property({ attribute: "changes-label" }) accessor changesLabel = "Your changes";
+  /** One agent run's requests: set, the card is their stack – the first pending one on top as a card of its own (`heading` and `description` name the run), the decided ones listed below */
+  @property({ attribute: false }) accessor requests: ApprovalRequest[] | undefined = undefined;
+  /** The stack's words, merged over defaultApprovalStackLabels */
+  @property({ attribute: false }) accessor stackLabels: Partial<ApprovalStackLabels> = {};
+  /** The clock, epoch ms, for the requests' "6m ago" and a timed approval's countdown – unset, request times show the time of day and the card keeps its own */
+  @property({ type: Number }) accessor now: number | undefined = undefined;
+  /** Locale for the requests' time of day */
+  @property() accessor locale: string | undefined = undefined;
 
   /** @internal */ @state() accessor always = false;
   /** @internal */ @state() accessor busy = false;
@@ -304,7 +287,8 @@ export class TcApprovalCard extends TcElement {
   /** @internal */ @state() accessor reason: DenyReason = "user";
   /** @internal When the card was decided – read from the clock after an update, never during render */
   @state() accessor decidedAt: number | null = null;
-  /** @internal */ @state() accessor now = 0;
+  /** @internal The card's own clock once decided */
+  @state() accessor clockAt = 0;
   /** @internal */ @state() accessor announce = "";
   /** @internal */ @state() accessor hover = false;
   /** @internal */ @state() accessor focusIn = false;
@@ -321,14 +305,26 @@ export class TcApprovalCard extends TcElement {
   @state() accessor editingDetails = false;
   /** @internal The detail values when editing first opened for this request – edited rows are marked against them */
   @state() accessor detailsBefore: (string | Element)[] | null = null;
-  /** @internal Editing the arguments */
-  @state() accessor editingArgs = false;
-  /** @internal Changed arguments, by key – the rest are as `args` has them */
-  @state() accessor argEdits: Record<string, unknown> = {};
-  /** @internal What's typed in a JSON field that doesn't parse yet, by key */
-  @state() accessor argDrafts: Record<string, string> = {};
+  /** @internal Ask for changes: the note open, and its words */
+  @state() accessor noteOpen = false;
+  /** @internal */ @state() accessor noteText = "";
+  /** @internal With `scopes`: what an approval holds for */
+  @state() accessor granted: { scope: ApprovalScope; until?: number; minutes: number } | null = null;
 
   private readonly uid = `tc-ap-${++uid}`;
+  private readonly argsEditor = new ApprovalArgsEditor(this, () => ({
+    args: this.args,
+    schema: this.argsSchema,
+    busy: this.busy,
+    uid: this.uid,
+    argsLabel: this.argsLabel,
+    editLabel: this.editArgsLabel,
+    doneLabel: this.doneArgsLabel,
+    resetLabel: this.resetArgsLabel,
+    changesLabel: this.changesLabel,
+    say: (text) => (this.announce = text),
+  }));
+  private readonly stack = new ApprovalStack(this, this.uid);
   private prevStatus: ApprovalStatus | undefined = undefined;
   private alive = false;
   private expired = false;
@@ -336,6 +332,9 @@ export class TcApprovalCard extends TcElement {
   private running = "";
   private stampedFor = "";
   private ticker = 0;
+  private grantTimer = 0;
+  private grantFor: number | undefined = undefined;
+  private grantSaid: number | undefined = undefined;
   private rowFocused = false;
   private lastH = 0;
   private animating = false;
@@ -347,21 +346,16 @@ export class TcApprovalCard extends TcElement {
   constructor() {
     super();
     // Safety net: focus never drops to <body> when a focused control inside the card goes away
-    new FocusRescueController(this, () => (this.resolved ? this.rowEl : this.approveBtn));
+    new FocusRescueController(this, () => (this.requests ? this.querySelector(".ui-ap__top, .ui-ap__row[tabindex='0']") : this.resolved ? this.rowEl : this.approveBtn));
   }
 
   /** The arguments as they'd be approved now: `args` with the person's changes */
   get editedArgs(): ApprovalArgs | undefined {
-    if (!this.args) return undefined;
-    return { ...this.args, ...this.argEdits };
+    return this.argsEditor.value;
   }
   /** Some argument differs from `args` */
   get argsEdited() {
-    const args = this.args;
-    return !!args && Object.entries(this.argEdits).some(([k, v]) => !sameValue(v, args[k]));
-  }
-  private get argsInvalid() {
-    return Object.keys(this.argDrafts).length > 0;
+    return this.argsEditor.edited;
   }
   private get argsEditable() {
     const a = this.args;
@@ -373,7 +367,7 @@ export class TcApprovalCard extends TcElement {
     return this.status !== "pending";
   }
   private get total() {
-    return this.expiresIn && this.expiresIn > 0 ? this.expiresIn * 1000 : 0;
+    return !this.requests && this.expiresIn && this.expiresIn > 0 ? this.expiresIn * 1000 : 0;
   }
   private get paused() {
     return this.hover || this.focusIn || this.busy || this.tabHidden;
@@ -383,6 +377,22 @@ export class TcApprovalCard extends TcElement {
   }
   private get rowEl() {
     return this.querySelector<HTMLElement>(".ui-ap__resolved");
+  }
+  /** The clock read at a decision – the one place the card reads it */
+  private wall() {
+    return this.now ?? Date.now();
+  }
+  private get offered() {
+    return offeredScopes(this.scopes ?? [], this.risk === "high");
+  }
+  private get pickedScope(): ApprovalScope {
+    const offered = this.offered;
+    return offered.includes(this.scope) ? this.scope : (offered[0] ?? "once");
+  }
+  /** A timed approval that has run out */
+  private get grantEnded() {
+    const until = this.granted?.until;
+    return this.status === "approved" && until !== undefined && (this.now ?? this.clockAt) >= until;
   }
 
   override connectedCallback() {
@@ -408,6 +418,7 @@ export class TcApprovalCard extends TcElement {
     }
     this.running = "";
     this.stampedFor = "";
+    this.grantFor = undefined;
   }
 
   override disconnectedCallback() {
@@ -425,6 +436,7 @@ export class TcApprovalCard extends TcElement {
     clearTimeout(this.timer);
     clearInterval(this.ticker);
     clearTimeout(this.morphTimer);
+    clearTimeout(this.grantTimer);
     this.animating = false;
     this.style.height = "";
   }
@@ -440,7 +452,7 @@ export class TcApprovalCard extends TcElement {
     if (!this.contains(e.relatedTarget as Node | null)) this.focusIn = false;
   };
   private onKeyDown = (e: KeyboardEvent) => {
-    if (this.resolved || this.busy || e.defaultPrevented || e.isComposing) return;
+    if (this.requests || this.resolved || this.busy || e.defaultPrevented || e.isComposing) return;
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       void this.approve();
@@ -450,24 +462,22 @@ export class TcApprovalCard extends TcElement {
     }
   };
 
-  private setStatus(next: ApprovalStatus) {
-    const extra = next === "approved" && this.argsEditable ? { args: this.editedArgs, edited: this.argsEdited } : {};
-    if (this.emit<ApprovalStatusChange>("tc-status-change", { status: next, ...extra }, { cancelable: true })) this.status = next;
+  private setStatus(next: ApprovalStatus, extra: Omit<ApprovalStatusChange, "status"> = {}) {
+    const args = next === "approved" && this.argsEditable ? { args: this.editedArgs, edited: this.argsEdited } : {};
+    if (this.emit<ApprovalStatusChange>("tc-status-change", { status: next, ...args, ...extra }, { cancelable: true })) this.status = next;
   }
 
   private async approve() {
     if (this.resolved || this.busy) return;
-    if (this.argsEditable && this.argsInvalid) {
-      // A JSON field that doesn't parse can't be approved: say so and go to it
-      this.editingArgs = true;
-      this.announce = `Fix ${Object.keys(this.argDrafts)[0]} before approving: it isn't valid JSON.`;
-      void this.updateComplete.then(() => this.querySelector<HTMLElement>('.ui-ap__argfield[aria-invalid="true"]')?.focus());
-      return;
-    }
+    // A JSON field that doesn't parse can't be approved: the editor says so and goes to it
+    if (this.argsEditable && this.argsEditor.holdInvalid()) return;
     this.failed = false;
+    const scope = this.scopes ? this.pickedScope : undefined;
+    const until = scope === "timed" ? this.wall() + this.duration * MINUTE : undefined;
+    const grant = scope ? { scope, ...(until ? { until } : {}) } : {};
     let result: void | Promise<unknown>;
     try {
-      result = this.onApprove?.(this.argsEditable ? { always: this.always, args: this.editedArgs, edited: this.argsEdited } : { always: this.always });
+      result = this.onApprove?.({ always: scope ? scope === "always" : this.always, ...(this.argsEditable ? { args: this.editedArgs, edited: this.argsEdited } : {}), ...grant });
     } catch {
       this.failed = true;
       return;
@@ -487,7 +497,8 @@ export class TcApprovalCard extends TcElement {
       if (!this.alive) return;
       this.busy = false;
     }
-    this.setStatus("approved");
+    this.granted = scope ? { scope, until, minutes: this.duration } : null;
+    this.setStatus("approved", grant);
   }
 
   private deny(why: DenyReason = "user") {
@@ -499,6 +510,31 @@ export class TcApprovalCard extends TcElement {
     this.setStatus("denied");
   }
 
+  private focusOn(selector: string) {
+    void this.updateComplete.then(() => this.querySelector<HTMLElement>(selector)?.focus());
+  }
+  /** Ask for changes: the note opens in the buttons' place; Send needs words */
+  private openNote(open: boolean) {
+    if (this.busy) return;
+    this.noteOpen = open;
+    if (!open) this.noteText = "";
+    this.focusOn(open ? ".ui-ap__note-field" : ".ui-ap__ask");
+  }
+  private sendNote() {
+    const note = this.noteText.trim();
+    if (this.busy) return;
+    if (note) this.setStatus("changes-requested", { note });
+    else this.focusOn(".ui-ap__note-field");
+  }
+  private pickScope(scope: ApprovalScope) {
+    if (this.busy || scope === this.pickedScope) return;
+    if (this.emit<ApprovalScopeChange>("tc-scope-change", { scope }, { cancelable: true })) this.scope = scope;
+  }
+  private revoke() {
+    const scope = this.granted?.scope;
+    if (scope && this.emit<ApprovalRevoke>("tc-revoke", { scope }, { cancelable: true })) this.setStatus("pending");
+  }
+
   /** A detail row that "Edit arguments" turns into a field */
   private canEdit(d: ApprovalDetail) {
     return typeof d.value === "string" && d.editable !== false;
@@ -508,7 +544,7 @@ export class TcApprovalCard extends TcElement {
     if (this.busy) return;
     if (!this.editingDetails && !this.detailsBefore) this.detailsBefore = (this.details ?? []).map((d) => d.value);
     this.editingDetails = !this.editingDetails;
-    if (this.editingDetails) void this.updateComplete.then(() => this.querySelector<HTMLInputElement>(".ui-ap__arg")?.focus());
+    if (this.editingDetails) this.focusOn(".ui-ap__arg");
   }
 
   private editDetail(index: number, field: HTMLInputElement) {
@@ -525,67 +561,24 @@ export class TcApprovalCard extends TcElement {
     this.details = details;
   }
 
-  private toggleArgs() {
-    if (this.busy) return;
-    this.editingArgs = !this.editingArgs;
-    if (this.editingArgs) void this.updateComplete.then(() => this.querySelector<HTMLElement>(".ui-ap__argfield")?.focus());
-  }
-  private resetArgs() {
-    if (this.busy) return;
-    this.argEdits = {};
-    this.argDrafts = {};
-    this.announce = "Arguments put back as the agent asked";
-    void this.updateComplete.then(() => this.querySelector<HTMLElement>(this.editingArgs ? ".ui-ap__argfield" : ".ui-ap__args-edit")?.focus());
-  }
-  private setArg(key: string, value: unknown) {
-    const { [key]: _, ...drafts } = this.argDrafts;
-    this.argDrafts = drafts;
-    const edits = { ...this.argEdits };
-    if (sameValue(value, this.args?.[key])) delete edits[key];
-    else edits[key] = value;
-    this.argEdits = edits;
-  }
-  private onArgInput(key: string, kind: ReturnType<typeof fieldKind>, field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement, schema?: ApprovalArgSchema) {
-    if (kind === "boolean") return this.setArg(key, (field as HTMLInputElement).checked);
-    if (kind === "choice") {
-      const choice = schema?.enum?.find((c) => String(c) === field.value);
-      return this.setArg(key, choice ?? field.value);
-    }
-    if (kind === "number" || kind === "integer") {
-      const n = field.value.trim() === "" ? NaN : Number(field.value);
-      if (Number.isFinite(n) && (kind === "number" || Number.isInteger(n))) return this.setArg(key, n);
-      this.argDrafts = { ...this.argDrafts, [key]: field.value };
-      return;
-    }
-    if (kind === "text") return this.setArg(key, field.value);
-    try {
-      this.setArg(key, JSON.parse(field.value));
-    } catch {
-      this.argDrafts = { ...this.argDrafts, [key]: field.value };
-    }
-  }
-  private onArgsKey = (e: KeyboardEvent) => {
-    if (e.key !== "Escape" || e.isComposing) return;
-    // Escape leaves the editor, keeping the changes – it never denies from inside it
-    e.preventDefault();
-    e.stopPropagation();
-    this.editingArgs = false;
-    void this.updateComplete.then(() => this.querySelector<HTMLElement>(".ui-ap__args-edit")?.focus());
-  };
-
   private stopTimer() {
     // The button goes away with the countdown – focus moves on to Approve first
     rescueFocus(this.querySelector(".ui-ap__stop"), [this.approveBtn]);
     this.timerOff = true;
   }
 
+  /** The resolved row's word: Approved (once, for 1 hour, always), Access expired, Changes asked, Expired, Denied */
+  private statusWord() {
+    const g = this.granted;
+    if (this.status === "approved")
+      return !g ? "Approved" : this.grantEnded ? "Access expired" : g.scope === "once" ? "Approved once" : g.scope === "timed" ? `Approved for ${span(g.minutes)}` : "Always approved";
+    return this.status === "changes-requested" ? "Changes asked" : this.reason === "timeout" ? "Expired" : "Denied";
+  }
+
   protected override willUpdate(changed: PropertyValues) {
     super.willUpdate(changed);
     // New arguments are a new request: the person's changes were to the old ones
-    if (changed.has("args") && changed.get("args") !== undefined) {
-      this.argEdits = {};
-      this.argDrafts = {};
-    }
+    if (changed.has("args") && changed.get("args") !== undefined) this.argsEditor.clear(false);
     const status = this.status;
     if (this.prevStatus === undefined) {
       this.left = this.total;
@@ -593,9 +586,10 @@ export class TcApprovalCard extends TcElement {
       if (status === "pending") {
         this.editingDetails = false;
         this.detailsBefore = null;
-        this.editingArgs = false;
-        this.argEdits = {};
-        this.argDrafts = {};
+        this.argsEditor.clear();
+        this.noteOpen = false;
+        this.noteText = "";
+        this.granted = null;
         this.leaving = false;
         this.entering = true;
         this.always = false;
@@ -610,7 +604,7 @@ export class TcApprovalCard extends TcElement {
         this.entering = false;
         this.failed = false;
         this.decidedAt = null;
-        this.announce = `${status === "approved" ? "Approved" : this.reason === "timeout" ? "Expired" : "Denied"}: ${this.heading}`;
+        this.announce = `${this.statusWord()}: ${this.heading}`;
       }
     }
     // A fresh request gets the full time again
@@ -623,7 +617,7 @@ export class TcApprovalCard extends TcElement {
 
     const actions = this.actions ?? (this.resolvedLook === "clean" ? "card" : "tray");
     const total = this.total;
-    const describedBy = [this.ownDescribedBy, this.description ? `${this.uid}-desc` : null, this.why && !this.resolved ? `${this.uid}-why` : null, total && !this.resolved && !this.timerOff ? `${this.uid}-timer` : null].filter(Boolean).join(" ");
+    const describedBy = [this.ownDescribedBy, this.description ? `${this.uid}-desc` : null, this.why && !this.resolved && !this.requests ? `${this.uid}-why` : null, total && !this.resolved && !this.timerOff ? `${this.uid}-timer` : null].filter(Boolean).join(" ");
     this.setAttribute("aria-labelledby", this.resolved ? `${this.uid}-row` : `${this.uid}-title`);
     if (describedBy) this.setAttribute("aria-describedby", describedBy);
     else this.removeAttribute("aria-describedby");
@@ -632,6 +626,7 @@ export class TcApprovalCard extends TcElement {
     this.dataset.status = status;
     this.toggleAttribute("data-busy", this.busy);
     this.toggleAttribute("data-label", !!this.label);
+    this.toggleAttribute("data-stack", !!this.requests);
     this.dataset.actions = actions;
   }
 
@@ -665,6 +660,21 @@ export class TcApprovalCard extends TcElement {
     next();
   }
 
+  /** A timed approval: on the card's own clock, wakes when it runs out; says so once (tc-grant-expire) */
+  private syncGrant() {
+    const until = this.status === "approved" ? this.granted?.until : undefined;
+    if (until !== this.grantFor) {
+      this.grantFor = until;
+      clearTimeout(this.grantTimer);
+      if (until !== undefined && this.now === undefined) this.grantTimer = window.setTimeout(() => (this.clockAt = until), Math.max(0, until - this.clockAt));
+    }
+    if (until !== undefined && this.grantEnded && this.grantSaid !== until) {
+      this.grantSaid = until;
+      this.announce = `Access expired: ${this.heading}`;
+      this.emit<ApprovalGrantExpire>("tc-grant-expire", { until });
+    }
+  }
+
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
     this.syncTimer();
@@ -675,12 +685,13 @@ export class TcApprovalCard extends TcElement {
       this.stampedFor = stamp;
       clearInterval(this.ticker);
       if (stamp) {
-        const at = Date.now();
+        const at = this.granted?.until ? this.granted.until - this.granted.minutes * MINUTE : this.wall();
         this.decidedAt = at;
-        this.now = at;
-        this.ticker = window.setInterval(() => (this.now += 30000), 30000);
+        this.clockAt = at;
+        this.ticker = window.setInterval(() => (this.clockAt += 30000), 30000);
       }
     }
+    this.syncGrant();
 
     // The card morphs between its pending and resolved heights; the focus stays in the card
     const resolved = this.resolved;
@@ -730,7 +741,22 @@ export class TcApprovalCard extends TcElement {
               : nothing}
           </span>`
         : nothing}
-      <div class="ui-ap__actions">
+      ${this.noteOpen
+        ? renderNote({
+            id: `${this.uid}-note`,
+            label: this.noteLabel,
+            text: this.noteText,
+            busy,
+            cancelLabel: this.cancelLabel,
+            sendLabel: this.sendLabel,
+            input: (text) => (this.noteText = text),
+            cancel: () => this.openNote(false),
+            send: () => this.sendNote(),
+          })
+        : html`<div class="ui-ap__actions">
+        ${this.allowChanges
+          ? html`<button type="button" class="ui-ap__btn ui-ap__btn--ghost ui-ap__ask" aria-disabled=${ifDefined(busy ? "true" : undefined)} @click=${() => this.openNote(true)}>${pencilIcon}${this.askChangesLabel}</button>`
+          : nothing}
         ${this.editable
           ? html`<button
               type="button"
@@ -757,7 +783,7 @@ export class TcApprovalCard extends TcElement {
               ? html`<kbd class="ui-ap__kbd" aria-hidden="true">${this.mod === "⌘" ? "⌘↵" : "Ctrl ↵"}</kbd>`
               : nothing}
         </button>
-      </div>
+      </div>`}
     </div>`;
   }
 
@@ -768,12 +794,15 @@ export class TcApprovalCard extends TcElement {
     const details = this.details;
     const body = this.preview;
     const risk = this.risk;
+    const agent = this.agent;
     const clean = this.resolvedLook === "clean";
+    const desc = this.description ? html`<span id=${ifDefined(leaving ? undefined : `${id}-desc`)}>${content(this.description)}</span>` : nothing;
     const head = cardHead({
       icon: this.icon ? svg`${this.icon.cloneNode(true)}` : shieldIcon,
+      picture: agent && !this.icon ? (agent.avatar ? agent.avatar.cloneNode(true) : html`<span class="ui-ap__avatar">${initials(agent.name)}</span>`) : undefined,
       title: this.heading,
       id: leaving ? undefined : `${id}-title`,
-      subtitle: this.description ? html`<span id=${ifDefined(leaving ? undefined : `${id}-desc`)}>${content(this.description)}</span>` : nothing,
+      subtitle: agent ? html`<span class="ui-ap__agent">${[agent.name, agent.model].filter(Boolean).join(" · ")}</span>${desc === nothing ? nothing : " · "}${desc}` : desc,
       aside: risk
         ? html`<span class="ui-ap__risk" data-risk=${risk}><span class="ui-ap__risk-dot" aria-hidden="true"></span>${RISK_LABEL[risk]}<span class="ui-ap__risk-word"> risk</span></span>`
         : nothing,
@@ -792,11 +821,11 @@ export class TcApprovalCard extends TcElement {
             ${body ? html`<div class="ui-ap__custom">${content(body)}</div>` : nothing}
             ${details?.length ? this.renderDetails(details, leaving) : nothing}
             ${diff ? renderApprovalDiff(diff, this.diffLabel) : nothing}
-            ${args ? (this.argsEditable ? this.renderArgsEditor(args, leaving) : renderApprovalArgs(args, this.argsLabel)) : nothing}
+            ${args ? (this.argsEditable ? this.argsEditor.render(args, leaving) : renderApprovalArgs(args, this.argsLabel)) : nothing}
           </div>`
         : nothing;
-    const outcomes = this.renderConsequences();
-    const evidence = this.renderEvidence();
+    const outcomes = renderConsequences(this.consequences, this.ifApproveLabel, this.ifDenyLabel);
+    const evidence = renderEvidence(this.evidence, this.evidenceLabel, `${id}-evidence`, (ev, index) => this.emit<ApprovalEvidenceSelect>("tc-evidence-select", { evidence: ev, index }));
     // The white card holds the request's content; with none (no preview, no checkbox, buttons on the tray) it's left out
     const hasBody = [why, preview, outcomes, evidence, alwaysBox].some((part) => part !== nothing) || actions === "card";
     return html`<div
@@ -867,7 +896,7 @@ export class TcApprovalCard extends TcElement {
                     // Escape leaves the mode, keeping the edits – it never denies from inside a field
                     e.preventDefault();
                     this.editingDetails = false;
-                    void this.updateComplete.then(() => this.querySelector<HTMLElement>(".ui-ap__args-toggle")?.focus());
+                    this.focusOn(".ui-ap__args-toggle");
                   }}
                 />`
               : content(d.value)}${edited ? html`<span class="ui-ap__edited">Edited</span>` : nothing}</dd></div>`;
@@ -876,143 +905,17 @@ export class TcApprovalCard extends TcElement {
       ${toggle}`;
   }
 
-  /** The arguments with Edit: the code block, or a field per argument while editing, and the changes as a diff */
-  private renderArgsEditor(args: ApprovalArgs, leaving: boolean) {
-    const editing = this.editingArgs;
-    const shown = this.editedArgs ?? args;
-    const edited = this.argsEdited;
-    const formId = `${this.uid}-argform`;
-    const tools = html`<div class="ui-ap__args-tools">
-      <button
-        type="button"
-        class="ui-ap__btn ui-ap__btn--ghost ui-ap__args-toggle ui-ap__args-edit"
-        aria-expanded=${editing ? "true" : "false"}
-        aria-controls=${ifDefined(leaving || !editing ? undefined : formId)}
-        aria-disabled=${ifDefined(this.busy ? "true" : undefined)}
-        @click=${() => this.toggleArgs()}
-      >${editing ? checkIcon : pencilIcon}${editing ? this.doneArgsLabel : this.editArgsLabel}<span class="tc-sr-only"> ${this.argsLabel.toLowerCase()}</span></button>
-      ${edited || this.argsInvalid
-        ? html`<button type="button" class="ui-ap__btn ui-ap__btn--ghost ui-ap__args-toggle ui-ap__args-reset" aria-disabled=${ifDefined(this.busy ? "true" : undefined)} @click=${() => this.resetArgs()}>${this.resetArgsLabel}</button>`
-        : nothing}
-    </div>`;
-    if (!editing)
-      return html`${renderApprovalArgs(shown, this.argsLabel)}${tools}${edited ? this.renderArgsDiff(args) : nothing}`;
-    const props = this.argsSchema?.properties ?? {};
-    const required = new Set(this.argsSchema?.required ?? []);
-    return html`<div class="ui-ap__code-sec">
-        <div class="ui-ap__code-head"><span class="ui-ap__code-label" id=${`${formId}-label`}>${this.argsLabel}</span></div>
-        <div class="ui-ap__argform" id=${ifDefined(leaving ? undefined : formId)} role="group" aria-labelledby=${`${formId}-label`} @keydown=${this.onArgsKey}>
-          ${Object.keys(args).map((key) => {
-            const schema = props[key];
-            const value = shown[key];
-            const kind = fieldKind(args[key], schema);
-            const id = `${formId}-${key}`;
-            const changed = key in this.argEdits && !sameValue(this.argEdits[key], args[key]);
-            const draft = this.argDrafts[key];
-            const invalid = draft !== undefined;
-            const hint = schema?.description;
-            const describedBy = [invalid ? `${id}-error` : "", hint ? `${id}-hint` : ""].filter(Boolean).join(" ") || undefined;
-            const label = schema?.title ?? key;
-            const onInput = (e: Event) => this.onArgInput(key, kind, e.target as HTMLInputElement, schema);
-            let field: unknown;
-            if (kind === "boolean")
-              field = html`<input id=${id} class="ui-ap__argfield ui-ap__argcheck" type="checkbox" .checked=${live(value === true)} ?disabled=${this.busy} aria-describedby=${ifDefined(describedBy)} @change=${onInput} />`;
-            else if (kind === "choice")
-              field = html`<select id=${id} class="ui-ap__argfield ui-ap__arg" ?disabled=${this.busy} aria-describedby=${ifDefined(describedBy)} @change=${onInput}>
-                ${schema!.enum!.map((c) => html`<option value=${String(c)} ?selected=${sameValue(c, value)}>${String(c)}</option>`)}
-              </select>`;
-            else if (kind === "json" || (kind === "text" && typeof value === "string" && (value.includes("\n") || value.length > 60)))
-              field = html`<textarea
-                id=${id}
-                class="ui-ap__argfield ui-ap__arg ui-ap__argarea"
-                rows=${kind === "json" ? 3 : 2}
-                spellcheck=${kind === "json" ? "false" : "true"}
-                ?disabled=${this.busy}
-                aria-invalid=${invalid ? "true" : "false"}
-                aria-describedby=${ifDefined(describedBy)}
-                .value=${live(draft ?? (kind === "json" ? argsText(value as ApprovalArgs) : String(value ?? "")))}
-                @input=${onInput}
-              ></textarea>`;
-            else
-              field = html`<input
-                id=${id}
-                class="ui-ap__argfield ui-ap__arg"
-                type=${kind === "text" ? "text" : "number"}
-                .step=${kind === "integer" ? "1" : "any"}
-                spellcheck="false"
-                autocomplete="off"
-                ?required=${required.has(key)}
-                ?disabled=${this.busy}
-                aria-invalid=${invalid ? "true" : "false"}
-                aria-describedby=${ifDefined(describedBy)}
-                .value=${live(draft ?? (value === undefined || value === null ? "" : String(value)))}
-                @input=${onInput}
-              />`;
-            return html`<div class="ui-ap__argrow" data-kind=${kind} ?data-edited=${changed} ?data-invalid=${invalid}>
-              <label class="ui-ap__arglabel" for=${id}>${label}${label !== key ? html` <code class="ui-ap__argkey">${key}</code>` : nothing}</label>
-              <div class="ui-ap__argctl">
-                ${field}
-                ${changed ? html`<span class="ui-ap__edited">Edited</span>` : nothing}
-              </div>
-              ${hint ? html`<p class="ui-ap__arghint" id=${`${id}-hint`}>${hint}</p>` : nothing}
-              ${invalid ? html`<p class="ui-ap__argerror" id=${`${id}-error`}>${kind === "json" ? "Not valid JSON yet" : "Not a whole number"}</p>` : nothing}
-            </div>`;
-          })}
-        </div>
-      </div>
-      ${tools}${edited ? this.renderArgsDiff(args) : nothing}`;
-  }
-
-  /** The changed arguments as a small diff: the agent's value removed, the person's added */
-  private renderArgsDiff(args: ApprovalArgs) {
-    const lines: ApprovalDiffLine[] = [];
-    // In the arguments' own order, however they were edited
-    for (const key of Object.keys(args)) {
-      if (!(key in this.argEdits)) continue;
-      const value = this.argEdits[key];
-      if (sameValue(value, args[key])) continue;
-      lines.push({ kind: "remove", text: `${key}: ${oneLine(args[key])}` }, { kind: "add", text: `${key}: ${oneLine(value)}` });
-    }
-    return lines.length ? html`<div class="ui-ap__argdiff">${renderApprovalDiff({ path: this.argsLabel.toLowerCase(), lines }, this.changesLabel)}</div>` : nothing;
-  }
-
-  private renderConsequences() {
-    const c = this.consequences;
-    if (!c?.approve && !c?.deny) return nothing;
-    return html`<div class="ui-ap__outcomes">
-      ${c.approve
-        ? html`<div class="ui-ap__outcome" data-kind="approve"><span class="ui-ap__outcome-label">${checkIcon}${this.ifApproveLabel}</span><p class="ui-ap__outcome-text">${c.approve}</p></div>`
-        : nothing}
-      ${c.deny
-        ? html`<div class="ui-ap__outcome" data-kind="deny"><span class="ui-ap__outcome-label">${crossIcon}${this.ifDenyLabel}</span><p class="ui-ap__outcome-text">${c.deny}</p></div>`
-        : nothing}
-    </div>`;
-  }
-
-  private renderEvidence() {
-    const items = this.evidence;
-    if (!items?.length) return nothing;
-    const id = `${this.uid}-evidence`;
-    return html`<div class="ui-ap__evidence">
-      <span class="ui-ap__evidence-label" id=${id}>${this.evidenceLabel}</span>
-      <ul class="ui-ap__chips" aria-labelledby=${id}>
-        ${items.map((ev, index) => {
-          const inner = html`${fileIcon}<span class="ui-ap__chip-label">${ev.label}</span>${ev.detail ? html`<span class="ui-ap__chip-detail">${ev.detail}</span>` : nothing}`;
-          return html`<li>${safeUrl(ev.href)
-            ? html`<a class="ui-ap__chip" href=${ifDefined(safeUrl(ev.href))} target="_blank" rel="noopener noreferrer">${inner}</a>`
-            : html`<button type="button" class="ui-ap__chip" @click=${() => this.emit<ApprovalEvidenceSelect>("tc-evidence-select", { evidence: ev, index })}>${inner}</button>`}</li>`;
-        })}
-      </ul>
-    </div>`;
-  }
-
   private renderResolved() {
     const status = this.status;
-    const resolvedLabel = status === "approved" ? "Approved" : this.reason === "timeout" ? "Expired" : "Denied";
+    const g = status === "approved" ? this.granted : null;
+    const ended = this.grantEnded;
+    const at = this.now ?? this.clockAt;
+    const ticking = !!g?.until && !ended;
     return html`<div
       class="ui-ap__card ui-ap__resolved"
       tabindex="-1"
       data-status=${status}
+      ?data-expired=${ended}
       @focus=${() => (this.rowFocused = true)}
       @blur=${(e: FocusEvent) => {
         // A blur from being removed (the card resets) keeps the flag, so focus can return to Approve
@@ -1020,35 +923,51 @@ export class TcApprovalCard extends TcElement {
       }}
     >
       <span class="ui-ap__mark" aria-hidden="true">
-        <svg viewBox="0 0 16 16">${status === "approved" ? svg`<path d="M4.2 8.4 6.9 11 11.8 5.6" pathLength="1"></path>` : svg`<path d="M5.2 5.2 10.8 10.8M10.8 5.2 5.2 10.8" pathLength="1"></path>`}</svg>
+        <svg viewBox="0 0 16 16">${status === "approved" && !ended
+          ? svg`<path d="M4.2 8.4 6.9 11 11.8 5.6" pathLength="1"></path>`
+          : status === "changes-requested"
+            ? svg`<path d="M4.5 8h7" pathLength="1"></path>`
+            : svg`<path d="M5.2 5.2 10.8 10.8M10.8 5.2 5.2 10.8" pathLength="1"></path>`}</svg>
       </span>
       <span class="ui-ap__row-title" id="${this.uid}-row">${this.heading}</span>
-      <span class="ui-ap__row-status">${resolvedLabel}${status === "approved" && this.always ? html`<span class="ui-ap__row-extra"> · Always</span>` : nothing}${this.decidedAt !== null
-        ? html`<span class="ui-ap__row-time"> · ${ago(this.decidedAt, this.now)}</span>`
-        : nothing}</span>
+      <span class="ui-ap__row-status">${this.statusWord()}${status === "approved" && this.always ? html`<span class="ui-ap__row-extra"> · Always</span>` : nothing}${ticking
+        ? html`<span class="ui-ap__row-time"> · ${timeLeft(g!.until! - at)}</span>`
+        : this.decidedAt !== null
+          ? html`<span class="ui-ap__row-time"> · ${ago(this.decidedAt, this.clockAt)}</span>`
+          : nothing}</span>
+      ${g && g.scope !== "once" && !ended ? html`<button type="button" class="ui-ap__btn ui-ap__btn--ghost ui-ap__revoke" @click=${() => this.revoke()}>${this.revokeLabel}</button>` : nothing}
+      ${ticking ? renderDrain((g!.until! - at) / (g!.minutes * MINUTE)) : nothing}
     </div>`;
   }
 
   protected override render() {
+    const regions = html`<span class="ui-ap__sr" role="status" aria-live="polite">${this.announce}</span>
+      <span class="ui-ap__sr" role="status" aria-live="polite">${this.warn}</span>`;
+    if (this.requests) return html`${this.stack.render()}${regions}`;
     const actions = this.actions ?? (this.resolvedLook === "clean" ? "card" : "tray");
     // Clean puts the checkbox in the bottom row with the buttons when they sit inside the card
     const alwaysInFoot = this.resolvedLook === "clean" && actions === "card";
-    const alwaysBox = this.allowAlways
-      ? html`<label class="ui-ap__always">
-          <span class="ui-ap__box">
-            <input type="checkbox" .checked=${this.always} ?disabled=${this.busy} @change=${(e: Event) => (this.always = (e.target as HTMLInputElement).checked)} />
-            <svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4 8.3 6.8 11 12 5.2"></path>`}</svg>
-          </span>
-          <span class="ui-ap__always-label">${this.alwaysLabel}</span>
-        </label>`
-      : nothing;
-    const foot = this.renderFoot(alwaysInFoot ? alwaysBox : nothing);
+    const offered = this.offered;
+    const alwaysBox = this.scopes
+      ? offered.length > 1
+        ? renderScopes({ offered, scope: this.pickedScope, duration: this.duration, label: this.scopesLabel, busy: this.busy, hint: this.risk === "high" && this.scopes.includes("always"), pick: (s) => this.pickScope(s) })
+        : nothing
+      : this.allowAlways
+        ? html`<label class="ui-ap__always">
+            <span class="ui-ap__box">
+              <input type="checkbox" .checked=${this.always} ?disabled=${this.busy} @change=${(e: Event) => (this.always = (e.target as HTMLInputElement).checked)} />
+              <svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4 8.3 6.8 11 12 5.2"></path>`}</svg>
+            </span>
+            <span class="ui-ap__always-label">${this.alwaysLabel}</span>
+          </label>`
+        : nothing;
+    const inFoot = alwaysInFoot && !this.scopes;
+    const foot = this.renderFoot(inFoot ? alwaysBox : nothing);
     return html`
       ${this.label ? html`<div class="ui-ap__label">${content(this.label)}</div>` : nothing}
-      ${!this.resolved || this.leaving ? this.renderPending(alwaysInFoot ? nothing : alwaysBox, foot, actions) : nothing}
+      ${!this.resolved || this.leaving ? this.renderPending(inFoot ? nothing : alwaysBox, foot, actions) : nothing}
       ${this.resolved ? this.renderResolved() : nothing}
-      <span class="ui-ap__sr" role="status" aria-live="polite">${this.announce}</span>
-      <span class="ui-ap__sr" role="status" aria-live="polite">${this.warn}</span>
+      ${regions}
     `;
   }
 
@@ -1514,260 +1433,6 @@ export class TcApprovalCard extends TcElement {
   white-space: nowrap;
   border: 0;
 }
-/* ---------- Decision detail (optional): why, consequences, editable arguments, evidence ---------- */
-.ui-ap__mini {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__mini { stroke-width: 1.5; }
-.ui-ap__why,
-.ui-ap__evidence {
-  display: grid;
-  gap: var(--tc-space-1-5);
-  margin-top: var(--tc-space-3-5);
-}
-.ui-ap__why-label,
-.ui-ap__evidence-label,
-.ui-ap__outcome-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  color: var(--tc-text-muted);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-tight);
-}
-:where([data-look="standard"], [data-look="standard"] *):is(.ui-ap__why-label, .ui-ap__evidence-label, .ui-ap__outcome-label) { font-weight: var(--tc-font-weight-medium); }
-.ui-ap__why-label > svg { color: var(--tc-icon-muted); }
-.ui-ap__why-text {
-  margin: 0;
-  color: var(--tc-text-primary);
-  line-height: var(--tc-line-height-snug);
-}
-/* If you approve / If you deny: two quiet panels side by side */
-.ui-ap__outcomes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-  gap: var(--tc-space-2);
-  margin-top: var(--tc-space-3-5);
-}
-.ui-ap__outcome {
-  display: grid;
-  align-content: start;
-  gap: var(--tc-space-1);
-  min-width: 0;
-  padding: var(--tc-space-2-5) var(--tc-space-3);
-  border-radius: var(--tc-radius-lg);
-  box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__outcome { background: var(--tc-fill-subtle); }
-.ui-ap__outcome[data-kind="approve"] .ui-ap__outcome-label > svg { color: var(--tc-status-success-fg); }
-.ui-ap__outcome[data-kind="deny"] .ui-ap__outcome-label > svg { color: var(--tc-status-danger-fg); }
-.ui-ap__outcome-text {
-  margin: 0;
-  color: var(--tc-text-primary);
-  line-height: var(--tc-line-height-snug);
-}
-/* Editable arguments: Edit and Reset under the block, a field per argument, and the changes as a diff */
-.ui-ap__args-tools { display: flex; flex-wrap: wrap; gap: var(--tc-space-1); }
-.ui-ap__argform { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-.ui-ap__argrow { display: grid; grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr); align-items: center; column-gap: var(--tc-space-3); row-gap: var(--tc-space-1); }
-.ui-ap__arglabel { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
-.ui-ap__argkey { color: var(--tc-text-muted); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); }
-.ui-ap__argctl { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-.ui-ap__argctl > .ui-ap__arg { flex: 1; }
-.ui-ap__argarea { height: auto; padding: var(--tc-space-1-5) var(--tc-space-2); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); resize: vertical; }
-.ui-ap__argcheck { width: var(--tc-space-4); height: var(--tc-space-4); margin: 0; accent-color: var(--tc-accent); }
-.ui-ap__arghint, .ui-ap__argerror { grid-column: 2; margin: 0; font-size: var(--tc-font-size-xs); }
-.ui-ap__arghint { color: var(--tc-text-muted); }
-.ui-ap__argerror { color: var(--tc-status-danger-fg); }
-.ui-ap__argrow[data-invalid] .ui-ap__arg { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-status-danger-fg); }
-@container (max-width: 26rem) {
-  .ui-ap__argrow { grid-template-columns: minmax(0, 1fr); }
-  .ui-ap__arghint, .ui-ap__argerror { grid-column: 1; }
-}
-/* Edit arguments: the text details become fields */
-.ui-ap__args-toggle {
-  justify-self: start;
-  height: var(--tc-control-h-sm);
-  margin-left: calc(-1 * var(--tc-space-2));
-  padding: 0 var(--tc-space-2);
-  border-radius: var(--tc-control-radius-sm);
-  font-size: var(--tc-font-size-sm);
-  gap: var(--tc-space-1-5);
-}
-.ui-ap__details[data-editing] { align-items: center; }
-.ui-ap__details[data-editing] dd { overflow: visible; }
-.ui-ap__arg {
-  width: 100%;
-  min-width: 0;
-  height: var(--tc-control-h-sm);
-  margin: 0;
-  padding: 0 var(--tc-space-2);
-  border: 0;
-  border-radius: var(--tc-control-radius-sm);
-  outline: 0;
-  background: var(--tc-field-bg);
-  box-shadow: var(--tc-field-shadow);
-  color: var(--tc-text-primary);
-  font: inherit;
-  transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
-}
-.ui-ap__arg:hover { box-shadow: var(--tc-field-shadow-hover); }
-.ui-ap__arg:focus { box-shadow: var(--tc-field-shadow-focus); }
-.ui-ap__detail[data-edited] dd {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-}
-.ui-ap__edited {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  height: var(--tc-pill-h);
-  padding: 0 var(--tc-pill-px);
-  border-radius: var(--tc-pill-radius);
-  background: var(--tc-accent-subtle);
-  color: var(--tc-accent-text);
-  font-size: var(--tc-pill-font-size);
-  font-weight: var(--tc-pill-font-weight);
-  line-height: var(--tc-line-height-tight);
-}
-/* Evidence: chips that open the sources */
-.ui-ap__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--tc-space-1-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ui-ap__chips > li { display: flex; min-width: 0; max-width: 100%; }
-.ui-ap__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  min-width: 0;
-  max-width: 100%;
-  height: var(--tc-control-h-sm);
-  padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2);
-  border: 0;
-  border-radius: var(--tc-control-radius-sm);
-  background: var(--tc-fill-default);
-  color: var(--tc-text-secondary);
-  font: inherit;
-  font-size: var(--tc-font-size-sm);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-.ui-ap__chip:hover { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
-.ui-ap__chip:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-.ui-ap__chip > svg { color: var(--tc-icon-muted); }
-.ui-ap__chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.ui-ap__chip-detail { flex: none; color: var(--tc-text-muted); }
-/* Diff and arguments: mono lines in a quiet box that scrolls – white on Standard's gray preview, a soft fill in Clean */
-.ui-ap__code-sec {
-  display: grid;
-  gap: var(--tc-space-1-5);
-  min-width: 0;
-}
-.ui-ap__code-head {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  min-width: 0;
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-tight);
-}
-.ui-ap__code-label {
-  flex: none;
-  color: var(--tc-text-muted);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__code-label { font-weight: var(--tc-font-weight-medium); }
-.ui-ap__path {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--tc-text-primary);
-  font-family: var(--tc-font-mono);
-  font-size: var(--tc-font-size-sm);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.ui-ap__stat {
-  flex: none;
-  margin-left: auto;
-  font-family: var(--tc-font-mono);
-  font-variant-numeric: tabular-nums;
-}
-.ui-ap__plus { color: var(--tc-status-success-fg); }
-.ui-ap__minus { color: var(--tc-status-danger-fg); }
-.ui-ap__code {
-  max-height: var(--tc-approval-card-code-max);
-  overflow: auto;
-  border-radius: var(--tc-radius-md);
-  color: var(--tc-syntax-text);
-  font-family: var(--tc-font-mono);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: 0;
-  tab-size: 2;
-  overscroll-behavior: contain;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__code {
-  background: var(--tc-surface-on-tray);
-  box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__code { background: var(--tc-fill-subtle); }
-.ui-ap__code:focus-visible {
-  outline: var(--tc-focus-outline);
-  outline-offset: var(--tc-focus-ring-offset);
-}
-.ui-ap__lines {
-  display: grid;
-  width: max-content;
-  min-width: 100%;
-  padding: var(--tc-space-2) 0;
-}
-.ui-ap__line { display: flex; min-width: 0; }
-.ui-ap__sign {
-  flex: none;
-  width: 3ch;
-  color: var(--tc-text-muted);
-  text-align: center;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.ui-ap__lc {
-  flex: 1;
-  min-height: var(--tc-line-height-normal);
-  padding: 0 var(--tc-space-3) 0 0;
-  white-space: pre;
-}
-.ui-ap__code[data-kind="args"] .ui-ap__lc { padding-left: var(--tc-space-3); }
-.ui-ap__line[data-kind="add"] { background: var(--tc-status-success-bg); }
-.ui-ap__line[data-kind="remove"] { background: var(--tc-status-danger-bg); }
-.ui-ap__line[data-kind="add"] .ui-ap__sign { color: var(--tc-status-success-fg); }
-.ui-ap__line[data-kind="remove"] .ui-ap__sign { color: var(--tc-status-danger-fg); }
-.ui-ap__t-p { color: var(--tc-syntax-property); }
-.ui-ap__t-s { color: var(--tc-syntax-string); }
-.ui-ap__t-n { color: var(--tc-syntax-number); }
-.ui-ap__t-k { color: var(--tc-syntax-keyword); }
-@media (forced-colors: active) {
-  .ui-ap__code { border: 1px solid CanvasText; }
-  .ui-ap__line[data-kind="add"] .ui-ap__sign,
-  .ui-ap__line[data-kind="remove"] .ui-ap__sign { color: CanvasText; }
-}
-/* Narrow: an edited row is marked with a dot, so its field keeps the width (the word stays for screen readers) */
-@container (max-width: 400px) {
-  .ui-ap__edited { width: 6px; height: 6px; padding: 0; overflow: hidden; border-radius: 50%; background: var(--tc-accent); color: transparent; font-size: 0; }
-}
 /* Narrow cards: buttons share the full width, the hints go */
 @container (max-width: 400px) {
   .ui-ap__actions {
@@ -1828,7 +1493,7 @@ export class TcApprovalCard extends TcElement {
   .ui-ap__spinner { animation: ui-ap-spin var(--tc-duration-shimmer) linear infinite !important; }
   .ui-ap__mark path { stroke-dashoffset: 0; }
 }
-`;
+` + approvalPartsCss + approvalStackCss;
 }
 
 if (!customElements.get("tc-approval-card")) customElements.define("tc-approval-card", TcApprovalCard);
