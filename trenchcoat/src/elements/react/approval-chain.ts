@@ -1,17 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcApprovalChain, type ApprovalStep, type ApprovalStepsChange } from "../approval-chain";
+import { type ApprovalStep, type ApprovalStepsChange } from "../approval-chain";
 import { h, useControlled } from "./internal";
+import { RawApprovalChain } from "./raw/approval-chain";
 
 export type { ApprovalChainLabels, ApprovalChange, ApprovalStep, ApprovalStepStatus, ApprovalStepsChange } from "../approval-chain";
 export { defaultApprovalChainLabels } from "../approval-chain";
 
-const RawApprovalChain = createComponent({
-  tagName: "tc-approval-chain",
-  elementClass: TcApprovalChain,
-  react: React,
-  events: { onTcStepsChange: "tc-steps-change" as EventName<CustomEvent<ApprovalStepsChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawApprovalChain>;
 type Owned = "heading" | "steps" | "onTcStepsChange" | "children";
 export type ApprovalChainProps = Omit<RawProps, Owned> & {

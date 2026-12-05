@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEmailDraft, type DraftContact, type DraftRecipientChange, type DraftToneChange, type DraftUndo } from "../email-draft";
+import { type DraftContact, type DraftRecipientChange, type DraftToneChange, type DraftUndo } from "../email-draft";
 import { h } from "./internal";
+import { RawEmailDraft } from "./raw/email-draft";
 
 /**
  * useControlled, except an uncontrolled value is mirrored here: @lit/react sets every prop on every render, so passing
@@ -20,17 +20,6 @@ function useOwned<T>(value: T | undefined, defaultValue: T, onChange: ((next: T)
 
 export type { DraftContact, DraftEmail, DraftTone } from "../email-draft";
 
-const RawEmailDraft = createComponent({
-  tagName: "tc-email-draft",
-  elementClass: TcEmailDraft,
-  react: React,
-  events: {
-    onTcRecipientChange: "tc-recipient-change" as EventName<CustomEvent<DraftRecipientChange>>,
-    onTcToneChange: "tc-tone-change" as EventName<CustomEvent<DraftToneChange>>,
-    onTcDiscard: "tc-discard" as EventName<CustomEvent<null>>,
-    onTcUndo: "tc-undo" as EventName<CustomEvent<DraftUndo>>,
-  },
-});
 type RawEmailDraftProps = React.ComponentProps<typeof RawEmailDraft>;
 export type EmailDraftProps = Omit<
   RawEmailDraftProps,

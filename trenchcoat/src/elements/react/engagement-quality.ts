@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEngagementQuality, type EngagementSignalOpen } from "../engagement-quality";
+import { type EngagementSignalOpen } from "../engagement-quality";
 import { h } from "./internal";
+import { RawEngagementQuality } from "./raw/engagement-quality";
 
 export type { EngagementBand, EngagementSignal, EngagementSignalKind, EngagementWindow } from "../engagement-quality";
 export { ENGAGEMENT_SIGNAL_KINDS, engagementIndex } from "../engagement-quality";
 
-const RawEngagementQuality = createComponent({
-  tagName: "tc-engagement-quality",
-  elementClass: TcEngagementQuality,
-  react: React,
-  events: {
-    onTcSignalOpen: "tc-signal-open" as EventName<CustomEvent<EngagementSignalOpen>>,
-  },
-});
 type RawEngagementQualityProps = React.ComponentProps<typeof RawEngagementQuality>;
 type Wrapped = "heading" | "browsable" | "onTcSignalOpen";
 export type EngagementQualityProps = Omit<RawEngagementQualityProps, Wrapped> & {

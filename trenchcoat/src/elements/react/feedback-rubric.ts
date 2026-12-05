@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFeedbackRubric, type FeedbackRating, type FeedbackRubricSubmit, type FeedbackRubricValueChange } from "../feedback-rubric";
+import { type FeedbackRating, type FeedbackRubricSubmit, type FeedbackRubricValueChange } from "../feedback-rubric";
 import { h, useControlled } from "./internal";
+import { RawFeedbackRubric } from "./raw/feedback-rubric";
 
 export { FEEDBACK_CRITERIA, FEEDBACK_FAILURES, FEEDBACK_LEVELS } from "../feedback-rubric";
 export type { FeedbackFailureType, FeedbackRating, FeedbackRubricSubmit, RubricCriterion, RubricLevel } from "../feedback-rubric";
 
-const RawFeedbackRubric = createComponent({
-  tagName: "tc-feedback-rubric",
-  elementClass: TcFeedbackRubric,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<FeedbackRubricValueChange>>,
-    onTcSubmit: "tc-submit" as EventName<CustomEvent<FeedbackRubricSubmit>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<null>>,
-  },
-});
 type RawFeedbackRubricProps = React.ComponentProps<typeof RawFeedbackRubric>;
 
 export type FeedbackRubricProps = Omit<RawFeedbackRubricProps, "heading" | "value" | "defaultValue" | "onTcValueChange" | "onTcSubmit" | "onTcEdit" | "onChange" | "onSubmit"> & {

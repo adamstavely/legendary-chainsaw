@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcConsolePanel, type ConsoleExpandedChange, type ConsoleFilterChange, type ConsoleLevel, type ConsoleLevelsChange } from "../console-panel";
+import { type ConsoleExpandedChange, type ConsoleFilterChange, type ConsoleLevel, type ConsoleLevelsChange } from "../console-panel";
 import { h, useControlled } from "./internal";
+import { RawConsolePanel } from "./raw/console-panel";
 
 export type { ConsoleEntry, ConsoleExpandedChange, ConsoleFilterChange, ConsoleLevel, ConsoleLevelsChange, ConsolePanelLabels } from "../console-panel";
 export { consoleLevels, defaultConsolePanelLabels } from "../console-panel";
 
-const RawConsolePanel = createComponent({
-  tagName: "tc-console-panel",
-  elementClass: TcConsolePanel,
-  react: React,
-  events: {
-    onTcLevelsChange: "tc-levels-change" as EventName<CustomEvent<ConsoleLevelsChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<ConsoleFilterChange>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<ConsoleExpandedChange>>,
-    onTcClear: "tc-clear" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawConsolePanel>;
 type Owned = "heading" | "levels" | "filter" | "expanded" | "onTcLevelsChange" | "onTcFilterChange" | "onTcExpandedChange" | "children";
 export type ConsolePanelProps = Omit<RawProps, Owned> & {

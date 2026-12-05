@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcEvaluationDatasetEditor,
   type EvaluationCase,
   type EvaluationCaseSource,
   type EvaluationDatasetCompareChange,
@@ -12,6 +10,7 @@ import {
   type EvaluationDatasetValueChange,
 } from "../evaluation-dataset-editor";
 import { h, useControlled } from "./internal";
+import { RawEvaluationDatasetEditor } from "./raw/evaluation-dataset-editor";
 
 export type {
   EvaluationAssertion,
@@ -27,20 +26,6 @@ export type {
   EvaluationSplit,
 } from "../evaluation-dataset-editor";
 export { compareEvaluationDatasets, EVALUATION_ASSERTION_TYPES, EVALUATION_SPLITS, evaluationDatasetFromJsonl, evaluationDatasetIssues, evaluationDatasetToJsonl, evaluationRunChecks } from "../evaluation-dataset-editor";
-
-const RawEvaluationDatasetEditor = createComponent({
-  tagName: "tc-evaluation-dataset-editor",
-  elementClass: TcEvaluationDatasetEditor,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<EvaluationDatasetValueChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<EvaluationDatasetOpenChange>>,
-    onTcCompareChange: "tc-compare-change" as EventName<CustomEvent<EvaluationDatasetCompareChange>>,
-    onTcImport: "tc-import" as EventName<CustomEvent<null>>,
-    onTcExport: "tc-export" as EventName<CustomEvent<EvaluationDatasetExport>>,
-    onTcFromRunDismiss: "tc-from-run-dismiss" as EventName<CustomEvent<EvaluationDatasetFromRunDismiss>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawEvaluationDatasetEditor>;
 type Owned = "value" | "defaultValue" | "heading" | "open" | "compare" | "onChange" | "onTcValueChange" | "onTcOpenChange" | "onTcCompareChange" | "onTcImport" | "onTcExport" | "onTcFromRunDismiss" | "children";

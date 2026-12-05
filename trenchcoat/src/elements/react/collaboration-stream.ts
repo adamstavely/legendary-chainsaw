@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcCollaborationStream,
   type CollabFile as ElementCollabFile,
   type CollabFilterChange,
   type CollabMessage as ElementCollabMessage,
@@ -9,6 +7,7 @@ import {
   type CollabSend,
 } from "../collaboration-stream";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawCollaborationStream } from "./raw/collaboration-stream";
 
 export type { CollabDetails, CollabFilter, CollabLabels, CollabMessageKind, CollabSend, CollabTool, CollabToolResult } from "../collaboration-stream";
 export { defaultCollabLabels } from "../collaboration-stream";
@@ -25,14 +24,6 @@ export type CollabFile = Omit<ElementCollabFile, "preview"> & {
 };
 export type CollabMessage = Omit<ElementCollabMessage, "files"> & { files?: CollabFile[] };
 
-const RawCollaborationStream = createComponent({
-  tagName: "tc-collaboration-stream",
-  elementClass: TcCollaborationStream,
-  react: React,
-  events: {
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<CollabFilterChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawCollaborationStream>;
 export type CollaborationStreamProps = Omit<RawProps, "heading" | "filter" | "participants" | "messages" | "onTcFilterChange" | "onSend"> & {
   /** Everyone in the run – people and agents */

@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcProviderConnection, type ProviderConnectionTestEvent, type ProviderConnectionValue, type ProviderConnectionValueChange } from "../provider-connection";
+import { type ProviderConnectionTestEvent, type ProviderConnectionValue, type ProviderConnectionValueChange } from "../provider-connection";
 import { h, useControlled } from "./internal";
+import { RawProviderConnection } from "./raw/provider-connection";
 
 export type {
   ProviderConnectionCheck,
@@ -13,16 +13,6 @@ export type {
   ProviderConnectionValue,
 } from "../provider-connection";
 export { PROVIDER_CONNECTION_LABELS } from "../provider-connection";
-
-const RawProviderConnection = createComponent({
-  tagName: "tc-provider-connection",
-  elementClass: TcProviderConnection,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ProviderConnectionValueChange>>,
-    onTcTest: "tc-test" as EventName<CustomEvent<ProviderConnectionTestEvent>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawProviderConnection>;
 export type ProviderConnectionProps = Omit<RawProps, "value" | "defaultValue" | "heading" | "onTcValueChange" | "onTcTest" | "onChange"> & {

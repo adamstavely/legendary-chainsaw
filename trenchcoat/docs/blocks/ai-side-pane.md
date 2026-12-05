@@ -230,6 +230,9 @@ export class AiSidePaneExample {
 | `tc-open-change` | – | Yes | The pane was opened or closed ({ open }: SidePaneOpenChange); cancelable – prevented, `open` stays |
 | `tc-collapsed-change` | – | Yes | The pane was collapsed to the rail or expanded ({ collapsed }: SidePaneCollapsedChange); cancelable – prevented, `collapsed` stays |
 | `tc-width-change` | – | Yes | The pane was resized – once a drag ends, and on every arrow-key step ({ width }: SidePaneWidthChange); cancelable – prevented, `width` stays |
+| `tc-prompt-pick` | – | No | A prompt was picked in the composer's prompt library, bubbled from tc-chat-composer (detail: ChatPromptPick) |
+| `tc-attach` | – | No | The composer's plus button was pressed, bubbled from tc-chat-composer; detail: null |
+| `tc-select-project` | – | No | "Select a project" was pressed in the composer, bubbled from tc-chat-composer; detail: null |
 
 #### Slots
 
@@ -304,6 +307,9 @@ export class AiSidePaneExample {
 | `tc-open-change` | Yes | `el.addEventListener("tc-open-change", (e) => …)` | `onOpenChange={…}` | `@tc-open-change="…"` | `(tc-open-change)="…($event)"` | `el.addEventListener("tc-open-change", …)` |
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `onCollapsedChange={…}` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
 | `tc-width-change` | Yes | `el.addEventListener("tc-width-change", (e) => …)` | `onWidthChange={…}` | `@tc-width-change="…"` | `(tc-width-change)="…($event)"` | `el.addEventListener("tc-width-change", …)` |
+| `tc-prompt-pick` | No | `el.addEventListener("tc-prompt-pick", (e) => …)` | `onPromptPick={…}` | `@tc-prompt-pick="…"` | `(tc-prompt-pick)="…($event)"` | `el.addEventListener("tc-prompt-pick", …)` |
+| `tc-attach` | No | `el.addEventListener("tc-attach", (e) => …)` | `onAttach={…}` | `@tc-attach="…"` | `(tc-attach)="…($event)"` | `el.addEventListener("tc-attach", …)` |
+| `tc-select-project` | No | `el.addEventListener("tc-select-project", (e) => …)` | `onSelectProject={…}` | `@tc-select-project="…"` | `(tc-select-project)="…($event)"` | `el.addEventListener("tc-select-project", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
@@ -616,9 +622,9 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.9 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 32 ms | default properties; includes adding its CSS to the document |
+| First render | **4.2 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 40 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

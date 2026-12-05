@@ -212,14 +212,14 @@ export class NotificationsExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-read-change` | – | Yes | A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }`. Cancelable: preventDefault() and the app changes it |
-| `tc-mark-all-read` | – | Yes | Mark all as read was chosen; detail `{ ids, items }`. Cancelable: preventDefault() and the app marks them |
-| `tc-dismiss` | – | Yes | A notification's dismiss button was used; detail `{ id, item, items }` (`items` without it). Cancelable: preventDefault() and the app removes it |
-| `tc-action` | – | Yes | An inline action was chosen; detail `{ id, action, item }`. Cancelable: preventDefault() keeps the notification unread |
-| `tc-item-open` | – | Yes | A notification was opened (clicked, or Enter on it); detail `{ id, item }`. Cancelable: preventDefault() stops its link being followed (route it yourself) |
+| `tc-read-change` | – | Yes | A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }: NotificationsReadChange`. Cancelable: preventDefault() and the app changes it |
+| `tc-mark-all-read` | – | Yes | Mark all as read was chosen; detail `{ ids, items }: NotificationsMarkAllRead`. Cancelable: preventDefault() and the app marks them |
+| `tc-dismiss` | – | Yes | A notification's dismiss button was used; detail `{ id, item, items }: NotificationsDismiss` (`items` without it). Cancelable: preventDefault() and the app removes it |
+| `tc-action` | – | Yes | An inline action was chosen; detail `{ id, action, item }: NotificationsAction`. Cancelable: preventDefault() keeps the notification unread |
+| `tc-item-open` | – | Yes | A notification was opened (clicked, or Enter on it); detail `{ id, item }: NotificationsItemOpen`. Cancelable: preventDefault() stops its link being followed (route it yourself) |
 | `tc-filter-change` | – | Yes | A tab was picked; detail `{ filter }` – "all", "unread" or a category's id. Cancelable: preventDefault() and the app sets `filter` |
 | `tc-open-change` | – | Yes | The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is |
-| `tc-load-more` | – | Yes | Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself |
+| `tc-load-more` | – | Yes | Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }: NotificationsLoadMore`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself |
 | `tc-retry` | – | Yes | Try again was chosen after an error; detail `{}`. Cancelable: preventDefault() and the element doesn't clear `error` and show loading itself |
 | `tc-settings` | – | Yes | The settings link or button was chosen; detail `{}`. Cancelable: preventDefault() stops `settingsHref` being followed |
 

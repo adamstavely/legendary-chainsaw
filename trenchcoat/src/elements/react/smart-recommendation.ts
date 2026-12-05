@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSmartRecommendation, type Recommendation as ElementRecommendation } from "../smart-recommendation";
+import { type Recommendation as ElementRecommendation } from "../smart-recommendation";
 import { h, isNode, useStaged } from "./internal";
+import { RawSmartRecommendation } from "./raw/smart-recommendation";
 
 /** A recommendation, its reason any React node */
 export type Recommendation = Omit<ElementRecommendation, "reason"> & { reason: React.ReactNode };
@@ -21,16 +21,6 @@ function useOwned<T>(value: T | undefined, defaultValue: T, onChange: ((next: T)
   return { value: controlled ? value : own, handler, controlled };
 }
 
-const RawSmartRecommendation = createComponent({
-  tagName: "tc-smart-recommendation",
-  elementClass: TcSmartRecommendation,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<{ value: string; reset: boolean }>>,
-    onTcAcceptedChange: "tc-accepted-change" as EventName<CustomEvent<{ accepted: string | null; reset: boolean }>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ open: boolean }>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSmartRecommendation>;
 export type SmartRecommendationProps = Omit<
   RawProps,

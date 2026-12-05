@@ -1,22 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcResultsList, type ResultsMore, type ResultsOpen, type ResultsSelectedChange, type ResultsSort, type ResultsSortChange, type ResultsSuggestion, type SearchResult } from "../results-list";
+import { type ResultsMore, type ResultsOpen, type ResultsSelectedChange, type ResultsSort, type ResultsSortChange, type ResultsSuggestion, type SearchResult } from "../results-list";
 import { h, useControlled } from "./internal";
+import { RawResultsList } from "./raw/results-list";
 
 export type { ResultsGroup, ResultsMore, ResultsSort, SearchResult } from "../results-list";
 
-const RawResultsList = createComponent({
-  tagName: "tc-results-list",
-  elementClass: TcResultsList,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<ResultsOpen>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ResultsSelectedChange>>,
-    onTcSortChange: "tc-sort-change" as EventName<CustomEvent<ResultsSortChange>>,
-    onTcSuggestion: "tc-suggestion" as EventName<CustomEvent<ResultsSuggestion>>,
-    onTcMore: "tc-more" as EventName<CustomEvent<ResultsMore>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawResultsList>;
 type Owned = "heading" | "sort" | "selected" | "onTcOpen" | "onTcSelectedChange" | "onTcSortChange" | "onTcSuggestion" | "onTcMore" | "children";
 export type ResultsListProps = Omit<RawProps, Owned> & {

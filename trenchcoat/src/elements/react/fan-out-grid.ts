@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFanOutGrid, type FanoutFilterChange, type FanoutFinding, type FanoutOpenFindingChange, type FanoutSelect, type FanoutSelectedChange, type FanoutStatus, type FanoutTask } from "../fan-out-grid";
+import { type FanoutFilterChange, type FanoutFinding, type FanoutOpenFindingChange, type FanoutSelect, type FanoutSelectedChange, type FanoutStatus, type FanoutTask } from "../fan-out-grid";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawFanOutGrid as RawFanoutGrid } from "./raw/fan-out-grid";
 
 export type { FanoutFinding, FanoutSeverity, FanoutStatus, FanoutTask } from "../fan-out-grid";
 
-const RawFanoutGrid = createComponent({
-  tagName: "tc-fan-out-grid",
-  elementClass: TcFanOutGrid,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<FanoutSelectedChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<FanoutFilterChange>>,
-    onTcSelect: "tc-select" as EventName<CustomEvent<FanoutSelect>>,
-    onTcOpenFindingChange: "tc-open-finding-change" as EventName<CustomEvent<FanoutOpenFindingChange>>,
-  },
-});
 type RawFanoutGridProps = React.ComponentProps<typeof RawFanoutGrid>;
 export type FanoutGridProps = Omit<RawFanoutGridProps, "heading" | "icon" | "selected" | "filter" | "onTcSelectedChange" | "onTcFilterChange" | "onTcSelect" | "onSelect" | "job" | "openFinding" | "onTcOpenFindingChange"> & {
   /** Every task in the job, one cell each, in order – its label, state, worker, times, cost, result or error */

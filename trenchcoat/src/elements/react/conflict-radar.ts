@@ -1,23 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcConflictRadar, type ConflictFile, type ConflictFilter, type ConflictFilterChange, type ConflictMerge, type ConflictResolve, type ConflictSelectedChange, type ConflictSettled, type ConflictSettledChange } from "../conflict-radar";
+import { type ConflictFile, type ConflictFilter, type ConflictFilterChange, type ConflictResolve, type ConflictSelectedChange, type ConflictSettled, type ConflictSettledChange } from "../conflict-radar";
 import { h, useControlled } from "./internal";
+import { RawConflictRadar } from "./raw/conflict-radar";
 
 export type { ConflictAgent, ConflictEdit, ConflictFile, ConflictFilter, ConflictFilterChange, ConflictMerge, ConflictRadarLabels, ConflictResolve, ConflictSelectedChange, ConflictSettled, ConflictSettledChange, ConflictStatus } from "../conflict-radar";
 export { conflictStatus, defaultConflictRadarLabels } from "../conflict-radar";
 
-const RawConflictRadar = createComponent({
-  tagName: "tc-conflict-radar",
-  elementClass: TcConflictRadar,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ConflictSelectedChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<ConflictFilterChange>>,
-    onTcResolve: "tc-resolve" as EventName<CustomEvent<ConflictResolve>>,
-    onTcSettledChange: "tc-settled-change" as EventName<CustomEvent<ConflictSettledChange>>,
-    onTcMerge: "tc-merge" as EventName<CustomEvent<ConflictMerge>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawConflictRadar>;
 type Owned = "heading" | "selected" | "filter" | "settled" | "onTcSelectedChange" | "onTcFilterChange" | "onTcResolve" | "onTcSettledChange" | "children";
 export type ConflictRadarProps = Omit<RawProps, Owned> & {

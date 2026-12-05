@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCommentsPanel, type CommentsFilter, type PanelComment } from "../comments-panel";
+import { type CommentsFilter, type PanelComment } from "../comments-panel";
 import { h, useControlled } from "./internal";
+import { RawCommentsPanel } from "./raw/comments-panel";
 
 export type { CommentAuthor, CommentsFilter, PanelComment } from "../comments-panel";
 
-const RawCommentsPanel = createComponent({
-  tagName: "tc-comments-panel",
-  elementClass: TcCommentsPanel,
-  react: React,
-  events: {
-    onTcCommentsChange: "tc-comments-change" as EventName<CustomEvent<{ comments: PanelComment[] }>>,
-    onTcResolvedChange: "tc-resolved-change" as EventName<CustomEvent<{ resolved: string[] }>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<{ filter: CommentsFilter }>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<null>>,
-  },
-});
 type RawCommentsPanelProps = React.ComponentProps<typeof RawCommentsPanel>;
 export type CommentsPanelProps = Omit<
   RawCommentsPanelProps,

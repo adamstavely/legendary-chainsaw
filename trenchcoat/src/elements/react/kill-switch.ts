@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcKillSwitch, type KillResumeEvent, type KillRunning, type KillStop, type KillStopEvent } from "../kill-switch";
+import { type KillResumeEvent, type KillRunning, type KillStop, type KillStopEvent } from "../kill-switch";
 import { h, useControlled } from "./internal";
+import { RawKillSwitch } from "./raw/kill-switch";
 
 export type { KillPosture, KillRunning, KillStop } from "../kill-switch";
 export { defaultKillPostureLabels } from "../kill-switch";
 
-const RawKillSwitch = createComponent({
-  tagName: "tc-kill-switch",
-  elementClass: TcKillSwitch,
-  react: React,
-  events: {
-    onTcStop: "tc-stop" as EventName<CustomEvent<KillStopEvent>>,
-    onTcResume: "tc-resume" as EventName<CustomEvent<KillResumeEvent>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawKillSwitch>;
 type Owned = "heading" | "stops" | "onTcStop" | "onTcResume" | "children";
 export type KillSwitchProps = Omit<RawProps, Owned> & {

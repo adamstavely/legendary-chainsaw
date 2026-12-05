@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcImportReview,
   type ImportReviewChangeKind,
   type ImportReviewFilter,
   type ImportReviewFilterChange,
@@ -11,6 +9,7 @@ import {
   type ImportReviewSkipProblemsChange,
 } from "../import-review";
 import { h, useControlled } from "./internal";
+import { RawImportReview } from "./raw/import-review";
 
 export type {
   ImportReviewChangeKind,
@@ -24,17 +23,6 @@ export type {
   ImportReviewValidator,
 } from "../import-review";
 
-const RawImportReview = createComponent({
-  tagName: "tc-import-review",
-  elementClass: TcImportReview,
-  react: React,
-  events: {
-    onTcRowsChange: "tc-rows-change" as EventName<CustomEvent<ImportReviewRowsChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<ImportReviewFilterChange>>,
-    onTcSkipProblemsChange: "tc-skip-problems-change" as EventName<CustomEvent<ImportReviewSkipProblemsChange>>,
-    onTcImport: "tc-import" as EventName<CustomEvent<ImportReviewImport>>,
-  },
-});
 type RawImportReviewProps = React.ComponentProps<typeof RawImportReview>;
 
 export type ImportReviewOwnProps = {

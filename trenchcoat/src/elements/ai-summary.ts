@@ -121,7 +121,7 @@ export function aiSummaryAgo(ms: number, now: number, locale?: string) {
  * @fires tc-length-change - Short or Detailed was picked ({ length }: AiSummaryLengthChange); cancelable – prevented, `length` stays as it was
  * @fires tc-cite-open - A citation chip was used ({ sourceId, pointId }: AiSummaryCiteOpen); cancelable – prevented, a link to the source doesn't open
  * @fires tc-feedback - Helpful or not helpful was pressed, or pressed again to take it back ({ value }: AiSummaryFeedback); cancelable – prevented, `feedback` stays as it was
- * @fires tc-copy - The summary is on the clipboard ({ text })
+ * @fires tc-copy - The summary is on the clipboard ({ text: string })
  * @fires tc-ask - A follow-up question was sent with Enter or Send ({ question }: AiSummaryAsk), trimmed; cancelable – prevented, the question stays in the box
  */
 export class TcAiSummary extends TcElement {

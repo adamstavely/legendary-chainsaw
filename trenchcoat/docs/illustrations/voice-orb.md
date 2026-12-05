@@ -226,9 +226,7 @@ export class VoiceOrbExample {
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
-| `tc-press` | No | `el.addEventListener("tc-press", (e) => …)` | `ref.current.addEventListener("tc-press", …)` | `@tc-press="…"` | `(tc-press)="…($event)"` | `el.addEventListener("tc-press", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-press` | No | `el.addEventListener("tc-press", (e) => …)` | `onTcPress={…}` | `@tc-press="…"` | `(tc-press)="…($event)"` | `el.addEventListener("tc-press", …)` |
 
 ### Controlled
 

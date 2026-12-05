@@ -211,14 +211,14 @@ type Group = { key: number; label: string; items: NotificationItem[] };
  * The notification center: a bell with an unread badge that opens a panel of notifications grouped by day, with
  * tabs, read state, inline actions, dismiss, Mark all as read and Load more.
  * @tag tc-notifications
- * @fires tc-read-change - A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }`. Cancelable: preventDefault() and the app changes it
- * @fires tc-mark-all-read - Mark all as read was chosen; detail `{ ids, items }`. Cancelable: preventDefault() and the app marks them
- * @fires tc-dismiss - A notification's dismiss button was used; detail `{ id, item, items }` (`items` without it). Cancelable: preventDefault() and the app removes it
- * @fires tc-action - An inline action was chosen; detail `{ id, action, item }`. Cancelable: preventDefault() keeps the notification unread
- * @fires tc-item-open - A notification was opened (clicked, or Enter on it); detail `{ id, item }`. Cancelable: preventDefault() stops its link being followed (route it yourself)
+ * @fires tc-read-change - A notification was opened (marking it read) or its read toggle was used; detail `{ ids, read, items }: NotificationsReadChange`. Cancelable: preventDefault() and the app changes it
+ * @fires tc-mark-all-read - Mark all as read was chosen; detail `{ ids, items }: NotificationsMarkAllRead`. Cancelable: preventDefault() and the app marks them
+ * @fires tc-dismiss - A notification's dismiss button was used; detail `{ id, item, items }: NotificationsDismiss` (`items` without it). Cancelable: preventDefault() and the app removes it
+ * @fires tc-action - An inline action was chosen; detail `{ id, action, item }: NotificationsAction`. Cancelable: preventDefault() keeps the notification unread
+ * @fires tc-item-open - A notification was opened (clicked, or Enter on it); detail `{ id, item }: NotificationsItemOpen`. Cancelable: preventDefault() stops its link being followed (route it yourself)
  * @fires tc-filter-change - A tab was picked; detail `{ filter }` – "all", "unread" or a category's id. Cancelable: preventDefault() and the app sets `filter`
  * @fires tc-open-change - The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is
- * @fires tc-load-more - Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself
+ * @fires tc-load-more - Load more was chosen, or the end of the list scrolled into view with `infinite`; detail `{ after, count }: NotificationsLoadMore`. Cancelable: preventDefault() and the element doesn't set `loadingMore` itself
  * @fires tc-retry - Try again was chosen after an error; detail `{}`. Cancelable: preventDefault() and the element doesn't clear `error` and show loading itself
  * @fires tc-settings - The settings link or button was chosen; detail `{}`. Cancelable: preventDefault() stops `settingsHref` being followed
  */

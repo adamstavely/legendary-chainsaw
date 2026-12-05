@@ -106,13 +106,13 @@
     {
      "name": "tc-value-change",
      "detail": "",
-     "description": "Apply; detail `{ value, compare, mode }` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use)",
+     "description": "Apply; detail `{ value, compare, mode }: DateRangeValueChange` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use)",
      "cancelable": true
     },
     {
      "name": "tc-compare-change",
      "detail": "",
-     "description": "Apply with another compare mode; detail `{ mode }`. Cancelable: preventDefault() keeps `compareMode` as it is",
+     "description": "Apply with another compare mode; detail `{ mode: CompareMode }`. Cancelable: preventDefault() keeps `compareMode` as it is",
      "cancelable": true
     },
     {

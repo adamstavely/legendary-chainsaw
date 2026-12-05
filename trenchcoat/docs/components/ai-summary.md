@@ -258,7 +258,7 @@ export class AiSummaryExample {
 | `tc-length-change` | – | Yes | Short or Detailed was picked ({ length }: AiSummaryLengthChange); cancelable – prevented, `length` stays as it was |
 | `tc-cite-open` | – | Yes | A citation chip was used ({ sourceId, pointId }: AiSummaryCiteOpen); cancelable – prevented, a link to the source doesn't open |
 | `tc-feedback` | – | Yes | Helpful or not helpful was pressed, or pressed again to take it back ({ value }: AiSummaryFeedback); cancelable – prevented, `feedback` stays as it was |
-| `tc-copy` | – | No | The summary is on the clipboard ({ text }) |
+| `tc-copy` | – | No | The summary is on the clipboard ({ text: string }) |
 | `tc-ask` | – | Yes | A follow-up question was sent with Enter or Send ({ question }: AiSummaryAsk), trimmed; cancelable – prevented, the question stays in the box |
 
 #### Component tokens

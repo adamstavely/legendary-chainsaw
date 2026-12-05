@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSlaStatus, type SlaPeriodChange } from "../sla-status";
+import { type SlaPeriodChange } from "../sla-status";
 import { h, useControlled } from "./internal";
+import { RawSlaStatus } from "./raw/sla-status";
 
 export type { SlaOutcome, SlaPeriodChange, SlaRow, SlaSplit } from "../sla-status";
 export { defaultSlaLabels } from "../sla-status";
 
-const RawSlaStatus = createComponent({
-  tagName: "tc-sla-status",
-  elementClass: TcSlaStatus,
-  react: React,
-  events: {
-    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<SlaPeriodChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSlaStatus>;
 type Owned = "heading" | "period" | "onTcPeriodChange" | "children";
 export type SlaStatusProps = Omit<RawProps, Owned> & {

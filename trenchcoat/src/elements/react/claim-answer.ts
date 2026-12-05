@@ -1,22 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcClaimAnswer, type AnswerClaim, type ClaimOpenChange, type ClaimQueuedChange, type ClaimSource, type ClaimVerifyDetail } from "../claim-answer";
+import { type AnswerClaim, type ClaimOpenChange, type ClaimQueuedChange, type ClaimSource, type ClaimVerifyDetail } from "../claim-answer";
 import { h, useControlled } from "./internal";
+import { RawClaimAnswer } from "./raw/claim-answer";
 
 export type { AnswerClaim, ClaimMediaType, ClaimMemoryType, ClaimOpenChange, ClaimQuestionType, ClaimQueuedChange, ClaimSource, ClaimSourceType, ClaimUncertainty, ClaimVerifyDetail } from "../claim-answer";
 
 const NONE: string[] = [];
 
-const RawClaimAnswer = createComponent({
-  tagName: "tc-claim-answer",
-  elementClass: TcClaimAnswer,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<ClaimOpenChange>>,
-    onTcQueuedChange: "tc-queued-change" as EventName<CustomEvent<ClaimQueuedChange>>,
-    onTcVerify: "tc-verify" as EventName<CustomEvent<ClaimVerifyDetail>>,
-  },
-});
 type RawClaimAnswerProps = React.ComponentProps<typeof RawClaimAnswer>;
 export type ClaimAnswerProps = Omit<RawClaimAnswerProps, "open" | "queued" | "onTcOpenChange" | "onTcQueuedChange" | "onTcVerify"> & {
   /** Id of the claim whose detail is open – controlled when defined (null: none) */

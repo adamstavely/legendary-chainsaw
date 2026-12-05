@@ -1,22 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTraceWaterfall, type TraceCollapsedChange, type TraceOpenChange, type TraceSort, type TraceSortChange, type TraceSpan as TraceSpanData } from "../trace-waterfall";
+import { type TraceCollapsedChange, type TraceOpenChange, type TraceSort, type TraceSortChange, type TraceSpan as TraceSpanData } from "../trace-waterfall";
 import { h, isNode, useStaged } from "./internal";
+import { RawTraceWaterfall } from "./raw/trace-waterfall";
 
 export type { TraceSort, TraceSpanKind, TraceSpanStatus } from "../trace-waterfall";
 /** React nodes in place of elements: a span's icon */
 export type TraceSpan = Omit<TraceSpanData, "icon" | "children"> & { icon?: React.ReactNode; children?: TraceSpan[] };
 
-const RawTraceWaterfall = createComponent({
-  tagName: "tc-trace-waterfall",
-  elementClass: TcTraceWaterfall,
-  react: React,
-  events: {
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<TraceCollapsedChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<TraceOpenChange>>,
-    onTcSortChange: "tc-sort-change" as EventName<CustomEvent<TraceSortChange>>,
-  },
-});
 type RawTraceWaterfallProps = React.ComponentProps<typeof RawTraceWaterfall>;
 export type TraceWaterfallProps = Omit<RawTraceWaterfallProps, "root" | "heading" | "collapsed" | "openId" | "sort" | "onTcCollapsedChange" | "onTcOpenChange" | "onTcSortChange"> & {
   /** The run: its root span, with the others as children */

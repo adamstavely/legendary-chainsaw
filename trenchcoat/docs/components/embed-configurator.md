@@ -204,7 +204,7 @@ export class EmbedConfiguratorExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | A setting changed ({ value, field }: EmbedConfigChange); cancelable – prevented, `value` stays as it was |
-| `tc-copy` | – | No | The snippet was copied ({ text }), from its code block |
+| `tc-copy` | – | No | The snippet was copied ({ text: string }), from its code block |
 
 #### Component tokens
 

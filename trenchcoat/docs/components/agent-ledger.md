@@ -240,10 +240,8 @@ export class AgentLedgerExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-undone-change` | Yes | `el.addEventListener("tc-undone-change", (e) => …)` | `onUndoneChange={…}` | `@tc-undone-change="…"` | `(tc-undone-change)="…($event)"` | `el.addEventListener("tc-undone-change", …)` |
-| `tc-undo` | No | `el.addEventListener("tc-undo", (e) => …)` | `ref.current.addEventListener("tc-undo", …)` | `@tc-undo="…"` | `(tc-undo)="…($event)"` | `el.addEventListener("tc-undo", …)` |
-| `tc-redo` | No | `el.addEventListener("tc-redo", (e) => …)` | `ref.current.addEventListener("tc-redo", …)` | `@tc-redo="…"` | `(tc-redo)="…($event)"` | `el.addEventListener("tc-redo", …)` |
-
-*React: events without a prop are listened to on the element through a ref.*
+| `tc-undo` | No | `el.addEventListener("tc-undo", (e) => …)` | `onTcUndo={…}` | `@tc-undo="…"` | `(tc-undo)="…($event)"` | `el.addEventListener("tc-undo", …)` |
+| `tc-redo` | No | `el.addEventListener("tc-redo", (e) => …)` | `onTcRedo={…}` | `@tc-redo="…"` | `(tc-redo)="…($event)"` | `el.addEventListener("tc-redo", …)` |
 
 ### Controlled
 

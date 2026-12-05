@@ -272,8 +272,8 @@ export class AgentPlanExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-steps-change` | Yes | `el.addEventListener("tc-steps-change", (e) => …)` | `onChange={…}` | `@tc-steps-change="…"` | `(tc-steps-change)="…($event)"` | `el.addEventListener("tc-steps-change", …)` |
-| `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `ref.current.addEventListener("tc-run", …)` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
-| `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `ref.current.addEventListener("tc-retry", …)` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
+| `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `onTcRun={…}` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
+| `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `onTcRetry={…}` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
 | `tc-cancel` | No | `el.addEventListener("tc-cancel", (e) => …)` | `onCancel={…}` | `@tc-cancel="…"` | `(tc-cancel)="…($event)"` | `el.addEventListener("tc-cancel", …)` |
 | `tc-decision` | Yes | `el.addEventListener("tc-decision", (e) => …)` | `onDecision={…}` | `@tc-decision="…"` | `(tc-decision)="…($event)"` | `el.addEventListener("tc-decision", …)` |
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `ref.current.addEventListener("tc-collapsed-change", …)` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |

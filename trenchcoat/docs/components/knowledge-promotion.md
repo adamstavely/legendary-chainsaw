@@ -208,7 +208,7 @@ export class KnowledgePromotionExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-promote` | – | Yes | Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }); cancelable – prevent it to save first and set `status` yourself |
+| `tc-promote` | – | Yes | Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }: KnowledgePromote); cancelable – prevent it to save first and set `status` yourself |
 | `tc-dispute` | – | Yes | The dispute form was sent (KnowledgeDispute – detail: { reason, version: the corrected wording, or "" }); cancelable – prevent it to keep the form open, e.g. while saving |
 
 #### Design tokens it reads (89)

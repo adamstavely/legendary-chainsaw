@@ -522,37 +522,37 @@
     {
      "name": "tc-details-change",
      "detail": "",
-     "description": "An argument was edited in \"Edit arguments\" mode; detail `{ details, index, label, value }`. Cancelable: preventDefault() keeps the rows (controlled use)",
+     "description": "An argument was edited in \"Edit arguments\" mode; detail `{ details, index, label, value }: ApprovalDetailsChange`. Cancelable: preventDefault() keeps the rows (controlled use)",
      "cancelable": true
     },
     {
      "name": "tc-evidence-select",
      "detail": "",
-     "description": "An evidence chip without `href` was pressed; detail `{ evidence, index }`",
+     "description": "An evidence chip without `href` was pressed; detail `{ evidence, index }: ApprovalEvidenceSelect`",
      "cancelable": false
     },
     {
      "name": "tc-scope-change",
      "detail": "",
-     "description": "A \"How long\" choice was picked; detail `{ scope }`. Cancelable: preventDefault() keeps `scope`",
+     "description": "A \"How long\" choice was picked; detail `{ scope }: ApprovalScopeChange`. Cancelable: preventDefault() keeps `scope`",
      "cancelable": true
     },
     {
      "name": "tc-revoke",
      "detail": "",
-     "description": "Revoke was pressed on a timed or always approval; detail `{ scope }`. Cancelable: prevented, it stays approved; else the status goes back to \"pending\"",
+     "description": "Revoke was pressed on a timed or always approval; detail `{ scope }: ApprovalRevoke`. Cancelable: prevented, it stays approved; else the status goes back to \"pending\"",
      "cancelable": true
     },
     {
      "name": "tc-grant-expire",
      "detail": "",
-     "description": "A timed approval ran out, once; detail `{ until }`",
+     "description": "A timed approval ran out, once; detail `{ until }: ApprovalGrantExpire`",
      "cancelable": false
     },
     {
      "name": "tc-requests-change",
      "detail": "",
-     "description": "With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }`. Cancelable: preventDefault() keeps `requests` (controlled use)",
+     "description": "With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }: ApprovalRequestsChange`. Cancelable: preventDefault() keeps `requests` (controlled use)",
      "cancelable": true
     }
    ],
@@ -835,8 +835,8 @@
    "events": {
     "tc-status-change": "onStatusChange",
     "tc-deny": "onDeny",
-    "tc-edit": "onEdit",
     "tc-expire": "onExpire",
+    "tc-edit": "onEdit",
     "tc-details-change": "onDetailsChange",
     "tc-evidence-select": "onEvidenceSelect",
     "tc-scope-change": null,

@@ -1,9 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import { render as litRender } from "lit";
 import * as React from "react";
 import { flushSync } from "react-dom";
 import {
-  TcChatComposer,
   chatModelLogo,
   defaultChatModels,
   type ChatModel as ElementModel,
@@ -23,6 +21,7 @@ import type { ContextTrayChange, ContextTrayItem } from "../context-tray";
 import type { MentionPickerPick } from "../mention-picker";
 import type { ModelSettingsValue } from "../model-settings";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawChatComposer } from "./raw/chat-composer";
 export type { ChatActiveToolsChange, ChatLimit, ChatLimitAction, ChatPageContext, ChatPageContextChange, ChatPromptPick, ChatSend, ChatSendDetails, ChatSettingsChange, ChatSkillRef, ChatTemporaryChange } from "../chat-composer";
 
 /** A tool the message can use – a switch in the Tools menu, a chip while it's on; `icon` may be a React node */
@@ -68,27 +67,6 @@ export const defaultModels: ChatModel[] = defaultChatModels.map((m) => {
   return model;
 });
 
-const RawChatComposer = createComponent({
-  tagName: "tc-chat-composer",
-  elementClass: TcChatComposer,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<{ value: string }>>,
-    onTcModelChange: "tc-model-change" as EventName<CustomEvent<{ model: string; choice: ElementModel }>>,
-    onTcAttach: "tc-attach" as EventName<CustomEvent<null>>,
-    onTcSelectProject: "tc-select-project" as EventName<CustomEvent<null>>,
-    onTcItemsChange: "tc-items-change" as EventName<CustomEvent<{ items: ContextTrayItem[]; change: ContextTrayChange }>>,
-    onTcPick: "tc-pick" as EventName<CustomEvent<MentionPickerPick>>,
-    onTcSettingsChange: "tc-settings-change" as EventName<CustomEvent<ChatSettingsChange>>,
-    onTcPromptPick: "tc-prompt-pick" as EventName<CustomEvent<ChatPromptPick>>,
-    onTcPageContextChange: "tc-page-context-change" as EventName<CustomEvent<ChatPageContextChange>>,
-    onTcSkillChange: "tc-skill-change" as EventName<CustomEvent<ElementSkillChange>>,
-    onTcLimitAction: "tc-limit-action" as EventName<CustomEvent<ChatLimitAction>>,
-    onTcTrialAction: "tc-trial-action" as EventName<CustomEvent<ChatLimitAction>>,
-    onTcActiveToolsChange: "tc-active-tools-change" as EventName<CustomEvent<ChatActiveToolsChange>>,
-    onTcTemporaryChange: "tc-temporary-change" as EventName<CustomEvent<ChatTemporaryChange>>,
-  },
-});
 type RawChatComposerProps = React.ComponentProps<typeof RawChatComposer>;
 type Own =
   | "value"

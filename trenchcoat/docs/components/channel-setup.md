@@ -216,7 +216,7 @@ export class ChannelSetupExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-connect` | – | No | Connect was pressed; the page authorizes, then sets `account` ({ step }: { step: "connect" }) |
+| `tc-connect` | – | No | Connect was pressed; the page authorizes, then sets `account` ({ step: "connect" }) |
 | `tc-step-change` | – | Yes | The step is changing ({ step, previous }: ChannelStepChange); cancelable – prevented, the step stays |
 | `tc-value-change` | – | Yes | The settings changed ({ value }: ChannelValueChange); cancelable – prevented, `value` stays as it was |
 | `tc-test` | – | Yes | Send test was pressed ({ message, value }: ChannelTest); cancelable – not prevented, `testing` turns on until the page sets `testResult` |

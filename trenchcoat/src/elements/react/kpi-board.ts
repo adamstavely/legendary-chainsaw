@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcKpiBoard, type KpiRangeChange, type KpiSegmentChange } from "../kpi-board";
+import { type KpiRangeChange, type KpiSegmentChange } from "../kpi-board";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawKpiBoard } from "./raw/kpi-board";
 
 export type { KpiBoardData, KpiButton, KpiOption, KpiRangeChange, KpiSegmentChange, KpiStat } from "../kpi-board";
 export { kpiMoney } from "../kpi-board";
 
-const RawKpiBoard = createComponent({
-  tagName: "tc-kpi-board",
-  elementClass: TcKpiBoard,
-  react: React,
-  events: {
-    onTcRangeChange: "tc-range-change" as EventName<CustomEvent<KpiRangeChange>>,
-    onTcSegmentChange: "tc-segment-change" as EventName<CustomEvent<KpiSegmentChange>>,
-    onTcSetup: "tc-setup" as EventName<CustomEvent<null>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<null>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawKpiBoard>;
 type Owned = "heading" | "range" | "segment" | "icon" | "onTcRangeChange" | "onTcSegmentChange" | "children";
 export type KpiBoardProps = Omit<RawProps, Owned> & {

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcAccessRequest,
   type AccessCancel,
   type AccessDurationChange,
   type AccessDurationId,
@@ -11,6 +9,7 @@ import {
   type AccessStatusChange,
 } from "../access-request";
 import { h, useControlled } from "./internal";
+import { RawAccessRequest } from "./raw/access-request";
 
 export type {
   AccessCancel,
@@ -28,18 +27,6 @@ export type {
 } from "../access-request";
 export { defaultAccessClassifications, defaultAccessDurations, defaultAccessLevels } from "../access-request";
 
-const RawAccessRequest = createComponent({
-  tagName: "tc-access-request",
-  elementClass: TcAccessRequest,
-  react: React,
-  events: {
-    onTcRequest: "tc-request" as EventName<CustomEvent<AccessRequestDetail>>,
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<AccessStatusChange>>,
-    onTcCancel: "tc-cancel" as EventName<CustomEvent<AccessCancel>>,
-    onTcLevelChange: "tc-level-change" as EventName<CustomEvent<AccessLevelChange>>,
-    onTcDurationChange: "tc-duration-change" as EventName<CustomEvent<AccessDurationChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAccessRequest>;
 type Owned = "heading" | "status" | "level" | "duration" | "onTcRequest" | "onTcStatusChange" | "onTcCancel" | "onTcLevelChange" | "onTcDurationChange" | "children";
 export type AccessRequestProps = Omit<RawProps, Owned> & {

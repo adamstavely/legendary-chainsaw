@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcMessageDrafts, type MessageCopy, type MessageSelectedChange, type MessageSend, type MessageVariant, type MessageVariantsChange } from "../message-drafts";
+import { type MessageCopy, type MessageSelectedChange, type MessageSend, type MessageVariant, type MessageVariantsChange } from "../message-drafts";
 import { h, useControlled } from "./internal";
+import { RawMessageDrafts } from "./raw/message-drafts";
 
 export type { MessageDraftsLabels, MessageSend, MessageVariant, SmsLength } from "../message-drafts";
 
-const RawMessageDrafts = createComponent({
-  tagName: "tc-message-drafts",
-  elementClass: TcMessageDrafts,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<MessageSelectedChange>>,
-    onTcVariantsChange: "tc-variants-change" as EventName<CustomEvent<MessageVariantsChange>>,
-    onTcSend: "tc-send" as EventName<CustomEvent<MessageSend>>,
-    onTcCopyText: "tc-copy-text" as EventName<CustomEvent<MessageCopy>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawMessageDrafts>;
 type Owned = "heading" | "variants" | "selected" | "onTcSelectedChange" | "onTcVariantsChange" | "onTcSend" | "onTcCopyText" | "children";
 export type MessageDraftsProps = Omit<RawProps, Owned> & {

@@ -179,7 +179,7 @@ export class ReactionBarExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-reaction-change` | – | Yes | An action was toggled; detail `{ key: ReactionKey, state: { count, active } }`. Cancelable: preventDefault() keeps the tap from applying. |
+| `tc-reaction-change` | – | Yes | An action was toggled; detail `{ key: ReactionKey, state: { count, active } }: ReactionChange`. Cancelable: preventDefault() keeps the tap from applying. |
 
 #### Component tokens
 

@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcChannelSetup, type ChannelGoLive, type ChannelSetupStep, type ChannelSetupValue, type ChannelStepChange, type ChannelTest, type ChannelValueChange } from "../channel-setup";
+import { type ChannelGoLive, type ChannelSetupStep, type ChannelSetupValue, type ChannelStepChange, type ChannelTest, type ChannelValueChange } from "../channel-setup";
 import { h, useControlled } from "./internal";
+import { RawChannelSetup } from "./raw/channel-setup";
 
 export type {
   ChannelGoLive,
@@ -17,18 +17,6 @@ export type {
   ChannelValueChange,
 } from "../channel-setup";
 
-const RawChannelSetup = createComponent({
-  tagName: "tc-channel-setup",
-  elementClass: TcChannelSetup,
-  react: React,
-  events: {
-    onTcConnect: "tc-connect" as EventName<CustomEvent<{ step: "connect" }>>,
-    onTcStepChange: "tc-step-change" as EventName<CustomEvent<ChannelStepChange>>,
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<ChannelValueChange>>,
-    onTcTest: "tc-test" as EventName<CustomEvent<ChannelTest>>,
-    onTcGoLive: "tc-go-live" as EventName<CustomEvent<ChannelGoLive>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawChannelSetup>;
 type Owned = "heading" | "step" | "value" | "defaultValue" | "onTcConnect" | "onTcStepChange" | "onTcValueChange" | "onTcTest" | "onTcGoLive" | "children";
 export type ChannelSetupProps = Omit<RawProps, Owned> & {

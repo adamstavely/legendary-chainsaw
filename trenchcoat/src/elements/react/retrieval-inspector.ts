@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcRetrievalInspector,
   type RetrievalChunk,
   type RetrievalOpenSource,
   type RetrievalSelectedChange,
@@ -9,19 +7,10 @@ import {
   type RetrievalShowChange,
 } from "../retrieval-inspector";
 import { h, useControlled } from "./internal";
+import { RawRetrievalInspector } from "./raw/retrieval-inspector";
 
 export type { RetrievalChunk, RetrievalMiss, RetrievalShow } from "../retrieval-inspector";
 
-const RawRetrievalInspector = createComponent({
-  tagName: "tc-retrieval-inspector",
-  elementClass: TcRetrievalInspector,
-  react: React,
-  events: {
-    onTcShowChange: "tc-show-change" as EventName<CustomEvent<RetrievalShowChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RetrievalSelectedChange>>,
-    onTcOpenSource: "tc-open-source" as EventName<CustomEvent<RetrievalOpenSource>>,
-  },
-});
 type RawRetrievalInspectorProps = React.ComponentProps<typeof RawRetrievalInspector>;
 
 export type RetrievalInspectorProps = Omit<

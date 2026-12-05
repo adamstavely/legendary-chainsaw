@@ -12,7 +12,7 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 2975.6 KB | 11866.8 KB | 10.7 KB |
+| [generated-ui](../components/generated-ui.md) | 2975.6 KB | 11866.9 KB | 10.7 KB |
 | [ai-side-pane](../blocks/ai-side-pane.md) | 168.2 KB | 705.5 KB | 11.3 KB |
 | [small-multiples](../components/small-multiples.md) | 150.2 KB | 466.9 KB | 6.0 KB |
 | [chart](../components/chart.md) | 146.7 KB | 457.0 KB | 2.4 KB |
@@ -32,7 +32,7 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 | [network-graph](../components/network-graph.md) | 7.9 ms | 5 ms | 157 |
 | [active-days](../components/active-days.md) | 7.6 ms | 4.8 ms | 718 |
 | [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 7.1 ms | 1.9 ms | 1049 |
-| [ai-workspace](../blocks/ai-workspace.md) | 5.1 ms | 0.5 ms | 265 |
+| [chat-composer](../components/chat-composer.md) | 6.1 ms | 0.6 ms | 304 |
 
 ## Bundle
 

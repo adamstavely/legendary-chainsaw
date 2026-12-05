@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcOversightHome, type OversightOpenFocus, type OversightRole, type OversightRoleChange } from "../oversight-home";
+import { type OversightOpenFocus, type OversightRole, type OversightRoleChange } from "../oversight-home";
 import { h, useControlled } from "./internal";
+import { RawOversightHome } from "./raw/oversight-home";
 
 export type { OversightKpi, OversightOpenFocus, OversightRole, OversightRoleChange, OversightService, ServiceState } from "../oversight-home";
 export { defaultServiceStateLabels } from "../oversight-home";
 
-const RawOversightHome = createComponent({
-  tagName: "tc-oversight-home",
-  elementClass: TcOversightHome,
-  react: React,
-  events: {
-    onTcRoleChange: "tc-role-change" as EventName<CustomEvent<OversightRoleChange>>,
-    onTcOpenFocus: "tc-open-focus" as EventName<CustomEvent<OversightOpenFocus>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawOversightHome>;
 type Owned = "role" | "roleId" | "hideFocusAction" | "onTcRoleChange" | "onTcOpenFocus" | "children";
 export type OversightHomeProps = Omit<RawProps, Owned> & {

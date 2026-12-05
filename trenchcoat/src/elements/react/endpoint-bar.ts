@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEndpointBar, type EndpointCopy, type EndpointEnvironmentChange, type EndpointTry } from "../endpoint-bar";
+import { type EndpointCopy, type EndpointEnvironmentChange, type EndpointTry } from "../endpoint-bar";
 import { h, useControlled } from "./internal";
+import { RawEndpointBar } from "./raw/endpoint-bar";
 
 export type {
   EndpointBarLabels,
@@ -14,16 +14,6 @@ export type {
 } from "../endpoint-bar";
 export { defaultEndpointBarLabels, endpointPathParts } from "../endpoint-bar";
 
-const RawEndpointBar = createComponent({
-  tagName: "tc-endpoint-bar",
-  elementClass: TcEndpointBar,
-  react: React,
-  events: {
-    onTcEnvironmentChange: "tc-environment-change" as EventName<CustomEvent<EndpointEnvironmentChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<EndpointCopy>>,
-    onTcTry: "tc-try" as EventName<CustomEvent<EndpointTry>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawEndpointBar>;
 export type EndpointBarProps = Omit<RawProps, "environment" | "onTcEnvironmentChange" | "onTcCopy" | "onTcTry" | "children"> & {
   /** The picked environment's id – controlled when given */

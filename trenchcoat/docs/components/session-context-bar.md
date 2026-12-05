@@ -196,7 +196,7 @@ export class SessionContextBarExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-term-edit` | – | No | An editable term's chip was pressed; detail `{ term, anchor }` (SessionTermEditDetail) – open your editor at `anchor` |
-| `tc-terms-changed` | – | No | `terms` changed one or more values; detail `{ changes }` (SessionTermChange[]) – after the flash and announcement start |
+| `tc-terms-changed` | – | No | `terms` changed one or more values; detail `{ changes: SessionTermChange[] }` – after the flash and announcement start |
 
 #### Methods
 

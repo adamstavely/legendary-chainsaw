@@ -155,12 +155,12 @@ let uid = 0;
  * @fires tc-deny - Denied by the user or by the countdown; detail `{ reason: "user" | "timeout" }`
  * @fires tc-expire - The countdown ran out (tc-deny fires too); detail: null
  * @fires tc-edit - Edit was pressed (shown with `editable`); detail: null
- * @fires tc-details-change - An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }`. Cancelable: preventDefault() keeps the rows (controlled use)
- * @fires tc-evidence-select - An evidence chip without `href` was pressed; detail `{ evidence, index }`
- * @fires tc-scope-change - A "How long" choice was picked; detail `{ scope }`. Cancelable: preventDefault() keeps `scope`
- * @fires tc-revoke - Revoke was pressed on a timed or always approval; detail `{ scope }`. Cancelable: prevented, it stays approved; else the status goes back to "pending"
- * @fires tc-grant-expire - A timed approval ran out, once; detail `{ until }`
- * @fires tc-requests-change - With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }`. Cancelable: preventDefault() keeps `requests` (controlled use)
+ * @fires tc-details-change - An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }: ApprovalDetailsChange`. Cancelable: preventDefault() keeps the rows (controlled use)
+ * @fires tc-evidence-select - An evidence chip without `href` was pressed; detail `{ evidence, index }: ApprovalEvidenceSelect`
+ * @fires tc-scope-change - A "How long" choice was picked; detail `{ scope }: ApprovalScopeChange`. Cancelable: preventDefault() keeps `scope`
+ * @fires tc-revoke - Revoke was pressed on a timed or always approval; detail `{ scope }: ApprovalRevoke`. Cancelable: prevented, it stays approved; else the status goes back to "pending"
+ * @fires tc-grant-expire - A timed approval ran out, once; detail `{ until }: ApprovalGrantExpire`
+ * @fires tc-requests-change - With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }: ApprovalRequestsChange`. Cancelable: preventDefault() keeps `requests` (controlled use)
  */
 export class TcApprovalCard extends TcElement {
   static override ui = "ap";

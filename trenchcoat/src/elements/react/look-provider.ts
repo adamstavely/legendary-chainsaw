@@ -1,6 +1,4 @@
-import { createComponent } from "@lit/react";
-import * as React from "react";
-import { TcLookProvider } from "../internal/look";
+import { RawLookProvider } from "./raw/look-provider";
 
 export type { Look } from "../internal/look";
-export const LookProvider = createComponent({ tagName: "tc-look-provider", elementClass: TcLookProvider, react: React });
+export const LookProvider = RawLookProvider;

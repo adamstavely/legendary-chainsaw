@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import type { ShareSubmit } from "../share-panel";
-import { TcFileDetails, type FileDetailsFlagChange } from "../file-details";
+import { type FileDetailsFlagChange } from "../file-details";
 import { h, useControlled } from "./internal";
+import { RawFileDetails } from "./raw/file-details";
 
 export type { FileDetailsFile, FileDetailsFlagChange } from "../file-details";
 
-const RawFileDetails = createComponent({
-  tagName: "tc-file-details",
-  elementClass: TcFileDetails,
-  react: React,
-  events: {
-    onTcFlagChange: "tc-flag-change" as EventName<CustomEvent<FileDetailsFlagChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<null>>,
-    onTcShare: "tc-share" as EventName<CustomEvent<ShareSubmit>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawFileDetails>;
 type Owned = "flag" | "onTcFlagChange" | "children";
 export type FileDetailsProps = Omit<RawProps, Owned> & {

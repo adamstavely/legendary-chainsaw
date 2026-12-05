@@ -9,7 +9,7 @@
 A model's answer drawn as real components – tables, charts, metrics, forms and callouts from a spec, checked as it arrives, with plain text for anything unknown
 
 - **Element:** `<tc-generated-ui>`
-- **Size:** 2944.4 KB gzip · 11866.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 2944.5 KB gzip · 11866.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class GeneratedUiExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-action` | – | No | A form was submitted or an action pressed ({ kind: "submit" \| "action", action, block, values? }) |
+| `tc-action` | – | No | A form was submitted or an action pressed ({ kind: "submit" \| "action", action, block, values? }: GeneratedUiActionDetail) |
 | `tc-spec-check` | – | No | The spec settled (not streaming) and what fell back to text, or a component's props it left out, changed ({ issues }) |
 | `tc-component-event` | – | Yes | A component the model placed fired one of its events ({ block, tag, event, detail }: GeneratedUiComponentEvent); cancelable when the component's event is – preventing it prevents that |
 
@@ -867,7 +867,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [area-chart](area-chart.md) · Element it renders | 0.8 KB | – |
 | [line-chart](line-chart.md) · Element it renders | 0.8 KB | – |
 | [pie-chart](pie-chart.md) · Element it renders | 0.7 KB | – |
-| `src/generative/registry.ts` · Dependency | 76.1 KB | – |
+| `src/generative/registry.ts` · Dependency | 76.2 KB | – |
 | `src/generative/schemas/tc-ai-side-pane.json` · Dependency | 14.4 KB | – |
 | `src/generative/schemas/tc-verification-queue.json` · Dependency | 9.3 KB | – |
 | `src/generative/schemas/tc-claim-answer.json` · Dependency | 8.8 KB | – |
@@ -1337,8 +1337,8 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/vendor/agent-face/element/no-dom.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
 | `src/vendor/agent-face/engine/index.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **11866.8 KB** | **2975.6 KB** |
-| With Lit – the first component on a page | 11784.1 KB | 2944.8 KB |
+| **Added to a page that already has Lit** | **11866.9 KB** | **2975.6 KB** |
+| With Lit – the first component on a page | 11784.3 KB | 2944.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -1347,8 +1347,8 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 2.5 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 5.1 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

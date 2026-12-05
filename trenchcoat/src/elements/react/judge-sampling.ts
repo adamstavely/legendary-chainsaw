@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcJudgeSampling, type JudgeSamplingChange, type JudgeSamplingValue } from "../judge-sampling";
+import { type JudgeSamplingChange, type JudgeSamplingValue } from "../judge-sampling";
 import { h, useControlled } from "./internal";
+import { RawJudgeSampling } from "./raw/judge-sampling";
 
 export type { JudgeEstimate, JudgeIncludeRule, JudgeModel, JudgeSamplingValue, JudgeSegment } from "../judge-sampling";
 export { JUDGE_RATES, judgeEstimate, judgeRateStop } from "../judge-sampling";
 
-const RawJudgeSampling = createComponent({
-  tagName: "tc-judge-sampling",
-  elementClass: TcJudgeSampling,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<JudgeSamplingChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawJudgeSampling>;
 type Owned = "heading" | "value" | "defaultValue" | "onTcValueChange" | "children";
 const EMPTY: JudgeSamplingValue = { rates: {}, include: {}, model: "" };

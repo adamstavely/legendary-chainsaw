@@ -1,27 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSavedViews, type SavedViewCreate, type SavedViewId, type SavedViewRename, type SavedViewShare, type SavedViewsActiveChange } from "../saved-views";
+import { type SavedViewCreate, type SavedViewId, type SavedViewRename, type SavedViewShare, type SavedViewsActiveChange } from "../saved-views";
 import { h, useControlled } from "./internal";
+import { RawSavedViews } from "./raw/saved-views";
 
 export type { SavedView, SavedViewCreate, SavedViewId, SavedViewRename, SavedViewShare, SavedViewsActiveChange, SavedViewsLabels } from "../saved-views";
 export { defaultSavedViewsLabels } from "../saved-views";
 
-const RawSavedViews = createComponent({
-  tagName: "tc-saved-views",
-  elementClass: TcSavedViews,
-  react: React,
-  events: {
-    onTcActiveChange: "tc-active-change" as EventName<CustomEvent<SavedViewsActiveChange>>,
-    onTcViewSave: "tc-view-save" as EventName<CustomEvent<SavedViewId>>,
-    onTcViewCreate: "tc-view-create" as EventName<CustomEvent<SavedViewCreate>>,
-    onTcViewReset: "tc-view-reset" as EventName<CustomEvent<SavedViewId>>,
-    onTcViewRename: "tc-view-rename" as EventName<CustomEvent<SavedViewRename>>,
-    onTcViewDuplicate: "tc-view-duplicate" as EventName<CustomEvent<SavedViewId>>,
-    onTcViewShare: "tc-view-share" as EventName<CustomEvent<SavedViewShare>>,
-    onTcViewDefault: "tc-view-default" as EventName<CustomEvent<SavedViewId>>,
-    onTcViewDelete: "tc-view-delete" as EventName<CustomEvent<SavedViewId>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSavedViews>;
 type Owned =
   | "active"

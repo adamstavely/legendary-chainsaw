@@ -376,12 +376,12 @@ export class ApprovalCardExample {
 | `tc-deny` | – | No | Denied by the user or by the countdown; detail `{ reason: "user" \| "timeout" }` |
 | `tc-expire` | – | No | The countdown ran out (tc-deny fires too); detail: null |
 | `tc-edit` | – | No | Edit was pressed (shown with `editable`); detail: null |
-| `tc-details-change` | – | Yes | An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }`. Cancelable: preventDefault() keeps the rows (controlled use) |
-| `tc-evidence-select` | – | No | An evidence chip without `href` was pressed; detail `{ evidence, index }` |
-| `tc-scope-change` | – | Yes | A "How long" choice was picked; detail `{ scope }`. Cancelable: preventDefault() keeps `scope` |
-| `tc-revoke` | – | Yes | Revoke was pressed on a timed or always approval; detail `{ scope }`. Cancelable: prevented, it stays approved; else the status goes back to "pending" |
-| `tc-grant-expire` | – | No | A timed approval ran out, once; detail `{ until }` |
-| `tc-requests-change` | – | Yes | With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }`. Cancelable: preventDefault() keeps `requests` (controlled use) |
+| `tc-details-change` | – | Yes | An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }: ApprovalDetailsChange`. Cancelable: preventDefault() keeps the rows (controlled use) |
+| `tc-evidence-select` | – | No | An evidence chip without `href` was pressed; detail `{ evidence, index }: ApprovalEvidenceSelect` |
+| `tc-scope-change` | – | Yes | A "How long" choice was picked; detail `{ scope }: ApprovalScopeChange`. Cancelable: preventDefault() keeps `scope` |
+| `tc-revoke` | – | Yes | Revoke was pressed on a timed or always approval; detail `{ scope }: ApprovalRevoke`. Cancelable: prevented, it stays approved; else the status goes back to "pending" |
+| `tc-grant-expire` | – | No | A timed approval ran out, once; detail `{ until }: ApprovalGrantExpire` |
+| `tc-requests-change` | – | Yes | With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }: ApprovalRequestsChange`. Cancelable: preventDefault() keeps `requests` (controlled use) |
 
 #### Component tokens
 

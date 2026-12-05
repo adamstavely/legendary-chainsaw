@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPublicationImpact, type PublicationFeedbackFilter, type PublicationFilterChange } from "../publication-impact";
+import { type PublicationFeedbackFilter, type PublicationFilterChange } from "../publication-impact";
 import { h, useControlled } from "./internal";
+import { RawPublicationImpact } from "./raw/publication-impact";
 
 export type {
   PublicationFeedbackFilter,
@@ -15,12 +15,6 @@ export type {
 } from "../publication-impact";
 export { defaultPublicationFeedbackLabels, defaultPublicationSentimentLabels } from "../publication-impact";
 
-const RawPublicationImpact = createComponent({
-  tagName: "tc-publication-impact",
-  elementClass: TcPublicationImpact,
-  react: React,
-  events: { onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<PublicationFilterChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawPublicationImpact>;
 type Owned = "heading" | "filter" | "onTcFilterChange" | "children";
 export type PublicationImpactProps = Omit<RawProps, Owned> & {

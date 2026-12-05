@@ -1,19 +1,8 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSwitch } from "../switch";
 export type { SwitchPlacement } from "../switch";
 import { h, useControlled } from "./internal";
+import { RawSwitch as Raw } from "./raw/switch";
 
-const Raw = createComponent({
-  tagName: "tc-switch",
-  elementClass: TcSwitch,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<
-      CustomEvent<{ value: boolean }>
-    >,
-  },
-});
 export type SwitchProps = Omit<
   React.ComponentProps<typeof Raw>,
   "value" | "defaultValue" | "onChange" | "onTcValueChange"

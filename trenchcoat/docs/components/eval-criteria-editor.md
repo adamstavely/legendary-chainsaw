@@ -186,7 +186,7 @@ export class EvalCriteriaEditorExample {
 | --- | --- | --- | --- |
 | `tc-criteria-change` | – | Yes | A criterion was added, edited, moved or removed ({ criteria }: EvalCriteriaChange); cancelable |
 | `tc-try` | – | No | "Try on sample" with nothing wrong ({ criteria, prompt }: EvalCriteriaTry) |
-| `tc-prompt-copy` | – | Yes | The judge prompt was copied ({ prompt }); cancelable – prevented, nothing is copied |
+| `tc-prompt-copy` | – | Yes | The judge prompt was copied ({ prompt: string }); cancelable – prevented, nothing is copied |
 
 #### Design tokens it reads (65)
 

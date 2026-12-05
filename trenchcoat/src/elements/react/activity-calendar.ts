@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcActivityCalendar, type ActivityCalendarSelectedChange } from "../activity-calendar";
+import { type ActivityCalendarSelectedChange } from "../activity-calendar";
 import { h, useControlled } from "./internal";
+import { RawActivityCalendar } from "./raw/activity-calendar";
 
 export type { ActivityCalendarDay } from "../activity-calendar";
 
-const RawActivityCalendar = createComponent({
-  tagName: "tc-activity-calendar",
-  elementClass: TcActivityCalendar,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ActivityCalendarSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawActivityCalendar>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type ActivityCalendarProps = Omit<RawProps, Owned> & {

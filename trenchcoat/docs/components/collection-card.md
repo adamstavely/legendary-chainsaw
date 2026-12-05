@@ -192,7 +192,7 @@ export class CollectionCardExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-open` | – | Yes | The card or its link was pressed (detail: { href }); cancelable – prevented, a link isn't followed |
+| `tc-open` | – | Yes | The card or its link was pressed (detail: { href: string \| null }); cancelable – prevented, a link isn't followed |
 
 #### Component tokens
 

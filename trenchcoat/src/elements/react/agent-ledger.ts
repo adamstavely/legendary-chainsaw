@@ -1,19 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentLedger, type LedgerEntry as ElementEntry } from "../agent-ledger";
+import { type LedgerEntry as ElementEntry } from "../agent-ledger";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAgentLedger } from "./raw/agent-ledger";
 
 /** A logo may be a React node, as before */
 export type LedgerEntry = Omit<ElementEntry, "icon"> & { icon?: React.ReactNode };
 
-const RawAgentLedger = createComponent({
-  tagName: "tc-agent-ledger",
-  elementClass: TcAgentLedger,
-  react: React,
-  events: {
-    onTcUndoneChange: "tc-undone-change" as EventName<CustomEvent<{ undone: string[] }>>,
-  },
-});
 type RawAgentLedgerProps = React.ComponentProps<typeof RawAgentLedger>;
 export type AgentLedgerProps = Omit<RawAgentLedgerProps, "heading" | "entries" | "undone" | "now" | "pointAt" | "onUndo" | "onRedo" | "onTcUndoneChange"> & {
   /** The changes the agent made, in any order – listed newest first; `icon` may be a React node */

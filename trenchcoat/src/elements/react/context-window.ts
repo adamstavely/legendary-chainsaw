@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcContextWindow, type ContextPart } from "../context-window";
+import { type ContextPart } from "../context-window";
 import { h, isNode, useStaged } from "./internal";
+import { RawContextWindow } from "./raw/context-window";
 
 export type { ContextCompactionSummary, ContextItem, ContextPart } from "../context-window";
 
-const RawContextWindow = createComponent({
-  tagName: "tc-context-window",
-  elementClass: TcContextWindow,
-  react: React,
-  events: {
-    onTcRemoveItem: "tc-remove-item" as EventName<CustomEvent<{ partId: string; itemId: string }>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<{ label: string }>>,
-  },
-});
 type RawContextWindowProps = React.ComponentProps<typeof RawContextWindow>;
 export type ContextWindowProps = Omit<RawContextWindowProps, "heading" | "modelIcon" | "actionLabel" | "onTcRemoveItem" | "onTcAction" | "limit" | "parts"> & {
   /** What fills the window, in order – each part takes the next run of cells */

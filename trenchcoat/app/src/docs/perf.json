@@ -3157,7 +3157,7 @@
   },
   "ai-side-pane": {
    "measuredAt": "2026-12-05",
-   "hash": "d02eed255f438921",
+   "hash": "59f06cc92b5b3099",
    "bundle": {
     "own": {
      "min": 37023,
@@ -3333,9 +3333,9 @@
     "tag": "tc-ai-side-pane",
     "source": "defaults",
     "runs": 7,
-    "cold": 31.8,
-    "first": 3.9,
-    "update": 0.5,
+    "cold": 40.2,
+    "first": 4.2,
+    "update": 0.4,
     "updateKind": "re-render with the same data",
     "nodes": 198,
     "scale": null,
@@ -10067,7 +10067,7 @@
   },
   "chat-composer": {
    "measuredAt": "2026-12-05",
-   "hash": "356ebeec32444373",
+   "hash": "b6f61961579507ee",
    "bundle": {
     "own": {
      "min": 154518,
@@ -10182,7 +10182,7 @@
     ],
     "withoutLit": {
      "min": 396269,
-     "gzip": 92497
+     "gzip": 92496
     },
     "withLit": {
      "min": 418095,
@@ -10193,8 +10193,8 @@
     "tag": "tc-chat-composer",
     "source": "demo",
     "runs": 7,
-    "cold": 41.2,
-    "first": 4.8,
+    "cold": 25.1,
+    "first": 6.1,
     "update": 0.6,
     "updateKind": "one item of skills replaced",
     "nodes": 304,
@@ -10204,14 +10204,14 @@
      "points": [
       {
        "items": 100,
-       "first": 4.6,
+       "first": 6.3,
        "update": 0.3,
        "nodes": 304
       },
       {
        "items": 1000,
-       "first": 5.3,
-       "update": 0.4,
+       "first": 6.2,
+       "update": 0.3,
        "nodes": 304
       }
      ]
@@ -21636,7 +21636,7 @@
   },
   "generated-ui": {
    "measuredAt": "2026-12-05",
-   "hash": "b61eb1b637c81944",
+   "hash": "9543e1e077f1d810",
    "bundle": {
     "own": {
      "min": 34126,
@@ -24291,7 +24291,7 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 77904
+      "min": 78049
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
@@ -26640,21 +26640,21 @@
      }
     ],
     "withoutLit": {
-     "min": 12151558,
-     "gzip": 3046991
+     "min": 12151703,
+     "gzip": 3047031
     },
     "withLit": {
-     "min": 12066942,
-     "gzip": 3015425
+     "min": 12067087,
+     "gzip": 3015463
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 2.5,
+    "cold": 5.1,
     "first": 0.6,
-    "update": 0.2,
+    "update": 0.1,
     "updateKind": "re-render with the same data",
     "nodes": 9,
     "scale": null,

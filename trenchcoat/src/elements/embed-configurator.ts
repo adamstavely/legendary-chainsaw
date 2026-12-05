@@ -185,7 +185,7 @@ let instances = 0;
  * Style a site's chat widget beside a live preview, and copy its install snippet.
  * @tag tc-embed-configurator
  * @fires tc-value-change - A setting changed ({ value, field }: EmbedConfigChange); cancelable – prevented, `value` stays as it was
- * @fires tc-copy - The snippet was copied ({ text }), from its code block
+ * @fires tc-copy - The snippet was copied ({ text: string }), from its code block
  */
 export class TcEmbedConfigurator extends TcElement {
   static override ui = "emc";

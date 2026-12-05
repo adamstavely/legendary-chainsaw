@@ -364,9 +364,9 @@
     "onCopy"
    ],
    "events": {
-    "tc-view-change": "onViewChange",
     "tc-copy": "onCopy",
-    "tc-apply": "onApply"
+    "tc-apply": "onApply",
+    "tc-view-change": "onViewChange"
    }
   }
  ],

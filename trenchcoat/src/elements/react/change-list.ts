@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcChangeList, type ChangeAction, type ChangeExpandedChange, type ChangeOpen } from "../change-list";
+import { type ChangeExpandedChange } from "../change-list";
 import { h, useControlled } from "./internal";
+import { RawChangeList } from "./raw/change-list";
 
 export type { ChangeAction, ChangeExpandedChange, ChangeItem, ChangeListLabels, ChangeOpen, ChangeRowAction, ChangeState } from "../change-list";
 export { defaultChangeListLabels } from "../change-list";
 
-const RawChangeList = createComponent({
-  tagName: "tc-change-list",
-  elementClass: TcChangeList,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<ChangeOpen>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<ChangeAction>>,
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<ChangeExpandedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawChangeList>;
 type Owned = "heading" | "expanded" | "onTcExpandedChange" | "children";
 export type ChangeListProps = Omit<RawProps, Owned> & {
