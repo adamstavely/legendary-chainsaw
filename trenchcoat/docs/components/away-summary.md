@@ -32,8 +32,8 @@ they were gone and since when; then three short groups – Needs you, each with 
 and Done, folded to a count that opens. When nothing happened it's a single quiet line, and Mark all seen folds it to
 "You're all caught up". It stays a few rows tall, so the thread isn't pushed far down.
 
-Its neighbours do more. Agent Recap is the full overnight picture for a home page – a chart of the period and a board
-acted on in place; Agent Inbox has a recap view inside the inbox; Digest summarises a pile of information for reading.
+Its neighbours do more. Agent Inbox's recap view is the full overnight picture for a home page – a chart of the period
+and a board acted on in place; Digest summarises a pile of information for reading.
 Away Summary is the small catch-up for one thread.
 
 ### When to use
@@ -44,7 +44,7 @@ Away Summary is the small catch-up for one thread.
 
 ### When not to use
 
-- A home page that recaps every agent's night, with a chart – use [Agent Recap](agent-recap.md).
+- A home page that recaps every agent's night, with a chart – use [Agent Inbox](agent-inbox.md) with `view="recap"`.
 - Everything your agents are working on, as a board – use [Agent Inbox](agent-inbox.md).
 - A summary of documents or messages to read – use [Digest](digest.md).
 
@@ -481,7 +481,7 @@ moves to the line that replaced the card.
 - Write each item as what happened, in a few words: "Tax ID check for 3 suppliers", not "Task 4182".
 - Put why or what came of it in `detail`: "The registry timed out".
 - Name the action for what it does when Review is too vague: `action: "Decide"`.
-- Keep Needs you and Failed short – three or four items each. More belongs in `agent-recap` or `agent-inbox`.
+- Keep Needs you and Failed short – three or four items each. More belongs in `agent-inbox`.
 
 ## Do and don't
 
@@ -499,7 +499,6 @@ moves to the line that replaced the card.
 
 ## Related
 
-- [Agent Recap](agent-recap.md) – What your agents did while you were away, for a home page – a small chart of the period with a bar per 15 or 30 minutes stacked by done, failed and needs you and a marker on each notable event, then Needs you, Failed and Done as columns acted on in place, items gliding out as they're handled, and Clear done
-- [Digest](digest.md) – A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 - [Agent Inbox](agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
+- [Digest](digest.md) – A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 - [Decision Card](decision-card.md) – One question an agent needs answered before it carries on, docked above the composer – how long it has waited, numbered options with one recommended (focused, never picked), 1–9 to pick, Something else, or Approve and Decline with a reason, a queue to step through, and a receipt with Undo

@@ -9,7 +9,7 @@
 The home of an agent product on one clock – what happened since you looked, every agent on its own lane of a live timeline, and what needs you, under one status filter for all three (uses `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-timeline>`
-- **Size:** 35.5 KB gzip · 136.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.2 KB gzip · 107.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -44,7 +44,7 @@ that status, and the events and decisions whose `agentId` it kept. Narrow, it st
 - When who started whom matters more than when – use [Mission Control](mission-control.md).
 - The lanes on their own, without the period or the decisions – use [Agent Lanes](../components/agent-lanes.md).
 - Only the decisions – use [Decision Inbox](../components/decision-inbox.md).
-- Only what happened while you were away – use [Agent Recap](../components/agent-recap.md).
+- Only what happened while you were away – use [Agent Inbox](../components/agent-inbox.md) with `view="recap"`.
 
 ## Anatomy
 
@@ -349,14 +349,14 @@ The lanes and the inbox announce their own changes.
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | agent-lanes, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | agent-lanes, tokens.css | Tints and washes mixed from the tokens. |
-| Container size queries | 105 | 110 | 16 | 16 | agent-lanes, agent-recap, internal/mission | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | agent-lanes, internal/mission | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | agent-lanes, internal/kit, agent-recap | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | agent-lanes, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | agent-lanes | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| inset | 87 | 66 | 14.1 | 14.1 | agent-lanes, agent-recap | – |
+| inset | 87 | 66 | 14.1 | 14.1 | agent-lanes | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-lanes | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | agent-lanes, internal/base, agent-recap, internal/mission, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | agent-lanes, agent-recap | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | agent-lanes, internal/base, internal/mission, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | agent-lanes | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | agent-lanes | – |
 
 ### Progressive
@@ -366,36 +366,30 @@ The lanes and the inbox announce their own changes.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, agent-recap, internal/mission, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/mission, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 4.0 KB | 2.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.7 KB | – |
-| `internal/mission` · Shared Trenchcoat code | 8.2 KB | – |
-| `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
+| `internal/mission` · Shared Trenchcoat code | 8.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.0 KB | – |
-| `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [agent-lanes](../components/agent-lanes.md) · Element it renders | 35.6 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [agent-recap](../components/agent-recap.md) · Element it renders | 21.7 KB | – |
 | [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
-| `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **136.0 KB** | **35.4 KB** |
-| With Lit – the first component on a page | 157.9 KB | 42.6 KB |
+| **Added to a page that already has Lit** | **106.8 KB** | **27.1 KB** |
+| With Lit – the first component on a page | 128.9 KB | 34.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -403,22 +397,22 @@ The lanes and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | default properties, 93 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 30 ms | default properties; includes adding its CSS to the document |
+| First render | **3.1 ms** | default properties, 93 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | re-render with the same data |
+| First on the page | 79 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **60 frames/s** on screen, **nothing** scrolled away, **60 frames/s** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame, cancelled` (agent-lanes), `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop).
+- Animation frames: `requestAnimationFrame, cancelled` (agent-lanes).
 - Timers: `setTimeout` (agent-lanes).
 - 3 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
-- Observers: `IntersectionObserver` (agent-lanes), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (agent-recap).
+- Observers: `IntersectionObserver` (agent-lanes), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController).
 - Listens on the page: `document visibilitychange` (agent-lanes), `document pointerdown` (agent-lanes).
-- Reads the clock: `Date.now()` (agent-lanes), `Date.now()` (agent-recap), `performance.now()` (internal/chart/motion-controller – clock).
+- Reads the clock: `Date.now()` (agent-lanes).
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*
 
@@ -452,6 +446,6 @@ The lanes and the inbox announce their own changes.
 
 - [Agent Lanes](../components/agent-lanes.md) – Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 - [Decision Inbox](../components/decision-inbox.md) – Open decisions with two quick answers each – answered ones confirm and fold away
-- [Agent Recap](../components/agent-recap.md) – What your agents did while you were away, for a home page – a small chart of the period with a bar per 15 or 30 minutes stacked by done, failed and needs you and a marker on each notable event, then Needs you, Failed and Done as columns acted on in place, items gliding out as they're handled, and Clear done
+- [Agent Inbox](../components/agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
 - [Mission Control](mission-control.md) – The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom, and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `decision-inbox`, `segmented-control`)
 - [Agent Tree](../components/agent-tree.md) – Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line

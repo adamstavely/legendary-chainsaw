@@ -28,10 +28,10 @@
     "value": {
       "type": "object",
       "properties": {
-        "task": {
+        "match": {
           "type": "string"
         },
-        "match": {
+        "task": {
           "type": "string"
         },
         "decision": {

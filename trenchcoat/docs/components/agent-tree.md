@@ -527,6 +527,8 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 - Set `started` and `ended` so the cards show how long each agent took; pass `now` to drive the clock yourself.
 - Return a promise from `resolver` (`onResolve` in React) so the buttons wait and a failure is shown.
 - Set `selectable` (`onSelect` in React) when a card can open the agent's log.
+- To steer one agent of the run, pair it with `agent-steering`: on `tc-select`, show an Agent Steering for that agent
+  beside or under the tree – its plan, a note box, and Pause and Resume (`pausable`, `resumable`).
 
 ### Don't
 
@@ -538,6 +540,7 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 - [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 - [Agent Lanes](agent-lanes.md) – Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
+- [Agent Steering](agent-steering.md) – Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 - [Fan-out Grid](fan-out-grid.md) – One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 
