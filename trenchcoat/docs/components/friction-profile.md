@@ -9,7 +9,7 @@
 Switch between standard, elevated and deadline modes and see how each safeguard changes – shortened, deferred or tightened
 
 - **Element:** `<tc-friction-profile>`
-- **Size:** 15.9 KB gzip · 65.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.1 KB gzip · 66.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class FrictionProfileExample {
 | `stateLabels` | – | `Partial<Record<FrictionState, string>>` | `{}` | Names of the states |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for the end time |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class FrictionProfileExample {
 | `safeguards` | `el.safeguards = …;` | `<… safeguards={…} />` | `<tc-friction-profile :safeguards="…">` | `<tc-friction-profile [safeguards]="…">` | `<tc-friction-profile {safeguards}>` |
 | `stateLabels` | `el.stateLabels = …;` | `<… stateLabels={…} />` | `<tc-friction-profile :stateLabels="…">` | `<tc-friction-profile [stateLabels]="…">` | `<tc-friction-profile {stateLabels}>` |
 
-*Also attributes: `heading`, `scope`, `mode`, `reason`, `until`, `locale` – see the API table.*
+*Also attributes: `heading`, `scope`, `mode`, `reason`, `until`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

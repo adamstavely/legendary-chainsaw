@@ -9,7 +9,7 @@
 A hierarchy as rings, top level innermost – the largest leaf and its path to the centre emphasised, outer names and shares beside the circle, inner names on card-coloured chips, rings that sweep round in turn
 
 - **Element:** `<tc-sunburst-chart>`
-- **Size:** 17.7 KB gzip · 49.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.8 KB gzip · 50.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -200,6 +200,7 @@ export class SunburstChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -264,7 +265,7 @@ export class SunburstChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-sunburst-chart :format="…">` | `<tc-sunburst-chart [format]="…">` | `<tc-sunburst-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-sunburst-chart :labels="…">` | `<tc-sunburst-chart [labels]="…">` | `<tc-sunburst-chart {labels}>` |
 
-*Also attributes: `children-field`, `sort`, `hole`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `children-field`, `sort`, `hole`, `heading`, `description`, `unit`, `locale`, `height` and 9 more – see the API table.*
 
 ### Events
 

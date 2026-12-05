@@ -9,7 +9,7 @@
 A week of daily totals as rounded bars against a dashed goal line – days that reach it in the accent, the week's total counting up with the average per day, a week switcher the bars glide between, today marked, and a table view
 
 - **Element:** `<tc-week-bars>`
-- **Size:** 11.6 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,6 +187,7 @@ export class WeekBarsExample {
 | `labels` | – | `Partial<WeekBarsLabels>` | `{}` | Words the page can rename, merged over `defaultWeekBarsLabels` |
 | `shownWeek` | – | `number` | – | The shown week's index (the last when `week` is unset or out of range) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class WeekBarsExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-week-bars :format="…">` | `<tc-week-bars [format]="…">` | `<tc-week-bars {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-week-bars :labels="…">` | `<tc-week-bars [labels]="…">` | `<tc-week-bars {labels}>` |
 
-*Also attributes: `heading`, `description`, `week`, `goal`, `today`, `view`, `still` – see the API table.*
+*Also attributes: `heading`, `description`, `week`, `goal`, `today`, `view`, `still`, `hide-icon` – see the API table.*
 
 ### Events
 

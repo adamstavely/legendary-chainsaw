@@ -9,7 +9,7 @@
 One agent in the middle and every tool it can reach around it – used, failed, running, not used yet or no access, in words – with each tool's calls and a replay
 
 - **Element:** `<tc-tool-access-map>`
-- **Size:** 11.2 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,6 +210,7 @@ export class ToolAccessMapExample {
 | `statusLabels` | – | `Partial<Record<ToolAccessAgentStatus, string>>` | `{}` | The agent's status words, merged over defaultToolAccessAgentLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for call times |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -261,7 +262,7 @@ export class ToolAccessMapExample {
 | `onReplay` | `el.onReplay = …;` | `<… onReplay={…} />` | `<tc-tool-access-map :onReplay="…">` | `<tc-tool-access-map [onReplay]="…">` | `<tc-tool-access-map {onReplay}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-tool-access-map :statusLabels="…">` | `<tc-tool-access-map [statusLabels]="…">` | `<tc-tool-access-map {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `agent-id`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `agent-id`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

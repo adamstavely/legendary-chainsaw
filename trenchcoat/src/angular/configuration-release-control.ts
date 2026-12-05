@@ -91,6 +91,10 @@ export class ConfigurationReleaseControl {
   @Input() set look(v: TcConfigurationReleaseControl["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcConfigurationReleaseControl["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Promote was confirmed ({ version, stage, from }: ReleasePromoteEvent); cancelable – prevented, the stage isn't marked "Requested"
    * Types $event; the element dispatches the event itself.

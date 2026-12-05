@@ -51,6 +51,10 @@ export class FileImport {
   @Input() set look(v: TcFileImport["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcFileImport["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A file was chosen or dropped, or removed ({ file }: FileImportFileChange); cancelable – prevented, `file` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
 
 - **Element:** `<tc-activity-calendar>`
-- **Size:** 9.0 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,6 +190,7 @@ export class ActivityCalendarExample {
 | `selected` | – | `number \| null` | `null` | The selected day, as epoch ms of its local midnight. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for month, weekday and number names, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class ActivityCalendarExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-activity-calendar :format="…">` | `<tc-activity-calendar [format]="…">` | `<tc-activity-calendar {format}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-activity-calendar :selected="…">` | `<tc-activity-calendar [selected]="…">` | `<tc-activity-calendar {selected}>` |
 
-*Also attributes: `heading`, `description`, `end`, `weeks`, `week-start`, `max`, `levels`, `unit` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `end`, `weeks`, `week-start`, `max`, `levels`, `unit` and 2 more – see the API table.*
 
 ### Events
 

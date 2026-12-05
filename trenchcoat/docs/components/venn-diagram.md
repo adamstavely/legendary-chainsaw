@@ -9,7 +9,7 @@
 How two or three sets overlap, as circles sized by the sets, with each region's own count on a chip and the three largest drawn when there are more.
 
 - **Element:** `<tc-venn-diagram>`
-- **Size:** 17.1 KB gzip · 48.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.3 KB gzip · 49.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,6 +194,7 @@ export class VennDiagramExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -259,7 +260,7 @@ export class VennDiagramExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-venn-diagram :format="…">` | `<tc-venn-diagram [format]="…">` | `<tc-venn-diagram {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-venn-diagram :labels="…">` | `<tc-venn-diagram [labels]="…">` | `<tc-venn-diagram {labels}>` |
 
-*Also attributes: `heading`, `description`, `unit`, `locale`, `height`, `still`, `easing`, `duration` and 5 more – see the API table.*
+*Also attributes: `heading`, `description`, `unit`, `locale`, `height`, `still`, `easing`, `duration` and 6 more – see the API table.*
 
 ### Events
 

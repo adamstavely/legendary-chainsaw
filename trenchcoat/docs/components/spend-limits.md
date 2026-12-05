@@ -9,7 +9,7 @@
 Spend caps per member, team or API key – the workspace default on top, each row's spent of its cap in words and a meter, over-limit rows first, the cap edited in place, Block / Warn / Notify at the cap, Remove and Add limit
 
 - **Element:** `<tc-spend-limits>`
-- **Size:** 8.6 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class SpendLimitsExample {
 | `currency` | `currency` | `string` | `"USD"` | The currency, an ISO 4217 code |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class SpendLimitsExample {
 | `defaultLimit` | `el.defaultLimit = …;` | `<… defaultLimit={…} />` | `<tc-spend-limits :defaultLimit="…">` | `<tc-spend-limits [defaultLimit]="…">` | `<tc-spend-limits {defaultLimit}>` |
 | `targets` | `el.targets = …;` | `<… targets={…} />` | `<tc-spend-limits :targets="…">` | `<tc-spend-limits [targets]="…">` | `<tc-spend-limits {targets}>` |
 
-*Also attributes: `heading`, `description`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `currency`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

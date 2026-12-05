@@ -9,7 +9,7 @@
 The ways to reach a person or an account, grouped as Email, Phone, Messaging and Address – each masked until shown, with its role, when it was last used, how far it's verified, Copy and the page's own actions
 
 - **Element:** `<tc-contact-channels>`
-- **Size:** 9.1 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,6 +189,7 @@ export class ContactChannelsExample {
 | `revealed` | – | `string[]` | `[]` | The ids whose values are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -236,7 +237,7 @@ export class ContactChannelsExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-contact-channels :actions="…">` | `<tc-contact-channels [actions]="…">` | `<tc-contact-channels {actions}>` |
 | `revealed` | `el.revealed = …;` | `<… revealed={…} />` | `<tc-contact-channels :revealed="…">` | `<tc-contact-channels [revealed]="…">` | `<tc-contact-channels {revealed}>` |
 
-*Also attributes: `heading`, `description`, `masked`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `masked`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

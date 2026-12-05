@@ -9,7 +9,7 @@
 A moment to think before relying on AI – state the task and what's at stake, say what you believe, restate the answer, or name what you'll verify
 
 - **Element:** `<tc-reflection-gate>`
-- **Size:** 12.5 KB gzip · 44.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 44.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

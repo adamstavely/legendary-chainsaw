@@ -53,6 +53,10 @@
     "disabled": {
       "type": "boolean",
       "description": "Disables every field and button"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

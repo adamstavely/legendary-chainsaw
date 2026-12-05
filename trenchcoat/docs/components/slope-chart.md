@@ -9,7 +9,7 @@
 How each item changed between two moments, as lines from first value to last, the biggest rise emphasised, names and values nudged apart on both sides, lines that draw themselves in, and a table view
 
 - **Element:** `<tc-slope-chart>`
-- **Size:** 17.0 KB gzip · 48.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 48.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class SlopeChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -255,7 +256,7 @@ export class SlopeChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-slope-chart :format="…">` | `<tc-slope-chart [format]="…">` | `<tc-slope-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-slope-chart :labels="…">` | `<tc-slope-chart [labels]="…">` | `<tc-slope-chart {labels}>` |
 
-*Also attributes: `start`, `end`, `start-label`, `end-label`, `change-label`, `heading`, `description`, `unit` and 10 more – see the API table.*
+*Also attributes: `start`, `end`, `start-label`, `end-label`, `change-label`, `heading`, `description`, `unit` and 11 more – see the API table.*
 
 ### Events
 

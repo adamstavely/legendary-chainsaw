@@ -9,7 +9,7 @@
 MCP servers at a glance – status and what each exposes; add one (transport, auth, test), inspect its tools, resources and prompts, connect, retry and remove
 
 - **Element:** `<tc-mcp-connection-manager>`
-- **Size:** 21.0 KB gzip · 85.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.1 KB gzip · 86.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class McpConnectionManagerExample {
 | `name` | `name` | `string` | `""` | Submitted with the form: the servers as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the list out of the form; a disabled fieldset does the same |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -240,7 +241,7 @@ export class McpConnectionManagerExample {
 | `credentials` | `el.credentials = …;` | `<… credentials={…} />` | `<tc-mcp-connection-manager :credentials="…">` | `<tc-mcp-connection-manager [credentials]="…">` | `<tc-mcp-connection-manager {credentials}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-mcp-connection-manager :statusLabels="…">` | `<tc-mcp-connection-manager [statusLabels]="…">` | `<tc-mcp-connection-manager {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `note`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `note`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 

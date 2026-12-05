@@ -9,7 +9,7 @@
 Connected teammates – a cursor drags a new one into the empty slot, the line turns solid and they go online
 
 - **Element:** `<tc-team-invite>`
-- **Size:** 7.4 KB gzip · 22.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 An organisational unit at a glance – code, name, lead, On track / Watch / At risk counts, the page's stats with a spent-of-budget bar, and teams that fold open onto their topics' priority, coverage, open gaps and momentum
 
 - **Element:** `<tc-org-unit-card>`
-- **Size:** 9.5 KB gzip · 34.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -221,6 +221,7 @@ export class OrgUnitCardExample {
 | `expanded` | – | `string[]` | `[]` | The open teams' ids. Changed by the user unless a tc-expanded-change listener calls preventDefault() |
 | `actions` | – | `OrgAction[]` | `[]` | Buttons in the header |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -268,7 +269,7 @@ export class OrgUnitCardExample {
 | `expanded` | `el.expanded = …;` | `<… expanded={…} />` | `<tc-org-unit-card :expanded="…">` | `<tc-org-unit-card [expanded]="…">` | `<tc-org-unit-card {expanded}>` |
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-org-unit-card :actions="…">` | `<tc-org-unit-card [actions]="…">` | `<tc-org-unit-card {actions}>` |
 
-*Also attributes: `heading`, `code`, `description`, `lead-label`, `teams-label`, `items-label` – see the API table.*
+*Also attributes: `heading`, `code`, `description`, `lead-label`, `teams-label`, `items-label`, `hide-icon` – see the API table.*
 
 ### Events
 

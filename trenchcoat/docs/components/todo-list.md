@@ -9,7 +9,7 @@
 A to-do list people keep themselves – add, tick off, edit in place, move with Alt + arrows and remove with Undo, with All / To do / Done tabs, progress and Clear done
 
 - **Element:** `<tc-todo-list>`
-- **Size:** 9.1 KB gzip · 30.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,6 +169,7 @@ export class TodoListExample {
 | `readonly` | `readonly` | `boolean` | `false` | Read only: no adding, ticking, editing or removing |
 | `labels` | – | `Partial<TodoLabels>` | `{}` | Words to use instead of the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -202,7 +203,7 @@ export class TodoListExample {
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-todo-list :items="…">` | `<tc-todo-list [items]="…">` | `<tc-todo-list {items}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-todo-list :labels="…">` | `<tc-todo-list [labels]="…">` | `<tc-todo-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `filter`, `add-to`, `max-length`, `readonly` – see the API table.*
+*Also attributes: `heading`, `description`, `filter`, `add-to`, `max-length`, `readonly`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 Parts of a whole as squarified tiles sized by value, nested under group headers with their shares – the largest emphasised, names and shares on card-coloured chips in tiles big enough, tiles that grow in and glide on change
 
 - **Element:** `<tc-treemap>`
-- **Size:** 17.0 KB gzip · 48.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.2 KB gzip · 48.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class TreemapExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -246,7 +247,7 @@ export class TreemapExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-treemap :format="…">` | `<tc-treemap [format]="…">` | `<tc-treemap {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-treemap :labels="…">` | `<tc-treemap [labels]="…">` | `<tc-treemap {labels}>` |
 
-*Also attributes: `children-field`, `label-mode`, `sort`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `children-field`, `label-mode`, `sort`, `heading`, `description`, `unit`, `locale`, `height` and 9 more – see the API table.*
 
 ### Events
 

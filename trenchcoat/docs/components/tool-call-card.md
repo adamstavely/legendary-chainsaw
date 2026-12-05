@@ -9,7 +9,7 @@
 An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up
 
 - **Element:** `<tc-tool-call-card>`, `<tc-tool-call-group>`
-- **Size:** 13.4 KB gzip · 53.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.5 KB gzip · 53.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 A synchronized slider and numeric input
 
 - **Element:** `<tc-slider-field>`
-- **Size:** 7.1 KB gzip · 25.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.2 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

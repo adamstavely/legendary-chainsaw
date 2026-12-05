@@ -9,7 +9,7 @@
 An AI's proposed edits to a table, reviewed in place – old values struck and new ones marked, added and removed rows, accept or reject per edit, per row or all, undo, a popover with the reason, and edits that sweep in while streaming
 
 - **Element:** `<tc-diff-table>`
-- **Size:** 12.4 KB gzip · 39.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.5 KB gzip · 40.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,6 +188,7 @@ export class DiffTableExample {
 | `streaming` | `streaming` | `boolean` | `false` | The edits are still arriving: they sweep in a row at a time, and Accept all waits until they're all in |
 | `labels` | – | `Partial<DiffTableLabels>` | `{}` | Rename any of the words, over the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -249,7 +250,7 @@ export class DiffTableExample {
 | `decisions` | `el.decisions = …;` | `<… decisions={…} />` | `<tc-diff-table :decisions="…">` | `<tc-diff-table [decisions]="…">` | `<tc-diff-table {decisions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-diff-table :labels="…">` | `<tc-diff-table [labels]="…">` | `<tc-diff-table {labels}>` |
 
-*Also attributes: `heading`, `description`, `streaming` – see the API table.*
+*Also attributes: `heading`, `description`, `streaming`, `hide-icon` – see the API table.*
 
 ### Events
 

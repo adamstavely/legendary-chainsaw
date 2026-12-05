@@ -290,6 +290,7 @@ export class ApprovalCardExample {
 | `editedArgs` | – | `ApprovalArgs \| undefined` | – | The arguments as they'd be approved now: `args` with the person's changes |
 | `argsEdited` | – | `` | – | Some argument differs from `args` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -346,7 +347,7 @@ export class ApprovalCardExample {
 | `args` | `el.args = …;` | `<… args={…} />` | `<tc-approval-card :args="…">` | `<tc-approval-card [args]="…">` | `<tc-approval-card {args}>` |
 | `argsSchema` | `el.argsSchema = …;` | `<… argsSchema={…} />` | `<tc-approval-card :argsSchema="…">` | `<tc-approval-card [argsSchema]="…">` | `<tc-approval-card {argsSchema}>` |
 
-*Also attributes: `heading`, `risk`, `status`, `error-label`, `editable`, `expires-in`, `allow-stop-timer`, `stop-timer-label` and 23 more – see the API table.*
+*Also attributes: `heading`, `risk`, `status`, `error-label`, `editable`, `expires-in`, `allow-stop-timer`, `stop-timer-label` and 24 more – see the API table.*
 
 ### Events
 

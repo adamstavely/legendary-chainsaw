@@ -9,7 +9,7 @@
 An answer you can check claim by claim – where each came from (a source, the model's knowledge, an inference), how sure it is, and the strongest case against it
 
 - **Element:** `<tc-claim-answer>`
-- **Size:** 17.6 KB gzip · 63.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.7 KB gzip · 63.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

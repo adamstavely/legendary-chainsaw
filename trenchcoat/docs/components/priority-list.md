@@ -9,7 +9,7 @@
 A portfolio's topics or projects by priority – a tier badge, owner and team, health in words, momentum as a line with its change, coverage as a bar, what's open and the work in flight, with health filters and groups per priority
 
 - **Element:** `<tc-priority-list>`
-- **Size:** 11.6 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 39.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -221,6 +221,7 @@ export class PriorityListExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `empty` | `empty` | `string` | `"Nothing to show."` | Shown when nothing matches |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -277,7 +278,7 @@ export class PriorityListExample {
 | `tiers` | `el.tiers = …;` | `<… tiers={…} />` | `<tc-priority-list :tiers="…">` | `<tc-priority-list [tiers]="…">` | `<tc-priority-list {tiers}>` |
 | `healthLabels` | `el.healthLabels = …;` | `<… healthLabels={…} />` | `<tc-priority-list :healthLabels="…">` | `<tc-priority-list [healthLabels]="…">` | `<tc-priority-list {healthLabels}>` |
 
-*Also attributes: `heading`, `description`, `hide`, `grouped`, `filter`, `no-filters`, `keep-trend-line`, `name-label` and 9 more – see the API table.*
+*Also attributes: `heading`, `description`, `hide`, `grouped`, `filter`, `no-filters`, `keep-trend-line`, `name-label` and 10 more – see the API table.*
 
 ### Events
 

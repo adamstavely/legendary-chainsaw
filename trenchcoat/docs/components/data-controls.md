@@ -9,7 +9,7 @@
 A person's own data in an AI product – switches for improving the model with their chats, saving chat history and memory, each saying what it means and when it last changed, Export my data with its status, Delete all chats behind a confirmation that names how many go, and Delete account
 
 - **Element:** `<tc-data-controls>`
-- **Size:** 9.0 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,6 +192,7 @@ export class DataControlsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<DataControlsLabels>` | `{}` | The card's words, merged over defaultDataControlsLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -236,7 +237,7 @@ export class DataControlsExample {
 | `changed` | `el.changed = …;` | `<… changed={…} />` | `<tc-data-controls :changed="…">` | `<tc-data-controls [changed]="…">` | `<tc-data-controls {changed}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-data-controls :labels="…">` | `<tc-data-controls [labels]="…">` | `<tc-data-controls {labels}>` |
 
-*Also attributes: `heading`, `description`, `chat-count`, `memory-href`, `delete-account-href`, `export-status`, `export-href`, `hide-delete-account` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `chat-count`, `memory-href`, `delete-account-href`, `export-status`, `export-href`, `hide-delete-account` and 2 more – see the API table.*
 
 ### Events
 

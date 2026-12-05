@@ -9,7 +9,7 @@
 Test cases run against prompt or model versions – pass and fail per case, the score across versions, and a failing case opened beside its expected answer
 
 - **Element:** `<tc-eval-scorecard>`
-- **Size:** 24.9 KB gzip · 101.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.0 KB gzip · 101.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -219,6 +219,7 @@ export class EvalScorecardExample {
 | `runs` | – | `EvalRun[]` | `[]` | Runs of the whole set, oldest first – turns on the run history. A run whose id is a version's id gets its regressions from `cases` |
 | `baseline` | `baseline` | `string \| null` | `null` | The id of the run the others are compared with; null uses the run marked `baseline`, else the first. Changed by Set as baseline unless tc-baseline-change is prevented |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -284,7 +285,7 @@ export class EvalScorecardExample {
 | `formatRate` | `el.formatRate = …;` | `<… formatRate={…} />` | `<tc-eval-scorecard :formatRate="…">` | `<tc-eval-scorecard [formatRate]="…">` | `<tc-eval-scorecard {formatRate}>` |
 | `runs` | `el.runs = …;` | `<… runs={…} />` | `<tc-eval-scorecard :runs="…">` | `<tc-eval-scorecard [runs]="…">` | `<tc-eval-scorecard {runs}>` |
 
-*Also attributes: `heading`, `show`, `max-height`, `baseline` – see the API table.*
+*Also attributes: `heading`, `show`, `max-height`, `baseline`, `hide-icon` – see the API table.*
 
 ### Events
 

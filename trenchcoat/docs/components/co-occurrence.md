@@ -9,7 +9,7 @@
 Who keeps turning up alongside a subject – accounts, cards, devices or people ranked by shared events, each with a strength in words and bars, a score, the share of events, a count per source and when last seen, opening onto the shared events themselves
 
 - **Element:** `<tc-co-occurrence>`
-- **Size:** 9.6 KB gzip · 32.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class CoOccurrenceExample {
 | `strengthLabels` | – | `Partial<Record<CoStrength, string>>` | `{}` | The strengths' names, merged over the defaults (Always together, Frequent, Occasional) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -247,7 +248,7 @@ export class CoOccurrenceExample {
 | `thresholds` | `el.thresholds = …;` | `<… thresholds={…} />` | `<tc-co-occurrence :thresholds="…">` | `<tc-co-occurrence [thresholds]="…">` | `<tc-co-occurrence {thresholds}>` |
 | `strengthLabels` | `el.strengthLabels = …;` | `<… strengthLabels={…} />` | `<tc-co-occurrence :strengthLabels="…">` | `<tc-co-occurrence [strengthLabels]="…">` | `<tc-co-occurrence {strengthLabels}>` |
 
-*Also attributes: `heading`, `description`, `window`, `events`, `event-unit`, `sort`, `selected`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `window`, `events`, `event-unit`, `sort`, `selected`, `locale` and 1 more – see the API table.*
 
 ### Events
 

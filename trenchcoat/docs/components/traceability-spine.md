@@ -9,7 +9,7 @@
 The chain from open questions to outcomes – a column per stage from questions and gaps to work, papers and who cites them, linked cards joined by lines, and a card's whole path traced on click with the rest dimmed
 
 - **Element:** `<tc-traceability-spine>`
-- **Size:** 9.3 KB gzip · 29.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 30.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class TraceabilitySpineExample {
 | `nodes` | – | `SpineNode[]` | `[]` | The items, each in a stage, with the ids it links to |
 | `selected` | – | `string \| null` | `null` | The card whose path is traced. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -231,7 +232,7 @@ export class TraceabilitySpineExample {
 | `nodes` | `el.nodes = …;` | `<… nodes={…} />` | `<tc-traceability-spine :nodes="…">` | `<tc-traceability-spine [nodes]="…">` | `<tc-traceability-spine {nodes}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-traceability-spine :selected="…">` | `<tc-traceability-spine [selected]="…">` | `<tc-traceability-spine {selected}>` |
 
-*Also attributes: `heading`, `description` – see the API table.*
+*Also attributes: `heading`, `description`, `hide-icon` – see the API table.*
 
 ### Events
 

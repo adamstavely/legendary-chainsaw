@@ -39,6 +39,10 @@
     "columns": {
       "type": "number",
       "description": "How many cells sit in one row (two thirds of it, at least 8, in a narrow container)"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

@@ -9,7 +9,7 @@
 A quiet card of caveats and notes under a page's charts – numbered or bulleted, each with an optional link an app's router can take, and nothing at all when there are none
 
 - **Element:** `<tc-footnotes>`
-- **Size:** 5.3 KB gzip · 14.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 14.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class FootnotesExample {
 | `notes` | – | `FootnoteNote[]` | `[]` | The notes, in order |
 | `numbered` | `numbered` | `boolean` | `true` | Numbers the notes (default true); numbered="false" gives a plain bulleted list |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -215,7 +216,7 @@ export class FootnotesExample {
 | --- | --- | --- | --- | --- | --- |
 | `notes` | `el.notes = …;` | `<… notes={…} />` | `<tc-footnotes :notes="…">` | `<tc-footnotes [notes]="…">` | `<tc-footnotes {notes}>` |
 
-*Also attributes: `heading`, `description`, `numbered` – see the API table.*
+*Also attributes: `heading`, `description`, `numbered`, `hide-icon` – see the API table.*
 
 ### Events
 

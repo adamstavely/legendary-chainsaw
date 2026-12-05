@@ -9,7 +9,7 @@
 Verify a signed evidence package by its hash or file – signature, chain integrity and what it covers, checked locally
 
 - **Element:** `<tc-attestation-check>`
-- **Size:** 10.9 KB gzip · 38.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 39.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class AttestationCheckExample {
 | `hint` | `hint` | `string` | `"Checked in this browser – the file isn't uploaded"` | The line under the drop area – where the check happens |
 | `placeholder` | `placeholder` | `string` | `"sha256:9f2c41ab07e3…"` | Placeholder of the hash field |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -223,7 +224,7 @@ export class AttestationCheckExample {
 | `hashPattern` | `el.hashPattern = …;` | `<… hashPattern={…} />` | `<tc-attestation-check :hashPattern="…">` | `<tc-attestation-check [hashPattern]="…">` | `<tc-attestation-check {hashPattern}>` |
 | `accept` | `el.accept = …;` | `<… accept={…} />` | `<tc-attestation-check :accept="…">` | `<tc-attestation-check [accept]="…">` | `<tc-attestation-check {accept}>` |
 
-*Also attributes: `heading`, `hint`, `placeholder` – see the API table.*
+*Also attributes: `heading`, `hint`, `placeholder`, `hide-icon` – see the API table.*
 
 ### Events
 

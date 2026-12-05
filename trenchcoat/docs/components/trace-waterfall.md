@@ -9,7 +9,7 @@
 Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 
 - **Element:** `<tc-trace-waterfall>`
-- **Size:** 20.1 KB gzip · 76.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.3 KB gzip · 77.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,6 +212,7 @@ export class TraceWaterfallExample {
 | `sort` | `sort` | `TraceSort` | `"time"` | "time" shows the timeline; "cost" lists the calls by cost, most expensive first. Changed by the user unless tc-sort-change is prevented |
 | `criticalSummary` | – | `string \| null` | – | "Critical path: 4 spans, 12.3s of 14.1s" – the spans at the bottom of the path, and the time they took; "Critical path so far: 3 spans" while the run is live |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -280,7 +281,7 @@ export class TraceWaterfallExample {
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-trace-waterfall :formatCost="…">` | `<tc-trace-waterfall [formatCost]="…">` | `<tc-trace-waterfall {formatCost}>` |
 | `criticalSpans` | `el.criticalSpans = …;` | `<… criticalSpans={…} />` | `<tc-trace-waterfall :criticalSpans="…">` | `<tc-trace-waterfall [criticalSpans]="…">` | `<tc-trace-waterfall {criticalSpans}>` |
 
-*Also attributes: `elapsed`, `now`, `started-at`, `open-id`, `mark-slowest`, `min-range`, `heading`, `critical-path` and 1 more – see the API table.*
+*Also attributes: `elapsed`, `now`, `started-at`, `open-id`, `mark-slowest`, `min-range`, `heading`, `critical-path` and 2 more – see the API table.*
 
 ### Events
 

@@ -55,6 +55,10 @@ export class CostWaterfall {
   @Input() set look(v: TcCostWaterfall["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcCostWaterfall["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Cost or Tokens was picked ({ measure }: CostWaterfallMeasureChange); cancelable – prevented, `measure` stays as it was
    * Types $event; the element dispatches the event itself.

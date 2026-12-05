@@ -145,6 +145,10 @@
         "type": "string"
       },
       "description": "Full text of the sources' documents, by document id (a source's `document`, else its id) – turns on View in document"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

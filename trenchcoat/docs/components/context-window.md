@@ -9,7 +9,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - **Element:** `<tc-context-window>`
-- **Size:** 13.9 KB gzip · 55.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 55.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -41,8 +41,7 @@ the window nears its limit, and the caption says how much is left.
 
 ### When not to use
 
-- Use [Context Tray](context-tray.md) instead when what matters is the attachments to the conversation, as chips in the composer
-  with their weights, to pin or remove. This one shows the whole window, part by part, with compaction.
+- Showing each attachment as a chip in the composer, with its weight – use [Context Tray](context-tray.md).
 - Explaining what a compaction kept and dropped – use [Compact Breakdown](compact-breakdown.md).
 - Usage against a plan or a billing limit – use [Usage Meter](usage-meter.md).
 - A map of which sources an answer drew on – use [Context Map](context-map.md).
@@ -198,6 +197,7 @@ export class ContextWindowExample {
 | `columns` | `columns` | `number` | `36` | How many cells sit in one row (two thirds of it, at least 8, in a narrow container) |
 | `onCompact` | – | `ContextCompactAction \| undefined` | `undefined` | Called when Compact is pressed; the cells shimmer until the returned promise settles, and a rejection says so and leaves Compact to press again. The signal aborts when the element is removed. Once it settles the part shows its `compact` share at once, until `parts` brings a new size for it |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -246,7 +246,7 @@ export class ContextWindowExample {
 | `modelIcon` | `el.modelIcon = …;` | `<… modelIcon={…} />` | `<tc-context-window :modelIcon="…">` | `<tc-context-window [modelIcon]="…">` | `<tc-context-window {modelIcon}>` |
 | `onCompact` | `el.onCompact = …;` | `<… onCompact={…} />` | `<tc-context-window :onCompact="…">` | `<tc-context-window [onCompact]="…">` | `<tc-context-window {onCompact}>` |
 
-*Also attributes: `heading`, `limit`, `model`, `action-label`, `warn-at`, `cells`, `columns` – see the API table.*
+*Also attributes: `heading`, `limit`, `model`, `action-label`, `warn-at`, `cells`, `columns`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -365,7 +365,7 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -379,11 +379,8 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| `internal/meter` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **55.7 KB** | **14.0 KB** |
-| With Lit – the first component on a page | 78.3 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **55.5 KB** | **13.9 KB** |
+| With Lit – the first component on a page | 78.2 KB | 21.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -391,13 +388,13 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
-| Typical update | **1.1 ms** | one item of parts replaced |
-| First on the page | 30 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | parts: first render, 2,468 nodes; update 2.5 ms |
-| 1,000 items | 129 ms | parts: first render, 22,448 nodes; update 12 ms |
+| First render | **4.6 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of parts replaced |
+| First on the page | 27 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | parts: first render, 2,468 nodes; update 2.2 ms |
+| 1,000 items | 117 ms | parts: first render, 22,448 nodes; update 8.8 ms |
 
-1,000 items of parts: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
+1,000 items of parts: 117 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

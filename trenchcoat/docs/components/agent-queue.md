@@ -9,7 +9,7 @@
 The work waiting for your agents, and how fast it moves – jobs drop into a live queue, glide into free worker slots as growing bars and land in Done or Failed, while a depth chart shows the backlog build up when a rate limit pauses the workers and drain when they resume
 
 - **Element:** `<tc-agent-queue>`
-- **Size:** 23.1 KB gzip · 99.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.2 KB gzip · 99.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class AgentQueueExample {
 | `heading` | `heading` | `string` | `"Queue"` | The heading at the top of the card |
 | `name` | `name` | `string \| undefined` | `undefined` | The queue's name, muted next to the heading |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -268,7 +269,7 @@ export class AgentQueueExample {
 | `totals` | `el.totals = …;` | `<… totals={…} />` | `<tc-agent-queue :totals="…">` | `<tc-agent-queue [totals]="…">` | `<tc-agent-queue {totals}>` |
 | `openId` | `el.openId = …;` | `<… openId={…} />` | `<tc-agent-queue :openId="…">` | `<tc-agent-queue [openId]="…">` | `<tc-agent-queue {openId}>` |
 
-*Also attributes: `now`, `paused`, `pausable`, `stepper`, `min-concurrency`, `max-concurrency`, `backpressure`, `range` and 4 more – see the API table.*
+*Also attributes: `now`, `paused`, `pausable`, `stepper`, `min-concurrency`, `max-concurrency`, `backpressure`, `range` and 5 more – see the API table.*
 
 ### Events
 

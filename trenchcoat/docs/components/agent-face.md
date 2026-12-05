@@ -9,7 +9,7 @@
 Donovan's animated face, which shows what the agent is doing – nine states that blend on springs, blinks and glances, a nod or a hop, sharp from 16 to 256 px and resting when it isn't busy
 
 - **Element:** `<tc-agent-face>`
-- **Size:** 9.3 KB gzip · 25.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

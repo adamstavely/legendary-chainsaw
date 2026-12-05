@@ -9,7 +9,7 @@
 Every control a running agent needs in one composer – Stop, then Resume from where the answer stopped, Retry or Dismiss; steer it mid-answer or queue what's next as numbered chips; Chat or Act, permissions and how full the context is, folding into More when narrow
 
 - **Element:** `<tc-run-controls>`
-- **Size:** 9.4 KB gzip · 31.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -43,8 +43,7 @@ Every button is an event: the app streams, stops and resumes, and owns the state
 ### When not to use
 
 - A plain prompt box with a model picker, attachments and voice – use [Chat Composer](chat-composer.md).
-- Use [Agent Steering](agent-steering.md) instead when the agent works through a visible plan and a note should land in the step
-  that used it. This one is the composer for one streamed answer – stop, resume, retry, steer, queue the next ask.
+- Steering a multi-step plan, with the note landing in a step – use [Agent Steering](agent-steering.md).
 - Actions on an answer that's finished (copy, regenerate, rate) – use [Message Actions](message-actions.md).
 
 ## Anatomy
@@ -189,6 +188,7 @@ export class RunControlsExample {
 | `disabled` | `disabled` | `boolean` | `false` | Everything disabled |
 | `labels` | – | `Partial<RunControlsLabels>` | `{}` | The words it uses, merged over the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -230,7 +230,7 @@ export class RunControlsExample {
 | `queue` | `el.queue = …;` | `<… queue={…} />` | `<tc-run-controls :queue="…">` | `<tc-run-controls [queue]="…">` | `<tc-run-controls {queue}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-run-controls :labels="…">` | `<tc-run-controls [labels]="…">` | `<tc-run-controls {labels}>` |
 
-*Also attributes: `heading`, `state`, `mode`, `permission`, `context`, `partial`, `value`, `disabled` – see the API table.*
+*Also attributes: `heading`, `state`, `mode`, `permission`, `context`, `partial`, `value`, `disabled` and 1 more – see the API table.*
 
 ### Events
 
@@ -435,7 +435,6 @@ announces "Answering…", "Stopped at 1,240 characters", "Connection lost at 1,2
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
@@ -453,32 +452,42 @@ announces "Answering…", "Stopped at 1,240 characters", "Connection lost at 1,2
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.8 KB | 6.8 KB |
+| **This component alone** | 23.2 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/queued-notes` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **31.7 KB** | **9.4 KB** |
-| With Lit – the first component on a page | 54.2 KB | 17.0 KB |
+| `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **30.6 KB** | **8.9 KB** |
+| With Lit – the first component on a page | 53.3 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
 ### Rendering
 
-*The render measurement failed: page.waitForSelector: Timeout 60000ms exceeded..*
+| Measure | Time | Details |
+| --- | --- | --- |
+| First render | **2.7 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of queue replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | queue: first render, 730 nodes; update 0.4 ms |
+| 1,000 items | 27 ms | queue: first render, 7,030 nodes; update 2.5 ms |
+
+1,000 items of queue: 27 ms, 7,030 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
+- At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - No animation-frame loop.
 - No timers.
 - 1 infinite CSS animation.

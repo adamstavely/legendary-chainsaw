@@ -9,7 +9,7 @@
 A group of agents checking something – one row per agent with its progress, beside a feed of what they've found, newest first, with severity in words, filters and new findings announced
 
 - **Element:** `<tc-agent-findings>`
-- **Size:** 9.9 KB gzip · 32.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 32.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -168,6 +168,7 @@ export class AgentFindingsExample {
 | `now` | `now` | `number \| undefined` | `undefined` | "Now", epoch ms: when given, findings say how long ago, such as "5 sec. ago". The element doesn't read the clock |
 | `labels` | – | `Partial<AgentFindingsLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -211,7 +212,7 @@ export class AgentFindingsExample {
 | `findings` | `el.findings = …;` | `<… findings={…} />` | `<tc-agent-findings :findings="…">` | `<tc-agent-findings [findings]="…">` | `<tc-agent-findings {findings}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-findings :labels="…">` | `<tc-agent-findings [labels]="…">` | `<tc-agent-findings {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `agent-filter`, `severity-filter`, `locale`, `layout`, `now` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `agent-filter`, `severity-filter`, `locale`, `layout`, `now` and 1 more – see the API table.*
 
 ### Events
 

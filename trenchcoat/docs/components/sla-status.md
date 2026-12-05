@@ -9,7 +9,7 @@
 How well service levels are met – the share on time, a Met / At risk / Breached split in words and marks, a weekly trend, a bar per type of request with a readout, and a period chooser
 
 - **Element:** `<tc-sla-status>`
-- **Size:** 14.5 KB gzip · 57.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.6 KB gzip · 57.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class SlaStatusExample {
 | `unit` | `unit` | `string` | `"requests"` | What the counts are, after the number: "12 requests" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class SlaStatusExample {
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-sla-status :labels="…">` | `<tc-sla-status [labels]="…">` | `<tc-sla-status {labels}>` |
 | `periods` | `el.periods = …;` | `<… periods={…} />` | `<tc-sla-status :periods="…">` | `<tc-sla-status [periods]="…">` | `<tc-sla-status {periods}>` |
 
-*Also attributes: `heading`, `description`, `period`, `unit`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `period`, `unit`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

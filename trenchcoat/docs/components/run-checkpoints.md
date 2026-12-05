@@ -9,7 +9,7 @@
 A run's restore points on a timeline – what each one captured, what going back discards, and “go back to step 4 and try again”, with earlier attempts kept as branches
 
 - **Element:** `<tc-run-checkpoints>`
-- **Size:** 14.5 KB gzip · 53.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.6 KB gzip · 54.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,6 +203,7 @@ export class RunCheckpointsExample {
 | `locale` | `locale` | `string` | `"en-US"` | Locale for money |
 | `restorer` | – | `((checkpointId: string, instruction: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on restore (as well as tc-restore). May return a promise: the button waits, and says so if it rejects |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -260,7 +261,7 @@ export class RunCheckpointsExample {
 | `branches` | `el.branches = …;` | `<… branches={…} />` | `<tc-run-checkpoints :branches="…">` | `<tc-run-checkpoints [branches]="…">` | `<tc-run-checkpoints {branches}>` |
 | `restorer` | `el.restorer = …;` | `<… restorer={…} />` | `<tc-run-checkpoints :restorer="…">` | `<tc-run-checkpoints [restorer]="…">` | `<tc-run-checkpoints {restorer}>` |
 
-*Also attributes: `status`, `heading`, `branch`, `selected`, `elapsed`, `placeholder`, `currency`, `locale` – see the API table.*
+*Also attributes: `status`, `heading`, `branch`, `selected`, `elapsed`, `placeholder`, `currency`, `locale` and 1 more – see the API table.*
 
 ### Events
 

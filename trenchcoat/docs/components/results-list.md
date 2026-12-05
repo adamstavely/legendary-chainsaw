@@ -9,7 +9,7 @@
 Search results to read and open – kind, title, a snippet with the query's words marked, source and date, grouped by kind with counts, Relevance / Date, “Did you mean” and Show more
 
 - **Element:** `<tc-results-list>`
-- **Size:** 9.3 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -171,6 +171,7 @@ export class ResultsListExample {
 | `hasMore` | `has-more` | `boolean` | `false` | There are more than `results` holds: Show more stays, for the page to load them (tc-more) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -223,7 +224,7 @@ export class ResultsListExample {
 | --- | --- | --- | --- | --- | --- |
 | `results` | `el.results = …;` | `<… results={…} />` | `<tc-results-list :results="…">` | `<tc-results-list [results]="…">` | `<tc-results-list {results}>` |
 
-*Also attributes: `heading`, `query`, `group`, `plural-kinds`, `suggestion`, `total`, `sort`, `loading` and 4 more – see the API table.*
+*Also attributes: `heading`, `query`, `group`, `plural-kinds`, `suggestion`, `total`, `sort`, `loading` and 5 more – see the API table.*
 
 ### Events
 

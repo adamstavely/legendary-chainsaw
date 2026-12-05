@@ -9,7 +9,7 @@
 The links that already share something – status in words, expiry, opens and who made them, with Copy, Change expiry and Revoke, which says how many opens it's had
 
 - **Element:** `<tc-share-link-manager>`
-- **Size:** 7.5 KB gzip · 22.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 22.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -165,6 +165,7 @@ export class ShareLinkManagerExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<ShareLinkManagerLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -208,7 +209,7 @@ export class ShareLinkManagerExample {
 | `links` | `el.links = …;` | `<… links={…} />` | `<tc-share-link-manager :links="…">` | `<tc-share-link-manager [links]="…">` | `<tc-share-link-manager {links}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-share-link-manager :labels="…">` | `<tc-share-link-manager [labels]="…">` | `<tc-share-link-manager {labels}>` |
 
-*Also attributes: `heading`, `description`, `now`, `expiring-days`, `creatable`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `now`, `expiring-days`, `creatable`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

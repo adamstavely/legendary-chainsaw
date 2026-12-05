@@ -63,6 +63,10 @@ export class BudgetAlerts {
   @Input() set look(v: TcBudgetAlerts["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcBudgetAlerts["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An alert was moved, added or removed, or its channel or recipients changed ({ alerts, change, id }: BudgetAlertsChange); cancelable – prevented, `alerts` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -34,6 +34,10 @@
     "totalLabel": {
       "type": "string",
       "description": "Text under the big number while nothing is hovered"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

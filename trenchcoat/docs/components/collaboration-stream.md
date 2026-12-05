@@ -9,7 +9,7 @@
 What agents say to each other in a run, as a quiet chat – who to whom on every message, handoffs as slim rows, questions for you with an answer box, files that preview, details with tool calls, filter tabs and an @-composer
 
 - **Element:** `<tc-collaboration-stream>`
-- **Size:** 24.5 KB gzip · 87.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.6 KB gzip · 87.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,6 +203,7 @@ export class CollaborationStreamExample {
 | `hideComposer` | `hide-composer` | `boolean` | `false` | Hides the composer – a read-only stream |
 | `labels` | – | `Partial<CollabLabels>` | `{}` | Words the page can rename, merged over defaultCollabLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -247,7 +248,7 @@ export class CollaborationStreamExample {
 | `onSend` | `el.onSend = …;` | `<… onSend={…} />` | `<tc-collaboration-stream :onSend="…">` | `<tc-collaboration-stream [onSend]="…">` | `<tc-collaboration-stream {onSend}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-collaboration-stream :labels="…">` | `<tc-collaboration-stream [labels]="…">` | `<tc-collaboration-stream {labels}>` |
 
-*Also attributes: `heading`, `description`, `filter`, `you`, `locale`, `time-zone`, `hide-composer` – see the API table.*
+*Also attributes: `heading`, `description`, `filter`, `you`, `locale`, `time-zone`, `hide-composer`, `hide-icon` – see the API table.*
 
 ### Events
 

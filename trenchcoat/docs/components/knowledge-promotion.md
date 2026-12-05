@@ -9,7 +9,7 @@
 Promote a verified fact into shared team knowledge against a checklist, with disputed facts side by side
 
 - **Element:** `<tc-knowledge-promotion>`
-- **Size:** 9.8 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class KnowledgePromotionExample {
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
 | `ready` | – | `` | – | Every required condition is met |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -236,7 +237,7 @@ export class KnowledgePromotionExample {
 | `conditions` | `el.conditions = …;` | `<… conditions={…} />` | `<tc-knowledge-promotion :conditions="…">` | `<tc-knowledge-promotion [conditions]="…">` | `<tc-knowledge-promotion {conditions}>` |
 | `versions` | `el.versions = …;` | `<… versions={…} />` | `<tc-knowledge-promotion :versions="…">` | `<tc-knowledge-promotion [versions]="…">` | `<tc-knowledge-promotion {versions}>` |
 
-*Also attributes: `heading`, `scope`, `threshold`, `threshold-optional`, `status`, `error`, `disputing`, `no-dispute` and 1 more – see the API table.*
+*Also attributes: `heading`, `scope`, `threshold`, `threshold-optional`, `status`, `error`, `disputing`, `no-dispute` and 2 more – see the API table.*
 
 ### Events
 

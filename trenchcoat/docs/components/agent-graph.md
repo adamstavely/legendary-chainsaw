@@ -9,7 +9,7 @@
 Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 
 - **Element:** `<tc-agent-graph>`
-- **Size:** 22.6 KB gzip · 89.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.8 KB gzip · 90.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -218,6 +218,7 @@ export class AgentGraphExample {
 | `paused` | `paused` | `boolean` | `false` | Stops the moving parts, as the bar's Pause button does. Changed by the user unless a tc-paused-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `"Agent graph"` | The heading in the bar, and the start of the graph's name |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -280,7 +281,7 @@ export class AgentGraphExample {
 | `edges` | `el.edges = …;` | `<… edges={…} />` | `<tc-agent-graph :edges="…">` | `<tc-agent-graph [edges]="…">` | `<tc-agent-graph {edges}>` |
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-agent-graph :formatCost="…">` | `<tc-agent-graph [formatCost]="…">` | `<tc-agent-graph {formatCost}>` |
 
-*Also attributes: `now`, `heat-window`, `selected`, `height`, `paused`, `heading` – see the API table.*
+*Also attributes: `now`, `heat-window`, `selected`, `height`, `paused`, `heading`, `hide-icon` – see the API table.*
 
 ### Events
 

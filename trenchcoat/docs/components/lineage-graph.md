@@ -9,7 +9,7 @@
 Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 
 - **Element:** `<tc-lineage-graph>`
-- **Size:** 13.6 KB gzip · 50.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 50.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class LineageGraphExample {
 | `weakLabel` | `weak-label` | `string` | `"Truncated context"` | What a weak link means – in the legend, and in a node's links when the link has no note of its own |
 | `emptyText` | `empty-text` | `string` | `"No lineage recorded yet"` | Shown when there are no nodes |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class LineageGraphExample {
 | `nodes` | `el.nodes = …;` | `<… nodes={…} />` | `<tc-lineage-graph :nodes="…">` | `<tc-lineage-graph [nodes]="…">` | `<tc-lineage-graph {nodes}>` |
 | `edges` | `el.edges = …;` | `<… edges={…} />` | `<tc-lineage-graph :edges="…">` | `<tc-lineage-graph [edges]="…">` | `<tc-lineage-graph {edges}>` |
 
-*Also attributes: `heading`, `selected`, `view`, `weak-label`, `empty-text` – see the API table.*
+*Also attributes: `heading`, `selected`, `view`, `weak-label`, `empty-text`, `hide-icon` – see the API table.*
 
 ### Events
 

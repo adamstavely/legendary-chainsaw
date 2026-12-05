@@ -9,7 +9,7 @@
 Which items are on legal hold, who placed each hold, why and until when – overdue reviews marked, items added, and Release only with a written reason
 
 - **Element:** `<tc-legal-hold-manager>`
-- **Size:** 7.9 KB gzip · 24.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,6 +166,7 @@ export class LegalHoldManagerExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<LegalHoldManagerLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -199,7 +200,7 @@ export class LegalHoldManagerExample {
 | `holds` | `el.holds = …;` | `<… holds={…} />` | `<tc-legal-hold-manager :holds="…">` | `<tc-legal-hold-manager [holds]="…">` | `<tc-legal-hold-manager {holds}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-legal-hold-manager :labels="…">` | `<tc-legal-hold-manager [labels]="…">` | `<tc-legal-hold-manager {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `now`, `readonly`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `now`, `readonly`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

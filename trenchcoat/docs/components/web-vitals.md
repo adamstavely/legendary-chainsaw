@@ -9,7 +9,7 @@
 A tile per measure (LCP, INP, CLS, FCP, TTFB or the page's own) with its value, a Good / Needs improvement / Poor word, a three-zone track and earlier readings, plus an optional Mobile / Desktop switch.
 
 - **Element:** `<tc-web-vitals>`
-- **Size:** 7.2 KB gzip · 20.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 20.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -174,6 +174,7 @@ export class WebVitalsExample {
 | `labels` | – | `Partial<WebVitalsLabels>` | `{}` | Renames the words it uses |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -224,7 +225,7 @@ export class WebVitalsExample {
 | `metrics` | `el.metrics = …;` | `<… metrics={…} />` | `<tc-web-vitals :metrics="…">` | `<tc-web-vitals [metrics]="…">` | `<tc-web-vitals {metrics}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-web-vitals :labels="…">` | `<tc-web-vitals [labels]="…">` | `<tc-web-vitals {labels}>` |
 
-*Also attributes: `heading`, `description`, `device`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `device`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

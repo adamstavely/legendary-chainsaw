@@ -9,7 +9,7 @@
 Account card with the signed-in user, menu actions and profile setup progress
 
 - **Element:** `<tc-profile-menu>`
-- **Size:** 8.2 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

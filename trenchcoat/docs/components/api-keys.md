@@ -9,7 +9,7 @@
 A workspace's API keys: each key's name, masked value, permissions, who made it, last use and status in words (Active, Expires in 5 days, Expired, Revoked), Create key with name, permissions and expiry and the new secret shown once with Copy, Revoke asked in place, and inactive keys folded away
 
 - **Element:** `<tc-api-keys>`
-- **Size:** 11.2 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 38.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class ApiKeysExample {
 | `loadSecret` | – | `((id: string) => Promise<string> \| string) \| undefined` | `undefined` | Fetches a key's full secret, for a service that can show keys again (publishable or test keys, or behind a password check). Given, each active key gets Show / Hide and Copy, and the secret is fetched only when asked for. Unset, keys stay masked – the secret shows once, when it's made |
 | `hideAfter` | `hide-after` | `number` | `30` | Seconds a shown secret stays before it's masked again; 0 keeps it until Hide (default 30) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,7 +252,7 @@ export class ApiKeysExample {
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-api-keys :labels="…">` | `<tc-api-keys [labels]="…">` | `<tc-api-keys {labels}>` |
 | `loadSecret` | `el.loadSecret = …;` | `<… loadSecret={…} />` | `<tc-api-keys :loadSecret="…">` | `<tc-api-keys [loadSecret]="…">` | `<tc-api-keys {loadSecret}>` |
 
-*Also attributes: `heading`, `description`, `warn-days`, `read-only`, `now`, `locale`, `hide-after` – see the API table.*
+*Also attributes: `heading`, `description`, `warn-days`, `read-only`, `now`, `locale`, `hide-after`, `hide-icon` – see the API table.*
 
 ### Events
 

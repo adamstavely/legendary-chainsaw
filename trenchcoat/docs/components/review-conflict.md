@@ -9,7 +9,7 @@
 Two reviewers disagree – both verdicts with who gave them, resolved by a third person with a reason, or kept blind
 
 - **Element:** `<tc-review-conflict>`
-- **Size:** 9.6 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 33.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,6 +188,7 @@ export class ReviewConflictExample {
 | `resolver` | `resolver` | `string` | `""` | The resolver's name, recorded with the resolution when the element sets it |
 | `confirmLabel` | `confirm-label` | `string` | `"Confirm resolution"` | The confirm button's text |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -220,7 +221,7 @@ export class ReviewConflictExample {
 | `reviews` | `el.reviews = …;` | `<… reviews={…} />` | `<tc-review-conflict :reviews="…">` | `<tc-review-conflict [reviews]="…">` | `<tc-review-conflict {reviews}>` |
 | `resolution` | `el.resolution = …;` | `<… resolution={…} />` | `<tc-review-conflict :resolution="…">` | `<tc-review-conflict [resolution]="…">` | `<tc-review-conflict {resolution}>` |
 
-*Also attributes: `heading`, `scope`, `item`, `difference`, `blind`, `viewer`, `resolvable`, `resolver` and 1 more – see the API table.*
+*Also attributes: `heading`, `scope`, `item`, `difference`, `blind`, `viewer`, `resolvable`, `resolver` and 2 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 Try an action against the policy before it's real – allow, needs approval, deny or hard stop, the rule that decided it and why
 
 - **Element:** `<tc-policy-simulator>`
-- **Size:** 11.9 KB gzip · 43.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 43.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,6 +190,7 @@ export class PolicySimulatorExample {
 | `errorLabel` | `error-label` | `string` | `"Couldn't run the simulation. Try again."` | Shown when `evaluate` throws or its promise rejects |
 | `dryRunLabel` | `dry-run-label` | `string` | `"Dry run – nothing is executed"` | The reminder next to Simulate that nothing runs |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -236,7 +237,7 @@ export class PolicySimulatorExample {
 | `result` | `el.result = …;` | `<… result={…} />` | `<tc-policy-simulator :result="…">` | `<tc-policy-simulator [result]="…">` | `<tc-policy-simulator {result}>` |
 | `decisionLabels` | `el.decisionLabels = …;` | `<… decisionLabels={…} />` | `<tc-policy-simulator :decisionLabels="…">` | `<tc-policy-simulator [decisionLabels]="…">` | `<tc-policy-simulator {decisionLabels}>` |
 
-*Also attributes: `heading`, `description`, `action`, `rule-class`, `context`, `action-label`, `action-placeholder`, `class-label` and 6 more – see the API table.*
+*Also attributes: `heading`, `description`, `action`, `rule-class`, `context`, `action-label`, `action-placeholder`, `class-label` and 7 more – see the API table.*
 
 ### Events
 

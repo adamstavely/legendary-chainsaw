@@ -9,7 +9,7 @@
 Saved views as tabs above a list or table – counts, shared and default marks, rename in place, duplicate, share, set as default and delete with a confirmation, and Save changes, Save as new view and Reset when the view on screen has been edited
 
 - **Element:** `<tc-saved-views>`
-- **Size:** 13.1 KB gzip · 44.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.2 KB gzip · 44.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

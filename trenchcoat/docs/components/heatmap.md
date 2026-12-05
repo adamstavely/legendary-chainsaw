@@ -9,7 +9,7 @@
 A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
 
 - **Element:** `<tc-heatmap>`
-- **Size:** 12.2 KB gzip · 40.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,6 +217,7 @@ export class HeatmapExample {
 | `legendLabels` | – | `[string, string] \| undefined` | `undefined` | Words at the two ends of the legend, low then high, e.g. ["Fewer", "More"]; by default the end values |
 | `canvasThreshold` | `canvas-threshold` | `number` | `2500` | Above this many cells (rows × columns) they're painted on a canvas; the focused cell stays in the DOM |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -269,7 +270,7 @@ export class HeatmapExample {
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-heatmap :selected="…">` | `<tc-heatmap [selected]="…">` | `<tc-heatmap {selected}>` |
 | `legendLabels` | `el.legendLabels = …;` | `<… legendLabels={…} />` | `<tc-heatmap :legendLabels="…">` | `<tc-heatmap [legendLabels]="…">` | `<tc-heatmap {legendLabels}>` |
 
-*Also attributes: `heading`, `description`, `scale`, `midpoint`, `steps`, `min`, `max`, `unit` and 6 more – see the API table.*
+*Also attributes: `heading`, `description`, `scale`, `midpoint`, `steps`, `min`, `max`, `unit` and 7 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 The / and @ picker inside a composer – grouped results, arrow keys and Enter, and the pick lands as a chip
 
 - **Element:** `<tc-mention-picker>`
-- **Size:** 15.4 KB gzip · 50.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.5 KB gzip · 50.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -55,6 +55,10 @@ export class SecretsManager {
   @Input() set look(v: TcSecretsManager["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcSecretsManager["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * Save or Add was pressed with a value ({ name, scope, value, isNew }: SecretSet); cancelable – prevented, the secret stays as it was. The element forgets the value right after
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 diagnostics from a build, type check or linter, grouped by file, with a severity filter with counts, a text filter, severity marks that aren't colour alone, and quick fixes.
 
 - **Element:** `<tc-problem-list>`
-- **Size:** 9.6 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class ProblemListExample {
 | `actions` | – | `ProblemListActionItem[]` | `[]` | Buttons in the header |
 | `labels` | – | `Partial<ProblemListLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class ProblemListExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-problem-list :actions="…">` | `<tc-problem-list [actions]="…">` | `<tc-problem-list {actions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-problem-list :labels="…">` | `<tc-problem-list [labels]="…">` | `<tc-problem-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `filter`, `query`, `group-by`, `selected`, `status`, `hide-filter` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `filter`, `query`, `group-by`, `selected`, `status`, `hide-filter` and 2 more – see the API table.*
 
 ### Events
 

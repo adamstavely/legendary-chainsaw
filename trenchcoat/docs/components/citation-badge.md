@@ -9,7 +9,7 @@
 A small badge of how a work is cited – publications, supporting, mentioning and contrasting counts with their marks, labelled or compact, a tooltip saying what each means and an optional link to the details
 
 - **Element:** `<tc-citation-badge>`
-- **Size:** 6.8 KB gzip · 19.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.9 KB gzip · 20.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -9,7 +9,7 @@
 Grid of short tips with one action each – taken tips turn into a done state
 
 - **Element:** `<tc-tips-panel>`
-- **Size:** 7.2 KB gzip · 23.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -208,6 +208,7 @@ export class TipsPanelExample {
 | `closable` | `closable` | `boolean` | `false` | Shows the Close button in the footer |
 | `closeLabel` | `close-label` | `string` | `"Close"` | Text of the Close button |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -250,7 +251,7 @@ export class TipsPanelExample {
 | `tips` | `el.tips = …;` | `<… tips={…} />` | `<tc-tips-panel :tips="…">` | `<tc-tips-panel [tips]="…">` | `<tc-tips-panel {tips}>` |
 | `done` | `el.done = …;` | `<… done={…} />` | `<tc-tips-panel :done="…">` | `<tc-tips-panel [done]="…">` | `<tc-tips-panel {done}>` |
 
-*Also attributes: `heading`, `closable`, `close-label` – see the API table.*
+*Also attributes: `heading`, `closable`, `close-label`, `hide-icon` – see the API table.*
 
 ### Events
 

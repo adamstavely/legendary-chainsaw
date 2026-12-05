@@ -9,7 +9,7 @@
 A trip planned day by day – the days as tabs, each day's stops in order with times, kinds and travel between them, and the stops on a map drawn from their coordinates, the chosen day's route standing out and tiles loading only on request
 
 - **Element:** `<tc-map-itinerary>`
-- **Size:** 11.2 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,6 +212,7 @@ export class MapItineraryExample {
 | `tileNote` | `tile-note` | `string \| undefined` | `undefined` | Says where the tiles load from beside Show map tiles; by default the template's host |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -263,7 +264,7 @@ export class MapItineraryExample {
 | `days` | `el.days = …;` | `<… days={…} />` | `<tc-map-itinerary :days="…">` | `<tc-map-itinerary [days]="…">` | `<tc-map-itinerary {days}>` |
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-map-itinerary :kinds="…">` | `<tc-map-itinerary [kinds]="…">` | `<tc-map-itinerary {kinds}>` |
 
-*Also attributes: `heading`, `description`, `day`, `stop`, `fit`, `tile-url`, `tile-attribution`, `tile-note` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `day`, `stop`, `fit`, `tile-url`, `tile-attribution`, `tile-note` and 2 more – see the API table.*
 
 ### Events
 
@@ -474,13 +475,13 @@ fit.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.0 KB | 8.8 KB |
+| **This component alone** | 28.2 KB | 8.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
@@ -489,10 +490,9 @@ fit.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.2 KB** | **11.3 KB** |
-| With Lit – the first component on a page | 57.9 KB | 18.5 KB |
+| **Added to a page that already has Lit** | **36.1 KB** | **11.2 KB** |
+| With Lit – the first component on a page | 57.9 KB | 18.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -500,13 +500,13 @@ fit.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of days replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.2 ms | days: first render, 937 nodes; update 2.7 ms |
-| 1,000 items | 51 ms | days: first render, 8,437 nodes; update 27 ms |
+| First render | **2.4 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of days replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | days: first render, 937 nodes; update 4.7 ms |
+| 1,000 items | 66 ms | days: first render, 8,437 nodes; update 28 ms |
 
-1,000 items of days: 51 ms. It renders every item, so a first render passes 50 ms (a long task) at about 990 items – page or filter longer lists.
+1,000 items of days: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 760 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

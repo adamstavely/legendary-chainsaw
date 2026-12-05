@@ -9,7 +9,7 @@
 The people linked to a person or an account – role, an ID or second line, and how strong each link is in words and bars, with a count, a "View network" action and "Show all"
 
 - **Element:** `<tc-person-links>`
-- **Size:** 7.9 KB gzip · 24.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class PersonLinksExample {
 | `countLabel` | `count-label` | `string` | `"linked"` | What the count says after the number: "6 linked" |
 | `strengthLabels` | – | `Partial<Record<LinkStrength, string>>` | `{}` | The strengths' names, merged over the defaults (Strong, Medium, Weak, Unknown) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class PersonLinksExample {
 | `people` | `el.people = …;` | `<… people={…} />` | `<tc-person-links :people="…">` | `<tc-person-links [people]="…">` | `<tc-person-links {people}>` |
 | `strengthLabels` | `el.strengthLabels = …;` | `<… strengthLabels={…} />` | `<tc-person-links :strengthLabels="…">` | `<tc-person-links [strengthLabels]="…">` | `<tc-person-links {strengthLabels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `max`, `expanded`, `network-label`, `count-label` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `max`, `expanded`, `network-label`, `count-label`, `hide-icon` – see the API table.*
 
 ### Events
 

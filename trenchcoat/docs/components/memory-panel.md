@@ -9,7 +9,7 @@
 What the assistant remembers about you, grouped and editable – a master switch, category filters, and on every memory edit in place, pause or forget with Undo on the tray
 
 - **Element:** `<tc-memory-panel>`
-- **Size:** 19.4 KB gzip · 84.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.5 KB gzip · 85.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -224,6 +224,7 @@ export class MemoryPanelExample {
 | `instructionsMax` | `instructions-max` | `number` | `500` | The most characters `instructions` may have |
 | `hidePersonality` | `hide-personality` | `boolean` | `false` | Leaves out the Personality section |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -284,7 +285,7 @@ export class MemoryPanelExample {
 | `onConsent` | `el.onConsent = …;` | `<… onConsent={…} />` | `<tc-memory-panel :onConsent="…">` | `<tc-memory-panel [onConsent]="…">` | `<tc-memory-panel {onConsent}>` |
 | `tones` | `el.tones = …;` | `<… tones={…} />` | `<tc-memory-panel :tones="…">` | `<tc-memory-panel [tones]="…">` | `<tc-memory-panel {tones}>` |
 
-*Also attributes: `enabled`, `heading`, `max-height`, `undo-for`, `added-source`, `action-label`, `tone`, `instructions` and 2 more – see the API table.*
+*Also attributes: `enabled`, `heading`, `max-height`, `undo-for`, `added-source`, `action-label`, `tone`, `instructions` and 3 more – see the API table.*
 
 ### Events
 

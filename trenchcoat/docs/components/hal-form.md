@@ -9,7 +9,7 @@
 A form the server describes – a HAL-FORMS document drawn as controls, every type and inline or linked options, checked by its rules and sent as its template asks, as JSON, form encoding or a query string
 
 - **Element:** `<tc-hal-form>`
-- **Size:** 24.9 KB gzip · 90.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.1 KB gzip · 90.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,6 +188,7 @@ export class HalFormExample {
 | `fetcher` | – | `HalFormFetcher \| undefined` | `undefined` | Replaces fetch for every request it makes, e.g. to add auth |
 | `labels` | – | `Partial<HalFormLabels>` | `{}` | Replaces any of the words: "Submit", the messages… |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -247,7 +248,7 @@ export class HalFormExample {
 | `fetcher` | `el.fetcher = …;` | `<… fetcher={…} />` | `<tc-hal-form :fetcher="…">` | `<tc-hal-form [fetcher]="…">` | `<tc-hal-form {fetcher}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-hal-form :labels="…">` | `<tc-hal-form [labels]="…">` | `<tc-hal-form {labels}>` |
 
-*Also attributes: `heading`, `description`, `src`, `template-key` – see the API table.*
+*Also attributes: `heading`, `description`, `src`, `template-key`, `hide-icon` – see the API table.*
 
 ### Events
 

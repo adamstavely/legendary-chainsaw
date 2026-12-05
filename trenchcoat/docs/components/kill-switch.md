@@ -9,7 +9,7 @@
 System posture and the emergency stop – what's running, a confirmed Stop that says what it halts, and resume
 
 - **Element:** `<tc-kill-switch>`
-- **Size:** 10.0 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class KillSwitchExample {
 | `reasonLabel` | `reason-label` | `string` | `"Reason"` | The reason field's label in the confirmation |
 | `requireReason` | `require-reason` | `boolean` | `false` | The confirmation needs a reason before Stop can be pressed |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -227,7 +228,7 @@ export class KillSwitchExample {
 | `stops` | `el.stops = …;` | `<… stops={…} />` | `<tc-kill-switch :stops="…">` | `<tc-kill-switch [stops]="…">` | `<tc-kill-switch {stops}>` |
 | `postureLabels` | `el.postureLabels = …;` | `<… postureLabels={…} />` | `<tc-kill-switch :postureLabels="…">` | `<tc-kill-switch [postureLabels]="…">` | `<tc-kill-switch {postureLabels}>` |
 
-*Also attributes: `heading`, `posture`, `posture-note`, `you`, `stop-all-label`, `stop-label`, `resume-label`, `cancel-label` and 3 more – see the API table.*
+*Also attributes: `heading`, `posture`, `posture-note`, `you`, `stop-all-label`, `stop-label`, `resume-label`, `cancel-label` and 4 more – see the API table.*
 
 ### Events
 

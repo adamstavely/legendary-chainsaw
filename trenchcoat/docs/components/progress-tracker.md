@@ -9,7 +9,7 @@
 Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 - **Element:** `<tc-progress-tracker>`
-- **Size:** 9.1 KB gzip · 31.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,6 +195,7 @@ export class ProgressTrackerExample {
 | `doneStyle` | `done-style` | `ProgressDoneStyle` | `"strike"` | How done steps look: "strike" draws a line through them, "plain" only grays them |
 | `fit` | `fit` | `ProgressFit` | `"compact"` | The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (no maximum) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -236,7 +237,7 @@ export class ProgressTrackerExample {
 | `done` | `el.done = …;` | `<… done={…} />` | `<tc-progress-tracker :done="…">` | `<tc-progress-tracker [done]="…">` | `<tc-progress-tracker {done}>` |
 | `defaultDone` | `el.defaultDone = …;` | `<… defaultDone={…} />` | `<tc-progress-tracker :defaultDone="…">` | `<tc-progress-tracker [defaultDone]="…">` | `<tc-progress-tracker {defaultDone}>` |
 
-*Also attributes: `heading`, `auto-play`, `interval`, `readonly`, `done-style`, `fit` – see the API table.*
+*Also attributes: `heading`, `auto-play`, `interval`, `readonly`, `done-style`, `fit`, `hide-icon` – see the API table.*
 
 ### Events
 

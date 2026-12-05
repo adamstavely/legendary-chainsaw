@@ -9,7 +9,7 @@
 A model provider connection read as a path – endpoint, credential, deployment – with each hop's health from an app-run test, the last check and the models it reports
 
 - **Element:** `<tc-provider-connection>`
-- **Size:** 13.3 KB gzip · 49.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.4 KB gzip · 49.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class ProviderConnectionExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the connection out of the form; a disabled fieldset does the same |
 | `health` | – | `ProviderConnectionState` | – | The health shown now |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -236,7 +237,7 @@ export class ProviderConnectionExample {
 | `check` | `el.check = …;` | `<… check={…} />` | `<tc-provider-connection :check="…">` | `<tc-provider-connection [check]="…">` | `<tc-provider-connection {check}>` |
 | `stateLabels` | `el.stateLabels = …;` | `<… stateLabels={…} />` | `<tc-provider-connection :stateLabels="…">` | `<tc-provider-connection [stateLabels]="…">` | `<tc-provider-connection {stateLabels}>` |
 
-*Also attributes: `heading`, `description`, `test-label`, `origin-label`, `name`, `disabled` – see the API table.*
+*Also attributes: `heading`, `description`, `test-label`, `origin-label`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 

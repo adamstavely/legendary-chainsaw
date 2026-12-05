@@ -9,7 +9,7 @@
 What must pass before something is released – a summary card that opens a dialog with the checks as a progress tracker, sign-offs to give, and each blocker linked (uses `@adamstavely/trenchcoat/react`: `dialog`, `progress-tracker`, `button`)
 
 - **Element:** `<tc-publish-readiness>`
-- **Size:** 21.2 KB gzip · 81.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.3 KB gzip · 82.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class PublishReadinessExample {
 | `publishDisabled` | `publish-disabled` | `boolean` | `false` | Keep the publish action off even when ready – nothing to publish to yet |
 | `plainBlockers` | `plain-blockers` | `boolean` | `false` | Show blockers as plain text instead of links (nothing opens them) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class PublishReadinessExample {
 | `checks` | `el.checks = …;` | `<… checks={…} />` | `<tc-publish-readiness :checks="…">` | `<tc-publish-readiness [checks]="…">` | `<tc-publish-readiness {checks}>` |
 | `confirmed` | `el.confirmed = …;` | `<… confirmed={…} />` | `<tc-publish-readiness :confirmed="…">` | `<tc-publish-readiness [confirmed]="…">` | `<tc-publish-readiness {confirmed}>` |
 
-*Also attributes: `subject`, `version`, `open`, `heading`, `description`, `note`, `publish-label`, `publish-disabled` and 1 more – see the API table.*
+*Also attributes: `subject`, `version`, `open`, `heading`, `description`, `note`, `publish-label`, `publish-disabled` and 2 more – see the API table.*
 
 ### Events
 

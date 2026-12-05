@@ -9,7 +9,7 @@
 An inspector where an agent tunes a design and the person takes over – numbers you drag or type, a percentage, a choice and swatches over a live preview, the agent's changes counted in and marked, and a revert
 
 - **Element:** `<tc-fine-tune-card>`
-- **Size:** 9.2 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 29.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,6 +195,7 @@ export class FineTuneCardExample {
 | `preview` | – | `FineTunePreview` | `{ width: "w", height: "h", radius: "radius", opacity: "opacity", fill: "fill", type: "type" }` | Which fields the preview follows, by id; an empty object hides the preview |
 | `labels` | – | `Partial<FineTuneLabels>` | `{}` | Rename any of the words, over the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -255,7 +256,7 @@ export class FineTuneCardExample {
 | `preview` | `el.preview = …;` | `<… preview={…} />` | `<tc-fine-tune-card :preview="…">` | `<tc-fine-tune-card [preview]="…">` | `<tc-fine-tune-card {preview}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-fine-tune-card :labels="…">` | `<tc-fine-tune-card [labels]="…">` | `<tc-fine-tune-card {labels}>` |
 
-*Also attributes: `heading`, `description`, `adjusting` – see the API table.*
+*Also attributes: `heading`, `description`, `adjusting`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -465,7 +466,7 @@ The preview repeats what the fields say, so it's hidden. While `adjusting` is se
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -479,9 +480,8 @@ The preview repeats what the fields say, so it's hidden. While `adjusting` is se
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | **Added to a page that already has Lit** | **29.0 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 49.8 KB | 16.1 KB |
+| With Lit – the first component on a page | 49.8 KB | 16.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,11 +489,11 @@ The preview repeats what the fields say, so it's hidden. While `adjusting` is se
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of agentChanges replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | agentChanges: first render, 75 nodes; update 0.1 ms |
-| 1,000 items | 1.2 ms | agentChanges: first render, 75 nodes; update 0.3 ms |
+| First render | **3.3 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of agentChanges replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | agentChanges: first render, 75 nodes; update 0.4 ms |
+| 1,000 items | 4.0 ms | agentChanges: first render, 75 nodes; update 1.1 ms |
 
 What it renders doesn't grow with agentChanges (tested to 1,000 items).
 

@@ -9,7 +9,7 @@
 The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 
 - **Element:** `<tc-handoff>`
-- **Size:** 11.3 KB gzip · 43.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.5 KB gzip · 44.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,6 +195,7 @@ export class HandoffExample {
 | `notePlaceholder` | `note-placeholder` | `string` | `"Anything it should know before it carries on"` | Placeholder of the note field |
 | `shortcuts` | `shortcuts` | `boolean` | `true` | Show ⌘↵ hints on the main button (the shortcut works either way). Default true |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -232,7 +233,7 @@ export class HandoffExample {
 | `needs` | `el.needs = …;` | `<… needs={…} />` | `<tc-handoff :needs="…">` | `<tc-handoff [needs]="…">` | `<tc-handoff {needs}>` |
 | `checked` | `el.checked = …;` | `<… checked={…} />` | `<tc-handoff :checked="…">` | `<tc-handoff [checked]="…">` | `<tc-handoff {checked}>` |
 
-*Also attributes: `ask`, `task`, `step`, `blocker`, `reason`, `status`, `note`, `done-limit` and 5 more – see the API table.*
+*Also attributes: `ask`, `task`, `step`, `blocker`, `reason`, `status`, `note`, `done-limit` and 6 more – see the API table.*
 
 ### Events
 

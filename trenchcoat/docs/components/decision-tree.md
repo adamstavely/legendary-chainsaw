@@ -9,7 +9,7 @@
 An agent stuck on a decision lays out its options as a tree – the consequences of each branch, the risky ones marked, its own pick highlighted – and you choose a path or write your own
 
 - **Element:** `<tc-decision-tree>`
-- **Size:** 17.3 KB gzip · 65.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.5 KB gzip · 65.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class DecisionTreeExample {
 | `allowOther` | `allow-other` | `boolean` | `true` | Shows the "Other…" branch; allow-other="false" hides it |
 | `heading` | `heading` | `string` | `"Decisions"` | The heading in the bar, before how many decisions wait |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -264,7 +265,7 @@ export class DecisionTreeExample {
 | `decisions` | `el.decisions = …;` | `<… decisions={…} />` | `<tc-decision-tree :decisions="…">` | `<tc-decision-tree [decisions]="…">` | `<tc-decision-tree {decisions}>` |
 | `onChoose` | `el.onChoose = …;` | `<… onChoose={…} />` | `<tc-decision-tree :onChoose="…">` | `<tc-decision-tree [onChoose]="…">` | `<tc-decision-tree {onChoose}>` |
 
-*Also attributes: `decision`, `allow-other`, `heading` – see the API table.*
+*Also attributes: `decision`, `allow-other`, `heading`, `hide-icon` – see the API table.*
 
 ### Events
 

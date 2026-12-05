@@ -80,6 +80,10 @@
     "demo": {
       "type": "boolean",
       "description": "Demo mode: sending without onSend is simulated silently. For galleries and prototypes"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

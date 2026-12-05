@@ -9,7 +9,7 @@
 One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 
 - **Element:** `<tc-work-item>`
-- **Size:** 7.5 KB gzip · 23.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

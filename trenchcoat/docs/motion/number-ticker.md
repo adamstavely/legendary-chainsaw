@@ -9,7 +9,7 @@
 Odometer-style numbers – every digit rolls to its new value and counts in from zero when it scrolls into view; each new value is announced once
 
 - **Element:** `<tc-number-ticker>`
-- **Size:** 5.7 KB gzip · 14.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 15.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

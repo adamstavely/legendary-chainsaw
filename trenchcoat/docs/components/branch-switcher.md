@@ -9,7 +9,7 @@
 the current branch with ahead/behind counts and a filterable list of worktrees, local and remote branches to switch to or create from.
 
 - **Element:** `<tc-branch-switcher>`
-- **Size:** 12.2 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class BranchSwitcherExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times, e.g. "en-GB"; by default the browser's |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class BranchSwitcherExample {
 | `branches` | `el.branches = …;` | `<… branches={…} />` | `<tc-branch-switcher :branches="…">` | `<tc-branch-switcher [branches]="…">` | `<tc-branch-switcher {branches}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-branch-switcher :labels="…">` | `<tc-branch-switcher [labels]="…">` | `<tc-branch-switcher {labels}>` |
 
-*Also attributes: `heading`, `description`, `current`, `base`, `query`, `open`, `inline`, `busy` and 4 more – see the API table.*
+*Also attributes: `heading`, `description`, `current`, `base`, `query`, `open`, `inline`, `busy` and 5 more – see the API table.*
 
 ### Events
 

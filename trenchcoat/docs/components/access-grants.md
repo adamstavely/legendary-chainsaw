@@ -9,7 +9,7 @@
 The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 
 - **Element:** `<tc-access-grants>`
-- **Size:** 10.9 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class AccessGrantsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<AccessGrantsLabels>` | `{}` | The words it uses, merged over defaultAccessGrantsLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class AccessGrantsExample {
 | `grants` | `el.grants = …;` | `<… grants={…} />` | `<tc-access-grants :grants="…">` | `<tc-access-grants [grants]="…">` | `<tc-access-grants {grants}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-access-grants :labels="…">` | `<tc-access-grants [labels]="…">` | `<tc-access-grants {labels}>` |
 
-*Also attributes: `heading`, `description`, `filter`, `expiring-days`, `now`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `filter`, `expiring-days`, `now`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

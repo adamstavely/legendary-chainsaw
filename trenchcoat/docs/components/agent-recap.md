@@ -9,7 +9,7 @@
 What your agents did while you were away, for a home page – a small chart of the period with a bar per 15 or 30 minutes stacked by done, failed and needs you and a marker on each notable event, then Needs you, Failed and Done as columns acted on in place, items gliding out as they're handled, and Clear done
 
 - **Element:** `<tc-agent-recap>`
-- **Size:** 13.0 KB gzip · 40.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 40.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class AgentRecapExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times |
 | `labels` | – | `Partial<AgentRecapLabels>` | `{}` | Words the page can change, merged over defaultAgentRecapLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class AgentRecapExample {
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-agent-recap :items="…">` | `<tc-agent-recap [items]="…">` | `<tc-agent-recap {items}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-recap :labels="…">` | `<tc-agent-recap [labels]="…">` | `<tc-agent-recap {labels}>` |
 
-*Also attributes: `heading`, `since`, `now`, `bin-minutes`, `still`, `locale` – see the API table.*
+*Also attributes: `heading`, `since`, `now`, `bin-minutes`, `still`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

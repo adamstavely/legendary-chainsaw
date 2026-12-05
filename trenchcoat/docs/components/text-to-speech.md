@@ -9,7 +9,7 @@
 Reads a passage aloud with the browser's voices – the sentence and the spoken word marked as it goes, click a sentence to read from there, play, pause, skip and stop, and a voice, speed and pitch picker
 
 - **Element:** `<tc-text-to-speech>`
-- **Size:** 10.2 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 33.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,6 +173,7 @@ export class TextToSpeechExample {
 | `lang` | `lang` | `string` | `""` | The passage's language (a BCP 47 tag) – picks a default voice and splits sentences; unset, the browser decides. Reflects to the lang attribute, as HTMLElement's own does, so assistive tech and fonts see it |
 | `state` | – | `TextToSpeechState` | – | Whether it's reading, paused or idle |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class TextToSpeechExample {
 
 *Everything it takes is a string, number or boolean, so attributes work too.*
 
-*Also attributes: `heading`, `description`, `text`, `rate`, `pitch`, `voice`, `lang` – see the API table.*
+*Also attributes: `heading`, `description`, `text`, `rate`, `pitch`, `voice`, `lang`, `hide-icon` – see the API table.*
 
 ### Events
 

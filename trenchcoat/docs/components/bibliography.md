@@ -9,7 +9,7 @@
 A reading list set in APA, MLA, Chicago (notes–bibliography), Harvard or IEEE, with live DOIs, tags, search and sort, Copy, and export as BibTeX, RIS or plain text
 
 - **Element:** `<tc-bibliography>`
-- **Size:** 12.6 KB gzip · 39.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.7 KB gzip · 40.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,6 +169,7 @@ export class BibliographyExample {
 | `filename` | `filename` | `string` | `"bibliography"` | The name exported files are saved under, before the extension |
 | `shown` | – | `Reference[]` | – | The references shown: filtered, then sorted |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -224,7 +225,7 @@ export class BibliographyExample {
 | `references` | `el.references = …;` | `<… references={…} />` | `<tc-bibliography :references="…">` | `<tc-bibliography [references]="…">` | `<tc-bibliography {references}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-bibliography :selected="…">` | `<tc-bibliography [selected]="…">` | `<tc-bibliography {selected}>` |
 
-*Also attributes: `heading`, `description`, `citation-style`, `sort`, `filter`, `filename` – see the API table.*
+*Also attributes: `heading`, `description`, `citation-style`, `sort`, `filter`, `filename`, `hide-icon` – see the API table.*
 
 ### Events
 

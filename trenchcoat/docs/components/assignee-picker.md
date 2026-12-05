@@ -9,7 +9,7 @@
 Assign a case or task to a person, a team or a team's round-robin – a chip that opens a search with Assign to me, each person's open items and a load bar against their capacity, Away and Over capacity in words, and Unassign
 
 - **Element:** `<tc-assignee-picker>`
-- **Size:** 11.2 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 34.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

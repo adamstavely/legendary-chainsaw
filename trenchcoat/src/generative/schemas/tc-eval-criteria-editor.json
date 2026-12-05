@@ -30,6 +30,10 @@
     "trying": {
       "type": "boolean",
       "description": "Shows Try as busy while the page runs the judge"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

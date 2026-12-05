@@ -9,7 +9,7 @@
 System and developer instructions with variable chips, missing and unused warnings, an app-supplied token count, versions and a word diff
 
 - **Element:** `<tc-instruction-editor>`
-- **Size:** 27.8 KB gzip · 118.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.0 KB gzip · 119.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class InstructionEditorExample {
 | `comparedVersion` | – | `InstructionVersion \| undefined` | – | The version the text is compared with |
 | `dirty` | – | `boolean` | – | The text differs from the latest version (or there is none yet and the text isn't empty) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class InstructionEditorExample {
 | `variables` | `el.variables = …;` | `<… variables={…} />` | `<tc-instruction-editor :variables="…">` | `<tc-instruction-editor [variables]="…">` | `<tc-instruction-editor {variables}>` |
 | `versions` | `el.versions = …;` | `<… versions={…} />` | `<tc-instruction-editor :versions="…">` | `<tc-instruction-editor [versions]="…">` | `<tc-instruction-editor {versions}>` |
 
-*Also attributes: `heading`, `compare-to`, `token-count`, `token-limit`, `counting`, `placeholder`, `name`, `readonly` – see the API table.*
+*Also attributes: `heading`, `compare-to`, `token-count`, `token-limit`, `counting`, `placeholder`, `name`, `readonly` and 1 more – see the API table.*
 
 ### Events
 

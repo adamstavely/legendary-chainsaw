@@ -55,6 +55,10 @@
     "closable": {
       "type": "boolean",
       "description": "Shows a close button in the header, which fires tc-close"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

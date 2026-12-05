@@ -9,7 +9,7 @@
 Several top-level agents side by side – each card sums up its sub-agents in words, with status, cost and time, and a click opens its tree beside it while the last one folds back into its card
 
 - **Element:** `<tc-agent-fleet>`
-- **Size:** 20.3 KB gzip · 78.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.5 KB gzip · 79.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,6 +195,7 @@ export class AgentFleetExample {
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Passed to the open tree: called with each answer from its "needs you" or "failed" window; may return a promise |
 | `onAnswer` | – | `((answer: AgentFleetAnswer) => void) \| undefined` | `undefined` | Called when Answer is pressed (as well as tc-answer) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -249,7 +250,7 @@ export class AgentFleetExample {
 | `resolver` | `el.resolver = …;` | `<… resolver={…} />` | `<tc-agent-fleet :resolver="…">` | `<tc-agent-fleet [resolver]="…">` | `<tc-agent-fleet {resolver}>` |
 | `onAnswer` | `el.onAnswer = …;` | `<… onAnswer={…} />` | `<tc-agent-fleet :onAnswer="…">` | `<tc-agent-fleet [onAnswer]="…">` | `<tc-agent-fleet {onAnswer}>` |
 
-*Also attributes: `heading`, `now` – see the API table.*
+*Also attributes: `heading`, `now`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 Recorded audio or video with a transcript that follows playback – speakers, timestamps, recognition confidence and low-confidence segments to verify
 
 - **Element:** `<tc-transcript-review>`
-- **Size:** 18.4 KB gzip · 64.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.5 KB gzip · 64.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -213,6 +213,7 @@ export class TranscriptReviewExample {
 | `totalDuration` | – | `` | – | The recording's length in seconds: `duration`, else what the media reports, else the last segment's end |
 | `currentSegment` | – | `TranscriptSegment \| null` | – | The segment being played, if any |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -278,7 +279,7 @@ export class TranscriptReviewExample {
 | `hiddenSpeakers` | `el.hiddenSpeakers = …;` | `<… hiddenSpeakers={…} />` | `<tc-transcript-review :hiddenSpeakers="…">` | `<tc-transcript-review [hiddenSpeakers]="…">` | `<tc-transcript-review {hiddenSpeakers}>` |
 | `sent` | `el.sent = …;` | `<… sent={…} />` | `<tc-transcript-review :sent="…">` | `<tc-transcript-review [sent]="…">` | `<tc-transcript-review {sent}>` |
 
-*Also attributes: `src`, `kind`, `duration`, `threshold`, `heading`, `description`, `translation-mode`, `original-label` and 6 more – see the API table.*
+*Also attributes: `src`, `kind`, `duration`, `threshold`, `heading`, `description`, `translation-mode`, `original-label` and 7 more – see the API table.*
 
 ### Events
 

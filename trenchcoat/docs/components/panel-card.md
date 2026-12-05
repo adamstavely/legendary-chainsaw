@@ -9,7 +9,7 @@
 One section of a side panel – a heading, a short value and content that glides open and shut, or a row that opens something else.
 
 - **Element:** `<tc-panel-card>`
-- **Size:** 5.4 KB gzip · 15.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

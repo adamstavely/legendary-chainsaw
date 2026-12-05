@@ -55,6 +55,10 @@ export class TravelItinerary {
   @Input() set look(v: TcTravelItinerary["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTravelItinerary["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A leg was opened ({ id, leg }: TravelOpen)
    * Types $event; the element dispatches the event itself.

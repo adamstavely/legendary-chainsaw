@@ -9,7 +9,7 @@
 Streaming JSON as a typed tree, checked against its schema as it arrives – missing and invalid fields flagged, copy as JSON or code
 
 - **Element:** `<tc-structured-output>`
-- **Size:** 14.0 KB gzip · 43.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.1 KB gzip · 44.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,6 +205,7 @@ export class StructuredOutputExample {
 | `syntaxError` | – | `StructuredOutputSyntaxError \| null` | – | Where the text stopped being JSON, if it did |
 | `complete` | – | `boolean` | – | The value has arrived in full: its outermost bracket closed |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -262,7 +263,7 @@ export class StructuredOutputExample {
 | `schema` | `el.schema = …;` | `<… schema={…} />` | `<tc-structured-output :schema="…">` | `<tc-structured-output [schema]="…">` | `<tc-structured-output {schema}>` |
 | `collapsed` | `el.collapsed = …;` | `<… collapsed={…} />` | `<tc-structured-output :collapsed="…">` | `<tc-structured-output [collapsed]="…">` | `<tc-structured-output {collapsed}>` |
 
-*Also attributes: `text`, `streaming`, `heading`, `variable-name`, `max-height` – see the API table.*
+*Also attributes: `text`, `streaming`, `heading`, `variable-name`, `max-height`, `hide-icon` – see the API table.*
 
 ### Events
 

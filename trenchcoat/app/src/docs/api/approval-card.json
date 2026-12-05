@@ -364,6 +364,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -663,7 +671,6 @@
   }
  ],
  "changelog": [
-  "**Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.",
   "`tc-approval-card` gains decision detail: why you're seeing it, what each choice does, editable arguments and evidence chips."
  ],
  "frameworks": [
@@ -808,6 +815,10 @@
     {
      "name": "changesLabel",
      "attribute": "changes-label"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -1103,7 +1114,7 @@
   "windowed": false
  },
  "size": {
-  "min": 70123,
-  "gzip": 19355
+  "min": 70173,
+  "gzip": 19341
  }
 }

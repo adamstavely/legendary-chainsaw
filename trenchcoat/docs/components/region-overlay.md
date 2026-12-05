@@ -9,7 +9,7 @@
 What a vision model read, drawn on the image – numbered boxes linked to a list with each region's kind, confidence in a word and a percentage and the text it read, filtered by kind and a confidence threshold, with the boxes switched off to see the image plainly
 
 - **Element:** `<tc-region-overlay>`
-- **Size:** 9.3 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 31.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,6 +194,7 @@ export class RegionOverlayExample {
 | `showBoxes` | `show-boxes` | `boolean` | `true` | Whether the boxes are drawn on the image |
 | `labels` | – | `RegionOverlayLabelsInput` | `{}` | Names the page can change, merged over defaultRegionOverlayLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -239,7 +240,7 @@ export class RegionOverlayExample {
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-region-overlay :kinds="…">` | `<tc-region-overlay [kinds]="…">` | `<tc-region-overlay {kinds}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-region-overlay :labels="…">` | `<tc-region-overlay [labels]="…">` | `<tc-region-overlay {labels}>` |
 
-*Also attributes: `heading`, `description`, `src`, `alt`, `selected`, `threshold`, `show-boxes` – see the API table.*
+*Also attributes: `heading`, `description`, `src`, `alt`, `selected`, `threshold`, `show-boxes`, `hide-icon` – see the API table.*
 
 ### Events
 

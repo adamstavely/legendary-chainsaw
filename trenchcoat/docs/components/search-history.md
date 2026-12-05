@@ -9,7 +9,7 @@
 Recent and saved searches – tabs with counts, a filter, searches grouped by day with scope chips, result counts and times, and Run again, a save star and Remove with Undo on each
 
 - **Element:** `<tc-search-history>`
-- **Size:** 9.7 KB gzip · 29.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,6 +187,7 @@ export class SearchHistoryExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times and numbers, e.g. "en-GB"; by default the browser's |
 | `schedulable` | `schedulable` | `boolean` | `false` | Whether saved searches offer Schedule, to run them as routines (tc-schedule) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -223,7 +224,7 @@ export class SearchHistoryExample {
 | --- | --- | --- | --- | --- | --- |
 | `searches` | `el.searches = …;` | `<… searches={…} />` | `<tc-search-history :searches="…">` | `<tc-search-history [searches]="…">` | `<tc-search-history {searches}>` |
 
-*Also attributes: `heading`, `description`, `tab`, `filter`, `now`, `locale`, `schedulable` – see the API table.*
+*Also attributes: `heading`, `description`, `tab`, `filter`, `now`, `locale`, `schedulable`, `hide-icon` – see the API table.*
 
 ### Events
 

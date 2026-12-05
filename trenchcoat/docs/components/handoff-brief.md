@@ -9,7 +9,7 @@
 Work passing from one person to another – summary, open items and commitments, each acknowledged by the receiver, blocked when they lack access
 
 - **Element:** `<tc-handoff-brief>`
-- **Size:** 11.6 KB gzip · 41.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 42.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -236,6 +236,7 @@ export class HandoffBriefExample {
 | `takesOver` | – | `string[]` | `["Its pending approvals", "Its notifications", "Stopping or pausing it"]` | What the receiver takes over with the run, one line each |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the run's start time |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -291,7 +292,7 @@ export class HandoffBriefExample {
 | `people` | `el.people = …;` | `<… people={…} />` | `<tc-handoff-brief :people="…">` | `<tc-handoff-brief [people]="…">` | `<tc-handoff-brief {people}>` |
 | `takesOver` | `el.takesOver = …;` | `<… takesOver={…} />` | `<tc-handoff-brief :takesOver="…">` | `<tc-handoff-brief [takesOver]="…">` | `<tc-handoff-brief {takesOver}>` |
 
-*Also attributes: `heading`, `at`, `summary`, `access-request`, `accepted`, `accept-label`, `handoff-to`, `pause-until-accepted` and 3 more – see the API table.*
+*Also attributes: `heading`, `at`, `summary`, `access-request`, `accepted`, `accept-label`, `handoff-to`, `pause-until-accepted` and 4 more – see the API table.*
 
 ### Events
 

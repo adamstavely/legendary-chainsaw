@@ -9,7 +9,7 @@
 Speed reading one word at a time in a fixed frame – the recognition point on a guide mark, longer pauses at sentence ends, 100–1000 words a minute, 1–3 words at a time, a scrubber with the time left, and the sentence around the word when paused
 
 - **Element:** `<tc-speed-reader>`
-- **Size:** 9.8 KB gzip · 31.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 32.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class SpeedReaderExample {
 | `scheduler` | – | `SpeedReaderScheduler` | `{ set: (run, ms) => setTimeout(run, ms), clear: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>), }` | When the next word is due – setTimeout unless given; tests and pages that sync to something else pass their own |
 | `playing` | – | `` | – | Whether it's reading |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class SpeedReaderExample {
 | --- | --- | --- | --- | --- | --- |
 | `scheduler` | `el.scheduler = …;` | `<… scheduler={…} />` | `<tc-speed-reader :scheduler="…">` | `<tc-speed-reader [scheduler]="…">` | `<tc-speed-reader {scheduler}>` |
 
-*Also attributes: `heading`, `description`, `text`, `wpm`, `chunk`, `position` – see the API table.*
+*Also attributes: `heading`, `description`, `text`, `wpm`, `chunk`, `position`, `hide-icon` – see the API table.*
 
 ### Events
 

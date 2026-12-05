@@ -92,6 +92,14 @@
      "default": "undefined",
      "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
      "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
     }
    ],
    "events": [
@@ -419,6 +427,10 @@
     {
      "name": "disabled",
      "attribute": "disabled"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
     }
    ],
    "events": [
@@ -543,23 +555,6 @@
     "why": "Tints and washes mixed from the tokens.",
     "via": [
      "tokens.css"
-    ]
-   },
-   {
-    "id": "inert",
-    "name": "inert",
-    "bcd": "api.HTMLElement.inert",
-    "versions": {
-     "chrome": "102",
-     "edge": "102",
-     "firefox": "112",
-     "safari": "15.5",
-     "safari_ios": "15.5"
-    },
-    "progressive": false,
-    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
-    "via": [
-     "internal/controllers"
     ]
    },
    {
@@ -712,7 +707,7 @@
   "windowed": false
  },
  "size": {
-  "min": 32422,
-  "gzip": 9592
+  "min": 31732,
+  "gzip": 9205
  }
 }
