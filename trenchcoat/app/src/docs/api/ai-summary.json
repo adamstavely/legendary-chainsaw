@@ -616,7 +616,8 @@
     },
     {
      "property": "feedback",
-     "event": "tc-feedback"
+     "event": "tc-feedback",
+     "field": "value"
     }
    ],
    "form": null,
@@ -908,6 +909,6 @@
  },
  "size": {
   "min": 54699,
-  "gzip": 15684
+  "gzip": 15771
  }
 }

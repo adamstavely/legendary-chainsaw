@@ -103,7 +103,7 @@ export class SessionPanel {
    */
   @Output("tc-subagent-change") readonly tcSubagentChange = new EventEmitter<CustomEvent<SessionPanelSubagentChange>>();
   /**
-   * The icon rail's selection changed, bubbled from tc-icon-rail (detail: IconRailSelectedChange)
+   * The icon rail's selection changed, bubbled from tc-icon-rail ({ selected, item }: IconRailSelectedChange)
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-selected-change") readonly tcSelectedChange = new EventEmitter<CustomEvent<IconRailSelectedChange>>();

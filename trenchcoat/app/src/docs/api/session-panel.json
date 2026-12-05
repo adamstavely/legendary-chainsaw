@@ -172,7 +172,7 @@
     {
      "name": "tc-selected-change",
      "detail": "",
-     "description": "The icon rail's selection changed, bubbled from tc-icon-rail (detail: IconRailSelectedChange)",
+     "description": "The icon rail's selection changed, bubbled from tc-icon-rail ({ selected, item }: IconRailSelectedChange)",
      "cancelable": false
     },
     {
@@ -388,7 +388,8 @@
    "controlled": [
     {
      "property": "tool",
-     "event": "tc-selected-change"
+     "event": "tc-selected-change",
+     "field": "selected"
     },
     {
      "property": "toggles",
@@ -759,6 +760,6 @@
  },
  "size": {
   "min": 111038,
-  "gzip": 28082
+  "gzip": 28192
  }
 }

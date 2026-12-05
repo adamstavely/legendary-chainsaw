@@ -59,7 +59,7 @@ export const defaultSessionPanelLabels: SessionPanelLabels = {
  * @fires tc-sections-change - A section folded open or shut ({ sections, section, expanded }: SessionPanelSectionsChange); cancelable – prevented, `sections` stays as it was
  * @fires tc-section-open - A row that opens details elsewhere was pressed ({ section }: SessionPanelSectionOpen)
  * @fires tc-subagent-change - A subagent was chosen ({ subagent, agent }: SessionPanelSubagentChange); cancelable – prevented, `subagent` stays as it was
- * @fires tc-selected-change - The icon rail's selection changed, bubbled from tc-icon-rail (detail: IconRailSelectedChange)
+ * @fires tc-selected-change - The icon rail's selection changed, bubbled from tc-icon-rail ({ selected, item }: IconRailSelectedChange)
  * @fires tc-toggles-change - An environment toggle changed, bubbled from tc-environment-list (detail: EnvironmentTogglesChange)
  * @fires tc-action - An action in the icon rail, the change list or the environment list, bubbled from them (detail: IconRailAction | ChangeAction | EnvironmentAction)
  * @fires tc-open - A change was opened, bubbled from tc-change-list (detail: ChangeOpen)

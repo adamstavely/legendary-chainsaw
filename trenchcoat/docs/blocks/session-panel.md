@@ -9,7 +9,7 @@
 The side panel of a working session – tools, where it runs, how full its context is, its connectors, outputs, subagents and background tasks, and the changes it has made (uses `tc-panel-card`, `tc-subagent-list`).
 
 - **Element:** `<tc-session-panel>`
-- **Size:** 27.4 KB gzip · 108.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.5 KB gzip · 108.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class SessionPanelExample {
 | `tc-sections-change` | – | Yes | A section folded open or shut ({ sections, section, expanded }: SessionPanelSectionsChange); cancelable – prevented, `sections` stays as it was |
 | `tc-section-open` | – | No | A row that opens details elsewhere was pressed ({ section }: SessionPanelSectionOpen) |
 | `tc-subagent-change` | – | Yes | A subagent was chosen ({ subagent, agent }: SessionPanelSubagentChange); cancelable – prevented, `subagent` stays as it was |
-| `tc-selected-change` | – | No | The icon rail's selection changed, bubbled from tc-icon-rail (detail: IconRailSelectedChange) |
+| `tc-selected-change` | – | No | The icon rail's selection changed, bubbled from tc-icon-rail ({ selected, item }: IconRailSelectedChange) |
 | `tc-toggles-change` | – | No | An environment toggle changed, bubbled from tc-environment-list (detail: EnvironmentTogglesChange) |
 | `tc-action` | – | No | An action in the icon rail, the change list or the environment list, bubbled from them (detail: IconRailAction \| ChangeAction \| EnvironmentAction) |
 | `tc-open` | – | No | A change was opened, bubbled from tc-change-list (detail: ChangeOpen) |
@@ -257,7 +257,7 @@ The element changes `tool`, `toggles`, `subagent` and `sections` itself unless a
   const el = document.querySelector("#session-panel");
   el.addEventListener("tc-selected-change", (e) => {
     e.preventDefault(); // the element keeps its tool…
-    if (allowed(e.detail.tool)) el.tool = e.detail.tool; // …until the app sets it
+    if (allowed(e.detail.selected)) el.tool = e.detail.selected; // …until the app sets it
   });
   const allowed = (next) => true; // your rule
 </script>
@@ -278,9 +278,9 @@ import type { TcSessionPanel } from "@adamstavely/trenchcoat/session-panel";
 const props = defineProps<{ initial: TcSessionPanel["tool"] }>();
 const tool = shallowRef(props.initial);
 // Controlled: the element proposes, the app decides
-const onSelectedChange = (e: CustomEvent<{ tool: TcSessionPanel["tool"] }>) => {
+const onSelectedChange = (e: CustomEvent<{ selected: TcSessionPanel["tool"] }>) => {
   e.preventDefault();
-  tool.value = e.detail.tool;
+  tool.value = e.detail.selected;
 };
 </script>
 
@@ -305,9 +305,9 @@ export class ControlledSessionPanel {
   readonly initial = input.required<TcSessionPanel["tool"]>();
   readonly tool = linkedSignal(() => this.initial());
   // Controlled: the element proposes, the app decides
-  onSelectedChange(e: CustomEvent<{ tool: TcSessionPanel["tool"] }>) {
+  onSelectedChange(e: CustomEvent<{ selected: TcSessionPanel["tool"] }>) {
     e.preventDefault();
-    this.tool.set(e.detail.tool);
+    this.tool.set(e.detail.selected);
   }
 }
 ```
@@ -327,7 +327,7 @@ export class ControlledSessionPanel {
   $effect(() => {
     const on = (e: Event) => {
       e.preventDefault();
-      tool = (e as CustomEvent<{ tool: TcSessionPanel["tool"] }>).detail.tool;
+      tool = (e as CustomEvent<{ selected: TcSessionPanel["tool"] }>).detail.selected;
     };
     el.addEventListener("tc-selected-change", on);
     return () => el.removeEventListener("tc-selected-change", on);

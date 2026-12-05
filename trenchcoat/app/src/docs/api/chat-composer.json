@@ -1062,7 +1062,8 @@
     },
     {
      "property": "settings",
-     "event": "tc-settings-change"
+     "event": "tc-settings-change",
+     "field": "value"
     },
     {
      "property": "pageContext",
@@ -1556,6 +1557,6 @@
  },
  "size": {
   "min": 395901,
-  "gzip": 91944
+  "gzip": 92370
  }
 }
