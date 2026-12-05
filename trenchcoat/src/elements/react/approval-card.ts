@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcApprovalCard,
   type ApprovalArgs,
   type ApprovalDeny,
   type ApprovalDetailsChange,
@@ -12,6 +10,7 @@ import {
   type DenyReason,
 } from "../approval-card";
 import { h, isNode, useStaged } from "./internal";
+import { RawApprovalCard } from "./raw/approval-card";
 
 export type {
   ApprovalArgs,
@@ -34,19 +33,6 @@ export type ApprovalDetail = {
   editable?: boolean;
 };
 
-const RawApprovalCard = createComponent({
-  tagName: "tc-approval-card",
-  elementClass: TcApprovalCard,
-  react: React,
-  events: {
-    onTcStatusChange: "tc-status-change" as EventName<CustomEvent<ApprovalStatusChange>>,
-    onTcDeny: "tc-deny" as EventName<CustomEvent<ApprovalDeny>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<null>>,
-    onTcExpire: "tc-expire" as EventName<CustomEvent<null>>,
-    onTcDetailsChange: "tc-details-change" as EventName<CustomEvent<ApprovalDetailsChange>>,
-    onTcEvidenceSelect: "tc-evidence-select" as EventName<CustomEvent<ApprovalEvidenceSelect>>,
-  },
-});
 type RawApprovalCardProps = React.ComponentProps<typeof RawApprovalCard>;
 type Nodes = "heading" | "description" | "icon" | "details" | "preview" | "label" | "status" | "editable";
 export type ApprovalCardProps = Omit<RawApprovalCardProps, Nodes | "onTcStatusChange" | "onTcDeny" | "onTcEdit" | "onTcExpire" | "onTcDetailsChange" | "onTcEvidenceSelect" | "children"> & {

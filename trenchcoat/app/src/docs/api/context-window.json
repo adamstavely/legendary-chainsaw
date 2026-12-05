@@ -319,6 +319,7 @@
    ],
    "events": {
     "tc-remove-item": "onRemoveItem",
+    "tc-compact": "onTcCompact",
     "tc-action": "onClick"
    }
   }
@@ -661,7 +662,7 @@
   "windowed": false
  },
  "size": {
-  "min": 57188,
-  "gzip": 14359
+  "min": 57389,
+  "gzip": 14419
  }
 }

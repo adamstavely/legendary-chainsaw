@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcUsageMeter, type UsagePeriodChange, type UsageState, type UsageUpgrade } from "../usage-meter";
+import { type UsagePeriodChange, type UsageState, type UsageUpgrade } from "../usage-meter";
 import { h } from "./internal";
+import { RawUsageMeter } from "./raw/usage-meter";
 
 /**
  * useControlled, except an uncontrolled value is mirrored here: @lit/react sets every prop on every render, so passing
@@ -20,15 +20,6 @@ function useOwned<T>(value: T | undefined, defaultValue: T, onChange: ((next: T)
 
 export type { UsageDay, UsageItem, UsageLimit, UsagePeriod, UsageState } from "../usage-meter";
 
-const RawUsageMeter = createComponent({
-  tagName: "tc-usage-meter",
-  elementClass: TcUsageMeter,
-  react: React,
-  events: {
-    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<UsagePeriodChange>>,
-    onTcUpgrade: "tc-upgrade" as EventName<CustomEvent<UsageUpgrade>>,
-  },
-});
 type RawUsageMeterProps = React.ComponentProps<typeof RawUsageMeter>;
 export type UsageMeterProps = Omit<RawUsageMeterProps, "heading" | "period" | "total" | "used" | "onTcPeriodChange" | "onTcUpgrade"> & {
   /** Credits included in the plan */

@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBreadcrumbs, type BreadcrumbCopy, type BreadcrumbItem, type BreadcrumbNavigate } from "../breadcrumbs";
+import { type BreadcrumbCopy, type BreadcrumbItem, type BreadcrumbNavigate } from "../breadcrumbs";
 import { h } from "./internal";
+import { RawBreadcrumbs } from "./raw/breadcrumbs";
 
 export type { BreadcrumbCopy, BreadcrumbIcon, BreadcrumbItem, BreadcrumbNavigate } from "../breadcrumbs";
 
-const RawBreadcrumbs = createComponent({
-  tagName: "tc-breadcrumbs",
-  elementClass: TcBreadcrumbs,
-  react: React,
-  events: {
-    onTcNavigate: "tc-navigate" as EventName<CustomEvent<BreadcrumbNavigate>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<BreadcrumbCopy>>,
-  },
-});
 export type BreadcrumbsProps = Omit<React.ComponentProps<typeof RawBreadcrumbs>, "onTcNavigate" | "onTcCopy" | "children"> & {
   /** An item was clicked; call `event.preventDefault()` to route a link yourself instead of following it */
   onNavigate?: (item: BreadcrumbItem, index: number, event: CustomEvent<BreadcrumbNavigate>) => void;

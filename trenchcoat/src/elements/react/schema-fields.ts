@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSchemaFields, type SchemaFieldsAnchorCopy, type SchemaFieldsExpandedChange, type SchemaFieldsQueryChange } from "../schema-fields";
+import { type SchemaFieldsAnchorCopy, type SchemaFieldsExpandedChange, type SchemaFieldsQueryChange } from "../schema-fields";
 import { h, useControlled } from "./internal";
+import { RawSchemaFields } from "./raw/schema-fields";
 
 export type { JsonSchema, SchemaField, SchemaFieldsAnchorCopy, SchemaFieldsExpandedChange, SchemaFieldsLabels, SchemaFieldsQueryChange, SchemaFieldValue } from "../schema-fields";
 export { defaultSchemaFieldsLabels, fieldTypeWords, schemaConstraints, schemaToFields } from "../schema-fields";
 
-const RawSchemaFields = createComponent({
-  tagName: "tc-schema-fields",
-  elementClass: TcSchemaFields,
-  react: React,
-  events: {
-    onTcExpandedChange: "tc-expanded-change" as EventName<CustomEvent<SchemaFieldsExpandedChange>>,
-    onTcQueryChange: "tc-query-change" as EventName<CustomEvent<SchemaFieldsQueryChange>>,
-    onTcAnchorCopy: "tc-anchor-copy" as EventName<CustomEvent<SchemaFieldsAnchorCopy>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSchemaFields>;
 export type SchemaFieldsProps = Omit<RawProps, "heading" | "expanded" | "query" | "onTcExpandedChange" | "onTcQueryChange" | "onTcAnchorCopy" | "children"> & {
   /** The heading */

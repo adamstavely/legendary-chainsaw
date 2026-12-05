@@ -1,16 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcIconSwap, type IconSwapStateChange } from "../icon-swap";
+import { type IconSwapStateChange } from "../icon-swap";
 import { h, useControlled } from "./internal";
+import { RawIconSwap } from "./raw/icon-swap";
 
 export type { IconSwapStateChange } from "../icon-swap";
 
-const RawIconSwap = createComponent({
-  tagName: "tc-icon-swap",
-  elementClass: TcIconSwap,
-  react: React,
-  events: { onTcStateChange: "tc-state-change" as EventName<CustomEvent<IconSwapStateChange>> },
-});
 type RawIconSwapProps = React.ComponentProps<typeof RawIconSwap>;
 
 export type IconSwapProps = Omit<RawIconSwapProps, "state" | "onTcStateChange"> & {

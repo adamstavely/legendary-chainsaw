@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRunCheckpoints, type RunCheckpoint, type RunCheckpointsBranchChange, type RunCheckpointsRestore, type RunCheckpointsSelectedChange } from "../run-checkpoints";
+import { type RunCheckpoint, type RunCheckpointsBranchChange, type RunCheckpointsRestore, type RunCheckpointsSelectedChange } from "../run-checkpoints";
 import { h, useControlled } from "./internal";
+import { RawRunCheckpoints } from "./raw/run-checkpoints";
 
 export type { RunCheckpoint, RunCheckpointBranch, RunCheckpointCapture, RunCheckpointStatus, RunCheckpointsStatus } from "../run-checkpoints";
 
-const RawRunCheckpoints = createComponent({
-  tagName: "tc-run-checkpoints",
-  elementClass: TcRunCheckpoints,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RunCheckpointsSelectedChange>>,
-    onTcRestore: "tc-restore" as EventName<CustomEvent<RunCheckpointsRestore>>,
-    onTcBranchChange: "tc-branch-change" as EventName<CustomEvent<RunCheckpointsBranchChange>>,
-  },
-});
 type RawRunCheckpointsProps = React.ComponentProps<typeof RawRunCheckpoints>;
 type Wrapped = "checkpoints" | "heading" | "selected" | "restorer" | "branch" | "onTcSelectedChange" | "onTcRestore" | "onTcBranchChange";
 export type RunCheckpointsProps = Omit<RawRunCheckpointsProps, Wrapped> & {

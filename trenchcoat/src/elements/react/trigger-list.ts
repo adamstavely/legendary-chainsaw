@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTriggerList, type AgentTrigger, type TriggerEnabledChange, type TriggerKind, type TriggerListAdd, type TriggerListEdit } from "../trigger-list";
+import { type AgentTrigger, type TriggerEnabledChange, type TriggerKind, type TriggerListAdd, type TriggerListEdit } from "../trigger-list";
 import { h, useControlled } from "./internal";
+import { RawTriggerList } from "./raw/trigger-list";
 
 export type { AgentTrigger, TriggerEnabledChange, TriggerKind, TriggerListAdd, TriggerListEdit, TriggerListLabels } from "../trigger-list";
 export { defaultTriggerListLabels, triggerAgo } from "../trigger-list";
 
-const RawTriggerList = createComponent({
-  tagName: "tc-trigger-list",
-  elementClass: TcTriggerList,
-  react: React,
-  events: {
-    onTcEnabledChange: "tc-enabled-change" as EventName<CustomEvent<TriggerEnabledChange>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<TriggerListEdit>>,
-    onTcAdd: "tc-add" as EventName<CustomEvent<TriggerListAdd>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTriggerList>;
 type Owned = "heading" | "triggers" | "onTcEnabledChange" | "onTcEdit" | "onTcAdd" | "children";
 export type TriggerListProps = Omit<RawProps, Owned> & {

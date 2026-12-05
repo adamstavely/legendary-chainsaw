@@ -257,8 +257,8 @@ export class AgentFleetExample {
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-open-change` | Yes | `el.addEventListener("tc-open-change", (e) => …)` | `ref.current.addEventListener("tc-open-change", …)` | `@tc-open-change="…"` | `(tc-open-change)="…($event)"` | `el.addEventListener("tc-open-change", …)` |
-| `tc-answer` | Yes | `el.addEventListener("tc-answer", (e) => …)` | `ref.current.addEventListener("tc-answer", …)` | `@tc-answer="…"` | `(tc-answer)="…($event)"` | `el.addEventListener("tc-answer", …)` |
-| `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `ref.current.addEventListener("tc-resolve", …)` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
+| `tc-answer` | Yes | `el.addEventListener("tc-answer", (e) => …)` | `onTcAnswer={…}` | `@tc-answer="…"` | `(tc-answer)="…($event)"` | `el.addEventListener("tc-answer", …)` |
+| `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `onTcResolve={…}` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 

@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTrustCenter, type TrustDocument, type TrustDocumentOpen, type TrustDpa, type TrustDpaSign, type TrustOpenChange, type TrustRequest } from "../trust-center";
+import { type TrustDocument, type TrustDocumentOpen, type TrustDpa, type TrustDpaSign, type TrustOpenChange, type TrustRequest } from "../trust-center";
 import { h, useControlled } from "./internal";
+import { RawTrustCenter } from "./raw/trust-center";
 
 export type {
   TrustCenterLabels,
@@ -18,17 +18,6 @@ export type {
 } from "../trust-center";
 export { defaultTrustCenterLabels } from "../trust-center";
 
-const RawTrustCenter = createComponent({
-  tagName: "tc-trust-center",
-  elementClass: TcTrustCenter,
-  react: React,
-  events: {
-    onTcRequest: "tc-request" as EventName<CustomEvent<TrustRequest>>,
-    onTcDocumentOpen: "tc-document-open" as EventName<CustomEvent<TrustDocumentOpen>>,
-    onTcDpaSign: "tc-dpa-sign" as EventName<CustomEvent<TrustDpaSign>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<TrustOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTrustCenter>;
 type Owned = "heading" | "open" | "onTcRequest" | "onTcDocumentOpen" | "onTcDpaSign" | "onTcOpenChange" | "children";
 export type TrustCenterProps = Omit<RawProps, Owned> & {

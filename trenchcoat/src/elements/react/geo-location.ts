@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcGeoLocation, type GeoCopy, type GeoNotation, type GeoNotationChange, type GeoOpen, type GeoPoint, type GeoSelectedChange } from "../geo-location";
+import { type GeoCopy, type GeoNotation, type GeoNotationChange, type GeoOpen, type GeoPoint, type GeoSelectedChange } from "../geo-location";
 import { h, useControlled } from "./internal";
+import { RawGeoLocation } from "./raw/geo-location";
 
 export type { GeoCopy, GeoEmbed, GeoNotation, GeoNotationChange, GeoOpen, GeoPoint, GeoProvider, GeoSelectedChange } from "../geo-location";
 export { defaultGeoEmbedSrc, defaultGeoProviders, fillGeoTemplate, geoProblem, toDms } from "../geo-location";
 
-const RawGeoLocation = createComponent({
-  tagName: "tc-geo-location",
-  elementClass: TcGeoLocation,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<GeoSelectedChange>>,
-    onTcNotationChange: "tc-notation-change" as EventName<CustomEvent<GeoNotationChange>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<GeoOpen>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<GeoCopy>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawGeoLocation>;
 type Owned = "heading" | "selected" | "notation" | "onTcSelectedChange" | "onTcNotationChange" | "onTcOpen" | "onTcCopy" | "children";
 export type GeoLocationProps = Omit<RawProps, Owned> & {

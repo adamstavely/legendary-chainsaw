@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentTrail, type AgentTrailCollapsedChange, type AgentTrailDecisionDetail } from "../agent-trail";
+import { type AgentTrailCollapsedChange } from "../agent-trail";
 import { h, useControlled } from "./internal";
+import { RawAgentTrail } from "./raw/agent-trail";
 
 export type { AgentTrailCollapsedChange, AgentTrailDecision, AgentTrailDecisionDetail, AgentTrailLabels, AgentTrailStatus, AgentTrailStep, AgentTrailSubstep } from "../agent-trail";
 export { agentTrailClock, defaultAgentTrailLabels } from "../agent-trail";
 
-const RawAgentTrail = createComponent({
-  tagName: "tc-agent-trail",
-  elementClass: TcAgentTrail,
-  react: React,
-  events: {
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<AgentTrailCollapsedChange>>,
-    onTcDecision: "tc-decision" as EventName<CustomEvent<AgentTrailDecisionDetail>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawAgentTrail>;
 type Owned = "heading" | "collapsed" | "onTcCollapsedChange" | "children";
 export type AgentTrailProps = Omit<RawProps, Owned> & {

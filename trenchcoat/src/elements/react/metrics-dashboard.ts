@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcMetricsDashboard,
   type MetricKey,
   type MetricsChart,
   type MetricsChartChange,
@@ -11,20 +9,10 @@ import {
   type RangeKey,
 } from "../metrics-dashboard";
 import { h, useControlled } from "./internal";
+import { RawMetricsDashboard } from "./raw/metrics-dashboard";
 
 export type { MetricKey, MetricsChart, MetricsExport, RangeKey } from "../metrics-dashboard";
 
-const RawMetricsDashboard = createComponent({
-  tagName: "tc-metrics-dashboard",
-  elementClass: TcMetricsDashboard,
-  react: React,
-  events: {
-    onTcRangeChange: "tc-range-change" as EventName<CustomEvent<MetricsRangeChange>>,
-    onTcMetricChange: "tc-metric-change" as EventName<CustomEvent<MetricsMetricChange>>,
-    onTcChartChange: "tc-chart-change" as EventName<CustomEvent<MetricsChartChange>>,
-    onTcCompareChange: "tc-compare-change" as EventName<CustomEvent<MetricsCompareChange>>,
-  },
-});
 type RawMetricsDashboardProps = React.ComponentProps<typeof RawMetricsDashboard>;
 export type MetricsDashboardProps = Omit<
   RawMetricsDashboardProps,

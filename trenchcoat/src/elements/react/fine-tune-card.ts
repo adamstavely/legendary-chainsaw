@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcFineTuneCard, type FineTuneAdjustRequest, type FineTuneValues, type FineTuneValuesChange } from "../fine-tune-card";
+import { type FineTuneValues, type FineTuneValuesChange } from "../fine-tune-card";
 import { h, useControlled } from "./internal";
+import { RawFineTuneCard } from "./raw/fine-tune-card";
 
 export type {
   FineTuneAdjustRequest,
@@ -18,15 +18,6 @@ export { defaultFineTuneLabels } from "../fine-tune-card";
 
 const NO_VALUES: FineTuneValues = {};
 
-const RawFineTuneCard = createComponent({
-  tagName: "tc-fine-tune-card",
-  elementClass: TcFineTuneCard,
-  react: React,
-  events: {
-    onTcValuesChange: "tc-values-change" as EventName<CustomEvent<FineTuneValuesChange>>,
-    onTcAdjustRequest: "tc-adjust-request" as EventName<CustomEvent<FineTuneAdjustRequest>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawFineTuneCard>;
 export type FineTuneCardProps = Omit<RawProps, "heading" | "values" | "onTcValuesChange" | "onTcAdjustRequest" | "children"> & {
   /** What's being tuned; an empty one draws no header */

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcMultimodalInput,
   type MultimodalAttachment,
   type MultimodalChange,
   type MultimodalReject,
@@ -12,22 +10,10 @@ import {
   type MultimodalValueChange,
 } from "../multimodal-input";
 import { h, useControlled } from "./internal";
+import { RawMultimodalInput } from "./raw/multimodal-input";
 
 export type { MultimodalAttachment, MultimodalChange, MultimodalFile, MultimodalKind, MultimodalRejection, MultimodalStatus } from "../multimodal-input";
 export { formatBytes, multimodalKind } from "../multimodal-input";
-
-const RawMultimodalInput = createComponent({
-  tagName: "tc-multimodal-input",
-  elementClass: TcMultimodalInput,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<MultimodalValueChange>>,
-    onTcTextChange: "tc-text-change" as EventName<CustomEvent<MultimodalTextChange>>,
-    onTcSend: "tc-send" as EventName<CustomEvent<MultimodalSend>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<MultimodalRetry>>,
-    onTcReject: "tc-reject" as EventName<CustomEvent<MultimodalReject>>,
-  },
-});
 
 type RawProps = React.ComponentProps<typeof RawMultimodalInput>;
 type Owned = "value" | "defaultValue" | "text" | "onChange" | "onTcValueChange" | "onTcTextChange" | "onTcSend" | "onTcRetry" | "onTcReject" | "addFiles" | "children";

@@ -1,23 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcPanelDock, type PanelDockActiveChange, type PanelDockClose, type PanelDockCollapsedChange, type PanelDockItem, type PanelDockOpenChange, type PanelDockWidthChange } from "../panel-dock";
+import { type PanelDockActiveChange, type PanelDockCollapsedChange, type PanelDockItem, type PanelDockOpenChange, type PanelDockWidthChange } from "../panel-dock";
 import { h, useControlled } from "./internal";
+import { RawPanelDock } from "./raw/panel-dock";
 
 export type { PanelDockActiveChange, PanelDockClose, PanelDockCollapsedChange, PanelDockItem, PanelDockLabels, PanelDockOpenChange, PanelDockSide, PanelDockWidthChange } from "../panel-dock";
 export { defaultPanelDockLabels } from "../panel-dock";
 
-const RawPanelDock = createComponent({
-  tagName: "tc-panel-dock",
-  elementClass: TcPanelDock,
-  react: React,
-  events: {
-    onTcActiveChange: "tc-active-change" as EventName<CustomEvent<PanelDockActiveChange>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<PanelDockClose>>,
-    onTcWidthChange: "tc-width-change" as EventName<CustomEvent<PanelDockWidthChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<PanelDockOpenChange>>,
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<PanelDockCollapsedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPanelDock>;
 type Owned = "active" | "open" | "collapsed" | "width" | "onTcActiveChange" | "onTcOpenChange" | "onTcCollapsedChange" | "onTcWidthChange";
 export type PanelDockProps = Omit<RawProps, Owned> & {

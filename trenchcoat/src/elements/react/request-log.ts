@@ -1,23 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRequestLog, type ProviderRequest, type RequestLogClassesChange, type RequestLogCopy, type RequestLogModelsChange, type RequestLogOpen, type RequestLogSelectedChange, type RequestStatusClass } from "../request-log";
+import { type ProviderRequest, type RequestLogClassesChange, type RequestLogCopy, type RequestLogModelsChange, type RequestLogOpen, type RequestLogSelectedChange, type RequestStatusClass } from "../request-log";
 import { h, useControlled } from "./internal";
+import { RawRequestLog } from "./raw/request-log";
 
 export type { ProviderRequest, RequestLogClassesChange, RequestLogCopy, RequestLogLabels, RequestLogModelsChange, RequestLogOpen, RequestLogSelectedChange, RequestStatusClass } from "../request-log";
 export { curlCommand, defaultRedactKeys, defaultRequestLogLabels, redact, REDACTED, requestStatusClasses, statusClass, statusWords } from "../request-log";
 
-const RawRequestLog = createComponent({
-  tagName: "tc-request-log",
-  elementClass: TcRequestLog,
-  react: React,
-  events: {
-    onTcClassesChange: "tc-classes-change" as EventName<CustomEvent<RequestLogClassesChange>>,
-    onTcModelsChange: "tc-models-change" as EventName<CustomEvent<RequestLogModelsChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RequestLogSelectedChange>>,
-    onTcRequestOpen: "tc-request-open" as EventName<CustomEvent<RequestLogOpen>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<RequestLogCopy>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRequestLog>;
 type Owned = "heading" | "classes" | "models" | "selected" | "onTcClassesChange" | "onTcModelsChange" | "onTcSelectedChange" | "onTcRequestOpen" | "onTcCopy" | "children";
 export type RequestLogProps = Omit<RawProps, Owned> & {

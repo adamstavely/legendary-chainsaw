@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcJsonViewer,
   type JsonFlag,
   type JsonViewerCopy,
   type JsonViewerDownload,
@@ -14,23 +12,10 @@ import {
   type JsonViewerViewChange,
 } from "../json-viewer";
 import { h, useControlled } from "./internal";
+import { RawJsonViewer } from "./raw/json-viewer";
 
 export type { JsonFlag, JsonKeyStyle, JsonValue, JsonViewerCopy, JsonViewerDownload, JsonViewerLayout, JsonViewerView } from "../json-viewer";
 
-const RawJsonViewer = createComponent({
-  tagName: "tc-json-viewer",
-  elementClass: TcJsonViewer,
-  react: React,
-  events: {
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<JsonViewerViewChange>>,
-    onTcLayoutChange: "tc-layout-change" as EventName<CustomEvent<JsonViewerLayoutChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<JsonViewerFilterChange>>,
-    onTcFlagsChange: "tc-flags-change" as EventName<CustomEvent<JsonViewerFlagsChange>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<JsonViewerOpenChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<JsonViewerCopy>>,
-    onTcDownload: "tc-download" as EventName<CustomEvent<JsonViewerDownload>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawJsonViewer>;
 type Owned =
   | "heading"

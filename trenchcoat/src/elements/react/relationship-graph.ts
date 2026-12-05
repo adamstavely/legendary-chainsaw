@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcRelationshipGraph,
   type RelationDepthChange,
   type RelationEgoChange,
   type RelationKindsChange,
@@ -9,20 +7,10 @@ import {
   type RelationSelectedChange,
 } from "../relationship-graph";
 import { h, useControlled } from "./internal";
+import { RawRelationshipGraph } from "./raw/relationship-graph";
 
 export type { RelationEdge, RelationNode, RelationSelectedChange } from "../relationship-graph";
 
-const RawRelationshipGraph = createComponent({
-  tagName: "tc-relationship-graph",
-  elementClass: TcRelationshipGraph,
-  react: React,
-  events: {
-    onTcEgoChange: "tc-ego-change" as EventName<CustomEvent<RelationEgoChange>>,
-    onTcDepthChange: "tc-depth-change" as EventName<CustomEvent<RelationDepthChange>>,
-    onTcKindsChange: "tc-kinds-change" as EventName<CustomEvent<RelationKindsChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RelationSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRelationshipGraph>;
 type Owned = "heading" | "ego" | "depth" | "kinds" | "selected" | "onTcEgoChange" | "onTcDepthChange" | "onTcKindsChange" | "onTcSelectedChange" | "children";
 export type RelationshipGraphProps = Omit<RawProps, Owned> & {

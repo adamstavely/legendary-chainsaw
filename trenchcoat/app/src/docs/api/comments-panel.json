@@ -141,9 +141,25 @@
     },
     {
      "name": "--tc-comments-panel-avatar-ring",
-     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08))",
+     "value": "light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14))",
+     "looks": [
+      "standard",
+      "clean"
+     ]
+    },
+    {
+     "name": "--tc-comment-initials-bg",
+     "value": "var(--tc-comments-panel-initials-bg)",
      "looks": [
       "standard"
+     ]
+    },
+    {
+     "name": "--tc-comment-avatar-ring",
+     "value": "var(--tc-comments-panel-avatar-ring)",
+     "looks": [
+      "standard",
+      "clean"
      ]
     },
     {
@@ -174,8 +190,6 @@
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
-    "--tc-avatar-font-size",
-    "--tc-avatar-font-weight",
     "--tc-border-selected",
     "--tc-border-strong",
     "--tc-card-radius",
@@ -209,7 +223,6 @@
     "--tc-font-size-2xs",
     "--tc-font-size-lg",
     "--tc-font-size-md",
-    "--tc-font-size-sm",
     "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
@@ -578,6 +591,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/comment",
      "tokens.css"
     ]
    },
@@ -724,7 +738,7 @@
   "windowed": false
  },
  "size": {
-  "min": 54117,
-  "gzip": 14154
+  "min": 55056,
+  "gzip": 14689
  }
 }

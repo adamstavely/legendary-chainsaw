@@ -3,7 +3,7 @@
   {
    "tag": "tc-writing-assistant",
    "className": "TcWritingAssistant",
-   "description": "A compact AI chat card with suggestions, a growing prompt field and dictation.",
+   "description": "A compact AI chat card with suggestions, the chat composer and dictation.",
    "properties": [
     {
      "name": "name",
@@ -34,7 +34,7 @@
      "attribute": null,
      "type": "string[]",
      "default": "[\"Polish my email\", \"Make it shorter\", \"Fix the tone\", \"Draft a reply\"]",
-     "description": "Chips on the welcome screen; picking one sends it as a message",
+     "description": "Suggestions on the welcome screen (tc-prompt-starters); choosing one sends it, → puts it in the composer to edit first",
      "readonly": false
     },
     {
@@ -42,7 +42,7 @@
      "attribute": "placeholder",
      "type": "string",
      "default": "\"Ask anything…\"",
-     "description": "Text in the empty prompt field",
+     "description": "Text in the empty composer",
      "readonly": false
     },
     {
@@ -66,7 +66,7 @@
      "attribute": "draft",
      "type": "string",
      "default": "\"\"",
-     "description": "Text in the prompt field. Changed by the element unless a tc-draft-change listener calls preventDefault()",
+     "description": "Text in the composer. Changed by the element unless a tc-draft-change listener calls preventDefault()",
      "readonly": false
     },
     {
@@ -120,7 +120,7 @@
     {
      "name": "tc-draft-change",
      "detail": "",
-     "description": "The text in the prompt field changed ({ draft }: ChatDraftChange); cancelable",
+     "description": "The text in the composer changed ({ draft }: ChatDraftChange); cancelable",
      "cancelable": true
     }
    ],
@@ -128,13 +128,6 @@
    "methods": [],
    "ui": "wa",
    "cssProperties": [
-    {
-     "name": "--tc-writing-assistant-field-bg",
-     "value": "light-dark(#ffffff, #2a2a2d)",
-     "looks": [
-      "standard"
-     ]
-    },
     {
      "name": "--tc-writing-assistant-bubble-bg",
      "value": "light-dark(rgba(255, 255, 255, 0.85), rgba(42, 42, 45, 0.85))",
@@ -156,37 +149,20 @@
      "looks": [
       "clean"
      ]
-    },
-    {
-     "name": "--tc-writing-assistant-pulse",
-     "value": "light-dark(rgba(0, 96, 226, 0.22), rgba(77, 141, 255, 0.3))",
-     "looks": [
-      "clean"
-     ]
     }
    ],
    "tokens": [
     "--tc-accent",
-    "--tc-accent-subtle",
-    "--tc-accent-text",
     "--tc-border-default",
     "--tc-card-radius",
     "--tc-card-shadow",
-    "--tc-control-font-size",
-    "--tc-control-font-weight",
-    "--tc-control-h-md",
-    "--tc-control-px-md",
     "--tc-duration-base",
     "--tc-duration-fast",
-    "--tc-duration-moderate",
-    "--tc-duration-shimmer",
     "--tc-duration-slow",
     "--tc-duration-slower",
     "--tc-duration-slowest",
-    "--tc-ease-decelerate",
     "--tc-ease-move",
     "--tc-ease-standard",
-    "--tc-field-shadow-focus",
     "--tc-fill-default",
     "--tc-fill-hover",
     "--tc-fill-subtle",
@@ -194,7 +170,6 @@
     "--tc-focus-ring-offset",
     "--tc-font-sans",
     "--tc-font-size-3xl",
-    "--tc-font-size-lg",
     "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
@@ -204,12 +179,9 @@
     "--tc-line-height-display-sm",
     "--tc-line-height-loose",
     "--tc-line-height-normal",
-    "--tc-radius-2xs",
-    "--tc-radius-full",
     "--tc-radius-lg",
     "--tc-radius-sm",
     "--tc-shadow-raised",
-    "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
     "--tc-space-2",
@@ -218,15 +190,11 @@
     "--tc-space-3-5",
     "--tc-space-4",
     "--tc-space-4-5",
-    "--tc-space-5",
     "--tc-status-danger-fg",
-    "--tc-surface-inverse",
     "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-surface-tray",
     "--tc-text-muted",
-    "--tc-text-on-inverse",
-    "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
@@ -407,7 +375,26 @@
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
      "itself",
+     "chat-composer",
+     "prompt-library",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "form-associated",
+    "name": "Form association (ElementInternals)",
+    "bcd": "api.ElementInternals.setFormValue",
+    "versions": {
+     "chrome": "77",
+     "edge": "79",
+     "firefox": "98",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": false,
+    "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
+    "via": [
+     "model-settings"
     ]
    },
    {
@@ -424,8 +411,25 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
-     "itself",
+     "prompt-library",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "container-units",
+    "name": "Container query units (cqi, cqw…)",
+    "bcd": "css.types.length.container_query_length_units",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "110",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": false,
+    "why": "Sizes relative to the component's own width.",
+    "via": [
+     "chat-composer"
     ]
    },
    {
@@ -442,7 +446,35 @@
     "progressive": false,
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
-     "itself"
+     "itself",
+     "chat-composer",
+     "context-tray",
+     "model-picker",
+     "model-settings",
+     "prompt-library",
+     "prompt-starters"
+    ]
+   },
+   {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "chat-composer",
+     "context-tray",
+     "internal/controllers",
+     "model-picker",
+     "prompt-library",
+     "internal/popover"
     ]
    },
    {
@@ -460,7 +492,15 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "internal/kit"
+     "chat-composer",
+     "context-tray",
+     "internal/kit",
+     "mention-picker",
+     "model-picker",
+     "model-settings",
+     "segmented-control",
+     "prompt-library",
+     "prompt-starters"
     ]
    },
    {
@@ -477,7 +517,8 @@
     "progressive": false,
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
-     "itself"
+     "chat-composer",
+     "mention-picker"
     ]
    },
    {
@@ -493,7 +534,28 @@
     },
     "progressive": false,
     "via": [
-     "itself"
+     "itself",
+     "chat-composer",
+     "mention-picker",
+     "prompt-library",
+     "internal/popover"
+    ]
+   },
+   {
+    "id": "individual-transforms",
+    "name": "translate, scale and rotate properties",
+    "bcd": "css.properties.translate",
+    "versions": {
+     "chrome": "104",
+     "edge": "104",
+     "firefox": "72",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "model-picker",
+     "segmented-control"
     ]
    },
    {
@@ -511,8 +573,33 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
+     "chat-composer",
+     "context-tray",
      "internal/base",
+     "mention-picker",
+     "model-picker",
+     "model-settings",
+     "segmented-control",
+     "prompt-library",
+     "prompt-starters",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "clipboard",
+    "name": "Async Clipboard (writeText)",
+    "bcd": "api.Clipboard.writeText",
+    "versions": {
+     "chrome": "66",
+     "edge": "79",
+     "firefox": "63",
+     "safari": "13.1",
+     "safari_ios": "13.4"
+    },
+    "progressive": false,
+    "why": "Copy buttons.",
+    "via": [
+     "prompt-library"
     ]
    },
    {
@@ -528,7 +615,12 @@
     },
     "progressive": false,
     "via": [
-     "itself"
+     "itself",
+     "chat-composer",
+     "mention-picker",
+     "segmented-control",
+     "prompt-library",
+     "internal/popover"
     ]
    },
    {
@@ -561,7 +653,9 @@
     "progressive": false,
     "note": "with the -webkit- prefix",
     "via": [
-     "itself"
+     "itself",
+     "chat-composer",
+     "segmented-control"
     ]
    },
    {
@@ -578,7 +672,10 @@
     "progressive": true,
     "without": "Scrollbars keep the browser's default width.",
     "via": [
-     "itself"
+     "itself",
+     "chat-composer",
+     "mention-picker",
+     "segmented-control"
     ]
    },
    {
@@ -596,6 +693,41 @@
     "without": "What's behind a translucent surface isn't blurred; the surface keeps its fill.",
     "via": [
      "itself"
+    ]
+   },
+   {
+    "id": "popover",
+    "name": "Popover API",
+    "bcd": "api.HTMLElement.popover",
+    "versions": {
+     "chrome": "114",
+     "edge": "114",
+     "firefox": "125",
+     "safari": "17",
+     "safari_ios": "18.3"
+    },
+    "progressive": true,
+    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
+    "via": [
+     "mention-picker",
+     "internal/popover"
+    ]
+   },
+   {
+    "id": "at-property",
+    "name": "@property",
+    "bcd": "css.at-rules.property",
+    "versions": {
+     "chrome": "85",
+     "edge": "85",
+     "firefox": "128",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": true,
+    "without": "The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state.",
+    "via": [
+     "segmented-control"
     ]
    },
    {
@@ -629,27 +761,79 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
+     "chat-composer",
      "internal/card-head",
      "internal/kit",
+     "mention-picker",
+     "internal/popover",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "overscroll-contain",
+    "name": "overscroll-behavior: contain",
+    "bcd": "css.properties.overscroll-behavior.contain",
+    "versions": {
+     "chrome": "63",
+     "edge": "18",
+     "firefox": "59",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "Scrolling past the end of a list carries on scrolling the page.",
+    "via": [
+     "chat-composer",
+     "mention-picker",
+     "segmented-control"
     ]
    }
   ]
  },
  "runtime": {
   "timers": [
-   "setTimeout"
+   "setTimeout",
+   "setInterval, cleared (chat-composer)",
+   "setTimeout (chat-composer)",
+   "setTimeout (context-tray)",
+   "setTimeout (model-picker)",
+   "setTimeout (segmented-control)",
+   "setTimeout (prompt-library)",
+   "setTimeout (internal/popover › PopoverController)",
+   "setTimeout (prompt-starters)"
   ],
-  "frames": [],
-  "animations": 5,
+  "frames": [
+   "requestAnimationFrame, cancelled (chat-composer)",
+   "requestAnimationFrame, cancelled (internal/controllers › RollingController)",
+   "requestAnimationFrame, cancelled (mention-picker)",
+   "requestAnimationFrame (model-picker)",
+   "requestAnimationFrame, cancelled (segmented-control)",
+   "requestAnimationFrame, cancelled (prompt-library)",
+   "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
+  ],
+  "animations": 3,
   "observers": [
    "ResizeObserver",
+   "ResizeObserver (chat-composer)",
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
+   "MutationObserver (internal/controllers › FocusRescueController)",
+   "ResizeObserver (mention-picker)",
+   "ResizeObserver (segmented-control)",
+   "ResizeObserver (prompt-library)",
+   "ResizeObserver (internal/popover › PopoverController)",
    "IntersectionObserver (internal/controllers › OffScreenController)"
   ],
-  "clock": [],
-  "listeners": [],
+  "clock": [
+   "Date.now() (chat-composer)",
+   "performance.now() (internal/controllers › RollingController)",
+   "performance.now() (prompt-library)"
+  ],
+  "listeners": [
+   "document pointerdown (chat-composer)",
+   "document pointerdown (model-picker)",
+   "window resize (model-picker)"
+  ],
   "pauses": {
    "offscreen": [
     "itself",
@@ -658,13 +842,22 @@
    "hidden": [],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (chat-composer)",
+    "CSS (context-tray)",
+    "CSS (internal/kit › kitCss)",
+    "CSS (mention-picker)",
+    "CSS (model-picker)",
+    "CSS (model-settings)",
+    "CSS (segmented-control)",
+    "CSS (prompt-library)",
+    "CSS (internal/popover › popoverCss)",
+    "CSS (prompt-starters)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 52492,
-  "gzip": 13335
+  "min": 440052,
+  "gzip": 103169
  }
 }

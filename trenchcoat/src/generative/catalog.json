@@ -355,7 +355,10 @@
       "tc-page-context-change",
       "tc-open-change",
       "tc-collapsed-change",
-      "tc-width-change"
+      "tc-width-change",
+      "tc-prompt-pick",
+      "tc-attach",
+      "tc-select-project"
     ]
   },
   {
@@ -1764,7 +1767,8 @@
     "description": "One file in one place: its details, the team's flag, a summary, its versions and who it's shared with.",
     "events": [
       "tc-flag-change",
-      "tc-open"
+      "tc-open",
+      "tc-share"
     ]
   },
   {
@@ -2479,7 +2483,8 @@
     "name": "MissionControl",
     "description": "The home of an agent product – what happened since you looked, who runs under whom, and what needs you, under one",
     "events": [
-      "tc-filter-change"
+      "tc-filter-change",
+      "tc-select"
     ]
   },
   {
@@ -2487,7 +2492,8 @@
     "name": "MissionTimeline",
     "description": "The home of an agent product on one clock – what happened since you looked, every agent on its own lane, and what",
     "events": [
-      "tc-filter-change"
+      "tc-filter-change",
+      "tc-open"
     ]
   },
   {
@@ -3737,7 +3743,11 @@
     "events": [
       "tc-sections-change",
       "tc-section-open",
-      "tc-subagent-change"
+      "tc-subagent-change",
+      "tc-selected-change",
+      "tc-toggles-change",
+      "tc-action",
+      "tc-open"
     ]
   },
   {

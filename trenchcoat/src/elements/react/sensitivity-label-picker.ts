@@ -1,17 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSensitivityLabelPicker, type SensitivityValueChange } from "../sensitivity-label-picker";
+import { type SensitivityValueChange } from "../sensitivity-label-picker";
 import { h, useControlled } from "./internal";
+import { RawSensitivityLabelPicker } from "./raw/sensitivity-label-picker";
 
 export type { SensitivityDirection, SensitivityLabel, SensitivityLabelPickerWords, SensitivityValueChange } from "../sensitivity-label-picker";
 export { defaultSensitivityLabelPickerWords, defaultSensitivityLabels } from "../sensitivity-label-picker";
 
-const RawSensitivityLabelPicker = createComponent({
-  tagName: "tc-sensitivity-label-picker",
-  elementClass: TcSensitivityLabelPicker,
-  react: React,
-  events: { onTcValueChange: "tc-value-change" as EventName<CustomEvent<SensitivityValueChange>> },
-});
 type RawProps = React.ComponentProps<typeof RawSensitivityLabelPicker>;
 type Owned = "value" | "defaultValue" | "onTcValueChange" | "children";
 export type SensitivityLabelPickerProps = Omit<RawProps, Owned> & {

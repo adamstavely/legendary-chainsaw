@@ -1,18 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRadioGroup } from "../radio-group";
 import { h, useControlled } from "./internal";
+import { RawRadioGroup as Raw } from "./raw/radio-group";
 export type { SettingsRadioOption } from "../radio-group";
-const Raw = createComponent({
-  tagName: "tc-radio-group",
-  elementClass: TcRadioGroup,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<
-      CustomEvent<{ value: string }>
-    >,
-  },
-});
 export type RadioGroupProps = Omit<
   React.ComponentProps<typeof Raw>,
   "value" | "defaultValue" | "onChange" | "onTcValueChange"

@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcModerationQueue,
   type ModerationDecide,
   type ModerationDecision,
   type ModerationDecisionsChange,
@@ -11,6 +9,7 @@ import {
   type ModerationVerdict,
 } from "../moderation-queue";
 import { h, useControlled } from "./internal";
+import { RawModerationQueue } from "./raw/moderation-queue";
 
 export type {
   ModerationDecide,
@@ -25,17 +24,6 @@ export type {
 } from "../moderation-queue";
 export { defaultModerationDecisionLabels } from "../moderation-queue";
 
-const RawModerationQueue = createComponent({
-  tagName: "tc-moderation-queue",
-  elementClass: TcModerationQueue,
-  react: React,
-  events: {
-    onTcDecide: "tc-decide" as EventName<CustomEvent<ModerationDecide>>,
-    onTcDecisionsChange: "tc-decisions-change" as EventName<CustomEvent<ModerationDecisionsChange>>,
-    onTcIndexChange: "tc-index-change" as EventName<CustomEvent<ModerationIndexChange>>,
-    onTcUndo: "tc-undo" as EventName<CustomEvent<ModerationUndo>>,
-  },
-});
 type Owned = "heading" | "index" | "decisions" | "onTcDecide" | "onTcDecisionsChange" | "onTcIndexChange" | "onTcUndo" | "children";
 export type ModerationQueueProps = Omit<React.ComponentProps<typeof RawModerationQueue>, Owned> & {
   /** The heading */

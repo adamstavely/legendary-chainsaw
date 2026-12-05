@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcBudgetGuard, type BudgetCapReach, type BudgetGuardState, type BudgetLimit, type BudgetLimitsChange, type BudgetStop } from "../budget-guard";
+import { type BudgetCapReach, type BudgetGuardState, type BudgetLimit, type BudgetLimitsChange, type BudgetStop } from "../budget-guard";
 import { h, useControlled } from "./internal";
+import { RawBudgetGuard } from "./raw/budget-guard";
 
 export type { BudgetGuardState, BudgetGuardStatus, BudgetLimit, BudgetLimitKind } from "../budget-guard";
 
-const RawBudgetGuard = createComponent({
-  tagName: "tc-budget-guard",
-  elementClass: TcBudgetGuard,
-  react: React,
-  events: {
-    onTcLimitsChange: "tc-limits-change" as EventName<CustomEvent<BudgetLimitsChange>>,
-    onTcCapReach: "tc-cap-reach" as EventName<CustomEvent<BudgetCapReach>>,
-    onTcStop: "tc-stop" as EventName<CustomEvent<BudgetStop>>,
-  },
-});
 type RawBudgetGuardProps = React.ComponentProps<typeof RawBudgetGuard>;
 type Wrapped = "limits" | "heading" | "onTcLimitsChange" | "onTcCapReach" | "onTcStop";
 export type BudgetGuardProps = Omit<RawBudgetGuardProps, Wrapped> & {

@@ -213,7 +213,7 @@ export class TriggerBuilderExample {
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | The trigger changed ({ value: TriggerValue }); cancelable – prevent it to control `value` |
 | `tc-webhook-test` | – | Yes | Send test request was pressed ({ url, method, secretHeader, payload }: TriggerWebhookTest); cancelable – prevented, the button doesn't wait for `webhookLast` |
-| `tc-copy` | – | Yes | Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard |
+| `tc-copy` | – | Yes | Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard |
 
 #### Design tokens it reads (73)
 

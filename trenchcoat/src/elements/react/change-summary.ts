@@ -1,11 +1,9 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcChangeSummary } from "../change-summary";
 import { h, isNode, useStaged } from "./internal";
+import { RawChangeSummary } from "./raw/change-summary";
 
 export type { MetricChange } from "../change-summary";
 
-const RawChangeSummary = createComponent({ tagName: "tc-change-summary", elementClass: TcChangeSummary, react: React });
 type RawChangeSummaryProps = React.ComponentProps<typeof RawChangeSummary>;
 export type ChangeSummaryProps = Omit<RawChangeSummaryProps, "heading" | "icon"> & {
   /** The heading, and the region's name */

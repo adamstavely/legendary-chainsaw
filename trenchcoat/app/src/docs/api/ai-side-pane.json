@@ -368,6 +368,24 @@
      "detail": "",
      "description": "The pane was resized – once a drag ends, and on every arrow-key step ({ width }: SidePaneWidthChange); cancelable – prevented, `width` stays",
      "cancelable": true
+    },
+    {
+     "name": "tc-prompt-pick",
+     "detail": "",
+     "description": "A prompt was picked in the composer's prompt library, bubbled from tc-chat-composer (detail: ChatPromptPick)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-attach",
+     "detail": "",
+     "description": "The composer's plus button was pressed, bubbled from tc-chat-composer; detail: null",
+     "cancelable": false
+    },
+    {
+     "name": "tc-select-project",
+     "detail": "",
+     "description": "\"Select a project\" was pressed in the composer, bubbled from tc-chat-composer; detail: null",
+     "cancelable": false
     }
    ],
    "slots": [
@@ -725,7 +743,9 @@
     "onRegenerate"
    ],
    "events": {
+    "tc-send": null,
     "tc-stop": "onStop",
+    "tc-regenerate": null,
     "tc-feedback": "onFeedback",
     "tc-verify": "onVerify",
     "tc-reflect": "onReflect",
@@ -906,6 +926,18 @@
     {
      "name": "tc-width-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-prompt-pick",
+     "cancelable": false
+    },
+    {
+     "name": "tc-attach",
+     "cancelable": false
+    },
+    {
+     "name": "tc-select-project",
+     "cancelable": false
     }
    ],
    "controlled": [
@@ -989,6 +1021,7 @@
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
      "ai-answer",
+     "internal/answer-passage",
      "chat-composer",
      "prompt-library",
      "tokens.css"
@@ -1063,6 +1096,8 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
+     "internal/answer-passage",
      "chat-composer",
      "context-tray",
      "model-picker",
@@ -1070,7 +1105,6 @@
      "prompt-library",
      "chat-history",
      "claim-answer",
-     "message-actions",
      "prompt-starters",
      "reflection-gate"
     ]
@@ -1091,14 +1125,14 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
      "internal/controllers",
      "chat-composer",
      "context-tray",
      "model-picker",
      "prompt-library",
      "internal/popover",
-     "claim-answer",
-     "message-actions"
+     "claim-answer"
     ]
    },
    {
@@ -1117,7 +1151,9 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
      "internal/kit",
+     "internal/answer-passage",
      "button",
      "chat-composer",
      "context-tray",
@@ -1129,7 +1165,6 @@
      "chat-history",
      "claim-answer",
      "validity-badge",
-     "message-actions",
      "prompt-starters",
      "reflection-gate"
     ]
@@ -1148,10 +1183,27 @@
     "progressive": false,
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
-     "ai-answer",
      "button",
      "chat-composer",
      "mention-picker"
+    ]
+   },
+   {
+    "id": "dialog",
+    "name": "<dialog> and showModal()",
+    "bcd": "api.HTMLDialogElement.showModal",
+    "versions": {
+     "chrome": "37",
+     "edge": "79",
+     "firefox": "98",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Modals trap focus, close on Escape and sit in the top layer.",
+    "via": [
+     "internal/answer-passage",
+     "internal/modal"
     ]
    },
    {
@@ -1211,7 +1263,9 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "ai-answer",
+     "message-actions",
      "internal/base",
+     "internal/answer-passage",
      "button",
      "chat-composer",
      "context-tray",
@@ -1223,7 +1277,6 @@
      "chat-history",
      "claim-answer",
      "validity-badge",
-     "message-actions",
      "prompt-starters",
      "reflection-gate",
      "tokens.css"
@@ -1260,8 +1313,8 @@
     "why": "Copy buttons.",
     "via": [
      "ai-answer",
-     "prompt-library",
-     "message-actions"
+     "message-actions",
+     "prompt-library"
     ]
    },
    {
@@ -1279,14 +1332,14 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
      "button",
      "chat-composer",
      "mention-picker",
      "segmented-control",
      "prompt-library",
      "internal/popover",
-     "validity-badge",
-     "message-actions"
+     "validity-badge"
     ]
    },
    {
@@ -1482,13 +1535,14 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
      "internal/card-head",
      "internal/kit",
+     "internal/answer-passage",
      "chat-composer",
      "mention-picker",
      "internal/popover",
      "validity-badge",
-     "message-actions",
      "tokens.css"
     ]
    },
@@ -1507,6 +1561,7 @@
     "without": "Scrolling past the end of a list carries on scrolling the page.",
     "via": [
      "itself",
+     "internal/answer-passage",
      "chat-composer",
      "mention-picker",
      "segmented-control",
@@ -1519,6 +1574,7 @@
   "timers": [
    "setInterval, cleared (ai-answer)",
    "setTimeout (ai-answer)",
+   "setTimeout (message-actions)",
    "setInterval, cleared (chat-composer)",
    "setTimeout (chat-composer)",
    "setTimeout (context-tray)",
@@ -1527,7 +1583,6 @@
    "setTimeout (prompt-library)",
    "setTimeout (internal/popover › PopoverController)",
    "setTimeout (chat-history)",
-   "setTimeout (message-actions)",
    "setTimeout (prompt-starters)"
   ],
   "frames": [
@@ -1547,6 +1602,8 @@
   "observers": [
    "ResizeObserver",
    "ResizeObserver (ai-answer)",
+   "ResizeObserver (message-actions)",
+   "MutationObserver (message-actions)",
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)",
@@ -1560,9 +1617,7 @@
    "ResizeObserver (prompt-library)",
    "ResizeObserver (internal/popover › PopoverController)",
    "ResizeObserver (validity-badge)",
-   "MutationObserver (validity-badge)",
-   "ResizeObserver (message-actions)",
-   "MutationObserver (message-actions)"
+   "MutationObserver (validity-badge)"
   ],
   "clock": [
    "Date.now() (ai-answer)",
@@ -1599,7 +1654,9 @@
    "reducedMotion": [
     "CSS",
     "CSS (ai-answer)",
+    "CSS (message-actions)",
     "CSS (internal/kit › kitCss)",
+    "CSS (internal/answer-passage › answerPassageCss)",
     "CSS (button)",
     "CSS (chat-composer)",
     "CSS (context-tray)",
@@ -1612,7 +1669,6 @@
     "CSS (chat-history)",
     "CSS (claim-answer)",
     "CSS (validity-badge)",
-    "CSS (message-actions)",
     "CSS (prompt-starters)",
     "CSS (reflection-gate)"
    ]
@@ -1620,7 +1676,7 @@
   "windowed": false
  },
  "size": {
-  "min": 722547,
-  "gzip": 171290
+  "min": 753720,
+  "gzip": 178965
  }
 }

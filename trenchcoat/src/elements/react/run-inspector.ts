@@ -1,20 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcRunInspector, type RunInspectorSelectedChange } from "../run-inspector";
+import { type RunInspectorSelectedChange } from "../run-inspector";
 import type { TraceSpan } from "../trace-waterfall";
 import { h, useControlled } from "./internal";
+import { RawRunInspector } from "./raw/run-inspector";
 
 export type { InspectorSpan, RunInspectorLabels, RunInspectorSelectedChange } from "../run-inspector";
 export { defaultRunInspectorLabels, runNumbers } from "../run-inspector";
 
-const RawRunInspector = createComponent({
-  tagName: "tc-run-inspector",
-  elementClass: TcRunInspector,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<RunInspectorSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawRunInspector>;
 type Owned = "heading" | "selected" | "onTcSelectedChange" | "children";
 export type RunInspectorProps = Omit<RawProps, Owned> & {

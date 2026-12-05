@@ -154,6 +154,12 @@
      "detail": "",
      "description": "Open was pressed, when there's no `href` (detail: null)",
      "cancelable": false
+    },
+    {
+     "name": "tc-share",
+     "detail": "",
+     "description": "The share panel was sent, bubbled from tc-share-panel (detail: ShareSubmit)",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -279,12 +285,20 @@
     {
      "name": "tc-open",
      "cancelable": false
+    },
+    {
+     "name": "tc-share",
+     "cancelable": false
     }
    ],
    "controlled": [
     {
      "property": "flag",
      "event": "tc-flag-change"
+    },
+    {
+     "property": "access",
+     "event": "tc-share"
     }
    ],
    "form": null,
@@ -704,6 +718,6 @@
  },
  "size": {
   "min": 128012,
-  "gzip": 34808
+  "gzip": 34809
  }
 }

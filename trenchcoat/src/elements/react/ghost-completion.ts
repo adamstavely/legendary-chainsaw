@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcGhostCompletion, type GhostCompletionAccept, type GhostCompletionDismiss, type GhostCompletionValueChange } from "../ghost-completion";
+import { type GhostCompletionAccept, type GhostCompletionDismiss, type GhostCompletionValueChange } from "../ghost-completion";
 import { h, useControlled } from "./internal";
+import { RawGhostCompletion } from "./raw/ghost-completion";
 
 export type { GhostCompletionAccept, GhostCompletionDismiss, GhostCompletionLabels, GhostCompletionSuggest, GhostCompletionValueChange } from "../ghost-completion";
 export { defaultGhostCompletionLabels, nextWord } from "../ghost-completion";
 
-const RawGhostCompletion = createComponent({
-  tagName: "tc-ghost-completion",
-  elementClass: TcGhostCompletion,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<GhostCompletionValueChange>>,
-    onTcAccept: "tc-accept" as EventName<CustomEvent<GhostCompletionAccept>>,
-    onTcDismiss: "tc-dismiss" as EventName<CustomEvent<GhostCompletionDismiss>>,
-  },
-});
 type RawGhostCompletionProps = React.ComponentProps<typeof RawGhostCompletion>;
 
 export type GhostCompletionOwnProps = {

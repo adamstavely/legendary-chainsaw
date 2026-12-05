@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcQualityTrend,
   type QualityChange,
   type QualityRange,
   type QualityTrendChangeOpen,
@@ -11,6 +9,7 @@ import {
   type QualityTrendViewChange,
 } from "../quality-trend";
 import { h, useControlled } from "./internal";
+import { RawQualityTrend } from "./raw/quality-trend";
 
 export { qualityBand, qualityShift } from "../quality-trend";
 export type {
@@ -25,17 +24,6 @@ export type {
   QualityTrendView,
 } from "../quality-trend";
 
-const RawQualityTrend = createComponent({
-  tagName: "tc-quality-trend",
-  elementClass: TcQualityTrend,
-  react: React,
-  events: {
-    onTcRangeChange: "tc-range-change" as EventName<CustomEvent<QualityTrendRangeChange>>,
-    onTcShownChange: "tc-shown-change" as EventName<CustomEvent<QualityTrendShownChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<QualityTrendViewChange>>,
-    onTcChangeOpen: "tc-change-open" as EventName<CustomEvent<QualityTrendChangeOpen>>,
-  },
-});
 type RawQualityTrendProps = React.ComponentProps<typeof RawQualityTrend>;
 
 export type QualityTrendProps = Omit<

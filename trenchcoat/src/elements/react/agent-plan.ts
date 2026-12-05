@@ -1,21 +1,12 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAgentPlan, type AgentPlanStep as PlanStep } from "../agent-plan";
+import { type AgentPlanStep as PlanStep } from "../agent-plan";
 import { h } from "./internal";
+import { RawAgentPlan } from "./raw/agent-plan";
 
 // The React module calls these PlanStep and PlanStepStatus; PlanStep is taken in this barrel by Plan vs Actual's
 // wrapper, so they go by the element's names here
 export type { AgentPlanStep, AgentPlanStepStatus } from "../agent-plan";
 
-const RawAgentPlan = createComponent({
-  tagName: "tc-agent-plan",
-  elementClass: TcAgentPlan,
-  react: React,
-  events: {
-    onTcStepsChange: "tc-steps-change" as EventName<CustomEvent<{ steps: PlanStep[] }>>,
-    onTcCancel: "tc-cancel" as EventName<CustomEvent<null>>,
-  },
-});
 type RawAgentPlanProps = React.ComponentProps<typeof RawAgentPlan>;
 type Wrapped = "steps" | "heading" | "estimate" | "cancellable" | "retryable" | "rerunnable" | "runner" | "retrier" | "onChange" | "onTcStepsChange" | "onTcCancel";
 export type AgentPlanProps = Omit<RawAgentPlanProps, Wrapped> & {

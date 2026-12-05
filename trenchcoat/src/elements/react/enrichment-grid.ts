@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcEnrichmentGrid, type EnrichmentCell, type EnrichmentCellSelect, type EnrichmentRetry, type EnrichmentRunChange, type EnrichmentSelection } from "../enrichment-grid";
+import { type EnrichmentCell, type EnrichmentCellSelect, type EnrichmentRetry, type EnrichmentRunChange, type EnrichmentSelection } from "../enrichment-grid";
 import { h, useControlled } from "./internal";
+import { RawEnrichmentGrid } from "./raw/enrichment-grid";
 
 export type {
   EnrichmentCell,
@@ -16,16 +16,6 @@ export type {
 } from "../enrichment-grid";
 export { enrichmentCell, enrichmentProgress, enrichmentTimeLeft } from "../enrichment-grid";
 
-const RawEnrichmentGrid = createComponent({
-  tagName: "tc-enrichment-grid",
-  elementClass: TcEnrichmentGrid,
-  react: React,
-  events: {
-    onTcRunChange: "tc-run-change" as EventName<CustomEvent<EnrichmentRunChange>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<EnrichmentRetry>>,
-    onTcCellSelect: "tc-cell-select" as EventName<CustomEvent<EnrichmentCellSelect>>,
-  },
-});
 type RawEnrichmentGridProps = React.ComponentProps<typeof RawEnrichmentGrid>;
 
 export type EnrichmentGridOwnProps = {

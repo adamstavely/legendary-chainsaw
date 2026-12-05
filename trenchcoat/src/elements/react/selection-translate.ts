@@ -1,21 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSelectionTranslate, type SelectionTranslateCopy, type SelectionTranslateRequest, type SelectionTranslateTargetChange, type SelectionTranslateTextChange } from "../selection-translate";
+import { type SelectionTranslateCopy, type SelectionTranslateRequest, type SelectionTranslateTargetChange, type SelectionTranslateTextChange } from "../selection-translate";
 import { h, useControlled } from "./internal";
+import { RawSelectionTranslate } from "./raw/selection-translate";
 
 export type { SelectionTranslateRequest, SelectionTranslateResolver, SelectionTranslateTextChange, SelectionTranslation, TranslateLanguage } from "../selection-translate";
 
-const RawSelectionTranslate = createComponent({
-  tagName: "tc-selection-translate",
-  elementClass: TcSelectionTranslate,
-  react: React,
-  events: {
-    onTcTranslate: "tc-translate" as EventName<CustomEvent<SelectionTranslateRequest>>,
-    onTcTargetChange: "tc-target-change" as EventName<CustomEvent<SelectionTranslateTargetChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<SelectionTranslateCopy>>,
-    onTcTextChange: "tc-text-change" as EventName<CustomEvent<SelectionTranslateTextChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSelectionTranslate>;
 type Wrapped = "text" | "target" | "onTcTranslate" | "onTcTargetChange" | "onTcCopy" | "onTcTextChange" | "children";
 export type SelectionTranslateProps = Omit<RawProps, Wrapped> & {

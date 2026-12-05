@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcSavedSearchAlerts, type AlertRun, type AlertsChange, type SearchAlert } from "../saved-search-alerts";
+import { type AlertRun, type AlertsChange, type SearchAlert } from "../saved-search-alerts";
 import { h, useControlled } from "./internal";
+import { RawSavedSearchAlerts } from "./raw/saved-search-alerts";
 
 export type { AlertChange, AlertChannel, AlertFrequency, SearchAlert } from "../saved-search-alerts";
 
-const RawSavedSearchAlerts = createComponent({
-  tagName: "tc-saved-search-alerts",
-  elementClass: TcSavedSearchAlerts,
-  react: React,
-  events: {
-    onTcAlertsChange: "tc-alerts-change" as EventName<CustomEvent<AlertsChange>>,
-    onTcRun: "tc-run" as EventName<CustomEvent<AlertRun>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<AlertRun>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawSavedSearchAlerts>;
 type Owned = "heading" | "alerts" | "onTcAlertsChange" | "onTcRun" | "onTcOpen" | "children";
 export type SavedSearchAlertsProps = Omit<RawProps, Owned> & {

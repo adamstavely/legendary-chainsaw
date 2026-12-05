@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcDiffTable, type DiffTableDecisions, type DiffTableDecisionsChange, type DiffTableEditChange } from "../diff-table";
+import { type DiffTableDecisions, type DiffTableDecisionsChange } from "../diff-table";
 import { h, useControlled } from "./internal";
+import { RawDiffTable } from "./raw/diff-table";
 
 export type {
   DiffTableColumn,
@@ -17,15 +17,6 @@ export { defaultDiffTableLabels } from "../diff-table";
 
 const NO_DECISIONS: DiffTableDecisions = {};
 
-const RawDiffTable = createComponent({
-  tagName: "tc-diff-table",
-  elementClass: TcDiffTable,
-  react: React,
-  events: {
-    onTcEditChange: "tc-edit-change" as EventName<CustomEvent<DiffTableEditChange>>,
-    onTcDecisionsChange: "tc-decisions-change" as EventName<CustomEvent<DiffTableDecisionsChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawDiffTable>;
 export type DiffTableProps = Omit<RawProps, "heading" | "decisions" | "onTcDecisionsChange" | "children"> & {
   /** The heading; an empty one draws no header */

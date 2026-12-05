@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcAiAnswer, type AnswerContinue, type AnswerFeedback, type AnswerRetry, type AnswerSource as AnswerSourceData, type AnswerSourceOpen } from "../ai-answer";
+import { type AnswerContinue, type AnswerFeedback, type AnswerRetry, type AnswerSource as AnswerSourceData, type AnswerSourceOpen } from "../ai-answer";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawAiAnswer as RawAIAnswer } from "./raw/ai-answer";
 
 export type { AnswerContinue, AnswerDocumentLoader, AnswerFeedback, AnswerInterruptReason, AnswerInterruption, AnswerRetry, AnswerSegment, AnswerSourceOpen, AnswerUnavailable } from "../ai-answer";
 /** A source: the icon may be a React node */
@@ -10,24 +10,6 @@ export type AnswerSource = Omit<AnswerSourceData, "icon"> & {
   icon?: React.ReactNode;
 };
 
-const RawAIAnswer = createComponent({
-  tagName: "tc-ai-answer",
-  elementClass: TcAiAnswer,
-  react: React,
-  events: {
-    onTcFeedbackChange: "tc-feedback-change" as EventName<CustomEvent<{ feedback: AnswerFeedback | null }>>,
-    onTcFeedback: "tc-feedback" as EventName<CustomEvent<{ value: "up" | "down"; reason?: string }>>,
-    onTcFollowUp: "tc-follow-up" as EventName<CustomEvent<{ question: string }>>,
-    onTcStop: "tc-stop" as EventName<CustomEvent<null>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<{ text: string }>>,
-    onTcContinue: "tc-continue" as EventName<CustomEvent<AnswerContinue>>,
-    onTcRetry: "tc-retry" as EventName<CustomEvent<AnswerRetry>>,
-    onTcPreviewChange: "tc-preview-change" as EventName<CustomEvent<{ preview: string | null }>>,
-    onTcOpenSource: "tc-open-source" as EventName<CustomEvent<{ source: AnswerSourceData }>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<null>>,
-    onTcSourceOpen: "tc-source-open" as EventName<CustomEvent<AnswerSourceOpen>>,
-  },
-});
 type RawAIAnswerProps = React.ComponentProps<typeof RawAIAnswer>;
 export type AIAnswerProps = Omit<
   RawAIAnswerProps,

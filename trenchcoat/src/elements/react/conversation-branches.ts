@@ -1,23 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcConversationBranches, type BranchEditDetail, type BranchMessage, type BranchMessagesChange, type BranchSelectedChange, type BranchSelection } from "../conversation-branches";
+import { type BranchEditDetail, type BranchMessage, type BranchMessagesChange, type BranchSelectedChange, type BranchSelection } from "../conversation-branches";
 import { h, useControlled } from "./internal";
+import { RawConversationBranches } from "./raw/conversation-branches";
 
 export type { BranchEditDetail, BranchMessage, BranchRole, BranchSelection } from "../conversation-branches";
 
 const NO_MESSAGES: BranchMessage[] = [];
 const NO_SELECTION: BranchSelection = {};
 
-const RawConversationBranches = createComponent({
-  tagName: "tc-conversation-branches",
-  elementClass: TcConversationBranches,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<BranchSelectedChange>>,
-    onTcMessagesChange: "tc-messages-change" as EventName<CustomEvent<BranchMessagesChange>>,
-    onTcEdit: "tc-edit" as EventName<CustomEvent<BranchEditDetail>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawConversationBranches>;
 
 /** What an edit hands to `onEdit` */

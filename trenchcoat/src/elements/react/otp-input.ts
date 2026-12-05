@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcOtpInput, type OtpValueChange } from "../otp-input";
+import { type OtpValueChange } from "../otp-input";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawOtpInput } from "./raw/otp-input";
 
 export type { OtpStatus } from "../otp-input";
 
-const RawOtpInput = createComponent({
-  tagName: "tc-otp-input",
-  elementClass: TcOtpInput,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<OtpValueChange>>,
-    onTcResend: "tc-resend" as EventName<CustomEvent<null>>,
-  },
-});
 type RawOtpInputProps = React.ComponentProps<typeof RawOtpInput>;
 export type OtpInputProps = Omit<RawOtpInputProps, "value" | "errorMessage" | "resendable" | "onTcValueChange" | "onTcResend" | "onChange"> & {
   /** The code. Controlled when defined; otherwise the field keeps its own, starting at `defaultValue` */

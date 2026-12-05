@@ -1,20 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcLegalHoldManager, type LegalHold, type LegalHoldSelectedChange, type LegalHoldsChange } from "../legal-hold-manager";
+import { type LegalHold, type LegalHoldSelectedChange, type LegalHoldsChange } from "../legal-hold-manager";
 import { h, useControlled } from "./internal";
+import { RawLegalHoldManager } from "./raw/legal-hold-manager";
 
 export type { LegalHold, LegalHoldChangeKind, LegalHoldItem, LegalHoldManagerLabels, LegalHoldSelectedChange, LegalHoldStatus, LegalHoldsChange } from "../legal-hold-manager";
 export { defaultLegalHoldManagerLabels } from "../legal-hold-manager";
 
-const RawLegalHoldManager = createComponent({
-  tagName: "tc-legal-hold-manager",
-  elementClass: TcLegalHoldManager,
-  react: React,
-  events: {
-    onTcHoldsChange: "tc-holds-change" as EventName<CustomEvent<LegalHoldsChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<LegalHoldSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawLegalHoldManager>;
 type Owned = "heading" | "holds" | "selected" | "onTcHoldsChange" | "onTcSelectedChange" | "children";
 export type LegalHoldManagerProps = Omit<RawProps, Owned> & {

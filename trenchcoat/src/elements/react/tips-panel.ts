@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTipsPanel, type TipsPanelDoneChange, type TipsPanelTip } from "../tips-panel";
+import { type TipsPanelDoneChange, type TipsPanelTip } from "../tips-panel";
 import { h, useControlled, useStaged } from "./internal";
+import { RawTipsPanel } from "./raw/tips-panel";
 
 /** A tip: the description may be a React node (e.g. with <Kbd>) */
 export type Tip = Omit<TipsPanelTip, "description"> & {
@@ -11,16 +11,6 @@ export type Tip = Omit<TipsPanelTip, "description"> & {
   onAction?: () => void;
 };
 
-const RawTipsPanel = createComponent({
-  tagName: "tc-tips-panel",
-  elementClass: TcTipsPanel,
-  react: React,
-  events: {
-    onTcDoneChange: "tc-done-change" as EventName<CustomEvent<TipsPanelDoneChange>>,
-    onTcTipAction: "tc-tip-action" as EventName<CustomEvent<{ id: string }>>,
-    onTcClose: "tc-close" as EventName<CustomEvent<null>>,
-  },
-});
 type RawTipsPanelProps = React.ComponentProps<typeof RawTipsPanel>;
 export type TipsPanelProps = Omit<RawTipsPanelProps, "heading" | "tips" | "done" | "closable" | "onTcDoneChange" | "onTcTipAction" | "onTcClose"> & {
   /** The heading, and the region's name – "Tips" by default */

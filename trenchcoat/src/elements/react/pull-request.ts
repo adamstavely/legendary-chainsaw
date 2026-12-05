@@ -1,16 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcPullRequest,
-  type PullRequestAction,
   type PullRequestAutoMergeChange,
-  type PullRequestDetail,
-  type PullRequestMerge,
   type PullRequestMergeMethod,
   type PullRequestMergeMethodChange,
-  type PullRequestOpen,
 } from "../pull-request";
 import { h, useControlled } from "./internal";
+import { RawPullRequest } from "./raw/pull-request";
 
 export type {
   PullRequestAction,
@@ -29,23 +24,6 @@ export type {
 } from "../pull-request";
 export { defaultPullRequestLabels } from "../pull-request";
 
-const RawPullRequest = createComponent({
-  tagName: "tc-pull-request",
-  elementClass: TcPullRequest,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<PullRequestOpen>>,
-    onTcMerge: "tc-merge" as EventName<CustomEvent<PullRequestMerge>>,
-    onTcReady: "tc-ready" as EventName<CustomEvent<PullRequestDetail>>,
-    onTcUpdateBranch: "tc-update-branch" as EventName<CustomEvent<PullRequestDetail>>,
-    onTcResolve: "tc-resolve" as EventName<CustomEvent<PullRequestDetail>>,
-    onTcChecks: "tc-checks" as EventName<CustomEvent<PullRequestDetail>>,
-    onTcCreate: "tc-create" as EventName<CustomEvent<PullRequestDetail>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<PullRequestAction>>,
-    onTcAutoMergeChange: "tc-auto-merge-change" as EventName<CustomEvent<PullRequestAutoMergeChange>>,
-    onTcMergeMethodChange: "tc-merge-method-change" as EventName<CustomEvent<PullRequestMergeMethodChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawPullRequest>;
 type Owned = "heading" | "autoMerge" | "mergeMethod" | "onTcAutoMergeChange" | "onTcMergeMethodChange" | "children";
 export type PullRequestProps = Omit<RawProps, Owned> & {

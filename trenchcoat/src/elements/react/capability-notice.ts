@@ -1,18 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcCapabilityNotice, type CapabilityOpenChange } from "../capability-notice";
+import { type CapabilityOpenChange } from "../capability-notice";
 import { h, useControlled } from "./internal";
+import { RawCapabilityNotice } from "./raw/capability-notice";
 
 export type { CapabilityLevel, CapabilityOpenChange } from "../capability-notice";
 
-const RawCapabilityNotice = createComponent({
-  tagName: "tc-capability-notice",
-  elementClass: TcCapabilityNotice,
-  react: React,
-  events: {
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<CapabilityOpenChange>>,
-  },
-});
 type RawCapabilityNoticeProps = React.ComponentProps<typeof RawCapabilityNotice>;
 
 export type CapabilityNoticeOwnProps = {

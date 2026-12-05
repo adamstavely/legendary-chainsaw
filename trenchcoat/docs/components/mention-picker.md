@@ -228,8 +228,8 @@ export class MentionPickerExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-pick` | – | Yes | A row was picked (`MentionPickerPick`: `{ item, trigger, query, token }`). Cancelable: preventDefault() leaves the field as it is – the app inserts the mention itself |
-| `tc-open-change` | – | No | The list opened or closed (`{ open, trigger, query }`) |
-| `tc-query-change` | – | No | The text after the trigger changed while open (`{ query, trigger }`) |
+| `tc-open-change` | – | No | The list opened or closed (`{ open, trigger, query }: MentionPickerOpenChange`) |
+| `tc-query-change` | – | No | The text after the trigger changed while open (`{ query, trigger }: MentionPickerQueryChange`) |
 
 #### Methods
 

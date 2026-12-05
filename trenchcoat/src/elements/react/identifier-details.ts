@@ -1,22 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcIdentifierDetails, type IdentifierCopyDetail, type IdentifierKind, type IdentifierLookupDetail, type IdentifierMatch, type IdentifierOpenChange, type IdentifierOpenDetail } from "../identifier-details";
+import { type IdentifierCopyDetail, type IdentifierKind, type IdentifierLookupDetail, type IdentifierMatch, type IdentifierOpenChange, type IdentifierOpenDetail } from "../identifier-details";
 import { h } from "./internal";
+import { RawIdentifierDetails } from "./raw/identifier-details";
 
 export type { IdentifierCopyDetail, IdentifierInfo, IdentifierKind, IdentifierLookupDetail, IdentifierMatch, IdentifierOpenChange, IdentifierOpenDetail, IdentifierResolver, IdentifierSeverity, IdentifierTrigger, IpRange } from "../identifier-details";
 export { defaultIdentifierKindLabels, findIdentifiers, identifierKinds, ipRange } from "../identifier-details";
 
-const RawIdentifierDetails = createComponent({
-  tagName: "tc-identifier-details",
-  elementClass: TcIdentifierDetails,
-  react: React,
-  events: {
-    onTcIdentifierLookup: "tc-identifier-lookup" as EventName<CustomEvent<IdentifierLookupDetail>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<IdentifierCopyDetail>>,
-    onTcOpen: "tc-open" as EventName<CustomEvent<IdentifierOpenDetail>>,
-    onTcOpenChange: "tc-open-change" as EventName<CustomEvent<IdentifierOpenChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawIdentifierDetails>;
 type Wrapped = "onTcIdentifierLookup" | "onTcCopy" | "onTcOpen" | "onTcOpenChange" | "onCopy" | "children";
 export type IdentifierDetailsProps = Omit<RawProps, Wrapped> & {

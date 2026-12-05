@@ -1,21 +1,11 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcGapExposure, type ExposureGap, type GapFilterChange, type GapGroupBy, type GapGroupChange, type GapOpen } from "../gap-exposure";
+import { type ExposureGap, type GapFilterChange, type GapGroupBy, type GapGroupChange, type GapOpen } from "../gap-exposure";
 import { h, useControlled } from "./internal";
+import { RawGapExposure } from "./raw/gap-exposure";
 
 export type { ExposureGap, GapGroupBy, GapSeverity } from "../gap-exposure";
 export { defaultGapSeverityLabels, defaultGapTiers } from "../gap-exposure";
 
-const RawGapExposure = createComponent({
-  tagName: "tc-gap-exposure",
-  elementClass: TcGapExposure,
-  react: React,
-  events: {
-    onTcOpen: "tc-open" as EventName<CustomEvent<GapOpen>>,
-    onTcGroupChange: "tc-group-change" as EventName<CustomEvent<GapGroupChange>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<GapFilterChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawGapExposure>;
 type Owned = "heading" | "groupBy" | "uncoveredOnly" | "onTcOpen" | "onTcGroupChange" | "onTcFilterChange" | "children";
 export type GapExposureProps = Omit<RawProps, Owned> & {

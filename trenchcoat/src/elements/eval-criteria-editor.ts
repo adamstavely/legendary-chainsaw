@@ -146,7 +146,7 @@ let made = 0;
  * @tag tc-eval-criteria-editor
  * @fires tc-criteria-change - A criterion was added, edited, moved or removed ({ criteria }: EvalCriteriaChange); cancelable
  * @fires tc-try - "Try on sample" with nothing wrong ({ criteria, prompt }: EvalCriteriaTry)
- * @fires tc-prompt-copy - The judge prompt was copied ({ prompt }); cancelable – prevented, nothing is copied
+ * @fires tc-prompt-copy - The judge prompt was copied ({ prompt: string }); cancelable – prevented, nothing is copied
  */
 export class TcEvalCriteriaEditor extends TcElement {
   static override ui = "ece";

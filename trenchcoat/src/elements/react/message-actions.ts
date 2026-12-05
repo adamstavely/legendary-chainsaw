@@ -1,26 +1,13 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcMessageActions, TcMessageText, type MessageRefineDetail, type MessageReportDetail, type MessageVersionChange } from "../message-actions";
+import { type MessageRefineDetail, type MessageReportDetail, type MessageVersionChange } from "../message-actions";
 import { h, useStaged } from "./internal";
+import { RawMessageActions, RawMessageText } from "./raw/message-actions";
 
 export type { FeedbackKind, MessageActionKey, MessageRefinement, MessageReportDetail, ReportReason } from "../message-actions";
 export { defaultRefinements, defaultReportLabels } from "../message-actions";
 
-const RawMessageActions = createComponent({
-  tagName: "tc-message-actions",
-  elementClass: TcMessageActions,
-  react: React,
-  events: {
-    onTcVersionChange: "tc-version-change" as EventName<CustomEvent<MessageVersionChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<{ text?: string }>>,
-    onTcSpeak: "tc-speak" as EventName<CustomEvent<{ playing: boolean }>>,
-    onTcReport: "tc-report" as EventName<CustomEvent<MessageReportDetail>>,
-    onTcReportUndo: "tc-report-undo" as EventName<CustomEvent<MessageReportDetail>>,
-    onTcRefine: "tc-refine" as EventName<CustomEvent<MessageRefineDetail>>,
-  },
-});
 type RawMessageActionsProps = React.ComponentProps<typeof RawMessageActions>;
-export type MessageActionsProps = Omit<RawMessageActionsProps, "onTcVersionChange" | "onTcCopy" | "onTcSpeak" | "onTcFeedback" | "ownSpeech" | "onTcReport" | "onTcReportUndo" | "onTcRefine"> & {
+export type MessageActionsProps = Omit<RawMessageActionsProps, "onTcVersionChange" | "onTcCopy" | "onTcSpeak" | "ownSpeech" | "onTcReport" | "onTcReportUndo" | "onTcRefine"> & {
   /** Called with the version index picked in the switcher */
   onVersionChange?: (index: number) => void;
   /** Called once `text` is on the clipboard (or right away when there's no `text`). "Copied" shows only after a successful write */
@@ -59,7 +46,6 @@ export function MessageActions({ version, onVersionChange, onCopy, onSpeak, onRe
   });
 }
 
-const RawMessageText = createComponent({ tagName: "tc-message-text", elementClass: TcMessageText, react: React });
 type RawMessageTextProps = React.ComponentProps<typeof RawMessageText>;
 export type MessageTextProps = Omit<RawMessageTextProps, "content" | "children" | "version"> & {
   /** Which version is shown – a change crossfades to the new children */

@@ -1,20 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcTextAnnotator, type TextAnnotation, type TextAnnotatorChangeType, type TextAnnotatorCopy, type TextAnnotatorFilter, type TextAnnotatorFilterChange, type TextAnnotatorValueChange } from "../text-annotator";
+import { type TextAnnotation, type TextAnnotatorChangeType, type TextAnnotatorCopy, type TextAnnotatorFilter, type TextAnnotatorFilterChange, type TextAnnotatorValueChange } from "../text-annotator";
 import { h, useControlled } from "./internal";
+import { RawTextAnnotator } from "./raw/text-annotator";
 
 export type { HighlightColor, TextAnnotation, TextAnnotatorChangeType, TextAnnotatorFilter } from "../text-annotator";
 
-const RawTextAnnotator = createComponent({
-  tagName: "tc-text-annotator",
-  elementClass: TcTextAnnotator,
-  react: React,
-  events: {
-    onTcValueChange: "tc-value-change" as EventName<CustomEvent<TextAnnotatorValueChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<TextAnnotatorCopy>>,
-    onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<TextAnnotatorFilterChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawTextAnnotator>;
 type Wrapped = "heading" | "value" | "defaultValue" | "filter" | "onTcValueChange" | "onTcCopy" | "onTcFilterChange" | "onChange" | "onCopy" | "children";
 export type TextAnnotatorProps = Omit<RawProps, Wrapped> & {

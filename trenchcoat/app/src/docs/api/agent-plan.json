@@ -330,6 +330,8 @@
    ],
    "events": {
     "tc-steps-change": "onChange",
+    "tc-run": "onTcRun",
+    "tc-retry": "onTcRetry",
     "tc-cancel": "onCancel"
    }
   }
@@ -695,7 +697,7 @@
   "windowed": false
  },
  "size": {
-  "min": 73055,
-  "gzip": 16400
+  "min": 73078,
+  "gzip": 16421
  }
 }

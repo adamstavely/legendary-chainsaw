@@ -30,6 +30,14 @@
      "readonly": false
     },
     {
+     "name": "hideAttach",
+     "attribute": "hide-attach",
+     "type": "boolean",
+     "default": "false",
+     "description": "Leave out the plus button that adds an attachment (tc-attach)",
+     "readonly": false
+    },
+    {
      "name": "placeholder",
      "attribute": "placeholder",
      "type": "string",
@@ -192,9 +200,9 @@
     {
      "name": "modelSwitcher",
      "attribute": "model-switcher",
-     "type": "\"card\" | \"toolbar\"",
+     "type": "\"card\" | \"toolbar\" | \"none\"",
      "default": "\"card\"",
-     "description": "Where the model switch is: in the card (the default), or in the toolbar row as tc-model-picker's menu",
+     "description": "Where the model switch is: in the card (the default), in the toolbar row as tc-model-picker's menu, or \"none\" – left\nout, for a composer that talks to one model",
      "readonly": false
     },
     {
@@ -408,6 +416,18 @@
      "detail": "",
      "description": "The temporary-chat toggle was pressed (`ChatTemporaryChange`: `{ temporary }`); cancelable – prevent it to control `temporary`",
      "cancelable": true
+    },
+    {
+     "name": "tc-items-change",
+     "detail": "",
+     "description": "The context tray's items are about to change, bubbled from tc-context-tray (detail: ContextTrayItemsChange)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-pick",
+     "detail": "",
+     "description": "Something was picked in the @-mention picker, bubbled from tc-mention-picker (detail: MentionPickerPick)",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -836,22 +856,26 @@
    "events": {
     "tc-value-change": "onValueChange",
     "tc-model-change": "onModelChange",
+    "tc-send": "onTcSend",
+    "tc-skill-change": null,
     "tc-attach": "onAttach",
+    "tc-connect-apps": "onTcConnectApps",
+    "tc-request-approval": "onTcRequestApproval",
     "tc-select-project": "onSelectProject",
-    "tc-items-change": null,
-    "tc-pick": "onMentionPick",
     "tc-settings-change": null,
     "tc-prompt-pick": "onPromptPick",
     "tc-page-context-change": null,
-    "tc-skill-change": null,
     "tc-limit-action": "onLimitAction",
     "tc-trial-action": "onTrialAction",
     "tc-active-tools-change": null,
-    "tc-temporary-change": null
+    "tc-temporary-change": null,
+    "tc-items-change": null,
+    "tc-pick": "onMentionPick"
    }
   }
  ],
  "changelog": [
+  "**Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.",
   "**Skills in `tc-chat-composer`:** `skills`, `recentSkills`, `searchSkills`, `skill`. - **Typeahead:** typing `/` at the start of a message opens a ranked typeahead, grouped by source, with recent skills first. - **Token:** a pick adds a tinted `/skill` token with its argument hint. - **Events:** `tc-send` gains `skill` and `args`, and there is a new `tc-skill-change`. - **Toolbar:** an optional \"/\" button.",
   "**`tc-chat-composer` toolbar:** - model picker, settings and prompt library; - page context you can connect and disconnect; - a disclaimer line under the input; - `hide*` props for each piece.",
   "chat-composer (the Lit element and `trenchcoat/react`): opt-in `mentions` (a `tc-mention-picker` on the message) and `context` / `context-limit` (a `tc-context-tray` above it). Without them it renders as before."
@@ -892,6 +916,10 @@
     {
      "name": "hideApproval",
      "attribute": "hide-approval"
+    },
+    {
+     "name": "hideAttach",
+     "attribute": "hide-attach"
     },
     {
      "name": "placeholder",
@@ -1022,6 +1050,14 @@
     {
      "name": "tc-temporary-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-items-change",
+     "cancelable": false
+    },
+    {
+     "name": "tc-pick",
+     "cancelable": false
     }
    ],
    "controlled": [
@@ -1039,7 +1075,8 @@
     },
     {
      "property": "settings",
-     "event": "tc-settings-change"
+     "event": "tc-settings-change",
+     "field": "value"
     },
     {
      "property": "pageContext",
@@ -1532,7 +1569,7 @@
   "windowed": false
  },
  "size": {
-  "min": 396265,
-  "gzip": 92097
+  "min": 396466,
+  "gzip": 92091
  }
 }

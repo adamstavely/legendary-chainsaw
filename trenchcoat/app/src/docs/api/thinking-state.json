@@ -271,6 +271,7 @@
   }
  ],
  "changelog": [
+  "**Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.",
   "thinking-state no longer reports `onOpenChange(true)` on mount when `open` is held false; date-range-picker doesn't flash its \"Last 30 days\" stand-in before reading today; memory-panel with `undoFor={Infinity}` keeps a failure message instead of clearing it at once; dropzone keeps focus on a row while another row folds away (the React version lost it in real browsers)."
  ],
  "frameworks": [
@@ -583,7 +584,7 @@
   "windowed": false
  },
  "size": {
-  "min": 53365,
-  "gzip": 13453
+  "min": 53369,
+  "gzip": 13449
  }
 }

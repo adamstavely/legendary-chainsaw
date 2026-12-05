@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcHeatmap, type HeatmapCell, type HeatmapSelectedChange, type HeatmapView, type HeatmapViewChange } from "../heatmap";
+import { type HeatmapCell, type HeatmapSelectedChange, type HeatmapView, type HeatmapViewChange } from "../heatmap";
 import { h, useControlled } from "./internal";
+import { RawHeatmap } from "./raw/heatmap";
 
 export type { HeatmapCell, HeatmapScale, HeatmapSelectedChange, HeatmapView, HeatmapViewChange } from "../heatmap";
 
-const RawHeatmap = createComponent({
-  tagName: "tc-heatmap",
-  elementClass: TcHeatmap,
-  react: React,
-  events: {
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<HeatmapSelectedChange>>,
-    onTcViewChange: "tc-view-change" as EventName<CustomEvent<HeatmapViewChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawHeatmap>;
 type Owned = "heading" | "selected" | "view" | "onTcSelectedChange" | "onTcViewChange" | "children";
 export type HeatmapProps = Omit<RawProps, Owned> & {

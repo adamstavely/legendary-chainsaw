@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcProfileHeader, type ProfileActionEvent, type ProfileSelectedChange } from "../profile-header";
+import { type ProfileActionEvent, type ProfileSelectedChange } from "../profile-header";
 import { h, useControlled } from "./internal";
+import { RawProfileHeader } from "./raw/profile-header";
 
 export type { ProfileAction, ProfileIconName, ProfileMeta, ProfilePill, ProfileTab, ProfileTone } from "../profile-header";
 
-const RawProfileHeader = createComponent({
-  tagName: "tc-profile-header",
-  elementClass: TcProfileHeader,
-  react: React,
-  events: {
-    onTcAction: "tc-action" as EventName<CustomEvent<ProfileActionEvent>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<ProfileSelectedChange>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawProfileHeader>;
 type Owned = "selected" | "onTcAction" | "onTcSelectedChange" | "children";
 export type ProfileHeaderProps = Omit<RawProps, Owned> & {

@@ -1,9 +1,8 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
 import { TcTiltCard } from "../tilt-card";
 import { h } from "./internal";
+import { RawTiltCard } from "./raw/tilt-card";
 
-const RawTiltCard = createComponent({ tagName: "tc-tilt-card", elementClass: TcTiltCard, react: React });
 type RawTiltCardProps = React.ComponentProps<typeof RawTiltCard>;
 
 export type TiltCardOwnProps = {

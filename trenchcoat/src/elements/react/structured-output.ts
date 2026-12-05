@@ -1,7 +1,7 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcStructuredOutput, type StructuredOutputCollapsedChange, type StructuredOutputCopy, type StructuredOutputValidate } from "../structured-output";
+import { type StructuredOutputCollapsedChange, type StructuredOutputCopy, type StructuredOutputValidate } from "../structured-output";
 import { h, useControlled } from "./internal";
+import { RawStructuredOutput } from "./raw/structured-output";
 
 export type {
   StructuredOutputCopy,
@@ -13,16 +13,6 @@ export type {
   StructuredOutputValidate,
 } from "../structured-output";
 
-const RawStructuredOutput = createComponent({
-  tagName: "tc-structured-output",
-  elementClass: TcStructuredOutput,
-  react: React,
-  events: {
-    onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<StructuredOutputCollapsedChange>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<StructuredOutputCopy>>,
-    onTcValidate: "tc-validate" as EventName<CustomEvent<StructuredOutputValidate>>,
-  },
-});
 type RawStructuredOutputProps = React.ComponentProps<typeof RawStructuredOutput>;
 export type StructuredOutputProps = Omit<RawStructuredOutputProps, "heading" | "collapsed" | "onTcCollapsedChange" | "onTcCopy" | "onTcValidate" | "onCopy"> & {
   /** The heading, and the tree's accessible name */

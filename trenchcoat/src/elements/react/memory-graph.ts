@@ -1,7 +1,5 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import {
-  TcMemoryGraph,
   type MemoryGraphAction,
   type MemoryGraphAgent as ElementAgent,
   type MemoryGraphArtifact as ElementArtifact,
@@ -12,6 +10,7 @@ import {
   type MemoryGraphToolsChange,
 } from "../memory-graph";
 import { h, isNode, useControlled, useStaged } from "./internal";
+import { RawMemoryGraph } from "./raw/memory-graph";
 
 export type { MemoryGraphAction, MemoryGraphSourceKind } from "../memory-graph";
 export { defaultMemoryGraphKindLabels, MEMORY_GRAPH_MORE } from "../memory-graph";
@@ -21,17 +20,6 @@ export type MemoryGraphMemory = Omit<ElementMemory, "artifact"> & { artifact?: M
 export type MemoryGraphTool = Omit<ElementTool, "icon"> & { icon?: React.ReactNode | Element };
 export type MemoryGraphAgent = Omit<ElementAgent, "icon"> & { icon?: React.ReactNode | Element };
 
-const RawMemoryGraph = createComponent({
-  tagName: "tc-memory-graph",
-  elementClass: TcMemoryGraph,
-  react: React,
-  events: {
-    onTcMemoriesChange: "tc-memories-change" as EventName<CustomEvent<MemoryGraphMemoriesChange>>,
-    onTcToolsChange: "tc-tools-change" as EventName<CustomEvent<MemoryGraphToolsChange>>,
-    onTcSelectedChange: "tc-selected-change" as EventName<CustomEvent<MemoryGraphSelectedChange>>,
-    onTcAction: "tc-action" as EventName<CustomEvent<MemoryGraphAction>>,
-  },
-});
 type RawProps = React.ComponentProps<typeof RawMemoryGraph>;
 type Owned = "heading" | "agent" | "memories" | "tools" | "selected" | "onTcMemoriesChange" | "onTcToolsChange" | "onTcSelectedChange" | "onTcAction" | "children";
 export type MemoryGraphProps = Omit<RawProps, Owned> & {

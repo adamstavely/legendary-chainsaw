@@ -158,7 +158,7 @@
     {
      "name": "tc-copy",
      "detail": "",
-     "description": "Copy was pressed on the webhook address ({ text }); cancelable – prevented, nothing is written to the clipboard",
+     "description": "Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard",
      "cancelable": true
     }
    ],
@@ -785,7 +785,7 @@
   "windowed": false
  },
  "size": {
-  "min": 186953,
-  "gzip": 44228
+  "min": 186957,
+  "gzip": 44223
  }
 }

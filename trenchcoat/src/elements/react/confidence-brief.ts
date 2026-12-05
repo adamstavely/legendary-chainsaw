@@ -1,19 +1,10 @@
-import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
-import { TcConfidenceBrief, type ConfidenceCopy, type ConfidenceProvenanceOpen } from "../confidence-brief";
+import { type ConfidenceCopy, type ConfidenceProvenanceOpen } from "../confidence-brief";
 import { h } from "./internal";
+import { RawConfidenceBrief } from "./raw/confidence-brief";
 
 export type { ConfidenceCopy, ConfidenceLevel, ConfidenceProvenanceOpen, ConfidenceRecord, ConfidenceUncertaintyKind } from "../confidence-brief";
 
-const RawConfidenceBrief = createComponent({
-  tagName: "tc-confidence-brief",
-  elementClass: TcConfidenceBrief,
-  react: React,
-  events: {
-    onTcProvenanceOpen: "tc-provenance-open" as EventName<CustomEvent<ConfidenceProvenanceOpen>>,
-    onTcCopy: "tc-copy" as EventName<CustomEvent<ConfidenceCopy>>,
-  },
-});
 type RawConfidenceBriefProps = React.ComponentProps<typeof RawConfidenceBrief>;
 
 export type ConfidenceBriefOwnProps = {

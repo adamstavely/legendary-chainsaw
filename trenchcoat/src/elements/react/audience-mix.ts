@@ -1,11 +1,9 @@
-import { createComponent } from "@lit/react";
 import * as React from "react";
-import { TcAudienceMix } from "../audience-mix";
 import { h } from "./internal";
+import { RawAudienceMix } from "./raw/audience-mix";
 
 export type { AudienceMixData, AudienceShare, AudienceSplit } from "../audience-mix";
 
-const RawAudienceMix = createComponent({ tagName: "tc-audience-mix", elementClass: TcAudienceMix, react: React });
 type RawProps = React.ComponentProps<typeof RawAudienceMix>;
 export type AudienceMixProps = Omit<RawProps, "heading" | "children"> & {
   /** The heading */

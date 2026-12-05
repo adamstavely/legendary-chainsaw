@@ -446,8 +446,8 @@
    "events": {
     "tc-memories-change": "onChange",
     "tc-enabled-change": "onEnabledChange",
-    "tc-action": "onClick",
     "tc-consent": "onTcConsent",
+    "tc-action": "onClick",
     "tc-tone-change": "onToneChange",
     "tc-instructions-change": "onInstructionsChange"
    }
@@ -885,7 +885,7 @@
   "windowed": false
  },
  "size": {
-  "min": 87203,
-  "gzip": 19990
+  "min": 87207,
+  "gzip": 19987
  }
 }

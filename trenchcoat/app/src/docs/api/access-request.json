@@ -421,9 +421,9 @@
    "events": {
     "tc-request": "onRequest",
     "tc-status-change": null,
-    "tc-cancel": "onCancelRequest",
     "tc-level-change": null,
-    "tc-duration-change": null
+    "tc-duration-change": null,
+    "tc-cancel": "onCancelRequest"
    }
   }
  ],
@@ -772,7 +772,7 @@
   "windowed": false
  },
  "size": {
-  "min": 40398,
-  "gzip": 11873
+  "min": 40431,
+  "gzip": 11888
  }
 }
