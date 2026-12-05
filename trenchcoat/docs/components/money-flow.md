@@ -468,16 +468,16 @@ status message, and clearing with “Selection cleared”. The table has a capti
 | --- | --- | --- |
 | **This component alone** | 28.4 KB | 8.9 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.3 KB** | **11.1 KB** |
-| With Lit – the first component on a page | 58.1 KB | 18.3 KB |
+| **Added to a page that already has Lit** | **38.3 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 60.1 KB | 19.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,13 +485,13 @@ status message, and clearing with “Selection cleared”. The table has a capti
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of nodes replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | nodes: first render, 1,238 nodes; update 1.5 ms |
-| 1,000 items | 56 ms | nodes: first render, 11,588 nodes; update 24 ms |
+| First render | **2.9 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of nodes replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.8 ms | nodes: first render, 1,238 nodes; update 1.5 ms |
+| 1,000 items | 83 ms | nodes: first render, 11,588 nodes; update 20 ms |
 
-1,000 items of nodes: 56 ms. It renders every item, so a first render passes 50 ms (a long task) at about 900 items – page or filter longer lists.
+1,000 items of nodes: 83 ms. It renders every item, so a first render passes 50 ms (a long task) at about 610 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

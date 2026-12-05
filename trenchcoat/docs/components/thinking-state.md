@@ -478,16 +478,16 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 | --- | --- | --- |
 | **This component alone** | 44.3 KB | 10.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **51.8 KB** | **13.1 KB** |
-| With Lit – the first component on a page | 72.9 KB | 20.0 KB |
+| **Added to a page that already has Lit** | **53.4 KB** | **13.5 KB** |
+| With Lit – the first component on a page | 74.4 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -495,11 +495,11 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of steps replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | steps: first render, 10 nodes; update 0.1 ms |
-| 1,000 items | 1.2 ms | steps: first render, 10 nodes; update 0.1 ms |
+| First render | **0.9 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of steps replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | steps: first render, 26 nodes; update 0.1 ms |
+| 1,000 items | 1.5 ms | steps: first render, 26 nodes; update 0.1 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 
@@ -507,7 +507,7 @@ What it renders doesn't grow with steps (tested to 1,000 items).
 
 ### Runtime
 
-- At rest with the demo's data: **4 timer callbacks/s** on screen, **4 timer callbacks/s** scrolled away, **4 timer callbacks/s** under reduced motion (measured).
+- At rest with the demo's data: **3 timer callbacks/s** on screen, **3 timer callbacks/s** scrolled away, **3 timer callbacks/s** under reduced motion (measured).
 - No animation-frame loop.
 - Timers: `setInterval, cleared`, `setTimeout`.
 - 1 infinite CSS animation.

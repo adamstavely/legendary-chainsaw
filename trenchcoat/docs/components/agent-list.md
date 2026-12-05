@@ -429,22 +429,22 @@ The groups are sections named by their headings, and each row is a button whose 
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.3 KB | 6.1 KB |
+| **This component alone** | 19.3 KB | 6.2 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **27.7 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 48.4 KB | 15.4 KB |
+| **Added to a page that already has Lit** | **29.5 KB** | **9.3 KB** |
+| With Lit – the first component on a page | 50.2 KB | 16.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -453,12 +453,12 @@ The groups are sections named by their headings, and each row is a button whose 
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.5 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of agents replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | agents: first render, 1,822 nodes; update 2.8 ms |
-| 1,000 items | 97 ms | agents: first render, 17,842 nodes; update 26 ms |
+| Typical update | **0.5 ms** | one item of agents replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | agents: first render, 1,822 nodes; update 2.7 ms |
+| 1,000 items | 93 ms | agents: first render, 17,842 nodes; update 26 ms |
 
-1,000 items of agents: 97 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
+1,000 items of agents: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

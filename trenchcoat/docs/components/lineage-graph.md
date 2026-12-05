@@ -472,16 +472,16 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
 | --- | --- | --- |
 | **This component alone** | 40.1 KB | 10.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/layered-graph` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **50.0 KB** | **13.7 KB** |
-| With Lit – the first component on a page | 72.6 KB | 21.2 KB |
+| **Added to a page that already has Lit** | **51.8 KB** | **14.2 KB** |
+| With Lit – the first component on a page | 74.3 KB | 21.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,11 +489,11 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
+| First render | **2.1 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of columns replaced |
-| First on the page | 117 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | columns: first render, 83 nodes; update 0.1 ms |
-| 1,000 items | 1.5 ms | columns: first render, 83 nodes; update 0.3 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | columns: first render, 83 nodes; update 0.3 ms |
+| 1,000 items | 2.5 ms | columns: first render, 83 nodes; update 0.4 ms |
 
 What it renders doesn't grow with columns (tested to 1,000 items).
 

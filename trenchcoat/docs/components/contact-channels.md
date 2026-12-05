@@ -451,16 +451,16 @@ confirmed in a polite status message.
 | --- | --- | --- |
 | **This component alone** | 17.8 KB | 6.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/masked-rows` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.3 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 49.0 KB | 16.3 KB |
+| **Added to a page that already has Lit** | **29.1 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 50.7 KB | 16.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,13 +468,13 @@ confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 158 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of channels replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | channels: first render, 1,943 nodes; update 3.0 ms |
-| 1,000 items | 105 ms | channels: first render, 19,043 nodes; update 24 ms |
+| First render | **3.3 ms** | the gallery demo's data, 158 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of channels replaced |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | channels: first render, 1,943 nodes; update 4.3 ms |
+| 1,000 items | 107 ms | channels: first render, 19,043 nodes; update 22 ms |
 
-1,000 items of channels: 105 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
+1,000 items of channels: 107 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

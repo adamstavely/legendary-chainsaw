@@ -440,16 +440,16 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 | --- | --- | --- |
 | **This component alone** | 27.6 KB | 8.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.1 KB** | **11.3 KB** |
-| With Lit – the first component on a page | 59.8 KB | 18.7 KB |
+| **Added to a page that already has Lit** | **38.9 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 61.5 KB | 19.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -457,13 +457,13 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 667 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | items: first render, 1,423 nodes; update 4.2 ms |
-| 1,000 items | 102 ms | items: first render, 14,023 nodes; update 17 ms |
+| First render | **2.5 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of items replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | items: first render, 1,423 nodes; update 2.4 ms |
+| 1,000 items | 106 ms | items: first render, 14,023 nodes; update 12 ms |
 
-1,000 items of items: 102 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
+1,000 items of items: 106 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

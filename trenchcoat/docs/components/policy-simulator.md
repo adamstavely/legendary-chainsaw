@@ -364,15 +364,15 @@ shows an alert with `errorLabel`.
 | --- | --- | --- |
 | **This component alone** | 33.6 KB | 9.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **43.1 KB** | **12.0 KB** |
-| With Lit – the first component on a page | 63.8 KB | 18.7 KB |
+| **Added to a page that already has Lit** | **45.0 KB** | **12.5 KB** |
+| With Lit – the first component on a page | 65.6 KB | 19.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -380,13 +380,13 @@ shows an alert with `errorLabel`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of ruleClasses replaced |
-| First on the page | 74 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.1 ms | ruleClasses: first render, 227 nodes; update 0.2 ms |
-| 1,000 items | 14 ms | ruleClasses: first render, 1,127 nodes; update 0.9 ms |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | ruleClasses: first render, 227 nodes; update 0.1 ms |
+| 1,000 items | 7.6 ms | ruleClasses: first render, 1,127 nodes; update 0.9 ms |
 
-1,000 items of ruleClasses: 14 ms, 1,127 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of ruleClasses: 7.6 ms, 1,127 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -516,8 +516,8 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 | --- | --- | --- |
 | **This component alone** | 22.8 KB | 7.5 KB |
 | Lit · the library every element is built on, the parts it uses | 22.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
@@ -532,8 +532,8 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 | [color-picker](color-picker.md) · Element it renders | 26.2 KB | – |
 | [embed-widget](embed-widget.md) · Element it renders | 18.9 KB | – |
 | [tag-input](tag-input.md) · Element it renders | 17.1 KB | – |
-| **Added to a page that already has Lit** | **202.6 KB** | **51.9 KB** |
-| With Lit – the first component on a page | 225.0 KB | 59.5 KB |
+| **Added to a page that already has Lit** | **204.4 KB** | **52.5 KB** |
+| With Lit – the first component on a page | 226.7 KB | 60.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -541,11 +541,11 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | the gallery demo's data, 274 DOM nodes – to layout, median of 7 |
+| First render | **4.0 ms** | the gallery demo's data, 270 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of swatches replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | swatches: first render, 274 nodes; update 0.3 ms |
-| 1,000 items | 3.5 ms | swatches: first render, 274 nodes; update 0.3 ms |
+| First on the page | 32 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | swatches: first render, 270 nodes; update 0.3 ms |
+| 1,000 items | 3.4 ms | swatches: first render, 270 nodes; update 0.2 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

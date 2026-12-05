@@ -502,7 +502,7 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -510,14 +510,14 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 | --- | --- | --- |
 | **This component alone** | 48.1 KB | 12.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **56.0 KB** | **15.1 KB** |
-| With Lit – the first component on a page | 78.7 KB | 22.6 KB |
+| **Added to a page that already has Lit** | **57.6 KB** | **15.6 KB** |
+| With Lit – the first component on a page | 80.2 KB | 23.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -525,11 +525,11 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of accept replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.2 ms | accept: first render, 30 nodes; update 0.2 ms |
-| 1,000 items | 2.7 ms | accept: first render, 30 nodes; update 0.5 ms |
+| First render | **0.9 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of accept replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | accept: first render, 31 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | accept: first render, 31 nodes; update 0.1 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 

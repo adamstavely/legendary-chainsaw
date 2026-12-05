@@ -469,22 +469,22 @@ active”, or “No filters”. `disabled` marks every option `aria-disabled`.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 33.7 KB | 8.7 KB |
+| **This component alone** | 33.9 KB | 8.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **44.4 KB** | **11.9 KB** |
-| With Lit – the first component on a page | 67.1 KB | 19.4 KB |
+| **Added to a page that already has Lit** | **46.4 KB** | **12.6 KB** |
+| With Lit – the first component on a page | 69.0 KB | 20.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -492,12 +492,12 @@ active”, or “No filters”. `disabled` marks every option `aria-disabled`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.3 ms** | the gallery demo's data, 142 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of groups replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 1205 ms | groups: first render, 260,038 nodes; update 125 ms |
+| First render | **4.6 ms** | the gallery demo's data, 170 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of groups replaced |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 1393 ms | groups: first render, 302,549 nodes; update 110 ms |
 
-Windowed: 10,000 items of groups render 260,038 nodes in 1205 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of groups render 302,549 nodes in 1393 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -565,22 +565,22 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 47.5 KB | 13.0 KB |
+| **This component alone** | 47.6 KB | 13.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **57.6 KB** | **16.2 KB** |
-| With Lit – the first component on a page | 80.3 KB | 23.7 KB |
+| **Added to a page that already has Lit** | **59.5 KB** | **17.0 KB** |
+| With Lit – the first component on a page | 82.2 KB | 24.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -588,12 +588,12 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 372 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of conversations replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 10 ms | conversations: first render, 611 nodes; update 6.9 ms |
+| First render | **3.0 ms** | the gallery demo's data, 371 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of conversations replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 14 ms | conversations: first render, 610 nodes; update 8.1 ms |
 
-Windowed: 10,000 items of conversations render 611 nodes in 10 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of conversations render 610 nodes in 14 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

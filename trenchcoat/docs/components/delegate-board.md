@@ -461,7 +461,7 @@ hidden tasks.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -469,15 +469,15 @@ hidden tasks.
 | --- | --- | --- |
 | **This component alone** | 40.1 KB | 11.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **48.7 KB** | **13.8 KB** |
-| With Lit – the first component on a page | 71.4 KB | 21.3 KB |
+| **Added to a page that already has Lit** | **50.5 KB** | **14.4 KB** |
+| With Lit – the first component on a page | 73.1 KB | 21.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,13 +485,13 @@ hidden tasks.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.9 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
-| Typical update | **1.2 ms** | one item of tasks replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | tasks: first render, 1,601 nodes; update 5.2 ms |
-| 1,000 items | 84 ms | tasks: first render, 15,495 nodes; update 30 ms |
+| First render | **1.6 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of tasks replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.0 ms | tasks: first render, 1,601 nodes; update 3.6 ms |
+| 1,000 items | 78 ms | tasks: first render, 15,495 nodes; update 36 ms |
 
-1,000 items of tasks: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
+1,000 items of tasks: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

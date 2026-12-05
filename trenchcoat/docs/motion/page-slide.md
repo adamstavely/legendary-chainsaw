@@ -277,16 +277,16 @@ of your own if it matters.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 7.4 KB | 3.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **14.2 KB** | **5.4 KB** |
-| With Lit – the first component on a page | 33.8 KB | 11.8 KB |
+| **Added to a page that already has Lit** | **15.8 KB** | **5.9 KB** |
+| With Lit – the first component on a page | 35.6 KB | 12.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -296,9 +296,9 @@ of your own if it matters.
 | --- | --- | --- |
 | First render | **0.2 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of order replaced |
-| First on the page | 1.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.3 ms | order: first render, 0 nodes; update 0.0 ms |
-| 1,000 items | 0.1 ms | order: first render, 0 nodes; update 0.1 ms |
+| First on the page | 1.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | order: first render, 0 nodes; update 0.0 ms |
+| 1,000 items | 0.3 ms | order: first render, 0 nodes; update 0.1 ms |
 
 What it renders doesn't grow with order (tested to 1,000 items).
 

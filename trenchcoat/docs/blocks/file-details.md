@@ -433,7 +433,7 @@ itself, including who isn't authorized in the share panel.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -442,10 +442,10 @@ itself, including who isn't authorized in the share panel.
 | **This piece alone** | 8.8 KB | 3.7 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/summary-shell` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/team-flag` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.6 KB | – |
@@ -456,8 +456,8 @@ itself, including who isn't authorized in the share panel.
 | [share-panel](../components/share-panel.md) · Element it renders | 25.3 KB | – |
 | [file-summary](../components/file-summary.md) · Element it renders | 21.9 KB | – |
 | [team-flag-picker](../components/team-flag-picker.md) · Element it renders | 7.9 KB | – |
-| **Added to a page that already has Lit** | **124.7 KB** | **34.0 KB** |
-| With Lit – the first component on a page | 146.9 KB | 41.5 KB |
+| **Added to a page that already has Lit** | **126.5 KB** | **34.5 KB** |
+| With Lit – the first component on a page | 148.6 KB | 42.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -465,9 +465,9 @@ itself, including who isn't authorized in the share panel.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | default properties, 43 DOM nodes – to layout, median of 7 |
+| First render | **1.0 ms** | default properties, 43 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

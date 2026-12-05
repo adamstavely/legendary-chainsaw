@@ -4,12 +4,12 @@
 
 # Comment Thread
 
-**AI & chat**
+**Workspace & sessions**
 
 One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 
 - **Element:** `<tc-comment-thread>`
-- **Size:** 12.4 KB gzip · 42.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 42.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -37,6 +37,9 @@ fails, the thread says so and offers Try again. Times read as “12min ago” an
 - A comment anchored to a cell, paragraph or design element, where an assistant can be asked to act on it.
 - Showing what an assistant changed in reply to a request, with the details one click away.
 - A short exchange – a handful of replies – about one thing.
+- Which one: `comment-thread` for one comment and its replies, with an assistant answering; `comments-panel` for every
+  comment on a document – filters, resolve, `/edit` commands and a field for new comments. Both draw a comment the same
+  way (avatar, name, time, text, the `/edit` tag), so a comment looks alike in either.
 
 ### When not to use
 
@@ -48,7 +51,7 @@ fails, the thread says so and offers Try again. Times read as “12min ago” an
 
 *Turn on “Show anatomy” on the example to see each part numbered on the live component.*
 
-2. **Message** `.ui-ct__msg` – avatar, name, time and text
+2. **Message** `.ui-ct__msg` – avatar, name, time and text: the shared comment pieces (`.tc-comment__meta`,
 3. **Status line** `.ui-ct__status-btn` – what the assistant did; folds open its details
 4. **Reply field** `.ui-ct__composer` – the input and the send button; left out with `readonly`
 
@@ -212,14 +215,15 @@ export class CommentThreadExample {
 | Custom property | Value | Look |
 | --- | --- | --- |
 | `--tc-comment-thread-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` | both, clean |
+| `--tc-comment-avatar-ring` | `var(--tc-comment-thread-avatar-ring)` | both |
 | `--tc-comment-thread-step` | `60ms` | both |
 | `--tc-comment-thread-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | clean |
 | `--tc-comment-thread-min-height` | `0px` | not set – this fallback applies |
 | `--tc-comment-thread-max-height` | `340px` | not set – this fallback applies |
 
-#### Design tokens it reads (75)
+#### Design tokens it reads (66)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-md`, `--tc-avatar-sm`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-comment-thread-d`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-badge`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-comment-thread-d`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -445,7 +449,7 @@ discount… Edited 3 cells in Pricing”), and a failure as
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/comment, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/controllers | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | itself | – |
 
@@ -461,24 +465,25 @@ discount… Edited 3 cells in Pricing”), and a failure as
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 30.8 KB | 9.1 KB |
+| **This component alone** | 26.7 KB | 8.2 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/comment` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **40.2 KB** | **11.9 KB** |
-| With Lit – the first component on a page | 60.8 KB | 18.7 KB |
+| **Added to a page that already has Lit** | **42.2 KB** | **12.6 KB** |
+| With Lit – the first component on a page | 62.8 KB | 19.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,13 +491,13 @@ discount… Edited 3 cells in Pricing”), and a failure as
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of messages replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | messages: first render, 1,281 nodes; update 2.5 ms |
-| 1,000 items | 117 ms | messages: first render, 12,681 nodes; update 18 ms |
+| First render | **2.8 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of messages replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | messages: first render, 1,281 nodes; update 3.0 ms |
+| 1,000 items | 122 ms | messages: first render, 12,681 nodes; update 17 ms |
 
-1,000 items of messages: 117 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
+1,000 items of messages: 122 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

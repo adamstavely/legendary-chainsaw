@@ -355,9 +355,9 @@ is always in words.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 16.3 KB | 5.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -365,8 +365,8 @@ is always in words.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **23.7 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 43.3 KB | 14.0 KB |
+| **Added to a page that already has Lit** | **25.4 KB** | **8.0 KB** |
+| With Lit – the first component on a page | 45.1 KB | 14.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -374,13 +374,13 @@ is always in words.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of people replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | people: first render, 43 nodes; update 0.1 ms |
-| 1,000 items | 0.8 ms | people: first render, 43 nodes; update 0.1 ms |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | people: first render, 43 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | people: first render, 43 nodes; update 0.1 ms |
 
-1,000 items of people: 0.8 ms, 43 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of people: 0.9 ms, 43 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

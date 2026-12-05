@@ -471,8 +471,8 @@ groups. A `role="status"` says when the cURL command is copied.
 | --- | --- | --- |
 | **This component alone** | 26.2 KB | 8.4 KB |
 | Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
@@ -481,8 +481,8 @@ groups. A `role="status"` says when the cURL command is copied.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [json-viewer](json-viewer.md) · Element it renders | 47.6 KB | – |
-| **Added to a page that already has Lit** | **83.8 KB** | **23.8 KB** |
-| With Lit – the first component on a page | 105.1 KB | 30.8 KB |
+| **Added to a page that already has Lit** | **85.6 KB** | **24.4 KB** |
+| With Lit – the first component on a page | 106.9 KB | 31.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -490,11 +490,11 @@ groups. A `role="status"` says when the cURL command is copied.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
-| Typical update | **1.1 ms** | one item of redact replaced |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | redact: first render, 257 nodes; update 0.8 ms |
-| 1,000 items | 2.6 ms | redact: first render, 257 nodes; update 0.8 ms |
+| First render | **2.2 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of redact replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | redact: first render, 257 nodes; update 0.6 ms |
+| 1,000 items | 2.3 ms | redact: first render, 257 nodes; update 0.7 ms |
 
 What it renders doesn't grow with redact (tested to 1,000 items).
 

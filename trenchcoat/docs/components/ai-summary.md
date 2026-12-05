@@ -547,17 +547,17 @@ its placeholder.
 | --- | --- | --- |
 | **This component alone** | 41.6 KB | 11.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/summary-shell` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **53.4 KB** | **15.4 KB** |
-| With Lit – the first component on a page | 75.7 KB | 22.7 KB |
+| **Added to a page that already has Lit** | **55.2 KB** | **15.9 KB** |
+| With Lit – the first component on a page | 77.4 KB | 23.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -565,11 +565,11 @@ its placeholder.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of sources replaced |
-| First on the page | 84 ms | default properties; includes adding its CSS to the document |
+| First render | **1.4 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of sources replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
 | 100 items | 1.4 ms | sources: first render, 114 nodes; update 0.2 ms |
-| 1,000 items | 1.5 ms | sources: first render, 114 nodes; update 0.3 ms |
+| 1,000 items | 1.3 ms | sources: first render, 114 nodes; update 0.2 ms |
 
 What it renders doesn't grow with sources (tested to 1,000 items).
 

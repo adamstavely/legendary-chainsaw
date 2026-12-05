@@ -437,14 +437,14 @@ its message. Severity and the suggestion are words. `role="status"` announces th
 | --- | --- | --- |
 | **This piece alone** | 15.5 KB | 5.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [entity-timeline](../components/entity-timeline.md) · Element it renders | 17.5 KB | – |
 | [fact-sheet](../components/fact-sheet.md) · Element it renders | 16.1 KB | – |
@@ -459,8 +459,8 @@ its message. Severity and the suggestion are words. `role="status"` announces th
 | `src/vendor/agent-face/engine/random.ts` · Dependency | 0.2 KB | – |
 | `src/vendor/agent-face/element/index.ts` · Dependency | 0.1 KB | – |
 | `src/vendor/agent-face/element/no-dom.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **74.6 KB** | **21.1 KB** |
-| With Lit – the first component on a page | 96.5 KB | 28.3 KB |
+| **Added to a page that already has Lit** | **76.7 KB** | **21.8 KB** |
+| With Lit – the first component on a page | 98.5 KB | 29.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,9 +468,9 @@ its message. Severity and the suggestion are words. `role="status"` announces th
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | default properties, 28 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| First render | **0.5 ms** | default properties, 28 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

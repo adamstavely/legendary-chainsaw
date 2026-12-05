@@ -375,16 +375,16 @@ lifelines, bars and frames are drawn and hidden. A live run says each new messag
 | --- | --- | --- |
 | **This component alone** | 27.2 KB | 8.0 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.9 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 55.6 KB | 17.1 KB |
+| **Added to a page that already has Lit** | **36.7 KB** | **10.8 KB** |
+| With Lit – the first component on a page | 57.3 KB | 17.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -392,13 +392,13 @@ lifelines, bars and frames are drawn and hidden. A live run says each new messag
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | the gallery demo's data, 213 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 213 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of messages replaced |
-| First on the page | 77 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | messages: first render, 782 nodes; update 1.4 ms |
-| 1,000 items | 75 ms | messages: first render, 6,782 nodes; update 7.5 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.1 ms | messages: first render, 782 nodes; update 0.7 ms |
+| 1,000 items | 39 ms | messages: first render, 6,782 nodes; update 6.5 ms |
 
-1,000 items of messages: 75 ms. It renders every item, so a first render passes 50 ms (a long task) at about 670 items – page or filter longer lists.
+1,000 items of messages: 39 ms, 6,782 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

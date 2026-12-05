@@ -442,25 +442,25 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.5 KB | 6.8 KB |
+| **This component alone** | 21.1 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.6 KB** | **11.6 KB** |
-| With Lit – the first component on a page | 56.3 KB | 18.3 KB |
+| **Added to a page that already has Lit** | **38.1 KB** | **12.3 KB** |
+| With Lit – the first component on a page | 58.7 KB | 19.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,11 +468,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 79 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of weeks replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | weeks: first render, 79 nodes; update 0.2 ms |
-| 1,000 items | 1.2 ms | weeks: first render, 79 nodes; update 0.4 ms |
+| First render | **0.8 ms** | the gallery demo's data, 79 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of weeks replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | weeks: first render, 79 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | weeks: first render, 79 nodes; update 0.3 ms |
 
 What it renders doesn't grow with weeks (tested to 1,000 items).
 

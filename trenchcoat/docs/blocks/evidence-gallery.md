@@ -440,8 +440,8 @@ announce themselves as they do on their own; each tile's badge says its attestat
 | **This piece alone** | 7.3 KB | 3.3 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -451,8 +451,8 @@ announce themselves as they do on their own; each tile's badge says its attestat
 | [data-table](../components/data-table.md) · Element it renders | 49.5 KB | – |
 | [image-grid](../components/image-grid.md) · Element it renders | 43.0 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **145.5 KB** | **35.7 KB** |
-| With Lit – the first component on a page | 168.1 KB | 43.4 KB |
+| **Added to a page that already has Lit** | **147.3 KB** | **36.3 KB** |
+| With Lit – the first component on a page | 169.9 KB | 43.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -460,9 +460,9 @@ announce themselves as they do on their own; each tile's badge says its attestat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | default properties, 100 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

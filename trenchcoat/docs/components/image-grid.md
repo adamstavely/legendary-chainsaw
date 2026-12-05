@@ -493,8 +493,8 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 | --- | --- | --- |
 | **This component alone** | 45.6 KB | 12.6 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -502,8 +502,8 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **54.8 KB** | **15.4 KB** |
-| With Lit – the first component on a page | 78.1 KB | 23.1 KB |
+| **Added to a page that already has Lit** | **56.7 KB** | **15.9 KB** |
+| With Lit – the first component on a page | 79.8 KB | 23.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -511,13 +511,13 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of tiles replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | tiles: first render, 1,197 nodes; update 1.1 ms |
-| 1,000 items | 136 ms | tiles: first render, 11,772 nodes; update 7.8 ms |
+| First render | **3.1 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of tiles replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 23 ms | tiles: first render, 1,197 nodes; update 1.5 ms |
+| 1,000 items | 152 ms | tiles: first render, 11,772 nodes; update 7.7 ms |
 
-1,000 items of tiles: 136 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
+1,000 items of tiles: 152 ms. It renders every item, so a first render passes 50 ms (a long task) at about 330 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

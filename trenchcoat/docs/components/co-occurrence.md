@@ -459,17 +459,17 @@ message.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.0 KB | 7.4 KB |
+| **This component alone** | 25.2 KB | 7.5 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.7 KB** | **9.6 KB** |
-| With Lit – the first component on a page | 54.5 KB | 16.9 KB |
+| **Added to a page that already has Lit** | **34.7 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 56.5 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -477,13 +477,13 @@ message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 234 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of entities replaced |
-| First on the page | 35 ms | default properties; includes adding its CSS to the document |
-| 100 items | 27 ms | entities: first render, 3,312 nodes; update 12 ms |
-| 1,000 items | 315 ms | entities: first render, 32,472 nodes; update 152 ms |
+| First render | **3.9 ms** | the gallery demo's data, 234 DOM nodes – to layout, median of 7 |
+| Typical update | **1.6 ms** | one item of entities replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 33 ms | entities: first render, 3,312 nodes; update 13 ms |
+| 1,000 items | 247 ms | entities: first render, 32,472 nodes; update 140 ms |
 
-1,000 items of entities: 315 ms. It renders every item, so a first render passes 50 ms (a long task) at about 160 items – page or filter longer lists.
+1,000 items of entities: 247 ms. It renders every item, so a first render passes 50 ms (a long task) at about 200 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

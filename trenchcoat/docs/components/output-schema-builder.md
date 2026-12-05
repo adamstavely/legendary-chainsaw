@@ -549,9 +549,9 @@ item reads its key, value and type, with “?” after an optional key.
 | --- | --- | --- |
 | **This component alone** | 43.7 KB | 12.3 KB |
 | Lit · the library every element is built on, the parts it uses | 22.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -560,8 +560,8 @@ item reads its key, value and type, with “?” after an optional key.
 | [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
 | [code-block](code-block.md) · Element it renders | 32.3 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **161.9 KB** | **40.7 KB** |
-| With Lit – the first component on a page | 184.9 KB | 48.3 KB |
+| **Added to a page that already has Lit** | **163.7 KB** | **41.2 KB** |
+| With Lit – the first component on a page | 186.6 KB | 48.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -569,13 +569,13 @@ item reads its key, value and type, with “?” after an optional key.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 271 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of value replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | value: first render, 3,357 nodes; update 3.2 ms |
-| 1,000 items | 188 ms | value: first render, 33,478 nodes; update 25 ms |
+| First render | **4.1 ms** | the gallery demo's data, 264 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of value replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | value: first render, 3,350 nodes; update 3.3 ms |
+| 1,000 items | 161 ms | value: first render, 33,471 nodes; update 21 ms |
 
-1,000 items of value: 188 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
+1,000 items of value: 161 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

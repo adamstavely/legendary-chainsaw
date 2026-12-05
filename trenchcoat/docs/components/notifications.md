@@ -530,8 +530,8 @@ and “Notification dismissed” after those actions.
 | **This component alone** | 43.6 KB | 12.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -540,8 +540,8 @@ and “Notification dismissed” after those actions.
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **61.9 KB** | **18.4 KB** |
-| With Lit – the first component on a page | 83.8 KB | 25.6 KB |
+| **Added to a page that already has Lit** | **63.8 KB** | **19.0 KB** |
+| With Lit – the first component on a page | 85.6 KB | 26.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -553,7 +553,7 @@ and “Notification dismissed” after those actions.
 | Typical update | **0.1 ms** | one item of items replaced |
 | First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
 | 100 items | 0.6 ms | items: first render, 9 nodes; update 0.0 ms |
-| 1,000 items | 0.9 ms | items: first render, 9 nodes; update 0.2 ms |
+| 1,000 items | 1.0 ms | items: first render, 9 nodes; update 0.3 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

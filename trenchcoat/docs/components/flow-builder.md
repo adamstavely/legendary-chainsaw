@@ -499,16 +499,16 @@ status message.
 | --- | --- | --- |
 | **This component alone** | 32.6 KB | 9.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [workflow-canvas](workflow-canvas.md) · Element it renders | 39.0 KB | – |
-| **Added to a page that already has Lit** | **79.2 KB** | **21.1 KB** |
-| With Lit – the first component on a page | 101.4 KB | 28.4 KB |
+| **Added to a page that already has Lit** | **81.0 KB** | **21.6 KB** |
+| With Lit – the first component on a page | 103.1 KB | 28.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -516,11 +516,11 @@ status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of options replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | options: first render, 257 nodes; update 0.3 ms |
-| 1,000 items | 1.8 ms | options: first render, 257 nodes; update 0.2 ms |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | options: first render, 257 nodes; update 0.2 ms |
+| 1,000 items | 1.6 ms | options: first render, 257 nodes; update 0.1 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 
