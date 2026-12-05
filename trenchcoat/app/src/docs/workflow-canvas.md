@@ -1,13 +1,13 @@
 ---
 pattern: button
 status: new
-related: step-picker, step-inspector, playbook-canvas, agent-graph
+related: flow-builder, step-picker, step-inspector, playbook-canvas
 ---
 
 ## Overview
 
 An agent workflow drawn as a node graph. Each step is a compact card: its kind's icon, the kind (Trigger, AI, Tool,
-Condition, Approval, Output), the title, a one-line summary and, during a run, its status in a mark and a word.
+Condition, Approval, Output, Wait), the title, a one-line summary and, during a run, its status in a mark and a word.
 Curved connectors with arrowheads join the steps, labelled where a branch needs it ("over 10k"). While a run is in
 flight, the steps colour by status and the connector into the running step flows.
 
@@ -15,6 +15,11 @@ People build the workflow on the canvas. They drag steps to arrange them and dra
 another step to connect them. The keyboard does everything the pointer does: move a step, connect it from a menu,
 add a step after it, or remove it. The same graph is also a list of steps and where each one leads, for screen
 readers and narrow screens.
+
+**Workflow canvas or flow builder?** Both edit a workflow of typed steps and show a run, with the same step kinds,
+labels, icons and step picker. Use the workflow canvas when steps connect freely – several outputs, paths that loop
+back or never rejoin – or when the layout itself matters and people arrange it by hand. For a simple, mostly linear
+automation with If / else paths that join again, built top to bottom without arranging anything, use `flow-builder`.
 
 ## When to use
 
@@ -24,6 +29,8 @@ readers and narrow screens.
 
 ## When not to use
 
+- A linear automation – a trigger, steps in order and If / else paths that join again – use `flow-builder`, which lays
+  it out for you and has undo and a test run.
 - A playbook set out phase by phase, without a free layout – use `playbook-canvas`.
 - Agents calling tools as a live network, laid out for you – use `agent-graph`.
 - Adding a step from a catalogue – use `step-picker`, opened from this canvas's `tc-add-request`.

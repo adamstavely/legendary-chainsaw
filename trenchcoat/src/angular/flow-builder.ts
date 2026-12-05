@@ -31,11 +31,15 @@ export class FlowBuilder {
   @Input() set flow(v: TcFlowBuilder["flow"]) {
     this.#el.flow = v;
   }
-  /** The steps the + menu offers */
+  /** The steps the + picker offers */
   @Input() set options(v: TcFlowBuilder["options"]) {
     this.#el.options = v;
   }
-  /** Labels and icons for kinds, merged over the defaults */
+  /** The picker's groups, in order – the step picker's own by default (Triggers, AI, Tools, Logic, People, Output) */
+  @Input() set groups(v: TcFlowBuilder["groups"]) {
+    this.#el.groups = v;
+  }
+  /** Labels and icons for kinds, merged over the shared workflow kinds (also passed to the picker) */
   @Input() set kinds(v: TcFlowBuilder["kinds"]) {
     this.#el.kinds = v;
   }

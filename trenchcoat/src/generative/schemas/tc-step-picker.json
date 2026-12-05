@@ -88,7 +88,7 @@
         },
         "kind": {
           "$ref": "#/definitions/WorkflowKind",
-          "description": "The kind of step it adds – sets the icon (trigger, llm, tool, condition, approval, output, or your own)"
+          "description": "The kind of step it adds – sets the icon (trigger, llm, tool, condition, approval, output, wait, or your own)"
         },
         "label": {
           "type": "string"
@@ -128,7 +128,8 @@
             "llm",
             "output",
             "tool",
-            "trigger"
+            "trigger",
+            "wait"
           ]
         },
         {

@@ -57,7 +57,7 @@
         },
         "additionalProperties": false
       },
-      "description": "Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output)"
+      "description": "Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output, wait)"
     },
     "statusLabels": {
       "type": "object",
@@ -131,7 +131,8 @@
             "llm",
             "output",
             "tool",
-            "trigger"
+            "trigger",
+            "wait"
           ]
         },
         {
