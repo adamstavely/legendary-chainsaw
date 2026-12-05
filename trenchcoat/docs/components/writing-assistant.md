@@ -9,7 +9,7 @@
 AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 
 - **Element:** `<tc-writing-assistant>`
-- **Size:** 13.0 KB gzip · 51.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.4 KB gzip · 52.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,7 +181,7 @@ export class WritingAssistantExample {
 | `speech` | `speech` | `"auto" \| "simulate"` | `"auto"` | "auto" uses real speech recognition when the browser has it and shows an error otherwise (or plays the sample take with `demo`); "simulate" always plays a sample take |
 | `demo` | `demo` | `boolean` | `false` | Demo mode: the sample writer answers without a warning, and dictation plays the sample take where the browser has no speech recognition |
 | `dictation` | `dictation` | `string` | `"Write a friendly reminder that the report is due on Friday"` | Sample sentence for simulated dictation |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

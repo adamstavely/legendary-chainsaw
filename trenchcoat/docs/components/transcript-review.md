@@ -9,7 +9,7 @@
 Recorded audio or video with a transcript that follows playback – speakers, timestamps, recognition confidence and low-confidence segments to verify
 
 - **Element:** `<tc-transcript-review>`
-- **Size:** 18.5 KB gzip · 64.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.9 KB gzip · 65.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,7 +212,7 @@ export class TranscriptReviewExample {
 | `maxHeight` | `max-height` | `number` | `360` | The tallest the list grows, in px, before it scrolls |
 | `totalDuration` | – | `` | – | The recording's length in seconds: `duration`, else what the media reports, else the last segment's end |
 | `currentSegment` | – | `TranscriptSegment \| null` | – | The segment being played, if any |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

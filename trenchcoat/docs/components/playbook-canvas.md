@@ -9,7 +9,7 @@
 An agent workflow, phase by phase – triggers, intake, context, analysis and review as steps you add and order, with review gates, versions and a dry run
 
 - **Element:** `<tc-playbook-canvas>`
-- **Size:** 28.3 KB gzip · 114.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.7 KB gzip · 116.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,7 +198,7 @@ export class PlaybookCanvasExample {
 | `gateReviewers` | – | `GateReviewer[] \| undefined` | `undefined` | Reviewers offered by review steps' gates; unset: the gate's defaults |
 | `gateViews` | – | `GateView[] \| undefined` | `undefined` | What a reviewer can see, offered by review steps' gates; unset: the gate's defaults |
 | `gateActions` | – | `GateActionOption[] \| undefined` | `undefined` | Actions offered by review steps' gates; unset: the gate's defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

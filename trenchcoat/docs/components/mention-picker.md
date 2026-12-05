@@ -9,7 +9,7 @@
 The / and @ picker inside a composer – grouped results, arrow keys and Enter, and the pick lands as a chip
 
 - **Element:** `<tc-mention-picker>`
-- **Size:** 15.5 KB gzip · 50.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.9 KB gzip · 52.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -221,7 +221,7 @@ export class MentionPickerExample {
 | `disabled` | `disabled` | `boolean` | `false` | Never opens |
 | `open` | – | `` | – | Whether the list is open |
 | `attached` | – | `HTMLElement \| null` | – | The field it is attached to |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

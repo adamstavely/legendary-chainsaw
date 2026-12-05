@@ -9,7 +9,7 @@
 The images behind a set of claims – filter by attestation, compare and download in the image grid, and each item's attestation and linked-claim count in a sortable table beside it (uses `@adamstavely/trenchcoat/react`: `segmented-control`, `image-grid`, `data-table`)
 
 - **Element:** `<tc-evidence-gallery>`
-- **Size:** 35.7 KB gzip · 145.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 36.1 KB gzip · 147.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,7 +172,7 @@ export class EvidenceGalleryExample {
 | `attestationLabels` | – | `Partial<Record<Attestation, string>>` | `{}` | Words for the attestation states, merged over defaultAttestationLabels |
 | `heading` | `heading` | `string` | `"Evidence"` | The grid's heading |
 | `subtitle` | `subtitle` | `string \| undefined` | `undefined` | A line under the grid's heading, e.g. the case or report it belongs to |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -9,7 +9,7 @@
 A reading list set in APA, MLA, Chicago (notes–bibliography), Harvard or IEEE, with live DOIs, tags, search and sort, Copy, and export as BibTeX, RIS or plain text
 
 - **Element:** `<tc-bibliography>`
-- **Size:** 12.7 KB gzip · 40.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 41.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -168,7 +168,7 @@ export class BibliographyExample {
 | `filter` | `filter` | `string` | `""` | Shows only references whose authors, title, container, year or tags hold this |
 | `filename` | `filename` | `string` | `"bibliography"` | The name exported files are saved under, before the extension |
 | `shown` | – | `Reference[]` | – | The references shown: filtered, then sorted |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

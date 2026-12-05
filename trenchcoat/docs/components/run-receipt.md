@@ -9,7 +9,7 @@
 What one agent run cost, set out like a receipt – run id with Copy, when, duration and status in words, line-item tables for models (calls, input, output and cached tokens), tools, web lookups and retries, the subtotal, cache savings and total, the costliest step with its share, and Open trace and Download CSV
 
 - **Element:** `<tc-run-receipt>`
-- **Size:** 8.7 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class RunReceiptExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for dates, numbers and amounts |
 | `hideTrace` | `hide-trace` | `boolean` | `false` | Hides Open trace |
 | `labels` | – | `Partial<RunReceiptLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

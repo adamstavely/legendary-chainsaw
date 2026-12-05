@@ -9,7 +9,7 @@
 A plain single-choice dropdown – a secondary-button trigger with the chosen option opens a list with a check on it, optional descriptions and disabled options, arrow keys and type-ahead
 
 - **Element:** `<tc-select>`
-- **Size:** 8.5 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class SelectExample {
 | `placement` | `placement` | `"auto" \| "bottom" \| "top"` | `"auto"` | Which side of the trigger the list opens on: "auto" (default) opens below unless there's more room above and too little below, as near the bottom of the window |
 | `disabled` | `disabled` | `boolean` | `false` | Turns the control off; the hidden form input is disabled too |
 | `name` | `name` | `string \| undefined` | `undefined` | Submits the chosen value with a native form, through a hidden input |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

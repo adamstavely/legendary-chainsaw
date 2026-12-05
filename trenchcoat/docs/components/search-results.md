@@ -9,7 +9,7 @@
 results of a search across files, grouped by file with the matched text marked, with match case, whole word and regular expression toggles, collapse all, and an optional replace preview.
 
 - **Element:** `<tc-search-results>`
-- **Size:** 10.9 KB gzip · 34.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,7 +199,7 @@ export class SearchResultsExample {
 | `maxHeight` | `max-height` | `number` | `480` | Height in px at which the results scroll |
 | `actions` | – | `SearchResultsActionItem[]` | `[]` | Buttons in the header, before Collapse all |
 | `labels` | – | `Partial<SearchResultsLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

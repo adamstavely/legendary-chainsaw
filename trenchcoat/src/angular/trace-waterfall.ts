@@ -67,7 +67,7 @@ export class TraceWaterfall {
   @Input() set sort(v: TcTraceWaterfall["sort"]) {
     this.#el.sort = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTraceWaterfall["look"]) {
     this.#el.look = v;
   }

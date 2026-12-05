@@ -9,7 +9,7 @@
 Lifts its child while it's dragged – it follows the pointer and leaves a gap, Escape cancels and it glides home, and where it lands is the page's call
 
 - **Element:** `<tc-drag-lift>`
-- **Size:** 4.9 KB gzip · 13.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.3 KB gzip · 14.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

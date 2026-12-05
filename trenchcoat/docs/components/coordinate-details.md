@@ -9,7 +9,7 @@
 Coordinates in text, checked and marked – hover, focus or right-click one for the place, decimal and DMS with Copy, mapping links and a map that loads only on request
 
 - **Element:** `<tc-coordinate-details>`
-- **Size:** 19.6 KB gzip · 64.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.2 KB gzip · 66.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,7 +193,7 @@ export class CoordinateDetailsExample {
 | `notFoundText` | `not-found-text` | `string` | `"No details for this place"` | What the card says when there are no details for a place |
 | `errorText` | `error-text` | `string` | `"Couldn't load the details."` | What the card says when the lookup failed |
 | `coordinates` | – | `CoordinateMatch[]` | – | The coordinates found in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

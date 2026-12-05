@@ -9,7 +9,7 @@
 A recipe ready to cook from – servings that scale every quantity (½, 1⅓), metric or imperial with oven temperatures converted, ingredients to tick off, and numbered steps with the current one marked and timers on the steps that name a time
 
 - **Element:** `<tc-recipe-card>`
-- **Size:** 10.1 KB gzip · 33.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class RecipeCardExample {
 | `checked` | – | `string[]` | `[]` | Ingredient ids ticked off |
 | `tickMs` | `tick-ms` | `number` | `1000` | How long one second of a timer lasts, in ms – 1000; shorter for tests and demos |
 | `labels` | – | `Partial<RecipeLabels>` | `{}` | Words to use instead of the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

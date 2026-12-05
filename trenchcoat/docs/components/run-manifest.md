@@ -9,7 +9,7 @@
 What it takes to reproduce a run – model, settings, instruction hash, sources, intent and the verification summary, ready to export
 
 - **Element:** `<tc-run-manifest>`
-- **Size:** 9.9 KB gzip · 34.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -211,7 +211,7 @@ export class RunManifestExample {
 | `stateLabels` | – | `Partial<Record<RunVerificationState, string>>` | `{}` | Names of the verification states |
 | `noun` | `noun` | `string` | `"claims"` | What the verified things are called, plural – "claims" |
 | `manifest` | – | `RunManifestRecord` | – | The whole record as data – what Copy writes as JSON and Export hands to the app |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

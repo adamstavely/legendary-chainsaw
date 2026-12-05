@@ -212,7 +212,8 @@ describe("tc-evidence-list", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-evidence-list description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
+        <tc-evidence-list look="standard" description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
+        <tc-evidence-list look="clean" description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
         <tc-evidence-list look="clean" .exhibits=${EXHIBITS} .selected=${"b"}></tc-evidence-list>
       </div>`);
       await finish(wrap);

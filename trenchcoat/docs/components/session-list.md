@@ -9,7 +9,7 @@
 sessions in a sidebar, pinned first and grouped by project or status, with status, unread dot, branch, time, Pin and Archive.
 
 - **Element:** `<tc-session-list>`
-- **Size:** 9.4 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class SessionListExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms; by default the element's own clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times, e.g. "en-GB"; by default the browser's |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

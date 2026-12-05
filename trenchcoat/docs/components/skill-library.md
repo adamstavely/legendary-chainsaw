@@ -9,7 +9,7 @@
 The skills a workspace has added, grouped by who made them – Built-in, your team, each plugin, the community – with a switch each, when it runs and when it was last used, Update when a newer version is out, search and source and on/off filters, and Add skill (Upload, From a URL, Create)
 
 - **Element:** `<tc-skill-library>`
-- **Size:** 10.3 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,7 +181,7 @@ export class SkillLibraryExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms, for "3 h ago"; without it, last used shows as a date |
 | `locale` | `locale` | `string \| undefined` | `undefined` | For dates and relative times |
 | `labels` | – | `Partial<SkillLibraryLabels>` | `{}` | Words to rename, merged over defaultSkillLibraryLabels; {n}, {on}, {name}, {version} and {when} are filled in |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

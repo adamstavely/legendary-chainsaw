@@ -58,7 +58,7 @@ describe("tc-version-history", () => {
   test("the host is the root and a region named by the heading; the header says which version is active", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("vhist");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Version history");
     expect(el.querySelector(".tc-head h3")!.textContent).toBe("Version history");

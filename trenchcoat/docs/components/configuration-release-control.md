@@ -9,7 +9,7 @@
 A configuration version moving through environments: the pipeline, a gate on evidence and approvals, confirmed promote and rollback
 
 - **Element:** `<tc-configuration-release-control>`
-- **Size:** 16.1 KB gzip · 66.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.5 KB gzip · 67.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -221,7 +221,7 @@ export class ConfigurationReleaseControlExample {
 | `suites` | – | `ReleaseSuite[]` | `[]` | Gate suites and their results; unset, the gate doesn't ask for any |
 | `findings` | – | `ReleaseFinding[]` | `[]` | Open findings linked to the candidate; blocking ones hold promotion unless waived |
 | `waivers` | – | `ReleaseWaiver[]` | `[]` | Waivers for conditional suites and blocking findings, with who granted them and when they expire |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

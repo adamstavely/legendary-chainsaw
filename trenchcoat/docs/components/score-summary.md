@@ -9,7 +9,7 @@
 NPS or CSAT results – the score in big type, the change since last time with a sparkline, the target, the bands with shares and counts, and a bar per score you can pick to filter comments
 
 - **Element:** `<tc-score-summary>`
-- **Size:** 13.5 KB gzip · 49.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class ScoreSummaryExample {
 | `labels` | – | `Partial<ScoreSummaryLabels>` | `{}` | Words the page can rename, merged over `defaultScoreSummaryLabels` |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `summary` | – | `ScoreSummaryResult` | – | The numbers shown: the total, NPS or CSAT, the bands and the counts |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

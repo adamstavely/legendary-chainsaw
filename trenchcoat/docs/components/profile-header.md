@@ -9,7 +9,7 @@
 The top of a person's or an account's page – picture or initials, name, status and tags, other names as chips, a line of key facts, the page's actions and a row of section tabs
 
 - **Element:** `<tc-profile-header>`
-- **Size:** 8.4 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class ProfileHeaderExample {
 | `tabs` | – | `ProfileTab[]` | `[]` | Tabs for the sections below; none hides the row |
 | `selected` | `selected` | `string \| undefined` | `undefined` | The selected tab's id; the first tab when unset. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `tabsLabel` | `tabs-label` | `string` | `"Sections"` | The tab row's name for screen readers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

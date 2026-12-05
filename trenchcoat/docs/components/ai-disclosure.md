@@ -9,7 +9,7 @@
 Marks AI-made content – an inline "AI-generated" / "AI-assisted" / "Edited by you" badge that opens what made it, its limits and whether a person reviewed it, with Report a problem – or a quiet notice at the top of an assistant panel saying it can be wrong and how to reach a person
 
 - **Element:** `<tc-ai-disclosure>`
-- **Size:** 11.3 KB gzip · 35.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 36.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -203,7 +203,7 @@ export class AiDisclosureExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<AiDisclosureLabels>` | `{}` | The words it uses, merged over defaultAiDisclosureLabels |
 | `open` | – | `` | – | Whether the mark's card is open |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

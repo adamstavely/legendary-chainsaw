@@ -9,7 +9,7 @@
 How fast each budget is being spent – spent against budget, the burn as a bar with a pace marker and Ahead, On or Behind pace in words, people and team, totals in the header and a sort by budget or burn
 
 - **Element:** `<tc-budget-burn>`
-- **Size:** 8.1 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,7 +179,7 @@ export class BudgetBurnExample {
 | `currency` | `currency` | `string` | `"USD"` | The budget's currency, an ISO 4217 code |
 | `peopleUnit` | `people-unit` | `string` | `"FTE"` | The unit people are counted in: "FTE", "people" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

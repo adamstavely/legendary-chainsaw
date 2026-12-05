@@ -9,7 +9,7 @@
 Inline markers for weak reasoning in an answer – circular, hedged then certain, self-contradicting or overconfident – each with an explanation
 
 - **Element:** `<tc-reasoning-flags>`
-- **Size:** 11.2 KB gzip · 33.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,7 +173,7 @@ export class ReasoningFlagsExample {
 | `noSummary` | `no-summary` | `boolean` | `false` | Hide the summary chip ("2 reasoning flags") |
 | `note` | `note` | `string` | `"Detected automatically – it may be wrong."` | The line at the foot of each card – that the flags are automatic and advisory |
 | `hoverDelay` | `hover-delay` | `number` | `300` | How long the pointer rests on a span or marker before its card opens, ms |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

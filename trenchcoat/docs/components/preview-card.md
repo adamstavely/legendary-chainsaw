@@ -9,7 +9,7 @@
 A gallery tile – a large preview above a one-line title and a two-line description; a picture or a live component scaled down from its design width, a badge, a horizontal list form and a loading skeleton, the whole card one link
 
 - **Element:** `<tc-preview-card>`
-- **Size:** 6.4 KB gzip · 19.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.8 KB gzip · 21.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class PreviewCardExample {
 | `href` | `href` | `string` | `""` | Where the card goes; without it the card is a button that fires tc-open |
 | `orientation` | `orientation` | `PreviewCardOrientation` | `"vertical"` | "vertical" puts the preview above the words; "horizontal" beside them, for a list |
 | `loading` | `loading` | `boolean` | `false` | Shows a placeholder while the card's content loads |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

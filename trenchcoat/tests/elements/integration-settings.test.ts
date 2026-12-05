@@ -55,6 +55,9 @@ describe("tc-integration-settings", () => {
     logo.setAttribute("data-logo", "");
     const el = await fixture<TcIntegrationSettings>(html`<tc-integration-settings name="Shopify" .logo=${logo} count="1284" meta="Connected"></tc-integration-settings>`);
     expect(el.dataset.ui).toBe("is");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Shopify settings");

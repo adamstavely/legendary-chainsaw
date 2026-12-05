@@ -9,7 +9,7 @@
 Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
 
 - **Element:** `<tc-combobox>`
-- **Size:** 15.0 KB gzip · 52.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.3 KB gzip · 53.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class ComboboxExample {
 | `disabled` | `disabled` | `boolean` | `false` | Can't be changed or focused; also disabled inside a disabled &lt;fieldset> |
 | `required` | `required` | `boolean` | `false` | At least one value must be picked before the form submits |
 | `invalid` | `invalid` | `boolean` | `false` | Shows the field as invalid (red edge, aria-invalid on the input) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

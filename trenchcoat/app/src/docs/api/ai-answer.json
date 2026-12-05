@@ -3,7 +3,7 @@
   {
    "tag": "tc-ai-answer",
    "className": "TcAiAnswer",
-   "description": "An assistant's answer with its sources, citation chips, the quoted passages behind them, actions, feedback and follow-up questions.",
+   "description": "An assistant's answer with its sources, citation chips, actions, feedback and follow-up questions.",
    "properties": [
     {
      "name": "question",
@@ -27,14 +27,6 @@
      "type": "string",
      "default": "\"\"",
      "description": "The answer text – may grow while `streaming` is set",
-     "readonly": false
-    },
-    {
-     "name": "segments",
-     "attribute": null,
-     "type": "AnswerSegment[]",
-     "default": "[]",
-     "description": "The answer as sentences that name the sources they rely on (by `id`) – used instead of `answer` when given",
      "readonly": false
     },
     {
@@ -126,59 +118,11 @@
      "readonly": false
     },
     {
-     "name": "pagesRead",
-     "attribute": "pages-read",
-     "type": "number | undefined",
-     "default": "undefined",
-     "description": "Pages the model read while searching – shown beside the source count once the answer is done",
-     "readonly": false
-    },
-    {
-     "name": "preview",
-     "attribute": null,
-     "type": "string | null",
-     "default": "null",
-     "description": "The source whose passage is unfolded (its `id`, else its number; null: closed)",
-     "readonly": false
-    },
-    {
-     "name": "openHandled",
-     "attribute": "open-handled",
-     "type": "boolean",
-     "default": "false",
-     "description": "The app opens sources itself (it listens to tc-open-source): links don't navigate, and passages without a link get Open source too",
-     "readonly": false
-    },
-    {
-     "name": "actionLabel",
-     "attribute": "action-label",
-     "type": "string",
-     "default": "\"\"",
-     "description": "A button at the end of the last row that fires tc-action, e.g. \"Follow up\"",
-     "readonly": false
-    },
-    {
-     "name": "documents",
-     "attribute": null,
-     "type": "Record<string, string>",
-     "default": "{}",
-     "description": "Full text of the sources' documents, by document id (a source's `document`, else its id) – turns on View in document",
-     "readonly": false
-    },
-    {
-     "name": "loadDocument",
-     "attribute": null,
-     "type": "AnswerDocumentLoader | undefined",
-     "default": "undefined",
-     "description": "Loads a document's full text when `documents` doesn't have it – turns on View in document for every source",
-     "readonly": false
-    },
-    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -200,7 +144,7 @@
     {
      "name": "tc-feedback",
      "detail": "",
-     "description": "A thumb up, or a thumbs down once its reason is sent; detail `{ value: \"up\" | \"down\", reason?: string }`",
+     "description": "A thumb up, or a thumbs down once its reason is picked; detail `{ value: \"up\" | \"down\", reason?: string }`",
      "cancelable": false
     },
     {
@@ -232,30 +176,6 @@
      "detail": "",
      "description": "Retry on an interrupted answer, or Try now / Use <fallback> while unavailable; detail `{ model?, from }` (AnswerRetry). Cancelable – prevented, the state stays; otherwise it clears and the answer starts over",
      "cancelable": true
-    },
-    {
-     "name": "tc-preview-change",
-     "detail": "",
-     "description": "The unfolded passage changes; detail `{ preview: string | null }` (AnswerPreviewChange, null: closed). Cancelable: preventDefault() keeps `preview` as it is",
-     "cancelable": true
-    },
-    {
-     "name": "tc-open-source",
-     "detail": "",
-     "description": "Open source was pressed in a passage or the viewer, or a source card was clicked; detail `{ source: AnswerSource }`",
-     "cancelable": false
-    },
-    {
-     "name": "tc-source-open",
-     "detail": "",
-     "description": "View in document was pressed; detail `{ sourceId }` (AnswerSourceOpen). Cancelable – prevented, the viewer doesn't open (the page shows the document its own way)",
-     "cancelable": true
-    },
-    {
-     "name": "tc-action",
-     "detail": "",
-     "description": "The button named by `actionLabel` was pressed; detail: null",
-     "cancelable": false
     }
    ],
    "slots": [],
@@ -280,7 +200,6 @@
    ],
    "tokens": [
     "--tc-accent",
-    "--tc-accent-highlight",
     "--tc-accent-text",
     "--tc-action-ghost-bg-hover",
     "--tc-action-ghost-fg",
@@ -314,7 +233,9 @@
     "--tc-divider",
     "--tc-duration-base",
     "--tc-duration-fast",
+    "--tc-duration-instant",
     "--tc-duration-moderate",
+    "--tc-duration-quick",
     "--tc-duration-reveal-slow",
     "--tc-duration-shimmer",
     "--tc-duration-slow",
@@ -353,6 +274,7 @@
     "--tc-pill-px",
     "--tc-pill-radius",
     "--tc-radius-2xs",
+    "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-radius-xl",
@@ -370,6 +292,8 @@
     "--tc-space-4-5",
     "--tc-space-5",
     "--tc-space-6",
+    "--tc-status-success-fg",
+    "--tc-status-success-solid",
     "--tc-surface-inverse",
     "--tc-surface-raised",
     "--tc-surface-sunken",
@@ -463,52 +387,13 @@
      "type": "(retry: AnswerRetry) => void",
      "optional": true,
      "description": "Retry an interrupted answer, or Try now / Use <fallback> while unavailable – clear the state and ask again"
-    },
-    {
-     "name": "preview",
-     "type": "string | null",
-     "optional": true,
-     "description": "Id of the source whose passage is unfolded – controlled when defined (null: closed)"
-    },
-    {
-     "name": "defaultPreview",
-     "type": "string | null",
-     "optional": true,
-     "description": "Id of the source whose passage is unfolded at first (uncontrolled)"
-    },
-    {
-     "name": "onPreviewChange",
-     "type": "(id: string | null) => void",
-     "optional": true,
-     "description": "Called when the unfolded passage changes (null = closed)"
-    },
-    {
-     "name": "onOpenSource",
-     "type": "(source: AnswerSource) => void",
-     "optional": true,
-     "description": "Called by Open source. With it links don't navigate on their own – open the page yourself"
-    },
-    {
-     "name": "action",
-     "type": "{ label: string; onClick: () => void }",
-     "optional": true,
-     "description": "A button at the end of the last row, e.g. { label: \"Follow up\", onClick }"
-    },
-    {
-     "name": "onSourceOpen",
-     "type": "(sourceId: string, event: CustomEvent<AnswerSourceOpen>) => void",
-     "optional": true,
-     "description": "Called by View in document before the viewer opens; call `event.preventDefault()` to show the document your own way"
     }
    ],
    "hides": [
     "sources",
     "feedback",
     "animated",
-    "onCopy",
-    "preview",
-    "openHandled",
-    "actionLabel"
+    "onCopy"
    ],
    "events": {
     "tc-feedback-change": "onFeedbackChange",
@@ -517,11 +402,7 @@
     "tc-stop": "onStop",
     "tc-copy": "onCopy",
     "tc-continue": "onContinue",
-    "tc-retry": "onRetry",
-    "tc-preview-change": null,
-    "tc-open-source": "onOpenSource",
-    "tc-source-open": "onSourceOpen",
-    "tc-action": "onClick"
+    "tc-retry": "onRetry"
    }
   }
  ],
@@ -533,17 +414,13 @@
    "module": "@adamstavely/trenchcoat/ai-answer",
    "data": [
     "sources",
-    "segments",
     "animated",
     "followUps",
     "feedback",
     "feedbackReasons",
     "onRegenerate",
     "interrupted",
-    "unavailable",
-    "preview",
-    "documents",
-    "loadDocument"
+    "unavailable"
    ],
    "attributes": [
     {
@@ -569,18 +446,6 @@
     {
      "name": "now",
      "attribute": "now"
-    },
-    {
-     "name": "pagesRead",
-     "attribute": "pages-read"
-    },
-    {
-     "name": "openHandled",
-     "attribute": "open-handled"
-    },
-    {
-     "name": "actionLabel",
-     "attribute": "action-label"
     },
     {
      "name": "hideIcon",
@@ -615,32 +480,12 @@
     {
      "name": "tc-retry",
      "cancelable": true
-    },
-    {
-     "name": "tc-preview-change",
-     "cancelable": true
-    },
-    {
-     "name": "tc-open-source",
-     "cancelable": false
-    },
-    {
-     "name": "tc-source-open",
-     "cancelable": true
-    },
-    {
-     "name": "tc-action",
-     "cancelable": false
     }
    ],
    "controlled": [
     {
      "property": "feedback",
      "event": "tc-feedback-change"
-    },
-    {
-     "property": "preview",
-     "event": "tc-preview-change"
     }
    ],
    "form": null,
@@ -651,7 +496,7 @@
   "floor": {
    "chrome": "123",
    "edge": "123",
-   "firefox": "120",
+   "firefox": "121",
    "safari": "17.5",
    "safari_ios": "17.5"
   },
@@ -663,7 +508,7 @@
     "light-dark"
    ],
    "firefox": [
-    "light-dark"
+    "has"
    ],
    "safari": [
     "light-dark"
@@ -688,7 +533,6 @@
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
      "itself",
-     "internal/answer-passage",
      "tokens.css"
     ]
    },
@@ -723,9 +567,7 @@
     "progressive": false,
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
-     "itself",
-     "message-actions",
-     "internal/answer-passage"
+     "itself"
     ]
    },
    {
@@ -743,7 +585,6 @@
     "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
     "via": [
      "itself",
-     "message-actions",
      "internal/controllers"
     ]
    },
@@ -762,27 +603,24 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "message-actions",
-     "internal/kit",
-     "internal/answer-passage"
+     "internal/kit"
     ]
    },
    {
-    "id": "dialog",
-    "name": "<dialog> and showModal()",
-    "bcd": "api.HTMLDialogElement.showModal",
+    "id": "has",
+    "name": ":has()",
+    "bcd": "css.selectors.has",
     "versions": {
-     "chrome": "37",
-     "edge": "79",
-     "firefox": "98",
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "121",
      "safari": "15.4",
      "safari_ios": "15.4"
     },
     "progressive": false,
-    "why": "Modals trap focus, close on Escape and sit in the top layer.",
+    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
-     "internal/answer-passage",
-     "internal/modal"
+     "itself"
     ]
    },
    {
@@ -816,9 +654,7 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
-     "message-actions",
      "internal/base",
-     "internal/answer-passage",
      "tokens.css"
     ]
    },
@@ -836,8 +672,7 @@
     "progressive": false,
     "why": "Copy buttons.",
     "via": [
-     "itself",
-     "message-actions"
+     "itself"
     ]
    },
    {
@@ -853,8 +688,7 @@
     },
     "progressive": false,
     "via": [
-     "itself",
-     "message-actions"
+     "itself"
     ]
    },
    {
@@ -939,28 +773,9 @@
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
      "itself",
-     "message-actions",
      "internal/card-head",
      "internal/kit",
-     "internal/answer-passage",
      "tokens.css"
-    ]
-   },
-   {
-    "id": "overscroll-contain",
-    "name": "overscroll-behavior: contain",
-    "bcd": "css.properties.overscroll-behavior.contain",
-    "versions": {
-     "chrome": "63",
-     "edge": "18",
-     "firefox": "59",
-     "safari": "16",
-     "safari_ios": "16"
-    },
-    "progressive": true,
-    "without": "Scrolling past the end of a list carries on scrolling the page.",
-    "via": [
-     "internal/answer-passage"
     ]
    }
   ]
@@ -968,17 +783,14 @@
  "runtime": {
   "timers": [
    "setInterval, cleared",
-   "setTimeout",
-   "setTimeout (message-actions)"
+   "setTimeout"
   ],
   "frames": [
    "requestAnimationFrame, cancelled"
   ],
-  "animations": 11,
+  "animations": 8,
   "observers": [
    "ResizeObserver",
-   "ResizeObserver (message-actions)",
-   "MutationObserver (message-actions)",
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)",
@@ -1002,15 +814,13 @@
    ],
    "reducedMotion": [
     "CSS",
-    "CSS (message-actions)",
-    "CSS (internal/kit › kitCss)",
-    "CSS (internal/answer-passage › answerPassageCss)"
+    "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 166274,
-  "gzip": 40053
+  "min": 78537,
+  "gzip": 19353
  }
 }

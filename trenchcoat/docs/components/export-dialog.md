@@ -9,7 +9,7 @@
 Export a list in one modal – CSV, Excel or PDF; the selected rows, the ones the filters show or all, each with its count; which columns, with required ones kept; "Email me when it's ready" for big exports – then progress, a download link with the file's size, the emailed note, or what failed with Retry
 
 - **Element:** `<tc-export-dialog>`
-- **Size:** 9.3 KB gzip · 31.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 32.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -223,7 +223,7 @@ export class ExportDialogExample {
 | `labels` | – | `Partial<ExportDialogLabels>` | `{}` | Rename any of the words |
 | `exportColumns` | – | `string[]` | – | The columns that will be exported: the picked ones plus every required one, in the columns' order |
 | `emailing` | – | `boolean` | – | Whether "Email me" is ticked: as set, or by default when the rows exceed the threshold |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

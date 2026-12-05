@@ -9,7 +9,7 @@
 A rail of ticks beside a long chat, one per message you sent, longer for longer ones – the one in view lit, the message on hover or with the arrow keys, a click to jump back to it – following the chat as it scrolls
 
 - **Element:** `<tc-chat-minimap>`
-- **Size:** 6.2 KB gzip · 17.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 18.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class ChatMinimapExample {
 | `scrollRoot` | – | `Element \| null` | `null` | The element the chat scrolls in; by default the page |
 | `manual` | `manual` | `boolean` | `false` | Leaves `current` to the page: the rail neither follows the scrolling nor scrolls on a jump |
 | `tipSide` | `tip-side` | `"left" \| "right"` | `"left"` | Which side of the rail a message shows on |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

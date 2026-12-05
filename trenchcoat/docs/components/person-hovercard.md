@@ -9,7 +9,7 @@
 The profile card behind any name – picture, pronouns, title and team, status, local time and time difference, manager, Email, Message, View profile and links – on hover, focus or tap
 
 - **Element:** `<tc-person-hovercard>`
-- **Size:** 12.3 KB gzip · 37.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class PersonHovercardExample {
 | `notFoundText` | `not-found-text` | `string` | `"No profile for this person"` | What the card says when there are no details |
 | `errorText` | `error-text` | `string` | `"Couldn't load the profile."` | What the card says when the lookup failed |
 | `trigger` | – | `HTMLElement \| null` | – | The element that opens the card: the first link or button inside, or the element's own |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

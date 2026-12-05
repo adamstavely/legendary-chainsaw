@@ -9,7 +9,7 @@
 A form-associated boolean choice
 
 - **Element:** `<tc-checkbox>`
-- **Size:** 7.7 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class CheckboxExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

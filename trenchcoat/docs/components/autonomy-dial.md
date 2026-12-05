@@ -9,7 +9,7 @@
 How much an agent may do on its own – a three-stop dial, and its real actions gliding between “Runs on its own” and “Asks you first”, with a lock for what always asks
 
 - **Element:** `<tc-autonomy-dial>`
-- **Size:** 9.4 KB gzip · 31.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class AutonomyDialExample {
 | `pinned` | – | `string[]` | `[]` | Ids of actions that always ask, whatever the level |
 | `heading` | `heading` | `string` | `"Agent permissions"` | Heading, e.g. the agent's name |
 | `subtitle` | `subtitle` | `string` | `"What it may do without asking you"` | Line under the heading |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

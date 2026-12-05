@@ -9,7 +9,7 @@
 Every claim worth checking from a session in one queue – verified, can't verify, incorrect or dismissed, with its source, before anything is exported
 
 - **Element:** `<tc-verification-queue>`
-- **Size:** 18.4 KB gzip · 63.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.7 KB gzip · 65.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,7 +217,7 @@ export class VerificationQueueExample {
 | `filter` | `filter` | `VerificationFilter` | `"open"` | What the list shows: the claims still to review, the reviewed ones, or all |
 | `counts` | – | `VerificationCounts` | – | How many claims there are in each status |
 | `exportReady` | – | `` | – | The export is allowed: no more than `allowUnreviewed` claims are left to review |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 Open chats as tabs above a thread – status as a mark and a word, unread dots, close, drag or Alt+Shift+arrows to reorder, and a menu of the tabs scrolled out of view
 
 - **Element:** `<tc-session-tabs>`
-- **Size:** 8.8 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 29.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class SessionTabsExample {
 | `order` | – | `string[]` | `[]` | The tabs' ids in the order shown; empty follows `tabs`. Changed by moving a tab unless a tc-order-change listener calls preventDefault() |
 | `hideCreate` | `hide-create` | `boolean` | `false` | Hides the "+" button |
 | `labels` | – | `Partial<SessionTabsLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

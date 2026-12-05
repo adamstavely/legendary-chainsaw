@@ -43,7 +43,7 @@ export class PricingPlans {
   @Input() set billingLabel(v: TcPricingPlans["billingLabel"]) {
     this.#el.billingLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcPricingPlans["look"]) {
     this.#el.look = v;
   }

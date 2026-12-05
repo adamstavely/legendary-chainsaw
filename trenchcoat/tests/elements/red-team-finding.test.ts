@@ -177,7 +177,9 @@ describe("tc-red-team-finding", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 24px; padding: 16px; background: var(--tc-surface-base)">
-        <tc-red-team-finding .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
+        <tc-red-team-finding look="standard" .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
+        <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
+        <tc-red-team-finding look="standard" .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
         <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
       </div>`);
       await finish(wrap);

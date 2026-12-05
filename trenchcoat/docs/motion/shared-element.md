@@ -9,7 +9,7 @@
 A piece of content grows into its detail view, with focus moving along and Escape to close, so people keep their place
 
 - **Element:** `<tc-shared-element>`
-- **Size:** 4.7 KB gzip · 12.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.1 KB gzip · 13.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

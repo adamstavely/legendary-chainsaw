@@ -9,7 +9,7 @@
 The bar at the top of a chat thread – the title renamed in place, model and project chips, Share, side-panel toggles and a menu of actions, folding into the menu when narrow
 
 - **Element:** `<tc-thread-header>`
-- **Size:** 7.6 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class ThreadHeaderExample {
 | `hideShare` | `hide-share` | `boolean` | `false` | Hides Share |
 | `noRename` | `no-rename` | `boolean` | `false` | Turns renaming off: the title is plain text |
 | `labels` | – | `Partial<ThreadHeaderLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

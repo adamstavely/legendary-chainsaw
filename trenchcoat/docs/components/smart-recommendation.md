@@ -9,7 +9,7 @@
 Suggestion card with a confidence signal, alternatives to switch to and accept with undo
 
 - **Element:** `<tc-smart-recommendation>`
-- **Size:** 10.1 KB gzip · 40.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 41.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,7 +175,7 @@ export class SmartRecommendationExample {
 | `open` | `open` | `boolean` | `true` | Whether the reason is unfolded |
 | `acceptOption` | – | `RecommendationAction \| undefined` | `undefined` | Called to accept an option; a returned promise keeps the button pending, a rejection says so |
 | `undoOption` | – | `RecommendationAction \| undefined` | `undefined` | Called to take an acceptance back, like acceptOption |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

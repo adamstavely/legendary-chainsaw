@@ -28,7 +28,7 @@ data changes the bars re-sort and glide. `keep-order` keeps the rows' order, and
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Bar** `.ui-prt__bar` – one per item, largest first; the ones up to the threshold in the accent
 3. **Cumulative line** `.ui-prt__line` – the running share, with a dot `.ui-prt__dot` on each bar
 4. **Threshold** `.ui-prt__threshold` – the dashed line at `threshold`, labelled at the right
@@ -56,10 +56,15 @@ everything at once.
 ## Screen readers
 
 - The plot is a group named by the heading, described in words ("7 items; the top 2 add up to 70%.").
-- A table of every item is always there for screen readers; the Table button shows it to everyone.
+- A table of every item is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the bar with its value, share and running share ("Labelling: 46 · share 41% ·
   cumulative 41%, 1 of 7").
 - The emphasis is in the words too: the description says how many items reach the threshold.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

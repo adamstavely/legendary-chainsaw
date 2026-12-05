@@ -9,7 +9,7 @@
 The landing-page wall of quotes – columns that scroll endlessly in opposite directions, ease to a stop on hover and scrub with inertia, with a Pause / Play button (uses `button`)
 
 - **Element:** `<tc-testimonial-wall>`
-- **Size:** 12.6 KB gzip · 39.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 40.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,7 +172,7 @@ export class TestimonialWallExample {
 | `pauseButton` | `pause-button` | `boolean` | `true` | Show the Pause / Play button (on by default – moving content needs a way to stop it, WCAG 2.2.2) |
 | `label` | `label` | `string` | `"What customers say"` | Accessible name of the wall |
 | `buttonLabels` | – | `{ pause: string; play: string }` | `{ pause: "Pause testimonials", play: "Play testimonials" }` | The Pause button's name, and the Play button's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

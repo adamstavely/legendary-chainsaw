@@ -9,7 +9,7 @@
 A spoken conversation with the model – live transcript, listening and speaking states, interrupt, mute and end, with captions for every turn
 
 - **Element:** `<tc-voice-mode>`
-- **Size:** 14.6 KB gzip · 45.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,7 +189,7 @@ export class VoiceModeExample {
 | `userName` | `user-name` | `string` | `"You"` | The person's name on their turns |
 | `placeholder` | `placeholder` | `string` | `"Start talking – your words show up here."` | Shown while there are no turns yet |
 | `labels` | – | `VoiceModeLabels` | `{}` | The line under the orb, per state and while muted |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

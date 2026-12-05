@@ -9,7 +9,7 @@
 How full something is on one line – a label, a percentage and a tiny bar, with a mark and a word when it's getting full; can open the details or sit compact beside a value.
 
 - **Element:** `<tc-meter-row>`
-- **Size:** 5.7 KB gzip · 16.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 17.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -167,7 +167,7 @@ export class MeterRowExample {
 | `compact` | `compact` | `boolean` | `false` | Hides the label from sight, leaving the percentage and bar |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a row that sits in something else's surface |
 | `labels` | – | `Partial<MeterRowLabels>` | `{}` | Rename the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

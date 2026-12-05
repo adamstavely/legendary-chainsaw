@@ -9,7 +9,7 @@
 Assign a case or task to a person, a team or a team's round-robin – a chip that opens a search with Assign to me, each person's open items and a load bar against their capacity, Away and Over capacity in words, and Unassign
 
 - **Element:** `<tc-assignee-picker>`
-- **Size:** 11.3 KB gzip · 34.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class AssigneePickerExample {
 | `label` | `label` | `string \| undefined` | `undefined` | The chip's name before the assignee (default "Assignee") |
 | `disabled` | `disabled` | `boolean` | `false` | Can't be changed |
 | `labels` | – | `Partial<AssigneePickerLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

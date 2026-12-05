@@ -9,7 +9,7 @@
 Share with people and groups at a level for each – every recipient checked for entitlement first, with anyone not authorized flagged, the person sharing told, and left out of the share.
 
 - **Element:** `<tc-share-panel>`
-- **Size:** 13.7 KB gzip · 44.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 46.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class SharePanelExample {
 | `checkEntitlement` | – | `ShareEntitlementCheck \| undefined` | `undefined` | Asks whether a recipient may see the data at a level. Without it nobody can be added |
 | `sending` | `sending` | `boolean` | `false` | The page is sending the share: controls are locked |
 | `labels` | – | `Partial<SharePanelLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

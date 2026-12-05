@@ -9,7 +9,7 @@
 Test cases run against prompt or model versions – pass and fail per case, the score across versions, and a failing case opened beside its expected answer
 
 - **Element:** `<tc-eval-scorecard>`
-- **Size:** 25.0 KB gzip · 101.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.5 KB gzip · 103.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -218,7 +218,7 @@ export class EvalScorecardExample {
 | `formatRate` | – | `(rate: number) => string` | `percent` | Formats a pass rate (0–1) – defaults to a whole percentage, e.g. "86%" |
 | `runs` | – | `EvalRun[]` | `[]` | Runs of the whole set, oldest first – turns on the run history. A run whose id is a version's id gets its regressions from `cases` |
 | `baseline` | `baseline` | `string \| null` | `null` | The id of the run the others are compared with; null uses the run marked `baseline`, else the first. Changed by Set as baseline unless tc-baseline-change is prevented |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

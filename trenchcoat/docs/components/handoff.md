@@ -9,7 +9,7 @@
 The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 
 - **Element:** `<tc-handoff>`
-- **Size:** 11.5 KB gzip · 44.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class HandoffExample {
 | `noteLabel` | `note-label` | `string` | `"Note for the agent"` | Label of the note field shown while you have control |
 | `notePlaceholder` | `note-placeholder` | `string` | `"Anything it should know before it carries on"` | Placeholder of the note field |
 | `shortcuts` | `shortcuts` | `boolean` | `true` | Show ⌘↵ hints on the main button (the shortcut works either way). Default true |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

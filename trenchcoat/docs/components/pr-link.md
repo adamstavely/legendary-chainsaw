@@ -9,7 +9,7 @@
 A pull request named in running text – its state's mark and owner/repo#number · title as a link, with a card of its state, author, lines changed and files on hover or focus; compact for just #number
 
 - **Element:** `<tc-pr-link>`
-- **Size:** 10.4 KB gzip · 30.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 32.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class PrLinkExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and times, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<PrLinkLabels>` | `{}` | The words it uses, to translate or reword |
 | `trigger` | – | `HTMLElement \| null` | – | The link (or the text, without `href`) the card belongs to |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -29,6 +29,9 @@ export class TcDialog extends TcElement {
 [data-ui="dialog"]:is([size="lg"], [size="xl"]) > dialog { width: min(var(--tc-dialog-w), 90vw); }
 [data-ui="dialog"] > dialog::backdrop { background: var(--tc-scrim); }
 [data-ui="dialog"] .tc-dialog-body { padding: var(--tc-space-4); }
+/* A hosted element that sizes itself by container queries (most Clean cards) has no width of its own to fit to, so
+   sm and md would squeeze it to nothing: it asks for the panel's widest instead, within its own max-width */
+[data-ui="dialog"] .tc-dialog-body [data-ui] { contain-intrinsic-inline-size: var(--tc-dialog-w); }
 [data-ui="dialog"] .tc-dialog-body > :first-child { margin-top: 0; }
 [data-ui="dialog"] .tc-dialog-body > :last-child { margin-bottom: 0; }
 [data-ui="dialog"] .tc-dialog-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }

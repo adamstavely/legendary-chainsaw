@@ -9,7 +9,7 @@
 The product's logo and name at the start of a full-width app header – a link home an app's router can take over, sized from the page, never clipped, with an inverse look for a dark bar
 
 - **Element:** `<tc-header-brand>`
-- **Size:** 4.7 KB gzip · 12.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.1 KB gzip · 13.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -171,7 +171,7 @@ export class HeaderBrandExample {
 | `href` | `href` | `string \| undefined` | `undefined` | Where the brand links to; without it (or when it isn't a safe link) the brand is plain text |
 | `icon` | – | `Element \| undefined` | `undefined` | The logo – an SVG or img element, cloned before the name |
 | `inverse` | `inverse` | `boolean` | `false` | On a dark header bar: draw the brand in the dark theme's colours whatever the page's theme |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

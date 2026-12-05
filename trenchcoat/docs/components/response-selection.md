@@ -9,7 +9,7 @@
 Select part of a model's answer and act on it – reply quoting it, ask why, or request an edit that comes back as a diff to accept or reject
 
 - **Element:** `<tc-response-selection>`
-- **Size:** 27.3 KB gzip · 102.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.6 KB gzip · 103.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,7 +199,7 @@ export class ResponseSelectionExample {
 | `presets` | – | `ResponseEditPreset[]` | `[ { id: "shorter", label: "Shorter", instruction: "Make this shorter" }, { id: "simpler", label: "Simpler", instruction: "Make this simpler" }, { id: "formal", label: "More formal", instruction: "Make this more formal" }, ]` | The edit menu's presets, before "Your own words…" |
 | `textLabel` | `text-label` | `string` | `"Answer"` | The text's accessible name |
 | `replyLabel` | `reply-label` | `string` | `"Reply with {n}"` | The label of the action that hands the quotes to the app; {n} is the count |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

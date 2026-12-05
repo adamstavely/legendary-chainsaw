@@ -9,7 +9,7 @@
 AI chat input that types itself over a glass keyboard – every key press sends a wave up the gradient floor; after typing each prompt once the scene rests
 
 - **Element:** `<tc-glow-keyboard>`
-- **Size:** 12.5 KB gzip · 37.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

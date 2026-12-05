@@ -50,6 +50,7 @@ export class TcLollipopChart<T = Row> extends TcChartElement<Pop, T> {
   @property({ converter: { fromAttribute: (v: string | null) => v !== "false" } }) accessor sort = true;
 
   protected override readonly kind = "Lollipop chart";
+  protected override sums = true;
   protected override readonly icon = lollipopIcon;
   protected override defaultDuration = 800;
   protected override stagger = 60;

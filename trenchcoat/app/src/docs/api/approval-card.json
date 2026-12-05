@@ -362,7 +362,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -671,7 +671,6 @@
   }
  ],
  "changelog": [
-  "**Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.",
   "`tc-approval-card` gains decision detail: why you're seeing it, what each choice does, editable arguments and evidence chips."
  ],
  "frameworks": [
@@ -1115,7 +1114,7 @@
   "windowed": false
  },
  "size": {
-  "min": 70483,
-  "gzip": 19492
+  "min": 71991,
+  "gzip": 19901
  }
 }

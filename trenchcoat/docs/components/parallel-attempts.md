@@ -9,7 +9,7 @@
 An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model, approach and live bar, then gets a score; the best is marked and picked, and you can switch to another
 
 - **Element:** `<tc-parallel-attempts>`
-- **Size:** 9.6 KB gzip · 37.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class ParallelAttemptsExample {
 | `heading` | `heading` | `string \| undefined` | `undefined` | The heading; unset shows "Best of &lt;n>" |
 | `picked` | – | `string \| null` | `null` | The id of the attempt in use; null or an unknown id falls back to the best finished attempt once all are through |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.31" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

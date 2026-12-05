@@ -9,7 +9,7 @@
 An answer explained for someone who wasn't there – what we conclude, the kind of uncertainty, what would change it, assumptions, signs to watch and the track record
 
 - **Element:** `<tc-confidence-brief>`
-- **Size:** 9.2 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -200,7 +200,7 @@ export class ConfidenceBriefExample {
 | `provenanceLabel` | `provenance-label` | `string` | `"Provenance record"` | What the provenance reference is called |
 | `copyLabel` | `copy-label` | `string` | `"Copy as text"` | The label of the copy button |
 | `noCopy` | `no-copy` | `boolean` | `false` | Hides the copy button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

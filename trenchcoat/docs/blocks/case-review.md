@@ -9,7 +9,7 @@
 One case ready for a person to decide – evidence, a timeline, the assistant's labelled suggestion, and a decision that needs a written reason (uses `fact-sheet`, `entity-timeline`, `agent-face`)
 
 - **Element:** `<tc-case-review>`
-- **Size:** 21.1 KB gzip · 74.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.6 KB gzip · 76.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -168,7 +168,7 @@ export class CaseReviewExample {
 | `decision` | – | `CaseDecision \| null` | `null` | The decision on record. Changed by the user unless a tc-decision-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<CaseReviewLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

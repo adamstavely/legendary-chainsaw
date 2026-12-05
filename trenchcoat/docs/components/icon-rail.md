@@ -9,7 +9,7 @@
 A row of icon buttons for a panel – one chosen, a tooltip on each, one tab stop, and an optional More menu.
 
 - **Element:** `<tc-icon-rail>`
-- **Size:** 6.2 KB gzip · 17.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 19.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,7 +173,7 @@ export class IconRailExample {
 | `moreItems` | – | `IconRailMoreItem[]` | `[]` | The items of a final More menu; without them there's no More button |
 | `moreLabel` | `more-label` | `string` | `"More"` | Names the More button |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a rail that sits in something else's surface |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

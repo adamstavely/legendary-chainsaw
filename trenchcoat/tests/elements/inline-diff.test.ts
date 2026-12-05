@@ -24,6 +24,9 @@ describe("tc-inline-diff", () => {
   test("the host is the root, with the look, fill and done", async () => {
     const el = await fixture<TcInlineDiff>(html`<tc-inline-diff original="a b" suggested="a c" label="Label"></tc-inline-diff>`);
     expect(el.dataset.ui).toBe("df");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.hasAttribute("data-fill")).toBe(false);
     expect(el.querySelector(":scope > .ui-df__label")!.textContent).toBe("Label");

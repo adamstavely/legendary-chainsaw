@@ -9,7 +9,7 @@
 A button that grows into its menu – the surface stretches out of the button's box, the items rise in turn, and it shrinks back into the button on closing, with the menu button pattern's keys
 
 - **Element:** `<tc-menu-morph>`
-- **Size:** 7.3 KB gzip · 20.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 21.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

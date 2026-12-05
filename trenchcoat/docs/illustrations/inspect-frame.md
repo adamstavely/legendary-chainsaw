@@ -9,7 +9,7 @@
 Any component seen like a selection in a design tool – tilted back, a cursor walks through its rows while a frame with handles, padding numbers on guide lines and a W Fill width chip draw round each; twice through, then it rests on the first row
 
 - **Element:** `<tc-inspect-frame>`
-- **Size:** 7.8 KB gzip · 23.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

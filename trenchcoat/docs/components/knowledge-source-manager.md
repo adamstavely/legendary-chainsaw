@@ -9,7 +9,7 @@
 Sources a knowledge base answers from – ingestion state and progress, docs and chunks, sync schedule, stale and duplicate warnings, and a handoff to chunk review
 
 - **Element:** `<tc-knowledge-source-manager>`
-- **Size:** 17.8 KB gzip · 63.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.2 KB gzip · 64.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -211,7 +211,7 @@ export class KnowledgeSourceManagerExample {
 | `addInline` | `add-inline` | `boolean` | `false` | Add source opens the Add sources panel – files, links and pasted text – instead of firing tc-add |
 | `accept` | `accept` | `string` | `""` | The files the panel's picker and drop area take, as an input's `accept`: ".pdf,.docx,text/*" |
 | `maxFileSize` | `max-file-size` | `number \| undefined` | `undefined` | The largest file the panel takes, in bytes; larger ones are turned away with a reason |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

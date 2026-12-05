@@ -118,7 +118,7 @@ describe("tc-transcript-review", () => {
   test("the host is a region named by the heading; the header gives the length, the speakers and the low-confidence count", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("tsr");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Transcript");
     expect(el.querySelector("h3.tc-head__title")!.textContent).toBe("Transcript");

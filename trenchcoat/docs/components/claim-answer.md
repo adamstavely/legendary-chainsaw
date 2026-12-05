@@ -9,7 +9,7 @@
 An answer you can check claim by claim – where each came from (a source, the model's knowledge, an inference), how sure it is, and the strongest case against it
 
 - **Element:** `<tc-claim-answer>`
-- **Size:** 17.7 KB gzip · 63.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.0 KB gzip · 64.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -222,7 +222,7 @@ export class ClaimAnswerExample {
 | `counterLabel` | `counter-label` | `string` | `"Strongest case against"` | The counter-position's toggle |
 | `verifyLabel` | `verify-label` | `string` | `"Send to verification"` | The button that sends a claim to verification |
 | `queuedLabel` | `queued-label` | `string` | `"In verification queue"` | What that button says once the claim is queued |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

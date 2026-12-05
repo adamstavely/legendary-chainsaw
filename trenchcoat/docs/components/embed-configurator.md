@@ -9,7 +9,7 @@
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 
 - **Element:** `<tc-embed-configurator>`
-- **Size:** 51.9 KB gzip · 202.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 52.3 KB gzip · 204.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,7 +196,7 @@ export class EmbedConfiguratorExample {
 | `widgetId` | `widget-id` | `string` | `"my-widget"` | The widget's id, for the snippet |
 | `swatches` | – | `string[]` | `["#2563eb", "#0f766e", "#7c3aed", "#c2410c", "#be123c", "#18181b"]` | Colours offered under the colour picker |
 | `labels` | – | `Partial<EmbedConfiguratorLabels>` | `{}` | The configurator's words, merged over defaultEmbedConfiguratorLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

@@ -9,7 +9,7 @@
 A recurring agent task at a glance – the schedule in words, a live countdown to the next run, the last runs as marks in words with when and how long, and Run now, Pause / Resume and Edit
 
 - **Element:** `<tc-schedule-card>`
-- **Size:** 8.6 KB gzip · 25.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,7 +193,7 @@ export class ScheduleCardExample {
 | `hideEdit` | `hide-edit` | `boolean` | `false` | Hides Edit |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and times, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `ScheduleCardLabelsInput` | `{}` | The card's words, merged over defaultScheduleCardLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

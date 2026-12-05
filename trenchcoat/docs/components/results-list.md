@@ -9,7 +9,7 @@
 Search results to read and open – kind, title, a snippet with the query's words marked, source and date, grouped by kind with counts, Relevance / Date, “Did you mean” and Show more
 
 - **Element:** `<tc-results-list>`
-- **Size:** 9.4 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 30.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -170,7 +170,7 @@ export class ResultsListExample {
 | `pageSize` | `page-size` | `number` | `10` | How many show at first, and how many Show more adds |
 | `hasMore` | `has-more` | `boolean` | `false` | There are more than `results` holds: Show more stays, for the page to load them (tc-more) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

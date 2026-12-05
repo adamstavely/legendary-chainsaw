@@ -9,7 +9,7 @@
 A docs page's Copy page button, for handing the page to a model – copies it as Markdown, with a menu to view the Markdown in a dialog, copy the link, open the page in a chat assistant with a prompt filled in, or download it as a .md file
 
 - **Element:** `<tc-copy-page-menu>`
-- **Size:** 8.9 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class CopyPageMenuExample {
 | `hideDownload` | `hide-download` | `boolean` | `false` | Hide Download .md |
 | `open` | `open` | `boolean` | `false` | The menu is open. Changed by the arrow button unless a tc-open-change listener calls preventDefault() |
 | `labels` | – | `Partial<CopyPageLabels>` | `{}` | The words, merged over defaultCopyPageLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

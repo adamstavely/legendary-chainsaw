@@ -46,7 +46,7 @@ describe("tc-context-map", () => {
     const el = await fixture<TcContextMap>(html`<tc-context-map model="Sonnet 5" .blocks=${BLOCKS} limit="200000"></tc-context-map>`);
     await glide();
     expect(el.dataset.ui).toBe("cxm");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     const area = el.querySelector('[role="list"]')!;
     expect(document.getElementById(area.getAttribute("aria-labelledby")!)!.textContent).toBe("Context");
     expect(el.querySelector(".ui-cxm__model")!.textContent).toBe("Sonnet 5");

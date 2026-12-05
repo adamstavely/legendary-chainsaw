@@ -9,7 +9,7 @@
 A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog
 
 - **Element:** `<tc-json-viewer>`
-- **Size:** 17.5 KB gzip · 60.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.9 KB gzip · 61.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,7 +197,7 @@ export class JsonViewerExample {
 | `modal` | `modal` | `boolean` | `false` | Show it as a dialog, opened by `open` |
 | `open` | `open` | `boolean` | `false` | With `modal`: whether the dialog is showing. Escape and Close ask to close (tc-open-change) |
 | `document` | – | `JsonValue \| undefined` | – | The document shown |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

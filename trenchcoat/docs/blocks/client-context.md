@@ -9,7 +9,7 @@
 A client workspace with live numbers and a shared context timeline – switch clients, search, filter and add notes or files (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-client-context>`
-- **Size:** 29.2 KB gzip · 116.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.5 KB gzip · 117.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,7 +187,7 @@ export class ClientContextExample {
 | `client` | `client` | `string` | `""` | Id of the open client; empty opens the first |
 | `me` | – | `ContextPerson` | `{ name: "Sofia Lind", avatar: "/avatars/sofia.jpg" }` | The signed-in person – author of new context |
 | `tab` | `tab` | `ContextTab` | `"context"` | The section shown: context, reports, financials or settings |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -9,7 +9,7 @@
 The formatting bar that floats over selected text: quick actions, toggles like bold and italic that show what's on, menus for text style, colour and list, and a link – it fires commands for the page's editor to apply.
 
 - **Element:** `<tc-selection-toolbar>`
-- **Size:** 14.4 KB gzip · 45.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -234,7 +234,7 @@ export class SelectionToolbarExample {
 | `selectedText` | `selected-text` | `string` | `""` | The text a rewrite works on – read from the page's selection when empty |
 | `rewrite` | – | `SelectionToolbarRewriter \| string \| null` | `null` | The rewrite's answer: a function the bar calls after tc-rewrite, or the new text the page sets in reply to it |
 | `quickRewrites` | – | `SelectionToolbarQuickRewrite[]` | `[ { label: "Shorter", instruction: "Make it shorter" }, { label: "Clearer", instruction: "Make it clearer" }, { label: "More formal", instruction: "Make it more formal" }, { label: "Fix grammar", instruction: "Fix spelling and grammar" }, ]` | The chips under the rewrite field |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

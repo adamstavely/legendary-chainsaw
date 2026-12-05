@@ -812,6 +812,8 @@ ${keys.map(
 .ui-tdef__values { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1); min-height: var(--tc-control-h-sm); }
 .ui-tdef__chip { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-space-0-5) 0 var(--tc-space-2); border-radius: var(--tc-pill-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-control); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); color: var(--tc-syntax-string); }
 :where([data-look="clean"], [data-look="clean"] *) .ui-tdef__chip { background: var(--tc-fill-default); box-shadow: none; }
+/* Clean: on the shaded row being edited, a tinted chip would darken under the value text – it sits on the raised surface, outlined */
+:where([data-look="clean"], [data-look="clean"] *) .ui-tdef__param[data-mode="edit"] .ui-tdef__chip { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-tdef__values[data-invalid] .ui-tdef__chip { box-shadow: inset 0 0 0 1px var(--tc-status-danger-border); }
 .ui-tdef__chip-x { display: grid; place-items: center; width: 18px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--tc-icon-muted); cursor: pointer; }
 .ui-tdef__chip-x:hover:not(:disabled) { background: var(--tc-fill-hover); color: var(--tc-text-primary); }

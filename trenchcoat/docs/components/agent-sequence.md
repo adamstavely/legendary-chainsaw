@@ -9,7 +9,7 @@
 One agent run as a sequence diagram – a lifeline for you, every agent and every tool, calls as solid arrows, replies dashed and failures in words, work bars on the lifelines, labelled frames round parallel and retried messages; new messages draw themselves across in a live run, and a click opens a message's or participant's details
 
 - **Element:** `<tc-agent-sequence>`
-- **Size:** 10.4 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class AgentSequenceExample {
 | `openId` | `open-id` | `string \| null` | `null` | Id of the message or participant whose details are open |
 | `live` | `live` | `boolean` | `false` | A live run: new messages draw themselves across and the diagram follows the newest |
 | `labels` | – | `Partial<AgentSequenceLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

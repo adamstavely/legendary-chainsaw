@@ -9,7 +9,7 @@
 An inspector where an agent tunes a design and the person takes over – numbers you drag or type, a percentage, a choice and swatches over a live preview, the agent's changes counted in and marked, and a revert
 
 - **Element:** `<tc-fine-tune-card>`
-- **Size:** 9.4 KB gzip · 29.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class FineTuneCardExample {
 | `adjusting` | `adjusting` | `boolean` | `false` | The agent is working: Adjust says so and waits |
 | `preview` | – | `FineTunePreview` | `{ width: "w", height: "h", radius: "radius", opacity: "opacity", fill: "fill", type: "type" }` | Which fields the preview follows, by id; an empty object hides the preview |
 | `labels` | – | `Partial<FineTuneLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events

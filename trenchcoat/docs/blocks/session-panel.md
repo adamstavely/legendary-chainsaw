@@ -9,7 +9,7 @@
 The side panel of a working session – tools, where it runs, how full its context is, its connectors, outputs, subagents and background tasks, and the changes it has made (uses `tc-panel-card`, `tc-subagent-list`).
 
 - **Element:** `<tc-session-panel>`
-- **Size:** 27.6 KB gzip · 108.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.1 KB gzip · 110.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class SessionPanelExample {
 | `background` | `background` | `string \| undefined` | `undefined` | The Background tasks row's value, such as "4 running"; without it, the row is left out |
 | `sections` | – | `SessionPanelSection[]` | `["environment", "subagents", "changes"]` | The sections folded open. Changed by the user unless a tc-sections-change listener calls preventDefault() |
 | `labels` | – | `Partial<SessionPanelLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

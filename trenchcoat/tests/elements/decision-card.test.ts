@@ -63,7 +63,7 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 
 describe("tc-decision-card", () => {
   test("the host is the root in both looks; Clean puts the buttons inside the card", async () => {
-    const el = await card();
+    const el = await card({ look: "standard" });
     expect(el.dataset.ui).toBe("dcd");
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(".ui-dcd__form > .ui-dcd__foot")).not.toBeNull();

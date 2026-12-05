@@ -434,9 +434,9 @@ export class TcSpendBreakdown extends TcElement {
 .ui-spb__table { width: 100%; border-collapse: collapse; font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-spb__table th, .ui-spb__table td { padding: var(--tc-space-2) var(--tc-space-2); border-bottom: var(--tc-hairline) solid var(--tc-divider); text-align: right; }
 .ui-spb__table th:first-child { text-align: left; }
-.ui-spb__table thead th { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
+.ui-spb__table thead th { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary);  border-bottom: 2px solid var(--tc-border-strong); }
 .ui-spb__table tbody th, .ui-spb__table tfoot th { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-.ui-spb__table tfoot th, .ui-spb__table tfoot td { border-bottom: 0; color: var(--tc-text-primary); font-weight: var(--tc-font-weight-strong); }
+.ui-spb__table tfoot th, .ui-spb__table tfoot td { border-top: 2px solid var(--tc-border-strong); border-bottom: 0; color: var(--tc-text-primary); font-weight: var(--tc-font-weight-semibold); }
 .ui-spb__table tr[data-picked] { background: var(--tc-fill-subtle); }
 [data-ui="spb"] { --tc-spb-chart-h: 140px; }
 @container (max-width: 520px) {

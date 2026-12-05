@@ -9,7 +9,7 @@
 A celebration for a finished milestone – paper that bursts out of what it wraps or rains from the top of the viewport, flutters and falls in the theme's chart colours on one canvas that's gone when it settles, with words for screen readers and a brief tint instead under reduced motion
 
 - **Element:** `<tc-confetti>`
-- **Size:** 6.3 KB gzip · 16.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.7 KB gzip · 17.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

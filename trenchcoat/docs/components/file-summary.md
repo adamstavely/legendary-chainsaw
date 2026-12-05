@@ -9,7 +9,7 @@
 What's in a file without opening it – an AI summary that streams in, key points citing their pages or times, the people, organisations, dates and amounts it mentions, and Copy, Regenerate and Open file
 
 - **Element:** `<tc-file-summary>`
-- **Size:** 11.5 KB gzip · 36.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -209,7 +209,7 @@ export class FileSummaryExample {
 | `length` | `length` | `FileSummaryLength` | `"short"` | Short or detailed. Changed by the user unless a tc-length-change listener calls preventDefault() |
 | `error` | `error` | `string \| undefined` | `undefined` | What went wrong, shown with "error" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
