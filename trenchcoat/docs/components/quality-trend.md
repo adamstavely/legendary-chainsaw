@@ -9,7 +9,7 @@
 Judge scores on live chats day by day – a line per criterion with a band from its sample size, the changes pinned on the time axis, a sentence saying what moved since the latest one, a 7 / 30 / 90-day switch, criterion toggles and a table view
 
 - **Element:** `<tc-quality-trend>`
-- **Size:** 10.6 KB gzip · 32.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,6 +197,7 @@ export class QualityTrendExample {
 | `locale` | `locale` | `string` | `"en-US"` | Formats dates and numbers |
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone dates are read in – UTC by default, so a day's midnight stays that day |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -253,7 +254,7 @@ export class QualityTrendExample {
 | `changes` | `el.changes = …;` | `<… changes={…} />` | `<tc-quality-trend :changes="…">` | `<tc-quality-trend [changes]="…">` | `<tc-quality-trend {changes}>` |
 | `shown` | `el.shown = …;` | `<… shown={…} />` | `<tc-quality-trend :shown="…">` | `<tc-quality-trend [shown]="…">` | `<tc-quality-trend {shown}>` |
 
-*Also attributes: `heading`, `description`, `range`, `view`, `min`, `max`, `spread`, `threshold` and 2 more – see the API table.*
+*Also attributes: `heading`, `description`, `range`, `view`, `min`, `max`, `spread`, `threshold` and 3 more – see the API table.*
 
 ### Events
 

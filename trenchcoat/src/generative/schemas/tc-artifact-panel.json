@@ -39,6 +39,10 @@
     "previewHeight": {
       "type": "number",
       "description": "The preview's height cap in px; longer content scrolls"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

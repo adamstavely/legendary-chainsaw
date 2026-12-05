@@ -39,6 +39,10 @@
     "noLegend": {
       "type": "boolean",
       "description": "Hides \"How grades work\", for a page that explains the scale elsewhere"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

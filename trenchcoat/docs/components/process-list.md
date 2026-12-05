@@ -9,7 +9,7 @@
 dev servers and background jobs with status, port link, uptime, CPU and memory, and last output, with Stop, Start, Restart and View output.
 
 - **Element:** `<tc-process-list>`
-- **Size:** 11.0 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 33.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class ProcessListExample {
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class ProcessListExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-process-list :actions="…">` | `<tc-process-list [actions]="…">` | `<tc-process-list {actions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-process-list :labels="…">` | `<tc-process-list [labels]="…">` | `<tc-process-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `now`, `max-height`, `bare`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `now`, `max-height`, `bare`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

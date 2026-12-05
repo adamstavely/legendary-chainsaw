@@ -9,7 +9,7 @@
 The exhibits behind a matter – reference, title, type, source with its grade, date, holder and a status in words, each opening onto its chain of custody with every step's hash, copyable, and whether the hashes agree
 
 - **Element:** `<tc-evidence-list>`
-- **Size:** 10.1 KB gzip · 32.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,6 +189,7 @@ export class EvidenceListExample {
 | `selected` | `selected` | `string \| null` | `null` | The open exhibit's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class EvidenceListExample {
 | `exhibits` | `el.exhibits = …;` | `<… exhibits={…} />` | `<tc-evidence-list :exhibits="…">` | `<tc-evidence-list [exhibits]="…">` | `<tc-evidence-list {exhibits}>` |
 | `statuses` | `el.statuses = …;` | `<… statuses={…} />` | `<tc-evidence-list :statuses="…">` | `<tc-evidence-list [statuses]="…">` | `<tc-evidence-list {statuses}>` |
 
-*Also attributes: `heading`, `description`, `synced`, `note`, `selected`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `synced`, `note`, `selected`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

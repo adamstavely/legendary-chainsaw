@@ -9,7 +9,7 @@
 Ask for access to one piece of data – the resource with its owner and classification in words, the level, how long, a required justification and the fields needed – then where it stands: pending with who decides, approved with the time left, denied with the reason, or expired
 
 - **Element:** `<tc-access-request>`
-- **Size:** 11.5 KB gzip · 39.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 39.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -209,6 +209,7 @@ export class AccessRequestExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The clock for "time left", epoch ms – unset uses an internal clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -267,7 +268,7 @@ export class AccessRequestExample {
 | `fields` | `el.fields = …;` | `<… fields={…} />` | `<tc-access-request :fields="…">` | `<tc-access-request [fields]="…">` | `<tc-access-request {fields}>` |
 | `approvers` | `el.approvers = …;` | `<… approvers={…} />` | `<tc-access-request :approvers="…">` | `<tc-access-request [approvers]="…">` | `<tc-access-request {approvers}>` |
 
-*Also attributes: `heading`, `description`, `level`, `duration`, `allow-permanent`, `min-justification`, `max-justification`, `reference-label` and 6 more – see the API table.*
+*Also attributes: `heading`, `description`, `level`, `duration`, `allow-permanent`, `min-justification`, `max-justification`, `reference-label` and 7 more – see the API table.*
 
 ### Events
 

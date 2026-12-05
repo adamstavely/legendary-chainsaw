@@ -9,7 +9,7 @@
 Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 
 - **Element:** `<tc-agent-tree>`
-- **Size:** 15.5 KB gzip · 58.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.7 KB gzip · 59.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,6 +198,7 @@ export class AgentTreeExample {
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with each answer (as well as tc-resolve). May return a promise: the answer's buttons wait, and if it rejects the window stays open and says so |
 | `selectable` | `selectable` | `boolean` | `false` | The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -251,7 +252,7 @@ export class AgentTreeExample {
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-agent-tree :formatCost="…">` | `<tc-agent-tree [formatCost]="…">` | `<tc-agent-tree {formatCost}>` |
 | `resolver` | `el.resolver = …;` | `<… resolver={…} />` | `<tc-agent-tree :resolver="…">` | `<tc-agent-tree [resolver]="…">` | `<tc-agent-tree {resolver}>` |
 
-*Also attributes: `heading`, `now`, `selectable` – see the API table.*
+*Also attributes: `heading`, `now`, `selectable`, `hide-icon` – see the API table.*
 
 ### Events
 

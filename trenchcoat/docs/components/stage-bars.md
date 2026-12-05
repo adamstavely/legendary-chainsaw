@@ -9,7 +9,7 @@
 A funnel as a list – a rounded pill per stage sized to its share of the first, the count and share beside it, a headline that follows the pointer with the change chip, stat tiles, an optional period switch that re-grows the pills, and a table view
 
 - **Element:** `<tc-stage-bars>`
-- **Size:** 12.1 KB gzip · 38.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 38.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,6 +194,7 @@ export class StageBarsExample {
 | `labels` | – | `Partial<StageBarsLabels>` | `{}` | Words the page can rename, merged over `defaultStageBarsLabels` |
 | `shownStages` | – | `StageBarsStage[]` | – | The stages shown: the chosen range's, else `stages` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -247,7 +248,7 @@ export class StageBarsExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-stage-bars :format="…">` | `<tc-stage-bars [format]="…">` | `<tc-stage-bars {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-stage-bars :labels="…">` | `<tc-stage-bars [labels]="…">` | `<tc-stage-bars {labels}>` |
 
-*Also attributes: `heading`, `description`, `range`, `delta`, `stage`, `mono`, `show-icons`, `view` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `range`, `delta`, `stage`, `mono`, `show-icons`, `view` and 2 more – see the API table.*
 
 ### Events
 

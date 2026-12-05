@@ -55,6 +55,10 @@ export class Webhooks {
   @Input() set look(v: TcWebhooks["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcWebhooks["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An endpoint's switch was flipped ({ id, enabled, endpoints }: WebhookEndpointToggle); cancelable – prevented, `endpoints` stays as it was
    * Types $event; the element dispatches the event itself.

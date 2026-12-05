@@ -9,7 +9,7 @@
 Spend alerts set by dragging markers along the month's budget – spent so far and the forecast hatched beyond it, a line at the budget, each alert a slider ("Alert at $4,000, 80% of budget") moved by pointer or keys, added by clicking the bar, with its channel, recipients and when the forecast crosses it
 
 - **Element:** `<tc-budget-alerts>`
-- **Size:** 8.8 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,6 +177,7 @@ export class BudgetAlertsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone the crossing dates are given in, e.g. "Europe/London"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class BudgetAlertsExample {
 | --- | --- | --- | --- | --- | --- |
 | `alerts` | `el.alerts = …;` | `<… alerts={…} />` | `<tc-budget-alerts :alerts="…">` | `<tc-budget-alerts [alerts]="…">` | `<tc-budget-alerts {alerts}>` |
 
-*Also attributes: `heading`, `description`, `budget`, `spent`, `forecast`, `now`, `end`, `currency` and 2 more – see the API table.*
+*Also attributes: `heading`, `description`, `budget`, `spent`, `forecast`, `now`, `end`, `currency` and 3 more – see the API table.*
 
 ### Events
 

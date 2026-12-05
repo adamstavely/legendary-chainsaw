@@ -9,7 +9,7 @@
 Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 
 - **Element:** `<tc-agent-steering>`
-- **Size:** 12.9 KB gzip · 48.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 49.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,6 +194,7 @@ export class AgentSteeringExample {
 | `pausable` | `pausable` | `boolean` | `false` | Shows Pause in the header while running (tc-pause) |
 | `resumable` | `resumable` | `boolean` | `false` | Shows Resume in the header while paused (tc-resume) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class AgentSteeringExample {
 | `onQueue` | `el.onQueue = …;` | `<… onQueue={…} />` | `<tc-agent-steering :onQueue="…">` | `<tc-agent-steering [onQueue]="…">` | `<tc-agent-steering {onQueue}>` |
 | `onInterrupt` | `el.onInterrupt = …;` | `<… onInterrupt={…} />` | `<tc-agent-steering :onInterrupt="…">` | `<tc-agent-steering [onInterrupt]="…">` | `<tc-agent-steering {onInterrupt}>` |
 
-*Also attributes: `heading`, `agent`, `status`, `draft`, `placeholder`, `removable`, `pausable`, `resumable` – see the API table.*
+*Also attributes: `heading`, `agent`, `status`, `draft`, `placeholder`, `removable`, `pausable`, `resumable` and 1 more – see the API table.*
 
 ### Events
 

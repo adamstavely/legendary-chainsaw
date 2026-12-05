@@ -9,7 +9,7 @@
 AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 
 - **Element:** `<tc-writing-assistant>`
-- **Size:** 12.9 KB gzip · 50.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 51.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,6 +182,7 @@ export class WritingAssistantExample {
 | `demo` | `demo` | `boolean` | `false` | Demo mode: the sample writer answers without a warning, and dictation plays the sample take where the browser has no speech recognition |
 | `dictation` | `dictation` | `string` | `"Write a friendly reminder that the report is due on Friday"` | Sample sentence for simulated dictation |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class WritingAssistantExample {
 | `respond` | `el.respond = …;` | `<… respond={…} />` | `<tc-writing-assistant :respond="…">` | `<tc-writing-assistant [respond]="…">` | `<tc-writing-assistant {respond}>` |
 | `messages` | `el.messages = …;` | `<… messages={…} />` | `<tc-writing-assistant :messages="…">` | `<tc-writing-assistant [messages]="…">` | `<tc-writing-assistant {messages}>` |
 
-*Also attributes: `name`, `tagline`, `greeting`, `placeholder`, `draft`, `speech`, `demo`, `dictation` – see the API table.*
+*Also attributes: `name`, `tagline`, `greeting`, `placeholder`, `draft`, `speech`, `demo`, `dictation` and 1 more – see the API table.*
 
 ### Events
 

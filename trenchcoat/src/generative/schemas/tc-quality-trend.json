@@ -81,6 +81,10 @@
     "timeZone": {
       "type": "string",
       "description": "The time zone dates are read in – UTC by default, so a day's midnight stays that day"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

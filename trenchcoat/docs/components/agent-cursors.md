@@ -9,7 +9,7 @@
 Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter, images they resize, code they fix and comments beside the page
 
 - **Element:** `<tc-agent-cursors>`
-- **Size:** 22.4 KB gzip · 85.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.5 KB gzip · 85.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,6 +202,7 @@ export class AgentCursorsExample {
 | `canResolve` | `can-resolve` | `boolean` | `false` | Shows the resolve check in a comment's window (fires tc-resolve) |
 | `onReply` | – | `AgentCursorsReply \| undefined` | `undefined` | A reply typed into a comment's window and sent with Enter. May return a promise: the field waits while it runs, and if it rejects the text comes back so it can be sent again |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -277,7 +278,7 @@ export class AgentCursorsExample {
 | `tabs` | `el.tabs = …;` | `<… tabs={…} />` | `<tc-agent-cursors :tabs="…">` | `<tc-agent-cursors [tabs]="…">` | `<tc-agent-cursors {tabs}>` |
 | `onReply` | `el.onReply = …;` | `<… onReply={…} />` | `<tc-agent-cursors :onReply="…">` | `<tc-agent-cursors [onReply]="…">` | `<tc-agent-cursors {onReply}>` |
 
-*Also attributes: `following`, `height`, `tab`, `heading`, `can-accept`, `can-reject`, `can-accept-all`, `can-resolve` – see the API table.*
+*Also attributes: `following`, `height`, `tab`, `heading`, `can-accept`, `can-reject`, `can-accept-all`, `can-resolve` and 1 more – see the API table.*
 
 ### Events
 

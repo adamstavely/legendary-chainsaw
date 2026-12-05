@@ -9,7 +9,7 @@
 A highlight that slides to the selected tab, option or nav link – an underline or a pill that follows the page's own selected state, with an optional hover ghost
 
 - **Element:** `<tc-sliding-indicator>`
-- **Size:** 5.4 KB gzip · 15.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 15.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

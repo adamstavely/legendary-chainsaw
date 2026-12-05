@@ -9,7 +9,7 @@
 A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
 
 - **Element:** `<tc-loupe>`
-- **Size:** 14.0 KB gzip · 47.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.1 KB gzip · 48.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,6 +181,7 @@ export class LoupeExample {
 | `floating` | `floating` | `boolean` | `true` | The panel floats at the window's corner while on; off, it's a card in the page |
 | `launcher` | `launcher` | `boolean` | `false` | Floating and off: show a small button that turns it on |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -229,7 +230,7 @@ export class LoupeExample {
 | `describe` | `el.describe = …;` | `<… describe={…} />` | `<tc-loupe :describe="…">` | `<tc-loupe [describe]="…">` | `<tc-loupe {describe}>` |
 | `breakpoints` | `el.breakpoints = …;` | `<… breakpoints={…} />` | `<tc-loupe :breakpoints="…">` | `<tc-loupe [breakpoints]="…">` | `<tc-loupe {breakpoints}>` |
 
-*Also attributes: `heading`, `active`, `selector`, `show-components`, `show-ruler`, `show-layouts`, `floating`, `launcher` – see the API table.*
+*Also attributes: `heading`, `active`, `selector`, `show-components`, `show-ruler`, `show-layouts`, `floating`, `launcher` and 1 more – see the API table.*
 
 ### Events
 

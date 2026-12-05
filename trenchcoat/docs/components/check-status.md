@@ -9,7 +9,7 @@
 The automated checks on a change – a summary in words and a row for each, failing first, with Re-run, or just a mark and "5/11" for a list row.
 
 - **Element:** `<tc-check-status>`
-- **Size:** 7.2 KB gzip · 21.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 21.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -174,6 +174,7 @@ export class CheckStatusExample {
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `statusLabels` | – | `Partial<CheckStatusLabels>` | `{}` | Rename any state's word, over the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -218,7 +219,7 @@ export class CheckStatusExample {
 | `counts` | `el.counts = …;` | `<… counts={…} />` | `<tc-check-status :counts="…">` | `<tc-check-status [counts]="…">` | `<tc-check-status {counts}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-check-status :statusLabels="…">` | `<tc-check-status [statusLabels]="…">` | `<tc-check-status {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `compact`, `retryable`, `bare` – see the API table.*
+*Also attributes: `heading`, `description`, `compact`, `retryable`, `bare`, `hide-icon` – see the API table.*
 
 ### Events
 

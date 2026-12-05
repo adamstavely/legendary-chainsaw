@@ -9,7 +9,7 @@
 Points by two values with a third as the circle's area, or a scatter plot without it – the largest emphasised and named where names fit, points by group with a legend that isolates, hides and shows each group, stat tiles under it, and a canvas for thousands of points
 
 - **Element:** `<tc-bubble-chart>`
-- **Size:** 22.0 KB gzip · 62.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.2 KB gzip · 62.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -268,6 +268,7 @@ export class BubbleChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -331,7 +332,7 @@ export class BubbleChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-bubble-chart :format="…">` | `<tc-bubble-chart [format]="…">` | `<tc-bubble-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-bubble-chart :labels="…">` | `<tc-bubble-chart [labels]="…">` | `<tc-bubble-chart {labels}>` |
 
-*Also attributes: `x-label`, `y-label`, `zero`, `max-labels`, `canvas-threshold`, `trend`, `trend-band`, `heading` and 12 more – see the API table.*
+*Also attributes: `x-label`, `y-label`, `zero`, `max-labels`, `canvas-threshold`, `trend`, `trend-band`, `heading` and 13 more – see the API table.*
 
 ### Events
 

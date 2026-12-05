@@ -55,6 +55,10 @@ export class ConsolePanel {
   @Input() set look(v: TcConsolePanel["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcConsolePanel["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A level chip was toggled ({ levels, level }: ConsoleLevelsChange); cancelable – prevented, `levels` stays as it was
    * Types $event; the element dispatches the event itself.

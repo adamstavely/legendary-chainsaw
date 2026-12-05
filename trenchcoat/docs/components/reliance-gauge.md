@@ -9,7 +9,7 @@
 Whether trust in the AI matches how it performs – a reliance index with its trend, signals against review thresholds, and overtrust and undertrust caught
 
 - **Element:** `<tc-reliance-gauge>`
-- **Size:** 13.9 KB gzip · 53.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.1 KB gzip · 54.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -238,6 +238,7 @@ export class RelianceGaugeExample {
 | `agentsLabel` | `agents-label` | `string` | `"Agents by rating"` | The ranking's caption |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -283,7 +284,7 @@ export class RelianceGaugeExample {
 | `calibrationLabels` | `el.calibrationLabels = …;` | `<… calibrationLabels={…} />` | `<tc-reliance-gauge :calibrationLabels="…">` | `<tc-reliance-gauge [calibrationLabels]="…">` | `<tc-reliance-gauge {calibrationLabels}>` |
 | `agents` | `el.agents = …;` | `<… agents={…} />` | `<tc-reliance-gauge :agents="…">` | `<tc-reliance-gauge [agents]="…">` | `<tc-reliance-gauge {agents}>` |
 
-*Also attributes: `heading`, `scope`, `index`, `reliance`, `accuracy`, `calibrated-at`, `drift-at`, `spot-check-at` and 11 more – see the API table.*
+*Also attributes: `heading`, `scope`, `index`, `reliance`, `accuracy`, `calibrated-at`, `drift-at`, `spot-check-at` and 12 more – see the API table.*
 
 ### Events
 

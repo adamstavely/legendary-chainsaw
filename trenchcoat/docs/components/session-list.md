@@ -9,7 +9,7 @@
 sessions in a sidebar, pinned first and grouped by project or status, with status, unread dot, branch, time, Pin and Archive.
 
 - **Element:** `<tc-session-list>`
-- **Size:** 9.3 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class SessionListExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times, e.g. "en-GB"; by default the browser's |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -240,7 +241,7 @@ export class SessionListExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-session-list :actions="…">` | `<tc-session-list [actions]="…">` | `<tc-session-list {actions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-session-list :labels="…">` | `<tc-session-list [labels]="…">` | `<tc-session-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `group-by`, `selected`, `query`, `hide-filter`, `hide-create`, `max-height` and 3 more – see the API table.*
+*Also attributes: `heading`, `description`, `group-by`, `selected`, `query`, `hide-filter`, `hide-create`, `max-height` and 4 more – see the API table.*
 
 ### Events
 

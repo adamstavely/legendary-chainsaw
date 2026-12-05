@@ -9,7 +9,7 @@
 A live feed of alerts, newest first – category, severity as an edge, mark and word, a fresh relative time, Escalate and Acknowledge on each, Pause feed with new alerts held back, and polite announcements
 
 - **Element:** `<tc-alert-feed>`
-- **Size:** 8.7 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class AlertFeedExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times, e.g. "en-GB"; by default the browser's |
 | `empty` | `empty` | `string` | `"No alerts. All quiet."` | Shown when there are no alerts |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -236,7 +237,7 @@ export class AlertFeedExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-alert-feed :actions="…">` | `<tc-alert-feed [actions]="…">` | `<tc-alert-feed {actions}>` |
 | `severityLabels` | `el.severityLabels = …;` | `<… severityLabels={…} />` | `<tc-alert-feed :severityLabels="…">` | `<tc-alert-feed [severityLabels]="…">` | `<tc-alert-feed {severityLabels}>` |
 
-*Also attributes: `heading`, `description`, `paused`, `now`, `today-count`, `locale`, `empty` – see the API table.*
+*Also attributes: `heading`, `description`, `paused`, `now`, `today-count`, `locale`, `empty`, `hide-icon` – see the API table.*
 
 ### Events
 

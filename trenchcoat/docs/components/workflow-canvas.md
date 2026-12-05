@@ -9,7 +9,7 @@
 An agent workflow as a node graph – step cards with their kind, status in a mark and a word, and curved labelled connectors; pan and zoom, drag steps and connect them from their ports or the keyboard (M moves, C connects, A adds), a flowing connector into the running step, and the same graph as a list
 
 - **Element:** `<tc-workflow-canvas>`
-- **Size:** 14.4 KB gzip · 48.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 49.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class WorkflowCanvasExample {
 | `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output) |
 | `statusLabels` | – | `Partial<Record<WorkflowStatus, string>>` | `{}` | Words for each run status, merged over `defaultWorkflowStatusLabels` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -266,7 +267,7 @@ export class WorkflowCanvasExample {
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-workflow-canvas :kinds="…">` | `<tc-workflow-canvas [kinds]="…">` | `<tc-workflow-canvas {kinds}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-workflow-canvas :statusLabels="…">` | `<tc-workflow-canvas [statusLabels]="…">` | `<tc-workflow-canvas {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `view`, `readonly` – see the API table.*
+*Also attributes: `heading`, `description`, `view`, `readonly`, `hide-icon` – see the API table.*
 
 ### Events
 

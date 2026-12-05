@@ -51,6 +51,10 @@ export class ShareLinkManager {
   @Input() set look(v: TcShareLinkManager["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcShareLinkManager["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A link was revoked or its expiry changed ({ links, change, link }: ShareLinksChange); cancelable – prevented, `links` stays as it was
    * Types $event; the element dispatches the event itself.

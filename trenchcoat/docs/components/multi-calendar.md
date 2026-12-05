@@ -9,7 +9,7 @@
 A calendar of calendars: many people's Google, Outlook, Exchange and iCal calendars in one Day, Week, Month, Agenda or People view, with show/hide per calendar, conflicts across a person's calendars, and create, edit, drag-to-move and delete on writable ones
 
 - **Element:** `<tc-multi-calendar>`
-- **Size:** 27.4 KB gzip · 101.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.5 KB gzip · 102.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -236,6 +236,7 @@ export class MultiCalendarExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The current time, epoch ms – for a fixed clock (tests, screenshots); by default the element keeps its own |
 | `labels` | – | `Partial<MultiCalendarLabels>` | `{}` | Any of the words it shows (see defaultMultiCalendarLabels) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -299,7 +300,7 @@ export class MultiCalendarExample {
 | `workingHours` | `el.workingHours = …;` | `<… workingHours={…} />` | `<tc-multi-calendar :workingHours="…">` | `<tc-multi-calendar [workingHours]="…">` | `<tc-multi-calendar {workingHours}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-multi-calendar :labels="…">` | `<tc-multi-calendar [labels]="…">` | `<tc-multi-calendar {labels}>` |
 
-*Also attributes: `heading`, `description`, `view`, `date`, `group-by`, `time-zone`, `locale`, `week-start` and 3 more – see the API table.*
+*Also attributes: `heading`, `description`, `view`, `date`, `group-by`, `time-zone`, `locale`, `week-start` and 4 more – see the API table.*
 
 ### Events
 

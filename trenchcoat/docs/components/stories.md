@@ -9,7 +9,7 @@
 Avatars for people and accounts with a gradient ring for something new – open one for a "what changed" brief: a bento grid of metric, status, note, list, image and link tiles
 
 - **Element:** `<tc-stories>`
-- **Size:** 14.3 KB gzip · 49.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 49.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -220,6 +220,7 @@ export class StoriesExample {
 | `nextLabel` | `next-label` | `string` | `"Next"` | The word over the next entry's name |
 | `people` | – | `StoryEntry[]` | – | The same list as `entries`, by its earlier name |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -273,7 +274,7 @@ export class StoriesExample {
 | `describeCount` | `el.describeCount = …;` | `<… describeCount={…} />` | `<tc-stories :describeCount="…">` | `<tc-stories [describeCount]="…">` | `<tc-stories {describeCount}>` |
 | `people` | `el.people = …;` | `<… people={…} />` | `<tc-stories :people="…">` | `<tc-stories [people]="…">` | `<tc-stories {people}>` |
 
-*Also attributes: `addable`, `add-label`, `add-avatar`, `replyable`, `label`, `new-label`, `seen-label`, `marker-label` and 11 more – see the API table.*
+*Also attributes: `addable`, `add-label`, `add-avatar`, `replyable`, `label`, `new-label`, `seen-label`, `marker-label` and 12 more – see the API table.*
 
 ### Events
 

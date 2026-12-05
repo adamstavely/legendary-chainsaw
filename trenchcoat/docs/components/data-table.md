@@ -9,7 +9,7 @@
 Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 - **Element:** `<tc-data-table>`
-- **Size:** 16.7 KB gzip · 63.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.8 KB gzip · 64.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,6 +191,7 @@ export class DataTableExample {
 | `selectable` | `selectable` | `boolean \| undefined` | `undefined` | Whether rows have selection checkboxes; unset, they show unless the table is `readonly` |
 | `renderCell` | – | `((row: DataRow, column: DataColumn) => Node \| string \| undefined) \| undefined` | `undefined` | Draw a cell yourself: return a Node or a string, or undefined for the default |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -239,7 +240,7 @@ export class DataTableExample {
 | `tagTones` | `el.tagTones = …;` | `<… tagTones={…} />` | `<tc-data-table :tagTones="…">` | `<tc-data-table [tagTones]="…">` | `<tc-data-table {tagTones}>` |
 | `renderCell` | `el.renderCell = …;` | `<… renderCell={…} />` | `<tc-data-table :renderCell="…">` | `<tc-data-table [renderCell]="…">` | `<tc-data-table {renderCell}>` |
 
-*Also attributes: `heading`, `readonly`, `selectable` – see the API table.*
+*Also attributes: `heading`, `readonly`, `selectable`, `hide-icon` – see the API table.*
 
 ### Events
 

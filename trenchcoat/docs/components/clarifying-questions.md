@@ -9,7 +9,7 @@
 The agent asks before it starts – two or three quick questions with choices or a short answer, sent back as one reply
 
 - **Element:** `<tc-clarifying-questions>`
-- **Size:** 10.3 KB gzip · 36.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class ClarifyingQuestionsExample {
 | `skipLabel` | `skip-label` | `string` | `"Skip, you decide"` | The label of the button that leaves every question to the agent |
 | `skippable` | `skippable` | `boolean` | `true` | Offers the skip button; set it to false when the agent can't go on without answers |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -224,7 +225,7 @@ export class ClarifyingQuestionsExample {
 | `questions` | `el.questions = …;` | `<… questions={…} />` | `<tc-clarifying-questions :questions="…">` | `<tc-clarifying-questions [questions]="…">` | `<tc-clarifying-questions {questions}>` |
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-clarifying-questions :value="…">` | `<tc-clarifying-questions [value]="…">` | `<tc-clarifying-questions {value}>` |
 
-*Also attributes: `heading`, `intro`, `sent`, `send-label`, `decide-label`, `skip-label`, `skippable` – see the API table.*
+*Also attributes: `heading`, `intro`, `sent`, `send-label`, `decide-label`, `skip-label`, `skippable`, `hide-icon` – see the API table.*
 
 ### Events
 

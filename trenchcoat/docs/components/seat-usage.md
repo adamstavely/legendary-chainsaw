@@ -9,7 +9,7 @@
 Seats paid for against seats used – "112 of 150 seats used · 34 idle", one bar of active, idle and unassigned seats with their cost, a breakdown by plan or team, and idle members with when each was last active, to tick and reclaim after a confirmation that says who loses access
 
 - **Element:** `<tc-seat-usage>`
-- **Size:** 8.7 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class SeatUsageExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone for dates, e.g. "Europe/London"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class SeatUsageExample {
 | `idle` | `el.idle = …;` | `<… idle={…} />` | `<tc-seat-usage :idle="…">` | `<tc-seat-usage [idle]="…">` | `<tc-seat-usage {idle}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-seat-usage :selected="…">` | `<tc-seat-usage [selected]="…">` | `<tc-seat-usage {selected}>` |
 
-*Also attributes: `heading`, `description`, `paid`, `assigned`, `active`, `group-label`, `seat-price`, `period` and 4 more – see the API table.*
+*Also attributes: `heading`, `description`, `paid`, `assigned`, `active`, `group-label`, `seat-price`, `period` and 5 more – see the API table.*
 
 ### Events
 

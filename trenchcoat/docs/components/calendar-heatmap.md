@@ -9,7 +9,7 @@
 An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 
 - **Element:** `<tc-calendar-heatmap>`
-- **Size:** 19.5 KB gzip · 56.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.7 KB gzip · 56.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -210,6 +210,7 @@ export class CalendarHeatmapExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -268,7 +269,7 @@ export class CalendarHeatmapExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-calendar-heatmap :format="…">` | `<tc-calendar-heatmap [format]="…">` | `<tc-calendar-heatmap {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-calendar-heatmap :labels="…">` | `<tc-calendar-heatmap [labels]="…">` | `<tc-calendar-heatmap {labels}>` |
 
-*Also attributes: `week-start`, `gap`, `canvas-threshold`, `color-by`, `heading`, `description`, `unit`, `locale` and 9 more – see the API table.*
+*Also attributes: `week-start`, `gap`, `canvas-threshold`, `color-by`, `heading`, `description`, `unit`, `locale` and 10 more – see the API table.*
 
 ### Events
 

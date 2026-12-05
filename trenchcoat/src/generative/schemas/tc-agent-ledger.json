@@ -34,6 +34,10 @@
     "pointAt": {
       "type": "string",
       "description": "Lights up a change and what builds on it, as if its Undo were pointed at – e.g. for a walkthrough"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

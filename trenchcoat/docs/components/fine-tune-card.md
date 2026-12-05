@@ -9,7 +9,7 @@
 An inspector where an agent tunes a design and the person takes over – numbers you drag or type, a percentage, a choice and swatches over a live preview, the agent's changes counted in and marked, and a revert
 
 - **Element:** `<tc-fine-tune-card>`
-- **Size:** 9.3 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 29.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,6 +195,7 @@ export class FineTuneCardExample {
 | `preview` | – | `FineTunePreview` | `{ width: "w", height: "h", radius: "radius", opacity: "opacity", fill: "fill", type: "type" }` | Which fields the preview follows, by id; an empty object hides the preview |
 | `labels` | – | `Partial<FineTuneLabels>` | `{}` | Rename any of the words, over the defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -255,7 +256,7 @@ export class FineTuneCardExample {
 | `preview` | `el.preview = …;` | `<… preview={…} />` | `<tc-fine-tune-card :preview="…">` | `<tc-fine-tune-card [preview]="…">` | `<tc-fine-tune-card {preview}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-fine-tune-card :labels="…">` | `<tc-fine-tune-card [labels]="…">` | `<tc-fine-tune-card {labels}>` |
 
-*Also attributes: `heading`, `description`, `adjusting` – see the API table.*
+*Also attributes: `heading`, `description`, `adjusting`, `hide-icon` – see the API table.*
 
 ### Events
 

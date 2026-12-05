@@ -9,7 +9,7 @@
 The NPS or CSAT question a person answers – eleven numbers with the bands shown quietly, or five faces with words; number keys pick, a follow-up per band, Submit and a thank-you with Change answer
 
 - **Element:** `<tc-score-survey>`
-- **Size:** 9.0 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class ScoreSurveyExample {
 | `values` | – | `number[]` | – | The scores on the scale, lowest first |
 | `followUpQuestion` | – | `string` | – | The follow-up question for the current score, or "" |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -232,7 +233,7 @@ export class ScoreSurveyExample {
 | `followUps` | `el.followUps = …;` | `<… followUps={…} />` | `<tc-score-survey :followUps="…">` | `<tc-score-survey [followUps]="…">` | `<tc-score-survey {followUps}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-score-survey :labels="…">` | `<tc-score-survey [labels]="…">` | `<tc-score-survey {labels}>` |
 
-*Also attributes: `heading`, `kind`, `question`, `score`, `follow-up`, `hide-bands`, `dismissible`, `submitted` and 1 more – see the API table.*
+*Also attributes: `heading`, `kind`, `question`, `score`, `follow-up`, `hide-bands`, `dismissible`, `submitted` and 2 more – see the API table.*
 
 ### Events
 

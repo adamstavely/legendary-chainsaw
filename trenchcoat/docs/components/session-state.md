@@ -9,7 +9,7 @@
 Where a long LLM session stands – a health pill, tiles for the primary goal, open loops, pending artifacts and context pressure with a meter that warns as it fills, and status chips, the tiles optionally opening what they count
 
 - **Element:** `<tc-session-state>`
-- **Size:** 7.2 KB gzip · 22.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,6 +191,7 @@ export class SessionStateExample {
 | `actionable` | `actionable` | `boolean` | `false` | Makes the tiles buttons that fire tc-action |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -234,7 +235,7 @@ export class SessionStateExample {
 | `tiles` | `el.tiles = …;` | `<… tiles={…} />` | `<tc-session-state :tiles="…">` | `<tc-session-state [tiles]="…">` | `<tc-session-state {tiles}>` |
 | `chips` | `el.chips = …;` | `<… chips={…} />` | `<tc-session-state :chips="…">` | `<tc-session-state [chips]="…">` | `<tc-session-state {chips}>` |
 
-*Also attributes: `heading`, `description`, `health`, `goal`, `pressure`, `warn-at`, `danger-at`, `actionable` and 1 more – see the API table.*
+*Also attributes: `heading`, `description`, `health`, `goal`, `pressure`, `warn-at`, `danger-at`, `actionable` and 2 more – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 Settings card for a connected service – on/off switch, API key, validated site address, time zone and a save bar
 
 - **Element:** `<tc-integration-settings>`
-- **Size:** 13.8 KB gzip · 53.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 54.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class IntegrationSettingsExample {
 | `toggleEnabled` | – | `IntegrationToggler \| undefined` | `undefined` | Called when the switch flips |
 | `demo` | `demo` | `boolean` | `false` | Demo mode: keys are made up silently when generateKey is missing |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -222,7 +223,7 @@ export class IntegrationSettingsExample {
 | `saveValues` | `el.saveValues = …;` | `<… saveValues={…} />` | `<tc-integration-settings :saveValues="…">` | `<tc-integration-settings [saveValues]="…">` | `<tc-integration-settings {saveValues}>` |
 | `toggleEnabled` | `el.toggleEnabled = …;` | `<… toggleEnabled={…} />` | `<tc-integration-settings :toggleEnabled="…">` | `<tc-integration-settings [toggleEnabled]="…">` | `<tc-integration-settings {toggleEnabled}>` |
 
-*Also attributes: `name`, `count`, `meta`, `site-hint`, `demo` – see the API table.*
+*Also attributes: `name`, `count`, `meta`, `site-hint`, `demo`, `hide-icon` – see the API table.*
 
 ### Events
 

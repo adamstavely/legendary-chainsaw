@@ -9,7 +9,7 @@
 A first API request with the key filled in – cURL, Python, TypeScript and Go tabs over four numbered steps (Install, Set your key, Send a request, See the response), the key in an environment variable shown masked until revealed, Copy that warns when it copies the key, and Run it with the response the page passes back
 
 - **Element:** `<tc-quickstart>`
-- **Size:** 9.8 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -213,6 +213,7 @@ export class QuickstartExample {
 | `hideRun` | `hide-run` | `boolean` | `false` | Hides Run it and step 4 |
 | `labels` | – | `QuickstartLabelsInput` | `{}` | The element's words, merged over defaultQuickstartLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -267,7 +268,7 @@ export class QuickstartExample {
 | `response` | `el.response = …;` | `<… response={…} />` | `<tc-quickstart :response="…">` | `<tc-quickstart [response]="…">` | `<tc-quickstart {response}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-quickstart :labels="…">` | `<tc-quickstart [labels]="…">` | `<tc-quickstart {labels}>` |
 
-*Also attributes: `heading`, `description`, `base-url`, `api-key`, `env-var`, `language`, `storage-key`, `response-status` and 2 more – see the API table.*
+*Also attributes: `heading`, `description`, `base-url`, `api-key`, `env-var`, `language`, `storage-key`, `response-status` and 3 more – see the API table.*
 
 ### Events
 

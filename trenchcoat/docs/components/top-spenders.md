@@ -9,7 +9,7 @@
 Who is behind most of the AI spend, ranked – members, teams, API keys and agents with their share as a bar, the amount, the change on the previous period in words ("Up 42%"), the model they used most and a daily sparkline; kind chips, the long tail folded into "and 38 others – $1,204", and a row that opens
 
 - **Element:** `<tc-top-spenders>`
-- **Size:** 7.9 KB gzip · 23.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 24.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,6 +183,7 @@ export class TopSpendersExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `kindLabels` | – | `Partial<Record<SpenderKind, { one: string; many: string }>>` | `{}` | The words for each kind, merged over defaultSpenderKindLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -225,7 +226,7 @@ export class TopSpendersExample {
 | `spenders` | `el.spenders = …;` | `<… spenders={…} />` | `<tc-top-spenders :spenders="…">` | `<tc-top-spenders [spenders]="…">` | `<tc-top-spenders {spenders}>` |
 | `kindLabels` | `el.kindLabels = …;` | `<… kindLabels={…} />` | `<tc-top-spenders :kindLabels="…">` | `<tc-top-spenders [kindLabels]="…">` | `<tc-top-spenders {kindLabels}>` |
 
-*Also attributes: `heading`, `description`, `kind`, `limit`, `hide-filter`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `kind`, `limit`, `hide-filter`, `currency`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 Point-in-time help – a small film-frame icon to put beside a heading, a field label or a toolbar, with a tooltip naming the video and its length and a check once watched; a click opens one short tutorial in a modal player with captions, chapters and Watch again
 
 - **Element:** `<tc-help-video>`
-- **Size:** 10.7 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 36.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

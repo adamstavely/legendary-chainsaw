@@ -9,7 +9,7 @@
 A web page's browser console: level chips with counts, a text filter, repeat badges, sources, and stacks that fold open.
 
 - **Element:** `<tc-console-panel>`
-- **Size:** 8.5 KB gzip · 27.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,6 +177,7 @@ export class ConsolePanelExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times |
 | `labels` | – | `Partial<ConsolePanelLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -223,7 +224,7 @@ export class ConsolePanelExample {
 | `expanded` | `el.expanded = …;` | `<… expanded={…} />` | `<tc-console-panel :expanded="…">` | `<tc-console-panel [expanded]="…">` | `<tc-console-panel {expanded}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-console-panel :labels="…">` | `<tc-console-panel [labels]="…">` | `<tc-console-panel {labels}>` |
 
-*Also attributes: `heading`, `description`, `filter`, `max-height`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `filter`, `max-height`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 Agreeing to terms in a modal designed for reading – version and date, a jump list, what changed since you last agreed, required and optional consents, and Accept that says why it waits
 
 - **Element:** `<tc-terms-dialog>`
-- **Size:** 13.9 KB gzip · 50.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -233,6 +233,7 @@ export class TermsDialogExample {
 | `changesLabel` | `changes-label` | `string` | `"What's changed"` | The heading over what changed |
 | `closeLabel` | `close-label` | `string` | `"Close"` | The close button's name |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -283,7 +284,7 @@ export class TermsDialogExample {
 | `recordAcceptance` | `el.recordAcceptance = …;` | `<… recordAcceptance={…} />` | `<tc-terms-dialog :recordAcceptance="…">` | `<tc-terms-dialog [recordAcceptance]="…">` | `<tc-terms-dialog {recordAcceptance}>` |
 | `describeBlocked` | `el.describeBlocked = …;` | `<… describeBlocked={…} />` | `<tc-terms-dialog :describeBlocked="…">` | `<tc-terms-dialog [describeBlocked]="…">` | `<tc-terms-dialog {describeBlocked}>` |
 
-*Also attributes: `open`, `heading`, `version`, `effective-date`, `date-label`, `previous-version`, `previous-date`, `require-scroll` and 14 more – see the API table.*
+*Also attributes: `open`, `heading`, `version`, `effective-date`, `date-label`, `previous-version`, `previous-date`, `require-scroll` and 15 more – see the API table.*
 
 ### Events
 

@@ -51,6 +51,10 @@ export class AgentSequence {
   @Input() set look(v: TcAgentSequence["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAgentSequence["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A message's or a participant's details opened or closed ({ openId, message, participant }: AgentSequenceOpenChange); cancelable – prevented, `openId` stays as it was
    * Types $event; the element dispatches the event itself.

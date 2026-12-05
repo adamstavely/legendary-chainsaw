@@ -9,7 +9,7 @@
 How often the AI agreed with you versus pushed back this session – it turns amber on a run of agreement and points to the counter-argument
 
 - **Element:** `<tc-agreement-tracker>`
-- **Size:** 8.7 KB gzip · 29.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 30.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class AgreementTrackerExample {
 | `stats` | – | `AgreementStats` | – | The counts, the rate and the current run |
 | `warned` | – | `` | – | Whether the run of agreements has reached the threshold |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -237,7 +238,7 @@ export class AgreementTrackerExample {
 | `turns` | `el.turns = …;` | `<… turns={…} />` | `<tc-agreement-tracker :turns="…">` | `<tc-agreement-tracker [turns]="…">` | `<tc-agreement-tracker {turns}>` |
 | `stanceLabels` | `el.stanceLabels = …;` | `<… stanceLabels={…} />` | `<tc-agreement-tracker :stanceLabels="…">` | `<tc-agreement-tracker [stanceLabels]="…">` | `<tc-agreement-tracker {stanceLabels}>` |
 
-*Also attributes: `threshold`, `layout`, `heading`, `scope`, `max`, `counter-label`, `warning-text` – see the API table.*
+*Also attributes: `threshold`, `layout`, `heading`, `scope`, `max`, `counter-label`, `warning-text`, `hide-icon` – see the API table.*
 
 ### Events
 

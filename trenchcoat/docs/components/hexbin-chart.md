@@ -9,7 +9,7 @@
 Thousands of points by x and y gathered into hexagons shaded by count, or the sum or mean of a value, with a ramp legend and the densest ringed.
 
 - **Element:** `<tc-hexbin-chart>`
-- **Size:** 17.7 KB gzip · 50.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.8 KB gzip · 50.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,6 +197,7 @@ export class HexbinChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -256,7 +257,7 @@ export class HexbinChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-hexbin-chart :format="…">` | `<tc-hexbin-chart [format]="…">` | `<tc-hexbin-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-hexbin-chart :labels="…">` | `<tc-hexbin-chart [labels]="…">` | `<tc-hexbin-chart {labels}>` |
 
-*Also attributes: `aggregate`, `radius`, `x-label`, `y-label`, `heading`, `description`, `unit`, `locale` and 9 more – see the API table.*
+*Also attributes: `aggregate`, `radius`, `x-label`, `y-label`, `heading`, `description`, `unit`, `locale` and 10 more – see the API table.*
 
 ### Events
 

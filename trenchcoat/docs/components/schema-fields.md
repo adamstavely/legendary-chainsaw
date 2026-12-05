@@ -9,7 +9,7 @@
 The fields of an API's request or response from a JSON Schema – each field's name, type in words ("string · email", "array of Tag"), Required, Optional or Deprecated, allowed values, default and limits, and its meaning with code and links; nested objects folding under their field, Expand all, a filter, and a link to every field
 
 - **Element:** `<tc-schema-fields>`
-- **Size:** 9.7 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 29.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,6 +197,7 @@ export class SchemaFieldsExample {
 | `labels` | – | `Partial<SchemaFieldsLabels>` | `{}` | Rename any of the words, over the defaults |
 | `resolvedFields` | – | `SchemaField[]` | – | The fields drawn: `fields`, else the schema's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -253,7 +254,7 @@ export class SchemaFieldsExample {
 | `expanded` | `el.expanded = …;` | `<… expanded={…} />` | `<tc-schema-fields :expanded="…">` | `<tc-schema-fields [expanded]="…">` | `<tc-schema-fields {expanded}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-schema-fields :labels="…">` | `<tc-schema-fields [labels]="…">` | `<tc-schema-fields {labels}>` |
 
-*Also attributes: `heading`, `description`, `query`, `search-threshold`, `id-prefix`, `anchor-base` – see the API table.*
+*Also attributes: `heading`, `description`, `query`, `search-threshold`, `id-prefix`, `anchor-base`, `hide-icon` – see the API table.*
 
 ### Events
 
