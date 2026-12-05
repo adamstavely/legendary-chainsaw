@@ -35,7 +35,7 @@ export class EnvironmentList {
   @Input() set bare(v: TcEnvironmentList["bare"] | "" | "true" | "false") {
     this.#el.bare = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcEnvironmentList["look"]) {
     this.#el.look = v;
   }

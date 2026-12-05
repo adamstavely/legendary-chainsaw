@@ -9,7 +9,7 @@
 Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
 
 - **Element:** `<tc-coverage-matrix>`
-- **Size:** 9.8 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class CoverageMatrixExample {
 | `statusLabels` | – | `Partial<Record<CoverageStatus, string>>` | `{}` | The statuses' names, merged over the defaults (Covered, Partial, Gap, Not applicable) |
 | `checkLabel` | `check-label` | `string` | `"Check"` | The heading of the checks column |
 | `totalLabel` | `total-label` | `string` | `"Coverage"` | The heading of the totals column and row |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

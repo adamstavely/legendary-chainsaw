@@ -9,7 +9,7 @@
 A search query built from conditions – a field, an operator that fits its type and a value per condition, AND / OR per group with one level of nesting, and the query read back in words and as a query string with Copy and Run
 
 - **Element:** `<tc-query-builder>`
-- **Size:** 10.1 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,7 +182,7 @@ export class QueryBuilderExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers in the read-back, e.g. "en-GB"; by default the browser's |
 | `query` | – | `` | – | The query string, as Run sends it |
 | `summary` | – | `` | – | The query in words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

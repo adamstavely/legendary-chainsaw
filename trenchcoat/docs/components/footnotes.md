@@ -9,7 +9,7 @@
 A quiet card of caveats and notes under a page's charts – numbered or bulleted, each with an optional link an app's router can take, and nothing at all when there are none
 
 - **Element:** `<tc-footnotes>`
-- **Size:** 5.3 KB gzip · 14.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.4 KB gzip · 14.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class FootnotesExample {
 | `description` | `description` | `string \| undefined` | `undefined` | A quiet line under the heading |
 | `notes` | – | `FootnoteNote[]` | `[]` | The notes, in order |
 | `numbered` | `numbered` | `boolean` | `true` | Numbers the notes (default true); numbered="false" gives a plain bulleted list |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

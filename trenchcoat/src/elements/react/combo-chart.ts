@@ -28,7 +28,7 @@ export type ComboChartProps = Omit<RawProps, Owned> & {
   view?: ChartView;
   /** The view on mount when `view` isn't controlled */
   defaultView?: ChartView;
-  /** The Table button was pressed */
+  /** View table or View as chart was picked in the ⋮ menu */
   onViewChange?: (view: ChartView) => void;
   /** The pointer or keyboard moved to an x (null: off them) */
   onMarkHover?: (event: ChartEvent | null) => void;

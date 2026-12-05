@@ -9,7 +9,7 @@
 Are dollars and people following priority? – each tier's share of items, budget and people side by side as numbers and bars, over- and under-invested tiers flagged in words, and the biggest mismatch said in one line
 
 - **Element:** `<tc-investment-balance>`
-- **Size:** 7.9 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class InvestmentBalanceExample {
 | `threshold` | `threshold` | `number` | `0.1` | How far, as a share from 0 to 1, a budget or people share may sit from the items share before it's marked |
 | `finding` | `finding` | `string \| undefined` | `undefined` | The finding at the top, in place of the one worked out; an empty string hides it |
 | `selected` | `selected` | `string \| null` | `null` | The selected tier's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

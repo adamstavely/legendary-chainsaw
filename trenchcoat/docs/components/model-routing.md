@@ -9,7 +9,7 @@
 Routing rules as a route with a fallback chain, target health, breakers and residency, and a route test that lights up the path taken
 
 - **Element:** `<tc-model-routing>`
-- **Size:** 15.1 KB gzip · 56.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.2 KB gzip · 56.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -215,7 +215,7 @@ export class ModelRoutingExample {
 | `trafficLabel` | `traffic-label` | `string` | `"Recent traffic"` | The Traffic section's label, e.g. "Last hour" |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats costs in the Traffic section – defaults to dollars, e.g. "$12.40" |
 | `path` | – | `{ rules: RoutePathStep[]; fallbacks: RoutePathStep[]; fellBack: boolean } \| null` | – | Where the last test went: each rule's and each fallback's part in it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -82,7 +82,7 @@ export class AgentCursors {
   @Input() set onReply(v: TcAgentCursors["onReply"]) {
     this.#el.onReply = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAgentCursors["look"]) {
     this.#el.look = v;
   }

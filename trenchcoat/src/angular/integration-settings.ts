@@ -59,7 +59,7 @@ export class IntegrationSettings {
   @Input() set demo(v: TcIntegrationSettings["demo"] | "" | "true" | "false") {
     this.#el.demo = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcIntegrationSettings["look"]) {
     this.#el.look = v;
   }

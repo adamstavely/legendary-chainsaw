@@ -9,7 +9,7 @@
 Two models answer the same prompt side by side, streaming together – then A is better, B is better or a tie, with a reason
 
 - **Element:** `<tc-answer-arena>`
-- **Size:** 10.9 KB gzip · 38.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 38.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -207,7 +207,7 @@ export class AnswerArenaExample {
 | `tieReasons` | – | `array` | `["Both good", "Both wrong", "Too close to call"]` | Reasons offered after a tie |
 | `allGoodReasons` | – | `array` | `["All accurate", "Too close to call"]` | Reasons offered after "All equally good", with three or more answers |
 | `badReasons` | – | `array` | `["All inaccurate", "All incomplete", "All off-topic"]` | Reasons offered after "All bad", with three or more answers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

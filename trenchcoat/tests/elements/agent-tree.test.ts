@@ -44,7 +44,7 @@ describe("tc-agent-tree", () => {
     const el = await fixture<TcAgentTree>(html`<tc-agent-tree style="width: 800px" .root=${ROOT} now="0"></tc-agent-tree>`);
     await settle();
     expect(el.dataset.ui).toBe("agt");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.hasAttribute("data-wide")).toBe(true);
     el.style.width = "400px";
     await expect.poll(() => el.hasAttribute("data-wide"), { timeout: 3000 }).toBe(false);

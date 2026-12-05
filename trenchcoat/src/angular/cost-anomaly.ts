@@ -59,7 +59,7 @@ export class CostAnomaly {
   @Input() set causeLabels(v: TcCostAnomaly["causeLabels"]) {
     this.#el.causeLabels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcCostAnomaly["look"]) {
     this.#el.look = v;
   }

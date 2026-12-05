@@ -9,7 +9,7 @@
 Why one AI-filled cell says what it says – the value with its confidence in a word and a percentage, the model and when, the column's prompt with the row's values marked, the reasoning folded away, sources with their site and quoted passage, tokens and cost, and earlier values with who set them; Accept, Edit value, Re-run this cell and Mark as wrong
 
 - **Element:** `<tc-cell-inspector>`
-- **Size:** 10.6 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -215,7 +215,7 @@ export class CellInspectorExample {
 | `statusLabels` | – | `Partial<Record<CellStatus, string>>` | `{}` | Words for each status |
 | `currency` | `currency` | `string` | `"USD"` | ISO 4217 currency of the cost |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers, money and dates |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

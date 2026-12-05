@@ -9,7 +9,7 @@
 Agreeing to terms in a modal designed for reading – version and date, a jump list, what changed since you last agreed, required and optional consents, and Accept that says why it waits
 
 - **Element:** `<tc-terms-dialog>`
-- **Size:** 13.9 KB gzip · 50.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.4 KB gzip · 51.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,7 +53,7 @@ version and the consents and stores nothing.
 
 *Turn on “Show anatomy” on the example to see each part numbered on the live component.*
 
-1. **Header** `.tc-head` – the title, version and date, Updated when agreeing again, Print, Download and Close
+1. **Header** `.tc-head` – the title; under it "I, {name}, Acknowledge & Agree that:" when `acknowledger` is set, with the version and date under the close button, level with it; Updated when agreeing again, Print, Download and Close
 2. **Jump list** `.ui-tdlg__toc` – the sections, the one being read marked; a Contents button when narrow
 3. **What's changed** `.ui-tdlg__changes` – when agreeing again: each change, linked to its section
 4. **Text** `.ui-tdlg__doc` – the sections, with a hairline above that fills as the reader goes
@@ -207,6 +207,8 @@ export class TermsDialogExample {
 | `heading` | `heading` | `string` | `"Terms of Service"` | The title, and the dialog's accessible name |
 | `version` | `version` | `string` | `""` | The version being agreed to, e.g. "4.0"; it travels on tc-accept |
 | `effectiveDate` | `effective-date` | `string` | `""` | When this version takes effect or was last updated, shown as given: "1 November 2026" |
+| `acknowledger` | `acknowledger` | `string` | `""` | The reader's name: set, the header says "I, {name}, Acknowledge & Agree that:" before the version and date |
+| `acknowledgeLabel` | `acknowledge-label` | `string` | `"Acknowledge & Agree that:"` | The words after the reader's name |
 | `dateLabel` | `date-label` | `string` | `"Effective"` | The word before the date – "Effective", or "Last updated" |
 | `previousVersion` | `previous-version` | `string` | `""` | The version the reader agreed to before; set, the dialog asks them to agree again and says what changed |
 | `previousDate` | `previous-date` | `string` | `""` | When the reader agreed to `previousVersion`, shown as given |
@@ -232,7 +234,7 @@ export class TermsDialogExample {
 | `contentsLabel` | `contents-label` | `string` | `"Contents"` | The jump list's name |
 | `changesLabel` | `changes-label` | `string` | `"What's changed"` | The heading over what changed |
 | `closeLabel` | `close-label` | `string` | `"Close"` | The close button's name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -245,9 +247,9 @@ export class TermsDialogExample {
 | `tc-print` | – | No | Print was pressed; detail `{ version }`. The app prints. |
 | `tc-download` | – | No | Download was pressed; detail `{ version }`. The app provides the file. |
 
-#### Design tokens it reads (101)
+#### Design tokens it reads (106)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-scrim`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`, `--tc-tracking-snug`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-head-glyph`, `--tc-head-icon-size`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-scrim`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-subtitle-line-height`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`, `--tc-tracking-snug`, `--tc-tray-inset`, `--tc-tray-radius`
 
 #### Functions
 
@@ -283,7 +285,7 @@ export class TermsDialogExample {
 | `recordAcceptance` | `el.recordAcceptance = …;` | `<… recordAcceptance={…} />` | `<tc-terms-dialog :recordAcceptance="…">` | `<tc-terms-dialog [recordAcceptance]="…">` | `<tc-terms-dialog {recordAcceptance}>` |
 | `describeBlocked` | `el.describeBlocked = …;` | `<… describeBlocked={…} />` | `<tc-terms-dialog :describeBlocked="…">` | `<tc-terms-dialog [describeBlocked]="…">` | `<tc-terms-dialog {describeBlocked}>` |
 
-*Also attributes: `open`, `heading`, `version`, `effective-date`, `date-label`, `previous-version`, `previous-date`, `require-scroll` and 14 more – see the API table.*
+*Also attributes: `open`, `heading`, `version`, `effective-date`, `acknowledger`, `acknowledge-label`, `date-label`, `previous-version` and 16 more – see the API table.*
 
 ### Events
 
@@ -572,6 +574,8 @@ While saving, the dialog is `aria-busy`.
 - Title the dialog with the document's name – "Terms of Service", "AI acceptable use policy" – not "Please read".
 - Give `version` and `effectiveDate` as people should read them ("4.0", "1 November 2026"); use `dateLabel="Last
   updated"` when that's the date you have.
+- Set `acknowledger` to the signed-in person's name when the dialog is their own agreement – "I, Ada Lovelace,
+  Acknowledge & Agree that:" reads as their statement above the text. Change the words with `acknowledgeLabel`.
 - Write each change as one plain sentence of what it means for the reader – "Messages sent to more than 100 people
   now need a person to review them first" – and link it to its section with `section`.
 - Keep section headings short – they are the jump list. Put the detail in the body.

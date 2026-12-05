@@ -51,7 +51,7 @@ export class ConversationBranches {
   @Input() set caption(v: TcConversationBranches["caption"]) {
     this.#el.caption = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcConversationBranches["look"]) {
     this.#el.look = v;
   }

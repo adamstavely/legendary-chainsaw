@@ -9,7 +9,7 @@
 One agent at work as a compact card – its current step with a clock and the cost so far, a strip of steps sized by duration, the finished steps, and Pause and Stop
 
 - **Element:** `<tc-agent-monitor>`
-- **Size:** 8.6 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 27.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -170,7 +170,7 @@ export class AgentMonitorExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for the cost |
 | `labels` | – | `Partial<AgentMonitorLabels>` | `{}` | Rename any of the words |
 | `ticking` | – | `` | – | Whether the clock is ticking, for the page and for tests |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

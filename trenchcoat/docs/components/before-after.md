@@ -9,7 +9,7 @@
 An original and its edit in one frame with a divider to drag between them – labelled sides, arrow keys on the divider, vertical stacking, and a switch to side by side
 
 - **Element:** `<tc-before-after>`
-- **Size:** 7.6 KB gzip · 22.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 23.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,7 +175,7 @@ export class BeforeAfterExample {
 | `orientation` | `orientation` | `BeforeAfterOrientation` | `"horizontal"` | "horizontal": the divider moves left and right; "vertical": up and down, the original above |
 | `mode` | `mode` | `BeforeAfterMode` | `"slider"` | "slider", or "side-by-side" for two columns |
 | `hideMode` | `hide-mode` | `boolean` | `false` | Hides the Side by side switch |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

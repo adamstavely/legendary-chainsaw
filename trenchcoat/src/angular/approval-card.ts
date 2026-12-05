@@ -186,7 +186,7 @@ export class ApprovalCard {
   @Input() set changesLabel(v: TcApprovalCard["changesLabel"]) {
     this.#el.changesLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcApprovalCard["look"]) {
     this.#el.look = v;
   }

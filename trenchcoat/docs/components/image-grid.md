@@ -9,7 +9,7 @@
 Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
 
 - **Element:** `<tc-image-grid>`
-- **Size:** 15.3 KB gzip · 54.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.3 KB gzip · 55.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class ImageGridExample {
 | `split` | `split` | `number` | `50` | Where the compare divider is: 0–100, percent from the left |
 | `openable` | `openable` | `boolean` | `false` | Done tiles open: clicking the image, or Space or O on the tile, fires tc-open (for a viewer or a detail pane) |
 | `fill` | `fill` | `boolean` | `false` | Grow to the container's width instead of stopping at 560px |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

@@ -9,7 +9,7 @@
 Rows a model reads off an invoice, receipt or claim, to fix, total and confirm – rows that stream in, "Check" on the cells it wasn't sure of, every cell edited in place with locale numbers, a subtotal, tax and total that recompute as you type, and a warning when the total doesn't match the document's
 
 - **Element:** `<tc-line-items>`
-- **Size:** 10.9 KB gzip · 35.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class LineItemsExample {
 | `statedTotal` | `stated-total` | `number \| undefined` | `undefined` | The total the document itself states; a different total is called out |
 | `threshold` | `threshold` | `number` | `0.8` | Confidence below this (0–1) marks a row "Low confidence" |
 | `confirmLabel` | `confirm-label` | `string` | `"Confirm"` | The label of the button that hands the rows back |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

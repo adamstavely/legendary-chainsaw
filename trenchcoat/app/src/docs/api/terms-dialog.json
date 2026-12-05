@@ -38,6 +38,22 @@
      "readonly": false
     },
     {
+     "name": "acknowledger",
+     "attribute": "acknowledger",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The reader's name: set, the header says \"I, {name}, Acknowledge & Agree that:\" before the version and date",
+     "readonly": false
+    },
+    {
+     "name": "acknowledgeLabel",
+     "attribute": "acknowledge-label",
+     "type": "string",
+     "default": "\"Acknowledge & Agree that:\"",
+     "description": "The words after the reader's name",
+     "readonly": false
+    },
+    {
      "name": "dateLabel",
      "attribute": "date-label",
      "type": "string",
@@ -242,7 +258,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -343,6 +359,8 @@
     "--tc-font-weight-regular",
     "--tc-font-weight-semibold",
     "--tc-hairline",
+    "--tc-head-glyph",
+    "--tc-head-icon-size",
     "--tc-line-height-normal",
     "--tc-line-height-relaxed",
     "--tc-line-height-tight",
@@ -376,6 +394,9 @@
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
+    "--tc-subtitle-color",
+    "--tc-subtitle-font-size",
+    "--tc-subtitle-line-height",
     "--tc-surface-control",
     "--tc-surface-on-tray",
     "--tc-surface-overlay",
@@ -531,6 +552,14 @@
     {
      "name": "effectiveDate",
      "attribute": "effective-date"
+    },
+    {
+     "name": "acknowledger",
+     "attribute": "acknowledger"
+    },
+    {
+     "name": "acknowledgeLabel",
+     "attribute": "acknowledge-label"
     },
     {
      "name": "dateLabel",
@@ -921,7 +950,7 @@
   "windowed": false
  },
  "size": {
-  "min": 51307,
-  "gzip": 14231
+  "min": 52998,
+  "gzip": 14727
  }
 }

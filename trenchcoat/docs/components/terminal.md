@@ -9,7 +9,7 @@
 A command line for a panel – output in colour above a prompt with history, Ctrl+C and Ctrl+L; the page runs the commands
 
 - **Element:** `<tc-terminal>`
-- **Size:** 9.7 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class TerminalExample {
 | `inputLabel` | `input-label` | `string` | `"Command"` | Names the prompt for screen readers |
 | `stopLabel` | `stop-label` | `string` | `"Stop"` | Names the Stop button |
 | `text` | – | `` | – | The output's lines as plain text |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

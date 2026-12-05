@@ -59,7 +59,7 @@ export class ToolAccessMap {
   @Input() set locale(v: TcToolAccessMap["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcToolAccessMap["look"]) {
     this.#el.look = v;
   }

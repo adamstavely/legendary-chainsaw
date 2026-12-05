@@ -65,6 +65,9 @@ describe("tc-agent-recap", () => {
   test("the host is the root in both looks", async () => {
     const el = await recap("still");
     expect(el.dataset.ui).toBe("arcp");
+    expect(el.dataset.look).toBe("clean");
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(".ui-arcp__root > .tc-head")).not.toBeNull();
     el.look = "clean";

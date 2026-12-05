@@ -9,7 +9,7 @@
 Which parallel agents touch the same files and where they collide – a grid of files by agents, conflicts first, status in words, and who changed which lines
 
 - **Element:** `<tc-conflict-radar>`
-- **Size:** 9.2 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,7 +169,7 @@ export class ConflictRadarExample {
 | `mergeable` | `mergeable` | `boolean` | `false` | Show the merge button, enabled once no conflict is unsettled |
 | `mergeLabel` | `merge-label` | `string \| undefined` | `undefined` | The merge button's words; {n} is how many agents. By default "Merge {n} branches" |
 | `labels` | – | `Partial<ConflictRadarLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

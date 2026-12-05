@@ -9,7 +9,7 @@
 Where a team decides what its flags mean – each flag's colour, name, meaning and order, with a check on names and a question before removing a flag that's on files.
 
 - **Element:** `<tc-team-flag-editor>`
-- **Size:** 9.2 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class TeamFlagEditorExample {
 | `palette` | – | `string[]` | `["#DC2626", "#EA580C", "#CA8A04", "#16A34A", "#0D9488", "#2563EB", "#7C3AED", "#DB2777"]` | The colours offered as swatches |
 | `readonly` | `readonly` | `boolean` | `false` | Show the flags and what they mean without letting them change |
 | `labels` | – | `Partial<TeamFlagEditorLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

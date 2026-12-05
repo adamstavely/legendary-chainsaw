@@ -9,7 +9,7 @@
 A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 
 - **Element:** `<tc-digest>`
-- **Size:** 7.4 KB gzip · 22.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 22.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class DigestExample {
 | `wpm` | `wpm` | `number` | `238` | Reading speed for the estimate, in words a minute |
 | `estimate` | `estimate` | `string \| undefined` | `undefined` | The estimate in words, in place of the computed one, e.g. "~2 min" |
 | `status` | `status` | `DigestStatus` | `"done"` | "summarising" shows a shimmer in place of the sections |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

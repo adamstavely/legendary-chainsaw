@@ -94,7 +94,7 @@ export class MemoryPanel {
   @Input() set hidePersonality(v: TcMemoryPanel["hidePersonality"] | "" | "true" | "false") {
     this.#el.hidePersonality = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcMemoryPanel["look"]) {
     this.#el.look = v;
   }

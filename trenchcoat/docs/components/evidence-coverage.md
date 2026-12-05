@@ -9,7 +9,7 @@
 What an answer could and couldn't see – each source category current, stale or missing, with a request for coverage
 
 - **Element:** `<tc-evidence-coverage>`
-- **Size:** 8.5 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class EvidenceCoverageExample {
 | `inline` | `inline` | `boolean` | `false` | A quiet line under an answer instead of a card |
 | `open` | `open` | `boolean` | `false` | Inline: whether the rows are folded out |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for joining names into a sentence |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

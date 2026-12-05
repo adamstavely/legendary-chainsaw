@@ -43,7 +43,7 @@ export class RunCompare {
   @Input() set formatDuration(v: TcRunCompare["formatDuration"]) {
     this.#el.formatDuration = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcRunCompare["look"]) {
     this.#el.look = v;
   }

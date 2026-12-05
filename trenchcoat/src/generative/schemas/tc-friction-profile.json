@@ -42,10 +42,10 @@
     "stateLabels": {
       "type": "object",
       "properties": {
-        "off": {
+        "on": {
           "type": "string"
         },
-        "on": {
+        "off": {
           "type": "string"
         },
         "shortened": {

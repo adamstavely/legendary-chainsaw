@@ -9,7 +9,7 @@
 Your own conclusions, assumptions and open questions, kept apart from the model's output and exported with where they came from
 
 - **Element:** `<tc-synthesis-notes>`
-- **Size:** 10.4 KB gzip · 34.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 34.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,7 +172,7 @@ export class SynthesisNotesExample {
 | `author` | `author` | `string` | `""` | Who wrote the notes – shown on the tray and exported with them |
 | `undoFor` | `undo-for` | `number` | `5000` | How long Undo stays after a removal, in ms; it waits while the pointer or focus is on it. `Infinity` keeps it until the next removal |
 | `noExport` | `no-export` | `boolean` | `false` | Hides Export |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

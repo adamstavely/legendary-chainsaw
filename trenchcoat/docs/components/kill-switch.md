@@ -9,7 +9,7 @@
 System posture and the emergency stop – what's running, a confirmed Stop that says what it halts, and resume
 
 - **Element:** `<tc-kill-switch>`
-- **Size:** 10.0 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 35.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class KillSwitchExample {
 | `stopNote` | `stop-note` | `string` | `"Work in progress halts at its next step. Nothing is undone."` | What a stop does, said in the confirmation and next to Stop everything |
 | `reasonLabel` | `reason-label` | `string` | `"Reason"` | The reason field's label in the confirmation |
 | `requireReason` | `require-reason` | `boolean` | `false` | The confirmation needs a reason before Stop can be pressed |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

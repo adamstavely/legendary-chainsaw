@@ -9,7 +9,7 @@
 An agent improving its own work against a stated bar – "Round 3 of 5", each round's score against the bar up to the cap, the critic's remaining issues, what each round changed, and an end in words ("Met the bar in round 3", "Stopped at the cap – 2 issues remain") with Stop, Accept as is and Run another round
 
 - **Element:** `<tc-revision-loop>`
-- **Size:** 9.5 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,7 +173,7 @@ export class RevisionLoopExample {
 | `accepted` | `accepted` | `boolean` | `false` | Whether the result has been accepted; set by Accept unless a tc-accept listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `labels` | – | `Partial<RevisionLoopLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

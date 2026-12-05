@@ -1,4 +1,4 @@
-import { consume } from "@lit/context";
+import { consume, ContextProvider } from "@lit/context";
 import { LitElement, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
 import { lookContext, type Look } from "./look";
@@ -12,7 +12,8 @@ import { clearForwardedAria } from "./controllers";
  *   · light DOM – the element renders into itself, so ARIA id links reach the page and the existing ui-* CSS applies;
  *   · the host is the component's root: it carries data-ui="<name>" (what its CSS is keyed on – a framework rewriting
  *     `class` can't remove it) and data-look, the resolved look;
- *   · `look` comes from the attribute, else the nearest <tc-look-provider>, else "standard";
+ *   · `look` comes from the attribute, else the nearest <tc-look-provider> or Trenchcoat element with a look, else
+ *     "clean"; an element passes its look on to the elements inside it;
  *   · the element type's CSS is adopted into the document once.
  * Children a framework renders into the element stay where the framework put them – an element never moves them
  * (React and Vue remove children from the parent they inserted them into). It renders its own parts alongside them
@@ -27,7 +28,7 @@ export abstract class TcElement extends LitElement {
    *  the caller's content as they did around the React versions */
   static looks = true;
 
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @property({ reflect: true })
   accessor look: Look | undefined = undefined;
 
@@ -35,9 +36,13 @@ export abstract class TcElement extends LitElement {
   @consume({ context: lookContext, subscribe: true })
   accessor contextLook: Look | undefined = undefined;
 
-  /** @internal The look in use: `look`, else the provider's, else "standard" */
+  /** @internal Passes the look on to the Trenchcoat elements inside, so `look="standard"` on an element holds for
+   *  everything it draws – a child with its own `look` still wins */
+  private lookPassOn = new ContextProvider(this, { context: lookContext, initialValue: undefined });
+
+  /** @internal The look in use: `look`, else the provider's, else "clean" */
   get resolvedLook(): Look {
-    return this.look ?? this.contextLook ?? "standard";
+    return this.look ?? this.contextLook ?? "clean";
   }
 
   protected override createRenderRoot() {
@@ -93,6 +98,7 @@ export abstract class TcElement extends LitElement {
     super.willUpdate(changed);
     if (!(this.constructor as typeof TcElement).looks) delete this.dataset.look;
     else if (this.dataset.look !== this.resolvedLook) this.dataset.look = this.resolvedLook;
+    this.lookPassOn.setValue(this.look ?? this.contextLook);
   }
 
   override removeAttribute(name: string) {

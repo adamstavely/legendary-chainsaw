@@ -9,7 +9,7 @@
 Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 
 - **Element:** `<tc-agent-graph>`
-- **Size:** 22.6 KB gzip · 89.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.7 KB gzip · 90.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,7 +217,7 @@ export class AgentGraphExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.42" |
 | `paused` | `paused` | `boolean` | `false` | Stops the moving parts, as the bar's Pause button does. Changed by the user unless a tc-paused-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `"Agent graph"` | The heading in the bar, and the start of the graph's name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

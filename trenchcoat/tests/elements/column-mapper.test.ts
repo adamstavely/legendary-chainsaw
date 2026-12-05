@@ -71,7 +71,7 @@ describe("tc-column-mapper", () => {
   test("the host is the root, in both looks; a labelled select per column, prefilled from its suggestion", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("cmap");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.querySelectorAll("li.ui-cmap__row")).toHaveLength(4);
     expect(select(el, "Supplier").value).toBe("name");
     expect(select(el, "Notes").value).toBe("");

@@ -465,7 +465,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-brush"
+      "tc-brush",
+      "tc-export"
     ]
   },
   {
@@ -577,7 +578,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -587,7 +589,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -638,7 +641,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -690,7 +694,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-groups-change"
+      "tc-groups-change",
+      "tc-export"
     ]
   },
   {
@@ -738,7 +743,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -748,7 +754,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -765,7 +772,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-categories-change"
+      "tc-categories-change",
+      "tc-export"
     ]
   },
   {
@@ -776,7 +784,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-brush"
+      "tc-brush",
+      "tc-export"
     ]
   },
   {
@@ -910,7 +919,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -1038,7 +1048,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -1463,7 +1474,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -1483,7 +1495,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -1877,7 +1890,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -2030,7 +2044,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -2040,7 +2055,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -2310,7 +2326,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-brush"
+      "tc-brush",
+      "tc-export"
     ]
   },
   {
@@ -2360,7 +2377,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -2379,7 +2397,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -2589,7 +2608,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -2723,7 +2743,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -2733,7 +2754,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -2785,7 +2807,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -3102,7 +3125,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -3340,7 +3364,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -3387,7 +3412,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -3525,7 +3551,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -3673,7 +3700,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -3884,7 +3912,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -4024,7 +4053,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -4070,7 +4100,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -4373,7 +4404,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -4439,7 +4471,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -4471,7 +4504,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {
@@ -4491,7 +4525,8 @@
     "events": [
       "tc-view-change",
       "tc-mark-hover",
-      "tc-mark-click"
+      "tc-mark-click",
+      "tc-export"
     ]
   },
   {

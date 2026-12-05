@@ -79,7 +79,7 @@ export class UsageMeter {
   @Input() set topUpLabel(v: TcUsageMeter["topUpLabel"]) {
     this.#el.topUpLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcUsageMeter["look"]) {
     this.#el.look = v;
   }

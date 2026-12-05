@@ -9,7 +9,7 @@
 System and developer instructions with variable chips, missing and unused warnings, an app-supplied token count, versions and a word diff
 
 - **Element:** `<tc-instruction-editor>`
-- **Size:** 27.8 KB gzip · 118.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.9 KB gzip · 119.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class InstructionEditorExample {
 | `variableUses` | – | `InstructionVariableUse[]` | – | Every variable the text uses or the app defines, with its status |
 | `comparedVersion` | – | `InstructionVersion \| undefined` | – | The version the text is compared with |
 | `dirty` | – | `boolean` | – | The text differs from the latest version (or there is none yet and the text isn't empty) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

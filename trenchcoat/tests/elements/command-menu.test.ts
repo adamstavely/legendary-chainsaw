@@ -406,20 +406,22 @@ describe("tc-command-menu as a header search", () => {
     expect(status(el)).toBe("No topics, gaps, papers or people match “xyz”");
   });
 
-  test("inverse: the field takes the dark theme's colours on a light page; the popover keeps the light theme", async () => {
-    const wrap = await fixture(html`<div data-tc-theme="light" style="width: 400px; background: #081d35">
-      <span class="probe" data-tc-theme="dark" style="color: var(--tc-text-muted)"></span>
-      <tc-command-menu layout="popover" filter="none" assistant="false" inverse .groups=${RESULTS}></tc-command-menu>
-    </div>`);
-    const el = wrap.querySelector("tc-command-menu")!;
-    expect(el.hasAttribute("inverse")).toBe(true);
-    const field = el.querySelector(".ui-cm__search")!;
-    expect(getComputedStyle(field).colorScheme).toBe("dark");
-    expect(getComputedStyle(field).color).toBe(getComputedStyle(wrap.querySelector(".probe")!).color);
-    combobox(el).focus();
-    await expect.poll(() => !!pop(el)).toBe(true);
-    expect(getComputedStyle(pop(el)!).colorScheme).toBe("light");
-  });
+  for (const look of ["standard", "clean"] as const) {
+    test(`${look}: inverse: the field takes the dark theme's colours on a light page; the popover keeps the light theme`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme="light" style="width: 400px; background: #081d35">
+        <span class="probe" data-tc-theme="dark" data-look=${look} style="color: var(--tc-text-muted)"></span>
+        <tc-command-menu look=${look} layout="popover" filter="none" assistant="false" inverse .groups=${RESULTS}></tc-command-menu>
+      </div>`);
+      const el = wrap.querySelector("tc-command-menu")!;
+      expect(el.hasAttribute("inverse")).toBe(true);
+      const field = el.querySelector(".ui-cm__search")!;
+      expect(getComputedStyle(field).colorScheme).toBe("dark");
+      expect(getComputedStyle(field).color).toBe(getComputedStyle(wrap.querySelector(".probe")!).color);
+      combobox(el).focus();
+      await expect.poll(() => !!pop(el)).toBe(true);
+      expect(getComputedStyle(pop(el)!).colorScheme).toBe("light");
+    });
+  }
 
   test("axe: the popover field open and closed, with results, loading and empty", async () => {
     const el = await make();

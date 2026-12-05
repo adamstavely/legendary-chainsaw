@@ -9,7 +9,7 @@
 One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 
 - **Element:** `<tc-comment-thread>`
-- **Size:** 11.9 KB gzip · 40.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 40.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class CommentThreadExample {
 | `onReply` | – | `((text: string) => ThreadReplyResult) \| undefined` | `undefined` | Called with every new reply. Return a message (or a promise of one) to let the assistant answer; return nothing to just post the reply. |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button, which fires tc-close |
 | `readonly` | `readonly` | `boolean` | `false` | Hides the reply field: for people who may read the thread but not reply |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

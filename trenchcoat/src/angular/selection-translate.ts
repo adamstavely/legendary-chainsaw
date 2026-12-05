@@ -39,7 +39,7 @@ export class SelectionTranslate {
   @Input() set textLabel(v: TcSelectionTranslate["textLabel"]) {
     this.#el.textLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcSelectionTranslate["look"]) {
     this.#el.look = v;
   }

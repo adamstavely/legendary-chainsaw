@@ -29,7 +29,7 @@ the chart scrolls into view and glide when the data changes. Ported from ztd-cha
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Period** `.ui-slc__period` – the heading over each side
 3. **Line** `.ui-slc__line` – one per item, from its first value to its last; the emphasised one in the accent
 4. **Dot** `.ui-slc__dot` – at each end of a line
@@ -58,9 +58,14 @@ component tokens on the element: `--tc-plot-accent` for the emphasised line, `--
 
 - The plot is a group named by the heading, with the chart described in words (the two periods, then each item from
   one value to the other).
-- A table of every item is always there for screen readers; the Table button shows it to everyone.
+- A table of every item is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the item with both values and its position ("Genomics: 2024 31% → 2025 38%, 1 of 5").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

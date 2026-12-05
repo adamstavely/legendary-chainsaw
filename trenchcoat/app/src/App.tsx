@@ -43,9 +43,9 @@ function useStoredMode() {
     if (fromUrl && modes.includes(fromUrl)) return fromUrl;
     try {
       const saved = localStorage.getItem(LOOK_KEY) as Mode | null;
-      return saved && modes.includes(saved) ? saved : "both";
+      return saved && modes.includes(saved) ? saved : "clean";
     } catch {
-      return "both";
+      return "clean";
     }
   });
   useEffect(() => {
@@ -433,7 +433,7 @@ function Home() {
       <section>
         <h2 className="cathead">Standard and Clean</h2>
         <p className="intro">
-          Every component comes in two styles, picked with its <code>look</code> prop: <code>"standard"</code> (the default) or <code>"clean"</code>.
+          Every component comes in two styles, picked with its <code>look</code> prop: <code>"standard"</code> or <code>"clean"</code> (the default).
           They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same.
           Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Screens,
           Illustrations and Motion come in a single style.

@@ -31,7 +31,7 @@ const cell = (el: TcDataTable, r: number, c: number) => el.querySelector<HTMLEle
 
 describe("tc-data-table", () => {
   test("the header: the heading in cardHead, with the table icon, or a copy of the app's own icon", async () => {
-    const el = await fixture<TcDataTable>(html`<tc-data-table heading="Accounts" .columns=${columns()} .rows=${rows()}></tc-data-table>`);
+    const el = await fixture<TcDataTable>(html`<tc-data-table look="standard" heading="Accounts" .columns=${columns()} .rows=${rows()}></tc-data-table>`);
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Accounts");
     expect(el.querySelector(".tc-head + .ui-dt__card")).toBeTruthy();
     expect(el.querySelector(".tc-head__icon rect")).toBeTruthy();

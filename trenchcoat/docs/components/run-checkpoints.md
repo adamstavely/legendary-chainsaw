@@ -9,7 +9,7 @@
 A run's restore points on a timeline – what each one captured, what going back discards, and “go back to step 4 and try again”, with earlier attempts kept as branches
 
 - **Element:** `<tc-run-checkpoints>`
-- **Size:** 14.5 KB gzip · 53.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 54.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,7 +202,7 @@ export class RunCheckpointsExample {
 | `currency` | `currency` | `string` | `"USD"` | Currency of `cost`, an ISO 4217 code |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for money |
 | `restorer` | – | `((checkpointId: string, instruction: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on restore (as well as tc-restore). May return a promise: the button waits, and says so if it rejects |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

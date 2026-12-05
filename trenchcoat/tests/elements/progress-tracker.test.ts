@@ -36,6 +36,9 @@ describe("tc-progress-tracker", () => {
   test("the host is the root; the bar is named by the heading and says the count", async () => {
     const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker .steps=${steps}></tc-progress-tracker>`);
     expect(el.dataset.ui).toBe("progress");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector("h3")!.textContent).toBe("Getting started");
     expect(bar(el).getAttribute("aria-label")).toBe("Getting started");
@@ -262,12 +265,13 @@ describe("tc-progress-tracker", () => {
 
   test("done-style plain: no line through done steps; fit widens or fills", async () => {
     const wrap = await fixture(html`<div style="width: 900px">
-      <tc-progress-tracker .steps=${steps}></tc-progress-tracker>
-      <tc-progress-tracker done-style="plain" fit="wide" .steps=${steps}></tc-progress-tracker>
+      <tc-progress-tracker look="standard" .steps=${steps}></tc-progress-tracker>
+      <tc-progress-tracker look="standard" done-style="plain" fit="wide" .steps=${steps}></tc-progress-tracker>
       <tc-progress-tracker look="clean" done-style="plain" fit="fill" .steps=${steps}></tc-progress-tracker>
+      <tc-progress-tracker .steps=${steps}></tc-progress-tracker>
     </div>`);
     for (const a of wrap.getAnimations({ subtree: true })) a.finish();
-    const [strike, plain, fill] = [...wrap.querySelectorAll<TcProgressTracker>("tc-progress-tracker")];
+    const [strike, plain, fill, clean] = [...wrap.querySelectorAll<TcProgressTracker>("tc-progress-tracker")];
     const line = (el: Element) => getComputedStyle(el.querySelector('[data-status="done"] .ui-progress__label > span')!).backgroundSize;
     expect(line(strike)).toMatch(/^100%/);
     expect(line(plain)).toMatch(/^0%/);
@@ -275,6 +279,9 @@ describe("tc-progress-tracker", () => {
     expect(strike.getBoundingClientRect().width).toBe(360);
     expect(plain.getBoundingClientRect().width).toBe(560);
     expect(fill.getBoundingClientRect().width).toBe(900);
+    // Compact in Clean (the default look) is a little narrower
+    expect(line(clean)).toMatch(/^100%/);
+    expect(clean.getBoundingClientRect().width).toBe(340);
     expect(plain.doneStyle).toBe("plain");
   });
 

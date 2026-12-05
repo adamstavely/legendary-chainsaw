@@ -439,6 +439,11 @@ export class TcEvidenceList extends TcElement {
 .ui-evl__tag[data-band="high"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-evl__tag[data-band="medium"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-evl__tag[data-band="low"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
+/* Clean's status fills are see-through: on a hovered or open row they'd take on its tint and lose contrast, so they sit
+   on the card's own surface there */
+:where([data-look="clean"], [data-look="clean"] *).ui-evl__row:is(:hover, .ui-evl__item[data-open] *) .ui-evl__tag[data-band="high"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-evl__row:is(:hover, .ui-evl__item[data-open] *) .ui-evl__tag[data-band="medium"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-evl__row:is(:hover, .ui-evl__item[data-open] *) .ui-evl__tag[data-band="low"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
 .ui-evl__tag[data-band="unknown"] { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
 .ui-evl__tag-bars { display: inline-flex; align-items: flex-end; gap: var(--tc-space-0-5); height: 9px; }
 .ui-evl__tag-bar { width: 2px; border-radius: var(--tc-radius-2xs); background: currentColor; opacity: 0.25; }

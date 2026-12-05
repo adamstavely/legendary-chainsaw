@@ -9,7 +9,7 @@
 A tile per measure (LCP, INP, CLS, FCP, TTFB or the page's own) with its value, a Good / Needs improvement / Poor word, a three-zone track and earlier readings, plus an optional Mobile / Desktop switch.
 
 - **Element:** `<tc-web-vitals>`
-- **Size:** 7.2 KB gzip · 20.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.2 KB gzip · 20.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,7 +173,7 @@ export class WebVitalsExample {
 | `device` | `device` | `WebVitalDevice \| null` | `null` | Which device the numbers are for; set, the header shows the switch |
 | `labels` | – | `Partial<WebVitalsLabels>` | `{}` | Renames the words it uses |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

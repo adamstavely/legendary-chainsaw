@@ -9,7 +9,7 @@
 Which breakpoint the page is at – a corner badge that opens a scale and list of every breakpoint with its media query, and a ruler across the window; follows the window or an element – ⌥⇧O to open it
 
 - **Element:** `<tc-breakpoint-overlay>`
-- **Size:** 9.3 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 29.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,7 +177,7 @@ export class BreakpointOverlayExample {
 | `floating` | `floating` | `boolean` | `true` | The badge and panel float at the window's corner; off, it's a card in the page, always open |
 | `corner` | `corner` | `BreakpointOverlayCorner` | `"bottom-left"` | Which corner of the window it floats in |
 | `target` | – | `Element \| null` | `null` | Follow this element's width instead of the window's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

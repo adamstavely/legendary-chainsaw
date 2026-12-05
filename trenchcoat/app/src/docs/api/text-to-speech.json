@@ -74,7 +74,7 @@
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -143,6 +143,7 @@
    ],
    "tokens": [
     "--tc-accent",
+    "--tc-accent-highlight",
     "--tc-accent-solid",
     "--tc-accent-subtle",
     "--tc-accent-text",
@@ -615,7 +616,7 @@
   "windowed": false
  },
  "size": {
-  "min": 34398,
-  "gzip": 10433
+  "min": 34869,
+  "gzip": 10558
  }
 }

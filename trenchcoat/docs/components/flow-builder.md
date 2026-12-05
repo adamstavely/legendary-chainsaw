@@ -9,7 +9,7 @@
 An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
 
 - **Element:** `<tc-flow-builder>`
-- **Size:** 20.9 KB gzip · 79.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.0 KB gzip · 79.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -202,7 +202,7 @@ export class FlowBuilderExample {
 | `statuses` | – | `Record<string, FlowStepStatus>` | `{}` | Each step's state in a test run, by step id – a light runs into the one that's "running" |
 | `statusLabels` | – | `Partial<Record<FlowStepStatus, string>>` | `{}` | The status words, merged over the defaults |
 | `readonly` | `readonly` | `boolean` | `false` | Leaves out the editing controls: no +, renaming, moving or removing |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

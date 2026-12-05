@@ -9,7 +9,7 @@
 The sub-agents a session started, grouped Active and Done with counts – each with its own drawn mark, what it's doing now, and a clock that ticks while it runs or how long ago it finished; waiting and failed in words, choose one to open it
 
 - **Element:** `<tc-subagent-list>`
-- **Size:** 7.9 KB gzip · 22.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 23.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,7 +175,7 @@ export class SubagentListExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms; by default the element's own clock, which ticks |
 | `bare` | `bare` | `boolean` | `false` | Drop the tray and card, for a place that already has one |
 | `labels` | – | `Partial<SubagentListLabels>` | `{}` | The words it uses, merged over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

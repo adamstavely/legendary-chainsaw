@@ -9,7 +9,7 @@
 The quiet bar under an AI message – copy turns into a check, regenerate spins and unfolds a version switcher, thumbs pop and ask why, read aloud becomes a tiny equalizer
 
 - **Element:** `<tc-message-actions>`, `<tc-message-text>`
-- **Size:** 17.0 KB gzip · 66.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 67.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -241,7 +241,7 @@ read aloud.*
 | `label` | `label` | `string` | `"Message actions"` | Accessible name of the bar |
 | `reportable` | `reportable` | `boolean` | `false` | Adds Report at the end of the bar: a short form to flag a harmful reply for human review |
 | `reportLabels` | – | `Partial<Record<ReportReason, string>>` | `{}` | Renames the report form's reasons, e.g. `{ other: "Another problem" }` – merged over `defaultReportLabels` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -278,7 +278,7 @@ in, and the block eases to its new height.*
 | --- | --- | --- | --- | --- |
 | `version` | `version` | `string \| number` | `0` | Which version is shown – a change crossfades |
 | `content` | – | `Element \| string` | `""` | The message: text, or an element (cloned; changes inside it are followed) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Component tokens
 

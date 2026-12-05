@@ -69,6 +69,9 @@ describe("tc-import-review", () => {
   test("the host is the root, in both looks; a grid named by the heading, tabs with counts, a summary", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("imr");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     const grid = el.querySelector('[role="grid"]')!;
     expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Review vendors");

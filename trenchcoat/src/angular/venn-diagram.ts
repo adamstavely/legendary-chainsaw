@@ -35,6 +35,13 @@ export class VennDiagram {
   @Input() set description(v: TcVennDiagram["description"]) {
     this.#el.description = v;
   }
+  /**
+   * Your own words for what the chart shows – the point it makes ("Genomics processed nearly twice as many samples as
+   * Imaging"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it
+   */
+  @Input() set altText(v: TcVennDiagram["altText"]) {
+    this.#el.altText = v;
+  }
   /** The rows to draw */
   @Input() set data(v: TcVennDiagram["data"]) {
     this.#el.data = v;
@@ -95,7 +102,11 @@ export class VennDiagram {
   @Input() set sync(v: TcVennDiagram["sync"]) {
     this.#el.sync = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never */
+  @Input() set overallTotal(v: TcVennDiagram["overallTotal"]) {
+    this.#el.overallTotal = v;
+  }
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcVennDiagram["look"]) {
     this.#el.look = v;
   }
@@ -114,4 +125,9 @@ export class VennDiagram {
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-mark-click") readonly tcMarkClick = new EventEmitter<CustomEvent<{ event: unknown }>>();
+  /**
+   * Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-export") readonly tcExport = new EventEmitter<CustomEvent<{ format: TcVennDiagram["format"]; content: unknown; filename: unknown }>>();
 }

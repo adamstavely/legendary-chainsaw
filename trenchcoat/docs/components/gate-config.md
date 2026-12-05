@@ -9,7 +9,7 @@
 When a person decides – the conditions that pause a run, who reviews, what they see, and what they're allowed to do
 
 - **Element:** `<tc-gate-config>`
-- **Size:** 16.6 KB gzip · 66.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.6 KB gzip · 66.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class GateConfigExample {
 | `name` | `name` | `string` | `""` | Submitted with the form: the config as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the config out of the form; a disabled fieldset does the same |
 | `summary` | – | `string` | – | The config in one sentence |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

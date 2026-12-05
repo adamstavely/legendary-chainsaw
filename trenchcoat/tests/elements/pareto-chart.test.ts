@@ -10,7 +10,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/pareto-chart";
 import type { TcParetoChart } from "../../src/elements/pareto-chart";
 import { ParetoChart } from "../../src/elements/react/pareto-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -98,7 +98,7 @@ describe("tc-pareto-chart", () => {
     expect(el.heading).toBe("Findings");
     expect(el.threshold).toBe(90);
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(ParetoChart, { title: "Findings", data: FINDINGS, still: true, onMarkClick: (e) => clicks.push(e.label) })));

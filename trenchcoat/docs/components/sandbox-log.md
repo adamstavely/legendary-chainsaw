@@ -9,7 +9,7 @@
 Command output from the agent's sandbox – a block per step with the command, exit code and time, streaming text in colour, copy and search, fast with long logs
 
 - **Element:** `<tc-sandbox-log>`
-- **Size:** 14.8 KB gzip · 47.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.9 KB gzip · 48.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,7 +178,7 @@ export class SandboxLogExample {
 | `follow` | `follow` | `boolean` | `true` | Keeps a step's output scrolled to its end, as a terminal does, until the reader scrolls up |
 | `lineNumbers` | `line-numbers` | `boolean` | `true` | Shows a line-number gutter |
 | `hideSummary` | `hide-summary` | `boolean` | `false` | Hides the summary line under the log |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

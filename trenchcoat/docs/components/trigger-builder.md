@@ -9,7 +9,7 @@
 “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 
 - **Element:** `<tc-trigger-builder>`
-- **Size:** 43.0 KB gzip · 182.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 43.1 KB gzip · 182.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -204,7 +204,7 @@ export class TriggerBuilderExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the definition out of the form; a disabled fieldset does the same |
 | `nextRuns` | – | `number[]` | – | The upcoming runs of a schedule (empty for an event trigger) |
 | `summary` | – | `string` | – | The trigger in one sentence |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

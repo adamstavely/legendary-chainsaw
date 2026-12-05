@@ -9,7 +9,7 @@
 A team directory with everyone's local time – status, role and team, how far ahead or behind you they are, whether they're working, skills – grouped and filtered as a list or a grid, with the team's best hour to meet
 
 - **Element:** `<tc-team-roster>`
-- **Size:** 11.8 KB gzip · 38.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 39.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,7 +175,7 @@ export class TeamRosterExample {
 | `view` | `view` | `RosterView` | `"list"` | A list or a grid of cards. Changed by the user unless tc-view-change is prevented |
 | `selected` | `selected` | `string \| null` | `null` | The selected member's id. Changed by the user unless tc-selected-change is prevented |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

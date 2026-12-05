@@ -198,6 +198,8 @@ export class TcChatHistory extends TcElement {
   private typedTimer = 0;
   private deletes = 0;
   private readonly win: RowWindowController;
+  /** The look the window's row height was last set for */
+  private rowLook: string | null = null;
 
   constructor() {
     super();
@@ -621,6 +623,12 @@ export class TcChatHistory extends TcElement {
     }
     if (this.renaming && !this.find(this.renaming)) this.renaming = null;
     if (this.menu && !this.find(this.menu.id)) this.closeMenu();
+    // Each look has its own row height (CSS below): the spacers start from it until a row has been measured
+    const look = this.resolvedLook;
+    if (look !== this.rowLook) {
+      this.rowLook = look;
+      this.win.rowHeight = look === "clean" ? 32 : 34;
+    }
     this.win.compute();
   }
 

@@ -46,6 +46,14 @@
      "readonly": false
     },
     {
+     "name": "altText",
+     "attribute": "alt-text",
+     "type": "string",
+     "default": "\"\"",
+     "description": "Your own words for what the chart shows – the point it makes (\"Genomics processed nearly twice as many samples as\nImaging\"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it",
+     "readonly": false
+    },
+    {
      "name": "data",
      "attribute": null,
      "type": "readonly T[]",
@@ -166,11 +174,19 @@
      "readonly": false
     },
     {
+     "name": "overallTotal",
+     "attribute": "overall-total",
+     "type": "ChartTotal",
+     "default": "\"auto\"",
+     "description": "The overall total above the plot and as the table's last row: \"auto\" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), \"on\" always, \"off\" never",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
      "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows <tc-look-provider>, else \"standard\"",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -192,6 +208,12 @@
      "detail": "",
      "description": "A block was clicked, or picked with Enter or Space ({ event }: ChartMarkClick)",
      "cancelable": false
+    },
+    {
+     "name": "tc-export",
+     "detail": "",
+     "description": "Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads",
+     "cancelable": true
     }
    ],
    "slots": [],
@@ -207,6 +229,18 @@
      "params": "key: string | null",
      "returns": "void",
      "description": "Shows the mark with this event key (or none) as active, as an echo of another chart – drawn, but with no tooltip,\nannouncement or event – for charts that move together (tc-small-multiples). A mark the chart's own pointer or\nkeyboard is on wins"
+    },
+    {
+     "name": "toCsv",
+     "params": "",
+     "returns": "void",
+     "description": "The table's numbers as CSV text – what Download CSV saves"
+    },
+    {
+     "name": "toSvg",
+     "params": "",
+     "returns": "void",
+     "description": "The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn"
     }
    ],
    "ui": "mmk",
@@ -244,7 +278,7 @@
      "name": "onViewChange",
      "type": "(view: ChartView) => void",
      "optional": true,
-     "description": "The Table button was pressed"
+     "description": "View table or View as chart was picked in the ⋮ menu"
     },
     {
      "name": "onMarkHover",
@@ -298,6 +332,10 @@
      "attribute": "description"
     },
     {
+     "name": "altText",
+     "attribute": "alt-text"
+    },
+    {
      "name": "unit",
      "attribute": "unit"
     },
@@ -340,6 +378,10 @@
     {
      "name": "sync",
      "attribute": "sync"
+    },
+    {
+     "name": "overallTotal",
+     "attribute": "overall-total"
     }
    ],
    "events": [
@@ -354,6 +396,10 @@
     {
      "name": "tc-mark-click",
      "cancelable": false
+    },
+    {
+     "name": "tc-export",
+     "cancelable": true
     }
    ],
    "controlled": [
@@ -370,7 +416,7 @@
   "floor": {
    "chrome": "123",
    "edge": "123",
-   "firefox": "120",
+   "firefox": "121",
    "safari": "17.5",
    "safari_ios": "17.5"
   },
@@ -382,7 +428,7 @@
     "light-dark"
    ],
    "firefox": [
-    "light-dark"
+    "has"
    ],
    "safari": [
     "light-dark"
@@ -445,6 +491,23 @@
     ]
    },
    {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "internal/popover"
+    ]
+   },
+   {
     "id": "focus-visible",
     "name": ":focus-visible",
     "bcd": "css.selectors.focus-visible",
@@ -463,6 +526,39 @@
     ]
    },
    {
+    "id": "has",
+    "name": ":has()",
+    "bcd": "css.selectors.has",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "121",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
+    "via": [
+     "internal/chart/element"
+    ]
+   },
+   {
+    "id": "array-at",
+    "name": "Array.prototype.at()",
+    "bcd": "javascript.builtins.Array.at",
+    "versions": {
+     "chrome": "92",
+     "edge": "92",
+     "firefox": "90",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "via": [
+     "internal/chart/element"
+    ]
+   },
+   {
     "id": "object-hasown",
     "name": "Object.hasOwn()",
     "bcd": "javascript.builtins.Object.hasOwn",
@@ -476,6 +572,22 @@
     "progressive": false,
     "via": [
      "internal/chart/accessor"
+    ]
+   },
+   {
+    "id": "inset",
+    "name": "inset",
+    "bcd": "css.properties.inset",
+    "versions": {
+     "chrome": "87",
+     "edge": "87",
+     "firefox": "66",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "internal/popover"
     ]
    },
    {
@@ -510,7 +622,8 @@
     },
     "progressive": false,
     "via": [
-     "internal/chart/element"
+     "internal/chart/element",
+     "internal/popover"
     ]
    },
    {
@@ -544,6 +657,23 @@
     "without": "Scrollbars keep the browser's default width.",
     "via": [
      "internal/chart/element"
+    ]
+   },
+   {
+    "id": "popover",
+    "name": "Popover API",
+    "bcd": "api.HTMLElement.popover",
+    "versions": {
+     "chrome": "114",
+     "edge": "114",
+     "firefox": "125",
+     "safari": "17",
+     "safari_ios": "18.3"
+    },
+    "progressive": true,
+    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
+    "via": [
+     "internal/popover"
     ]
    },
    {
@@ -581,23 +711,29 @@
      "internal/card-head",
      "internal/kit",
      "internal/chart/element",
+     "internal/popover",
      "tokens.css"
     ]
    }
   ]
  },
  "runtime": {
-  "timers": [],
+  "timers": [
+   "setTimeout (internal/popover › PopoverController)",
+   "setTimeout (internal/csv › saveText)"
+  ],
   "frames": [
    "requestAnimationFrame (internal/chart/motion › subscribeTick)",
-   "requestAnimationFrame (internal/chart/motion › loop)"
+   "requestAnimationFrame (internal/chart/motion › loop)",
+   "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
   ],
   "animations": 0,
   "observers": [
    "ResizeObserver (internal/chart/element › TcChartElement)",
    "IntersectionObserver (internal/chart/element › TcChartElement)",
    "MutationObserver (internal/base › TcElement)",
-   "MutationObserver (internal/controllers › AriaForwardController)"
+   "MutationObserver (internal/controllers › AriaForwardController)",
+   "ResizeObserver (internal/popover › PopoverController)"
   ],
   "clock": [
    "performance.now() (internal/chart/motion-controller › clock)"
@@ -612,13 +748,14 @@
    "hidden": [],
    "reducedMotion": [
     "CSS (internal/kit › kitCss)",
-    "CSS (internal/chart/element › chartCss)"
+    "CSS (internal/chart/element › chartCss)",
+    "CSS (internal/popover › popoverCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 47887,
-  "gzip": 17032
+  "min": 69493,
+  "gzip": 24030
  }
 }

@@ -70,7 +70,7 @@ export class AgentHandoff {
   @Input() set logExpanded(v: TcAgentHandoff["logExpanded"] | "" | "true" | "false") {
     this.#el.logExpanded = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAgentHandoff["look"]) {
     this.#el.look = v;
   }

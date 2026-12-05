@@ -9,7 +9,7 @@
 The people, accounts or entities a team is watching, most at risk first – avatar, reference, case tag and a risk badge in words, with a count, filters by risk and View all
 
 - **Element:** `<tc-watchlist>`
-- **Size:** 7.4 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 22.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class WatchlistExample {
 | `viewAll` | `view-all` | `string` | `"View all"` | The View all action's text in the header; empty for none |
 | `riskLabels` | – | `Partial<Record<WatchRisk, string>>` | `{}` | The risks' names, merged over the defaults (Critical, Elevated, Guarded, Low) |
 | `empty` | `empty` | `string` | `"Nothing on the watchlist."` | Shown when there's nothing to watch |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

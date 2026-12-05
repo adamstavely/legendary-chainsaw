@@ -9,7 +9,7 @@
 The gist of a thread, meeting or set of documents – a TL;DR, a summary that streams in, key points citing their sources as numbered chips, open questions, a note when the sources have moved on, and feedback, Sources, Copy and Regenerate
 
 - **Element:** `<tc-ai-summary>`
-- **Size:** 15.3 KB gzip · 53.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.4 KB gzip · 53.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -246,7 +246,7 @@ export class AiSummaryExample {
 | `ask` | `ask` | `string \| undefined` | `undefined` | The follow-up question box's placeholder, e.g. "Ask Donovan a follow-up…"; set, the box shows under the summary |
 | `messages` | – | `AiSummaryMessage[]` | `[]` | The follow-up conversation, oldest first: questions ("user") and answers ("assistant") |
 | `disclaimer` | `disclaimer` | `string` | `""` | One quiet line under the ask box, above the footer – "AI can make mistakes. Check important info." – unset, none |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 

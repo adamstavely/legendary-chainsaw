@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/dumbbell-chart";
 import type { TcDumbbellChart } from "../../src/elements/dumbbell-chart";
 import { DumbbellChart } from "../../src/elements/react/dumbbell-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -93,7 +93,7 @@ describe("tc-dumbbell-chart", () => {
     expect(el.heading).toBe("Labs");
     expect(el.startLabel).toBe("Target");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(DumbbellChart, { title: "Labs", data: LABS, still: true, onMarkClick: (e) => clicks.push(e.label) })));

@@ -34,7 +34,7 @@ describe("tc-toaster", () => {
   test("the host is the root and the region, named by the label and the hotkey", async () => {
     const el = await fixture<TcToaster>(html`<tc-toaster inline></tc-toaster>`);
     expect(el.dataset.ui).toBe("ts");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Notifications (F8)");
     expect(el.tabIndex).toBe(-1);

@@ -9,7 +9,7 @@
 A lead agent and its sub-agents as one live tree of cards, every agent on screen – what each does now, its context in words and a bar, its tools and the last thing it was handed; handoffs run as a light along the connectors and light up the card they reach, a click opens the agent to steer, pause or resume it, and tabs switch between projects
 
 - **Element:** `<tc-agent-crew>`
-- **Size:** 10.9 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 36.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,7 +193,7 @@ export class AgentCrewExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats costs in the detail – defaults to dollars, "$0.42" |
 | `labels` | – | `Partial<AgentCrewLabels>` | `{}` | The words it uses, merged over the defaults |
 | `current` | – | `CrewProject \| undefined` | – | The project shown |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
