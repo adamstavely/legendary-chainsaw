@@ -9,7 +9,7 @@
 A count badge on a corner of what it wraps that pops and rolls its digits when the count rises, shrinks away at zero, caps at 99+ or shows a dot, and says the count once it settles
 
 - **Element:** `<tc-badge-pop>`
-- **Size:** 5.5 KB gzip · 15.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.6 KB gzip · 16.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

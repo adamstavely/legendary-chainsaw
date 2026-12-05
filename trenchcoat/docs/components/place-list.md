@@ -9,7 +9,7 @@
 The places on record – type with an icon, Confirmed / Unverified / Vacated in words, address, coordinates and when each applies, with a place picked for a map
 
 - **Element:** `<tc-place-list>`
-- **Size:** 7.6 KB gzip · 22.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 22.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class PlaceListExample {
 | `selected` | – | `string \| null` | `null` | The picked place. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -221,7 +222,7 @@ export class PlaceListExample {
 | `statuses` | `el.statuses = …;` | `<… statuses={…} />` | `<tc-place-list :statuses="…">` | `<tc-place-list [statuses]="…">` | `<tc-place-list {statuses}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-place-list :selected="…">` | `<tc-place-list [selected]="…">` | `<tc-place-list {selected}>` |
 
-*Also attributes: `heading`, `description`, `coordinates`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `coordinates`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

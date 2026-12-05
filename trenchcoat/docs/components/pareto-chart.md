@@ -9,7 +9,7 @@
 Which few items make most of a whole – bars from the largest down, the running share as a line across them, a dashed 80% threshold, the bars that reach it emphasised and their share beside the line, with a table view
 
 - **Element:** `<tc-pareto-chart>`
-- **Size:** 17.6 KB gzip · 49.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.7 KB gzip · 49.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class ParetoChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -242,7 +243,7 @@ export class ParetoChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-pareto-chart :format="…">` | `<tc-pareto-chart [format]="…">` | `<tc-pareto-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-pareto-chart :labels="…">` | `<tc-pareto-chart [labels]="…">` | `<tc-pareto-chart {labels}>` |
 
-*Also attributes: `threshold`, `keep-order`, `rank-labels`, `heading`, `description`, `unit`, `locale`, `height` and 8 more – see the API table.*
+*Also attributes: `threshold`, `keep-order`, `rank-labels`, `heading`, `description`, `unit`, `locale`, `height` and 9 more – see the API table.*
 
 ### Events
 

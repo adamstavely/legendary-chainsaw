@@ -9,7 +9,7 @@
 results of a search across files, grouped by file with the matched text marked, with match case, whole word and regular expression toggles, collapse all, and an optional replace preview.
 
 - **Element:** `<tc-search-results>`
-- **Size:** 10.8 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 34.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -200,6 +200,7 @@ export class SearchResultsExample {
 | `actions` | – | `SearchResultsActionItem[]` | `[]` | Buttons in the header, before Collapse all |
 | `labels` | – | `Partial<SearchResultsLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -260,7 +261,7 @@ export class SearchResultsExample {
 | `actions` | `el.actions = …;` | `<… actions={…} />` | `<tc-search-results :actions="…">` | `<tc-search-results [actions]="…">` | `<tc-search-results {actions}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-search-results :labels="…">` | `<tc-search-results [labels]="…">` | `<tc-search-results {labels}>` |
 
-*Also attributes: `heading`, `description`, `query`, `status`, `error`, `truncated`, `replaceable`, `replacement` and 2 more – see the API table.*
+*Also attributes: `heading`, `description`, `query`, `status`, `error`, `truncated`, `replaceable`, `replacement` and 3 more – see the API table.*
 
 ### Events
 

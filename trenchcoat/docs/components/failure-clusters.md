@@ -9,7 +9,7 @@
 Failing chats grouped by topic, biggest first – a size bar, the count and share, the trend in a word and an arrow, the criteria each fails, and a row that opens to a summary, quotes, Open chats, Add to dataset and Mark as known; filtered by criterion, or as bubbles
 
 - **Element:** `<tc-failure-clusters>`
-- **Size:** 9.3 KB gzip · 31.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 32.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,6 +187,7 @@ export class FailureClustersExample {
 | `labels` | – | `Partial<FailureClustersLabels>` | `{}` | The words used, merged over the defaults |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -243,7 +244,7 @@ export class FailureClustersExample {
 | `known` | `el.known = …;` | `<… known={…} />` | `<tc-failure-clusters :known="…">` | `<tc-failure-clusters [known]="…">` | `<tc-failure-clusters {known}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-failure-clusters :labels="…">` | `<tc-failure-clusters [labels]="…">` | `<tc-failure-clusters {labels}>` |
 
-*Also attributes: `heading`, `description`, `total`, `open`, `criterion`, `view`, `hide-view`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `total`, `open`, `criterion`, `view`, `hide-view`, `locale` and 1 more – see the API table.*
 
 ### Events
 

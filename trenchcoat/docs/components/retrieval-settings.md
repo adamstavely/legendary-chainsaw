@@ -9,7 +9,7 @@
 Chunking, top-k, a score threshold, keyword ↔ vector balance, reranking and metadata filters, edited on a picture of the pipeline, with the app's cost and latency
 
 - **Element:** `<tc-retrieval-settings>`
-- **Size:** 12.7 KB gzip · 44.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,6 +193,7 @@ export class RetrievalSettingsExample {
 | `name` | `name` | `string` | `""` | Submitted with the form: the config as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the config out of the form; a disabled fieldset does the same |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -237,7 +238,7 @@ export class RetrievalSettingsExample {
 | `indexed` | `el.indexed = …;` | `<… indexed={…} />` | `<tc-retrieval-settings :indexed="…">` | `<tc-retrieval-settings [indexed]="…">` | `<tc-retrieval-settings {indexed}>` |
 | `estimate` | `el.estimate = …;` | `<… estimate={…} />` | `<tc-retrieval-settings :estimate="…">` | `<tc-retrieval-settings [estimate]="…">` | `<tc-retrieval-settings {estimate}>` |
 
-*Also attributes: `stage`, `heading`, `description`, `flat`, `name`, `disabled` – see the API table.*
+*Also attributes: `stage`, `heading`, `description`, `flat`, `name`, `disabled`, `hide-icon` – see the API table.*
 
 ### Events
 

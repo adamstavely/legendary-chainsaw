@@ -63,6 +63,10 @@ export class MemoryGraph {
   @Input() set look(v: TcMemoryGraph["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcMemoryGraph["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A memory was switched off or on, forgotten or brought back ({ memories, memory, change }: MemoryGraphMemoriesChange); cancelable – prevented, `memories` stays as it was
    * Types $event; the element dispatches the event itself.

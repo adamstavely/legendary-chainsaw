@@ -9,7 +9,7 @@
 Where a file stands in malware scanning – queued, scanning, clean, suspicious, quarantined or failed, inline or as a card, with Rescan and Request review
 
 - **Element:** `<tc-scan-status>`
-- **Size:** 14.5 KB gzip · 50.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 51.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -158,6 +158,7 @@ export class ScanStatusExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<ScanStatusLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -199,7 +200,7 @@ export class ScanStatusExample {
 | --- | --- | --- | --- | --- | --- |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-scan-status :labels="…">` | `<tc-scan-status [labels]="…">` | `<tc-scan-status {labels}>` |
 
-*Also attributes: `state`, `file-name`, `engine`, `scanned-at`, `detail`, `progress`, `layout`, `locale` – see the API table.*
+*Also attributes: `state`, `file-name`, `engine`, `scanned-at`, `detail`, `progress`, `layout`, `locale` and 1 more – see the API table.*
 
 ### Events
 

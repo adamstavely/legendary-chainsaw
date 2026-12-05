@@ -9,7 +9,7 @@
 The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.
 
 - **Element:** `<tc-network-log>`
-- **Size:** 21.9 KB gzip · 78.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.1 KB gzip · 79.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,6 +176,7 @@ export class NetworkLogExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for sizes and times |
 | `labels` | – | `Partial<NetworkLogLabels>` | `{}` | Renames the words it uses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class NetworkLogExample {
 | `types` | `el.types = …;` | `<… types={…} />` | `<tc-network-log :types="…">` | `<tc-network-log [types]="…">` | `<tc-network-log {types}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-network-log :labels="…">` | `<tc-network-log [labels]="…">` | `<tc-network-log {labels}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `max-height`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `max-height`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

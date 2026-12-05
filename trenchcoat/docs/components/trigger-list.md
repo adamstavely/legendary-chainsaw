@@ -9,7 +9,7 @@
 Every way an agent starts, one row each – schedule, webhook, event, email or manual in words, when it last fired and how often this week, errors in words, a switch to turn it off, Edit, and Add trigger by kind
 
 - **Element:** `<tc-trigger-list>`
-- **Size:** 7.9 KB gzip · 24.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,6 +172,7 @@ export class TriggerListExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates and relative times |
 | `labels` | – | `Partial<Omit<TriggerListLabels, "kinds">> & { kinds?: Partial<Record<TriggerKind, string>> }` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class TriggerListExample {
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-trigger-list :kinds="…">` | `<tc-trigger-list [kinds]="…">` | `<tc-trigger-list {kinds}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-trigger-list :labels="…">` | `<tc-trigger-list [labels]="…">` | `<tc-trigger-list {labels}>` |
 
-*Also attributes: `heading`, `description`, `now`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `now`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

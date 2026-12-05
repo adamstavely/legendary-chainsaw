@@ -9,7 +9,7 @@
 When activity happens, a clock per day – an AM ring and a PM ring of hour segments shaded by how busy each hour was, the weekday and date in the middle, and any hour's value there on hover or focus
 
 - **Element:** `<tc-activity-clock>`
-- **Size:** 8.6 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class ActivityClockExample {
 | `selected` | – | `ActivityHourRef \| null` | `null` | The selected hour. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for day names and numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -226,7 +227,7 @@ export class ActivityClockExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-activity-clock :format="…">` | `<tc-activity-clock [format]="…">` | `<tc-activity-clock {format}>` |
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-activity-clock :selected="…">` | `<tc-activity-clock [selected]="…">` | `<tc-activity-clock {selected}>` |
 
-*Also attributes: `heading`, `description`, `max`, `levels`, `unit`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `max`, `levels`, `unit`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

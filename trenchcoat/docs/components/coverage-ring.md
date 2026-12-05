@@ -9,7 +9,7 @@
 One share at a glance – a large ring with the percentage and a caption, a title and a line, and a bar from healthiest to needs attention that reads out each segment
 
 - **Element:** `<tc-coverage-ring>`
-- **Size:** 6.4 KB gzip · 19.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 19.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

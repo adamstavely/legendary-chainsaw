@@ -7,6 +7,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OffScreenController } from "./internal/controllers";
+import { plural } from "./internal/util";
 
 /*
  * <tc-run-checkpoints> – an agent run's restore points on a timeline: "go back to step 4 and try again". The agent
@@ -151,7 +152,6 @@ const money = (n: number, locale: string, currency: string) => {
   if (!f) moneyFormats.set(key, (f = new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: 2, maximumFractionDigits: 2 })));
   return f.format(n);
 };
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** What going back to the checkpoint at `i` discards: that step and every later one */
 function discardsOf(list: RunCheckpoint[], i: number) {

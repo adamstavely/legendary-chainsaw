@@ -7,7 +7,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import type { Look } from "./internal/look";
 import { safeMediaUrl } from "./internal/safe-media";
-import { copyText } from "./internal/util";
+import { copyText, prefersReducedMotion as reduced } from "./internal/util";
 import "./button";
 import "./chat-composer";
 
@@ -108,7 +108,6 @@ export const defaultAiWorkspaceProjects: AiWorkspaceProject[] = [
 
 const defaultPinned = ["Writing assistant", "Data analyst", "Knowledge base"];
 const starters = ["Summarize my interview notes", "Draft the pricing announcement email", "Compare our pricing tiers"];
-const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* One consistent set on the usual 24px grid, 1.75 stroke – shapes after Lucide (ISC) */
 const paths = {

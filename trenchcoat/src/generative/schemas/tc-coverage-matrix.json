@@ -101,6 +101,10 @@
     "totalLabel": {
       "type": "string",
       "description": "The heading of the totals column and row"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

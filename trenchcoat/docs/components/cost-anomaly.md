@@ -9,7 +9,7 @@
 One spend spike and what caused it – how far over expected and when, daily spend with the normal range as a band and the spike marked (or as a table), what drove the extra cost with each one's share, the costliest runs as evidence, and Set a limit, Investigate and Mark as expected with Undo
 
 - **Element:** `<tc-cost-anomaly>`
-- **Size:** 8.4 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class CostAnomalyExample {
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone the days are counted in |
 | `causeLabels` | – | `Partial<Record<AnomalyCauseKind, string>>` | `{}` | The words for each kind of cause, merged over defaultAnomalyCauseLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -231,7 +232,7 @@ export class CostAnomalyExample {
 | `evidence` | `el.evidence = …;` | `<… evidence={…} />` | `<tc-cost-anomaly :evidence="…">` | `<tc-cost-anomaly [evidence]="…">` | `<tc-cost-anomaly {evidence}>` |
 | `causeLabels` | `el.causeLabels = …;` | `<… causeLabels={…} />` | `<tc-cost-anomaly :causeLabels="…">` | `<tc-cost-anomaly [causeLabels]="…">` | `<tc-cost-anomaly {causeLabels}>` |
 
-*Also attributes: `heading`, `description`, `spike`, `status`, `currency`, `locale`, `time-zone` – see the API table.*
+*Also attributes: `heading`, `description`, `spike`, `status`, `currency`, `locale`, `time-zone`, `hide-icon` – see the API table.*
 
 ### Events
 

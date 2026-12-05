@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { clamp } from "./internal/util";
 
 /*
  * <tc-workflow-canvas> – an agent workflow drawn as a node graph: each step a compact card (its kind's icon, the kind,
@@ -115,7 +116,6 @@ export function workflowEdgePath(from: { x: number; y: number }, to: { x: number
   return { d: `M${f(x1)} ${f(y1)}C${f(x1 + bend)} ${f(y1)} ${f(x2 - bend)} ${f(y2)} ${f(x2)} ${f(y2)}`, mid: { x: (x1 + x2) / 2, y: (y1 + y2) / 2 } };
 }
 
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const icon = (d: TemplateResult) =>
   html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const icons = {

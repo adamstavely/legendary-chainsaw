@@ -9,7 +9,7 @@
 What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 
 - **Element:** `<tc-step-picker>`
-- **Size:** 21.4 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 73.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class StepPickerExample {
 | `anchor` | – | `HTMLElement \| null` | `null` | In popover layout: the element it floats by, and where focus returns when it closes |
 | `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds the page adds, merged over the workflow defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -241,7 +242,7 @@ export class StepPickerExample {
 | `anchor` | `el.anchor = …;` | `<… anchor={…} />` | `<tc-step-picker :anchor="…">` | `<tc-step-picker [anchor]="…">` | `<tc-step-picker {anchor}>` |
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-step-picker :kinds="…">` | `<tc-step-picker [kinds]="…">` | `<tc-step-picker {kinds}>` |
 
-*Also attributes: `heading`, `description`, `query`, `placeholder`, `layout`, `open` – see the API table.*
+*Also attributes: `heading`, `description`, `query`, `placeholder`, `layout`, `open`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -9,7 +9,7 @@
 A thin bar for a wait of known or unknown length – a value or a sweep, which fills and fades out when done
 
 - **Element:** `<tc-progress-bar>`
-- **Size:** 4.4 KB gzip · 11.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.5 KB gzip · 11.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

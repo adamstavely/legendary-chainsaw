@@ -9,7 +9,7 @@
 Every claim worth checking from a session in one queue – verified, can't verify, incorrect or dismissed, with its source, before anything is exported
 
 - **Element:** `<tc-verification-queue>`
-- **Size:** 18.2 KB gzip · 63.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.4 KB gzip · 63.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -218,6 +218,7 @@ export class VerificationQueueExample {
 | `counts` | – | `VerificationCounts` | – | How many claims there are in each status |
 | `exportReady` | – | `` | – | The export is allowed: no more than `allowUnreviewed` claims are left to review |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -265,7 +266,7 @@ export class VerificationQueueExample {
 | `sourceLabels` | `el.sourceLabels = …;` | `<… sourceLabels={…} />` | `<tc-verification-queue :sourceLabels="…">` | `<tc-verification-queue [sourceLabels]="…">` | `<tc-verification-queue {sourceLabels}>` |
 | `verdicts` | `el.verdicts = …;` | `<… verdicts={…} />` | `<tc-verification-queue :verdicts="…">` | `<tc-verification-queue [verdicts]="…">` | `<tc-verification-queue {verdicts}>` |
 
-*Also attributes: `heading`, `allow-unreviewed`, `export-label`, `shortcuts`, `max-height`, `now`, `filter` – see the API table.*
+*Also attributes: `heading`, `allow-unreviewed`, `export-label`, `shortcuts`, `max-height`, `now`, `filter`, `hide-icon` – see the API table.*
 
 ### Events
 

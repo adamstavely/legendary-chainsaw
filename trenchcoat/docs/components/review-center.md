@@ -9,7 +9,7 @@
 A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, Approve, Edit, Reject and Skip on single keys, a stamp as each one leaves and the next one rising in
 
 - **Element:** `<tc-review-center>`
-- **Size:** 25.0 KB gzip · 111.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.1 KB gzip · 112.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,6 +195,7 @@ export class ReviewCenterExample {
 | `undoTimeout` | – | `number \| false` | `6000` | How long the Undo chip stays after a decision, in ms – false keeps it until the next decision |
 | `shortcuts` | `shortcuts` | `boolean` | `true` | The single-key shortcuts while focus is inside – false turns them off; Esc and ⌘/Ctrl combinations keep working |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -281,7 +282,7 @@ export class ReviewCenterExample {
 | `reasons` | `el.reasons = …;` | `<… reasons={…} />` | `<tc-review-center :reasons="…">` | `<tc-review-center [reasons]="…">` | `<tc-review-center {reasons}>` |
 | `undoTimeout` | `el.undoTimeout = …;` | `<… undoTimeout={…} />` | `<tc-review-center :undoTimeout="…">` | `<tc-review-center [undoTimeout]="…">` | `<tc-review-center {undoTimeout}>` |
 
-*Also attributes: `reviewed`, `total`, `sla`, `now`, `low-confidence`, `order`, `filter`, `heading` and 1 more – see the API table.*
+*Also attributes: `reviewed`, `total`, `sla`, `now`, `low-confidence`, `order`, `filter`, `heading` and 2 more – see the API table.*
 
 ### Events
 

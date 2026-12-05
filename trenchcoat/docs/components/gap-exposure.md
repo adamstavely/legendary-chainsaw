@@ -9,7 +9,7 @@
 Gaps or risks and whether anyone is working on them – severity in words and a mark, the item and its priority, coverage, owner and what's invested, with the severe uncovered ones called out, grouping by priority or severity and an uncovered-only switch
 
 - **Element:** `<tc-gap-exposure>`
-- **Size:** 9.1 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 31.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,6 +187,7 @@ export class GapExposureExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and money, e.g. "de"; by default the browser's |
 | `empty` | `empty` | `string` | `"No gaps to show."` | Shown when nothing matches |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -240,7 +241,7 @@ export class GapExposureExample {
 | `severityLabels` | `el.severityLabels = …;` | `<… severityLabels={…} />` | `<tc-gap-exposure :severityLabels="…">` | `<tc-gap-exposure [severityLabels]="…">` | `<tc-gap-exposure {severityLabels}>` |
 | `tiers` | `el.tiers = …;` | `<… tiers={…} />` | `<tc-gap-exposure :tiers="…">` | `<tc-gap-exposure [tiers]="…">` | `<tc-gap-exposure {tiers}>` |
 
-*Also attributes: `heading`, `description`, `group-by`, `uncovered-only`, `currency`, `locale`, `empty` – see the API table.*
+*Also attributes: `heading`, `description`, `group-by`, `uncovered-only`, `currency`, `locale`, `empty`, `hide-icon` – see the API table.*
 
 ### Events
 

@@ -59,6 +59,10 @@ export class Watchlist {
   @Input() set look(v: TcWatchlist["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcWatchlist["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A row was opened with Enter or a click ({ id, item }: WatchOpen)
    * Types $event; the element dispatches the event itself.

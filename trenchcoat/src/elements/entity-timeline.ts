@@ -7,6 +7,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { safeUrl } from "./internal/safe-url";
 import { formatDate, isoDate } from "./internal/util";
+import { lucideLight as lucide } from "./internal/icons";
 
 /*
  * <tc-entity-timeline> – what happened to a person, an account or a case, in order: each event with its date, a title,
@@ -59,8 +60,6 @@ const BARS: Record<FactBand, number> = { high: 3, medium: 2, low: 1, unknown: 0 
 let uidCount = 0;
 
 /* Chevron, flag and paperclip: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const chevronIcon = () => lucide(14, svg`<path d="m6 9 6 6 6-6"></path>`);
 const flagIcon = () => lucide(11, svg`<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22v-7"></path>`);
 const clipIcon = () => lucide(13, svg`<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>`);

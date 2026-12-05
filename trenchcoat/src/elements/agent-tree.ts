@@ -7,6 +7,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
 import type { Look } from "./internal/look";
+import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-agent-tree> – the Lit port of src/components/agent-tree.tsx: who started whom.
@@ -78,7 +79,6 @@ const initials = (name: string) =>
     .toUpperCase();
 const walk = (a: TreeAgent): TreeAgent[] => [a, ...(a.children ?? []).flatMap(walk)];
 const costOf = (a: TreeAgent): number => (a.cost ?? 0) + (a.children ?? []).reduce((sum, c) => sum + costOf(c), 0);
-const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const byKey = (root: ParentNode, key: string) => [...root.querySelectorAll<HTMLElement>("[data-focus-key]")].filter((el) => el.dataset.focusKey === key);
 
 /** Position of an element inside the tree, from offsets – so transforms and zoom don't throw it off */

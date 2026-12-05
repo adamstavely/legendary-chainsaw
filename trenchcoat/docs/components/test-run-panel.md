@@ -9,7 +9,7 @@
 Try an agent while you edit it – a badge for the draft or live version, the conversation with the tools it called folded into rows, test variables sent with every message, Reset, and Save as test case on each reply
 
 - **Element:** `<tc-test-run-panel>`
-- **Size:** 18.3 KB gzip · 73.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.5 KB gzip · 74.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,6 +199,7 @@ export class TestRunPanelExample {
 | `hideVariables` | `hide-variables` | `boolean` | `false` | Hides the Variables strip |
 | `labels` | – | `Partial<TestRunPanelLabels>` | `{}` | Words the page can rename, merged over defaultTestRunPanelLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -244,7 +245,7 @@ export class TestRunPanelExample {
 | `saved` | `el.saved = …;` | `<… saved={…} />` | `<tc-test-run-panel :saved="…">` | `<tc-test-run-panel [saved]="…">` | `<tc-test-run-panel {saved}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-test-run-panel :labels="…">` | `<tc-test-run-panel [labels]="…">` | `<tc-test-run-panel {labels}>` |
 
-*Also attributes: `heading`, `agent`, `target`, `version`, `streaming`, `hide-variables` – see the API table.*
+*Also attributes: `heading`, `agent`, `target`, `version`, `streaming`, `hide-variables`, `hide-icon` – see the API table.*
 
 ### Events
 

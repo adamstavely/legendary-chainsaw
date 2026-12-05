@@ -9,7 +9,7 @@
 Skeleton blocks with a soft light sweep on one beat, plus shimmering text for “Thinking…” states that stays readable
 
 - **Element:** `<tc-skeleton>`, `<tc-shimmer-text>`, `<tc-shimmer-fade>`
-- **Size:** 6.5 KB gzip · 18.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.6 KB gzip · 19.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

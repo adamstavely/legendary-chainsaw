@@ -9,7 +9,7 @@
 Notices that pile up instead of pushing the page down – the newest on top, older ones peeking smaller and dimmed behind it, spreading into a list on hover or focus and sliding away when dismissed
 
 - **Element:** `<tc-banner-stack>`
-- **Size:** 6.1 KB gzip · 17.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.2 KB gzip · 18.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

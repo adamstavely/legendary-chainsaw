@@ -9,7 +9,7 @@
 The "while you were away" card at the top of a chat thread – how long you were gone, then what needs you with its action, what failed with Retry, and what's done folded to a count, Mark all seen, and one quiet line when nothing happened
 
 - **Element:** `<tc-away-summary>`
-- **Size:** 8.1 KB gzip · 25.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -176,6 +176,7 @@ export class AwaySummaryExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times of day |
 | `labels` | – | `Partial<AwaySummaryLabels>` | `{}` | Words the page can change, merged over defaultAwaySummaryLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -218,7 +219,7 @@ export class AwaySummaryExample {
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-away-summary :items="…">` | `<tc-away-summary [items]="…">` | `<tc-away-summary {items}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-away-summary :labels="…">` | `<tc-away-summary [labels]="…">` | `<tc-away-summary {labels}>` |
 
-*Also attributes: `heading`, `since`, `now`, `expanded`, `seen`, `locale` – see the API table.*
+*Also attributes: `heading`, `since`, `now`, `expanded`, `seen`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

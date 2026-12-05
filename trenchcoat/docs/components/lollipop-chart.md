@@ -9,7 +9,7 @@
 One value per item as a thin stem and dot, ordered from the largest, lying down or upright, the largest emphasised, values past the dots, missing ones written "–", stems that grow in and glide when the data changes, and a table view
 
 - **Element:** `<tc-lollipop-chart>`
-- **Size:** 17.2 KB gzip · 48.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.3 KB gzip · 48.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class LollipopChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -249,7 +250,7 @@ export class LollipopChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-lollipop-chart :format="…">` | `<tc-lollipop-chart [format]="…">` | `<tc-lollipop-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-lollipop-chart :labels="…">` | `<tc-lollipop-chart [labels]="…">` | `<tc-lollipop-chart {labels}>` |
 
-*Also attributes: `orientation`, `sort`, `heading`, `description`, `unit`, `locale`, `height`, `still` and 7 more – see the API table.*
+*Also attributes: `orientation`, `sort`, `heading`, `description`, `unit`, `locale`, `height`, `still` and 8 more – see the API table.*
 
 ### Events
 

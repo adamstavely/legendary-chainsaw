@@ -9,7 +9,7 @@
 A task passed along a chain of agents – at each handoff how much carried over and, in words, what got lost, with the total in the header
 
 - **Element:** `<tc-agent-handoff>`
-- **Size:** 10.1 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -179,6 +179,7 @@ export class AgentHandoffExample {
 | `log` | – | `AgentHandoffLogEntry[]` | `[]` | The run log: who did what and when, shown under the handoffs as a list that opens and closes, oldest first, with handoffs marked. Nothing is shown without it |
 | `logExpanded` | `log-expanded` | `boolean` | `false` | Whether the run log is open. Changed by the user unless a tc-log-expanded-change listener calls preventDefault() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -235,7 +236,7 @@ export class AgentHandoffExample {
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-handoff :labels="…">` | `<tc-agent-handoff [labels]="…">` | `<tc-agent-handoff {labels}>` |
 | `log` | `el.log = …;` | `<… log={…} />` | `<tc-agent-handoff :log="…">` | `<tc-agent-handoff [log]="…">` | `<tc-agent-handoff {log}>` |
 
-*Also attributes: `heading`, `description`, `selected`, `view`, `item-selected`, `currency`, `locale`, `log-expanded` – see the API table.*
+*Also attributes: `heading`, `description`, `selected`, `view`, `item-selected`, `currency`, `locale`, `log-expanded` and 1 more – see the API table.*
 
 ### Events
 

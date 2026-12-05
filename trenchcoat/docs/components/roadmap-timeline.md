@@ -9,7 +9,7 @@
 Workstreams on a calendar, Gantt style – lanes, bars with progress and status, milestones, a Today line and dependency arrows (red when dates clash), at week, month or quarter scale, with details for the work you select
 
 - **Element:** `<tc-roadmap-timeline>`
-- **Size:** 12.0 KB gzip · 40.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 41.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,6 +187,7 @@ export class RoadmapTimelineExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `statusLabels` | – | `Partial<RoadmapStatusLabels>` | `{}` | Words for the statuses |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class RoadmapTimelineExample {
 | `range` | `el.range = …;` | `<… range={…} />` | `<tc-roadmap-timeline :range="…">` | `<tc-roadmap-timeline [range]="…">` | `<tc-roadmap-timeline {range}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-roadmap-timeline :statusLabels="…">` | `<tc-roadmap-timeline [statusLabels]="…">` | `<tc-roadmap-timeline {statusLabels}>` |
 
-*Also attributes: `heading`, `description`, `scale`, `today`, `selected`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `scale`, `today`, `selected`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

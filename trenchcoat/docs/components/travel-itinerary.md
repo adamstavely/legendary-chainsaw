@@ -9,7 +9,7 @@
 Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
 
 - **Element:** `<tc-travel-itinerary>`
-- **Size:** 12.5 KB gzip · 44.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,6 +180,7 @@ export class TravelItineraryExample {
 | `lowConfidence` | `low-confidence` | `number` | `0.75` | Confidence below this reads as low and is drawn in warning; at or above 0.9 it reads as high |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -220,7 +221,7 @@ export class TravelItineraryExample {
 | `legs` | `el.legs = …;` | `<… legs={…} />` | `<tc-travel-itinerary :legs="…">` | `<tc-travel-itinerary [legs]="…">` | `<tc-travel-itinerary {legs}>` |
 | `flags` | `el.flags = …;` | `<… flags={…} />` | `<tc-travel-itinerary :flags="…">` | `<tc-travel-itinerary [flags]="…">` | `<tc-travel-itinerary {flags}>` |
 
-*Also attributes: `heading`, `description`, `grouped`, `gap-days`, `order`, `low-confidence`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `grouped`, `gap-days`, `order`, `low-confidence`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

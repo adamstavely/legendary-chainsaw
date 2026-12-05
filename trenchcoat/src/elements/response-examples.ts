@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import "./code-block";
+import { lucide } from "./internal/icons";
 
 /*
  * <tc-response-examples> – an endpoint's example responses for a reference page, one tab per status: "200 OK",
@@ -114,8 +115,6 @@ export function responseBodyText(body: ResponseExampleBody): string {
 const languageOf = (mediaType: string) => (/json/i.test(mediaType) ? "json" : /(xml|html)/i.test(mediaType) ? "html" : /javascript/i.test(mediaType) ? "js" : "plain");
 
 /* file-json, check, arrow-right, triangle-alert, octagon-x, info, chevron-right: Lucide (ISC, lucide.dev) */
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const headIcon = svg`<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"></path><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"></path>`;
 const MARK: Record<ResponseStatusClass, ReturnType<typeof svg>> = {
   info: svg`<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>`,

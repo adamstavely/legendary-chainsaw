@@ -5,6 +5,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { compact as count, dollars, duration as took } from "./internal/format";
 import { diffWords, type DiffSegment } from "./inline-diff";
+import { plural } from "./internal/util";
 
 /*
  * <tc-run-compare> – two runs of an agent, or two versions of a prompt, side by side: their outputs, their steps,
@@ -93,7 +94,6 @@ export function alignRunSteps(a: RunCompareStep[], b: RunCompareStep[]): RunComp
 }
 
 const changes = (segs: DiffSegment[]) => segs.reduce((k, s) => k + (s.type === "change" ? 1 : 0), 0);
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const VIEWS: Record<RunCompareView, string> = { output: "Output", steps: "Steps", prompt: "Prompt" };
 const STATUS: Record<NonNullable<RunCompareRun["status"]>, string> = { running: "Running", done: "Done", failed: "Failed" };
 

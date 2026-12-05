@@ -9,7 +9,7 @@
 Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
 
 - **Element:** `<tc-line-chart>`
-- **Size:** 26.5 KB gzip · 74.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.6 KB gzip · 74.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
+import { commonEnds, editDistance } from "./internal/text-diff";
 import { cardHead } from "./internal/card-head";
 import "./code-block";
 
@@ -90,35 +91,17 @@ export function diffFileCounts(file: DiffFile): { additions: number; deletions: 
   const a = linesOf(file.before ?? "");
   const b = linesOf(file.after ?? "");
   // The unchanged start and end don't take part
-  let lo = 0;
-  while (lo < a.length && lo < b.length && a[lo] === b[lo]) lo++;
-  let ha = a.length;
-  let hb = b.length;
-  while (ha > lo && hb > lo && a[ha - 1] === b[hb - 1]) {
-    ha--;
-    hb--;
-  }
+  const { pre: lo, suf } = commonEnds(a, b);
+  const ha = a.length - suf;
+  const hb = b.length - suf;
   const n = ha - lo;
   const m = hb - lo;
   if (!n || !m) return { additions: m, deletions: n };
   const total = n + m;
   const budget = Math.max(1, Math.floor(MAX_STEPS / total));
-  // Forward Myers: v[k] is the furthest x on diagonal k after d edits; the first d that reaches the end is the shortest
-  const v = new Int32Array(2 * Math.min(total, budget) + 3);
-  const off = Math.min(total, budget) + 1;
-  for (let d = 0; d <= Math.min(total, budget); d++) {
-    for (let k = -d; k <= d; k += 2) {
-      let x = k === -d || (k !== d && v[off + k - 1] < v[off + k + 1]) ? v[off + k + 1] : v[off + k - 1] + 1;
-      let y = x - k;
-      while (x < n && y < m && a[lo + x] === b[lo + y]) {
-        x++;
-        y++;
-      }
-      v[off + k] = x;
-      // d edits, and the common lines are (n + m - d) / 2
-      if (x >= n && y >= m) return { additions: (m - n + d) / 2, deletions: (n - m + d) / 2 };
-    }
-  }
+  const d = editDistance(a.slice(lo, ha), b.slice(lo, hb), Math.min(total, budget));
+  // d edits, and the common lines are (n + m - d) / 2
+  if (d !== null) return { additions: (m - n + d) / 2, deletions: (n - m + d) / 2 };
   // Too far apart to diff exactly: the lines on each side that the other side doesn't have, counted with repeats
   const left = new Map<string, number>();
   for (let i = lo; i < ha; i++) left.set(a[i], (left.get(a[i]) ?? 0) + 1);

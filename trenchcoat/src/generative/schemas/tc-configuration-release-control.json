@@ -138,6 +138,10 @@
         "$ref": "#/definitions/ReleaseWaiver"
       },
       "description": "Waivers for conditional suites and blocking findings, with who granted them and when they expire"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

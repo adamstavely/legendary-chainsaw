@@ -9,7 +9,7 @@
 One workflow step's settings – its title and each input with where it comes from, typed in or mapped from an earlier step's output as a chip ("Extract fields › amount"), what's missing in words, Test with sample, and the last run's input and output as JSON
 
 - **Element:** `<tc-step-inspector>`
-- **Size:** 19.4 KB gzip · 73.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.5 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,6 +196,7 @@ export class StepInspectorExample {
 | `readonly` | `readonly` | `boolean` | `false` | Viewing only: nothing can be changed or tested |
 | `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds the page adds, merged over the workflow defaults |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class StepInspectorExample {
 | `lastRun` | `el.lastRun = …;` | `<… lastRun={…} />` | `<tc-step-inspector :lastRun="…">` | `<tc-step-inspector [lastRun]="…">` | `<tc-step-inspector {lastRun}>` |
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-step-inspector :kinds="…">` | `<tc-step-inspector [kinds]="…">` | `<tc-step-inspector {kinds}>` |
 
-*Also attributes: `heading`, `testing`, `readonly` – see the API table.*
+*Also attributes: `heading`, `testing`, `readonly`, `hide-icon` – see the API table.*
 
 ### Events
 

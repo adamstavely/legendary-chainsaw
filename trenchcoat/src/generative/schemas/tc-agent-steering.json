@@ -67,6 +67,10 @@
     "resumable": {
       "type": "boolean",
       "description": "Shows Resume in the header while paused (tc-resume)"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

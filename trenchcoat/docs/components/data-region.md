@@ -9,7 +9,7 @@
 Where a workspace's data lives, item by item in words, and a flow to move it – region cards with latency and what isn't available there, the move's impact, a date, time and time zone, a confirmation by typing the workspace's name, and the migration's steps as they happen
 
 - **Element:** `<tc-data-region>`
-- **Size:** 9.5 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 32.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,6 +201,7 @@ export class DataRegionExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for the date in the summary, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `DataRegionLabelsInput` | `{}` | The card's words, merged over defaultDataRegionLabels |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -248,7 +249,7 @@ export class DataRegionExample {
 | `progress` | `el.progress = …;` | `<… progress={…} />` | `<tc-data-region :progress="…">` | `<tc-data-region [progress]="…">` | `<tc-data-region {progress}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-data-region :labels="…">` | `<tc-data-region [labels]="…">` | `<tc-data-region {labels}>` |
 
-*Also attributes: `heading`, `description`, `workspace`, `current`, `step`, `target`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `workspace`, `current`, `step`, `target`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

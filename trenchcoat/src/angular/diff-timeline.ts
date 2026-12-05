@@ -59,6 +59,10 @@ export class DiffTimeline {
   @Input() set look(v: TcDiffTimeline["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcDiffTimeline["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * An edit was picked or closed ({ selected, edit, path }: DiffTimelineSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

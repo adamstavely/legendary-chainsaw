@@ -9,7 +9,7 @@
 Set up a routine: name, frequency and start time in a time zone with the next run worked out, first run now or on schedule, email notifications and instructions, with Dismiss and Create routine
 
 - **Element:** `<tc-routine-form>`
-- **Size:** 16.7 KB gzip · 63.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.8 KB gzip · 63.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,6 +187,7 @@ export class RoutineFormExample {
 | `labels` | – | `Partial<RoutineLabels>` | `{}` | The form's words, merged over defaultRoutineLabels |
 | `nextRun` | – | `number \| null` | – | The next scheduled run, epoch ms |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -240,7 +241,7 @@ export class RoutineFormExample {
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-routine-form :value="…">` | `<tc-routine-form [value]="…">` | `<tc-routine-form {value}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-routine-form :labels="…">` | `<tc-routine-form [labels]="…">` | `<tc-routine-form {labels}>` |
 
-*Also attributes: `heading`, `description`, `mode`, `routines-href`, `time-zone`, `now`, `busy`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `mode`, `routines-href`, `time-zone`, `now`, `busy`, `locale` and 1 more – see the API table.*
 
 ### Events
 

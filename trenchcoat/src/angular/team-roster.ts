@@ -59,6 +59,10 @@ export class TeamRoster {
   @Input() set look(v: TcTeamRoster["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcTeamRoster["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The grouping changed ({ groupBy }: RosterGroupChange); cancelable – prevented, `groupBy` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Onboarding panel with a progress bar and collapsible task groups that strike through when done
 
 - **Element:** `<tc-setup-guide>`
-- **Size:** 9.2 KB gzip · 36.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -189,6 +189,7 @@ export class SetupGuideExample {
 | `editable` | `editable` | `boolean` | `false` | Shows an "Edit" link in the header (fires tc-edit) |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button in the header (fires tc-close) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -234,7 +235,7 @@ export class SetupGuideExample {
 | `done` | `el.done = …;` | `<… done={…} />` | `<tc-setup-guide :done="…">` | `<tc-setup-guide [done]="…">` | `<tc-setup-guide {done}>` |
 | `openGroup` | `el.openGroup = …;` | `<… openGroup={…} />` | `<tc-setup-guide :openGroup="…">` | `<tc-setup-guide [openGroup]="…">` | `<tc-setup-guide {openGroup}>` |
 
-*Also attributes: `heading`, `minimized`, `editable`, `closable` – see the API table.*
+*Also attributes: `heading`, `minimized`, `editable`, `closable`, `hide-icon` – see the API table.*
 
 ### Events
 

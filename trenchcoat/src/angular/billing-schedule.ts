@@ -55,6 +55,10 @@ export class BillingSchedule {
   @Input() set look(v: TcBillingSchedule["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcBillingSchedule["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The phase name changes; detail `{ phase }`. Cancelable (controlled use)
    * Types $event; the element dispatches the event itself.

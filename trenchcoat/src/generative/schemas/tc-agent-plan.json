@@ -40,6 +40,10 @@
     "rerunnable": {
       "type": "boolean",
       "description": "Shows \"Run again\" once the plan is done (fires tc-run)"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
     }
   },
   "additionalProperties": false,

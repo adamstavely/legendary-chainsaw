@@ -9,7 +9,7 @@
 Share with people and groups at a level for each – every recipient checked for entitlement first, with anyone not authorized flagged, the person sharing told, and left out of the share.
 
 - **Element:** `<tc-share-panel>`
-- **Size:** 13.6 KB gzip · 44.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 44.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,6 +184,7 @@ export class SharePanelExample {
 | `sending` | `sending` | `boolean` | `false` | The page is sending the share: controls are locked |
 | `labels` | – | `Partial<SharePanelLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class SharePanelExample {
 | `checkEntitlement` | `el.checkEntitlement = …;` | `<… checkEntitlement={…} />` | `<tc-share-panel :checkEntitlement="…">` | `<tc-share-panel [checkEntitlement]="…">` | `<tc-share-panel {checkEntitlement}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-share-panel :labels="…">` | `<tc-share-panel [labels]="…">` | `<tc-share-panel {labels}>` |
 
-*Also attributes: `heading`, `description`, `resource-name`, `default-level`, `sending` – see the API table.*
+*Also attributes: `heading`, `description`, `resource-name`, `default-level`, `sending`, `hide-icon` – see the API table.*
 
 ### Events
 

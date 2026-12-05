@@ -47,6 +47,10 @@ export class AgentFleet {
   @Input() set look(v: TcAgentFleet["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAgentFleet["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * A card was opened or closed ({ open }: AgentFleetOpenChange, null = none); cancelable – prevented, `open` stays as it was
    * Types $event; the element dispatches the event itself.

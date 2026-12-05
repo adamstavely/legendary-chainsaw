@@ -9,7 +9,7 @@
 Drop a spreadsheet and see what was read – the rows and columns found, the delimiter and encoding, a "First row is headers" switch, the first rows with each column's type in words, problems in words (rows of the wrong length, empty columns, a header named twice), and Continue; CSV and TSV read in the browser, Excel through the page
 
 - **Element:** `<tc-file-import>`
-- **Size:** 11.2 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 34.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -177,6 +177,7 @@ export class FileImportExample {
 | `labels` | – | `Partial<FileImportLabels>` | `{}` | Words the page can rename, merged over defaultFileImportLabels |
 | `parsed` | – | `FileImportResult \| null` | – | What was read: the columns, the data rows and the problems – null until a file is read |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -233,7 +234,7 @@ export class FileImportExample {
 | `parse` | `el.parse = …;` | `<… parse={…} />` | `<tc-file-import :parse="…">` | `<tc-file-import [parse]="…">` | `<tc-file-import {parse}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-file-import :labels="…">` | `<tc-file-import [labels]="…">` | `<tc-file-import {labels}>` |
 
-*Also attributes: `heading`, `description`, `header-row`, `accept`, `preview-rows` – see the API table.*
+*Also attributes: `heading`, `description`, `header-row`, `accept`, `preview-rows`, `hide-icon` – see the API table.*
 
 ### Events
 

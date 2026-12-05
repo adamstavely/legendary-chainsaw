@@ -9,7 +9,7 @@
 The images behind a set of claims – filter by attestation, compare and download in the image grid, and each item's attestation and linked-claim count in a sortable table beside it (uses `@adamstavely/trenchcoat/react`: `segmented-control`, `image-grid`, `data-table`)
 
 - **Element:** `<tc-evidence-gallery>`
-- **Size:** 35.5 KB gzip · 145.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 35.7 KB gzip · 145.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

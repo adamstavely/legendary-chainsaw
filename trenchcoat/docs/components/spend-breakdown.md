@@ -9,7 +9,7 @@
 AI spend split by model, feature, user or team for a period – a ranked list with each slice's cost, share and change on the period before in words, a stacked bar per day, or a table, with picking a slice to filter and the total in the header
 
 - **Element:** `<tc-spend-breakdown>`
-- **Size:** 9.2 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 29.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,6 +188,7 @@ export class SpendBreakdownExample {
 | `currency` | `currency` | `string` | `"USD"` | The currency, an ISO 4217 code |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -242,7 +243,7 @@ export class SpendBreakdownExample {
 | `dimensionLabels` | `el.dimensionLabels = …;` | `<… dimensionLabels={…} />` | `<tc-spend-breakdown :dimensionLabels="…">` | `<tc-spend-breakdown [dimensionLabels]="…">` | `<tc-spend-breakdown {dimensionLabels}>` |
 | `periods` | `el.periods = …;` | `<… periods={…} />` | `<tc-spend-breakdown :periods="…">` | `<tc-spend-breakdown [periods]="…">` | `<tc-spend-breakdown {periods}>` |
 
-*Also attributes: `heading`, `description`, `dimension`, `period`, `view`, `selected`, `currency`, `locale` – see the API table.*
+*Also attributes: `heading`, `description`, `dimension`, `period`, `view`, `selected`, `currency`, `locale` and 1 more – see the API table.*
 
 ### Events
 

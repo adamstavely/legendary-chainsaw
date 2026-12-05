@@ -9,7 +9,7 @@
 Integration pills rotating along a dashed arc, each beaming its data into a central analysis hub – once round the integrations, then it rests
 
 - **Element:** `<tc-integration-flow>`
-- **Size:** 19.5 KB gzip · 61.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.7 KB gzip · 61.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

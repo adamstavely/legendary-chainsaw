@@ -55,6 +55,10 @@ export class AnswerArena {
   @Input() set look(v: TcAnswerArena["look"]) {
     this.#el.look = v;
   }
+  /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
+  @Input() set hideIcon(v: TcAnswerArena["hideIcon"] | "" | "true" | "false") {
+    this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
+  }
   /**
    * The vote changed (`{ value: ArenaVote | null, winnerId? }`: ArenaValueChange); cancelable – prevent it to keep `value` (controlled use)
    * Types $event; the element dispatches the event itself.

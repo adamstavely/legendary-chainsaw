@@ -9,7 +9,7 @@
 What a document is made of – how much came from sources, from AI and from its authors, section by section
 
 - **Element:** `<tc-provenance-summary>`
-- **Size:** 8.5 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,6 +186,7 @@ export class ProvenanceSummaryExample {
 | `totalOnly` | `total-only` | `boolean` | `false` | Hide the per-section rows and show the total only |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -228,7 +229,7 @@ export class ProvenanceSummaryExample {
 | `sections` | `el.sections = …;` | `<… sections={…} />` | `<tc-provenance-summary :sections="…">` | `<tc-provenance-summary [sections]="…">` | `<tc-provenance-summary {sections}>` |
 | `kindLabels` | `el.kindLabels = …;` | `<… kindLabels={…} />` | `<tc-provenance-summary :kindLabels="…">` | `<tc-provenance-summary [kindLabels]="…">` | `<tc-provenance-summary {kindLabels}>` |
 
-*Also attributes: `heading`, `scope`, `unit`, `total-label`, `total-only`, `locale` – see the API table.*
+*Also attributes: `heading`, `scope`, `unit`, `total-label`, `total-only`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 

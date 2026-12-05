@@ -9,7 +9,7 @@
 What an LLM judge asks about each answer – criteria as questions answered pass or fail, on a scale with words at its ends, or with a label, weights shown as each one's share of the score, worked examples, problems in words beside the field, reorder from the keyboard, the assembled judge prompt to copy, and Try on sample
 
 - **Element:** `<tc-eval-criteria-editor>`
-- **Size:** 11.6 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 39.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -178,6 +178,7 @@ export class EvalCriteriaEditorExample {
 | `hideTry` | `hide-try` | `boolean` | `false` | Hides "Try on sample" |
 | `trying` | `trying` | `boolean` | `false` | Shows Try as busy while the page runs the judge |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -222,7 +223,7 @@ export class EvalCriteriaEditorExample {
 | `criteria` | `el.criteria = …;` | `<… criteria={…} />` | `<tc-eval-criteria-editor :criteria="…">` | `<tc-eval-criteria-editor [criteria]="…">` | `<tc-eval-criteria-editor {criteria}>` |
 | `open` | `el.open = …;` | `<… open={…} />` | `<tc-eval-criteria-editor :open="…">` | `<tc-eval-criteria-editor [open]="…">` | `<tc-eval-criteria-editor {open}>` |
 
-*Also attributes: `heading`, `hide-try`, `trying` – see the API table.*
+*Also attributes: `heading`, `hide-try`, `trying`, `hide-icon` – see the API table.*
 
 ### Events
 

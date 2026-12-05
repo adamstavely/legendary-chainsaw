@@ -9,7 +9,7 @@
 The people, accounts or entities a team is watching, most at risk first – avatar, reference, case tag and a risk badge in words, with a count, filters by risk and View all
 
 - **Element:** `<tc-watchlist>`
-- **Size:** 7.4 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,6 +185,7 @@ export class WatchlistExample {
 | `riskLabels` | – | `Partial<Record<WatchRisk, string>>` | `{}` | The risks' names, merged over the defaults (Critical, Elevated, Guarded, Low) |
 | `empty` | `empty` | `string` | `"Nothing on the watchlist."` | Shown when there's nothing to watch |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -227,7 +228,7 @@ export class WatchlistExample {
 | `items` | `el.items = …;` | `<… items={…} />` | `<tc-watchlist :items="…">` | `<tc-watchlist [items]="…">` | `<tc-watchlist {items}>` |
 | `riskLabels` | `el.riskLabels = …;` | `<… riskLabels={…} />` | `<tc-watchlist :riskLabels="…">` | `<tc-watchlist [riskLabels]="…">` | `<tc-watchlist {riskLabels}>` |
 
-*Also attributes: `heading`, `description`, `sort`, `limit`, `filters`, `filter`, `view-all`, `empty` – see the API table.*
+*Also attributes: `heading`, `description`, `sort`, `limit`, `filters`, `filter`, `view-all`, `empty` and 1 more – see the API table.*
 
 ### Events
 

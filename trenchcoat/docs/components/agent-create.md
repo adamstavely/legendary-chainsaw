@@ -9,7 +9,7 @@
 Describe an agent and get a working draft – a request with example chips, Generate, then the draft streamed in to edit: name, instructions, tools as switches, model, triggers, and the model's open questions to answer before Create
 
 - **Element:** `<tc-agent-create>`
-- **Size:** 8.2 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,6 +191,7 @@ export class AgentCreateExample {
 | `models` | – | `AgentCreateModel[]` | `[]` | The models to choose from; the draft's own model is offered too |
 | `labels` | – | `Partial<AgentCreateLabels>` | `{}` | Rename any of the words |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
 
@@ -238,7 +239,7 @@ export class AgentCreateExample {
 | `models` | `el.models = …;` | `<… models={…} />` | `<tc-agent-create :models="…">` | `<tc-agent-create [models]="…">` | `<tc-agent-create {models}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-agent-create :labels="…">` | `<tc-agent-create [labels]="…">` | `<tc-agent-create {labels}>` |
 
-*Also attributes: `heading`, `description`, `prompt`, `streaming` – see the API table.*
+*Also attributes: `heading`, `description`, `prompt`, `streaming`, `hide-icon` – see the API table.*
 
 ### Events
 
