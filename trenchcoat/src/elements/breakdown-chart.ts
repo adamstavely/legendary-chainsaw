@@ -6,6 +6,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { SmoothHeightController } from "./internal/controllers";
+import "./select";
 import type { Look } from "./internal/look";
 
 /*
@@ -78,11 +79,6 @@ const UNSEGMENTED = ["All"];
 const COUNT: BreakdownMeasure = { key: "", label: "Count", unit: "" };
 const NO_DIMENSION: BreakdownDimension = { key: "", label: "", values: [] };
 
-const iconSize = (look: Look) => (look === "clean" ? 16 : 14);
-const chevronIcon = (look: Look) =>
-  html`<svg viewBox="0 0 16 16" width=${iconSize(look)} height=${iconSize(look)} fill="none" stroke="currentColor" stroke-width=${look === "clean" ? 1.1 : 1.5} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="m4.5 6.25 3.5 3.5 3.5-3.5"></path>`}</svg>`;
-const checkIcon = (look: Look) =>
-  html`<svg viewBox="0 0 16 16" width=${iconSize(look)} height=${iconSize(look)} fill="none" stroke="currentColor" stroke-width=${look === "clean" ? 1.3 : 1.5} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="m3.5 8.5 3 3 6-7"></path>`}</svg>`;
 
 /** @internal The shapes of the small status icons: [tag, attributes] – "done" fills its square with the icon's color */
 export function breakdownStatusShapes(kind: BreakdownStatusKind, color: string, look: Look): [string, Record<string, string>][] {
@@ -128,7 +124,6 @@ export function breakdownStatusIcon({ kind, color = "currentColor", look }: { ki
   return el;
 }
 
-type Picker = "measure" | "slice" | "segment";
 type Option = { value: string; label: string };
 
 let uid = 0;
@@ -168,8 +163,6 @@ export class TcBreakdownChart extends TcElement {
 
   /** @internal The bar or row under the pointer or focus */
   @state() accessor hover: string | null = null;
-  /** @internal Which picker's menu is open */
-  @state() accessor open: Picker | null = null;
   /** @internal The table is wider than the card */
   @state() accessor scrolls = false;
 
@@ -201,13 +194,11 @@ export class TcBreakdownChart extends TcElement {
     if (!this.hasAttribute("role")) this.setAttribute("role", "region");
     this.ownName ||= (this.hasAttribute("aria-label") && this.getAttribute("aria-label") !== this.heading) || this.hasAttribute("aria-labelledby");
     document.addEventListener("keydown", this.onDocKey);
-    window.addEventListener("pointerdown", this.onAway);
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener("keydown", this.onDocKey);
-    window.removeEventListener("pointerdown", this.onAway);
     this.ro?.disconnect();
     this.ro = undefined;
   }
@@ -229,25 +220,12 @@ export class TcBreakdownChart extends TcElement {
     super.updated(changed);
     // The heading names the region unless the page gave it a name of its own
     if (!this.ownName) this.setAttribute("aria-label", this.heading);
-    // A menu opens with focus on the picked option
-    if (changed.has("open") && this.open) {
-      const menu = this.querySelector<HTMLElement>(`#${this.uid}-${this.open}-menu`);
-      const options = [...(menu?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? [])];
-      (options.find((o) => o.getAttribute("aria-selected") === "true") ?? options[0])?.focus();
-    }
   }
 
   // Esc closes the hover breakdown without moving focus (1.4.13)
   private onDocKey = (e: KeyboardEvent) => {
     if (e.key === "Escape" && this.hover !== null) this.hover = null;
   };
-  // A click outside the open picker closes it
-  private onAway = (e: PointerEvent) => {
-    if (!this.open) return;
-    const box = this.querySelector(`[data-picker="${this.open}"]`);
-    if (!box?.contains(e.target as Node)) this.open = null;
-  };
-
   private setMeasure(v: string) {
     if (v === this.measureKey) return;
     if (this.emit<BreakdownMeasureChange>("tc-measure-change", { measure: v }, { cancelable: true })) this.measure = v;
@@ -266,83 +244,20 @@ export class TcBreakdownChart extends TcElement {
     if (this.hiddenSegments.length) this.setHidden([]);
   }
 
-  /** Closes the menu, with focus back on its button */
-  private close(picker: Picker) {
-    this.querySelector<HTMLElement>(`#${this.uid}-${picker}-btn`)?.focus();
-    this.open = null;
-  }
-
-  private onMenuKey(e: KeyboardEvent, picker: Picker) {
-    const items = [...(e.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="option"]')];
-    const i = items.indexOf(document.activeElement as HTMLButtonElement);
-    const to = ({ ArrowDown: Math.min(items.length - 1, i + 1), ArrowUp: Math.max(0, i - 1), Home: 0, End: items.length - 1 } as Record<string, number>)[e.key];
-    if (to !== undefined) {
-      e.preventDefault();
-      items[to]?.focus();
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      this.close(picker);
-    } else if (e.key === "Tab") this.open = null;
-  }
-
-  /**
-   * Small dropdown with a label above it – a listbox popup: ↓/↑ (or Enter/Space) on the button open it on the picked
-   * option, ↑ ↓ Home End move, Enter/Space/click pick, Esc closes; both return focus to the button. Tab or a click
-   * outside closes it
-   */
-  private renderSelect(look: Look, picker: Picker, label: string, value: string, options: Option[], onChange: (v: string) => void) {
-    const id = `${this.uid}-${picker}`;
-    const open = this.open === picker;
-    const current = options.find((o) => o.value === value)?.label ?? value;
-    return html`<div
+  /** A labelled <tc-select>; this element keeps the value, so a pick the app turns down never shows */
+  private renderSelect(label: string, value: string, options: Option[], onChange: (v: string) => void) {
+    return html`<tc-select
       class="ui-bc__select"
-      data-picker=${picker}
-      @focusout=${(e: FocusEvent) => {
-        if (open && !(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node | null)) this.open = null;
+      .label=${label}
+      label-visible
+      .value=${value}
+      .options=${options}
+      @tc-value-change=${(e: CustomEvent<{ value: string }>) => {
+        e.stopPropagation();
+        e.preventDefault();
+        onChange(e.detail.value);
       }}
-    >
-      <span class="ui-bc__select-label" id=${id}>${label}</span>
-      <button
-        id="${id}-btn"
-        type="button"
-        class="ui-bc__select-btn"
-        aria-haspopup="listbox"
-        aria-expanded=${open ? "true" : "false"}
-        aria-controls=${ifDefined(open ? `${id}-menu` : undefined)}
-        aria-labelledby="${id} ${id}-value"
-        @click=${() => (this.open = open ? null : picker)}
-        @keydown=${(e: KeyboardEvent) => {
-          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            e.preventDefault();
-            this.open = picker;
-          }
-        }}
-      >
-        <span id="${id}-value">${current}</span>${chevronIcon(look)}
-      </button>
-      ${open
-        ? html`<div class="ui-bc__menu" id="${id}-menu" role="listbox" aria-labelledby=${id} @keydown=${(e: KeyboardEvent) => this.onMenuKey(e, picker)}>
-            ${repeat(
-              options,
-              (o) => o.value,
-              (o) => html`<button
-                type="button"
-                role="option"
-                tabindex="-1"
-                aria-selected=${o.value === value ? "true" : "false"}
-                class="ui-bc__option"
-                @click=${() => {
-                  onChange(o.value);
-                  this.close(picker);
-                }}
-              >
-                <span>${o.label}</span>${o.value === value ? checkIcon(look) : nothing}
-              </button>`,
-            )}
-          </div>`
-        : nothing}
-    </div>`;
+    ></tc-select>`;
   }
 
   protected override render() {
@@ -402,9 +317,9 @@ export class TcBreakdownChart extends TcElement {
 
     const body = html`
       <div class="ui-bc__controls">
-        ${this.renderSelect(look, "measure", "Measure", measureKey, measures.map((m) => ({ value: m.key, label: m.label })), (v) => this.setMeasure(v))}
-        ${this.renderSelect(look, "slice", "Slice", sliceKey, dimensionOptions, (v) => this.setSlice(v))}
-        ${this.renderSelect(look, "segment", "Segment", segmentKey, [{ value: "none", label: "None" }, ...dimensionOptions.filter((o) => o.value !== sliceKey)], (v) => this.changeSegment(v))}
+        ${this.renderSelect("Measure", measureKey, measures.map((m) => ({ value: m.key, label: m.label })), (v) => this.setMeasure(v))}
+        ${this.renderSelect("Slice", sliceKey, dimensionOptions, (v) => this.setSlice(v))}
+        ${this.renderSelect("Segment", segmentKey, [{ value: "none", label: "None" }, ...dimensionOptions.filter((o) => o.value !== sliceKey)], (v) => this.changeSegment(v))}
       </div>
 
       <div class="ui-bc__chart" @pointerleave=${setHover(null)}>
@@ -600,69 +515,7 @@ export class TcBreakdownChart extends TcElement {
 .ui-bc__controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 :where([data-look="standard"], [data-look="standard"] *).ui-bc__controls { gap: var(--tc-space-2-5); padding: var(--tc-space-4) var(--tc-space-4-5) var(--tc-space-1); }
 :where([data-look="clean"], [data-look="clean"] *).ui-bc__controls { gap: var(--tc-space-2); padding: 0 var(--tc-space-4); }
-.ui-bc__select { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bc__select { gap: var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bc__select { gap: var(--tc-space-1); }
-.ui-bc__select-label { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bc__select-label { padding-left: var(--tc-space-0-5); }
-.ui-bc__select-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-2);
-  height: var(--tc-field-h);
-  padding: 0 8px 0 var(--tc-field-px);
-  border-radius: var(--tc-field-radius);
-  background: var(--tc-field-bg);
-  box-shadow: var(--tc-field-shadow);
-  font-size: var(--tc-field-font-size);
-  line-height: var(--tc-line-height-normal);
-  font-weight: var(--tc-font-weight-medium);
-  color: var(--tc-text-primary);
-  text-align: left;
-  transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
-}
-.ui-bc__select-btn:hover { box-shadow: var(--tc-field-shadow-hover); }
-.ui-bc__select-btn span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.ui-bc__select-btn svg { flex: none; transition: transform var(--tc-duration-base) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bc__select-btn svg { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bc__select-btn svg { color: var(--tc-icon-muted); }
-.ui-bc__select-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-/* The menu (the reference menu): rows with the picked one in the selected colour and a ✓ */
-.ui-bc__menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  z-index: var(--tc-z-dropdown);
-  display: grid;
-  min-width: 140px;
-  padding: var(--tc-menu-padding);
-  border-radius: var(--tc-menu-radius);
-  background: var(--tc-menu-bg);
-  box-shadow: var(--tc-menu-shadow);
-  transform-origin: top center;
-  animation: ui-bc-drop var(--tc-duration-base) var(--tc-ease-move);
-}
-.ui-bc__option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-2);
-  height: var(--tc-menu-item-h);
-  padding: 0 var(--tc-menu-item-px);
-  border-radius: var(--tc-menu-item-radius);
-  font-size: var(--tc-menu-item-font-size);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  text-align: left;
-  white-space: nowrap;
-}
-.ui-bc__option span { overflow: hidden; text-overflow: ellipsis; }
-.ui-bc__option:hover, .ui-bc__option:focus-visible { background: var(--tc-menu-item-hover); }
-/* The option with focus: the ring inside the row, so the menu's edge doesn't clip it */
-[data-ui="bc"] .ui-bc__option:focus-visible { outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
-.ui-bc__option[aria-selected="true"] { color: var(--tc-menu-item-selected-fg); font-weight: var(--tc-font-weight-medium); }
+.ui-bc__select { display: block; min-width: 0; }
 /* Chart: a grid, the scale on the right, stacked bars */
 :where([data-look="standard"], [data-look="standard"] *).ui-bc__chart { padding: 22px var(--tc-space-4-5) var(--tc-space-3); }
 :where([data-look="clean"], [data-look="clean"] *).ui-bc__chart { padding: var(--tc-space-5) var(--tc-space-4) var(--tc-space-2-5); }
@@ -835,7 +688,6 @@ export class TcBreakdownChart extends TcElement {
 }
 .ui-bc__reset:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 :where([data-look="clean"], [data-look="clean"] *).ui-bc__reset { animation: ui-bc-pop var(--tc-duration-fast) var(--tc-ease-standard); }
-@keyframes ui-bc-drop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes ui-bc-pop { from { opacity: 0; } }
 @keyframes ui-bc-pill { from { opacity: 0; transform: translate(-50%, -50%) scale(0.92); } }
 /* Height changes glide instead of jumping */
@@ -844,7 +696,6 @@ export class TcBreakdownChart extends TcElement {
 /* Narrow (phones): tighter padding, smaller bars */
 @container (max-width: 420px) {
 :where([data-look="clean"], [data-look="clean"] *).ui-bc__controls { gap: var(--tc-space-1-5); padding: 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bc__select-btn { padding: 0 var(--tc-space-1) 0 var(--tc-space-2); }
 :where([data-look="clean"], [data-look="clean"] *).ui-bc__chart { padding: var(--tc-space-4-5) var(--tc-space-3) var(--tc-space-2); }
 :where([data-look="clean"], [data-look="clean"] *).ui-bc__plot { height: 168px; }
 :where([data-look="clean"], [data-look="clean"] *).ui-bc__bar, :where([data-look="clean"], [data-look="clean"] *).ui-bc__rest { width: 10px; }
@@ -857,13 +708,11 @@ export class TcBreakdownChart extends TcElement {
 }
 /* Touch screens: taller pickers, menu rows and legend chips */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-bc__select-btn { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bc__option { height: 40px; }
 :where([data-look="clean"], [data-look="clean"] *).ui-bc__chip, :where([data-look="clean"], [data-look="clean"] *).ui-bc__reset { height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ui-bc__bar, .ui-bc__seg, .ui-bc__tooltip, .ui-bc__col, .ui-bc__rest, .ui-bc__morph[data-smooth], .ui-bc__table tbody tr { transition: none; }
-  .ui-bc__menu, .ui-bc__tooltip, .ui-bc__pill, .ui-bc__reset { animation: none; }
+  .ui-bc__tooltip, .ui-bc__pill, .ui-bc__reset { animation: none; }
 }
 `;
 }
