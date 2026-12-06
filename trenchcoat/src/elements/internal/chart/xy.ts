@@ -22,6 +22,8 @@ import { bucketSeries, prepSeries, type SeriesModel, type XType } from "./series
 import { insideOut, stack } from "./stack";
 import { dodgeVertical, textWidth, truncate } from "./text";
 import { referenceLabels, referenceLines, type ReferenceLine } from "./reference";
+import { annotationsBehind, annotationItems, annotationsOver, annotationWords, bandAxis, liveBadge, noAnnotations, noteText, numberAxis, resolveAnnotations, trendLine, zoomAndList, type ChartAnnotation, type ChartTrend } from "./annotations";
+import { holdWhileAttended, LiveVoice, windowStart } from "./live";
 import type { Accessor, Row, TooltipData } from "./types";
 
 export type XYColorMode = "highlight" | "categorical";
@@ -35,12 +37,17 @@ export type StreamOffset = "wiggle" | "silhouette";
 export type ChartBrushChange = { range: XRange | null };
 
 /** A series as drawn: its points, an area's floor, and its band's x, low and high edges (px) where it has one */
-type SeriesDraw = { s: number; name: string; pts: number[]; xs: number[]; base?: number[]; band?: { xs: number[]; lo: number[]; up: number[] }; cmp?: { xs: number[]; ys: number[] }; ink: string; hi: boolean; shade?: number };
+type SeriesDraw = { s: number; name: string; pts: number[]; xs: number[]; ks: number[]; base?: number[]; band?: { xs: number[]; lo: number[]; up: number[] }; cmp?: { xs: number[]; ys: number[] }; ink: string; hi: boolean; shade?: number };
 
 let gradCount = 0;
 
 /** The quiet ink for lines that aren't emphasised – stronger than an area's, so a thin line still reads */
 const LINE_REST = "var(--tc-plot-line-rest)";
+/** A split line's inks: above the baseline and below it */
+const SPLIT_UP = "var(--tc-status-success-solid)";
+const SPLIT_DOWN = "var(--tc-status-danger-solid)";
+/** The most points a live chart keeps */
+const LIVE_CAP = 5000;
 
 /** Keeps x indexes a…b (both included) of a model */
 function sliceModel<T>(m: SeriesModel<T>, a: number, b: number): SeriesModel<T> {
@@ -98,6 +105,25 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
   @property({ attribute: "current-label" }) accessor currentLabel = "This period";
   /** Dragging across the plot (or Shift+arrows, then Enter) picks a range of x: "select" shows its change, high and low; "zoom" narrows the chart to it */
   @property() accessor brush: BrushMode = "none";
+  /** Notes on x: shaded periods ({ kind: "period", from, to, label }), events ({ kind: "event", at, label }) and where a forecast starts ({ kind: "forecast", from }) – listed for screen readers after the chart and read with each point */
+  @property({ attribute: false }) accessor annotations: ChartAnnotation[] = [];
+  /** A least-squares trend line through the emphasised series: true or "linear". Not for stacked areas */
+  @property({ converter: (v: string | null): ChartTrend => (v === null || v === "false" ? false : v === "linear" ? "linear" : true) }) accessor trend: ChartTrend = false;
+  /** Shades Saturdays and Sundays, on a date axis with a point a day or closer */
+  @property({ type: Boolean, attribute: "shade-weekends" }) accessor shadeWeekends = false;
+  /** Colours the emphasised line (or area) one way above this y value and another below it, named in the legend. Not for stacked areas */
+  @property({ type: Number, attribute: "baseline-split" }) accessor baselineSplit: number | undefined = undefined;
+  /** Streams: new points – from `push()` or a growing `data` – glide in from the right, the y axis eases to fit, and a Live badge shows; the pointer or focus on the chart pauses it */
+  @property({ type: Boolean }) accessor live = false;
+  /** The live badge's words (default "Live") */
+  @property({ attribute: "live-label" }) accessor liveLabel = "Live";
+  /** With `live`, how much x stays in view: ms on a date axis, units on a number axis, points on categories; by default all of it */
+  @property({ type: Number }) accessor window: number | undefined = undefined;
+  /** With `live`, the fewest seconds between the status region's readings of the newest point (default 10) */
+  @property({ type: Number, attribute: "announce-every" }) accessor announceEvery = 10;
+
+  /** @internal The pointer or focus is holding a live chart still */
+  @state() accessor paused = false;
 
   /** @internal The zoomed range in the full x order, with the data it was picked on */
   @state() accessor zoomed: { sig: string; range: [number, number] } | null = null;
@@ -113,6 +139,32 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     commit: (r) => this.commitBrush(r),
   });
   private full: SeriesModel<T> | null = null;
+  private ann = noAnnotations;
+  private annItems: string[] = [];
+  private trendFit: ReturnType<typeof trendLine> = null;
+  /** A live chart's data while it's held still */
+  private frozen: readonly T[] | null = null;
+  private voice = new LiveVoice(() => this.requestUpdate());
+  private lastLive: string | null = null;
+  private unhold: (() => void) | null = null;
+
+  override connectedCallback() {
+    super.connectedCallback();
+    this.unhold = holdWhileAttended(this, (held) => {
+      this.frozen = held && this.live ? this.data : null;
+      this.paused = held && this.live;
+    });
+  }
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.unhold?.();
+    this.voice.stop();
+  }
+
+  /** Adds a point at the end of `data` – on a live chart it glides in from the right */
+  push(point: T) {
+    this.data = [...this.data, point].slice(-LIVE_CAP);
+  }
   /** CSV with a column per series: every x in all the data, each series' raw value there, totals last when shown */
   protected override csvRows() {
     const m = this.fullModel;
@@ -132,7 +184,7 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
 
   protected override defaultDuration = 1100;
   protected override stagger = 120;
-  protected override modelKeys = ["x", "y", "series", "curve", "xType", "yDomain", "zero", "colorMode", "endLabels", "maxPoints", "referenceLines", "yLabel", "lower", "upper", "compare", "compareLabel", "currentLabel", "zoomed", ...this.extraKeys()];
+  protected override modelKeys = ["x", "y", "series", "curve", "xType", "yDomain", "zero", "colorMode", "endLabels", "maxPoints", "referenceLines", "yLabel", "lower", "upper", "compare", "compareLabel", "currentLabel", "zoomed", "annotations", "trend", "shadeWeekends", "baselineSplit", "live", "liveLabel", "window", "paused", ...this.extraKeys()];
 
   /** Whether series are filled areas rather than lines (any stack fills them) */
   protected isArea() {
@@ -199,7 +251,9 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
       const step = n > 1 ? (x1 - x0) / (n - 1) : 0;
       return (k: number) => (n > 1 ? x0 + k * step : (x0 + x1) / 2);
     }
-    const [lo, hi] = extent(model.xnum);
+    const [first, hi] = extent(model.xnum);
+    // A live window spans the same x however many points are in it, so each new one moves the rest the same way
+    const lo = this.live && this.window && this.window > 0 ? hi - this.window : first;
     const s = scaleLinear([lo, hi === lo ? lo + 1 : hi], [x0, x1]);
     return (k: number) => s(model.xnum[k]);
   }
@@ -207,11 +261,15 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
   protected override buildModel(f: ChartFrame): ChartModel<SeriesDraw, T> {
     const { width: W, height: H } = f;
     const isArea = this.filled;
-    const full = prepSeries(this.data, this.x, this.y as never, this.series, { xType: this.xType, locale: f.locale });
+    const rows = this.live && this.frozen ? this.frozen : this.data;
+    const prevKey = this.live && this.active !== null ? this.model?.events[this.active]?.key : undefined;
+    this.stagger = this.live ? 0 : 120;
+    const full = prepSeries(rows, this.x, this.y as never, this.series, { xType: this.xType, locale: f.locale });
     this.full = full;
     // A zoom holds only for the data it was picked on
-    const z = this.zoomed && this.zoomed.sig === dataSignature(this.data as never) ? this.zoomed.range : null;
-    const model0 = z ? sliceModel(full, z[0], z[1]) : full;
+    const z = !this.live && this.zoomed && this.zoomed.sig === dataSignature(this.data as never) ? this.zoomed.range : null;
+    const w0 = this.live ? windowStart(full.xnum, this.window, full.type === "band") : 0;
+    const model0 = z ? sliceModel(full, z[0], z[1]) : w0 > 0 ? sliceModel(full, w0, full.keys.length - 1) : full;
     const nS = model0.series.length;
     const mode = this.stackMode();
     // Stacked layers must share their x, so they're thinned by averaging buckets rather than LTTB
@@ -276,6 +334,8 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     cmp?.vals.forEach((v) => Number.isFinite(v) && allY.push(v));
     // A reference line outside the data still fits in the drawing
     this.referenceLines.forEach((r) => allY.push(r.y));
+    const split = mode === "none" && Number.isFinite(this.baselineSplit) ? this.baselineSplit! : null;
+    if (split !== null) allY.push(split);
     const [mn, mx] = extent(allY.length ? allY : [0, 1]);
     const dom: [number, number] = this.yDomain ?? (mode === "percent" ? [0, 100] : stream ? [mn, mx === mn ? mn + 1 : mx] : fitDomain(mn, mx, Math.max(2, Math.round(H / 70)), { zero: this.zero ?? isArea }));
     const tickFmt = mode === "percent" ? (v: number) => `${v}%` : makeTickFormatter(this.format, f.locale, Math.max(Math.abs(dom[0]), Math.abs(dom[1])));
@@ -295,6 +355,13 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     // An area's floor: zero, kept inside the axis (the top when every value is negative); a streamgraph's middle
     const base0 = stream ? (dom[0] + dom[1]) / 2 : Math.min(dom[1], Math.max(dom[0], 0));
     this.g = { left, top, bottom, x0, x1, endW, base0, yTicks, tickFmt, y, xs, centers };
+    const axis = model.type === "band" ? bandAxis(model.keys, model.labels, centers, 0) : numberAxis(model.xnum, centers, model.type === "date");
+    const ann = resolveAnnotations(this.annotations, axis, { labels: model.labels, x0, x1, weekends: this.shadeWeekends });
+    this.ann = ann;
+    const hs0 = [...hi][0] ?? 0;
+    this.trendFit = this.trend && mode === "none" ? trendLine(axis.nums, centers, model.values[hs0] ?? [], y, f.fv) : null;
+    const splitText = split !== null ? [`${annotationWords.above.replace("{v}", f.fv(split))}, ${annotationWords.below.replace("{v}", f.fv(split)).toLowerCase()}: coloured apart`] : [];
+    this.annItems = annotationItems(ann, this.referenceLines, this.trendFit, f.fv, splitText);
 
     this.draws = model.series.map((name, s) => {
       let idx: number[] = [];
@@ -306,7 +373,7 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
       const band = bk.length > 1 ? { xs: bk.map((k) => xs(k)), lo: bk.map((k) => y(bands![s][k]![0])), up: bk.map((k) => y(bands![s][k]![1])) } : undefined;
       const ck = cmp && cmp.s === s ? model.keys.map((_, k) => k).filter((k) => Number.isFinite(cmp.vals[k])) : [];
       const cmpDraw = ck.length > 1 ? { xs: ck.map((k) => xs(k)), ys: ck.map((k) => y(cmp!.vals[k])) } : undefined;
-      return { s, name, pts, xs: idx.map((k) => xs(k)), base, band, cmp: cmpDraw, ink: inkOf(s), hi: hi.has(s), shade: shadeOf(s) };
+      return { s, name, pts, xs: idx.map((k) => xs(k)), ks: idx, base, band, cmp: cmpDraw, ink: inkOf(s), hi: hi.has(s), shade: shadeOf(s) };
     });
 
     // The emphasised series is drawn last, on top
@@ -314,7 +381,12 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     const baseLine = y(base0);
     // A band opens out from its line: it starts on the line's own y at each of its x
     const lineAt = (d: SeriesDraw) => d.band?.xs.map((bx) => d.pts[d.xs.indexOf(bx)] ?? baseLine) ?? [];
-    const marks = order.map((d, k) => {
+    // Live: a mark per point, so each one glides left as new ones arrive and eases up or down as the y axis fits
+    const step = centers.length > 1 ? centers[centers.length - 1] - centers[centers.length - 2] : 24;
+    const liveMarks = this.live && mode === "none"
+      ? this.draws.flatMap((d) => d.ks.map((k, i) => ({ key: `p:${d.name}:${model.keys[k]}`, to: [d.xs[i], d.pts[i]], from: [d.xs[i], baseLine], enter: [x1 + step, d.pts[i]], exit: [d.xs[i] - step, d.pts[i]], data: d })))
+      : null;
+    const marks = liveMarks ?? order.map((d, k) => {
       const bl = d.band ? [...d.band.lo, ...d.band.up] : [];
       const bp = d.band ? [d.band.lo.length, d.band.up.length] : [];
       // Last period's line rides at the end of the mark, so it glides with the data
@@ -342,13 +414,27 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
         formatted: model.series
           .map((s, si) => (Number.isFinite(model.values[si][k]) ? `${many && s ? `${s} ` : ""}${f.fv(model.values[si][k])}${this.bandText(si, k, f)}${this.compareText(si, k, f)}` : null))
           .filter(Boolean)
-          .join(", "),
+          .join(", ") + noteText(ann, k),
       };
     });
     const first = model.labels[0] ?? "";
     const last = model.labels[model.labels.length - 1] ?? "";
-    const summary = `${many ? `${nS} series (${model.series.join(", ")}), ` : ""}from ${first} to ${last}, ${model.keys.length} points${cmp ? `, compared with ${this.compareLabel.toLowerCase()}` : ""}`;
+    const notes = this.annItems.length;
+    const summary = `${many ? `${nS} series (${model.series.join(", ")}), ` : ""}from ${first} to ${last}, ${model.keys.length} points${cmp ? `, compared with ${this.compareLabel.toLowerCase()}` : ""}${notes ? `, ${notes} annotation${notes > 1 ? "s" : ""}` : ""}${this.live ? `, ${this.liveLabel.toLowerCase()}` : ""}`;
+    if (this.live) this.followLive(events, prevKey);
     return { marks, events, summary };
+  }
+
+  /** A live chart keeps the active point by key, and offers the newest one to the status region */
+  private followLive(events: { key: string; label: string; formatted?: string }[], prevKey: string | undefined) {
+    if (prevKey !== undefined) {
+      const i = events.findIndex((e) => e.key === prevKey);
+      this.active = i < 0 ? null : i;
+    }
+    const e = events[events.length - 1];
+    if (!e) return;
+    if (this.lastLive !== null && e.key !== this.lastLive) this.voice.offer(`${e.label}: ${e.formatted ?? ""}`, this.announceEvery);
+    this.lastLive = e.key;
   }
 
   protected override plotMove(x: number, _y: number, e: PointerEvent) {
@@ -418,16 +504,16 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
 
   protected override announcement() {
     const p = this.picked(this.frame);
-    if (!p || this.picker.dragging) return null;
+    if (!p || this.picker.dragging) return this.live && this.via !== "keyboard" ? this.voice.said || null : null;
     const w = defaultBrushWords;
     const ext = p.maxK >= 0 ? `, ${w.high.toLowerCase()} ${this.frame.fv(p.vals[p.maxK])}, ${w.low.toLowerCase()} ${this.frame.fv(p.vals[p.minK])}` : "";
     return `${p.sub}: ${p.main}${ext}.${this.picker.keyboard ? (this.brush === "zoom" ? w.zoomHint : w.pickHint) : ""}`;
   }
 
   protected override overlay() {
-    if (!this.zoomed) return nothing;
-    return html`<button type="button" class="tc-btn-sm tc-chart__reset" @click=${() => (this.zoomed = null)}>${defaultBrushWords.reset}<span class="tc-sr-only"> (reset zoom)</span></button>`;
+    return zoomAndList(this.zoomed ? () => (this.zoomed = null) : null, defaultBrushWords.reset, this.annItems);
   }
+
 
   protected override tip(k: number, f: ChartFrame): TooltipData | null {
     if (this.picker.dragging) return null;
@@ -455,7 +541,7 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
       if (model.series.length === 1 && rows[0]) rows[0].label = this.currentLabel;
     }
     const yy = Math.min(...model.series.map((_, si) => (stacked ? y(stacked.y1[si][k]) : Number.isFinite(model.values[si][k]) ? y(model.values[si][k]) : f.height)));
-    return { x: xs(k), y: Math.max(top, yy), title: model.labels[k], rows };
+    return { x: xs(k), y: Math.max(top, yy), title: `${model.labels[k]}${noteText(this.ann, k)}`, rows };
   }
 
   /** " · +15.1%" after the compared series' value: how it changed since last period */
@@ -476,13 +562,24 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
   /** This period and last period, named over the chart when there's a comparison */
   protected override headerLegend() {
     const c = this.cmp;
-    if (!c) return nothing;
-    const d = this.draws[c.s];
-    const name = this.sm.series.length > 1 && this.sm.series[c.s] ? this.sm.series[c.s] : this.currentLabel;
-    return html`<ul class="tc-chart__legend" aria-label="Series">
-      <li class="tc-chart__key"><span class="tc-chart__swatch tc-xy__swatch-line" aria-hidden="true" style=${`background: ${d?.ink ?? emphasisInk(true)}`}></span>${name}</li>
-      <li class="tc-chart__key"><span class="tc-chart__swatch tc-xy__swatch-line" data-dashed aria-hidden="true" style=${`--tc-xy-ink: ${LINE_REST}`}></span>${this.compareLabel}</li>
-    </ul>`;
+    const keys = [];
+    const key = (swatch: unknown, text: string) => html`<li class="tc-chart__key">${swatch}${text}</li>`;
+    if (c) {
+      const d = this.draws[c.s];
+      const name = this.sm.series.length > 1 && this.sm.series[c.s] ? this.sm.series[c.s] : this.currentLabel;
+      keys.push(
+        key(html`<span class="tc-chart__swatch tc-xy__swatch-line" aria-hidden="true" style=${`background: ${d?.ink ?? emphasisInk(true)}`}></span>`, name),
+        key(html`<span class="tc-chart__swatch tc-xy__swatch-line" data-dashed aria-hidden="true" style=${`--tc-xy-ink: ${LINE_REST}`}></span>`, this.compareLabel),
+      );
+    }
+    const split = this.stackMode() === "none" && Number.isFinite(this.baselineSplit) ? this.frame.fv(this.baselineSplit!) : null;
+    if (split !== null)
+      keys.push(
+        key(html`<span class="tc-chart__swatch tc-xy__swatch-line" aria-hidden="true" style=${`background: ${SPLIT_UP}`}></span>`, annotationWords.above.replace("{v}", split)),
+        key(html`<span class="tc-chart__swatch tc-xy__swatch-line" aria-hidden="true" style=${`background: ${SPLIT_DOWN}`}></span>`, annotationWords.below.replace("{v}", split)),
+      );
+    if (this.trendFit) keys.push(key(html`<span class="tc-chart__swatch" data-trend aria-hidden="true"></span>`, annotationWords.trend));
+    return html`${this.live ? liveBadge(this.liveLabel, this.paused) : nothing}${keys.length ? html`<ul class="tc-chart__legend" aria-label="Series">${keys}</ul>` : nothing}`;
   }
 
   /** " (low–high)" after a value whose series has a band at x */
@@ -521,9 +618,9 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     const m = this.motion;
     const curve = this.curve;
     const showDots = this.showDots(model.keys.length);
-    // The emphasised series on top, whichever it became since the marks were first seen
-    const pieces = [...m.items].sort((a, b) => Number(a.data.hi) - Number(b.data.hi)).map((it) => {
-      const d = it.data;
+    type Piece = { data: SeriesDraw; v: number[]; exiting: boolean };
+    const drawPiece = (it: Piece, ink: string) => {
+      const d = { ...it.data, ink };
       const v = it.v;
       const n = d.xs.length;
       const drawn = v[0];
@@ -568,7 +665,29 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
             })
           : nothing}
       </g>`;
-    });
+    };
+    // The split series is drawn twice, each copy clipped to its side of the baseline
+    const split = mode === "none" && Number.isFinite(this.baselineSplit) ? this.baselineSplit! : null;
+    const piece = (it: Piece) =>
+      split !== null && it.data.hi
+        ? svg`<g clip-path=${`url(#${this.gid}-up)`}>${drawPiece(it, SPLIT_UP)}</g><g clip-path=${`url(#${this.gid}-down)`}>${drawPiece(it, SPLIT_DOWN)}</g>`
+        : drawPiece(it, it.data.ink);
+    const live = this.live && mode === "none";
+    // The emphasised series on top, whichever it became since the marks were first seen
+    const items: Piece[] = live ? this.livePieces() : [...m.items];
+    const drawn = items.sort((a, b) => Number(a.data.hi) - Number(b.data.hi)).map(piece);
+    const ann = this.ann;
+    const fx = mode === "none" && ann.forecast ? ann.forecast.x : null;
+    // After a forecast starts the same lines are drawn again, paler and dashed, each copy clipped to its side
+    const pieces =
+      fx !== null
+        ? svg`<g clip-path=${`url(#${this.gid}-past)`}>${drawn}</g><g class="tc-xy__ahead" clip-path=${`url(#${this.gid}-ahead)`} ?data-drawing=${items.some((it) => it.v[0] < 0.999)}>${drawn}</g>`
+        : drawn;
+    const W = f.width;
+    const clips = svg`
+      ${split !== null ? svg`<clipPath id=${`${this.gid}-up`}><rect x="0" y="0" width=${W} height=${Math.max(0, Math.min(H, y(split)))}></rect></clipPath><clipPath id=${`${this.gid}-down`}><rect x="0" y=${Math.max(0, Math.min(H, y(split)))} width=${W} height=${H}></rect></clipPath>` : nothing}
+      ${fx !== null ? svg`<clipPath id=${`${this.gid}-past`}><rect x="0" y="0" width=${Math.max(0, fx)} height=${H}></rect></clipPath><clipPath id=${`${this.gid}-ahead`}><rect x=${fx} y="0" width=${Math.max(0, W - fx)} height=${H}></rect></clipPath>` : nothing}
+      ${live ? svg`<clipPath id=${`${this.gid}-plot`}><rect x=${x0 - 3} y="0" width=${Math.max(0, x1 - x0 + 6)} height=${H}></rect></clipPath>` : nothing}`;
 
     const k = this.active;
     const cursor =
@@ -601,17 +720,36 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     }
 
     return svg`
-      ${this.underFill() ? svg`<defs><linearGradient id=${this.gid} x1="0" x2="0" y1="0" y2="1"><stop offset="0%" class="tc-xy__glow"></stop><stop offset="100%" class="tc-xy__glow" data-end></stop></linearGradient></defs>` : nothing}
+      <defs>${this.underFill() ? svg`<linearGradient id=${this.gid} x1="0" x2="0" y1="0" y2="1"><stop offset="0%" class="tc-xy__glow"></stop><stop offset="100%" class="tc-xy__glow" data-end></stop></linearGradient>` : nothing}${clips}</defs>
       ${this.yLabel ? txt(left, 6, this.yLabel) : nothing}
+      ${annotationsBehind(ann, top, H - bottom)}
       ${mode === "stream" ? nothing : gridY({ ticks: yTicks, y, x0: left, x1: x1 + 4, fmt: tickFmt, locale: f.locale })}
       ${referenceLines(this.referenceLines, y, x0, x1, { part: "tc-xy__ref" })}
       <rect class="tc-chart__hit" x=${x0} y=${top} width=${Math.max(0, x1 - x0)} height=${Math.max(0, H - bottom - top)}></rect>
-      ${pieces}
+      ${live ? svg`<g clip-path=${`url(#${this.gid}-plot)`}>${pieces}</g>` : pieces}
+      ${this.trendFit?.mark ?? nothing}
+      ${annotationsOver(ann, top, H - bottom)}
       ${cursor}
       ${referenceLabels(this.referenceLines, y, x1)}
       ${ends}
       ${this.brushLayer(f)}
       ${this.xAxis(f)}`;
+  }
+
+  /** A live chart's series from its point marks, in x order – leaving points included, so lines run off the left edge */
+  private livePieces() {
+    const by = new Map<string, { data: SeriesDraw; p: [number, number][] }>();
+    const now = new Map(this.draws.map((d) => [d.name, d]));
+    for (const it of this.motion.items) {
+      const d = now.get(it.data.name) ?? it.data;
+      const g = by.get(d.name) ?? { data: d, p: [] };
+      g.p.push([it.v[0], it.v[1]]);
+      by.set(d.name, g);
+    }
+    return [...by.values()].map(({ data, p }) => {
+      p.sort((a, b) => a[0] - b[0]);
+      return { data: { ...data, xs: p.map((q) => q[0]), base: undefined, band: undefined, cmp: undefined }, v: [1, ...p.map((q) => q[1])], exiting: false };
+    });
   }
 
   private brushLayer(f: ChartFrame) {
@@ -650,6 +788,9 @@ const xyCss = /* css */ `
 .tc-xy__point { stroke: var(--tc-plot-bg); stroke-width: 2; }
 .tc-xy__glow { stop-color: var(--tc-plot-accent); stop-opacity: 0.28; }
 .tc-xy__glow[data-end] { stop-opacity: 0; }
+/* After a forecast starts: paler, and dashed once drawn in */
+.tc-xy__ahead { opacity: 0.5; }
+.tc-xy__ahead:not([data-drawing]) :is(.tc-xy__line, .tc-xy__edge) { stroke-dasharray: 5 4; }
 `;
 
 registerChartSheet("tc-xy", xyCss);

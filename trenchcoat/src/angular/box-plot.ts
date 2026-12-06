@@ -23,13 +23,17 @@ export class BoxPlot {
   @Input() set value(v: TcBoxPlot["value"]) {
     this.#el.value = v;
   }
-  /** Boxes ("box"), density curves ("violin"), or a slim box inside each violin ("both") */
+  /** Boxes ("box"), density curves ("violin"), a slim box inside each violin ("both"), or half a curve with a thin box and every value as a dot ("raincloud") */
   @Input() set variant(v: TcBoxPlot["variant"]) {
     this.#el.variant = v;
   }
   /** Leaves out the rings for values beyond the whiskers */
   @Input() set hideOutliers(v: TcBoxPlot["hideOutliers"] | "" | "true" | "false") {
     this.#el.hideOutliers = typeof v === "string" ? v !== "false" : v;
+  }
+  /** The most dots a raincloud draws per group; past it, an even sample of the values, with a note */
+  @Input() set maxDots(v: TcBoxPlot["maxDots"] | `${number}`) {
+    this.#el.maxDots = typeof v === "string" ? Number(v) : v;
   }
   /** Starts the value axis at zero */
   @Input() set zero(v: TcBoxPlot["zero"] | "" | "true" | "false") {
@@ -118,6 +122,18 @@ export class BoxPlot {
   @Input() set overallTotal(v: TcBoxPlot["overallTotal"]) {
     this.#el.overallTotal = v;
   }
+  /** Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change */
+  @Input() set periodOptions(v: TcBoxPlot["periodOptions"]) {
+    this.#el.periodOptions = v;
+  }
+  /** The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() */
+  @Input() set currentPeriod(v: TcBoxPlot["currentPeriod"]) {
+    this.#el.currentPeriod = v;
+  }
+  /** Device pixels per CSS pixel in Download as PNG and toPng() */
+  @Input() set pngScale(v: TcBoxPlot["pngScale"] | `${number}`) {
+    this.#el.pngScale = typeof v === "string" ? Number(v) : v;
+  }
   /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcBoxPlot["look"]) {
     this.#el.look = v;
@@ -142,8 +158,13 @@ export class BoxPlot {
    */
   @Output("tc-mark-click") readonly tcMarkClick = new EventEmitter<CustomEvent<{ event: unknown }>>();
   /**
-   * Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads
+   * Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-export") readonly tcExport = new EventEmitter<CustomEvent<{ format: TcBoxPlot["format"]; content: unknown; filename: unknown }>>();
+  /**
+   * A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-period-change") readonly tcPeriodChange = new EventEmitter<CustomEvent<{ period: unknown }>>();
 }

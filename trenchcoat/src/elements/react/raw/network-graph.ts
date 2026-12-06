@@ -3,6 +3,7 @@ import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcNetworkGraph } from "../../network-graph";
 import type { ChartExport, ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
+import type { ChartPeriodChange } from "../../internal/chart/period";
 
 /** <tc-network-graph> as React sees it: every property a prop, every event an on… prop */
 export const RawNetworkGraph = createComponent({
@@ -14,5 +15,6 @@ export const RawNetworkGraph = createComponent({
     onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
     onTcExport: "tc-export" as EventName<CustomEvent<ChartExport>>,
+    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<ChartPeriodChange>>,
   },
 });

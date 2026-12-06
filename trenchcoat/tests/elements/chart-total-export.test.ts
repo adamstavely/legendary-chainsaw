@@ -142,7 +142,7 @@ describe("chart downloads", () => {
       await chartMenu(el, '[data-format="svg"]');
       expect(got[0].format).toBe("svg");
       expect(got[0].filename).toBe("samples-processed.svg");
-      const doc = new DOMParser().parseFromString(got[0].content, "image/svg+xml");
+      const doc = new DOMParser().parseFromString(got[0].content as string, "image/svg+xml");
       expect(doc.querySelector("parsererror")).toBeNull();
       const svg = doc.documentElement;
       expect(svg.getAttribute("xmlns")).toBe("http://www.w3.org/2000/svg");
@@ -160,7 +160,7 @@ describe("chart downloads", () => {
       // From the table view too: the same drawing, drawn off screen
       await showTable(el);
       await chartMenu(el, '[data-format="svg"]');
-      const again = new DOMParser().parseFromString(got[1].content, "image/svg+xml").documentElement;
+      const again = new DOMParser().parseFromString(got[1].content as string, "image/svg+xml").documentElement;
       expect(again.querySelectorAll("path, rect").length).toBe(svg.querySelectorAll("path, rect").length);
       expect(el.querySelectorAll(".tc-chart__plot").length).toBe(0);
     });

@@ -122,6 +122,18 @@ export class RadialBarChart {
   @Input() set overallTotal(v: TcRadialBarChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
+  /** Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change */
+  @Input() set periodOptions(v: TcRadialBarChart["periodOptions"]) {
+    this.#el.periodOptions = v;
+  }
+  /** The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() */
+  @Input() set currentPeriod(v: TcRadialBarChart["currentPeriod"]) {
+    this.#el.currentPeriod = v;
+  }
+  /** Device pixels per CSS pixel in Download as PNG and toPng() */
+  @Input() set pngScale(v: TcRadialBarChart["pngScale"] | `${number}`) {
+    this.#el.pngScale = typeof v === "string" ? Number(v) : v;
+  }
   /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcRadialBarChart["look"]) {
     this.#el.look = v;
@@ -146,8 +158,13 @@ export class RadialBarChart {
    */
   @Output("tc-mark-click") readonly tcMarkClick = new EventEmitter<CustomEvent<{ event: unknown }>>();
   /**
-   * Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads
+   * Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-export") readonly tcExport = new EventEmitter<CustomEvent<{ format: TcRadialBarChart["format"]; content: unknown; filename: unknown }>>();
+  /**
+   * A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-period-change") readonly tcPeriodChange = new EventEmitter<CustomEvent<{ period: unknown }>>();
 }

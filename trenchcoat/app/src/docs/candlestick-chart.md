@@ -20,6 +20,12 @@ With `brush="select"`, dragging across the candles (or Shift+arrows and Enter) p
 from the first open to the last close, with its high and low, firing `tc-brush`; `brush="zoom"` narrows the chart to
 the range, with a Show all button to undo it.
 
+`annotations` marks the periods, as on [Line Chart](#/line-chart): `{ kind: "period", from, to, label }` shades a
+stretch, `{ kind: "event", at, label }` draws a line with a labelled flag (a defrost, a door alarm), and
+`{ kind: "forecast", from }` makes the candles from there paler with dashed outlines. `referenceLines` draw a dashed
+line at a value with a label – an alarm level – and the value axis stretches to take them in; `shade-weekends` shades
+the candles that fall on a Saturday or Sunday.
+
 ## When to use
 
 - A measurement sampled many times per period where the range matters as well as the trend: a freezer's daily
@@ -70,6 +76,8 @@ draws everything at once.
 - A table of every candle is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the candle ("Oct 3, 2026: open -79.1, high -78.9, low -80.2, close -80, 3 of 30").
 - The drawing itself is hidden; up and down are told apart by shape and in the tooltip's words, not by colour alone.
+- Annotations and reference lines are listed after the chart ("Door alarm: Oct 4, 2026", "Alarm: -77"), counted in the
+  summary, and read with each candle they touch – "…, close -79.1 · Defrost" – in the table too.
 - `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
   samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
   description. Write it when the chart has a takeaway; the numbers are already read.

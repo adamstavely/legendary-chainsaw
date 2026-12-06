@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased – Maps, cohort and horizon charts; chart annotations, a live line, PNG download and a period switcher
+
+- **New maps** on the chart base (⋮ menu, table view, CSV, SVG, alt text, locale), with a shared GeoJSON module (`internal/geo.ts`: projections, paths, centroids, neighbours for the arrow keys) – pages pass their own `regions`:
+  - **[Choropleth Map](#/choropleth-map)** (`tc-choropleth-map`): regions shaded in steps by value (quantize, quantile or `thresholds`; sequential or diverging), a stepped legend, hatched no-data regions, the highest and lowest ranked beside the map, arrow keys between neighbouring regions and a selectable region (`tc-region-select`).
+  - **[Symbol Map](#/symbol-map)** (`tc-symbol-map`): symbols sized by value at places, shaped and coloured by category, a size legend, overlapping symbols grouped into count bubbles, zoom and pan, and a detail card for the selected place (`tc-point-select`).
+  - **[Flow Map](#/flow-map)** (`tc-flow-map`): curved arrows between `places` as wide as their value, flows both ways side by side, and a place's flows listed with totals when it's pointed at or focused.
+  - **[Tile Grid Map](#/tile-grid-map)** (`tc-tile-grid-map`): a value per region as equal-size square or hex tiles that keep the map's rough shape, a stepped scale, hatched no-data tiles, arrow keys by direction and a selectable region; `layout="us-states"` built in, or your own `{id, label, row, col}` grid.
+- **New charts:**
+  - **[Cohort Chart](#/cohort-chart)** (`tc-cohort-chart`): a retention grid – cohorts by periods since they started, shaded by the share still active (`metric="count"` for numbers), a size-weighted average row, ▲/▼ on the strongest and weakest cohorts and empty future cells.
+  - **[Horizon Chart](#/horizon-chart)** (`tc-horizon-chart`): many time series as rows of folded bands above and below a baseline, a crosshair reading every row, sorting by latest or peak, and a canvas path for long data.
+  - **[Box Plot](#/box-plot):** `variant="raincloud"` – half a density curve, a thin box and every value as a dot; `max-dots` thins large groups and says so.
+  - Chart specs (`<tc-chart>`): `cohort`, `horizon`, `tilegrid`, `raincloud`, `choropleth`, `symbol-map` and `flow-map`.
+- **[Line](#/line-chart), Area, [Bar](#/bar-chart) and [Candlestick](#/candlestick-chart) Charts:** `annotations` shade periods, flag events (flags that would collide step down a row) and mark where a forecast starts (paler and dashed, or hatched for bars); they're read with each point and listed after the chart for screen readers. `trend` draws a least-squares line (line, area, bar); `shade-weekends` shades Saturdays and Sundays on daily dates; `baseline-split` colours a line above and below a value, with the legend naming each side. Candlestick gains `referenceLines`.
+- **[Line Chart](#/line-chart):** `live` streams points from `push()` or a growing `data`: they glide in, `window` sets how much stays in view, the y axis eases to fit, and a Live badge shows; hover or focus pauses it ("Paused"), and the status region reads the newest point at most once per `announce-every` seconds. Works with `sync`.
+- **Every chart:**
+  - "Download as PNG" in the ⋮ menu – the same picture as Download as SVG at `pngScale` (2×) on the card's own background. `toPng()` returns a Blob, and `tc-export` carries `format: "png"` with Blob `content` (`ChartExport.content` is now `string | Blob`). If the picture can't be made the item says so and picking it again retries.
+  - A period switcher in the header: set `periodOptions` and `currentPeriod`, and swap `data` when the cancelable `tc-period-change` fires. React chart wrappers take `period`, `defaultPeriod` and `onPeriodChange`.
+- New components are drawn in the Clean look only.
+
 ## Unreleased – Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions
 
 - **[Approval Card](#/approval-card):** `blastRadius` shows what approving touches – group counts, a sample with "and N more", and Adjust scope (`tc-scope-adjust`) – and puts the total on Approve and Deny. `reversibility` adds a Reversible / Partly reversible / Irreversible tag with a line saying what it means (`reversibility-note` rewords it). `payment` shows a purchase as a receipt with the card masked. `executeIn` adds a "Runs in 8s · Cancel" window after Approve (`tc-execute`, cancelable `tc-cancel`; React `onExecute`, `onRunCancel`).

@@ -3035,7 +3035,7 @@
   },
   "anomaly-card": {
    "measuredAt": "2026-12-06",
-   "hash": "750e407e146d06f3",
+   "hash": "eaf3f27240748fa3",
    "bundle": {
     "own": {
      "min": 25232,
@@ -3050,17 +3050,22 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27982
+      "min": 29979
      },
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 19163
+      "min": 24885
      },
      {
       "name": "internal/popover",
       "kind": "internal",
       "min": 9275
+     },
+     {
+      "name": "internal/chart/annotations",
+      "kind": "internal",
+      "min": 7740
      },
      {
       "name": "internal/chart/motion",
@@ -3078,9 +3083,14 @@
       "min": 4387
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
-      "min": 3178
+      "min": 3181
      },
      {
       "name": "internal/chart/series",
@@ -3113,6 +3123,11 @@
       "min": 1619
      },
      {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
+     },
+     {
       "name": "internal/chart/axis",
       "kind": "internal",
       "min": 1476
@@ -3131,6 +3146,11 @@
       "name": "internal/chart/stack",
       "kind": "internal",
       "min": 1329
+     },
+     {
+      "name": "internal/chart/live",
+      "kind": "internal",
+      "min": 927
      },
      {
       "name": "internal/chart/accessor",
@@ -3190,7 +3210,7 @@
      {
       "name": "line-chart",
       "kind": "element",
-      "min": 2279
+      "min": 2297
      },
      {
       "name": "src/internal/reduced-motion.ts",
@@ -3199,20 +3219,20 @@
      }
     ],
     "withoutLit": {
-     "min": 126820,
-     "gzip": 42108
+     "min": 149334,
+     "gzip": 48910
     },
     "withLit": {
-     "min": 146527,
-     "gzip": 48360
+     "min": 168892,
+     "gzip": 55169
     }
    },
    "render": {
     "tag": "tc-anomaly-card",
     "source": "demo",
     "runs": 7,
-    "cold": 8.3,
-    "first": 2.7,
+    "cold": 7.9,
+    "first": 2.6,
     "update": 1.6,
     "updateKind": "one item of series replaced",
     "nodes": 129,
@@ -3222,14 +3242,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.8,
-       "update": 1.5,
+       "first": 3.4,
+       "update": 1.2,
        "nodes": 129
       },
       {
        "items": 1000,
-       "first": 3.1,
-       "update": 1.6,
+       "first": 2.5,
+       "update": 1.3,
        "nodes": 129
       }
      ]
@@ -5091,11 +5111,11 @@
   },
   "bar-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "40e5ed3bdba95b46",
+   "hash": "acb5e2fe689242c1",
    "bundle": {
     "own": {
-     "min": 14887,
-     "gzip": 6448
+     "min": 16826,
+     "gzip": 7137
     },
     "shared": [
      {
@@ -5106,12 +5126,17 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27980
+      "min": 29978
      },
      {
       "name": "internal/popover",
       "kind": "internal",
       "min": 9275
+     },
+     {
+      "name": "internal/chart/annotations",
+      "kind": "internal",
+      "min": 7525
      },
      {
       "name": "internal/chart/motion",
@@ -5122,6 +5147,11 @@
       "name": "internal/card-head",
       "kind": "internal",
       "min": 4633
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -5136,7 +5166,7 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 2144
+      "min": 2152
      },
      {
       "name": "internal/chart/series",
@@ -5152,6 +5182,11 @@
       "name": "internal/chart/axis",
       "kind": "internal",
       "min": 1755
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -5235,20 +5270,20 @@
      }
     ],
     "withoutLit": {
-     "min": 86222,
-     "gzip": 30344
+     "min": 103510,
+     "gzip": 35671
     },
     "withLit": {
-     "min": 106197,
-     "gzip": 36749
+     "min": 123349,
+     "gzip": 41983
     }
    },
    "render": {
     "tag": "tc-bar-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 18.2,
-    "first": 1.3,
+    "cold": 9.4,
+    "first": 0.7,
     "update": 0.4,
     "updateKind": "one item of data replaced",
     "nodes": 52,
@@ -5258,14 +5293,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.2,
-       "update": 0.3,
+       "first": 0.9,
+       "update": 0.2,
        "nodes": 52
       },
       {
        "items": 1000,
-       "first": 2.1,
-       "update": 0.6,
+       "first": 1,
+       "update": 0.2,
        "nodes": 52
       }
      ]
@@ -5297,8 +5332,8 @@
    }
   },
   "beeswarm-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "7f2e3f4ad299d0ec",
+   "measuredAt": "2026-12-06",
+   "hash": "05678c34ebee9a7a",
    "bundle": {
     "own": {
      "min": 10027,
@@ -5313,7 +5348,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27910
+      "min": 29905
      },
      {
       "name": "internal/popover",
@@ -5331,6 +5366,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3167
@@ -5344,6 +5384,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -5437,21 +5482,21 @@
      }
     ],
     "withoutLit": {
-     "min": 75680,
-     "gzip": 26498
+     "min": 83698,
+     "gzip": 28623
     },
     "withLit": {
-     "min": 95726,
-     "gzip": 32928
+     "min": 103679,
+     "gzip": 34999
     }
    },
    "render": {
     "tag": "tc-beeswarm-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9.4,
-    "first": 1.6,
-    "update": 0.8,
+    "cold": 8.7,
+    "first": 1.3,
+    "update": 0.6,
     "updateKind": "one item of data replaced",
     "nodes": 211,
     "scale": {
@@ -5460,14 +5505,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.9,
-       "update": 0.5,
+       "first": 1.2,
+       "update": 0.2,
        "nodes": 211
       },
       {
        "items": 1000,
-       "first": 3.4,
-       "update": 1.5,
+       "first": 2.1,
+       "update": 0.7,
        "nodes": 211
       }
      ]
@@ -5976,23 +6021,23 @@
    }
   },
   "box-plot": {
-   "measuredAt": "2026-12-05",
-   "hash": "1fc75c942e0acede",
+   "measuredAt": "2026-12-06",
+   "hash": "5475a065536e7f42",
    "bundle": {
     "own": {
-     "min": 9964,
-     "gzip": 4386
+     "min": 12656,
+     "gzip": 5283
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19272
+      "min": 19281
      },
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27910
+      "min": 29906
      },
      {
       "name": "internal/popover",
@@ -6010,19 +6055,29 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
-      "min": 3165
+      "min": 3162
      },
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 2125
+      "min": 2126
      },
      {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/axis",
@@ -6077,7 +6132,7 @@
      {
       "name": "internal/look",
       "kind": "internal",
-      "min": 444
+      "min": 445
      },
      {
       "name": "internal/styles",
@@ -6101,20 +6156,20 @@
      }
     ],
     "withoutLit": {
-     "min": 76438,
-     "gzip": 26591
+     "min": 87153,
+     "gzip": 29522
     },
     "withLit": {
-     "min": 96506,
-     "gzip": 33046
+     "min": 107141,
+     "gzip": 35900
     }
    },
    "render": {
     "tag": "tc-box-plot",
     "source": "demo",
     "runs": 7,
-    "cold": 19.1,
-    "first": 0.8,
+    "cold": 12.4,
+    "first": 0.7,
     "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 47,
@@ -6124,14 +6179,14 @@
      "points": [
       {
        "items": 100,
-       "first": 0.7,
-       "update": 0,
+       "first": 1,
+       "update": 0.1,
        "nodes": 44
       },
       {
        "items": 1000,
-       "first": 0.9,
-       "update": 0.3,
+       "first": 1,
+       "update": 0.4,
        "nodes": 47
       }
      ]
@@ -6616,7 +6671,7 @@
   },
   "bubble-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "5d7c26392876c901",
+   "hash": "012c4130ecbe119e",
    "bundle": {
     "own": {
      "min": 19897,
@@ -6626,12 +6681,12 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19289
+      "min": 19293
      },
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27952
+      "min": 29944
      },
      {
       "name": "internal/popover",
@@ -6646,7 +6701,12 @@
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4633
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -6656,12 +6716,17 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 2143
+      "min": 2144
      },
      {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/format",
@@ -6721,7 +6786,7 @@
      {
       "name": "internal/look",
       "kind": "internal",
-      "min": 446
+      "min": 447
      },
      {
       "name": "internal/styles",
@@ -6755,21 +6820,21 @@
      }
     ],
     "withoutLit": {
-     "min": 87198,
-     "gzip": 30428
+     "min": 95215,
+     "gzip": 32551
     },
     "withLit": {
-     "min": 107207,
-     "gzip": 36851
+     "min": 115159,
+     "gzip": 38905
     }
    },
    "render": {
     "tag": "tc-bubble-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 10.1,
-    "first": 0.9,
-    "update": 0.4,
+    "cold": 13.8,
+    "first": 0.7,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 51,
     "scale": {
@@ -6778,14 +6843,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.6,
-       "update": 0.5,
+       "first": 1.4,
+       "update": 0.4,
        "nodes": 209
       },
       {
        "items": 1000,
-       "first": 3.5,
-       "update": 1.7,
+       "first": 3.1,
+       "update": 1.8,
        "nodes": 209
       }
      ]
@@ -7224,8 +7289,8 @@
    }
   },
   "bullet-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "64809bb61a6fec56",
+   "measuredAt": "2026-12-06",
+   "hash": "fda3ad479cddb2de",
    "bundle": {
     "own": {
      "min": 9043,
@@ -7240,7 +7305,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27856
+      "min": 29851
      },
      {
       "name": "internal/popover",
@@ -7258,6 +7323,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3162
@@ -7271,6 +7341,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/text",
@@ -7344,21 +7419,21 @@
      }
     ],
     "withoutLit": {
-     "min": 72929,
-     "gzip": 25026
+     "min": 80951,
+     "gzip": 27039
     },
     "withLit": {
-     "min": 93007,
-     "gzip": 31397
+     "min": 100960,
+     "gzip": 33381
     }
    },
    "render": {
     "tag": "tc-bullet-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.8,
-    "first": 0.7,
-    "update": 0.2,
+    "cold": 9.8,
+    "first": 0.8,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 38,
     "scale": {
@@ -7367,14 +7442,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.6,
-       "update": 0.4,
+       "first": 2.5,
+       "update": 0.7,
        "nodes": 208
       },
       {
        "items": 1000,
-       "first": 5.8,
-       "update": 2.1,
+       "first": 7.1,
+       "update": 2.7,
        "nodes": 208
       }
      ]
@@ -7398,7 +7473,7 @@
   },
   "bump-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "596b27781e45a3de",
+   "hash": "8b07d33092ad7155",
    "bundle": {
     "own": {
      "min": 8374,
@@ -7413,7 +7488,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27910
+      "min": 29905
      },
      {
       "name": "internal/popover",
@@ -7429,6 +7504,11 @@
       "name": "internal/card-head",
       "kind": "internal",
       "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -7454,6 +7534,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -7527,21 +7612,21 @@
      }
     ],
     "withoutLit": {
-     "min": 75171,
-     "gzip": 26178
+     "min": 83192,
+     "gzip": 28359
     },
     "withLit": {
-     "min": 95249,
-     "gzip": 32628
+     "min": 103202,
+     "gzip": 34720
     }
    },
    "render": {
     "tag": "tc-bump-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 19.1,
-    "first": 1.6,
-    "update": 0.6,
+    "cold": 10.3,
+    "first": 0.6,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 43,
     "scale": {
@@ -7550,14 +7635,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.4,
-       "update": 0.2,
+       "first": 0.8,
+       "update": 0.1,
        "nodes": 43
       },
       {
        "items": 1000,
-       "first": 1.2,
-       "update": 0.3,
+       "first": 0.9,
+       "update": 0.2,
        "nodes": 43
       }
      ]
@@ -7676,7 +7761,7 @@
   },
   "calendar-heatmap": {
    "measuredAt": "2026-12-06",
-   "hash": "081c01e22baff7b8",
+   "hash": "913d490023e90e09",
    "bundle": {
     "own": {
      "min": 17456,
@@ -7691,7 +7776,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27896
+      "min": 29891
      },
      {
       "name": "internal/chart/calendar-month",
@@ -7714,6 +7799,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3167
@@ -7732,6 +7822,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -7820,21 +7915,21 @@
      }
     ],
     "withoutLit": {
-     "min": 91258,
-     "gzip": 31293
+     "min": 99275,
+     "gzip": 33443
     },
     "withLit": {
-     "min": 111618,
-     "gzip": 37832
+     "min": 119571,
+     "gzip": 39903
     }
    },
    "render": {
     "tag": "tc-calendar-heatmap",
     "source": "demo",
     "runs": 7,
-    "cold": 17.6,
-    "first": 2.5,
-    "update": 2,
+    "cold": 10.8,
+    "first": 1.8,
+    "update": 1.7,
     "updateKind": "one item of data replaced",
     "nodes": 234,
     "scale": {
@@ -7843,14 +7938,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.8,
+       "first": 1.5,
        "update": 0.4,
        "nodes": 234
       },
       {
        "items": 1000,
-       "first": 2.7,
-       "update": 1.1,
+       "first": 1.9,
+       "update": 0.8,
        "nodes": 234
       }
      ]
@@ -7883,27 +7978,32 @@
   },
   "candlestick-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "a93f19cde1698dbc",
+   "hash": "522a5450489e8e37",
    "bundle": {
     "own": {
-     "min": 18587,
-     "gzip": 7779
+     "min": 19796,
+     "gzip": 8158
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19282
+      "min": 19287
      },
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27890
+      "min": 29876
      },
      {
       "name": "internal/popover",
       "kind": "internal",
       "min": 9275
+     },
+     {
+      "name": "internal/chart/annotations",
+      "kind": "internal",
+      "min": 7074
      },
      {
       "name": "internal/chart/motion",
@@ -7913,12 +8013,17 @@
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4633
+      "min": 4629
      },
      {
       "name": "internal/chart/brush",
       "kind": "internal",
-      "min": 4384
+      "min": 4382
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -7938,7 +8043,7 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 2130
+      "min": 2131
      },
      {
       "name": "internal/chart/motion-controller",
@@ -7946,22 +8051,32 @@
       "min": 1897
      },
      {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
+     },
+     {
       "name": "internal/kit",
       "kind": "internal",
       "min": 1348
      },
      {
-      "name": "internal/chart/axis",
-      "kind": "internal",
-      "min": 1051
-     },
-     {
       "name": "internal/chart/text",
       "kind": "internal",
-      "min": 816
+      "min": 1089
+     },
+     {
+      "name": "internal/chart/axis",
+      "kind": "internal",
+      "min": 1047
      },
      {
       "name": "internal/chart/accessor",
+      "kind": "internal",
+      "min": 815
+     },
+     {
+      "name": "internal/chart/reference",
       "kind": "internal",
       "min": 815
      },
@@ -7978,7 +8093,7 @@
      {
       "name": "internal/look",
       "kind": "internal",
-      "min": 445
+      "min": 446
      },
      {
       "name": "internal/styles",
@@ -8002,21 +8117,21 @@
      }
     ],
     "withoutLit": {
-     "min": 88617,
-     "gzip": 30650
+     "min": 105855,
+     "gzip": 35896
     },
     "withLit": {
-     "min": 108623,
-     "gzip": 37036
+     "min": 125688,
+     "gzip": 42187
     }
    },
    "render": {
     "tag": "tc-candlestick-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 19.9,
-    "first": 2.7,
-    "update": 1,
+    "cold": 10.3,
+    "first": 1.5,
+    "update": 0.6,
     "updateKind": "one item of data replaced",
     "nodes": 128,
     "scale": {
@@ -8025,13 +8140,13 @@
      "points": [
       {
        "items": 100,
-       "first": 2.9,
-       "update": 0.7,
+       "first": 1.9,
+       "update": 0.6,
        "nodes": 220
       },
       {
        "items": 1000,
-       "first": 3.7,
+       "first": 3.3,
        "update": 1.5,
        "nodes": 220
       }
@@ -8930,7 +9045,7 @@
   },
   "chart": {
    "measuredAt": "2026-12-06",
-   "hash": "e74ecabc47d7752b",
+   "hash": "83ad5c18c0679555",
    "bundle": {
     "own": {
      "min": 4871,
@@ -8945,17 +9060,17 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 28185
+      "min": 30208
      },
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 19389
+      "min": 25274
      },
      {
       "name": "internal/chart/spec",
       "kind": "internal",
-      "min": 17320
+      "min": 20022
      },
      {
       "name": "internal/chart/calendar-month",
@@ -8971,6 +9086,11 @@
       "name": "internal/gauge-parts",
       "kind": "internal",
       "min": 9257
+     },
+     {
+      "name": "internal/chart/annotations",
+      "kind": "internal",
+      "min": 8107
      },
      {
       "name": "internal/heatmap-layouts",
@@ -8998,9 +9118,19 @@
       "min": 4429
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4399
+     },
+     {
       "name": "internal/chart/force",
       "kind": "internal",
-      "min": 4382
+      "min": 4361
+     },
+     {
+      "name": "internal/symbol-map-css",
+      "kind": "internal",
+      "min": 4267
      },
      {
       "name": "internal/chart/stats",
@@ -9013,9 +9143,19 @@
       "min": 3386
      },
      {
+      "name": "internal/geo",
+      "kind": "internal",
+      "min": 3364
+     },
+     {
       "name": "internal/chart/geometry",
       "kind": "internal",
       "min": 3302
+     },
+     {
+      "name": "internal/map-kit",
+      "kind": "internal",
+      "min": 3300
      },
      {
       "name": "internal/chart/scale",
@@ -9030,7 +9170,7 @@
      {
       "name": "internal/chart/sankey",
       "kind": "internal",
-      "min": 3090
+      "min": 3080
      },
      {
       "name": "internal/chart/series",
@@ -9038,9 +9178,19 @@
       "min": 2568
      },
      {
+      "name": "internal/chart/loaders",
+      "kind": "internal",
+      "min": 2493
+     },
+     {
       "name": "internal/chart/format",
       "kind": "internal",
       "min": 2427
+     },
+     {
+      "name": "internal/flow-map-css",
+      "kind": "internal",
+      "min": 2305
      },
      {
       "name": "internal/base",
@@ -9058,11 +9208,6 @@
       "min": 2153
      },
      {
-      "name": "internal/chart/loaders",
-      "kind": "internal",
-      "min": 2135
-     },
-     {
       "name": "internal/chart/axis",
       "kind": "internal",
       "min": 1941
@@ -9073,6 +9218,11 @@
       "min": 1916
      },
      {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1611
+     },
+     {
       "name": "internal/kit",
       "kind": "internal",
       "min": 1363
@@ -9081,6 +9231,16 @@
       "name": "internal/chart/stack",
       "kind": "internal",
       "min": 1346
+     },
+     {
+      "name": "internal/tile-layouts",
+      "kind": "internal",
+      "min": 1334
+     },
+     {
+      "name": "internal/chart/grid-table",
+      "kind": "internal",
+      "min": 1131
      },
      {
       "name": "internal/chart/accessor",
@@ -9096,6 +9256,11 @@
       "name": "internal/chart/chord",
       "kind": "internal",
       "min": 1085
+     },
+     {
+      "name": "internal/chart/live",
+      "kind": "internal",
+      "min": 942
      },
      {
       "name": "internal/chart/hexbin",
@@ -9175,12 +9340,12 @@
      {
       "name": "bubble-chart",
       "kind": "element",
-      "min": 17236
+      "min": 17229
      },
      {
       "name": "candlestick-chart",
       "kind": "element",
-      "min": 15832
+      "min": 16779
      },
      {
       "name": "radar-chart",
@@ -9195,17 +9360,32 @@
      {
       "name": "calendar-heatmap",
       "kind": "element",
-      "min": 14560
-     },
-     {
-      "name": "network-graph",
-      "kind": "element",
-      "min": 13108
+      "min": 14556
      },
      {
       "name": "bar-chart",
       "kind": "element",
-      "min": 12019
+      "min": 13724
+     },
+     {
+      "name": "cohort-chart",
+      "kind": "element",
+      "min": 13608
+     },
+     {
+      "name": "symbol-map",
+      "kind": "element",
+      "min": 13398
+     },
+     {
+      "name": "network-graph",
+      "kind": "element",
+      "min": 13135
+     },
+     {
+      "name": "horizon-chart",
+      "kind": "element",
+      "min": 13023
      },
      {
       "name": "radial-bar-chart",
@@ -9213,19 +9393,39 @@
       "min": 11157
      },
      {
+      "name": "flow-map",
+      "kind": "element",
+      "min": 11002
+     },
+     {
       "name": "combo-chart",
       "kind": "element",
-      "min": 10719
+      "min": 10716
+     },
+     {
+      "name": "choropleth-map",
+      "kind": "element",
+      "min": 10096
+     },
+     {
+      "name": "box-plot",
+      "kind": "element",
+      "min": 10064
      },
      {
       "name": "venn-diagram",
       "kind": "element",
-      "min": 9583
+      "min": 9571
+     },
+     {
+      "name": "tile-grid-map",
+      "kind": "element",
+      "min": 8896
      },
      {
       "name": "hexbin-chart",
       "kind": "element",
-      "min": 8354
+      "min": 8406
      },
      {
       "name": "parallel-chart",
@@ -9235,7 +9435,7 @@
      {
       "name": "histogram",
       "kind": "element",
-      "min": 7832
+      "min": 7804
      },
      {
       "name": "segmented-bar",
@@ -9248,14 +9448,9 @@
       "min": 7404
      },
      {
-      "name": "box-plot",
-      "kind": "element",
-      "min": 7401
-     },
-     {
       "name": "beeswarm-chart",
       "kind": "element",
-      "min": 7298
+      "min": 7300
      },
      {
       "name": "sunburst-chart",
@@ -9290,7 +9485,7 @@
      {
       "name": "rose-chart",
       "kind": "element",
-      "min": 6509
+      "min": 6485
      },
      {
       "name": "slope-chart",
@@ -9310,7 +9505,7 @@
      {
       "name": "pareto-chart",
       "kind": "element",
-      "min": 6022
+      "min": 6024
      },
      {
       "name": "bump-chart",
@@ -9325,7 +9520,7 @@
      {
       "name": "marimekko-chart",
       "kind": "element",
-      "min": 4651
+      "min": 4647
      },
      {
       "name": "line-chart",
@@ -9349,12 +9544,12 @@
      }
     ],
     "withoutLit": {
-     "min": 515824,
-     "gzip": 165638
+     "min": 633912,
+     "gzip": 203768
     },
     "withLit": {
-     "min": 535000,
-     "gzip": 171632
+     "min": 652036,
+     "gzip": 209368
     }
    },
    "render": {
@@ -9961,7 +10156,7 @@
   },
   "chord-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "0fb655be4cd9354b",
+   "hash": "523d2464e66cd891",
    "bundle": {
     "own": {
      "min": 8721,
@@ -9976,7 +10171,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27904
+      "min": 29899
      },
      {
       "name": "internal/popover",
@@ -9994,6 +10189,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3162
@@ -10007,6 +10207,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -10085,21 +10290,21 @@
      }
     ],
     "withoutLit": {
-     "min": 72608,
-     "gzip": 24956
+     "min": 80624,
+     "gzip": 27005
     },
     "withLit": {
-     "min": 92683,
-     "gzip": 31331
+     "min": 100636,
+     "gzip": 33316
     }
    },
    "render": {
     "tag": "tc-chord-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 10.3,
-    "first": 0.9,
-    "update": 0.4,
+    "cold": 11.1,
+    "first": 0.8,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 68,
     "scale": {
@@ -10109,13 +10314,13 @@
       {
        "items": 100,
        "first": 0.8,
-       "update": 0.2,
+       "update": 0.1,
        "nodes": 68
       },
       {
        "items": 1000,
        "first": 0.8,
-       "update": 0.2,
+       "update": 0.3,
        "nodes": 68
       }
      ]
@@ -10126,7 +10331,204 @@
       "timers": 0
      },
      "away": {
-      "frames": 1,
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": [
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications."
+    ]
+   }
+  },
+  "choropleth-map": {
+   "measuredAt": "2026-12-06",
+   "hash": "ea000a69a925b325",
+   "bundle": {
+    "own": {
+     "min": 12599,
+     "gzip": 5269
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19258
+     },
+     {
+      "name": "internal/chart/element",
+      "kind": "internal",
+      "min": 29845
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9265
+     },
+     {
+      "name": "internal/chart/motion",
+      "kind": "internal",
+      "min": 5210
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
+      "name": "internal/geo",
+      "kind": "internal",
+      "min": 3351
+     },
+     {
+      "name": "internal/chart/svg-export",
+      "kind": "internal",
+      "min": 3167
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2124
+     },
+     {
+      "name": "internal/chart/motion-controller",
+      "kind": "internal",
+      "min": 1897
+     },
+     {
+      "name": "internal/map-kit",
+      "kind": "internal",
+      "min": 1859
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/chart/format",
+      "kind": "internal",
+      "min": 1322
+     },
+     {
+      "name": "internal/chart/text",
+      "kind": "internal",
+      "min": 1092
+     },
+     {
+      "name": "internal/chart/accessor",
+      "kind": "internal",
+      "min": 994
+     },
+     {
+      "name": "internal/csv",
+      "kind": "internal",
+      "min": 673
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 435
+     },
+     {
+      "name": "internal/chart/axis",
+      "kind": "internal",
+      "min": 360
+     },
+     {
+      "name": "internal/chart/parse",
+      "kind": "internal",
+      "min": 293
+     },
+     {
+      "name": "internal/chart/geometry",
+      "kind": "internal",
+      "min": 150
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "internal/chart/i18n",
+      "kind": "internal",
+      "min": 53
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
+     }
+    ],
+    "withoutLit": {
+     "min": 87553,
+     "gzip": 29404
+    },
+    "withLit": {
+     "min": 107532,
+     "gzip": 35727
+    }
+   },
+   "render": {
+    "tag": "tc-choropleth-map",
+    "source": "demo",
+    "runs": 7,
+    "cold": 13.2,
+    "first": 0.9,
+    "update": 0.4,
+    "updateKind": "one item of data replaced",
+    "nodes": 62,
+    "scale": {
+     "property": "data",
+     "demoItems": 11,
+     "points": [
+      {
+       "items": 100,
+       "first": 0.9,
+       "update": 0.2,
+       "nodes": 62
+      },
+      {
+       "items": 1000,
+       "first": 0.8,
+       "update": 0.3,
+       "nodes": 62
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 50,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
       "timers": 0
      },
      "reducedMotion": {
@@ -10757,6 +11159,184 @@
     "errors": []
    }
   },
+  "cohort-chart": {
+   "measuredAt": "2026-12-06",
+   "hash": "04cf00a01063cdee",
+   "bundle": {
+    "own": {
+     "min": 16145,
+     "gzip": 6922
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19551
+     },
+     {
+      "name": "internal/chart/element",
+      "kind": "internal",
+      "min": 29851
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9274
+     },
+     {
+      "name": "internal/chart/motion",
+      "kind": "internal",
+      "min": 5210
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
+      "name": "internal/chart/svg-export",
+      "kind": "internal",
+      "min": 3164
+     },
+     {
+      "name": "internal/chart/format",
+      "kind": "internal",
+      "min": 2315
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2125
+     },
+     {
+      "name": "internal/chart/motion-controller",
+      "kind": "internal",
+      "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/chart/grid-table",
+      "kind": "internal",
+      "min": 1111
+     },
+     {
+      "name": "internal/chart/text",
+      "kind": "internal",
+      "min": 1089
+     },
+     {
+      "name": "internal/chart/accessor",
+      "kind": "internal",
+      "min": 760
+     },
+     {
+      "name": "internal/csv",
+      "kind": "internal",
+      "min": 673
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 435
+     },
+     {
+      "name": "internal/chart/axis",
+      "kind": "internal",
+      "min": 360
+     },
+     {
+      "name": "internal/chart/parse",
+      "kind": "internal",
+      "min": 293
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "internal/chart/i18n",
+      "kind": "internal",
+      "min": 53
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
+     }
+    ],
+    "withoutLit": {
+     "min": 87716,
+     "gzip": 29181
+    },
+    "withLit": {
+     "min": 108050,
+     "gzip": 35590
+    }
+   },
+   "render": {
+    "tag": "tc-cohort-chart",
+    "source": "demo",
+    "runs": 7,
+    "cold": 9,
+    "first": 2,
+    "update": 1.7,
+    "updateKind": "one item of data replaced",
+    "nodes": 435,
+    "scale": {
+     "property": "data",
+     "demoItems": 78,
+     "points": [
+      {
+       "items": 100,
+       "first": 2,
+       "update": 0.5,
+       "nodes": 435
+      },
+      {
+       "items": 1000,
+       "first": 2.2,
+       "update": 0.6,
+       "nodes": 435
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 59,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "collaboration-stream": {
    "measuredAt": "2026-12-06",
    "hash": "a76ffe37adcdfd97",
@@ -11266,8 +11846,8 @@
    }
   },
   "combo-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "88746f21cade7744",
+   "measuredAt": "2026-12-06",
+   "hash": "a50a03aa6231cc4a",
    "bundle": {
     "own": {
      "min": 13233,
@@ -11277,12 +11857,12 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19289
+      "min": 19293
      },
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27952
+      "min": 29944
      },
      {
       "name": "internal/popover",
@@ -11297,7 +11877,12 @@
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4633
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -11312,7 +11897,7 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 2143
+      "min": 2144
      },
      {
       "name": "internal/chart/series",
@@ -11328,6 +11913,11 @@
       "name": "internal/chart/geometry",
       "kind": "internal",
       "min": 1706
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/axis",
@@ -11367,7 +11957,7 @@
      {
       "name": "internal/look",
       "kind": "internal",
-      "min": 446
+      "min": 447
      },
      {
       "name": "internal/styles",
@@ -11396,21 +11986,21 @@
      }
     ],
     "withoutLit": {
-     "min": 82823,
-     "gzip": 29307
+     "min": 90840,
+     "gzip": 31486
     },
     "withLit": {
-     "min": 102870,
-     "gzip": 35780
+     "min": 110822,
+     "gzip": 37886
     }
    },
    "render": {
     "tag": "tc-combo-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 18.3,
-    "first": 2,
-    "update": 0.8,
+    "cold": 9.2,
+    "first": 1.1,
+    "update": 0.6,
     "updateKind": "one item of data replaced",
     "nodes": 74,
     "scale": {
@@ -11419,14 +12009,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.4,
-       "update": 0.8,
+       "first": 1.1,
+       "update": 0.2,
        "nodes": 74
       },
       {
        "items": 1000,
-       "first": 4,
-       "update": 1.5,
+       "first": 1.7,
+       "update": 0.6,
        "nodes": 74
       }
      ]
@@ -15247,8 +15837,8 @@
    }
   },
   "dumbbell-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "e93f380e0f3b913a",
+   "measuredAt": "2026-12-06",
+   "hash": "b66cd084dd9e87a6",
    "bundle": {
     "own": {
      "min": 9033,
@@ -15263,7 +15853,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27910
+      "min": 29905
      },
      {
       "name": "internal/popover",
@@ -15281,6 +15871,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3165
@@ -15294,6 +15889,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -15362,19 +15962,19 @@
      }
     ],
     "withoutLit": {
-     "min": 72772,
-     "gzip": 25002
+     "min": 80791,
+     "gzip": 27141
     },
     "withLit": {
-     "min": 92831,
-     "gzip": 31406
+     "min": 100784,
+     "gzip": 33495
     }
    },
    "render": {
     "tag": "tc-dumbbell-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.7,
+    "cold": 10.7,
     "first": 0.8,
     "update": 0.3,
     "updateKind": "one item of data replaced",
@@ -15385,8 +15985,8 @@
      "points": [
       {
        "items": 100,
-       "first": 1.6,
-       "update": 0.4,
+       "first": 1.7,
+       "update": 0.3,
        "nodes": 221
       },
       {
@@ -18871,6 +19471,208 @@
     "errors": []
    }
   },
+  "flow-map": {
+   "measuredAt": "2026-12-06",
+   "hash": "f84a5b9335a35490",
+   "bundle": {
+    "own": {
+     "min": 13530,
+     "gzip": 5644
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19268
+     },
+     {
+      "name": "internal/chart/element",
+      "kind": "internal",
+      "min": 29839
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9274
+     },
+     {
+      "name": "internal/chart/motion",
+      "kind": "internal",
+      "min": 5210
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
+      "name": "internal/chart/svg-export",
+      "kind": "internal",
+      "min": 3162
+     },
+     {
+      "name": "internal/geo",
+      "kind": "internal",
+      "min": 2578
+     },
+     {
+      "name": "internal/flow-map-css",
+      "kind": "internal",
+      "min": 2290
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2125
+     },
+     {
+      "name": "internal/chart/motion-controller",
+      "kind": "internal",
+      "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/chart/format",
+      "kind": "internal",
+      "min": 1322
+     },
+     {
+      "name": "internal/chart/accessor",
+      "kind": "internal",
+      "min": 994
+     },
+     {
+      "name": "internal/chart/text",
+      "kind": "internal",
+      "min": 817
+     },
+     {
+      "name": "internal/csv",
+      "kind": "internal",
+      "min": 673
+     },
+     {
+      "name": "internal/map-kit",
+      "kind": "internal",
+      "min": 535
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 435
+     },
+     {
+      "name": "internal/chart/axis",
+      "kind": "internal",
+      "min": 360
+     },
+     {
+      "name": "internal/chart/parse",
+      "kind": "internal",
+      "min": 293
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "internal/chart/i18n",
+      "kind": "internal",
+      "min": 53
+     },
+     {
+      "name": "internal/chart/geometry",
+      "kind": "internal",
+      "min": 17
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
+     }
+    ],
+    "withoutLit": {
+     "min": 88306,
+     "gzip": 29328
+    },
+    "withLit": {
+     "min": 108251,
+     "gzip": 35633
+    }
+   },
+   "render": {
+    "tag": "tc-flow-map",
+    "source": "demo",
+    "runs": 7,
+    "cold": 10.4,
+    "first": 0.8,
+    "update": 0.4,
+    "updateKind": "one item of data replaced",
+    "nodes": 60,
+    "scale": {
+     "property": "data",
+     "demoItems": 9,
+     "points": [
+      {
+       "items": 100,
+       "first": 0.8,
+       "update": 0.2,
+       "nodes": 60
+      },
+      {
+       "items": 1000,
+       "first": 1,
+       "update": 0.2,
+       "nodes": 60
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 60,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": [
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications."
+    ]
+   }
+  },
   "folder-status": {
    "measuredAt": "2026-12-06",
    "hash": "b538532eb705cc8c",
@@ -19160,7 +19962,7 @@
   },
   "funnel-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "a44be045cb92400c",
+   "hash": "10cc7ede3d6f958b",
    "bundle": {
     "own": {
      "min": 9297,
@@ -19175,7 +19977,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27909
+      "min": 29904
      },
      {
       "name": "internal/popover",
@@ -19193,6 +19995,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3167
@@ -19206,6 +20013,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -19274,20 +20086,20 @@
      }
     ],
     "withoutLit": {
-     "min": 72245,
-     "gzip": 24678
+     "min": 80262,
+     "gzip": 26680
     },
     "withLit": {
-     "min": 92317,
-     "gzip": 31061
+     "min": 100270,
+     "gzip": 32997
     }
    },
    "render": {
     "tag": "tc-funnel-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9.9,
-    "first": 0.8,
+    "cold": 10,
+    "first": 0.7,
     "update": 0.4,
     "updateKind": "one item of data replaced",
     "nodes": 42,
@@ -19303,8 +20115,8 @@
       },
       {
        "items": 1000,
-       "first": 4.7,
-       "update": 1.9,
+       "first": 5.1,
+       "update": 2.4,
        "nodes": 206
       }
      ]
@@ -19664,17 +20476,22 @@
   },
   "generated-ui": {
    "measuredAt": "2026-12-06",
-   "hash": "a002cac3c0d73fe3",
+   "hash": "40fa221817e0411d",
    "bundle": {
     "own": {
      "min": 34126,
-     "gzip": 10892
+     "gzip": 10973
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 25197
+      "min": 25199
+     },
+     {
+      "name": "internal/chart/element",
+      "kind": "internal",
+      "min": 30298
      },
      {
       "name": "internal/answer-passage",
@@ -19682,9 +20499,9 @@
       "min": 28598
      },
      {
-      "name": "internal/chart/element",
+      "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 28262
+      "min": 25583
      },
      {
       "name": "internal/approval-parts",
@@ -19702,19 +20519,14 @@
       "min": 21249
      },
      {
-      "name": "internal/chart/xy",
+      "name": "internal/chart/spec",
       "kind": "internal",
-      "min": 19670
+      "min": 20106
      },
      {
       "name": "internal/facets",
       "kind": "internal",
       "min": 18617
-     },
-     {
-      "name": "internal/chart/spec",
-      "kind": "internal",
-      "min": 17404
      },
      {
       "name": "internal/approval-stack",
@@ -19749,7 +20561,7 @@
      {
       "name": "internal/agent-tree-parts",
       "kind": "internal",
-      "min": 12053
+      "min": 12054
      },
      {
       "name": "internal/text-details/identifier",
@@ -19769,7 +20581,7 @@
      {
       "name": "internal/chart/calendar-month",
       "kind": "internal",
-      "min": 9789
+      "min": 9801
      },
      {
       "name": "internal/text-details/coordinate",
@@ -19779,7 +20591,7 @@
      {
       "name": "internal/progress-steps",
       "kind": "internal",
-      "min": 9402
+      "min": 9403
      },
      {
       "name": "internal/controllers",
@@ -19814,7 +20626,12 @@
      {
       "name": "internal/breakdown/ranked",
       "kind": "internal",
-      "min": 8643
+      "min": 8645
+     },
+     {
+      "name": "internal/chart/annotations",
+      "kind": "internal",
+      "min": 8131
      },
      {
       "name": "internal/heatmap-layouts",
@@ -19834,12 +20651,12 @@
      {
       "name": "internal/chart/pie",
       "kind": "internal",
-      "min": 6594
+      "min": 6575
      },
      {
       "name": "internal/text-details/time",
       "kind": "internal",
-      "min": 6551
+      "min": 6545
      },
      {
       "name": "internal/memory-panel-parts",
@@ -19869,7 +20686,7 @@
      {
       "name": "internal/chart/force",
       "kind": "internal",
-      "min": 4598
+      "min": 4595
      },
      {
       "name": "internal/comment",
@@ -19880,6 +20697,16 @@
       "name": "internal/chart/brush",
       "kind": "internal",
       "min": 4442
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4407
+     },
+     {
+      "name": "internal/symbol-map-css",
+      "kind": "internal",
+      "min": 4270
      },
      {
       "name": "internal/answer-mark",
@@ -19902,14 +20729,14 @@
       "min": 3397
      },
      {
-      "name": "internal/chart/sankey",
+      "name": "internal/geo",
       "kind": "internal",
-      "min": 3314
+      "min": 3386
      },
      {
-      "name": "internal/chart/scale",
+      "name": "internal/map-kit",
       "kind": "internal",
-      "min": 3305
+      "min": 3314
      },
      {
       "name": "internal/chart/geometry",
@@ -19917,9 +20744,19 @@
       "min": 3303
      },
      {
+      "name": "internal/chart/scale",
+      "kind": "internal",
+      "min": 3302
+     },
+     {
       "name": "internal/page-state-actions",
       "kind": "internal",
       "min": 3288
+     },
+     {
+      "name": "internal/chart/sankey",
+      "kind": "internal",
+      "min": 3225
      },
      {
       "name": "internal/chart/svg-export",
@@ -19947,6 +20784,11 @@
       "min": 2712
      },
      {
+      "name": "internal/chart/loaders",
+      "kind": "internal",
+      "min": 2582
+     },
+     {
       "name": "internal/chart/series",
       "kind": "internal",
       "min": 2574
@@ -19972,14 +20814,14 @@
       "min": 2309
      },
      {
+      "name": "internal/flow-map-css",
+      "kind": "internal",
+      "min": 2308
+     },
+     {
       "name": "internal/base",
       "kind": "internal",
       "min": 2210
-     },
-     {
-      "name": "internal/chart/loaders",
-      "kind": "internal",
-      "min": 2204
      },
      {
       "name": "internal/chart/text",
@@ -20017,6 +20859,11 @@
       "min": 1713
      },
      {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1625
+     },
+     {
       "name": "internal/modal",
       "kind": "internal",
       "min": 1594
@@ -20052,6 +20899,16 @@
       "min": 1347
      },
      {
+      "name": "internal/tile-layouts",
+      "kind": "internal",
+      "min": 1344
+     },
+     {
+      "name": "internal/chart/grid-table",
+      "kind": "internal",
+      "min": 1131
+     },
+     {
       "name": "internal/chart/bins",
       "kind": "internal",
       "min": 1113
@@ -20075,6 +20932,11 @@
       "name": "internal/queued-notes",
       "kind": "internal",
       "min": 1081
+     },
+     {
+      "name": "internal/chart/live",
+      "kind": "internal",
+      "min": 945
      },
      {
       "name": "internal/chart/hexbin",
@@ -20104,7 +20966,7 @@
      {
       "name": "internal/team-flag",
       "kind": "internal",
-      "min": 805
+      "min": 806
      },
      {
       "name": "internal/meter",
@@ -20114,7 +20976,7 @@
      {
       "name": "internal/csv",
       "kind": "internal",
-      "min": 695
+      "min": 694
      },
      {
       "name": "internal/chart/canvas",
@@ -20174,7 +21036,7 @@
      {
       "name": "internal/activity-scale",
       "kind": "internal",
-      "min": 144
+      "min": 146
      },
      {
       "name": "internal/safe-media",
@@ -20194,12 +21056,12 @@
      {
       "name": "chat-composer",
       "kind": "element",
-      "min": 152564
+      "min": 152568
      },
      {
       "name": "review-center",
       "kind": "element",
-      "min": 102934
+      "min": 102938
      },
      {
       "name": "project-flow",
@@ -20224,12 +21086,12 @@
      {
       "name": "evaluation-dataset-editor",
       "kind": "element",
-      "min": 74663
+      "min": 74667
      },
      {
       "name": "trace-waterfall",
       "kind": "element",
-      "min": 65174
+      "min": 65183
      },
      {
       "name": "region-dach",
@@ -20244,7 +21106,7 @@
      {
       "name": "ai-answer",
       "kind": "element",
-      "min": 59483
+      "min": 59486
      },
      {
       "name": "message-actions",
@@ -20264,7 +21126,7 @@
      {
       "name": "integration-flow",
       "kind": "element",
-      "min": 53075
+      "min": 53076
      },
      {
       "name": "tool-configuration",
@@ -20274,27 +21136,27 @@
      {
       "name": "data-table",
       "kind": "element",
-      "min": 51955
+      "min": 51958
      },
      {
       "name": "knowledge-source-manager",
       "kind": "element",
-      "min": 51883
+      "min": 51888
      },
      {
       "name": "transcript-review",
       "kind": "element",
-      "min": 51730
+      "min": 51737
      },
      {
       "name": "integration-picker",
       "kind": "element",
-      "min": 50500
+      "min": 50502
      },
      {
       "name": "agent-inbox",
       "kind": "element",
-      "min": 50081
+      "min": 50082
      },
      {
       "name": "json-viewer",
@@ -20324,47 +21186,47 @@
      {
       "name": "billing-schedule",
       "kind": "element",
-      "min": 47808
+      "min": 47805
      },
      {
       "name": "playbook-canvas",
       "kind": "element",
-      "min": 47050
+      "min": 47051
      },
      {
       "name": "eval-scorecard",
       "kind": "element",
-      "min": 46735
+      "min": 46743
      },
      {
       "name": "model-routing",
       "kind": "element",
-      "min": 46308
+      "min": 46313
      },
      {
       "name": "usage-meter",
       "kind": "element",
-      "min": 46077
+      "min": 46085
      },
      {
       "name": "reliance-gauge",
       "kind": "element",
-      "min": 44554
+      "min": 44561
      },
      {
       "name": "image-grid",
       "kind": "element",
-      "min": 44459
+      "min": 44462
      },
      {
       "name": "tool-call-card",
       "kind": "element",
-      "min": 44372
+      "min": 44373
      },
      {
       "name": "context-window",
       "kind": "element",
-      "min": 44344
+      "min": 44347
      },
      {
       "name": "integration-settings",
@@ -20374,7 +21236,7 @@
      {
       "name": "run-checkpoints",
       "kind": "element",
-      "min": 43885
+      "min": 43892
      },
      {
       "name": "conversation-annotation",
@@ -20389,7 +21251,7 @@
      {
       "name": "thinking-state",
       "kind": "element",
-      "min": 43275
+      "min": 43279
      },
      {
       "name": "mcp-connection-manager",
@@ -20399,7 +21261,7 @@
      {
       "name": "combobox",
       "kind": "element",
-      "min": 42969
+      "min": 42971
      },
      {
       "name": "inline-diff",
@@ -20409,7 +21271,7 @@
      {
       "name": "output-schema-builder",
       "kind": "element",
-      "min": 41337
+      "min": 41338
      },
      {
       "name": "trigger-builder",
@@ -20444,7 +21306,7 @@
      {
       "name": "experiment-card",
       "kind": "element",
-      "min": 40058
+      "min": 40062
      },
      {
       "name": "text-annotator",
@@ -20454,7 +21316,7 @@
      {
       "name": "chat-history",
       "kind": "element",
-      "min": 38865
+      "min": 38869
      },
      {
       "name": "comments-panel",
@@ -20474,12 +21336,12 @@
      {
       "name": "model-picker",
       "kind": "element",
-      "min": 37414
+      "min": 37418
      },
      {
       "name": "agent-lanes",
       "kind": "element",
-      "min": 36741
+      "min": 36746
      },
      {
       "name": "org-chart",
@@ -20489,12 +21351,12 @@
      {
       "name": "version-history",
       "kind": "element",
-      "min": 36130
+      "min": 36133
      },
      {
       "name": "task-board",
       "kind": "element",
-      "min": 35619
+      "min": 35623
      },
      {
       "name": "collaboration-stream",
@@ -20519,7 +21381,7 @@
      {
       "name": "preview-frame",
       "kind": "element",
-      "min": 35018
+      "min": 35019
      },
      {
       "name": "ai-side-pane",
@@ -20529,17 +21391,17 @@
      {
       "name": "instruction-editor",
       "kind": "element",
-      "min": 34253
+      "min": 34254
      },
      {
       "name": "retrieval-settings",
       "kind": "element",
-      "min": 34252
+      "min": 34254
      },
      {
       "name": "code-block",
       "kind": "element",
-      "min": 33783
+      "min": 33784
      },
      {
       "name": "handoff",
@@ -20554,12 +21416,12 @@
      {
       "name": "structured-output",
       "kind": "element",
-      "min": 33214
+      "min": 33216
      },
      {
       "name": "sandbox-log",
       "kind": "element",
-      "min": 33200
+      "min": 33203
      },
      {
       "name": "policy-simulator",
@@ -20569,22 +21431,22 @@
      {
       "name": "breakdown-chart",
       "kind": "element",
-      "min": 32137
+      "min": 32098
      },
      {
       "name": "verification-queue",
       "kind": "element",
-      "min": 31924
+      "min": 31929
      },
      {
       "name": "model-settings",
       "kind": "element",
-      "min": 31820
+      "min": 31826
      },
      {
       "name": "artifact-panel",
       "kind": "element",
-      "min": 31815
+      "min": 31816
      },
      {
       "name": "handoff-brief",
@@ -20599,12 +21461,12 @@
      {
       "name": "extraction-review",
       "kind": "element",
-      "min": 30871
+      "min": 30875
      },
      {
       "name": "retrieval-inspector",
       "kind": "element",
-      "min": 30732
+      "min": 30738
      },
      {
       "name": "flow-builder",
@@ -20619,7 +21481,7 @@
      {
       "name": "agent-ledger",
       "kind": "element",
-      "min": 30325
+      "min": 30326
      },
      {
       "name": "smart-recommendation",
@@ -20664,7 +21526,7 @@
      {
       "name": "fan-out-grid",
       "kind": "element",
-      "min": 29390
+      "min": 29391
      },
      {
       "name": "eval-criteria-editor",
@@ -20704,17 +21566,17 @@
      {
       "name": "import-review",
       "kind": "element",
-      "min": 27845
+      "min": 27846
      },
      {
       "name": "parallel-attempts",
       "kind": "element",
-      "min": 27817
+      "min": 27818
      },
      {
       "name": "budget-guard",
       "kind": "element",
-      "min": 27761
+      "min": 27763
      },
      {
       "name": "color-picker",
@@ -20742,19 +21604,19 @@
       "min": 27066
      },
      {
-      "name": "money-flow",
-      "kind": "element",
-      "min": 27021
-     },
-     {
       "name": "selection-toolbar",
       "kind": "element",
-      "min": 27020
+      "min": 27022
+     },
+     {
+      "name": "money-flow",
+      "kind": "element",
+      "min": 27019
      },
      {
       "name": "tree-select",
       "kind": "element",
-      "min": 26616
+      "min": 26617
      },
      {
       "name": "map-itinerary",
@@ -20779,7 +21641,7 @@
      {
       "name": "agent-team",
       "kind": "element",
-      "min": 26361
+      "min": 26362
      },
      {
       "name": "share-panel",
@@ -20794,7 +21656,7 @@
      {
       "name": "kpi-chart",
       "kind": "element",
-      "min": 26202
+      "min": 26210
      },
      {
       "name": "channel-setup",
@@ -20804,12 +21666,12 @@
      {
       "name": "run-estimate",
       "kind": "element",
-      "min": 26065
+      "min": 26067
      },
      {
       "name": "context-tray",
       "kind": "element",
-      "min": 25855
+      "min": 25857
      },
      {
       "name": "line-items",
@@ -20844,7 +21706,7 @@
      {
       "name": "comment-thread",
       "kind": "element",
-      "min": 25146
+      "min": 25147
      },
      {
       "name": "org-unit-card",
@@ -20854,7 +21716,7 @@
      {
       "name": "image-generation",
       "kind": "element",
-      "min": 24893
+      "min": 24895
      },
      {
       "name": "step-inspector",
@@ -20864,7 +21726,7 @@
      {
       "name": "request-log",
       "kind": "element",
-      "min": 24844
+      "min": 24846
      },
      {
       "name": "feedback-rubric",
@@ -20874,7 +21736,7 @@
      {
       "name": "integration-grid",
       "kind": "element",
-      "min": 24679
+      "min": 24681
      },
      {
       "name": "synthesis-notes",
@@ -20909,7 +21771,7 @@
      {
       "name": "engagement-quality",
       "kind": "element",
-      "min": 23969
+      "min": 23977
      },
      {
       "name": "co-occurrence",
@@ -20919,12 +21781,12 @@
      {
       "name": "run-manifest",
       "kind": "element",
-      "min": 23676
+      "min": 23677
      },
      {
       "name": "run-log",
       "kind": "element",
-      "min": 23602
+      "min": 23603
      },
      {
       "name": "friction-profile",
@@ -20959,7 +21821,7 @@
      {
       "name": "quality-trend",
       "kind": "element",
-      "min": 23239
+      "min": 23243
      },
      {
       "name": "page-state",
@@ -20974,12 +21836,12 @@
      {
       "name": "correction-propagation",
       "kind": "element",
-      "min": 23117
+      "min": 23118
      },
      {
       "name": "search-results",
       "kind": "element",
-      "min": 23110
+      "min": 23113
      },
      {
       "name": "anomaly-card",
@@ -20994,7 +21856,7 @@
      {
       "name": "failure-clusters",
       "kind": "element",
-      "min": 22791
+      "min": 22793
      },
      {
       "name": "multiplayer-thread",
@@ -21014,7 +21876,7 @@
      {
       "name": "enrichment-grid",
       "kind": "element",
-      "min": 22676
+      "min": 22680
      },
      {
       "name": "conflict-radar",
@@ -21039,7 +21901,7 @@
      {
       "name": "problem-list",
       "kind": "element",
-      "min": 22046
+      "min": 22048
      },
      {
       "name": "diff-table",
@@ -21049,7 +21911,7 @@
      {
       "name": "region-overlay",
       "kind": "element",
-      "min": 21942
+      "min": 21944
      },
      {
       "name": "speed-reader",
@@ -21074,7 +21936,7 @@
      {
       "name": "run-controls",
       "kind": "element",
-      "min": 21352
+      "min": 21353
      },
      {
       "name": "gap-exposure",
@@ -21134,7 +21996,7 @@
      {
       "name": "profile-menu",
       "kind": "element",
-      "min": 20259
+      "min": 20260
      },
      {
       "name": "saved-search-alerts",
@@ -21179,7 +22041,7 @@
      {
       "name": "process-list",
       "kind": "element",
-      "min": 19756
+      "min": 19758
      },
      {
       "name": "moderation-queue",
@@ -21219,7 +22081,7 @@
      {
       "name": "lineage-graph",
       "kind": "element",
-      "min": 19285
+      "min": 19289
      },
      {
       "name": "prioritisation-matrix",
@@ -21249,12 +22111,12 @@
      {
       "name": "test-run-result",
       "kind": "element",
-      "min": 18844
+      "min": 18845
      },
      {
       "name": "session-context-bar",
       "kind": "element",
-      "min": 18840
+      "min": 18841
      },
      {
       "name": "score-survey",
@@ -21267,14 +22129,14 @@
       "min": 18799
      },
      {
+      "name": "change-impact",
+      "kind": "element",
+      "min": 18781
+     },
+     {
       "name": "travel-itinerary",
       "kind": "element",
       "min": 18779
-     },
-     {
-      "name": "change-impact",
-      "kind": "element",
-      "min": 18778
      },
      {
       "name": "disagreement-banner",
@@ -21289,7 +22151,7 @@
      {
       "name": "validity-badge",
       "kind": "element",
-      "min": 18692
+      "min": 18694
      },
      {
       "name": "branch-switcher",
@@ -21319,17 +22181,17 @@
      {
       "name": "entity-timeline",
       "kind": "element",
-      "min": 18218
+      "min": 18230
      },
      {
       "name": "select",
       "kind": "element",
-      "min": 18022
+      "min": 18024
      },
      {
       "name": "console-panel",
       "kind": "element",
-      "min": 18019
+      "min": 18020
      },
      {
       "name": "breakpoint-overlay",
@@ -21359,7 +22221,7 @@
      {
       "name": "team-flag-editor",
       "kind": "element",
-      "min": 17551
+      "min": 17552
      },
      {
       "name": "run-receipt",
@@ -21379,12 +22241,12 @@
      {
       "name": "provenance-summary",
       "kind": "element",
-      "min": 17432
+      "min": 17433
      },
      {
       "name": "bubble-chart",
       "kind": "element",
-      "min": 17360
+      "min": 17354
      },
      {
       "name": "agent-summary",
@@ -21395,6 +22257,11 @@
       "name": "ai-disclosure",
       "kind": "element",
       "min": 17157
+     },
+     {
+      "name": "candlestick-chart",
+      "kind": "element",
+      "min": 17096
      },
      {
       "name": "audit-trail",
@@ -21409,7 +22276,7 @@
      {
       "name": "model-wheel",
       "kind": "element",
-      "min": 16940
+      "min": 16937
      },
      {
       "name": "model-access",
@@ -21422,6 +22289,11 @@
       "min": 16829
      },
      {
+      "name": "capability-notice",
+      "kind": "element",
+      "min": 16813
+     },
+     {
       "name": "decision-inbox",
       "kind": "element",
       "min": 16767
@@ -21432,14 +22304,9 @@
       "min": 16765
      },
      {
-      "name": "capability-notice",
-      "kind": "element",
-      "min": 16753
-     },
-     {
       "name": "fact-sheet",
       "kind": "element",
-      "min": 16707
+      "min": 16762
      },
      {
       "name": "data-controls",
@@ -21449,7 +22316,7 @@
      {
       "name": "file-tree",
       "kind": "element",
-      "min": 16430
+      "min": 16434
      },
      {
       "name": "assignee-picker",
@@ -21459,12 +22326,12 @@
      {
       "name": "outreach-branches",
       "kind": "element",
-      "min": 16288
+      "min": 16289
      },
      {
       "name": "capacity-bars",
       "kind": "element",
-      "min": 16219
+      "min": 16255
      },
      {
       "name": "budget-burn",
@@ -21479,17 +22346,12 @@
      {
       "name": "prompt-starters",
       "kind": "element",
-      "min": 16076
+      "min": 16078
      },
      {
       "name": "copy-page-menu",
       "kind": "element",
       "min": 16075
-     },
-     {
-      "name": "candlestick-chart",
-      "kind": "element",
-      "min": 16048
      },
      {
       "name": "step-picker",
@@ -21499,7 +22361,7 @@
      {
       "name": "agent-monitor",
       "kind": "element",
-      "min": 16037
+      "min": 16038
      },
      {
       "name": "evidence-coverage",
@@ -21554,7 +22416,7 @@
      {
       "name": "logo-marquee",
       "kind": "element",
-      "min": 15045
+      "min": 15046
      },
      {
       "name": "lead-sourcing",
@@ -21567,14 +22429,14 @@
       "min": 14859
      },
      {
+      "name": "calendar-heatmap",
+      "kind": "element",
+      "min": 14782
+     },
+     {
       "name": "away-summary",
       "kind": "element",
       "min": 14770
-     },
-     {
-      "name": "calendar-heatmap",
-      "kind": "element",
-      "min": 14727
      },
      {
       "name": "work-item",
@@ -21617,6 +22479,11 @@
       "min": 14379
      },
      {
+      "name": "bar-chart",
+      "kind": "element",
+      "min": 14000
+     },
+     {
       "name": "inspect-frame",
       "kind": "element",
       "min": 13999
@@ -21654,7 +22521,17 @@
      {
       "name": "terminal",
       "kind": "element",
-      "min": 13746
+      "min": 13749
+     },
+     {
+      "name": "cohort-chart",
+      "kind": "element",
+      "min": 13726
+     },
+     {
+      "name": "symbol-map",
+      "kind": "element",
+      "min": 13544
      },
      {
       "name": "endpoint-bar",
@@ -21664,7 +22541,7 @@
      {
       "name": "network-graph",
       "kind": "element",
-      "min": 13437
+      "min": 13433
      },
      {
       "name": "record-list",
@@ -21674,7 +22551,12 @@
      {
       "name": "before-after",
       "kind": "element",
-      "min": 13244
+      "min": 13246
+     },
+     {
+      "name": "horizon-chart",
+      "kind": "element",
+      "min": 13230
      },
      {
       "name": "session-state",
@@ -21689,7 +22571,7 @@
      {
       "name": "small-multiples",
       "kind": "element",
-      "min": 13085
+      "min": 13059
      },
      {
       "name": "breadcrumbs",
@@ -21734,17 +22616,12 @@
      {
       "name": "redaction-review",
       "kind": "element",
-      "min": 12330
+      "min": 12331
      },
      {
       "name": "audience-mix",
       "kind": "element",
       "min": 12312
-     },
-     {
-      "name": "bar-chart",
-      "kind": "element",
-      "min": 12298
      },
      {
       "name": "ghosted-chat",
@@ -21759,7 +22636,7 @@
      {
       "name": "sensitivity-label-picker",
       "kind": "element",
-      "min": 11338
+      "min": 11339
      },
      {
       "name": "radial-bar-chart",
@@ -21772,19 +22649,24 @@
       "min": 11152
      },
      {
+      "name": "flow-map",
+      "kind": "element",
+      "min": 11109
+     },
+     {
       "name": "live-session",
       "kind": "element",
       "min": 11029
      },
      {
-      "name": "combo-chart",
-      "kind": "element",
-      "min": 10936
-     },
-     {
       "name": "citation-badge",
       "kind": "element",
       "min": 10921
+     },
+     {
+      "name": "combo-chart",
+      "kind": "element",
+      "min": 10906
      },
      {
       "name": "check-status",
@@ -21819,22 +22701,32 @@
      {
       "name": "menu-morph",
       "kind": "element",
-      "min": 10242
+      "min": 10240
+     },
+     {
+      "name": "box-plot",
+      "kind": "element",
+      "min": 10208
+     },
+     {
+      "name": "choropleth-map",
+      "kind": "element",
+      "min": 10206
      },
      {
       "name": "progress-tracker",
       "kind": "element",
-      "min": 10023
+      "min": 10024
      },
      {
       "name": "venn-diagram",
       "kind": "element",
-      "min": 9873
+      "min": 9865
      },
      {
       "name": "change-summary",
       "kind": "element",
-      "min": 9861
+      "min": 9862
      },
      {
       "name": "collection-card",
@@ -21844,7 +22736,7 @@
      {
       "name": "uncertainty-mix",
       "kind": "element",
-      "min": 9633
+      "min": 9635
      },
      {
       "name": "unread-divider",
@@ -21872,6 +22764,11 @@
       "min": 9020
      },
      {
+      "name": "tile-grid-map",
+      "kind": "element",
+      "min": 8979
+     },
+     {
       "name": "folder-status",
       "kind": "element",
       "min": 8904
@@ -21884,7 +22781,7 @@
      {
       "name": "hexbin-chart",
       "kind": "element",
-      "min": 8562
+      "min": 8558
      },
      {
       "name": "accessibility-principles",
@@ -21914,17 +22811,17 @@
      {
       "name": "enrichment-orbit",
       "kind": "element",
-      "min": 8176
+      "min": 8177
      },
      {
       "name": "histogram",
       "kind": "element",
-      "min": 8048
+      "min": 8045
      },
      {
       "name": "parallel-chart",
       "kind": "element",
-      "min": 8005
+      "min": 7977
      },
      {
       "name": "empty-calendar",
@@ -21939,12 +22836,7 @@
      {
       "name": "waffle-chart",
       "kind": "element",
-      "min": 7517
-     },
-     {
-      "name": "box-plot",
-      "kind": "element",
-      "min": 7511
+      "min": 7515
      },
      {
       "name": "tab-overload",
@@ -21959,7 +22851,7 @@
      {
       "name": "beeswarm-chart",
       "kind": "element",
-      "min": 7423
+      "min": 7421
      },
      {
       "name": "badge-pop",
@@ -21969,7 +22861,7 @@
      {
       "name": "funnel-chart",
       "kind": "element",
-      "min": 7021
+      "min": 7017
      },
      {
       "name": "sunburst-chart",
@@ -21984,7 +22876,7 @@
      {
       "name": "waterfall-chart",
       "kind": "element",
-      "min": 6948
+      "min": 6946
      },
      {
       "name": "confetti",
@@ -21994,7 +22886,7 @@
      {
       "name": "sankey-chart",
       "kind": "element",
-      "min": 6775
+      "min": 6773
      },
      {
       "name": "environment-list",
@@ -22014,17 +22906,17 @@
      {
       "name": "rose-chart",
       "kind": "element",
-      "min": 6661
+      "min": 6659
      },
      {
       "name": "bullet-chart",
       "kind": "element",
-      "min": 6642
+      "min": 6653
      },
      {
       "name": "meter-row",
       "kind": "element",
-      "min": 6489
+      "min": 6490
      },
      {
       "name": "soup-cans",
@@ -22049,7 +22941,7 @@
      {
       "name": "ridgeline-chart",
       "kind": "element",
-      "min": 6351
+      "min": 6349
      },
      {
       "name": "slider-field",
@@ -22059,7 +22951,7 @@
      {
       "name": "chord-chart",
       "kind": "element",
-      "min": 6249
+      "min": 6244
      },
      {
       "name": "stack-spread",
@@ -22069,12 +22961,12 @@
      {
       "name": "pareto-chart",
       "kind": "element",
-      "min": 6111
+      "min": 6108
      },
      {
       "name": "bump-chart",
       "kind": "element",
-      "min": 5929
+      "min": 5953
      },
      {
       "name": "checkbox",
@@ -22114,7 +23006,7 @@
      {
       "name": "marimekko-chart",
       "kind": "element",
-      "min": 4704
+      "min": 4701
      },
      {
       "name": "content-hidden",
@@ -22174,7 +23066,7 @@
      {
       "name": "progress-bar",
       "kind": "element",
-      "min": 2896
+      "min": 2897
      },
      {
       "name": "header-brand",
@@ -22244,12 +23136,17 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 70400
+      "min": 72287
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
       "kind": "other",
       "min": 16457
+     },
+     {
+      "name": "src/generative/schemas/tc-line-chart.json",
+      "kind": "other",
+      "min": 11484
      },
      {
       "name": "src/generative/schemas/tc-approval-card.json",
@@ -22262,14 +23159,39 @@
       "min": 9526
      },
      {
+      "name": "src/generative/schemas/tc-bar-chart.json",
+      "kind": "other",
+      "min": 9118
+     },
+     {
       "name": "src/generative/schemas/tc-claim-answer.json",
       "kind": "other",
       "min": 9055
      },
      {
-      "name": "src/generative/schemas/tc-line-chart.json",
+      "name": "src/generative/schemas/tc-symbol-map.json",
       "kind": "other",
-      "min": 8120
+      "min": 8763
+     },
+     {
+      "name": "src/generative/schemas/tc-choropleth-map.json",
+      "kind": "other",
+      "min": 8699
+     },
+     {
+      "name": "src/generative/schemas/tc-flow-map.json",
+      "kind": "other",
+      "min": 8672
+     },
+     {
+      "name": "src/generative/schemas/tc-candlestick-chart.json",
+      "kind": "other",
+      "min": 8543
+     },
+     {
+      "name": "src/generative/schemas/tc-bubble-chart.json",
+      "kind": "other",
+      "min": 7936
      },
      {
       "name": "src/generative/schemas/tc-mission-control.json",
@@ -22277,9 +23199,29 @@
       "min": 7773
      },
      {
-      "name": "src/generative/schemas/tc-bubble-chart.json",
+      "name": "src/generative/schemas/tc-hexbin-chart.json",
       "kind": "other",
-      "min": 7064
+      "min": 7510
+     },
+     {
+      "name": "src/generative/schemas/tc-combo-chart.json",
+      "kind": "other",
+      "min": 7353
+     },
+     {
+      "name": "src/generative/schemas/tc-network-graph.json",
+      "kind": "other",
+      "min": 7107
+     },
+     {
+      "name": "src/generative/schemas/tc-calendar-heatmap.json",
+      "kind": "other",
+      "min": 6899
+     },
+     {
+      "name": "src/generative/schemas/tc-parallel-chart.json",
+      "kind": "other",
+      "min": 6706
      },
      {
       "name": "src/generative/schemas/tc-record-list.json",
@@ -22287,29 +23229,49 @@
       "min": 6642
      },
      {
-      "name": "src/generative/schemas/tc-hexbin-chart.json",
-      "kind": "other",
-      "min": 6638
-     },
-     {
       "name": "src/generative/schemas/tc-configuration-release-control.json",
       "kind": "other",
       "min": 6605
      },
      {
-      "name": "src/generative/schemas/tc-bar-chart.json",
+      "name": "src/generative/schemas/tc-pie-chart.json",
       "kind": "other",
-      "min": 6551
+      "min": 6520
      },
      {
-      "name": "src/generative/schemas/tc-combo-chart.json",
+      "name": "src/generative/schemas/tc-horizon-chart.json",
       "kind": "other",
-      "min": 6481
+      "min": 6496
      },
      {
-      "name": "src/generative/schemas/tc-network-graph.json",
+      "name": "src/generative/schemas/tc-tile-grid-map.json",
       "kind": "other",
-      "min": 6235
+      "min": 6471
+     },
+     {
+      "name": "src/generative/schemas/tc-histogram.json",
+      "kind": "other",
+      "min": 6383
+     },
+     {
+      "name": "src/generative/schemas/tc-cohort-chart.json",
+      "kind": "other",
+      "min": 6357
+     },
+     {
+      "name": "src/generative/schemas/tc-box-plot.json",
+      "kind": "other",
+      "min": 6240
+     },
+     {
+      "name": "src/generative/schemas/tc-segmented-bar.json",
+      "kind": "other",
+      "min": 6187
+     },
+     {
+      "name": "src/generative/schemas/tc-waterfall-chart.json",
+      "kind": "other",
+      "min": 6176
      },
      {
       "name": "src/generative/schemas/tc-multi-calendar.json",
@@ -22317,14 +23279,19 @@
       "min": 6128
      },
      {
+      "name": "src/generative/schemas/tc-treemap.json",
+      "kind": "other",
+      "min": 6067
+     },
+     {
       "name": "src/generative/schemas/tc-priority-list.json",
       "kind": "other",
       "min": 6036
      },
      {
-      "name": "src/generative/schemas/tc-calendar-heatmap.json",
+      "name": "src/generative/schemas/tc-slope-chart.json",
       "kind": "other",
-      "min": 6027
+      "min": 6008
      },
      {
       "name": "src/generative/schemas/tc-session-panel.json",
@@ -22332,9 +23299,44 @@
       "min": 6004
      },
      {
-      "name": "src/generative/schemas/tc-candlestick-chart.json",
+      "name": "src/generative/schemas/tc-radial-bar-chart.json",
       "kind": "other",
-      "min": 5952
+      "min": 5996
+     },
+     {
+      "name": "src/generative/schemas/tc-dumbbell-chart.json",
+      "kind": "other",
+      "min": 5977
+     },
+     {
+      "name": "src/generative/schemas/tc-pareto-chart.json",
+      "kind": "other",
+      "min": 5959
+     },
+     {
+      "name": "src/generative/schemas/tc-waffle-chart.json",
+      "kind": "other",
+      "min": 5948
+     },
+     {
+      "name": "src/generative/schemas/tc-sunburst-chart.json",
+      "kind": "other",
+      "min": 5945
+     },
+     {
+      "name": "src/generative/schemas/tc-rose-chart.json",
+      "kind": "other",
+      "min": 5943
+     },
+     {
+      "name": "src/generative/schemas/tc-ridgeline-chart.json",
+      "kind": "other",
+      "min": 5938
+     },
+     {
+      "name": "src/generative/schemas/tc-funnel-chart.json",
+      "kind": "other",
+      "min": 5924
      },
      {
       "name": "src/generative/schemas/tc-playbook-canvas.json",
@@ -22347,9 +23349,19 @@
       "min": 5901
      },
      {
-      "name": "src/generative/schemas/tc-parallel-chart.json",
+      "name": "src/generative/schemas/tc-bullet-chart.json",
       "kind": "other",
-      "min": 5834
+      "min": 5879
+     },
+     {
+      "name": "src/generative/schemas/tc-beeswarm-chart.json",
+      "kind": "other",
+      "min": 5800
+     },
+     {
+      "name": "src/generative/schemas/tc-venn-diagram.json",
+      "kind": "other",
+      "min": 5746
      },
      {
       "name": "src/generative/validate.ts",
@@ -22357,9 +23369,19 @@
       "min": 5731
      },
      {
-      "name": "src/generative/schemas/tc-pie-chart.json",
+      "name": "src/generative/schemas/tc-chord-chart.json",
       "kind": "other",
-      "min": 5648
+      "min": 5671
+     },
+     {
+      "name": "src/generative/schemas/tc-sankey-chart.json",
+      "kind": "other",
+      "min": 5653
+     },
+     {
+      "name": "src/generative/schemas/tc-bump-chart.json",
+      "kind": "other",
+      "min": 5607
      },
      {
       "name": "src/generative/schemas/tc-case-review.json",
@@ -22367,9 +23389,9 @@
       "min": 5581
      },
      {
-      "name": "src/generative/schemas/tc-histogram.json",
+      "name": "src/generative/schemas/tc-marimekko-chart.json",
       "kind": "other",
-      "min": 5511
+      "min": 5531
      },
      {
       "name": "src/generative/schemas/tc-flow-builder.json",
@@ -22387,16 +23409,6 @@
       "min": 5432
      },
      {
-      "name": "src/generative/schemas/tc-segmented-bar.json",
-      "kind": "other",
-      "min": 5315
-     },
-     {
-      "name": "src/generative/schemas/tc-waterfall-chart.json",
-      "kind": "other",
-      "min": 5304
-     },
-     {
       "name": "src/generative/schemas/tc-org-unit-card.json",
       "kind": "other",
       "min": 5296
@@ -22410,11 +23422,6 @@
       "name": "src/generative/schemas/tc-evaluation-dataset-editor.json",
       "kind": "other",
       "min": 5243
-     },
-     {
-      "name": "src/generative/schemas/tc-treemap.json",
-      "kind": "other",
-      "min": 5195
      },
      {
       "name": "src/generative/schemas/tc-schema-fields.json",
@@ -22432,34 +23439,9 @@
       "min": 5142
      },
      {
-      "name": "src/generative/schemas/tc-slope-chart.json",
-      "kind": "other",
-      "min": 5136
-     },
-     {
-      "name": "src/generative/schemas/tc-box-plot.json",
-      "kind": "other",
-      "min": 5131
-     },
-     {
-      "name": "src/generative/schemas/tc-radial-bar-chart.json",
-      "kind": "other",
-      "min": 5124
-     },
-     {
-      "name": "src/generative/schemas/tc-dumbbell-chart.json",
-      "kind": "other",
-      "min": 5105
-     },
-     {
       "name": "src/generative/schemas/tc-review-center.json",
       "kind": "other",
       "min": 5104
-     },
-     {
-      "name": "src/generative/schemas/tc-pareto-chart.json",
-      "kind": "other",
-      "min": 5087
      },
      {
       "name": "src/generative/schemas/tc-validity-badge.json",
@@ -22467,44 +23449,9 @@
       "min": 5080
      },
      {
-      "name": "src/generative/schemas/tc-waffle-chart.json",
-      "kind": "other",
-      "min": 5076
-     },
-     {
-      "name": "src/generative/schemas/tc-sunburst-chart.json",
-      "kind": "other",
-      "min": 5073
-     },
-     {
       "name": "src/vendor/agent-face/element/agent-face.ts",
       "kind": "other",
       "min": 5071
-     },
-     {
-      "name": "src/generative/schemas/tc-rose-chart.json",
-      "kind": "other",
-      "min": 5071
-     },
-     {
-      "name": "src/generative/schemas/tc-ridgeline-chart.json",
-      "kind": "other",
-      "min": 5066
-     },
-     {
-      "name": "src/generative/schemas/tc-funnel-chart.json",
-      "kind": "other",
-      "min": 5052
-     },
-     {
-      "name": "src/generative/schemas/tc-bullet-chart.json",
-      "kind": "other",
-      "min": 5007
-     },
-     {
-      "name": "src/generative/schemas/tc-beeswarm-chart.json",
-      "kind": "other",
-      "min": 4928
      },
      {
       "name": "src/generative/schemas/tc-data-handling-policy.json",
@@ -22517,24 +23464,9 @@
       "min": 4891
      },
      {
-      "name": "src/generative/schemas/tc-venn-diagram.json",
-      "kind": "other",
-      "min": 4874
-     },
-     {
       "name": "src/generative/schemas/tc-live-session.json",
       "kind": "other",
       "min": 4866
-     },
-     {
-      "name": "src/generative/schemas/tc-chord-chart.json",
-      "kind": "other",
-      "min": 4799
-     },
-     {
-      "name": "src/generative/schemas/tc-sankey-chart.json",
-      "kind": "other",
-      "min": 4781
      },
      {
       "name": "src/vendor/agent-face/engine/engine.ts",
@@ -22552,19 +23484,9 @@
       "min": 4742
      },
      {
-      "name": "src/generative/schemas/tc-bump-chart.json",
-      "kind": "other",
-      "min": 4735
-     },
-     {
       "name": "src/generative/schemas/tc-pull-request.json",
       "kind": "other",
       "min": 4668
-     },
-     {
-      "name": "src/generative/schemas/tc-marimekko-chart.json",
-      "kind": "other",
-      "min": 4659
      },
      {
       "name": "src/generative/schemas/tc-red-team-finding.json",
@@ -24348,12 +25270,12 @@
      }
     ],
     "withoutLit": {
-     "min": 11203566,
-     "gzip": 2803380
+     "min": 11403529,
+     "gzip": 2892524
     },
     "withLit": {
-     "min": 11128109,
-     "gzip": 2777548
+     "min": 11326977,
+     "gzip": 2864070
     }
    },
    "render": {
@@ -26107,8 +27029,8 @@
    }
   },
   "hexbin-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "70302b792b922fb7",
+   "measuredAt": "2026-12-06",
+   "hash": "85e655e823d1c2df",
    "bundle": {
     "own": {
      "min": 10808,
@@ -26123,7 +27045,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27856
+      "min": 29851
      },
      {
       "name": "internal/popover",
@@ -26141,6 +27063,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3164
@@ -26154,6 +27081,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/format",
@@ -26222,21 +27154,21 @@
      }
     ],
     "withoutLit": {
-     "min": 74614,
-     "gzip": 25814
+     "min": 82631,
+     "gzip": 27965
     },
     "withLit": {
-     "min": 94673,
-     "gzip": 32251
+     "min": 102626,
+     "gzip": 34355
     }
    },
    "render": {
     "tag": "tc-hexbin-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 19,
-    "first": 4.6,
-    "update": 3.6,
+    "cold": 10.1,
+    "first": 3.2,
+    "update": 2.8,
     "updateKind": "one item of data replaced",
     "nodes": 184,
     "scale": {
@@ -26245,14 +27177,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1,
+       "first": 1.1,
        "update": 0.2,
        "nodes": 112
       },
       {
        "items": 1000,
-       "first": 1.1,
-       "update": 0.4,
+       "first": 1.3,
+       "update": 0.3,
        "nodes": 151
       }
      ]
@@ -26284,8 +27216,8 @@
    }
   },
   "histogram": {
-   "measuredAt": "2026-12-05",
-   "hash": "6e66adcb502f10f5",
+   "measuredAt": "2026-12-06",
+   "hash": "3b73b7a0ab8aaef9",
    "bundle": {
     "own": {
      "min": 10508,
@@ -26300,7 +27232,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27911
+      "min": 29906
      },
      {
       "name": "internal/popover",
@@ -26316,6 +27248,11 @@
       "name": "internal/card-head",
       "kind": "internal",
       "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -26336,6 +27273,11 @@
       "name": "internal/chart/geometry",
       "kind": "internal",
       "min": 1698
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/format",
@@ -26414,21 +27356,21 @@
      }
     ],
     "withoutLit": {
-     "min": 77804,
-     "gzip": 27284
+     "min": 85821,
+     "gzip": 29403
     },
     "withLit": {
-     "min": 97874,
-     "gzip": 33727
+     "min": 105827,
+     "gzip": 35787
     }
    },
    "render": {
     "tag": "tc-histogram",
     "source": "demo",
     "runs": 7,
-    "cold": 18.1,
-    "first": 2.3,
-    "update": 1.1,
+    "cold": 11,
+    "first": 1.2,
+    "update": 0.8,
     "updateKind": "one item of data replaced",
     "nodes": 88,
     "scale": {
@@ -26437,13 +27379,13 @@
      "points": [
       {
        "items": 100,
-       "first": 1.2,
-       "update": 0.2,
+       "first": 1,
+       "update": 0.3,
        "nodes": 82
       },
       {
        "items": 1000,
-       "first": 2.1,
+       "first": 1.9,
        "update": 1,
        "nodes": 142
       }
@@ -26473,6 +27415,204 @@
      "ResizeObserver loop completed with undelivered notifications.",
      "ResizeObserver loop completed with undelivered notifications."
     ]
+   }
+  },
+  "horizon-chart": {
+   "measuredAt": "2026-12-06",
+   "hash": "23c1b67a8b438c21",
+   "bundle": {
+    "own": {
+     "min": 15665,
+     "gzip": 6691
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19551
+     },
+     {
+      "name": "internal/chart/element",
+      "kind": "internal",
+      "min": 29853
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9275
+     },
+     {
+      "name": "internal/chart/motion",
+      "kind": "internal",
+      "min": 5210
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
+      "name": "internal/chart/svg-export",
+      "kind": "internal",
+      "min": 3165
+     },
+     {
+      "name": "internal/chart/format",
+      "kind": "internal",
+      "min": 2315
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2130
+     },
+     {
+      "name": "internal/chart/series",
+      "kind": "internal",
+      "min": 1983
+     },
+     {
+      "name": "internal/chart/motion-controller",
+      "kind": "internal",
+      "min": 1897
+     },
+     {
+      "name": "internal/chart/scale",
+      "kind": "internal",
+      "min": 1736
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/chart/grid-table",
+      "kind": "internal",
+      "min": 1111
+     },
+     {
+      "name": "internal/chart/text",
+      "kind": "internal",
+      "min": 1092
+     },
+     {
+      "name": "internal/chart/accessor",
+      "kind": "internal",
+      "min": 849
+     },
+     {
+      "name": "internal/csv",
+      "kind": "internal",
+      "min": 673
+     },
+     {
+      "name": "internal/chart/canvas",
+      "kind": "internal",
+      "min": 647
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 445
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/chart/axis",
+      "kind": "internal",
+      "min": 360
+     },
+     {
+      "name": "internal/chart/lazy",
+      "kind": "internal",
+      "min": 345
+     },
+     {
+      "name": "internal/chart/parse",
+      "kind": "internal",
+      "min": 293
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "internal/chart/i18n",
+      "kind": "internal",
+      "min": 53
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
+     }
+    ],
+    "withoutLit": {
+     "min": 91959,
+     "gzip": 31229
+    },
+    "withLit": {
+     "min": 112250,
+     "gzip": 37687
+    }
+   },
+   "render": {
+    "tag": "tc-horizon-chart",
+    "source": "demo",
+    "runs": 7,
+    "cold": 10.7,
+    "first": 21.4,
+    "update": 7.7,
+    "updateKind": "one item of data replaced",
+    "nodes": 4592,
+    "scale": {
+     "property": "data",
+     "demoItems": 4032,
+     "points": [
+      {
+       "items": 100,
+       "first": 2.2,
+       "update": 0.6,
+       "nodes": 527
+      },
+      {
+       "items": 1000,
+       "first": 6.8,
+       "update": 2.2,
+       "nodes": 1568
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 60,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
    }
   },
   "icon-rail": {
@@ -28802,7 +29942,7 @@
   },
   "line-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "efd7e15da4bd9df7",
+   "hash": "a02d662586fc346e",
    "bundle": {
     "own": {
      "min": 4401,
@@ -28817,17 +29957,22 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27982
+      "min": 29979
      },
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 19145
+      "min": 24866
      },
      {
       "name": "internal/popover",
       "kind": "internal",
       "min": 9275
+     },
+     {
+      "name": "internal/chart/annotations",
+      "kind": "internal",
+      "min": 7739
      },
      {
       "name": "internal/chart/motion",
@@ -28842,12 +29987,17 @@
      {
       "name": "internal/chart/brush",
       "kind": "internal",
-      "min": 4387
+      "min": 4384
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
       "kind": "internal",
-      "min": 3162
+      "min": 3181
      },
      {
       "name": "internal/chart/series",
@@ -28877,12 +30027,17 @@
      {
       "name": "internal/chart/text",
       "kind": "internal",
-      "min": 1619
+      "min": 1616
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/axis",
       "kind": "internal",
-      "min": 1476
+      "min": 1473
      },
      {
       "name": "internal/chart/geometry",
@@ -28900,6 +30055,11 @@
       "min": 1329
      },
      {
+      "name": "internal/chart/live",
+      "kind": "internal",
+      "min": 927
+     },
+     {
       "name": "internal/chart/accessor",
       "kind": "internal",
       "min": 904
@@ -28907,7 +30067,7 @@
      {
       "name": "internal/chart/reference",
       "kind": "internal",
-      "min": 819
+      "min": 818
      },
      {
       "name": "internal/chart/parse",
@@ -28951,21 +30111,21 @@
      }
     ],
     "withoutLit": {
-     "min": 102951,
-     "gzip": 36097
+     "min": 125456,
+     "gzip": 42951
     },
     "withLit": {
-     "min": 122817,
-     "gzip": 42514
+     "min": 145186,
+     "gzip": 49226
     }
    },
    "render": {
     "tag": "tc-line-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9.5,
-    "first": 1.9,
-    "update": 0.7,
+    "cold": 10,
+    "first": 0.9,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
     "nodes": 55,
     "scale": {
@@ -28974,14 +30134,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2,
-       "update": 0.6,
+       "first": 0.8,
+       "update": 0.2,
        "nodes": 55
       },
       {
        "items": 1000,
-       "first": 3.1,
-       "update": 1.3,
+       "first": 1.2,
+       "update": 0.6,
        "nodes": 55
       }
      ]
@@ -30018,8 +31178,8 @@
    }
   },
   "marimekko-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "40ccdc673d70219c",
+   "measuredAt": "2026-12-06",
+   "hash": "6c55c82b7081553c",
    "bundle": {
     "own": {
      "min": 7156,
@@ -30034,7 +31194,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27856
+      "min": 29851
      },
      {
       "name": "internal/popover",
@@ -30052,6 +31212,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3165
@@ -30065,6 +31230,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -30138,21 +31308,21 @@
      }
     ],
     "withoutLit": {
-     "min": 71220,
-     "gzip": 24680
+     "min": 79237,
+     "gzip": 26699
     },
     "withLit": {
-     "min": 91281,
-     "gzip": 31050
+     "min": 99234,
+     "gzip": 33013
     }
    },
    "render": {
     "tag": "tc-marimekko-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 18,
-    "first": 2,
-    "update": 0.6,
+    "cold": 9.2,
+    "first": 0.9,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 86,
     "scale": {
@@ -30161,14 +31331,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.8,
-       "update": 0.5,
+       "first": 1,
+       "update": 0.1,
        "nodes": 86
       },
       {
        "items": 1000,
-       "first": 3.4,
-       "update": 0.8,
+       "first": 1.2,
+       "update": 0.3,
        "nodes": 86
       }
      ]
@@ -32207,8 +33377,8 @@
    }
   },
   "network-graph": {
-   "measuredAt": "2026-12-05",
-   "hash": "68301ff4614133dc",
+   "measuredAt": "2026-12-06",
+   "hash": "b7501d453279c4fd",
    "bundle": {
     "own": {
      "min": 15694,
@@ -32218,12 +33388,12 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19289
+      "min": 19293
      },
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27952
+      "min": 29944
      },
      {
       "name": "internal/popover",
@@ -32238,7 +33408,12 @@
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4633
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/force",
@@ -32253,12 +33428,17 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 2143
+      "min": 2144
      },
      {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -32298,7 +33478,7 @@
      {
       "name": "internal/look",
       "kind": "internal",
-      "min": 446
+      "min": 447
      },
      {
       "name": "internal/styles",
@@ -32332,21 +33512,21 @@
      }
     ],
     "withoutLit": {
-     "min": 82859,
-     "gzip": 29180
+     "min": 90876,
+     "gzip": 31227
     },
     "withLit": {
-     "min": 102876,
-     "gzip": 35570
+     "min": 110828,
+     "gzip": 37569
     }
    },
    "render": {
     "tag": "tc-network-graph",
     "source": "demo",
     "runs": 7,
-    "cold": 8.9,
-    "first": 6.6,
-    "update": 4.1,
+    "cold": 11.8,
+    "first": 7.6,
+    "update": 4.2,
     "updateKind": "one item of links replaced",
     "nodes": 161,
     "scale": {
@@ -32355,14 +33535,14 @@
      "points": [
       {
        "items": 100,
-       "first": 6.6,
-       "update": 3.3,
+       "first": 7.1,
+       "update": 3.5,
        "nodes": 161
       },
       {
        "items": 1000,
-       "first": 6.4,
-       "update": 3.3,
+       "first": 7.1,
+       "update": 3.7,
        "nodes": 161
       }
      ]
@@ -34114,8 +35294,8 @@
    }
   },
   "parallel-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "146299c50a62c1de",
+   "measuredAt": "2026-12-06",
+   "hash": "6a13e11c06a5bbe8",
    "bundle": {
     "own": {
      "min": 10518,
@@ -34130,7 +35310,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27856
+      "min": 29851
      },
      {
       "name": "internal/popover",
@@ -34148,6 +35328,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3162
@@ -34161,6 +35346,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -34244,21 +35434,21 @@
      }
     ],
     "withoutLit": {
-     "min": 74638,
-     "gzip": 25838
+     "min": 82656,
+     "gzip": 27865
     },
     "withLit": {
-     "min": 94682,
-     "gzip": 32196
+     "min": 102635,
+     "gzip": 34183
     }
    },
    "render": {
     "tag": "tc-parallel-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9.6,
-    "first": 2,
-    "update": 0.5,
+    "cold": 10.2,
+    "first": 0.8,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 57,
     "scale": {
@@ -34267,14 +35457,14 @@
      "points": [
       {
        "items": 100,
-       "first": 5,
-       "update": 1,
+       "first": 2.1,
+       "update": 0.4,
        "nodes": 209
       },
       {
        "items": 1000,
-       "first": 8.6,
-       "update": 4.3,
+       "first": 3.7,
+       "update": 2.2,
        "nodes": 209
       }
      ]
@@ -34307,7 +35497,7 @@
   },
   "pareto-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "ff6aeb0518625e20",
+   "hash": "97f72341d2bb8162",
    "bundle": {
     "own": {
      "min": 8475,
@@ -34322,7 +35512,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27910
+      "min": 29905
      },
      {
       "name": "internal/popover",
@@ -34338,6 +35528,11 @@
       "name": "internal/card-head",
       "kind": "internal",
       "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -34358,6 +35553,11 @@
       "name": "internal/chart/geometry",
       "kind": "internal",
       "min": 1639
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/axis",
@@ -34426,21 +35626,21 @@
      }
     ],
     "withoutLit": {
-     "min": 74025,
-     "gzip": 25846
+     "min": 82043,
+     "gzip": 27956
     },
     "withLit": {
-     "min": 94095,
-     "gzip": 32279
+     "min": 102048,
+     "gzip": 34311
     }
    },
    "render": {
     "tag": "tc-pareto-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.7,
-    "first": 0.6,
-    "update": 0.2,
+    "cold": 11.7,
+    "first": 0.8,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 56,
     "scale": {
@@ -34449,21 +35649,21 @@
      "points": [
       {
        "items": 100,
-       "first": 1.9,
-       "update": 0.4,
+       "first": 1.6,
+       "update": 0.3,
        "nodes": 217
       },
       {
        "items": 1000,
-       "first": 3.3,
-       "update": 1.7,
+       "first": 3.9,
+       "update": 1.9,
        "nodes": 217
       }
      ]
     },
     "idle": {
      "visible": {
-      "frames": 58,
+      "frames": 59,
       "timers": 0
      },
      "away": {
@@ -34711,7 +35911,7 @@
   },
   "pie-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "4371786a9fc3bfbd",
+   "hash": "7d4e530ca218f43b",
    "bundle": {
     "own": {
      "min": 3760,
@@ -34721,12 +35921,12 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19282
+      "min": 19288
      },
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27973
+      "min": 29965
      },
      {
       "name": "internal/popover",
@@ -34746,7 +35946,12 @@
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4633
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -34767,6 +35972,11 @@
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 1619
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -34830,21 +36040,21 @@
      }
     ],
     "withoutLit": {
-     "min": 74438,
-     "gzip": 25646
+     "min": 82455,
+     "gzip": 27621
     },
     "withLit": {
-     "min": 94433,
-     "gzip": 32010
+     "min": 102385,
+     "gzip": 33951
     }
    },
    "render": {
     "tag": "tc-pie-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 18,
-    "first": 1.9,
-    "update": 0.4,
+    "cold": 10.4,
+    "first": 0.7,
+    "update": 0.2,
     "updateKind": "one item of data replaced",
     "nodes": 47,
     "scale": {
@@ -34853,21 +36063,21 @@
      "points": [
       {
        "items": 100,
-       "first": 5.9,
-       "update": 1.3,
+       "first": 2.1,
+       "update": 0.4,
        "nodes": 214
       },
       {
        "items": 1000,
-       "first": 7.8,
-       "update": 3.4,
+       "first": 3.8,
+       "update": 1.9,
        "nodes": 214
       }
      ]
     },
     "idle": {
      "visible": {
-      "frames": 52,
+      "frames": 53,
       "timers": 0
      },
      "away": {
@@ -37714,8 +38924,8 @@
    }
   },
   "radial-bar-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "b6012a20a6186728",
+   "measuredAt": "2026-12-06",
+   "hash": "898e1ca796d65d1e",
    "bundle": {
     "own": {
      "min": 13571,
@@ -37730,7 +38940,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27941
+      "min": 29935
      },
      {
       "name": "internal/popover",
@@ -37748,6 +38958,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3170
@@ -37761,6 +38976,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -37829,20 +39049,20 @@
      }
     ],
     "withoutLit": {
-     "min": 76301,
-     "gzip": 25401
+     "min": 84319,
+     "gzip": 27465
     },
     "withLit": {
-     "min": 96352,
-     "gzip": 31767
+     "min": 104304,
+     "gzip": 33784
     }
    },
    "render": {
     "tag": "tc-radial-bar-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9.1,
-    "first": 0.7,
+    "cold": 10.5,
+    "first": 0.6,
     "update": 0.2,
     "updateKind": "one item of data replaced",
     "nodes": 41,
@@ -37852,14 +39072,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.7,
-       "update": 0.2,
+       "first": 2.2,
+       "update": 0.4,
        "nodes": 208
       },
       {
        "items": 1000,
-       "first": 3.5,
-       "update": 1.2,
+       "first": 4.2,
+       "update": 1.4,
        "nodes": 208
       }
      ]
@@ -40334,8 +41554,8 @@
    }
   },
   "ridgeline-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "74fe85b1a5ccb0f7",
+   "measuredAt": "2026-12-06",
+   "hash": "9c5881f007de0e11",
    "bundle": {
     "own": {
      "min": 8815,
@@ -40350,7 +41570,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27910
+      "min": 29905
      },
      {
       "name": "internal/popover",
@@ -40368,6 +41588,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3167
@@ -40381,6 +41606,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/format",
@@ -40459,21 +41689,21 @@
      }
     ],
     "withoutLit": {
-     "min": 73590,
-     "gzip": 25561
+     "min": 81608,
+     "gzip": 27749
     },
     "withLit": {
-     "min": 93681,
-     "gzip": 31989
+     "min": 101634,
+     "gzip": 34130
     }
    },
    "render": {
     "tag": "tc-ridgeline-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9.2,
-    "first": 1.1,
-    "update": 0.6,
+    "cold": 9.1,
+    "first": 0.9,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
     "nodes": 43,
     "scale": {
@@ -40482,13 +41712,13 @@
      "points": [
       {
        "items": 100,
-       "first": 0.7,
-       "update": 0.1,
+       "first": 0.6,
+       "update": 0.2,
        "nodes": 31
       },
       {
        "items": 1000,
-       "first": 1.3,
+       "first": 1,
        "update": 0.6,
        "nodes": 43
       }
@@ -40816,8 +42046,8 @@
    }
   },
   "rose-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "d7959cc5cce66b49",
+   "measuredAt": "2026-12-06",
+   "hash": "9ecdb0cccdf4d6d4",
    "bundle": {
     "own": {
      "min": 9069,
@@ -40832,7 +42062,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27946
+      "min": 29941
      },
      {
       "name": "internal/popover",
@@ -40850,6 +42080,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3167
@@ -40863,6 +42098,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/format",
@@ -40936,21 +42176,21 @@
      }
     ],
     "withoutLit": {
-     "min": 73162,
-     "gzip": 25398
+     "min": 81179,
+     "gzip": 27563
     },
     "withLit": {
-     "min": 93220,
-     "gzip": 31820
+     "min": 101173,
+     "gzip": 33921
     }
    },
    "render": {
     "tag": "tc-rose-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9,
-    "first": 0.8,
-    "update": 0.3,
+    "cold": 9.9,
+    "first": 0.7,
+    "update": 0.2,
     "updateKind": "one item of data replaced",
     "nodes": 69,
     "scale": {
@@ -40965,7 +42205,7 @@
       },
       {
        "items": 1000,
-       "first": 1.1,
+       "first": 0.9,
        "update": 0.2,
        "nodes": 69
       }
@@ -41900,8 +43140,8 @@
    }
   },
   "sankey-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "79402767b9963f5c",
+   "measuredAt": "2026-12-06",
+   "hash": "c50a3acc8598b5ca",
    "bundle": {
     "own": {
      "min": 9232,
@@ -41911,12 +43151,12 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 19289
+      "min": 19288
      },
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27915
+      "min": 29908
      },
      {
       "name": "internal/popover",
@@ -41931,7 +43171,12 @@
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4633
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -41946,12 +43191,17 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 2130
+      "min": 2131
      },
      {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -41991,7 +43241,7 @@
      {
       "name": "internal/look",
       "kind": "internal",
-      "min": 445
+      "min": 446
      },
      {
       "name": "internal/styles",
@@ -42025,21 +43275,21 @@
      }
     ],
     "withoutLit": {
-     "min": 75178,
-     "gzip": 25929
+     "min": 83195,
+     "gzip": 27926
     },
     "withLit": {
-     "min": 95245,
-     "gzip": 32333
+     "min": 103196,
+     "gzip": 34268
     }
    },
    "render": {
     "tag": "tc-sankey-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.9,
-    "first": 1,
-    "update": 0.4,
+    "cold": 12,
+    "first": 1.2,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
     "nodes": 114,
     "scale": {
@@ -42048,14 +43298,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.9,
-       "update": 0.4,
+       "first": 2,
+       "update": 0.5,
        "nodes": 215
       },
       {
        "items": 1000,
-       "first": 3.4,
-       "update": 1.8,
+       "first": 3.7,
+       "update": 1.9,
        "nodes": 215
       }
      ]
@@ -43317,7 +44567,7 @@
   },
   "segmented-bar": {
    "measuredAt": "2026-12-06",
-   "hash": "ec9fcfff04e48a77",
+   "hash": "dedba6c83b3fbc77",
    "bundle": {
     "own": {
      "min": 10056,
@@ -43332,7 +44582,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27946
+      "min": 29941
      },
      {
       "name": "internal/popover",
@@ -43350,6 +44600,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3173
@@ -43363,6 +44618,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -43441,21 +44701,21 @@
      }
     ],
     "withoutLit": {
-     "min": 73609,
-     "gzip": 25002
+     "min": 81630,
+     "gzip": 27008
     },
     "withLit": {
-     "min": 93665,
-     "gzip": 31338
+     "min": 101618,
+     "gzip": 33302
     }
    },
    "render": {
     "tag": "tc-segmented-bar",
     "source": "demo",
     "runs": 7,
-    "cold": 8.7,
-    "first": 0.6,
-    "update": 0.3,
+    "cold": 12.2,
+    "first": 0.7,
+    "update": 0.2,
     "updateKind": "one item of data replaced",
     "nodes": 48,
     "scale": {
@@ -43464,14 +44724,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.7,
+       "first": 1.9,
        "update": 0.3,
        "nodes": 215
       },
       {
        "items": 1000,
-       "first": 3.5,
-       "update": 1.1,
+       "first": 4.2,
+       "update": 1.8,
        "nodes": 215
       }
      ]
@@ -45638,8 +46898,8 @@
    }
   },
   "slope-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "887e6e1f4cecacbf",
+   "measuredAt": "2026-12-06",
+   "hash": "b008c7f421e5aa10",
    "bundle": {
     "own": {
      "min": 8831,
@@ -45654,7 +46914,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27910
+      "min": 29905
      },
      {
       "name": "internal/popover",
@@ -45670,6 +46930,11 @@
       "name": "internal/card-head",
       "kind": "internal",
       "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -45690,6 +46955,11 @@
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 1681
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -45753,20 +47023,20 @@
      }
     ],
     "withoutLit": {
-     "min": 72833,
-     "gzip": 25113
+     "min": 80849,
+     "gzip": 27230
     },
     "withLit": {
-     "min": 92904,
-     "gzip": 31509
+     "min": 100857,
+     "gzip": 33593
     }
    },
    "render": {
     "tag": "tc-slope-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 17.8,
-    "first": 0.6,
+    "cold": 9.6,
+    "first": 0.7,
     "update": 0.2,
     "updateKind": "one item of data replaced",
     "nodes": 42,
@@ -45777,13 +47047,13 @@
       {
        "items": 100,
        "first": 1.9,
-       "update": 0.4,
+       "update": 0.5,
        "nodes": 209
       },
       {
        "items": 1000,
-       "first": 5,
-       "update": 2.4,
+       "first": 5.3,
+       "update": 2.6,
        "nodes": 209
       }
      ]
@@ -45816,7 +47086,7 @@
   },
   "small-multiples": {
    "measuredAt": "2026-12-06",
-   "hash": "9d427ad6b926d572",
+   "hash": "394f3fe86f0ec1f4",
    "bundle": {
     "own": {
      "min": 15359,
@@ -45826,430 +47096,510 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 22412
+      "min": 22377
      },
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 28186
+      "min": 30208
      },
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 19383
+      "min": 25274
      },
      {
       "name": "internal/chart/spec",
       "kind": "internal",
-      "min": 17320
+      "min": 20022
      },
      {
       "name": "internal/chart/calendar-month",
       "kind": "internal",
-      "min": 9766
+      "min": 9765
      },
      {
       "name": "internal/popover",
       "kind": "internal",
-      "min": 9307
+      "min": 9306
      },
      {
       "name": "internal/gauge-parts",
       "kind": "internal",
-      "min": 9258
+      "min": 9257
+     },
+     {
+      "name": "internal/chart/annotations",
+      "kind": "internal",
+      "min": 8107
      },
      {
       "name": "internal/heatmap-layouts",
       "kind": "internal",
-      "min": 6963
+      "min": 6962
      },
      {
       "name": "internal/chart/pie",
       "kind": "internal",
-      "min": 6486
+      "min": 6487
      },
      {
       "name": "internal/chart/motion",
       "kind": "internal",
-      "min": 5232
+      "min": 5231
      },
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4666
+      "min": 4665
      },
      {
       "name": "internal/chart/brush",
       "kind": "internal",
-      "min": 4430
+      "min": 4429
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4399
      },
      {
       "name": "internal/chart/force",
       "kind": "internal",
-      "min": 4378
+      "min": 4361
+     },
+     {
+      "name": "internal/symbol-map-css",
+      "kind": "internal",
+      "min": 4267
      },
      {
       "name": "internal/chart/stats",
       "kind": "internal",
-      "min": 3577
+      "min": 3576
      },
      {
       "name": "internal/chart/parse",
       "kind": "internal",
-      "min": 3387
+      "min": 3386
+     },
+     {
+      "name": "internal/geo",
+      "kind": "internal",
+      "min": 3364
      },
      {
       "name": "internal/chart/geometry",
       "kind": "internal",
-      "min": 3303
+      "min": 3302
+     },
+     {
+      "name": "internal/map-kit",
+      "kind": "internal",
+      "min": 3300
      },
      {
       "name": "internal/chart/scale",
       "kind": "internal",
-      "min": 3298
+      "min": 3297
      },
      {
       "name": "internal/chart/svg-export",
       "kind": "internal",
-      "min": 3203
+      "min": 3202
      },
      {
       "name": "internal/chart/sankey",
       "kind": "internal",
-      "min": 3059
+      "min": 3080
      },
      {
       "name": "internal/chart/series",
       "kind": "internal",
-      "min": 2569
-     },
-     {
-      "name": "internal/chart/format",
-      "kind": "internal",
-      "min": 2428
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 2208
-     },
-     {
-      "name": "internal/chart/text",
-      "kind": "internal",
-      "min": 2168
-     },
-     {
-      "name": "internal/chart/hierarchy",
-      "kind": "internal",
-      "min": 2154
+      "min": 2568
      },
      {
       "name": "internal/chart/loaders",
       "kind": "internal",
-      "min": 2135
+      "min": 2493
+     },
+     {
+      "name": "internal/chart/format",
+      "kind": "internal",
+      "min": 2427
+     },
+     {
+      "name": "internal/flow-map-css",
+      "kind": "internal",
+      "min": 2305
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2207
+     },
+     {
+      "name": "internal/chart/text",
+      "kind": "internal",
+      "min": 2167
+     },
+     {
+      "name": "internal/chart/hierarchy",
+      "kind": "internal",
+      "min": 2153
      },
      {
       "name": "internal/chart/axis",
       "kind": "internal",
-      "min": 1942
+      "min": 1941
      },
      {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
-      "min": 1917
+      "min": 1916
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1611
      },
      {
       "name": "internal/kit",
       "kind": "internal",
-      "min": 1364
+      "min": 1363
      },
      {
       "name": "internal/chart/stack",
       "kind": "internal",
-      "min": 1347
+      "min": 1346
+     },
+     {
+      "name": "internal/tile-layouts",
+      "kind": "internal",
+      "min": 1334
+     },
+     {
+      "name": "internal/chart/grid-table",
+      "kind": "internal",
+      "min": 1131
      },
      {
       "name": "internal/chart/accessor",
       "kind": "internal",
-      "min": 1105
+      "min": 1104
      },
      {
       "name": "internal/chart/bins",
       "kind": "internal",
-      "min": 1097
+      "min": 1096
      },
      {
       "name": "internal/chart/chord",
       "kind": "internal",
-      "min": 1086
+      "min": 1085
+     },
+     {
+      "name": "internal/chart/live",
+      "kind": "internal",
+      "min": 942
      },
      {
       "name": "internal/chart/hexbin",
       "kind": "internal",
-      "min": 935
+      "min": 934
      },
      {
       "name": "internal/chart/reference",
       "kind": "internal",
-      "min": 854
+      "min": 853
      },
      {
       "name": "internal/csv",
       "kind": "internal",
-      "min": 689
+      "min": 688
      },
      {
       "name": "internal/chart/canvas",
       "kind": "internal",
-      "min": 668
+      "min": 667
      },
      {
       "name": "internal/rolling-number",
       "kind": "internal",
-      "min": 637
+      "min": 636
      },
      {
       "name": "internal/chart/highlight",
       "kind": "internal",
-      "min": 612
+      "min": 611
      },
      {
       "name": "internal/look",
       "kind": "internal",
-      "min": 481
+      "min": 480
      },
      {
       "name": "internal/styles",
       "kind": "internal",
-      "min": 457
+      "min": 456
      },
      {
       "name": "internal/chart/lazy",
       "kind": "internal",
-      "min": 363
+      "min": 362
      },
      {
       "name": "internal/controllers",
       "kind": "internal",
-      "min": 147
+      "min": 146
      },
      {
       "name": "internal/activity-scale",
       "kind": "internal",
-      "min": 143
+      "min": 142
      },
      {
       "name": "internal/util",
       "kind": "internal",
-      "min": 131
+      "min": 130
      },
      {
       "name": "internal/chart/i18n",
       "kind": "internal",
-      "min": 71
+      "min": 70
      },
      {
       "name": "heatmap",
       "kind": "element",
-      "min": 29872
+      "min": 29871
      },
      {
       "name": "gauge",
       "kind": "element",
-      "min": 21301
+      "min": 21300
      },
      {
       "name": "bubble-chart",
       "kind": "element",
-      "min": 17232
+      "min": 17229
      },
      {
       "name": "candlestick-chart",
       "kind": "element",
-      "min": 15828
+      "min": 16779
      },
      {
       "name": "radar-chart",
       "kind": "element",
-      "min": 14973
+      "min": 14972
      },
      {
       "name": "sparkline",
       "kind": "element",
-      "min": 14800
+      "min": 14799
      },
      {
       "name": "calendar-heatmap",
       "kind": "element",
-      "min": 14558
-     },
-     {
-      "name": "network-graph",
-      "kind": "element",
-      "min": 13107
+      "min": 14556
      },
      {
       "name": "bar-chart",
       "kind": "element",
-      "min": 12014
+      "min": 13724
+     },
+     {
+      "name": "cohort-chart",
+      "kind": "element",
+      "min": 13608
+     },
+     {
+      "name": "symbol-map",
+      "kind": "element",
+      "min": 13398
+     },
+     {
+      "name": "network-graph",
+      "kind": "element",
+      "min": 13135
+     },
+     {
+      "name": "horizon-chart",
+      "kind": "element",
+      "min": 13023
      },
      {
       "name": "radial-bar-chart",
       "kind": "element",
-      "min": 11158
+      "min": 11157
+     },
+     {
+      "name": "flow-map",
+      "kind": "element",
+      "min": 11002
      },
      {
       "name": "combo-chart",
       "kind": "element",
-      "min": 10712
+      "min": 10716
      },
      {
-      "name": "venn-diagram",
+      "name": "choropleth-map",
       "kind": "element",
-      "min": 9582
-     },
-     {
-      "name": "hexbin-chart",
-      "kind": "element",
-      "min": 8352
-     },
-     {
-      "name": "parallel-chart",
-      "kind": "element",
-      "min": 7893
-     },
-     {
-      "name": "histogram",
-      "kind": "element",
-      "min": 7829
-     },
-     {
-      "name": "segmented-bar",
-      "kind": "element",
-      "min": 7628
-     },
-     {
-      "name": "waffle-chart",
-      "kind": "element",
-      "min": 7405
+      "min": 10096
      },
      {
       "name": "box-plot",
       "kind": "element",
-      "min": 7385
+      "min": 10064
+     },
+     {
+      "name": "venn-diagram",
+      "kind": "element",
+      "min": 9571
+     },
+     {
+      "name": "tile-grid-map",
+      "kind": "element",
+      "min": 8896
+     },
+     {
+      "name": "hexbin-chart",
+      "kind": "element",
+      "min": 8406
+     },
+     {
+      "name": "parallel-chart",
+      "kind": "element",
+      "min": 7892
+     },
+     {
+      "name": "histogram",
+      "kind": "element",
+      "min": 7804
+     },
+     {
+      "name": "segmented-bar",
+      "kind": "element",
+      "min": 7627
+     },
+     {
+      "name": "waffle-chart",
+      "kind": "element",
+      "min": 7404
      },
      {
       "name": "beeswarm-chart",
       "kind": "element",
-      "min": 7297
+      "min": 7300
      },
      {
       "name": "sunburst-chart",
       "kind": "element",
-      "min": 6934
+      "min": 6933
      },
      {
       "name": "funnel-chart",
       "kind": "element",
-      "min": 6909
+      "min": 6908
      },
      {
       "name": "waterfall-chart",
       "kind": "element",
-      "min": 6875
+      "min": 6874
      },
      {
       "name": "sankey-chart",
       "kind": "element",
-      "min": 6709
+      "min": 6710
      },
      {
       "name": "dumbbell-chart",
       "kind": "element",
-      "min": 6615
+      "min": 6614
      },
      {
       "name": "bullet-chart",
       "kind": "element",
-      "min": 6610
+      "min": 6609
      },
      {
       "name": "rose-chart",
       "kind": "element",
-      "min": 6508
+      "min": 6485
      },
      {
       "name": "slope-chart",
       "kind": "element",
-      "min": 6388
+      "min": 6387
      },
      {
       "name": "ridgeline-chart",
       "kind": "element",
-      "min": 6217
+      "min": 6219
      },
      {
       "name": "chord-chart",
       "kind": "element",
-      "min": 6193
+      "min": 6192
      },
      {
       "name": "pareto-chart",
       "kind": "element",
-      "min": 6023
+      "min": 6024
      },
      {
       "name": "bump-chart",
       "kind": "element",
-      "min": 5912
+      "min": 5911
      },
      {
       "name": "treemap",
       "kind": "element",
-      "min": 5419
+      "min": 5418
      },
      {
       "name": "marimekko-chart",
       "kind": "element",
-      "min": 4649
+      "min": 4647
      },
      {
       "name": "line-chart",
       "kind": "element",
-      "min": 2376
+      "min": 2375
      },
      {
       "name": "pie-chart",
       "kind": "element",
-      "min": 1731
+      "min": 1730
      },
      {
       "name": "src/internal/reduced-motion.ts",
       "kind": "other",
-      "min": 112
+      "min": 111
      },
      {
       "name": "src/internal/ease.ts",
       "kind": "other",
-      "min": 44
+      "min": 43
      }
     ],
     "withoutLit": {
-     "min": 526089,
-     "gzip": 169165
+     "min": 644175,
+     "gzip": 207265
     },
     "withLit": {
-     "min": 545192,
-     "gzip": 175015
+     "min": 662229,
+     "gzip": 212777
     }
    },
    "render": {
     "tag": "tc-small-multiples",
     "source": "demo",
     "runs": 7,
-    "cold": 8.1,
-    "first": 0.5,
-    "update": 0.9,
+    "cold": 9.9,
+    "first": 0.4,
+    "update": 0.8,
     "updateKind": "re-render with the same data",
     "nodes": 16,
     "scale": null,
@@ -47681,7 +49031,7 @@
   },
   "sunburst-chart": {
    "measuredAt": "2026-12-06",
-   "hash": "59bffd5420ed5b5f",
+   "hash": "9b3f0c8a827012cc",
    "bundle": {
     "own": {
      "min": 9373,
@@ -47696,7 +49046,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27856
+      "min": 29851
      },
      {
       "name": "internal/popover",
@@ -47712,6 +49062,11 @@
       "name": "internal/card-head",
       "kind": "internal",
       "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -47732,6 +49087,11 @@
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 1619
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/hierarchy",
@@ -47800,20 +49160,20 @@
      }
     ],
     "withoutLit": {
-     "min": 74345,
-     "gzip": 25868
+     "min": 82364,
+     "gzip": 27976
     },
     "withLit": {
-     "min": 94418,
-     "gzip": 32296
+     "min": 102371,
+     "gzip": 34358
     }
    },
    "render": {
     "tag": "tc-sunburst-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9,
-    "first": 0.7,
+    "cold": 9.2,
+    "first": 0.8,
     "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 83,
@@ -47823,13 +49183,13 @@
      "points": [
       {
        "items": 100,
-       "first": 0.8,
+       "first": 0.9,
        "update": 0.2,
        "nodes": 83
       },
       {
        "items": 1000,
-       "first": 0.8,
+       "first": 1,
        "update": 0.3,
        "nodes": 83
       }
@@ -47936,6 +49296,208 @@
      }
     },
     "errors": []
+   }
+  },
+  "symbol-map": {
+   "measuredAt": "2026-12-06",
+   "hash": "be693ac88c83dff5",
+   "bundle": {
+    "own": {
+     "min": 16129,
+     "gzip": 6618
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19265
+     },
+     {
+      "name": "internal/chart/element",
+      "kind": "internal",
+      "min": 29879
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9277
+     },
+     {
+      "name": "internal/chart/motion",
+      "kind": "internal",
+      "min": 5210
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
+      "name": "internal/symbol-map-css",
+      "kind": "internal",
+      "min": 4252
+     },
+     {
+      "name": "internal/chart/svg-export",
+      "kind": "internal",
+      "min": 3165
+     },
+     {
+      "name": "internal/geo",
+      "kind": "internal",
+      "min": 2578
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2124
+     },
+     {
+      "name": "internal/chart/motion-controller",
+      "kind": "internal",
+      "min": 1897
+     },
+     {
+      "name": "internal/map-kit",
+      "kind": "internal",
+      "min": 1895
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/chart/format",
+      "kind": "internal",
+      "min": 1322
+     },
+     {
+      "name": "internal/chart/accessor",
+      "kind": "internal",
+      "min": 1083
+     },
+     {
+      "name": "internal/csv",
+      "kind": "internal",
+      "min": 673
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 435
+     },
+     {
+      "name": "internal/chart/axis",
+      "kind": "internal",
+      "min": 360
+     },
+     {
+      "name": "internal/chart/parse",
+      "kind": "internal",
+      "min": 293
+     },
+     {
+      "name": "internal/chart/scale",
+      "kind": "internal",
+      "min": 151
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "internal/chart/i18n",
+      "kind": "internal",
+      "min": 53
+     },
+     {
+      "name": "internal/chart/geometry",
+      "kind": "internal",
+      "min": 17
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
+     }
+    ],
+    "withoutLit": {
+     "min": 93491,
+     "gzip": 30824
+    },
+    "withLit": {
+     "min": 113444,
+     "gzip": 37112
+    }
+   },
+   "render": {
+    "tag": "tc-symbol-map",
+    "source": "demo",
+    "runs": 7,
+    "cold": 9.4,
+    "first": 0.8,
+    "update": 0.3,
+    "updateKind": "one item of data replaced",
+    "nodes": 63,
+    "scale": {
+     "property": "data",
+     "demoItems": 9,
+     "points": [
+      {
+       "items": 100,
+       "first": 1.6,
+       "update": 0.2,
+       "nodes": 218
+      },
+      {
+       "items": 1000,
+       "first": 2.7,
+       "update": 1,
+       "nodes": 218
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 51,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": [
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications."
+    ]
    }
   },
   "synthesis-notes": {
@@ -50037,6 +51599,189 @@
     "errors": []
    }
   },
+  "tile-grid-map": {
+   "measuredAt": "2026-12-06",
+   "hash": "3345d61a8458ed7a",
+   "bundle": {
+    "own": {
+     "min": 11230,
+     "gzip": 4841
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19266
+     },
+     {
+      "name": "internal/chart/element",
+      "kind": "internal",
+      "min": 29845
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9274
+     },
+     {
+      "name": "internal/chart/motion",
+      "kind": "internal",
+      "min": 5210
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
+      "name": "internal/chart/svg-export",
+      "kind": "internal",
+      "min": 3164
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2124
+     },
+     {
+      "name": "internal/chart/motion-controller",
+      "kind": "internal",
+      "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/chart/format",
+      "kind": "internal",
+      "min": 1322
+     },
+     {
+      "name": "internal/tile-layouts",
+      "kind": "internal",
+      "min": 1313
+     },
+     {
+      "name": "internal/chart/accessor",
+      "kind": "internal",
+      "min": 994
+     },
+     {
+      "name": "internal/chart/text",
+      "kind": "internal",
+      "min": 817
+     },
+     {
+      "name": "internal/csv",
+      "kind": "internal",
+      "min": 673
+     },
+     {
+      "name": "internal/chart/geometry",
+      "kind": "internal",
+      "min": 615
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 435
+     },
+     {
+      "name": "internal/chart/parse",
+      "kind": "internal",
+      "min": 293
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "src/internal/reduced-motion.ts",
+      "kind": "other",
+      "min": 96
+     }
+    ],
+    "withoutLit": {
+     "min": 82247,
+     "gzip": 27394
+    },
+    "withLit": {
+     "min": 102286,
+     "gzip": 33734
+    }
+   },
+   "render": {
+    "tag": "tc-tile-grid-map",
+    "source": "demo",
+    "runs": 7,
+    "cold": 11,
+    "first": 1.2,
+    "update": 0.5,
+    "updateKind": "one item of data replaced",
+    "nodes": 194,
+    "scale": {
+     "property": "data",
+     "demoItems": 48,
+     "points": [
+      {
+       "items": 100,
+       "first": 1.1,
+       "update": 0.2,
+       "nodes": 194
+      },
+      {
+       "items": 1000,
+       "first": 1,
+       "update": 0.2,
+       "nodes": 194
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": [
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications.",
+     "ResizeObserver loop completed with undelivered notifications."
+    ]
+   }
+  },
   "tilt-card": {
    "measuredAt": "2026-12-06",
    "hash": "96dde6f38bbab9b2",
@@ -51192,7 +52937,7 @@
   },
   "treemap": {
    "measuredAt": "2026-12-06",
-   "hash": "08f7f91fed85c219",
+   "hash": "4c609ee83d90bb7c",
    "bundle": {
     "own": {
      "min": 7792,
@@ -51207,7 +52952,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27910
+      "min": 29905
      },
      {
       "name": "internal/popover",
@@ -51223,6 +52968,11 @@
       "name": "internal/card-head",
       "kind": "internal",
       "min": 4629
+     },
+     {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
      },
      {
       "name": "internal/chart/svg-export",
@@ -51243,6 +52993,11 @@
       "name": "internal/chart/hierarchy",
       "kind": "internal",
       "min": 1849
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -51311,21 +53066,21 @@
      }
     ],
     "withoutLit": {
-     "min": 72643,
-     "gzip": 25179
+     "min": 80665,
+     "gzip": 27328
     },
     "withLit": {
-     "min": 92716,
-     "gzip": 31606
+     "min": 100669,
+     "gzip": 33684
     }
    },
    "render": {
     "tag": "tc-treemap",
     "source": "demo",
     "runs": 7,
-    "cold": 9,
-    "first": 0.6,
-    "update": 0.2,
+    "cold": 12,
+    "first": 0.8,
+    "update": 0.4,
     "updateKind": "one item of data replaced",
     "nodes": 58,
     "scale": {
@@ -51334,13 +53089,13 @@
      "points": [
       {
        "items": 100,
-       "first": 0.7,
+       "first": 0.9,
        "update": 0.1,
        "nodes": 58
       },
       {
        "items": 1000,
-       "first": 0.7,
+       "first": 0.9,
        "update": 0.2,
        "nodes": 58
       }
@@ -52109,7 +53864,7 @@
   },
   "venn-diagram": {
    "measuredAt": "2026-12-06",
-   "hash": "167b80992618d7ea",
+   "hash": "46a9a79c2ccf3251",
    "bundle": {
     "own": {
      "min": 11912,
@@ -52124,7 +53879,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27897
+      "min": 29892
      },
      {
       "name": "internal/popover",
@@ -52142,6 +53897,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3173
@@ -52155,6 +53915,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -52213,21 +53978,21 @@
      }
     ],
     "withoutLit": {
-     "min": 73264,
-     "gzip": 25288
+     "min": 81281,
+     "gzip": 27356
     },
     "withLit": {
-     "min": 93328,
-     "gzip": 31706
+     "min": 101281,
+     "gzip": 33718
     }
    },
    "render": {
     "tag": "tc-venn-diagram",
     "source": "demo",
     "runs": 7,
-    "cold": 8.9,
-    "first": 0.9,
-    "update": 0.5,
+    "cold": 9.8,
+    "first": 1.1,
+    "update": 0.6,
     "updateKind": "one item of data replaced",
     "nodes": 47,
     "scale": {
@@ -52236,14 +54001,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.6,
-       "update": 0.5,
+       "first": 2,
+       "update": 0.6,
        "nodes": 208
       },
       {
        "items": 1000,
-       "first": 2.8,
-       "update": 1,
+       "first": 3.3,
+       "update": 1.2,
        "nodes": 208
       }
      ]
@@ -52668,8 +54433,8 @@
    }
   },
   "waffle-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "4eaddad6f48dd55e",
+   "measuredAt": "2026-12-06",
+   "hash": "e98fbf6e18d5d617",
    "bundle": {
     "own": {
      "min": 9880,
@@ -52684,7 +54449,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27856
+      "min": 29851
      },
      {
       "name": "internal/popover",
@@ -52702,6 +54467,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3167
@@ -52715,6 +54485,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/kit",
@@ -52783,21 +54558,21 @@
      }
     ],
     "withoutLit": {
-     "min": 72212,
-     "gzip": 24588
+     "min": 80232,
+     "gzip": 26574
     },
     "withLit": {
-     "min": 92667,
-     "gzip": 31081
+     "min": 100620,
+     "gzip": 32978
     }
    },
    "render": {
     "tag": "tc-waffle-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9,
+    "cold": 8.8,
     "first": 0.8,
-    "update": 1.5,
+    "update": 1.6,
     "updateKind": "one item of data replaced",
     "nodes": 55,
     "scale": {
@@ -52806,13 +54581,13 @@
      "points": [
       {
        "items": 100,
-       "first": 2.5,
+       "first": 2.4,
        "update": 0.4,
        "nodes": 417
       },
       {
        "items": 1000,
-       "first": 10.4,
+       "first": 10.3,
        "update": 1.8,
        "nodes": 2217
       }
@@ -52836,8 +54611,8 @@
    }
   },
   "waterfall-chart": {
-   "measuredAt": "2026-12-05",
-   "hash": "e714cd6567846a4e",
+   "measuredAt": "2026-12-06",
+   "hash": "3ac745911517a8ba",
    "bundle": {
     "own": {
      "min": 9371,
@@ -52852,7 +54627,7 @@
      {
       "name": "internal/chart/element",
       "kind": "internal",
-      "min": 27856
+      "min": 29851
      },
      {
       "name": "internal/popover",
@@ -52870,6 +54645,11 @@
       "min": 4629
      },
      {
+      "name": "internal/chart/period",
+      "kind": "internal",
+      "min": 4365
+     },
+     {
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3162
@@ -52883,6 +54663,11 @@
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
+     },
+     {
+      "name": "internal/chart/png-export",
+      "kind": "internal",
+      "min": 1593
      },
      {
       "name": "internal/chart/axis",
@@ -52956,21 +54741,21 @@
      }
     ],
     "withoutLit": {
-     "min": 74292,
-     "gzip": 25757
+     "min": 82313,
+     "gzip": 27915
     },
     "withLit": {
-     "min": 94350,
-     "gzip": 32179
+     "min": 102303,
+     "gzip": 34275
     }
    },
    "render": {
     "tag": "tc-waterfall-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.8,
-    "first": 0.7,
-    "update": 0.3,
+    "cold": 8.5,
+    "first": 0.8,
+    "update": 0.4,
     "updateKind": "one item of data replaced",
     "nodes": 55,
     "scale": {
@@ -52980,13 +54765,13 @@
       {
        "items": 100,
        "first": 1.7,
-       "update": 0.3,
+       "update": 0.1,
        "nodes": 216
       },
       {
        "items": 1000,
-       "first": 3.5,
-       "update": 1.1,
+       "first": 3.6,
+       "update": 1,
        "nodes": 216
       }
      ]

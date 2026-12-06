@@ -10,7 +10,10 @@ How values spread within each group. Each group's middle half is a box from the 
 its median across it; whiskers reach the furthest values within 1.5 times the box's height, and anything beyond is a
 small ring. The group with the highest median takes the accent and the rest stay quiet; `highlight` picks a different
 one, or several, by group name. `variant="violin"` draws each group's density as a curve mirrored round its middle,
-and `"both"` puts a slim box inside each violin.
+`"both"` puts a slim box inside each violin, and `"raincloud"` draws half the curve, a thin box on its edge, and every
+value as a dot beside them (spread across a row in a fixed pattern, so the same data always looks the same). Past
+`maxDots` (`max-dots`, 300 per group) the dots are an even sample of the values, and a note over the plot says how many
+are shown.
 
 The boxes open out from their medians when the chart scrolls into view and glide when the data changes. Ported from
 ztd-charts (MIT).
@@ -20,6 +23,7 @@ ztd-charts (MIT).
 - Comparing the spread, not just the average, of a measure across a handful of groups: turnaround by lab, run time by
   instrument.
 - Spotting groups with long tails or unusual values.
+- Showing the summary and every value at once, so a reader can see how many values a box rests on – the raincloud.
 
 ## When not to use
 
@@ -34,9 +38,10 @@ ztd-charts (MIT).
 3. **Median** `.ui-bxp__median` – the line across the box
 4. **Whisker** `.ui-bxp__whisker` – out to the furthest values within 1.5 IQR
 5. **Outlier** `.ui-bxp__outlier` – a ring for each value beyond the whiskers
-6. **Violin** `.ui-bxp__violin` – the density curve, with `variant="violin"` or `"both"`
-7. **Axis** `.tc-chart__grid` – the grid lines and their values; the group names under the boxes
-8. **Tooltip** `.tc-chart__tip` – the whiskers, quartiles, median and sample size
+6. **Violin** `.ui-bxp__violin` – the density curve, with `variant="violin"` or `"both"`; half of it with `"raincloud"`
+7. **Rain** `.ui-bxp__rain` – a dot for each value, with `variant="raincloud"`; **Note** `.ui-bxp__note` – how many are shown when they're thinned
+8. **Axis** `.tc-chart__grid` – the grid lines and their values; the group names under the boxes
+9. **Tooltip** `.tc-chart__tip` – the whiskers, quartiles, median and sample size
 
 ## Looks
 
@@ -58,7 +63,8 @@ whiskers and outliers `--tc-plot-line-rest`. The median's ink is a component tok
 
 ## Screen readers
 
-- The plot is a group named by the heading, described in words (each group and its median).
+- The plot is a group named by the heading, described in words (each group and its median, and how many values the
+  dots show when a raincloud is thinned).
 - A table of every group's median and quartiles is always there for screen readers; View table in the ⋮ menu shows it to
   everyone.
 - Moving with the arrows announces the group ("Imaging: median 8, IQR 7.5 to 9.5, 2 of 3").
@@ -79,6 +85,7 @@ whiskers and outliers `--tc-plot-line-rest`. The median's ink is a component tok
 
 - Let one group carry the accent – the one the reader should compare against.
 - Use `variant="both"` when groups have two humps a box would hide.
+- Use `variant="raincloud"` when there are few enough values per group that seeing each one helps.
 
 ## Don't
 

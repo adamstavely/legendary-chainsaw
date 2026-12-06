@@ -3,6 +3,7 @@ import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcLineChart } from "../../line-chart";
 import type { ChartExport, ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
+import type { ChartPeriodChange } from "../../internal/chart/period";
 import type { ChartBrushChange } from "../../internal/chart/xy";
 
 /** <tc-line-chart> as React sees it: every property a prop, every event an on… prop */
@@ -16,5 +17,6 @@ export const RawLineChart = createComponent({
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
     onTcBrush: "tc-brush" as EventName<CustomEvent<ChartBrushChange>>,
     onTcExport: "tc-export" as EventName<CustomEvent<ChartExport>>,
+    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<ChartPeriodChange>>,
   },
 });

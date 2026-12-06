@@ -9,7 +9,7 @@
 Any nodes and links laid out by force, so clusters and bridges show for themselves, with groups in their own inks, the most-linked named, a node's neighbourhood lit on hover or focus, and nodes that can be dragged into place.
 
 - **Element:** `<tc-network-graph>`
-- **Size:** 28.4 KB gzip · 80.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 30.3 KB gzip · 88.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -224,6 +224,9 @@ export class NetworkGraphExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
+| `periodOptions` | – | `readonly ChartPeriod[]` | `[]` | Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change |
+| `currentPeriod` | `current-period` | `string \| undefined` | `undefined` | The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() |
+| `pngScale` | `png-scale` | `number` | `2` | Device pixels per CSS pixel in Download as PNG and toPng() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -234,7 +237,8 @@ export class NetworkGraphExample {
 | `tc-view-change` | – | Yes | The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was |
 | `tc-mark-hover` | – | No | The pointer or keyboard moved to a node, or off them ({ event }: ChartMarkHover) |
 | `tc-mark-click` | – | No | A node was clicked, or picked with Enter or Space ({ event }: ChartMarkClick) |
-| `tc-export` | – | Yes | Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads |
+| `tc-export` | – | Yes | Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads |
+| `tc-period-change` | – | Yes | A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period |
 
 #### Methods
 
@@ -245,6 +249,7 @@ export class NetworkGraphExample {
 | `linkActive(key: string \| null)` | `void` | Shows the mark with this event key (or none) as active, as an echo of another chart – drawn, but with no tooltip, announcement or event – for charts that move together (tc-small-multiples). A mark the chart's own pointer or keyboard is on wins |
 | `toCsv()` | `void` | The table's numbers as CSV text – what Download CSV saves |
 | `toSvg()` | `void` | The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn |
+| `toPng()` | `Promise<Blob>` | The drawing as a PNG picture at `pngScale` – what Download as PNG saves. Rejects (a ChartPngError) until the chart has drawn, or when the browser can't draw it |
 
 #### Component tokens
 
@@ -286,8 +291,9 @@ export class NetworkGraphExample {
 | `highlight` | `el.highlight = …;` | `<… highlight={…} />` | `<tc-network-graph :highlight="…">` | `<tc-network-graph [highlight]="…">` | `<tc-network-graph {highlight}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-network-graph :format="…">` | `<tc-network-graph [format]="…">` | `<tc-network-graph {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-network-graph :labels="…">` | `<tc-network-graph [labels]="…">` | `<tc-network-graph {labels}>` |
+| `periodOptions` | `el.periodOptions = …;` | `<… periodOptions={…} />` | `<tc-network-graph :periodOptions="…">` | `<tc-network-graph [periodOptions]="…">` | `<tc-network-graph {periodOptions}>` |
 
-*Also attributes: `max-labels`, `drag-nodes`, `canvas-threshold`, `heading`, `description`, `alt-text`, `unit`, `locale` and 11 more – see the API table.*
+*Also attributes: `max-labels`, `drag-nodes`, `canvas-threshold`, `heading`, `description`, `alt-text`, `unit`, `locale` and 13 more – see the API table.*
 
 ### Events
 
@@ -297,12 +303,13 @@ export class NetworkGraphExample {
 | `tc-mark-hover` | No | `el.addEventListener("tc-mark-hover", (e) => …)` | `onMarkHover={…}` | `@tc-mark-hover="…"` | `(tc-mark-hover)="…($event)"` | `el.addEventListener("tc-mark-hover", …)` |
 | `tc-mark-click` | No | `el.addEventListener("tc-mark-click", (e) => …)` | `onMarkClick={…}` | `@tc-mark-click="…"` | `(tc-mark-click)="…($event)"` | `el.addEventListener("tc-mark-click", …)` |
 | `tc-export` | Yes | `el.addEventListener("tc-export", (e) => …)` | `onTcExport={…}` | `@tc-export="…"` | `(tc-export)="…($event)"` | `el.addEventListener("tc-export", …)` |
+| `tc-period-change` | Yes | `el.addEventListener("tc-period-change", (e) => …)` | `ref.current.addEventListener("tc-period-change", …)` | `@tc-period-change="…"` | `(tc-period-change)="…($event)"` | `el.addEventListener("tc-period-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `view` itself unless a listener calls `preventDefault()` on `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `view` and `currentPeriod` itself unless a listener calls `preventDefault()` on `tc-view-change` or `tc-period-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -428,7 +435,7 @@ No slots: everything it shows comes from its properties.
 | `onMarkHover` | `(event: ChartEvent \| null) => void` | The pointer or keyboard moved to a mark (null: off them) |
 | `onMarkClick` | `(event: ChartEvent) => void` | A mark was clicked, or picked with Enter or Space |
 
-*Renamed or hidden on the wrapper: `heading`, `view`, `children`*
+*Renamed or hidden on the wrapper: `heading`, `view`, `currentPeriod`, `children`*
 
 ## Accessibility
 
@@ -485,11 +492,12 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 | color-mix() | 111 | 113 | 16.2 | 16.2 | internal/chart/element, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | internal/chart/element | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/chart/element | Focus rings for keyboard users. |
-| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/chart/element, internal/chart/period | Focus rings for keyboard users. |
+| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element, internal/chart/period | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element, internal/chart/period | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
+| translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | internal/chart/element, internal/chart/png-export | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
@@ -507,7 +515,7 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -515,14 +523,16 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 | --- | --- | --- |
 | **This component alone** | 15.3 KB | 6.7 KB |
 | Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 29.2 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/chart/period` · Shared Trenchcoat code | 4.3 KB | – |
 | `internal/chart/force` · Shared Trenchcoat code | 4.2 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.0 KB | – |
@@ -537,8 +547,8 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **80.9 KB** | **28.5 KB** |
-| With Lit – the first component on a page | 100.5 KB | 34.7 KB |
+| **Added to a page that already has Lit** | **88.7 KB** | **30.5 KB** |
+| With Lit – the first component on a page | 108.2 KB | 36.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -546,11 +556,11 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **6.6 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **4.1 ms** | one item of links replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.6 ms | links: first render, 161 nodes; update 3.3 ms |
-| 1,000 items | 6.4 ms | links: first render, 161 nodes; update 3.3 ms |
+| First render | **7.6 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **4.2 ms** | one item of links replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.1 ms | links: first render, 161 nodes; update 3.5 ms |
+| 1,000 items | 7.1 ms | links: first render, 161 nodes; update 3.7 ms |
 
 What it renders doesn't grow with links (tested to 1,000 items).
 
@@ -560,7 +570,7 @@ What it renders doesn't grow with links (tested to 1,000 items).
 
 - At rest with the demo's data: **60 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
-- Timers: `setTimeout`, `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
+- Timers: `setTimeout`, `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/chart/png-export – saveBlob), `setTimeout` (internal/csv – saveText).
 - Stops or pauses off screen and under reduced motion.
 - Observers: `ResizeObserver` (internal/chart/element – TcChartElement), `IntersectionObserver` (internal/chart/element – TcChartElement), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (internal/popover – PopoverController).
 - Listens on the page: `document pointerdown` (internal/chart/element – TcChartElement).

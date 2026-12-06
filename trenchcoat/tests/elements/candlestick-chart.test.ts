@@ -1,8 +1,10 @@
 /*
  * <tc-candlestick-chart> in real browsers: the shared chart behaviour (chart-kit), candles in time order with rising
  * ones hollow and falling ones solid, the last close tagged on the axis, moving averages and their legend, volume,
- * merging too many periods, the entrance and data changes, the React wrapper and axe.
+ * merging too many periods, the entrance and data changes, the React wrapper and axe. Annotations and reference lines
+ * (Clean, light and dark): periods, events, a forecast's paler candles, weekends, and how they're listed and read.
  */
+import axe from "axe-core";
 import { html } from "lit";
 import * as React from "react";
 import { act } from "react";
@@ -12,7 +14,7 @@ import "../../src/elements/candlestick-chart";
 import type { TcCandlestickChart } from "../../src/elements/candlestick-chart";
 import { CandlestickChart } from "../../src/elements/react/candlestick-chart";
 import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
-import { cleanup, fixture, settle } from "./helpers";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
@@ -157,4 +159,69 @@ describe("tc-candlestick-chart", () => {
     await act(async () => root.unmount());
     host.remove();
   });
+});
+
+const CANDLE_NOTES = [
+  { kind: "period", from: "2026-10-02", to: "2026-10-03", label: "Defrost" },
+  { kind: "event", at: "2026-10-04", label: "Door alarm" },
+  { kind: "forecast", from: "2026-10-05", label: "Projected" },
+] as TcCandlestickChart["annotations"];
+const makeCandleNotes = (scheme = "light", props: Partial<TcCandlestickChart> = {}) =>
+  fixture<HTMLElement>(html`<div style=${`width: 600px; color-scheme: ${scheme}`}><tc-candlestick-chart look="clean" still heading="Freezer B" .data=${DAYS}></tc-candlestick-chart></div>`).then(async (w) => {
+    const el = w.querySelector<TcCandlestickChart>("tc-candlestick-chart")!;
+    Object.assign(el, props);
+    return drawn(el);
+  });
+const candleList = (el: Element) => [...el.querySelectorAll('ul[aria-label="Annotations"] li')].map((li) => li.textContent);
+
+describe("tc-candlestick-chart annotations and reference lines", () => {
+  test("reference lines are drawn with their labels, and the value axis stretches to take them in", async () => {
+    const el = await makeCandleNotes("light", { referenceLines: [{ y: -77, label: "Alarm" }] });
+    const line = el.querySelector(".tc-chart__ref")!;
+    expect(Number(line.getAttribute("y1"))).toBeGreaterThanOrEqual(0);
+    expect([...el.querySelectorAll(".tc-chart__tick")].some((t) => t.textContent === "Alarm")).toBe(true);
+    expect(candleList(el)).toEqual(["Alarm: -77"]);
+  });
+
+  test("a period is shaded, an event flagged, candles from the forecast on are paler with dashed outlines", async () => {
+    const el = await makeCandleNotes("light", { annotations: CANDLE_NOTES });
+    expect(el.querySelectorAll(".tc-chart__ann-period")).toHaveLength(1);
+    expect([...el.querySelectorAll(".tc-chart__ann-flag")].map((f) => f.textContent!.trim())).toEqual(["Defrost", "Door alarm", "Projected"]);
+    expect(candles(el).map((c) => c.hasAttribute("data-ahead"))).toEqual([false, false, false, false, true, true]);
+    expect(getComputedStyle(candles(el)[5].querySelector(".ui-cdl__wick")!).strokeDasharray).toMatch(/^3(px)?,? 2(px)?$/);
+    expect(candleList(el)).toEqual([expect.stringMatching(/^Defrost: Oct 2, 2026 – Oct 3, 2026$/), "Door alarm: Oct 4, 2026", "Projected: Oct 5, 2026 – Oct 6, 2026"]);
+    expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toMatch(/; 3 annotations$/);
+    key(plot(el), "ArrowRight");
+    key(plot(el), "ArrowRight");
+    await settle();
+    expect(el.querySelector('[role="status"]')!.textContent).toMatch(/close -79\.1 · Defrost/);
+  });
+
+  test("shade-weekends: daily candles on a Saturday or Sunday are shaded", async () => {
+    const el = await makeCandleNotes("light", { shadeWeekends: true });
+    // 3 and 4 October 2026 are a Saturday and a Sunday
+    expect(el.querySelectorAll(".tc-chart__ann-weekend")).toHaveLength(2);
+  });
+
+  test("React wrapper: annotations, reference lines and shade-weekends reach the element", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    host.style.width = "600px";
+    const root = createRoot(host);
+    await act(async () => root.render(React.createElement(CandlestickChart, { title: "Freezer B", data: DAYS, still: true, annotations: CANDLE_NOTES, referenceLines: [{ y: -79, label: "Target" }], shadeWeekends: true })));
+    const el = await drawn(host.querySelector<TcCandlestickChart>("tc-candlestick-chart")!);
+    expect(el.querySelectorAll(".ui-cdl__candle[data-ahead]")).toHaveLength(2);
+    expect(el.querySelectorAll(".tc-chart__ref")).toHaveLength(1);
+    expect(el.querySelectorAll(".tc-chart__ann-weekend")).toHaveLength(2);
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  for (const scheme of ["light", "dark"])
+    test(`axe: clean, ${scheme}, annotated`, async () => {
+      const el = await makeCandleNotes(scheme, { annotations: CANDLE_NOTES, shadeWeekends: true, referenceLines: [{ y: -79, label: "Target" }] });
+      key(plot(el), "ArrowRight");
+      await finish(el.parentElement!);
+      const r = await axe.run(el.parentElement!);
+      expect(r.violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.html.slice(0, 90)}`))).toEqual([]);
+    });
 });

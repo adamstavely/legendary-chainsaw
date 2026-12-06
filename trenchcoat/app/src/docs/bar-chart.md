@@ -36,6 +36,13 @@ daily values against a goal, pass the seven days as the data; to page between we
 `sync` gives several charts one pointer: charts with the same name show the same category at once, each with its own
 tooltip, so a bar chart of requests and a line chart of spend can be read together.
 
+`annotations` marks the categories of upright bars, as on [Line Chart](#/line-chart): `{ kind: "period", from, to,
+label }` shades the bars' bands, `{ kind: "event", at, label }` draws a line with a labelled flag, and
+`{ kind: "forecast", from }` makes the bars from there paler and hatched – the hatch tells them apart, not colour alone.
+`trend` draws a least-squares line through the bars (the emphasised series' when there are several), named Trend in the
+legend, and `shade-weekends` shades categories that are dates on a Saturday or Sunday. Lying-down bars take none of
+these.
+
 ## When to use
 
 - Comparing a value across a handful to a few dozen categories.
@@ -52,7 +59,7 @@ tooltip, so a bar chart of requests and a line chart of spend can be read togeth
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
+1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG, Download as PNG) and, given `periodOptions`, the period button beside it ("Last 30 days ▾")
 2. **Bar** `.ui-brc__bar` – one per category and series; the emphasised one in the accent
 3. **Stem** `.ui-brc__stem` – a lollipop's line from the baseline (`mark="lollipop"`)
 4. **Dot** `.ui-brc__dot` – a lollipop's end, ringed in the card's colour
@@ -85,18 +92,33 @@ they stay legible whatever the inks are. `--tc-brc-stem` sets a lollipop stem's 
 - A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the bar with its value and position ("Imaging: 96, 2 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- Annotations, reference lines and the trend are listed after the chart ("Launch: 2026-03-05", "Goal: 35"), counted in
+  the summary, and read with each bar they touch – "2026-03-03: 34 · Promo" – in the table too.
 - `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
   samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
   description. Write it when the chart has a takeaway; the numbers are already read.
 - The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
-  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
+  move through View table, Download as CSV, Download as SVG and Download as PNG; Escape closes it and focus goes back to the button.
+- Download as PNG draws the same file as Download as SVG onto a picture at `pngScale` (2×) on the card's own
+  background, light or dark. While it's drawn the item says "Making the PNG…"; if the browser can't make it the menu
+  stays open, the item says "Couldn't make the PNG – try again" (announced too), and picking it again retries.
+  `tc-export` carries the PNG as a Blob (`format: "png"`); `toPng()` gives you one.
+- The period button is a menu button like ⋮, named "Period: Last 30 days": Enter, Space or a click opens it on the
+  period showing (checked ✓), ↓ on the first, ↑ on the last; the arrows, Home and End move; Escape closes it back to the
+  button.
 
 ## Content
 
+- Periods: give `periodOptions` (`[{ id: "30d", label: "Last 30 days" }, …]`) and the chart shows a period button at
+  the right of the header. Picking one fires a cancelable `tc-period-change` (`{ period }`) – swap `data` for that
+  period and the marks move to the new values; `currentPeriod` (`current-period`) is the one showing, controllable
+  (React: `period`, `defaultPeriod`, `onPeriodChange`). Keep the labels short and in the same form ("Last 7 days",
+  "Last 30 days").
 - Keep category names short; long ones read better with `orientation="horizontal"`.
 - Give `unit` (" ms", "%") rather than baking it into the values.
 - Sort with `sort` when the order of categories carries no meaning.
 - Label reference lines with what they mean ("Goal 400"), not just the number.
+- Write annotations' `from`, `to` and `at` as the categories are written ("2026-03-05", "Tue").
 
 ## Do
 

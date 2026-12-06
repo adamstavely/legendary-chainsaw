@@ -67,6 +67,18 @@ export class BarChart {
   @Input() set liveLabel(v: TcBarChart["liveLabel"]) {
     this.#el.liveLabel = v;
   }
+  /** Notes on the categories, upright bars only: shaded periods ({ kind: "period", from, to, label }), events ({ kind: "event", at, label }) and where a forecast starts ({ kind: "forecast", from }) – paler, hatched bars from there */
+  @Input() set annotations(v: TcBarChart["annotations"]) {
+    this.#el.annotations = v;
+  }
+  /** A least-squares trend line through the bars (the emphasised series'), upright bars only: true or "linear" */
+  @Input() set trend(v: TcBarChart["trend"]) {
+    this.#el.trend = v;
+  }
+  /** Shades categories that are dates on a Saturday or Sunday */
+  @Input() set shadeWeekends(v: TcBarChart["shadeWeekends"] | "" | "true" | "false") {
+    this.#el.shadeWeekends = typeof v === "string" ? v !== "false" : v;
+  }
   /** The heading, and the chart's name */
   @Input() set heading(v: TcBarChart["heading"]) {
     this.#el.heading = v;
@@ -146,6 +158,18 @@ export class BarChart {
   @Input() set overallTotal(v: TcBarChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
+  /** Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change */
+  @Input() set periodOptions(v: TcBarChart["periodOptions"]) {
+    this.#el.periodOptions = v;
+  }
+  /** The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() */
+  @Input() set currentPeriod(v: TcBarChart["currentPeriod"]) {
+    this.#el.currentPeriod = v;
+  }
+  /** Device pixels per CSS pixel in Download as PNG and toPng() */
+  @Input() set pngScale(v: TcBarChart["pngScale"] | `${number}`) {
+    this.#el.pngScale = typeof v === "string" ? Number(v) : v;
+  }
   /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcBarChart["look"]) {
     this.#el.look = v;
@@ -170,8 +194,13 @@ export class BarChart {
    */
   @Output("tc-mark-click") readonly tcMarkClick = new EventEmitter<CustomEvent<{ event: unknown }>>();
   /**
-   * Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads
+   * Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-export") readonly tcExport = new EventEmitter<CustomEvent<{ format: TcBarChart["format"]; content: unknown; filename: unknown }>>();
+  /**
+   * A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-period-change") readonly tcPeriodChange = new EventEmitter<CustomEvent<{ period: unknown }>>();
 }
