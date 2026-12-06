@@ -9,7 +9,7 @@
 The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom as a tree, or every agent on its own lane of a live timeline (`view="lanes"`), and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 39.3 KB gzip · 158.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 45.4 KB gzip · 179.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -371,13 +371,13 @@ The tree and the inbox announce their own changes.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | agent-lanes, tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | agent-tree | Sizes relative to the component's own width. |
 | Container size queries | 105 | 110 | 16 | 16 | agent-tree, agent-lanes, internal/mission, decision-inbox | Components adapt to the width they're given, not the window's. |
-| inert | 102 | 112 | 15.5 | 15.5 | agent-tree, internal/controllers, decision-inbox | Closed and leaving parts are out of the tab order and hidden from screen readers. |
+| inert | 102 | 112 | 15.5 | 15.5 | agent-tree, internal/controllers, internal/popover, decision-inbox | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | agent-tree, internal/kit, agent-lanes, decision-inbox, segmented-control | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | agent-tree, agent-lanes | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| inset | 87 | 66 | 14.1 | 14.1 | agent-lanes | – |
+| inset | 87 | 66 | 14.1 | 14.1 | internal/popover, agent-lanes | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-tree, agent-lanes, segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, agent-lanes, internal/mission, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | agent-tree, segmented-control | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, internal/agent-tree-parts, agent-lanes, internal/mission, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | agent-tree, internal/popover, segmented-control | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers, agent-lanes | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | agent-lanes, segmented-control | – |
 
@@ -388,9 +388,10 @@ The tree and the inbox announce their own changes.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | segmented-control | Scrollbars keep the browser's default width. |
+| Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | @property | 85 | 128 | 16.4 | 16.4 | segmented-control | The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/mission, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/popover, internal/agent-tree-parts, internal/mission, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | segmented-control | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
@@ -403,21 +404,24 @@ The tree and the inbox announce their own changes.
 | --- | --- | --- |
 | **This piece alone** | 5.4 KB | 2.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.7 KB | – |
+| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.7 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/mission` · Shared Trenchcoat code | 8.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.6 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [agent-tree](../components/agent-tree.md) · Element it renders | 47.0 KB | – |
+| [agent-tree](../components/agent-tree.md) · Element it renders | 46.4 KB | – |
 | [agent-lanes](../components/agent-lanes.md) · Element it renders | 35.6 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
-| **Added to a page that already has Lit** | **158.1 KB** | **39.5 KB** |
-| With Lit – the first component on a page | 179.8 KB | 46.8 KB |
+| **Added to a page that already has Lit** | **179.3 KB** | **45.4 KB** |
+| With Lit – the first component on a page | 200.6 KB | 52.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -425,20 +429,20 @@ The tree and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | default properties, 83 DOM nodes – to layout, median of 7 |
+| First render | **2.1 ms** | default properties, 84 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **42 frames/s** on screen, **nothing** scrolled away, **42 frames/s** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame, cancelled` (agent-tree), `requestAnimationFrame, cancelled` (agent-lanes), `requestAnimationFrame, cancelled` (segmented-control).
-- Timers: `setInterval, cleared` (agent-tree), `setTimeout` (agent-tree), `setTimeout` (agent-lanes), `setTimeout` (decision-inbox), `setTimeout` (segmented-control).
+- Animation frames: `requestAnimationFrame, cancelled` (agent-tree), `requestAnimationFrame, cancelled` (internal/popover – PopoverController), `requestAnimationFrame, cancelled` (agent-lanes), `requestAnimationFrame, cancelled` (segmented-control).
+- Timers: `setInterval, cleared` (agent-tree), `setTimeout` (agent-tree), `setTimeout` (internal/popover – PopoverController), `setTimeout` (agent-lanes), `setTimeout` (decision-inbox), `setTimeout` (segmented-control).
 - 4 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
-- Observers: `ResizeObserver` (agent-tree), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `IntersectionObserver` (agent-lanes), `ResizeObserver` (segmented-control).
+- Observers: `ResizeObserver` (agent-tree), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `ResizeObserver` (internal/popover – PopoverController), `IntersectionObserver` (agent-lanes), `ResizeObserver` (segmented-control).
 - Listens on the page: `document visibilitychange` (agent-tree), `document pointerdown` (agent-tree), `document visibilitychange` (internal/controllers – OnScreenController), `document visibilitychange` (agent-lanes), `document pointerdown` (agent-lanes).
 - Reads the clock: `Date.now()` (agent-tree), `performance.now()` (agent-tree), `Date.now()` (agent-lanes).
 

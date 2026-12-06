@@ -30,6 +30,30 @@
      "readonly": false
     },
     {
+     "name": "ticks",
+     "attribute": "ticks",
+     "type": "SliderTicks",
+     "default": "false",
+     "description": "Marks under the track: true for every step, a number for a mark every that many units, or a list of { value, label } stops",
+     "readonly": false
+    },
+    {
+     "name": "snap",
+     "attribute": "snap",
+     "type": "boolean",
+     "default": "false",
+     "description": "Land on the nearest mark when the slider is let go, and move from mark to mark with the arrow keys",
+     "readonly": false
+    },
+    {
+     "name": "stops",
+     "attribute": null,
+     "type": "number[]",
+     "default": null,
+     "description": "The marks' values, in order: what `ticks` draws and what `snap` lands on",
+     "readonly": true
+    },
+    {
      "name": "label",
      "attribute": "label",
      "type": "string",
@@ -118,8 +142,29 @@
     }
    ],
    "ui": "slider-field",
-   "cssProperties": [],
-   "tokens": []
+   "cssProperties": [
+    {
+     "name": "--tc-slider-thumb",
+     "value": "var(--tc-space-4)",
+     "looks": [
+      "both"
+     ]
+    }
+   ],
+   "tokens": [
+    "--tc-accent",
+    "--tc-border-control",
+    "--tc-font-size-xs",
+    "--tc-font-weight-regular",
+    "--tc-line-height-tight",
+    "--tc-radius-2xs",
+    "--tc-slider-at",
+    "--tc-space-0-5",
+    "--tc-space-1",
+    "--tc-space-1-5",
+    "--tc-space-4",
+    "--tc-text-muted"
+   ]
   }
  ],
  "functions": [],
@@ -179,6 +224,14 @@
     {
      "name": "step",
      "attribute": "step"
+    },
+    {
+     "name": "ticks",
+     "attribute": "ticks"
+    },
+    {
+     "name": "snap",
+     "attribute": "snap"
     },
     {
      "name": "label",
@@ -383,6 +436,7 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
+     "itself",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
@@ -392,7 +446,9 @@
  },
  "runtime": {
   "timers": [],
-  "frames": [],
+  "frames": [
+   "requestAnimationFrame, cancelled"
+  ],
   "animations": 0,
   "observers": [
    "MutationObserver (internal/base › TcElement)",
@@ -411,7 +467,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27558,
-  "gzip": 7790
+  "min": 32008,
+  "gzip": 9201
  }
 }

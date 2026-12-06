@@ -158,6 +158,30 @@
      "readonly": false
     },
     {
+     "name": "chatTitle",
+     "attribute": "chat-title",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The open chat's title, for “This chat” in scopes; set, scopes show",
+     "readonly": false
+    },
+    {
+     "name": "projectName",
+     "attribute": "project-name",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The project's name, for “This project” in scopes; set, scopes show",
+     "readonly": false
+    },
+    {
+     "name": "scopeFilter",
+     "attribute": "scope-filter",
+     "type": "MemoryScope | null",
+     "default": "null",
+     "description": "The scope the list shows; null shows every memory",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -209,6 +233,18 @@
      "name": "tc-instructions-change",
      "detail": "",
      "description": "The instructions were typed in; detail `{ instructions: string }`. Cancelable: preventDefault() keeps them as they were",
+     "cancelable": true
+    },
+    {
+     "name": "tc-scope-change",
+     "detail": "",
+     "description": "A memory's scope was changed from its row ({ id, scope, memory }: MemoryScopeChange). Cancelable: prevented, it stays where it was",
+     "cancelable": true
+    },
+    {
+     "name": "tc-scope-filter-change",
+     "detail": "",
+     "description": "A scope was picked in the scope filter ({ scopeFilter }: MemoryScopeFilterChange). Cancelable: prevent it to control `scopeFilter`",
      "cancelable": true
     }
    ],
@@ -432,6 +468,30 @@
      "type": "(instructions: string) => void",
      "optional": true,
      "description": "Called as the instructions are typed – in both modes"
+    },
+    {
+     "name": "scopeFilter",
+     "type": "MemoryScope | null",
+     "optional": true,
+     "description": "The scope the list shows (null: every scope) – controlled when defined"
+    },
+    {
+     "name": "defaultScopeFilter",
+     "type": "MemoryScope | null",
+     "optional": true,
+     "description": "The scope filter to start with when uncontrolled"
+    },
+    {
+     "name": "onScopeFilterChange",
+     "type": "(scopeFilter: MemoryScope | null) => void",
+     "optional": true,
+     "description": "Called with the scope picked in the scope filter – in both modes"
+    },
+    {
+     "name": "onScopeChange",
+     "type": "(id: string, scope: MemoryScope, memory: Memory) => void",
+     "optional": true,
+     "description": "Called when a memory's scope is changed from its row (the list change follows through onChange)"
     }
    ],
    "hides": [
@@ -441,7 +501,8 @@
     "actionLabel",
     "onChange",
     "tone",
-    "instructions"
+    "instructions",
+    "scopeFilter"
    ],
    "events": {
     "tc-memories-change": "onChange",
@@ -449,7 +510,9 @@
     "tc-consent": "onTcConsent",
     "tc-action": "onClick",
     "tc-tone-change": "onToneChange",
-    "tc-instructions-change": "onInstructionsChange"
+    "tc-instructions-change": "onInstructionsChange",
+    "tc-scope-change": "onScopeChange",
+    "tc-scope-filter-change": "onScopeFilterChange"
    }
   }
  ],
@@ -512,6 +575,18 @@
      "attribute": "hide-personality"
     },
     {
+     "name": "chatTitle",
+     "attribute": "chat-title"
+    },
+    {
+     "name": "projectName",
+     "attribute": "project-name"
+    },
+    {
+     "name": "scopeFilter",
+     "attribute": "scope-filter"
+    },
+    {
      "name": "hideIcon",
      "attribute": "hide-icon"
     }
@@ -540,6 +615,14 @@
     {
      "name": "tc-instructions-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-scope-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-scope-filter-change",
+     "cancelable": true
     }
    ],
    "controlled": [
@@ -558,6 +641,10 @@
     {
      "property": "instructions",
      "event": "tc-instructions-change"
+    },
+    {
+     "property": "scopeFilter",
+     "event": "tc-scope-filter-change"
     }
    ],
    "form": null,
@@ -743,7 +830,7 @@
     },
     "progressive": false,
     "via": [
-     "itself"
+     "internal/memory-panel-parts"
     ]
    },
    {
@@ -855,18 +942,19 @@
  },
  "runtime": {
   "timers": [
-   "setTimeout"
+   "setTimeout",
+   "setTimeout (internal/memory-panel-parts › wait)"
   ],
   "frames": [
    "requestAnimationFrame, cancelled"
   ],
   "animations": 0,
   "observers": [
-   "ResizeObserver",
-   "MutationObserver",
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
-   "MutationObserver (internal/controllers › FocusRescueController)"
+   "MutationObserver (internal/controllers › FocusRescueController)",
+   "ResizeObserver (internal/memory-panel-parts › MoreWatcher)",
+   "MutationObserver (internal/memory-panel-parts › MoreWatcher)"
   ],
   "clock": [
    "Date.now()",
@@ -885,7 +973,7 @@
   "windowed": false
  },
  "size": {
-  "min": 88713,
-  "gzip": 20394
+  "min": 94391,
+  "gzip": 21844
  }
 }

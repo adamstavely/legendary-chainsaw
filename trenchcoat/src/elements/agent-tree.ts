@@ -7,7 +7,34 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
 import type { Look } from "./internal/look";
+import { PopoverController } from "./internal/popover";
+import { adoptStyles } from "./internal/styles";
 import { prefersReducedMotion as reducedMotion } from "./internal/util";
+import {
+  agentTreePartsCss,
+  beamRoute,
+  beams,
+  chevron,
+  contextMeter,
+  dotsOf,
+  handoffNote,
+  initials,
+  paintLinks,
+  place,
+  STATUS_ICONS,
+  steerable,
+  steerButton,
+  steerWindow,
+  structure,
+  took,
+  type AgentTreeHandoff,
+  type AgentTreeSteer,
+  type AgentTreeSteerAction,
+  type Link,
+  type TreeAgentContext,
+} from "./internal/agent-tree-parts";
+
+export type { AgentTreeHandoff, AgentTreeSteer, AgentTreeSteerAction, TreeAgentContext } from "./internal/agent-tree-parts";
 
 /*
  * <tc-agent-tree> – the Lit port of src/components/agent-tree.tsx: who started whom.
@@ -25,6 +52,11 @@ import { prefersReducedMotion as reducedMotion } from "./internal/util";
  *
  * Avatars and tool marks are Elements, cloned into the cards. Running times tick in the DOM once a second while the
  * tree is on screen (unless `now` is given) – no re-render per tick.
+ *
+ * A card can also show how full the agent's context is (`context`: a thin meter, "filling up" from 80 %, "nearly full"
+ * from 95 %), the handoff it just received (`lastHandoff`: a light runs along the connectors from the agent that
+ * handed off, and the card says "Handed off from …"), and – with `steerable` – a Steer button whose window pauses,
+ * resumes, approves or retries the agent, or sends it a message (cancelable tc-steer).
  */
 
 export type TreeAgentStatus = "queued" | "running" | "waiting" | "done" | "failed" | "stopped";
@@ -49,6 +81,8 @@ export type TreeAgent = {
   /** When it started and ended (ms) – for the time it took */
   started?: number;
   ended?: number;
+  /** How full its context window is – a thin meter under the task */
+  context?: TreeAgentContext;
   children?: TreeAgent[];
 };
 
@@ -66,84 +100,18 @@ const STATUS: Record<TreeAgentStatus, string> = {
   stopped: "Stopped",
 };
 const dollars = (n: number) => `$${n < 10 ? n.toFixed(2) : Math.round(n).toLocaleString("en-US")}`;
-const took = (ms: number) => {
-  const s = Math.max(0, Math.round(ms / 1000));
-  return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
-};
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 const walk = (a: TreeAgent): TreeAgent[] => [a, ...(a.children ?? []).flatMap(walk)];
 const costOf = (a: TreeAgent): number => (a.cost ?? 0) + (a.children ?? []).reduce((sum, c) => sum + costOf(c), 0);
+let treeSeq = 0;
 const byKey = (root: ParentNode, key: string) => [...root.querySelectorAll<HTMLElement>("[data-focus-key]")].filter((el) => el.dataset.focusKey === key);
-
-/** Position of an element inside the tree, from offsets – so transforms and zoom don't throw it off */
-const place = (el: HTMLElement, box: HTMLElement) => {
-  let x = 0;
-  let y = 0;
-  let node: HTMLElement | null = el;
-  while (node && node !== box) {
-    x += node.offsetLeft;
-    y += node.offsetTop;
-    node = node.offsetParent as HTMLElement | null;
-  }
-  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
-};
 
 /* ---------- Icons ---------- */
 
 // The header icon: a parent node branching to two children
 const treeIcon = svg`<rect x="9" y="3" width="6" height="5" rx="1.5"></rect><rect x="3" y="16" width="6" height="5" rx="1.5"></rect><rect x="15" y="16" width="6" height="5" rx="1.5"></rect><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"></path>`;
-/* Status glyphs check, triangle-alert and clock, chevron-down: Lucide (ISC, lucide.dev); the loader is a plain arc */
-const STATUS_ICONS: Record<TreeAgentStatus, TemplateResult> = {
-  running: html`<svg class="ui-agt__spin" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">${svg`<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-opacity="0.25" stroke-width="2.5"></circle><path d="M12 3.5A8.5 8.5 0 0 1 20.5 12" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>`}</svg>`,
-  done: html`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="M20 6 9 17l-5-5"></path>`}</svg>`,
-  failed: html`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4" stroke-width="2.2"></path><path d="M12 17h.01" stroke-width="2.6"></path>`}</svg>`,
-  waiting: html`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>`}</svg>`,
-  stopped: html`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">${svg`<rect x="6" y="6" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="2.2"></rect>`}</svg>`,
-  queued: html`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">${svg`<circle cx="12" cy="12" r="3.5" fill="currentColor"></circle>`}</svg>`,
-};
-/* chevron-down: Lucide (ISC, lucide.dev) */
-const chevron = html`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="m6 9 6 6 6-6"></path>`}</svg>`;
-
-type Link = { id: string; d: string; dot: [number, number]; muted: boolean; leaving?: number; enter: number };
 /** An agent as it is shown: its sub-agents after folding, and – while it fades out – the delay it leaves with */
 type Shown = { agent: TreeAgent; kids: Shown[]; leaving?: number };
 type Ghost = { shown: Shown; parent: string; index: number };
-type Dot = { at: [number, number]; muted: boolean; leaving?: number };
-
-/** One dot per parent, faded out with the last of its connectors */
-const dotsOf = (links: Link[]) => {
-  const dots = new Map<string, Dot>();
-  for (const l of links) {
-    const key = l.dot.join(",");
-    const d = dots.get(key);
-    const leaving = l.leaving;
-    if (!d) dots.set(key, { at: l.dot, muted: l.muted, leaving });
-    else dots.set(key, { at: d.at, muted: d.muted && l.muted, leaving: d.leaving === undefined || leaving === undefined ? undefined : Math.max(d.leaving, leaving) });
-  }
-  return dots;
-};
-
-/** What only a render can change: which connectors and dots there are and how they look – not where they run */
-const structure = (links: Link[]) =>
-  JSON.stringify([links.map((l) => [l.id, l.muted, l.leaving ?? null, l.enter]), [...dotsOf(links).values()].map((d) => [d.muted, d.leaving ?? null])]);
-
-/** Moves the drawn connectors and dots to where they run now – same ones, in the same order */
-const paintLinks = (paths: Element | null, dots: Element | null, links: Link[]) => {
-  paths?.querySelectorAll("path").forEach((el, i) => links[i] && el.getAttribute("d") !== links[i].d && el.setAttribute("d", links[i].d));
-  const at = [...dotsOf(links).values()].map((d) => d.at);
-  dots?.querySelectorAll("circle").forEach((el, i) => {
-    if (!at[i]) return;
-    el.setAttribute("cx", String(at[i][0]));
-    el.setAttribute("cy", String(at[i][1]));
-  });
-};
-
 /** Motion: how long cards take to leave and to move, and the beat between cards that go together */
 const EXIT = 280;
 const MOVE = 420;
@@ -161,6 +129,7 @@ const timeText = (a: TreeAgent, now: number) =>
  * @fires tc-collapsed-change - A branch was folded or unfolded (detail: { collapsed: string[] }); cancelable
  * @fires tc-select - A card was clicked, or its name pressed (detail: { agent: TreeAgent }); shown as a button with `selectable`
  * @fires tc-resolve - An answer from the "needs you" or "failed" window (detail: { agent: TreeAgent, action: "approve" | "reject" | "retry" | "dismiss" })
+ * @fires tc-steer - An action from a card's Steer window ({ agentId, agent, action, message }: AgentTreeSteer); cancelable – prevented, the window stays open
  */
 export class TcAgentTree extends TcElement {
   static override ui = "agt";
@@ -180,6 +149,10 @@ export class TcAgentTree extends TcElement {
   @property({ attribute: false }) accessor resolver: ((agent: TreeAgent, action: AgentTreeResolution) => void | Promise<unknown>) | undefined = undefined;
   /** The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer) */
   @property({ type: Boolean }) accessor selectable = false;
+  /** The latest handoff between two agents: a light runs from one to the other and the receiving card says so. A new `at` replays it */
+  @property({ attribute: false }) accessor lastHandoff: AgentTreeHandoff | null = null;
+  /** Every agent that isn't done gets a Steer button: pause, resume, approve, retry or a message, as tc-steer */
+  @property({ type: Boolean }) accessor steerable = false;
 
   /** @internal */ @state() accessor tick = 0;
   /** @internal */ @state() accessor wide = true;
@@ -191,6 +164,23 @@ export class TcAgentTree extends TcElement {
   @state() accessor answering: Record<string, "pending" | "error"> = {};
   /** @internal The "needs you" or "failed" window */
   @state() accessor opened: "waiting" | "failed" | null = null;
+  /** @internal The agent whose Steer window is open, and what's typed in it */
+  @state() accessor steering: string | null = null;
+  /** @internal */ @state() accessor steerText = "";
+  /** @internal What screen readers hear about a handoff */
+  @state() accessor handoffSaid = "";
+
+  private uid = `tc-agt-${++treeSeq}`;
+  private steerPop = new PopoverController(this, {
+    popover: () => this.querySelector<HTMLElement>(".ui-agt__steer"),
+    anchor: () => (this.steering === null ? null : (byKey(this, `steer:${this.steering}`)[0] ?? null)),
+    side: "bottom",
+    align: "end",
+    kind: "dialog",
+    tabBridge: true,
+    initialFocus: () => this.querySelector<HTMLElement>(".ui-agt__steer-field"),
+    onClose: () => (this.steering = null),
+  });
 
   private onScreenCtl = new OnScreenController(this);
   private nodes = new Map<string, HTMLElement>();
@@ -250,6 +240,7 @@ export class TcAgentTree extends TcElement {
 
   override connectedCallback() {
     super.connectedCallback();
+    adoptStyles("ui-agt-parts", agentTreePartsCss, this.ownerDocument);
     document.addEventListener("visibilitychange", this.syncClock);
   }
 
@@ -324,6 +315,18 @@ export class TcAgentTree extends TcElement {
     rescueFocus(e.currentTarget as Element, [byKey(this, `sum:${this.opened}`)[0]]);
     this.setOpened(null);
   };
+
+  /* ---------- Steering ---------- */
+
+  private openSteer(a: TreeAgent) {
+    if (this.steering === a.id && this.steerPop.open) return this.steerPop.close();
+    this.steering = a.id;
+    this.steerText = "";
+    this.steerPop.show({ focus: true });
+  }
+  private steer(a: TreeAgent, action: AgentTreeSteerAction) {
+    if (this.emit<AgentTreeSteer>("tc-steer", { agentId: a.id, agent: a, action, message: this.steerText.trim() }, { cancelable: true })) this.steerPop.close();
+  }
 
   /* ---------- The running clock: written into the times, not rendered ---------- */
 
@@ -468,6 +471,11 @@ export class TcAgentTree extends TcElement {
     this.toggleAttribute("data-wide", this.wide);
     // The internal clock's start: read once per switch to it, before the first paint
     if ((!this.hasUpdated || changed.has("now")) && this.now === undefined) this.tick = Date.now();
+    const h = this.lastHandoff;
+    if (changed.has("lastHandoff") && h && (changed.get("lastHandoff") as AgentTreeHandoff | null | undefined)?.at !== h.at) {
+      const name = (id: string) => walk(this.root).find((a) => a.id === id)?.name ?? id;
+      this.handoffSaid = `${name(h.from)} handed off to ${name(h.to)}${h.summary ? `: ${h.summary}` : ""}.`;
+    }
 
     const folded = this.collapsed;
     const toShown = (a: TreeAgent): Shown => ({ agent: a, kids: folded.includes(a.id) ? [] : (a.children ?? []).map(toShown) });
@@ -619,6 +627,8 @@ export class TcAgentTree extends TcElement {
     const leaving = s.leaving !== undefined;
     const delay = this.enterDelay.get(a.id) ?? this.newDelays.get(a.id) ?? 0;
     const selectable = this.selectable;
+    const h = this.lastHandoff?.to === a.id ? this.lastHandoff : null;
+    const from = h ? walk(this.root).find((x) => x.id === h.from) : undefined;
     const head = html`
       <div class="ui-agt__top">
         <span class="ui-agt__avatar" data-logo=${ifDefined(a.avatar ? "" : undefined)} aria-hidden="true">${a.avatar ? this.mark(`avatar:${a.id}`, a.avatar) : initials(a.name)}</span>
@@ -641,12 +651,14 @@ export class TcAgentTree extends TcElement {
         <span class="ui-agt__status" data-status=${a.status}>${STATUS_ICONS[a.status]}${STATUS[a.status]}</span>
       </div>
       <p class="ui-agt__task">${a.tools && a.tools.length > 0 ? html`<span class="ui-agt__tools" aria-hidden="true">${a.tools.slice(0, 4).map((tool, i) => html`<span class="ui-agt__tool">${this.mark(`tool:${a.id}:${i}`, tool)}</span>`)}</span>` : nothing}${a.task}</p>
+      ${contextMeter(a)}${h && from ? handoffNote(h, from.name) : nothing}
     `;
     return html`<div
       class="ui-agt__node"
       data-id=${a.id}
       data-status=${a.status}
       data-depth=${depth}
+      data-handoff=${ifDefined(h && from ? "" : undefined)}
       data-leaving=${ifDefined(leaving ? "" : undefined)}
       .inert=${leaving}
       style=${styleMap({ animationDelay: `${leaving ? s.leaving : delay}ms` })}
@@ -659,6 +671,12 @@ export class TcAgentTree extends TcElement {
           <span class="ui-agt__amount" data-live=${ifDefined(walk(a).some((x) => x.status === "running") ? "" : undefined)}>${this.formatCost(branch)}</span>
           ${time ? html`<span class="ui-agt__time" data-since=${ifDefined(ticking ? a.started : undefined)}>${time}</span>` : nothing}
         </span>
+        ${this.steerable && steerable(a) && !leaving
+          ? steerButton(a, this.steering === a.id && this.steerPop.open, (e) => {
+              e.stopPropagation();
+              this.openSteer(a);
+            })
+          : nothing}
         ${kids.length > 0
           ? html`<button
               type="button"
@@ -755,6 +773,7 @@ export class TcAgentTree extends TcElement {
     // The deepest level on screen – narrow trees size every card to fit it, so all cards are as wide
     const deepest = (s: Shown, d: number): number => Math.max(d, ...s.kids.map((k) => deepest(k, d + 1)));
     const { w, h } = this.size;
+    const steering = this.steering === null ? undefined : all.find((a) => a.id === this.steering && steerable(a));
     return html`
       ${this.renderBar(all)}
       <div class="ui-agt__tree" data-offscreen=${ifDefined(this.onScreen ? undefined : "")} role="list" aria-label=${this.heading} style=${styleMap({ "--tc-agent-tree-depth": String(deepest(shown, 0)) })}>
@@ -778,6 +797,7 @@ export class TcAgentTree extends TcElement {
               </div>`
             : nothing}
         </div>
+        ${this.lastHandoff && !still ? beams(beamRoute(this.geo, this.root, this.lastHandoff.from, this.lastHandoff.to), w, h, this.lastHandoff.at) : nothing}
         <svg class="ui-agt__links ui-agt__dots" width=${w} height=${h} aria-hidden="true">
           ${repeat(
             [...dots],
@@ -787,6 +807,10 @@ export class TcAgentTree extends TcElement {
           )}
         </svg>
       </div>
+      <span class="ui-agt__sr" role="status">${this.handoffSaid}</span>
+      ${this.steerPop.open && steering
+        ? steerWindow({ agent: steering, uid: this.uid, message: this.steerText, onInput: (t) => (this.steerText = t), onAct: (x) => this.steer(steering, x) })
+        : nothing}
     `;
   }
 

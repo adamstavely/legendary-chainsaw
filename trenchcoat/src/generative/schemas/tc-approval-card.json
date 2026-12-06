@@ -352,7 +352,146 @@
     },
     "locale": {
       "type": "string",
-      "description": "Locale for the requests' time of day"
+      "description": "Locale for the requests' time of day, and the counts and amounts"
+    },
+    "blastRadius": {
+      "type": "object",
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApprovalBlastGroup"
+          }
+        },
+        "sample": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sampleOf": {
+          "type": "number"
+        },
+        "noun": {
+          "type": "string"
+        },
+        "adjustable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "groups"
+      ],
+      "additionalProperties": false,
+      "description": "What approving touches: `{ groups: [{ label, count }], sample?, sampleOf?, noun?, adjustable? }` – the total goes on Approve and Deny"
+    },
+    "reversibility": {
+      "type": "string",
+      "enum": [
+        "irreversible",
+        "partial",
+        "reversible"
+      ],
+      "description": "Whether it can be undone: a tag beside the risk badge and a line in the card"
+    },
+    "reversibilityNote": {
+      "type": "string",
+      "description": "The reversibility line's words, in place of the default for the kind"
+    },
+    "payment": {
+      "type": "object",
+      "properties": {
+        "merchant": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApprovalPaymentItem"
+          }
+        },
+        "currency": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        },
+        "card": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "merchant",
+        "items",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "description": "A purchase the action makes, shown as a receipt: `{ merchant, items: [{ label, amount }], currency, total?, card? }`"
+    },
+    "executeIn": {
+      "type": "number",
+      "description": "Milliseconds between Approve and the action running: the row shows \"Runs in 10s · Cancel\", then tc-execute fires"
+    },
+    "extrasLabels": {
+      "type": "object",
+      "properties": {
+        "running": {
+          "type": "string"
+        },
+        "items": {
+          "type": "string"
+        },
+        "reversible": {
+          "type": "string"
+        },
+        "partial": {
+          "type": "string"
+        },
+        "irreversible": {
+          "type": "string"
+        },
+        "payment": {
+          "type": "string"
+        },
+        "affects": {
+          "type": "string"
+        },
+        "more": {
+          "type": "string"
+        },
+        "adjustScope": {
+          "type": "string"
+        },
+        "narrowNote": {
+          "type": "string"
+        },
+        "reversibleNote": {
+          "type": "string"
+        },
+        "partialNote": {
+          "type": "string"
+        },
+        "irreversibleNote": {
+          "type": "string"
+        },
+        "total": {
+          "type": "string"
+        },
+        "chargedTo": {
+          "type": "string"
+        },
+        "runsIn": {
+          "type": "string"
+        },
+        "runsInSr": {
+          "type": "string"
+        },
+        "cancelRun": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The words of the blast radius, reversibility, payment and delayed run, merged over defaultApprovalExtrasLabels"
     },
     "hideIcon": {
       "type": "boolean",
@@ -467,6 +606,40 @@
       },
       "additionalProperties": false,
       "description": "What one argument may be, in JSON Schema's words: a type, a list of choices, a friendlier name"
+    },
+    "ApprovalBlastGroup": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "count"
+      ],
+      "additionalProperties": false,
+      "description": "One group an approval touches: how many of what"
+    },
+    "ApprovalPaymentItem": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "amount"
+      ],
+      "additionalProperties": false,
+      "description": "One line of a payment"
     }
   }
 }

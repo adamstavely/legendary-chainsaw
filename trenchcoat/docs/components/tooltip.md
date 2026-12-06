@@ -9,7 +9,7 @@
 Keyboard, pointer and touch help text
 
 - **Element:** `<tc-tooltip>`
-- **Size:** 7.5 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -29,6 +29,10 @@ The live example is in the gallery at `#/tooltip`, at 320 px, 480 px or full wid
 
 Keyboard, pointer and touch help text.
 
+**Timing.** Hover waits `openDelay` (500 ms) before the text opens, so a pointer passing over doesn't flash it; focus and a tap open it at once. It closes as soon as the pointer leaves, or after `closeDelay` when set. Escape closes it at once.
+
+**Groups.** Tooltips with the same `group` (all ungrouped ones form one group) share a warm-up: while one is open, or for `skipDelay` (300 ms) after it closes, the next opens with no delay and replaces it – moving along a row of help marks reads as one tooltip following the pointer. Only one tooltip in a group shows at a time.
+
 ### When to use
 
 Use this component to keyboard, pointer and touch help text in an AI product's settings or setup workflow.
@@ -42,7 +46,9 @@ Use existing read-only run and output components when users only need to inspect
 ### HTML
 
 ```html
-<tc-tooltip label="About sampling" text="Temperature changes sampling variability."></tc-tooltip>
+<tc-tooltip label="About sampling" text="Temperature changes sampling variability." group="model-help"></tc-tooltip>
+<tc-tooltip label="About top-p" text="Top-p limits sampling to the likeliest tokens." group="model-help"></tc-tooltip>
+<tc-tooltip label="About tokens" text="The most tokens a reply may use." open-delay="300" close-delay="100"></tc-tooltip>
 
 <script type="module">
   import "@adamstavely/trenchcoat/tooltip";
@@ -55,7 +61,14 @@ Use existing read-only run and output components when users only need to inspect
 ```tsx
 import { Tooltip } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
-export function Example() { return <Tooltip label="About sampling" text="Temperature changes sampling variability." />; }
+export function Example() {
+  return (
+    <>
+      <Tooltip label="About sampling" text="Temperature changes sampling variability." group="model-help" />
+      <Tooltip label="About top-p" text="Top-p limits sampling to the likeliest tokens." group="model-help" openDelay={400} skipDelay={300} />
+    </>
+  );
+}
 ```
 
 ### Vue / Nuxt
@@ -115,6 +128,11 @@ export class TooltipExample {
 | --- | --- | --- | --- | --- |
 | `label` | `label` | `string` | `"More information"` | Accessible name of the help trigger. |
 | `text` | `text` | `string` | `""` | Plain-text help content. |
+| `openDelay` | `open-delay` | `number` | `500` | Milliseconds the pointer rests on the trigger before the text opens; focus and taps open it at once |
+| `closeDelay` | `close-delay` | `number` | `0` | Milliseconds the text stays after the pointer leaves; 0 closes it at once |
+| `skipDelay` | `skip-delay` | `number` | `300` | Milliseconds after a tooltip in the group closes during which the next opens with no delay |
+| `group` | `group` | `string` | `""` | Tooltips with the same group share a warm-up and show one at a time; unset, every ungrouped tooltip is one group |
+| `isOpen` | – | `boolean` | – | Whether the text is showing |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 ## Frameworks
@@ -133,7 +151,7 @@ export class TooltipExample {
 
 *Everything it takes is a string, number or boolean, so attributes work too.*
 
-*Also attributes: `label`, `text` – see the API table.*
+*Also attributes: `label`, `text`, `open-delay`, `close-delay`, `skip-delay`, `group` – see the API table.*
 
 ### Events
 
@@ -167,7 +185,13 @@ No slots: everything it shows comes from its properties.
 
 ### Keyboard
 
-Tab focuses the help trigger. Focus opens the description; Escape dismisses it. The trigger can also be activated by touch.
+| Key | Does |
+|---|---|
+| Tab | Focuses the help trigger, which opens the text at once (no delay) |
+| Escape | Closes the text at once |
+| Enter / Space | Opens the text |
+
+The trigger can also be activated by touch, which opens it at once.
 
 ### Screen readers
 
@@ -217,7 +241,7 @@ Visible labels name native controls. Form panels group their controls under a he
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 3.9 KB | 2.0 KB |
+| **This component alone** | 5.4 KB | 2.5 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
@@ -226,8 +250,8 @@ Visible labels name native controls. Form panels group their controls under a he
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.8 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 46.5 KB | 13.9 KB |
+| **Added to a page that already has Lit** | **28.3 KB** | **8.0 KB** |
+| With Lit – the first component on a page | 48.0 KB | 14.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -236,8 +260,8 @@ Visible labels name native controls. Form panels group their controls under a he
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.2 ms** | the gallery demo's data, 3 DOM nodes – to layout, median of 7 |
-| Typical update | **0.0 ms** | re-render with the same data |
-| First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -245,7 +269,7 @@ Visible labels name native controls. Form panels group their controls under a he
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - No animation-frame loop.
-- No timers.
+- Timers: `setTimeout`.
 - Stops or pauses under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController).
 - Doesn't read the clock.
@@ -254,17 +278,17 @@ Visible labels name native controls. Form panels group their controls under a he
 
 ## Content
 
-Give the control a visible label and a short description where the meaning needs explanation. Use name for form submission. A secret field masks display, but its value remains available to the host application.
+Keep tooltip text to a sentence or two – it closes when the pointer leaves. Group the help marks of one toolbar or form so moving between them is quick. Give the control a visible label and a short description where the meaning needs explanation. Use name for form submission. A secret field masks display, but its value remains available to the host application.
 
 ## Do and don't
 
 ### Do
 
-Keep values application-owned with value/onChange, or use defaultValue for local editing. Use disabled while settings cannot be changed. For long operations, honor the provided AbortSignal and reject failed operations so the component offers a retry.
+Use one `group` per toolbar or form. Keep values application-owned with value/onChange, or use defaultValue for local editing. Use disabled while settings cannot be changed. For long operations, honor the provided AbortSignal and reject failed operations so the component offers a retry.
 
 ### Don't
 
-Don't treat client-side validation or policy previews as backend enforcement. Don't store credentials in exported configuration; reference application-managed credentials instead.
+Don't set `openDelay` to 0 for hover – tooltips then flash as the pointer crosses the page. Don't treat client-side validation or policy previews as backend enforcement. Don't store credentials in exported configuration; reference application-managed credentials instead.
 
 ## Related
 

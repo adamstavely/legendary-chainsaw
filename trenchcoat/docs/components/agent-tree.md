@@ -9,7 +9,7 @@
 Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 
 - **Element:** `<tc-agent-tree>`
-- **Size:** 16.1 KB gzip · 60.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.9 KB gzip · 81.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -33,18 +33,27 @@ long it has taken – joined by connectors to the agent that started it. A branc
 it, and any branch folds to “+3”. The header sums up the run and opens a window to answer agents that need you or
 retry ones that failed, without hunting for them in the tree.
 
+A card can carry three more things. With `context` it shows how full the agent's context window is – a thin meter
+that says “filling up” from 80 % and “nearly full” from 95 %. With `lastHandoff`, when one agent passes work to
+another a light runs along the connectors from one to the other, and the receiving card says “Handed off from
+Researcher · 14 sources, ranked”. With `steerable`, every agent that isn't done gets a Steer button: a small window
+to pause, resume, approve or retry it, or send it a message – each a cancelable `tc-steer`.
+
 ### When to use
 
 - Multi-agent runs where it matters who delegated what – for cost, for blame when something fails, or to see what
   a branch is still waiting on.
 - Watching a run live: new agents grow in, cards glide when the tree changes and running times tick.
 - Answering approvals and retrying failures across a whole run from one place.
+- Seeing which agents are running out of context, and how work passes between them.
+- Steering a single agent of a run – pause it, unblock it, or tell it something – without leaving the tree.
 
 ### When not to use
 
 - When each agent was busy over time – use [Agent Lanes](agent-lanes.md).
 - Where the time and money of one run went, call by call – use [Trace Waterfall](trace-waterfall.md).
 - Many identical workers on one job – use [Fan-out Grid](fan-out-grid.md).
+- Steering one agent in depth – its plan step by step, notes and queued messages – use [Agent Steering](agent-steering.md).
 
 ## Anatomy
 
@@ -56,6 +65,9 @@ retry ones that failed, without hunting for them in the tree.
 4. **Status** `.ui-agt__status` – Queued, Running, Needs you, Done, Failed or Stopped
 5. **Cost and time** `.ui-agt__cost` – the branch's cost and how long the agent took
 6. **Fold** `.ui-agt__fold` – how many sub-agents an agent started; folds the branch to “+3”
+7. **Context** `.ui-agt__ctx` – with `context`: a thin meter and “62% context”, “84% context · filling up” or “97% context · nearly full”, with a warning mark from 80 %
+8. **Handoff** `.ui-agt__handoff` – on the card that received the latest handoff: “Handed off from …” and its summary; the card gets a selected ring
+9. **Light** `.ui-agt__beams` – the light that runs along the connectors from the agent that handed off to the one that received it
 
 ## Looks
 
@@ -64,12 +76,18 @@ the fold button. Clean is one white card per agent with a hairline shadow, the c
 draw the same connectors and lay the first level side by side when the tree is at least 560 px wide, indenting every
 level when it's narrower.
 
+The context meter is the library's meter (`--tc-meter-*`): the accent while there's room, the warning tone with a
+mark from 80 %, the danger tone from 95 %. The light is the accent, a short dash that runs up from the agent that
+handed off to the nearest shared parent and down to the one that received it, each connector after the one before.
+With reduced motion there's no light: the receiving card's ring and note say it. The Steer window is the shared
+popover surface (`--tc-menu-*`) with the library's field and buttons.
+
 ## Usage
 
 ### HTML
 
 ```html
-<tc-agent-tree id="run" heading="Annual billing run" selectable></tc-agent-tree>
+<tc-agent-tree id="run" heading="Annual billing run" selectable steerable></tc-agent-tree>
 
 <script type="module">
   import "@adamstavely/trenchcoat/agent-tree";
@@ -79,12 +97,14 @@ level when it's narrower.
   tree.root = {
     id: "root", name: "Orchestrator", model: "Opus 5.5", task: "Ship annual billing", status: "running", cost: 0.12,
     children: [
-      { id: "api", name: "Backend", task: "Add annual prices", status: "done", cost: 0.31 },
+      { id: "api", name: "Backend", task: "Add annual prices", status: "running", cost: 0.31, context: { used: 168000, limit: 200000 } },
       { id: "prices", name: "Stripe setup", task: "Create prices", status: "waiting", ask: "Create 3 live prices in Stripe?" },
     ],
   };
+  tree.lastHandoff = { from: "prices", to: "api", at: Date.now(), summary: "3 price ids" };
   tree.resolver = (agent, action) => console.log(agent.id, action);
   tree.addEventListener("tc-select", (e) => console.log(e.detail.agent.id));
+  tree.addEventListener("tc-steer", (e) => console.log(e.detail.agentId, e.detail.action, e.detail.message));
 </script>
 ```
 
@@ -102,17 +122,19 @@ const root: TreeAgent = {
   status: "running",
   cost: 0.12,
   children: [
-    { id: "api", name: "Backend", task: "Add annual prices", status: "done", cost: 0.31 },
+    { id: "api", name: "Backend", task: "Add annual prices", status: "running", cost: 0.31, context: { used: 168000, limit: 200000 } },
     { id: "prices", name: "Stripe setup", task: "Create prices", status: "waiting", ask: "Create 3 live prices in Stripe?" },
   ],
 };
 
-export function Run() {
+export function Run({ handedOffAt }: { handedOffAt: number }) {
   return (
     <AgentTree
       title="Annual billing run"
       root={root}
+      lastHandoff={{ from: "prices", to: "api", at: handedOffAt, summary: "3 price ids" }}
       onResolve={(agent, action) => console.log(agent.id, action)}
+      onSteer={(agent, action, message) => console.log(agent.id, action, message)}
     />
   );
 }
@@ -196,6 +218,8 @@ export class AgentTreeExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.42" |
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with each answer (as well as tc-resolve). May return a promise: the answer's buttons wait, and if it rejects the window stays open and says so |
 | `selectable` | `selectable` | `boolean` | `false` | The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer) |
+| `lastHandoff` | – | `AgentTreeHandoff \| null` | `null` | The latest handoff between two agents: a light runs from one to the other and the receiving card says so. A new `at` replays it |
+| `steerable` | `steerable` | `boolean` | `false` | Every agent that isn't done gets a Steer button: pause, resume, approve, retry or a message, as tc-steer |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -206,6 +230,7 @@ export class AgentTreeExample {
 | `tc-collapsed-change` | – | Yes | A branch was folded or unfolded (detail: { collapsed: string[] }); cancelable |
 | `tc-select` | – | No | A card was clicked, or its name pressed (detail: { agent: TreeAgent }); shown as a button with `selectable` |
 | `tc-resolve` | – | No | An answer from the "needs you" or "failed" window (detail: { agent: TreeAgent, action: "approve" \| "reject" \| "retry" \| "dismiss" }) |
+| `tc-steer` | – | Yes | An action from a card's Steer window ({ agentId, agent, action, message }: AgentTreeSteer); cancelable – prevented, the window stays open |
 
 #### Component tokens
 
@@ -250,8 +275,9 @@ export class AgentTreeExample {
 | `collapsed` | `el.collapsed = …;` | `<… collapsed={…} />` | `<tc-agent-tree :collapsed="…">` | `<tc-agent-tree [collapsed]="…">` | `<tc-agent-tree {collapsed}>` |
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-agent-tree :formatCost="…">` | `<tc-agent-tree [formatCost]="…">` | `<tc-agent-tree {formatCost}>` |
 | `resolver` | `el.resolver = …;` | `<… resolver={…} />` | `<tc-agent-tree :resolver="…">` | `<tc-agent-tree [resolver]="…">` | `<tc-agent-tree {resolver}>` |
+| `lastHandoff` | `el.lastHandoff = …;` | `<… lastHandoff={…} />` | `<tc-agent-tree :lastHandoff="…">` | `<tc-agent-tree [lastHandoff]="…">` | `<tc-agent-tree {lastHandoff}>` |
 
-*Also attributes: `heading`, `now`, `selectable`, `hide-icon` – see the API table.*
+*Also attributes: `heading`, `now`, `selectable`, `steerable`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -260,6 +286,7 @@ export class AgentTreeExample {
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `onCollapsedChange={…}` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
 | `tc-select` | No | `el.addEventListener("tc-select", (e) => …)` | `onSelect={…}` | `@tc-select="…"` | `(tc-select)="…($event)"` | `el.addEventListener("tc-select", …)` |
 | `tc-resolve` | No | `el.addEventListener("tc-resolve", (e) => …)` | `onTcResolve={…}` | `@tc-resolve="…"` | `(tc-resolve)="…($event)"` | `el.addEventListener("tc-resolve", …)` |
+| `tc-steer` | Yes | `el.addEventListener("tc-steer", (e) => …)` | `onSteer={…}` | `@tc-steer="…"` | `(tc-steer)="…($event)"` | `el.addEventListener("tc-steer", …)` |
 
 ### Controlled
 
@@ -400,6 +427,7 @@ No slots: everything it shows comes from its properties.
 | `onCollapsedChange` | `(collapsed: string[]) => void` | Called with every folded branch's id after a branch is folded or unfolded |
 | `onResolve` | `(agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>` | An answer from the "needs you" or "failed" window: approve or reject a waiting agent, retry or dismiss a failed one. May return a promise: the answer's buttons wait, and if it rejects the window stays open and says so |
 | `onSelect` | `(agent: TreeAgent) => void` | A click on a card – e.g. to open its log |
+| `onSteer` | `(agent: TreeAgent, action: AgentTreeSteerAction, message: string) => void \| boolean` | An action from a card's Steer window: pause, resume, approve, retry or a message (with what was typed). Given, the cards get Steer buttons (unless `steerable` is false). Return false to keep the window open |
 | `title` | `string` | The heading, and the tree list's name (default "Agents") |
 
 *Renamed or hidden on the wrapper: `root`, `heading`, `collapsed`, `resolver`, `selectable`, `onSelect`*
@@ -413,6 +441,9 @@ No slots: everything it shows comes from its properties.
 | Tab | Moves through the “needs you” and “failed” buttons, the agents' names (with `selectable`) and the fold buttons |
 | Enter / Space | On a fold button: folds or unfolds the branch. On a name: fires `tc-select`. On “needs you” or “failed”: opens or closes its window, with the first answer focused |
 | Escape | In the window: closes it and returns focus to the button that opened it |
+| Enter / Space | On Steer: opens the agent's Steer window with the message field focused |
+| ⌘ / Ctrl + Enter | In the message field: sends the message |
+| Escape | In the Steer window: closes it and returns focus to Steer |
 
 ### Screen readers
 
@@ -423,6 +454,11 @@ sub-agents of Backend” when folded. “Needs you” and “failed” are butto
 Approve, or Dismiss and Retry, for each agent. The visible summary isn't live; a polite status region says only what
 needs attention – “1 agent needs you, 1 failed”, or “No agent running”. An answer whose promise rejects shows an alert,
 “Didn't go through – try again”. Connectors, avatars and tool marks are hidden.
+
+The context meter is a `meter` named “Context of Backend”, its value said in words: “84% of the context used, filling
+up”. A second status region says each new handoff once: “Spec writer handed off to Backend: spec and 6 edge cases.”
+Steer buttons are named “Steer Backend”, with `aria-haspopup="dialog"` and `aria-expanded`; the window is a dialog
+named “Steer Backend” whose message field is labelled “Message”. Send is `aria-disabled` until there's a message.
 
 ### Every component
 
@@ -450,12 +486,13 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | itself | Sizes relative to the component's own width. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
-| inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
+| inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers, internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/agent-tree-parts, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
 ### Progressive
@@ -464,8 +501,9 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
+| Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/popover, internal/agent-tree-parts, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -475,17 +513,20 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 49.5 KB | 13.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
+| **This component alone** | 49.3 KB | 13.1 KB |
+| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
+| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.7 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **60.5 KB** | **16.2 KB** |
-| With Lit – the first component on a page | 83.0 KB | 23.5 KB |
+| **Added to a page that already has Lit** | **81.6 KB** | **21.9 KB** |
+| With Lit – the first component on a page | 104.0 KB | 29.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -493,20 +534,20 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 47 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 32 React commits (clean), 32 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **42 frames/s** on screen, **nothing** scrolled away, **42 frames/s** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame, cancelled`.
-- Timers: `setInterval, cleared`, `setTimeout`.
+- Animation frames: `requestAnimationFrame, cancelled`, `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
+- Timers: `setInterval, cleared`, `setTimeout`, `setTimeout` (internal/popover – PopoverController).
 - 1 infinite CSS animation.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
-- Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController).
+- Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `ResizeObserver` (internal/popover – PopoverController).
 - Listens on the page: `document visibilitychange`, `document pointerdown`, `document visibilitychange` (internal/controllers – OnScreenController).
 - Reads the clock: `Date.now()`, `performance.now()`.
 
@@ -519,6 +560,8 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 - Write `task` as the instruction the agent was given: “Add annual prices and proration”.
 - Write `ask` as a question someone can answer with Approve or Reject: “Create 3 live prices in Stripe?”.
 - Write `error` as what went wrong and why: “Couldn't fetch the brand voice guide (403)”.
+- Pass `context` in tokens – `{ used: 168000, limit: 200000 }` – the card shows the share.
+- Write a handoff's `summary` as what was passed on, short: “spec and 6 edge cases”.
 
 ## Do and don't
 
@@ -527,14 +570,18 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 - Set `started` and `ended` so the cards show how long each agent took; pass `now` to drive the clock yourself.
 - Return a promise from `resolver` (`onResolve` in React) so the buttons wait and a failure is shown.
 - Set `selectable` (`onSelect` in React) when a card can open the agent's log.
-- To steer one agent of the run, pair it with `agent-steering`: on `tc-select`, show an Agent Steering for that agent
-  beside or under the tree – its plan, a note box, and Pause and Resume (`pausable`, `resumable`).
+- Use `steerable` (`onSteer` in React) for quick actions on one agent; prevent `tc-steer` (return false) to keep the
+  window open, e.g. while a request is on its way.
+- To steer one agent in depth, pair the tree with `agent-steering`: on `tc-select`, show an Agent Steering for that
+  agent beside or under the tree – its plan, a note box, and Pause and Resume (`pausable`, `resumable`).
+- Give each handoff a fresh `at` – the light runs again only when it changes.
 
 ### Don't
 
 - Don't flatten the run into one level – the tree is there to show who started whom.
 - Don't put the result of an agent's work in `task`; keep the card to what it was asked.
 - Don't use it for a single agent's plan – use `agent-plan`.
+- Don't send a handoff for every message between agents – keep `lastHandoff` for work that changed hands.
 
 ## Related
 

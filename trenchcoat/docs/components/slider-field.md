@@ -9,7 +9,7 @@
 A synchronized slider and numeric input
 
 - **Element:** `<tc-slider-field>`
-- **Size:** 7.6 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -29,6 +29,10 @@ The live example is in the gallery at `#/slider-field`, at 320 px, 480 px or ful
 
 A synchronized slider and numeric input.
 
+**Ticks.** `ticks` draws marks under the track: `true` one per `step`, a number one every that many units (`ticks="0.5"`), or a list of stops `[{ value, label }]` with their words under them. Marks at or below the value are drawn in the accent colour. Past 101 marks none are drawn – they'd merge into a bar.
+
+**Snap.** With `snap`, letting go of the slider lands on the nearest mark with a short settle (instant with reduced motion), and the arrow keys move from mark to mark. Stops that aren't on the `step` grid are still valid values. The number box still takes any value in range.
+
 ### When to use
 
 Use this component to a synchronized slider and numeric input in an AI product's settings or setup workflow.
@@ -42,7 +46,7 @@ Use existing read-only run and output components when users only need to inspect
 ### HTML
 
 ```html
-<tc-slider-field id="temperature" label="Temperature" min="0" max="2" step="0.01"></tc-slider-field>
+<tc-slider-field id="temperature" label="Temperature" min="0" max="2" step="0.01" ticks="0.5" snap></tc-slider-field>
 
 <script type="module">
   import "@adamstavely/trenchcoat/slider-field";
@@ -59,7 +63,21 @@ Use existing read-only run and output components when users only need to inspect
 ```tsx
 import { SliderField } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
-export function Example() { return <SliderField label="Temperature" defaultValue={0.7} min={0} max={2} step={0.01} />; }
+export function Example() { return <SliderField label="Temperature" defaultValue={0.7} min={0} max={2} step={0.01} ticks={0.5} snap />; }
+
+export function Creativity() {
+  return (
+    <SliderField
+      label="Creativity"
+      defaultValue={1}
+      min={0}
+      max={2}
+      step={1}
+      snap
+      ticks={[{ value: 0, label: "Precise" }, { value: 1, label: "Balanced" }, { value: 2, label: "Creative" }]}
+    />
+  );
+}
 ```
 
 ### Vue / Nuxt
@@ -136,6 +154,9 @@ export class SliderFieldExample {
 | `min` | `min` | `number` | `0` | Smallest accepted number. |
 | `max` | `max` | `number` | `100` | Largest accepted number. |
 | `step` | `step` | `number` | `1` | Increment used by the native controls. |
+| `ticks` | `ticks` | `SliderTicks` | `false` | Marks under the track: true for every step, a number for a mark every that many units, or a list of { value, label } stops |
+| `snap` | `snap` | `boolean` | `false` | Land on the nearest mark when the slider is let go, and move from mark to mark with the arrow keys |
+| `stops` | – | `number[]` | – | The marks' values, in order: what `ticks` draws and what `snap` lands on |
 | `label` | `label` | `string` | `"Slider Field"` | Visible heading or field label. |
 | `value` | – | `number \| null` | `0` | Current value; prevent tc-value-change to control it from the application. |
 | `description` | `description` | `string` | `""` | Supporting explanation under the label. |
@@ -158,6 +179,18 @@ export class SliderFieldExample {
 | `checkValidity()` | `void` | Check the current form validity. |
 | `reportValidity()` | `void` | Show the current validation message and focus the first control. |
 
+#### Component tokens
+
+*Custom properties on the element – set them on the element or an ancestor to adjust it.*
+
+| Custom property | Value | Look |
+| --- | --- | --- |
+| `--tc-slider-thumb` | `var(--tc-space-4)` | both |
+
+#### Design tokens it reads (12)
+
+`--tc-accent`, `--tc-border-control`, `--tc-font-size-xs`, `--tc-font-weight-regular`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-slider-at`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-4`, `--tc-text-muted`
+
 ## Frameworks
 
 *The site shows these one framework at a time, behind tabs; here they're all written out. [Set-up for each framework](../foundations/frameworks.md)*
@@ -179,7 +212,7 @@ export class SliderFieldExample {
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-slider-field :value="…">` | `<tc-slider-field [value]="…">` | `<tc-slider-field {value}>` |
 | `nested` | `el.nested = …;` | `<… nested={…} />` | `<tc-slider-field :nested="…">` | `<tc-slider-field [nested]="…">` | `<tc-slider-field {nested}>` |
 
-*Also attributes: `min`, `max`, `step`, `label`, `description`, `name`, `disabled`, `required` – see the API table.*
+*Also attributes: `min`, `max`, `step`, `ticks`, `snap`, `label`, `description`, `name` and 2 more – see the API table.*
 
 ### Events
 
@@ -379,11 +412,17 @@ No slots: everything it shows comes from its properties.
 
 ### Keyboard
 
-Arrow keys change the slider by one step. The numeric field supports typing and native increment/decrement controls.
+| Key | Does |
+|---|---|
+| ← ↓ / → ↑ | Change the slider by one step; with `snap` and marks, move to the previous or next mark |
+| Home / End | Go to the lowest or highest value (with `snap`, the first or last mark) |
+| Page Up / Page Down | Change the slider by a larger amount (native) |
+
+The numeric field supports typing and native increment/decrement controls.
 
 ### Screen readers
 
-Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region. Standard and Clean use the same semantics.
+Visible labels name native controls. The marks are drawn for the eye only (`aria-hidden`); when the value sits on a labelled stop the slider says its word as `aria-valuetext` ("Balanced"). Form panels group their controls under a heading and announce action results through a status region. Standard and Clean use the same semantics.
 
 ### Every component
 
@@ -421,7 +460,7 @@ Visible labels name native controls. Form panels group their controls under a he
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -431,7 +470,7 @@ Visible labels name native controls. Form panels group their controls under a he
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 4.0 KB | 1.9 KB |
+| **This component alone** | 8.2 KB | 3.5 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
@@ -439,9 +478,10 @@ Visible labels name native controls. Form panels group their controls under a he
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.9 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 47.5 KB | 14.4 KB |
+| **Added to a page that already has Lit** | **31.3 KB** | **9.0 KB** |
+| With Lit – the first component on a page | 51.9 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -449,16 +489,16 @@ Visible labels name native controls. Form panels group their controls under a he
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| First render | **0.6 ms** | the gallery demo's data, 14 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- No animation-frame loop.
+- Animation frames: `requestAnimationFrame, cancelled`.
 - No timers.
 - Stops or pauses under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController).
@@ -468,17 +508,17 @@ Visible labels name native controls. Form panels group their controls under a he
 
 ## Content
 
-Give the control a visible label and a short description where the meaning needs explanation. Use name for form submission. A secret field masks display, but its value remains available to the host application.
+Give the control a visible label and a short description where the meaning needs explanation. Label stops with one short word each ("Precise", "Balanced", "Creative"); three to five is plenty. Use name for form submission. A secret field masks display, but its value remains available to the host application.
 
 ## Do and don't
 
 ### Do
 
-Keep values application-owned with value/onChange, or use defaultValue for local editing. Use disabled while settings cannot be changed. For long operations, honor the provided AbortSignal and reject failed operations so the component offers a retry.
+Use `snap` when only some values make sense, and label the stops. Keep values application-owned with value/onChange, or use defaultValue for local editing. Use disabled while settings cannot be changed. For long operations, honor the provided AbortSignal and reject failed operations so the component offers a retry.
 
 ### Don't
 
-Don't treat client-side validation or policy previews as backend enforcement. Don't store credentials in exported configuration; reference application-managed credentials instead.
+Don't draw a mark per step on a fine scale – pick `ticks` at a round interval. Don't treat client-side validation or policy previews as backend enforcement. Don't store credentials in exported configuration; reference application-managed credentials instead.
 
 ## Related
 

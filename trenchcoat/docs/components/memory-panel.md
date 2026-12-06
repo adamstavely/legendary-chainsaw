@@ -9,7 +9,7 @@
 What the assistant remembers about you, grouped and editable – a master switch, category filters, and on every memory edit in place, pause or forget with Undo on the tray
 
 - **Element:** `<tc-memory-panel>`
-- **Size:** 19.9 KB gzip · 86.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.3 KB gzip · 92.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -37,6 +37,13 @@ yet: it sits at the top under “Waiting for your OK”, outside its category an
 Either fires a cancelable `tc-consent` ({ memory, keep }); unless prevented, Keep moves it into its category and Don't
 keep drops it – through `tc-memories-change` like every other change, and `onConsent` when it's given.
 
+A memory can apply only to this chat, to this project, or everywhere: its `scope` (`"chat"`, `"project"` or
+`"account"`, the default). Scopes show once any memory has one, or `chat-title` or `project-name` is set. Each memory
+then shows where it applies, named after the chat or project when you pass their names; clicking it opens a picker
+under the row, and a change fires a cancelable `tc-scope-change`. A scope filter under the categories shows one scope
+at a time (`scopeFilter`, cancelable `tc-scope-filter-change`). New memory and each waiting memory ask where it
+applies before it's saved, and Keep passes the choice on in `tc-consent`'s `scope`.
+
 Below the memories, “How it talks to you” sets the assistant's personality for this person across chats: a tone picked
 from `tones` (Default, Professional, Friendly, Direct and Thorough unless you pass your own), with a sample reply in the
 picked tone so people hear the difference, and `instructions` in their own words with a character count
@@ -50,6 +57,7 @@ picked tone so people hear the difference, and `instructions` in their own words
 - Up to a few dozen short facts; the list scrolls past `maxHeight`.
 - Asking before the assistant keeps something it noticed on its own, with `pending` memories.
 - Letting people choose how the assistant talks to them – its tone, and anything else about how to answer.
+- Keeping a fact to one chat or one project, so it doesn't leak into unrelated work, with `scope`.
 
 ### When not to use
 
@@ -65,10 +73,11 @@ picked tone so people hear the difference, and `instructions` in their own words
 2. **Filters** `.ui-mp__chips` – All and one chip per category, with counts; search sits beside them
 3. **Memory** `.ui-mp__item` – the fact, where it came from and when, and Paused
 4. **Actions** `.ui-mp__acts` – Edit, Pause or Resume, and Forget
-5. **Waiting for your OK** `.ui-mp__waiting` – memories the assistant picked up itself, each with Keep and Don't keep
-6. **New memory** `.ui-mp__add` – unfolds into an editor with a category picker
-7. **Personality** `.ui-mp__persona` – “How it talks to you”: the tones (`.ui-mp__tone`), the picked one's sample
-8. **Tray** `.ui-mp__foot` – the counts (and how many wait) or what you point at, then Undo after a forget
+5. **Scope** `.ui-mp__scope-badge` – where the memory applies; opens the picker (`.ui-mp__scopes`) under the row.
+6. **Waiting for your OK** `.ui-mp__waiting` – memories the assistant picked up itself, each with Keep and Don't keep
+7. **New memory** `.ui-mp__add` – unfolds into an editor with a category picker, and the scope picker when scopes show
+8. **Personality** `.ui-mp__persona` – “How it talks to you”: the tones (`.ui-mp__tone`), the picked one's sample
+9. **Tray** `.ui-mp__foot` – the counts (and how many wait) or what you point at, then Undo after a forget
 
 ## Looks
 
@@ -99,6 +108,10 @@ the switch keeps only its track.
   panel.onForget = (id) => fetch(`/api/memories/${id}`, { method: "DELETE" });
   panel.addEventListener("tc-consent", (e) => console.log(e.detail.keep ? "kept" : "not kept", e.detail.memory.text));
   panel.addEventListener("tc-memories-change", (e) => console.log(e.detail.memories));
+  // Scopes: where each memory applies
+  panel.projectName = "Mobile onboarding";
+  panel.chatTitle = "Board deck review";
+  panel.addEventListener("tc-scope-change", (e) => console.log(e.detail.memory.text, "now applies to", e.detail.scope));
   panel.tone = "direct";
   panel.addEventListener("tc-tone-change", (e) => fetch("/api/assistant/tone", { method: "PUT", body: e.detail.tone }));
 </script>
@@ -108,7 +121,7 @@ the switch keeps only its track.
 
 ```tsx
 import { useState } from "react";
-import { MemoryPanel, type Memory } from "@adamstavely/trenchcoat/react";
+import { MemoryPanel, type Memory, type MemoryScope } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
 
 export function Memories({ initial }: { initial: Memory[] }) {
@@ -116,6 +129,7 @@ export function Memories({ initial }: { initial: Memory[] }) {
   const [enabled, setEnabled] = useState(true);
   const [tone, setTone] = useState("default");
   const [instructions, setInstructions] = useState("");
+  const [scope, setScope] = useState<MemoryScope | null>(null);
   return (
     <MemoryPanel
       memories={memories}
@@ -128,6 +142,9 @@ export function Memories({ initial }: { initial: Memory[] }) {
       onToneChange={setTone}
       instructions={instructions}
       onInstructionsChange={setInstructions}
+      projectName="Mobile onboarding"
+      scopeFilter={scope}
+      onScopeFilterChange={setScope}
     />
   );
 }
@@ -223,6 +240,9 @@ export class MemoryPanelExample {
 | `instructions` | `instructions` | `string` | `""` | What else the assistant should know about how to answer, in the person's own words |
 | `instructionsMax` | `instructions-max` | `number` | `500` | The most characters `instructions` may have |
 | `hidePersonality` | `hide-personality` | `boolean` | `false` | Leaves out the Personality section |
+| `chatTitle` | `chat-title` | `string` | `""` | The open chat's title, for “This chat” in scopes; set, scopes show |
+| `projectName` | `project-name` | `string` | `""` | The project's name, for “This project” in scopes; set, scopes show |
+| `scopeFilter` | `scope-filter` | `MemoryScope \| null` | `null` | The scope the list shows; null shows every memory |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -236,6 +256,8 @@ export class MemoryPanelExample {
 | `tc-action` | – | No | The action button (`actionLabel`) was pressed; detail: null |
 | `tc-tone-change` | – | Yes | A tone was picked in Personality; detail `{ tone: string }`. Cancelable: preventDefault() keeps the current one |
 | `tc-instructions-change` | – | Yes | The instructions were typed in; detail `{ instructions: string }`. Cancelable: preventDefault() keeps them as they were |
+| `tc-scope-change` | – | Yes | A memory's scope was changed from its row ({ id, scope, memory }: MemoryScopeChange). Cancelable: prevented, it stays where it was |
+| `tc-scope-filter-change` | – | Yes | A scope was picked in the scope filter ({ scopeFilter }: MemoryScopeFilterChange). Cancelable: prevent it to control `scopeFilter` |
 
 #### Component tokens
 
@@ -285,7 +307,7 @@ export class MemoryPanelExample {
 | `onConsent` | `el.onConsent = …;` | `<… onConsent={…} />` | `<tc-memory-panel :onConsent="…">` | `<tc-memory-panel [onConsent]="…">` | `<tc-memory-panel {onConsent}>` |
 | `tones` | `el.tones = …;` | `<… tones={…} />` | `<tc-memory-panel :tones="…">` | `<tc-memory-panel [tones]="…">` | `<tc-memory-panel {tones}>` |
 
-*Also attributes: `enabled`, `heading`, `max-height`, `undo-for`, `added-source`, `action-label`, `tone`, `instructions` and 3 more – see the API table.*
+*Also attributes: `enabled`, `heading`, `max-height`, `undo-for`, `added-source`, `action-label`, `tone`, `instructions` and 6 more – see the API table.*
 
 ### Events
 
@@ -297,10 +319,12 @@ export class MemoryPanelExample {
 | `tc-action` | No | `el.addEventListener("tc-action", (e) => …)` | `onClick={…}` | `@tc-action="…"` | `(tc-action)="…($event)"` | `el.addEventListener("tc-action", …)` |
 | `tc-tone-change` | Yes | `el.addEventListener("tc-tone-change", (e) => …)` | `onToneChange={…}` | `@tc-tone-change="…"` | `(tc-tone-change)="…($event)"` | `el.addEventListener("tc-tone-change", …)` |
 | `tc-instructions-change` | Yes | `el.addEventListener("tc-instructions-change", (e) => …)` | `onInstructionsChange={…}` | `@tc-instructions-change="…"` | `(tc-instructions-change)="…($event)"` | `el.addEventListener("tc-instructions-change", …)` |
+| `tc-scope-change` | Yes | `el.addEventListener("tc-scope-change", (e) => …)` | `onScopeChange={…}` | `@tc-scope-change="…"` | `(tc-scope-change)="…($event)"` | `el.addEventListener("tc-scope-change", …)` |
+| `tc-scope-filter-change` | Yes | `el.addEventListener("tc-scope-filter-change", (e) => …)` | `onScopeFilterChange={…}` | `@tc-scope-filter-change="…"` | `(tc-scope-filter-change)="…($event)"` | `el.addEventListener("tc-scope-filter-change", …)` |
 
 ### Controlled
 
-The element changes `memories`, `enabled`, `tone` and `instructions` itself unless a listener calls `preventDefault()` on `tc-memories-change`, `tc-enabled-change`, `tc-tone-change` or `tc-instructions-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `memories`, `enabled`, `tone`, `instructions` and `scopeFilter` itself unless a listener calls `preventDefault()` on `tc-memories-change`, `tc-enabled-change`, `tc-tone-change`, `tc-instructions-change` or `tc-scope-filter-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -445,8 +469,12 @@ No slots: everything it shows comes from its properties.
 | `instructions` | `string` | How the person wants to be answered, in their own words – controlled when defined |
 | `defaultInstructions` | `string` | The instructions to start with when uncontrolled |
 | `onInstructionsChange` | `(instructions: string) => void` | Called as the instructions are typed – in both modes |
+| `scopeFilter` | `MemoryScope \| null` | The scope the list shows (null: every scope) – controlled when defined |
+| `defaultScopeFilter` | `MemoryScope \| null` | The scope filter to start with when uncontrolled |
+| `onScopeFilterChange` | `(scopeFilter: MemoryScope \| null) => void` | Called with the scope picked in the scope filter – in both modes |
+| `onScopeChange` | `(id: string, scope: MemoryScope, memory: Memory) => void` | Called when a memory's scope is changed from its row (the list change follows through onChange) |
 
-*Renamed or hidden on the wrapper: `memories`, `enabled`, `heading`, `actionLabel`, `onChange`, `tone`, `instructions`*
+*Renamed or hidden on the wrapper: `memories`, `enabled`, `heading`, `actionLabel`, `onChange`, `tone`, `instructions`, `scopeFilter`*
 
 ## Accessibility
 
@@ -460,6 +488,9 @@ Follows the WAI-ARIA [Switch pattern](https://www.w3.org/WAI/ARIA/apg/patterns/s
 | ← / → / ↑ / ↓ | In the category chips or the new memory's categories: picks the previous or next one, wrapping round |
 | Home / End | In the category chips: picks All or the last category; in the tones: picks the first or last tone |
 | ← / → / ↑ / ↓ (in the tones) | Picks the previous or next tone, wrapping round |
+| ← / → / ↑ / ↓, Home / End (in a scope picker or the scope filter) | Picks the previous or next scope, or the first or last |
+| Enter / Space (on a memory's scope) | Opens or closes its scope picker; picking a scope closes it and returns focus to the scope |
+| Escape (in a memory's scope picker) | Closes it and returns focus to the scope |
 | Enter | In an editor: saves the memory (Shift+Enter is a new line) |
 | Escape | In an editor: cancels and returns focus to Edit or New memory; in search: clears and closes it |
 | Space / Enter | On a button: flips the switch, edits, pauses, forgets, undoes |
@@ -483,6 +514,10 @@ field is labelled by its question and described by its character count (“120 /
 “Waiting for your OK” is a section named by its heading and count. Keep and Don't keep are named with the memory –
 “Keep “Likes tables””. After either, the status region says “Kept: “…”” or “Not kept: “…”” and focus moves to the next
 waiting memory's Keep, or to New memory.
+
+A memory's scope is a button named “Applies to This chat” (or the chat's or project's name) with `aria-expanded`. The
+pickers are radiogroups named “Where “…” applies” (“Where the new memory applies” in New memory), and the filter is a
+radiogroup named “Scope”, starting with “All scopes”. A scope change is announced: “”…” now applies to Everywhere”.
 
 ### Every component
 
@@ -514,7 +549,7 @@ waiting memory's Keep, or to New memory.
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
+| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/memory-panel-parts | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | itself | – |
 
 ### Progressive
@@ -537,8 +572,9 @@ waiting memory's Keep, or to New memory.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 76.2 KB | 16.8 KB |
+| **This component alone** | 76.0 KB | 16.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
+| `internal/memory-panel-parts` · Shared Trenchcoat code | 6.0 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -546,8 +582,8 @@ waiting memory's Keep, or to New memory.
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **86.6 KB** | **20.0 KB** |
-| With Lit – the first component on a page | 108.5 KB | 27.1 KB |
+| **Added to a page that already has Lit** | **92.2 KB** | **21.3 KB** |
+| With Lit – the first component on a page | 114.0 KB | 28.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -555,13 +591,13 @@ waiting memory's Keep, or to New memory.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 306 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of memories replaced |
+| First render | **3.2 ms** | the gallery demo's data, 345 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of memories replaced |
 | First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.2 ms | memories: first render, 1,872 nodes; update 1.0 ms |
-| 1,000 items | 84 ms | memories: first render, 17,532 nodes; update 9.4 ms |
+| 100 items | 13 ms | memories: first render, 2,163 nodes; update 1.8 ms |
+| 1,000 items | 114 ms | memories: first render, 20,343 nodes; update 15 ms |
 
-1,000 items of memories: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
+1,000 items of memories: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -569,9 +605,9 @@ waiting memory's Keep, or to New memory.
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled`.
-- Timers: `setTimeout`.
+- Timers: `setTimeout`, `setTimeout` (internal/memory-panel-parts – wait).
 - Stops or pauses under reduced motion.
-- Observers: `ResizeObserver`, `MutationObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController).
+- Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `ResizeObserver` (internal/memory-panel-parts – MoreWatcher), `MutationObserver` (internal/memory-panel-parts – MoreWatcher).
 - Reads the clock: `Date.now()`, `new Date()`, `performance.now()`.
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*
@@ -584,6 +620,7 @@ waiting memory's Keep, or to New memory.
   in the order people expect.
 - Set `addedSource` to how a hand-added memory should read, e.g. “Added by you”.
 - For a waiting memory, say where it was picked up in `source` – “Picked up from a chat” – so people can judge it.
+- Pass `chat-title` and `project-name` so scopes read as the person knows them – “Board deck review”, not “This chat”.
 - Give each tone a two-to-four-word description and a one-sentence `sample` on the same subject, so the tones differ
   only in how they say it.
 
@@ -597,6 +634,7 @@ waiting memory's Keep, or to New memory.
 - Treat the switch as a real setting: when it's off, stop using and saving memories, as its note promises.
 - Don't use a waiting memory in answers until it's kept; return a promise from `onConsent` to save the answer.
 - Apply the tone and instructions to every new chat, and say in your product where they're used.
+- Use a memory only where its scope says: a chat-scoped memory never in another chat, a project one only in that project.
 
 ### Don't
 

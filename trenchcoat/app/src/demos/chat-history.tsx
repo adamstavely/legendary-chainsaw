@@ -61,6 +61,26 @@ const SUMMARIES: Record<string, ChatSummaryItem[]> = {
   ],
 };
 
+/* Tags on some chats, and a few messages each, so search finds chats by what was said in them */
+const TAGS: Record<string, string[]> = {
+  "Release note for v2.4": ["Release"],
+  "Fix flaky checkout test": ["Engineering"],
+  "SQL for churned accounts": ["Data"],
+  "Launch checklist review": ["Release"],
+  "Summarize the Acme call": ["Customers"],
+  "Explain the Kafka lag spike": ["Engineering", "Incident"],
+  "Postmortem: login outage": ["Engineering", "Incident"],
+  "Budget variance in Q3": ["Finance"],
+  "Customer interview synthesis": ["Customers"],
+};
+const MESSAGES: Record<string, string[]> = {
+  "Summarize the Acme call": ["Acme renews only if SSO ships by March", "Dana asked about data residency in the EU"],
+  "Board update outline": ["Lead with the renewal rate, then the SSO timeline"],
+  "Budget variance in Q3": ["Travel came in 12% over budget because of the offsite"],
+  "Explain the Kafka lag spike": ["The consumer group rebalanced every few minutes after the deploy"],
+  "Postmortem: login outage": ["Token cache expired every pod at once – add jitter to the TTL"],
+};
+
 /* The agent-sessions variant: coding sessions across a research institute's repositories, grouped by project or status */
 const SESSIONS = (now: number): ChatConversation[] => [
   { id: "s1", title: "Booking calendar for instrument pages", status: "waiting", project: "sample-tracker", branch: "feature/booking-calendar", updatedAt: now - 2 * 60_000, detail: "Wants to run the migrations", unread: true },
@@ -72,7 +92,16 @@ const SESSIONS = (now: number): ChatConversation[] => [
 ];
 
 const sample = (now: number): ChatConversation[] =>
-  SAMPLE.map(([title, hours, folder, pinned], i) => ({ id: `c${i}`, title, updatedAt: now - hours * HOUR, folder, pinned, summary: SUMMARIES[title] }));
+  SAMPLE.map(([title, hours, folder, pinned], i) => ({
+    id: `c${i}`,
+    title,
+    updatedAt: now - hours * HOUR,
+    folder,
+    pinned,
+    summary: SUMMARIES[title],
+    tags: TAGS[title],
+    messages: MESSAGES[title],
+  }));
 
 /** The Acme call's summary, already loaded into the open chat */
 const START_CONTEXT: ChatContextItem[] = SUMMARIES["Summarize the Acme call"].map((s) => ({ ...s, chat: "c10", from: "Summarize the Acme call" }));
@@ -92,7 +121,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const [now] = useState(() => Date.now());
   const [big, setBig] = useState(false);
   const [sessions, setSessions] = useState<"project" | "status" | null>(null);
-  const [note, setNote] = useState("Right-click a chat, or focus one and press F2 or Delete. Chats with a summary can be loaded as context.");
+  const [note, setNote] = useState("Search “SSO” to find chats by their messages, filter by a tag, or right-click a chat to tag, rename or load it as context.");
   const start = useMemo(() => (big ? many(now) : sample(now)), [big, now]);
   const sessionList = useMemo(() => SESSIONS(now), [now]);
 
@@ -144,6 +173,9 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         onDelete={(_, c) => setNote(`Deleted “${c.title}” – Undo is below the list`)}
         onRestore={(_, c) => setNote(`Restored “${c.title}”`)}
         onNewChat={() => setNote("New chat")}
+        tags={big ? undefined : ["Release", "Engineering", "Customers"]}
+        onTagsChange={(_, tags) => setNote(tags.length ? `Tags: ${tags.join(", ")}` : "No tags")}
+        onTagFilterChange={(tag) => setNote(tag ? `Showing chats tagged ${tag}` : "Showing every chat")}
       />
       <div style={caption}>
         {note} ·{" "}

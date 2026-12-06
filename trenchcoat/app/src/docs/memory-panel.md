@@ -16,6 +16,13 @@ yet: it sits at the top under “Waiting for your OK”, outside its category an
 Either fires a cancelable `tc-consent` ({ memory, keep }); unless prevented, Keep moves it into its category and Don't
 keep drops it – through `tc-memories-change` like every other change, and `onConsent` when it's given.
 
+A memory can apply only to this chat, to this project, or everywhere: its `scope` (`"chat"`, `"project"` or
+`"account"`, the default). Scopes show once any memory has one, or `chat-title` or `project-name` is set. Each memory
+then shows where it applies, named after the chat or project when you pass their names; clicking it opens a picker
+under the row, and a change fires a cancelable `tc-scope-change`. A scope filter under the categories shows one scope
+at a time (`scopeFilter`, cancelable `tc-scope-filter-change`). New memory and each waiting memory ask where it
+applies before it's saved, and Keep passes the choice on in `tc-consent`'s `scope`.
+
 Below the memories, “How it talks to you” sets the assistant's personality for this person across chats: a tone picked
 from `tones` (Default, Professional, Friendly, Direct and Thorough unless you pass your own), with a sample reply in the
 picked tone so people hear the difference, and `instructions` in their own words with a character count
@@ -29,6 +36,7 @@ picked tone so people hear the difference, and `instructions` in their own words
 - Up to a few dozen short facts; the list scrolls past `maxHeight`.
 - Asking before the assistant keeps something it noticed on its own, with `pending` memories.
 - Letting people choose how the assistant talks to them – its tone, and anything else about how to answer.
+- Keeping a fact to one chat or one project, so it doesn't leak into unrelated work, with `scope`.
 
 ## When not to use
 
@@ -42,11 +50,13 @@ picked tone so people hear the difference, and `instructions` in their own words
 2. **Filters** `.ui-mp__chips` – All and one chip per category, with counts; search sits beside them
 3. **Memory** `.ui-mp__item` – the fact, where it came from and when, and Paused
 4. **Actions** `.ui-mp__acts` – Edit, Pause or Resume, and Forget
-5. **Waiting for your OK** `.ui-mp__waiting` – memories the assistant picked up itself, each with Keep and Don't keep
-6. **New memory** `.ui-mp__add` – unfolds into an editor with a category picker
-7. **Personality** `.ui-mp__persona` – “How it talks to you”: the tones (`.ui-mp__tone`), the picked one's sample
+5. **Scope** `.ui-mp__scope-badge` – where the memory applies; opens the picker (`.ui-mp__scopes`) under the row.
+   The scope filter (`.ui-mp__scope-filter`) sits under the category chips
+6. **Waiting for your OK** `.ui-mp__waiting` – memories the assistant picked up itself, each with Keep and Don't keep
+7. **New memory** `.ui-mp__add` – unfolds into an editor with a category picker, and the scope picker when scopes show
+8. **Personality** `.ui-mp__persona` – “How it talks to you”: the tones (`.ui-mp__tone`), the picked one's sample
    reply (`.ui-mp__sample`), and instructions (`.ui-mp__instr`) with a character count (`.ui-mp__instr-count`)
-8. **Tray** `.ui-mp__foot` – the counts (and how many wait) or what you point at, then Undo after a forget
+9. **Tray** `.ui-mp__foot` – the counts (and how many wait) or what you point at, then Undo after a forget
 
 ## Looks
 
@@ -64,6 +74,9 @@ the switch keeps only its track.
 | ← / → / ↑ / ↓ | In the category chips or the new memory's categories: picks the previous or next one, wrapping round |
 | Home / End | In the category chips: picks All or the last category; in the tones: picks the first or last tone |
 | ← / → / ↑ / ↓ (in the tones) | Picks the previous or next tone, wrapping round |
+| ← / → / ↑ / ↓, Home / End (in a scope picker or the scope filter) | Picks the previous or next scope, or the first or last |
+| Enter / Space (on a memory's scope) | Opens or closes its scope picker; picking a scope closes it and returns focus to the scope |
+| Escape (in a memory's scope picker) | Closes it and returns focus to the scope |
 | Enter | In an editor: saves the memory (Shift+Enter is a new line) |
 | Escape | In an editor: cancels and returns focus to Edit or New memory; in search: clears and closes it |
 | Space / Enter | On a button: flips the switch, edits, pauses, forgets, undoes |
@@ -88,6 +101,10 @@ field is labelled by its question and described by its character count (“120 /
 “Keep “Likes tables””. After either, the status region says “Kept: “…”” or “Not kept: “…”” and focus moves to the next
 waiting memory's Keep, or to New memory.
 
+A memory's scope is a button named “Applies to This chat” (or the chat's or project's name) with `aria-expanded`. The
+pickers are radiogroups named “Where “…” applies” (“Where the new memory applies” in New memory), and the filter is a
+radiogroup named “Scope”, starting with “All scopes”. A scope change is announced: “”…” now applies to Everywhere”.
+
 ## Content
 
 - Write each memory as one short sentence about the person, without “User” or “You”: “Writes in British English”.
@@ -96,6 +113,7 @@ waiting memory's Keep, or to New memory.
   in the order people expect.
 - Set `addedSource` to how a hand-added memory should read, e.g. “Added by you”.
 - For a waiting memory, say where it was picked up in `source` – “Picked up from a chat” – so people can judge it.
+- Pass `chat-title` and `project-name` so scopes read as the person knows them – “Board deck review”, not “This chat”.
 - Give each tone a two-to-four-word description and a one-sentence `sample` on the same subject, so the tones differ
   only in how they say it.
 
@@ -107,6 +125,7 @@ waiting memory's Keep, or to New memory.
 - Treat the switch as a real setting: when it's off, stop using and saving memories, as its note promises.
 - Don't use a waiting memory in answers until it's kept; return a promise from `onConsent` to save the answer.
 - Apply the tone and instructions to every new chat, and say in your product where they're used.
+- Use a memory only where its scope says: a chat-scoped memory never in another chat, a project one only in that project.
 
 ## Don't
 
@@ -134,6 +153,10 @@ waiting memory's Keep, or to New memory.
   panel.onForget = (id) => fetch(`/api/memories/${id}`, { method: "DELETE" });
   panel.addEventListener("tc-consent", (e) => console.log(e.detail.keep ? "kept" : "not kept", e.detail.memory.text));
   panel.addEventListener("tc-memories-change", (e) => console.log(e.detail.memories));
+  // Scopes: where each memory applies
+  panel.projectName = "Mobile onboarding";
+  panel.chatTitle = "Board deck review";
+  panel.addEventListener("tc-scope-change", (e) => console.log(e.detail.memory.text, "now applies to", e.detail.scope));
   panel.tone = "direct";
   panel.addEventListener("tc-tone-change", (e) => fetch("/api/assistant/tone", { method: "PUT", body: e.detail.tone }));
 </script>
@@ -141,7 +164,7 @@ waiting memory's Keep, or to New memory.
 
 ```tsx
 import { useState } from "react";
-import { MemoryPanel, type Memory } from "@adamstavely/trenchcoat/react";
+import { MemoryPanel, type Memory, type MemoryScope } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
 
 export function Memories({ initial }: { initial: Memory[] }) {
@@ -149,6 +172,7 @@ export function Memories({ initial }: { initial: Memory[] }) {
   const [enabled, setEnabled] = useState(true);
   const [tone, setTone] = useState("default");
   const [instructions, setInstructions] = useState("");
+  const [scope, setScope] = useState<MemoryScope | null>(null);
   return (
     <MemoryPanel
       memories={memories}
@@ -161,6 +185,9 @@ export function Memories({ initial }: { initial: Memory[] }) {
       onToneChange={setTone}
       instructions={instructions}
       onInstructionsChange={setInstructions}
+      projectName="Mobile onboarding"
+      scopeFilter={scope}
+      onScopeFilterChange={setScope}
     />
   );
 }

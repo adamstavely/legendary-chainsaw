@@ -27,7 +27,7 @@ features that set those versions, and the features it uses only where they exist
 | :is() and :where() | 88 | 78 | 14 | 14 | 443 | Needed |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | 442 | Needed |
 | Container size queries | 105 | 110 | 16 | 16 | 328 | Needed |
-| inset | 87 | 66 | 14.1 | 14.1 | 221 | Needed |
+| inset | 87 | 66 | 14.1 | 14.1 | 222 | Needed |
 | inert | 102 | 112 | 15.5 | 15.5 | 193 | Needed |
 | ResizeObserver | 64 | 69 | 13.1 | 13.4 | 180 | Needed |
 | IntersectionObserver | 51 | 55 | 12.1 | 12.2 | 136 | Needed |
@@ -49,7 +49,7 @@ features that set those versions, and the features it uses only where they exist
 | adoptedStyleSheets | 73 | 101 | 16.4 | 16.4 | 442 | Progressive – Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same. |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | 115 | Progressive – Scrollbars keep the browser's default width. |
 | overscroll-behavior: contain | 63 | 59 | 16 | 16 | 87 | Progressive – Scrolling past the end of a list carries on scrolling the page. |
-| Popover API | 114 | 125 | 17 | 18.3 | 73 | Progressive – Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
+| Popover API | 114 | 125 | 17 | 18.3 | 76 | Progressive – Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | field-sizing | 123 | 152 | 26.2 | 26.2 | 23 | Progressive – Text fields grow with their text. Without it they keep their minimum height and scroll. |
 | @property | 85 | 128 | 16.4 | 16.4 | 23 | Progressive – The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | text-wrap: pretty | 117 | No | 26 | 26 | 16 | Progressive – Paragraphs may end on a single short word. |

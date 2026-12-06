@@ -12,8 +12,8 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 2751.6 KB | 10882.3 KB | 10.7 KB |
-| [ai-side-pane](../blocks/ai-side-pane.md) | 178.1 KB | 743.6 KB | 11.3 KB |
+| [generated-ui](../components/generated-ui.md) | 2737.7 KB | 10941.0 KB | 10.6 KB |
+| [ai-side-pane](../blocks/ai-side-pane.md) | 179.2 KB | 751.5 KB | 11.2 KB |
 | [small-multiples](../components/small-multiples.md) | 165.2 KB | 513.8 KB | 6.1 KB |
 | [chart](../components/chart.md) | 161.8 KB | 503.7 KB | 2.4 KB |
 | [ai-workspace](../blocks/ai-workspace.md) | 106.0 KB | 450.2 KB | 13.7 KB |

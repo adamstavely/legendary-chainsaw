@@ -50,13 +50,13 @@
         "expired": {
           "type": "string"
         },
+        "partial": {
+          "type": "string"
+        },
         "enrolled": {
           "type": "string"
         },
         "on-file": {
-          "type": "string"
-        },
-        "partial": {
           "type": "string"
         },
         "in-progress": {

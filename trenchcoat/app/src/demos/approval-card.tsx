@@ -7,7 +7,8 @@ import { caption, textButton } from "../demo-kit";
    into the compact row; Deny or letting the countdown run out does the same. A few seconds later a fresh request
    arrives, so the card can be tried again. The links under it swap in a request that shows exactly what it would
    change (a file change as a diff, or a call's arguments), an agent asking for a right for a while ("How long"),
-   or a whole run's requests as a stack. */
+   or a whole run's requests as a stack – or a bulk change with its blast radius, or a purchase, each of which waits a
+   few seconds after Approve ("Runs in 8s · Cancel") before it runs. */
 
 const MailIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -18,7 +19,29 @@ const MailIcon = () => (
 
 const RECIPIENTS = ["maya@northwind.io", "j.okafor@lumen.co", "priya@fieldstone.app", "dev@harbor.so"];
 
-type Kind = "email" | "diff" | "args" | "permission" | "run";
+type Kind = "email" | "diff" | "args" | "permission" | "run" | "bulk" | "purchase";
+
+/* A bulk change: what it touches, a few of them by name */
+const BULK = {
+  groups: [
+    { label: "survey sites", count: 1240 },
+    { label: "published figures", count: 3 },
+  ],
+  sample: ["Harbor Point", "Stillwater Fen", "Kestrel Ridge", "North Mere"],
+  sampleOf: 1240,
+  noun: "records",
+};
+/* A purchase the agent would make for the field team */
+const PURCHASE = {
+  merchant: "Fieldstone Outfitters",
+  currency: "USD",
+  items: [
+    { label: "Water samplers ×6", amount: 1170 },
+    { label: "Calibration kit", amount: 189.5 },
+    { label: "Shipping", amount: 24 },
+  ],
+  card: "Visa ···· 4242",
+};
 
 const EMBARGO: ApprovalDiff = {
   path: "survey-2026/report.config.ts",
@@ -99,23 +122,28 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const [round, setRound] = useState(0);
   const [note, setNote] = useState<string | null>(null);
   const [kind, setKind] = useState<Kind>("email");
+  const [ran, setRan] = useState(false);
   const show = (k: Kind) => {
     setKind(k);
     setStatus("pending");
     setNote(null);
+    setRan(false);
     setRound((r) => r + 1);
   };
 
   // A new request a few seconds after each decision – a right granted for a while stays, so its countdown shows
   useEffect(() => {
     if (status === "pending" || (kind === "permission" && status === "approved")) return;
+    // A delayed run waits for its window to end first
+    if ((kind === "bulk" || kind === "purchase") && status === "approved" && !ran) return;
     const t = setTimeout(() => {
       setStatus("pending");
       setNote(null);
+      setRan(false);
       setRound((r) => r + 1);
     }, 4500);
     return () => clearTimeout(t);
-  }, [status, kind]);
+  }, [status, kind, ran]);
 
   return (
     <div style={{ width: "100%", maxWidth: 460, display: "grid", gap: 10 }}>
@@ -175,6 +203,32 @@ export default function Demo({ ui }: { ui: typeof UI }) {
           onRevoke={() => setNote("Revoked – Coder will ask again.")}
           onDeny={() => setNote("Denied – Coder won't push.")}
         />
+      ) : kind === "bulk" || kind === "purchase" ? (
+        <ApprovalCard
+          key={round}
+          label={kind === "bulk" ? "Step 2 · sites.reclassify" : "Step 6 · procurement.order"}
+          title={kind === "bulk" ? "Reclassify coastal survey sites" : "Order replacement water samplers"}
+          description={kind === "bulk" ? "Moves every coastal site to the new 2026 habitat scheme." : "The spring field season needs six more samplers."}
+          risk={kind === "bulk" ? "high" : "medium"}
+          reversibility={kind === "bulk" ? "irreversible" : "partial"}
+          reversibilityNote={kind === "purchase" ? "The order can be cancelled until it ships; shipping isn't refunded." : undefined}
+          blastRadius={kind === "bulk" ? BULK : undefined}
+          payment={kind === "purchase" ? PURCHASE : undefined}
+          allowAlways={false}
+          allowChanges={kind === "bulk"}
+          executeIn={8000}
+          status={status}
+          onStatusChange={(next, change) => {
+            setStatus(next);
+            if (next === "changes-requested") setNote(`Sent back – “${change?.note ?? ""}”`);
+          }}
+          onExecute={() => {
+            setRan(true);
+            setNote(kind === "bulk" ? "Running – 1,243 records are being reclassified." : "Ordered – Fieldstone confirmed the order.");
+          }}
+          onRunCancel={() => setNote("Cancelled before it ran – nothing changed.")}
+          onDeny={() => setNote("Denied – nothing changed.")}
+        />
       ) : kind === "run" ? (
         <ApprovalCard
           key={round}
@@ -220,7 +274,9 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         <button type="button" style={textButton} onClick={() => show("diff")}>a file change</button>,{" "}
         <button type="button" style={textButton} onClick={() => show("args")}>a call's arguments to edit</button>,{" "}
         <button type="button" style={textButton} onClick={() => show("permission")}>a right for a while</button>,{" "}
-        <button type="button" style={textButton} onClick={() => show("run")}>a run's requests</button> or{" "}
+        <button type="button" style={textButton} onClick={() => show("run")}>a run's requests</button>,{" "}
+        <button type="button" style={textButton} onClick={() => show("bulk")}>a bulk change</button>,{" "}
+        <button type="button" style={textButton} onClick={() => show("purchase")}>a purchase</button> or{" "}
         <button type="button" style={textButton} onClick={() => show("email")}>a preview</button>
       </p>
     </div>

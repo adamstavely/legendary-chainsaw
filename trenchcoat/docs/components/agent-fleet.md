@@ -9,7 +9,7 @@
 Several top-level agents side by side – each card sums up its sub-agents in words, with status, cost and time, and a click opens its tree beside it while the last one folds back into its card
 
 - **Element:** `<tc-agent-fleet>`
-- **Size:** 20.9 KB gzip · 80.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.7 KB gzip · 101.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -438,13 +438,13 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | agent-tree | Sizes relative to the component's own width. |
 | Container size queries | 105 | 110 | 16 | 16 | agent-tree | Components adapt to the width they're given, not the window's. |
-| inert | 102 | 112 | 15.5 | 15.5 | agent-tree, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
+| inert | 102 | 112 | 15.5 | 15.5 | agent-tree, internal/controllers, internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, agent-tree, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | agent-tree | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| inset | 87 | 66 | 14.1 | 14.1 | itself | – |
+| inset | 87 | 66 | 14.1 | 14.1 | itself, internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-tree | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, agent-tree, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, agent-tree | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, agent-tree, internal/base, internal/agent-tree-parts, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, agent-tree, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
 ### Progressive
@@ -453,31 +453,35 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
+| Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/popover, internal/agent-tree-parts, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.0 KB | 6.9 KB |
+| **This component alone** | 22.0 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
+| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.7 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| [agent-tree](agent-tree.md) · Element it renders | 47.0 KB | – |
+| [agent-tree](agent-tree.md) · Element it renders | 46.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **80.5 KB** | **21.0 KB** |
-| With Lit – the first component on a page | 102.9 KB | 28.4 KB |
+| **Added to a page that already has Lit** | **101.7 KB** | **26.7 KB** |
+| With Lit – the first component on a page | 123.7 KB | 34.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,24 +489,24 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 225 DOM nodes – to layout, median of 7 |
+| First render | **3.0 ms** | the gallery demo's data, 226 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of agents replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | agents: first render, 2,169 nodes; update 1.2 ms |
-| 1,000 items | 136 ms | agents: first render, 20,394 nodes; update 11 ms |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | agents: first render, 2,170 nodes; update 1.3 ms |
+| 1,000 items | 170 ms | agents: first render, 20,395 nodes; update 9.1 ms |
 
-1,000 items of agents: 136 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
+1,000 items of agents: 170 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **56 frames/s, 4 timer callbacks/s** on screen, **nothing** scrolled away, **56 frames/s, 4 timer callbacks/s** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame, cancelled` (agent-tree).
-- Timers: `setInterval, cleared`, `setInterval, cleared` (agent-tree), `setTimeout` (agent-tree).
+- Animation frames: `requestAnimationFrame, cancelled` (agent-tree), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
+- Timers: `setInterval, cleared`, `setInterval, cleared` (agent-tree), `setTimeout` (agent-tree), `setTimeout` (internal/popover – PopoverController).
 - 2 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
-- Observers: `ResizeObserver`, `ResizeObserver` (agent-tree), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController).
+- Observers: `ResizeObserver`, `ResizeObserver` (agent-tree), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `ResizeObserver` (internal/popover – PopoverController).
 - Listens on the page: `document visibilitychange` (agent-tree), `document pointerdown` (agent-tree), `document visibilitychange` (internal/controllers – OnScreenController).
 - Reads the clock: `Date.now()`, `Date.now()` (agent-tree), `performance.now()` (agent-tree).
 

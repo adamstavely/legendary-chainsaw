@@ -23,6 +23,22 @@ export class Tooltip {
   @Input() set text(v: TcTooltip["text"]) {
     this.#el.text = v;
   }
+  /** Milliseconds the pointer rests on the trigger before the text opens; focus and taps open it at once */
+  @Input() set openDelay(v: TcTooltip["openDelay"] | `${number}`) {
+    this.#el.openDelay = typeof v === "string" ? Number(v) : v;
+  }
+  /** Milliseconds the text stays after the pointer leaves; 0 closes it at once */
+  @Input() set closeDelay(v: TcTooltip["closeDelay"] | `${number}`) {
+    this.#el.closeDelay = typeof v === "string" ? Number(v) : v;
+  }
+  /** Milliseconds after a tooltip in the group closes during which the next opens with no delay */
+  @Input() set skipDelay(v: TcTooltip["skipDelay"] | `${number}`) {
+    this.#el.skipDelay = typeof v === "string" ? Number(v) : v;
+  }
+  /** Tooltips with the same group share a warm-up and show one at a time; unset, every ungrouped tooltip is one group */
+  @Input() set group(v: TcTooltip["group"]) {
+    this.#el.group = v;
+  }
   /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTooltip["look"]) {
     this.#el.look = v;

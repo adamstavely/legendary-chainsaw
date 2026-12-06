@@ -9,7 +9,7 @@
 An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 
 - **Element:** `<tc-approval-card>`
-- **Size:** 27.1 KB gzip · 98.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 30.0 KB gzip · 109.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,6 +66,15 @@ says where the run stands in words: “Waiting on you 2 · Decided 1/3 · Paused
 drops the request into the Decided list while the next rises; decided rows fold open to show what was decided, the
 note, and the arguments as approved and as asked.
 
+Four more say what approving actually sets off. `blastRadius` counts what it touches, group by group (“1,240 survey
+sites · 3 published figures”), names a few of them with “and 1,236 more”, and offers **Adjust scope** – the total
+goes on Approve and Deny too (“Approve 1,243”). `reversibility` tags the request **Reversible**, **Partly
+reversible** or **Irreversible** beside the risk badge, with a line saying what that means (`reversibility-note`
+for your own words). `payment` shows a purchase as a small receipt: the merchant, its lines, the total and the card
+charged – only ever masked, “Visa ···· 4242”. `executeIn` gives an undo window: after Approve the row says “Runs in
+8s” with **Cancel** and a draining bar, and `tc-execute` fires when the time is up – Cancel puts the request back to
+pending, and it never runs.
+
 ### When to use
 
 - An agent is about to send, pay, delete or publish, and a person must say yes first.
@@ -80,6 +89,9 @@ note, and the arguments as approved and as asked.
 - An agent asking for a right for a while – pushing to a branch, sending email – set `scopes` and `agent`.
 - Requests that are nearly right and should go back with a note – set `allow-changes`.
 - An agent run that pauses at several points needing a person, decided one at a time in order – set `requests`.
+- Bulk changes, where how many things change matters more than any one of them – set `blastRadius`.
+- Anything that can't be undone, or only partly – set `reversibility`.
+- An agent buying something – set `payment`, and `executeIn` so a mistaken Approve can still be caught.
 
 ### When not to use
 
@@ -99,8 +111,11 @@ note, and the arguments as approved and as asked.
 6. **Buttons** `.ui-ap__actions` – Ask for changes, Edit, Deny and Approve, with their shortcuts
 7. **How long** `.ui-ap__scopes` – with `scopes`, in place of “Always allow”: once, a while or always
 8. **Note** `.ui-ap__note` – with `allowChanges`, what should change, before Ask for changes is sent
-9. **Resolved row** `.ui-ap__resolved` – what was decided and when; a timed approval's time left, Revoke and the drain bar
+9. **Resolved row** `.ui-ap__resolved` – what was decided and when; a timed approval's time left, Revoke and the drain bar;
 10. **Stack** `.ui-ap__stack` – with `requests`: the strip `.ui-ap__stats`, a meta line `.ui-ap__meta`, the top
+11. **Reversibility** `.ui-ap__rev` – the tag beside the risk badge: an icon and a word; its line `.ui-ap__rev-note` opens the card
+12. **Blast radius** `.ui-ap__blast` – in the preview: the counts `.ui-ap__blast-groups`, Adjust scope `.ui-ap__adjust`,
+13. **Payment** `.ui-ap__pay` – in the preview: the merchant, the lines `.ui-ap__pay-lines` with the total, and the card `.ui-ap__pay-card`
 
 ## Looks
 
@@ -217,6 +232,49 @@ export function RunApprovals({ initial, send }: { initial: ApprovalRequest[]; se
         setRequests(next);
         send(request.id, status, note);
       }}
+    />
+  );
+}
+
+export function ReclassifySites({ run }: { run: () => void }) {
+  return (
+    <ApprovalCard
+      title="Reclassify coastal survey sites"
+      risk="high"
+      reversibility="irreversible"
+      blastRadius={{
+        groups: [
+          { label: "survey sites", count: 1240 },
+          { label: "published figures", count: 3 },
+        ],
+        sample: ["Harbor Point", "Stillwater Fen", "Kestrel Ridge"],
+        noun: "records",
+      }}
+      allowChanges
+      executeIn={8000}
+      onExecute={run}
+      onRunCancel={({ left }) => console.log(`Cancelled with ${left} ms to go`)}
+    />
+  );
+}
+
+export function OrderSamplers() {
+  return (
+    <ApprovalCard
+      title="Order replacement water samplers"
+      risk="medium"
+      reversibility="partial"
+      reversibilityNote="The order can be cancelled until it ships."
+      payment={{
+        merchant: "Fieldstone Outfitters",
+        currency: "USD",
+        items: [
+          { label: "Water samplers ×6", amount: 1170 },
+          { label: "Shipping", amount: 24 },
+        ],
+        card: "Visa ···· 4242",
+      }}
+      executeIn={10000}
     />
   );
 }
@@ -362,7 +420,13 @@ export class ApprovalCardExample {
 | `requests` | – | `ApprovalRequest[] \| undefined` | `undefined` | One agent run's requests: set, the card is their stack – the first pending one on top as a card of its own (`heading` and `description` name the run), the decided ones listed below |
 | `stackLabels` | – | `Partial<ApprovalStackLabels>` | `{}` | The stack's words, merged over defaultApprovalStackLabels |
 | `now` | `now` | `number \| undefined` | `undefined` | The clock, epoch ms, for the requests' "6m ago" and a timed approval's countdown – unset, request times show the time of day and the card keeps its own |
-| `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the requests' time of day |
+| `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the requests' time of day, and the counts and amounts |
+| `blastRadius` | – | `ApprovalBlastRadius \| undefined` | `undefined` | What approving touches: `{ groups: [{ label, count }], sample?, sampleOf?, noun?, adjustable? }` – the total goes on Approve and Deny |
+| `reversibility` | `reversibility` | `ApprovalReversibility \| undefined` | `undefined` | Whether it can be undone: a tag beside the risk badge and a line in the card |
+| `reversibilityNote` | `reversibility-note` | `string \| undefined` | `undefined` | The reversibility line's words, in place of the default for the kind |
+| `payment` | – | `ApprovalPayment \| undefined` | `undefined` | A purchase the action makes, shown as a receipt: `{ merchant, items: [{ label, amount }], currency, total?, card? }` |
+| `executeIn` | `execute-in` | `number \| undefined` | `undefined` | Milliseconds between Approve and the action running: the row shows "Runs in 10s · Cancel", then tc-execute fires |
+| `extrasLabels` | – | `Partial<ApprovalExtrasLabels>` | `{}` | The words of the blast radius, reversibility, payment and delayed run, merged over defaultApprovalExtrasLabels |
 | `editedArgs` | – | `ApprovalArgs \| undefined` | – | The arguments as they'd be approved now: `args` with the person's changes |
 | `argsEdited` | – | `` | – | Some argument differs from `args` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
@@ -381,6 +445,9 @@ export class ApprovalCardExample {
 | `tc-scope-change` | – | Yes | A "How long" choice was picked; detail `{ scope }: ApprovalScopeChange`. Cancelable: preventDefault() keeps `scope` |
 | `tc-revoke` | – | Yes | Revoke was pressed on a timed or always approval; detail `{ scope }: ApprovalRevoke`. Cancelable: prevented, it stays approved; else the status goes back to "pending" |
 | `tc-grant-expire` | – | No | A timed approval ran out, once; detail `{ until }: ApprovalGrantExpire` |
+| `tc-scope-adjust` | – | Yes | "Adjust scope" was pressed; detail `{ groups, total }: ApprovalScopeAdjust`. Cancelable: unless prevented, with `allowChanges` the note opens to say how |
+| `tc-execute` | – | No | With `executeIn`: the delay after Approve ran out and the action should run, once; detail: null |
+| `tc-cancel` | – | Yes | With `executeIn`: Cancel was pressed before it ran; detail `{ left }: ApprovalRunCancel`. Cancelable: unless prevented, the status goes back to "pending" |
 | `tc-requests-change` | – | Yes | With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }: ApprovalRequestsChange`. Cancelable: preventDefault() keeps `requests` (controlled use) |
 
 #### Component tokens
@@ -393,9 +460,9 @@ export class ApprovalCardExample {
 | `--tc-approval-card-spin` | `800ms` | both |
 | `--tc-approval-card-code-max` | `220px` | both |
 
-#### Design tokens it reads (88)
+#### Design tokens it reads (55)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-control`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -430,8 +497,11 @@ export class ApprovalCardExample {
 | `argsSchema` | `el.argsSchema = …;` | `<… argsSchema={…} />` | `<tc-approval-card :argsSchema="…">` | `<tc-approval-card [argsSchema]="…">` | `<tc-approval-card {argsSchema}>` |
 | `requests` | `el.requests = …;` | `<… requests={…} />` | `<tc-approval-card :requests="…">` | `<tc-approval-card [requests]="…">` | `<tc-approval-card {requests}>` |
 | `stackLabels` | `el.stackLabels = …;` | `<… stackLabels={…} />` | `<tc-approval-card :stackLabels="…">` | `<tc-approval-card [stackLabels]="…">` | `<tc-approval-card {stackLabels}>` |
+| `blastRadius` | `el.blastRadius = …;` | `<… blastRadius={…} />` | `<tc-approval-card :blastRadius="…">` | `<tc-approval-card [blastRadius]="…">` | `<tc-approval-card {blastRadius}>` |
+| `payment` | `el.payment = …;` | `<… payment={…} />` | `<tc-approval-card :payment="…">` | `<tc-approval-card [payment]="…">` | `<tc-approval-card {payment}>` |
+| `extrasLabels` | `el.extrasLabels = …;` | `<… extrasLabels={…} />` | `<tc-approval-card :extrasLabels="…">` | `<tc-approval-card [extrasLabels]="…">` | `<tc-approval-card {extrasLabels}>` |
 
-*Also attributes: `heading`, `risk`, `status`, `error-label`, `editable`, `expires-in`, `allow-stop-timer`, `stop-timer-label` and 35 more – see the API table.*
+*Also attributes: `heading`, `risk`, `status`, `error-label`, `editable`, `expires-in`, `allow-stop-timer`, `stop-timer-label` and 38 more – see the API table.*
 
 ### Events
 
@@ -446,6 +516,9 @@ export class ApprovalCardExample {
 | `tc-scope-change` | Yes | `el.addEventListener("tc-scope-change", (e) => …)` | `ref.current.addEventListener("tc-scope-change", …)` | `@tc-scope-change="…"` | `(tc-scope-change)="…($event)"` | `el.addEventListener("tc-scope-change", …)` |
 | `tc-revoke` | Yes | `el.addEventListener("tc-revoke", (e) => …)` | `onRevoke={…}` | `@tc-revoke="…"` | `(tc-revoke)="…($event)"` | `el.addEventListener("tc-revoke", …)` |
 | `tc-grant-expire` | No | `el.addEventListener("tc-grant-expire", (e) => …)` | `onGrantExpire={…}` | `@tc-grant-expire="…"` | `(tc-grant-expire)="…($event)"` | `el.addEventListener("tc-grant-expire", …)` |
+| `tc-scope-adjust` | Yes | `el.addEventListener("tc-scope-adjust", (e) => …)` | `onScopeAdjust={…}` | `@tc-scope-adjust="…"` | `(tc-scope-adjust)="…($event)"` | `el.addEventListener("tc-scope-adjust", …)` |
+| `tc-execute` | No | `el.addEventListener("tc-execute", (e) => …)` | `onExecute={…}` | `@tc-execute="…"` | `(tc-execute)="…($event)"` | `el.addEventListener("tc-execute", …)` |
+| `tc-cancel` | Yes | `el.addEventListener("tc-cancel", (e) => …)` | `onRunCancel={…}` | `@tc-cancel="…"` | `(tc-cancel)="…($event)"` | `el.addEventListener("tc-cancel", …)` |
 | `tc-requests-change` | Yes | `el.addEventListener("tc-requests-change", (e) => …)` | `onRequestsChange={…}` | `@tc-requests-change="…"` | `(tc-requests-change)="…($event)"` | `el.addEventListener("tc-requests-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
@@ -606,6 +679,9 @@ No slots: everything it shows comes from its properties (and, in React, the wrap
 | `onExpire` | `() => void` | Called when the countdown runs out (onDeny is called too) |
 | `onDetailsChange` | `(details: ApprovalDetail[], change: { index: number; label: string; value: string }) => void` | With `editableDetails`, called with the rows after an argument is edited. Given, the rows are controlled – pass them back as `details`; without it the card keeps the edits itself |
 | `onEvidenceSelect` | `(evidence: ApprovalEvidence, index: number) => void` | Called when an evidence chip without `href` is pressed |
+| `onScopeAdjust` | `(change: ApprovalScopeAdjust) => boolean \| void` | With `blastRadius`: called when "Adjust scope" is pressed. Return true to handle it yourself; otherwise, with `allowChanges`, the card opens "Ask for changes" to say how |
+| `onExecute` | `() => void` | With `executeIn`: called once when the delay after Approve runs out – run the action now |
+| `onRunCancel` | `(change: ApprovalRunCancel) => void` | With `executeIn`: called when Cancel is pressed before it runs (the status goes back to "pending") |
 
 *Renamed or hidden on the wrapper: `children`, `heading`, `description`, `icon`, `details`, `preview`, `label`, `status`, `editable`, `scope`, `requests`*
 
@@ -625,6 +701,8 @@ No slots: everything it shows comes from its properties (and, in React, the wrap
 | Enter / Space | On the arguments' Edit, turns them into fields and focuses the first; on Done, back to the code block |
 | Escape | In an argument field, leaves editing (keeping the changes) and returns focus to Edit – it doesn't deny |
 | ⌘ Enter / Ctrl Enter | In an argument field, approves with the changes – unless a JSON field doesn't parse, which is then focused |
+| Enter / Space | On Adjust scope, fires `tc-scope-adjust`; with `allowChanges` (unless prevented) the note opens, starting “Narrow the scope: ” |
+| Enter / Space | On the resolved row's Cancel (with `executeIn`), stops the run before it starts and puts the request back to pending |
 | ← / → / ↑ / ↓ | In “How long”, picks the previous or next scope, wrapping round |
 | ⌘ Enter / Ctrl Enter | In the note, sends Ask for changes |
 | Escape | In the note, closes it and returns focus to Ask for changes |
@@ -660,6 +738,12 @@ Approving then is held back: a status message says which field to fix, and focus
 outcome once – “Approved for 1 hour: Push to main”, “Changes asked: …”, and when a timed approval runs out, “Access
 expired: …” – the minutes left are on screen, not announced. The note is a labelled text area.
 
+The reversibility tag reads as its word (“Irreversible”); its icon is hidden. The blast radius starts with “Affects
+1,243 records:” and the groups' counts; the sample is a list. Approve and Deny are named with the total and the noun
+(“Approve 1,243 records”). The payment is a list of lines with “Total” last, and “Charged to Visa ···· 4242”. With
+`executeIn`, the status region says “Approved: … Runs in 8 seconds unless cancelled.” once – the seconds left are on
+screen, not announced – and “Running: …” when it starts.
+
 With `requests`, the card is a group named by the heading and described by the run. The top request is a card of its
 own – a group named by its heading. The Decided list is a list named “Decided”, its rows disclosure buttons
 (`aria-expanded`, `aria-controls`). The status region says each decision and what comes next: “Approved: Move the
@@ -689,11 +773,11 @@ embargo forward a week. Next: Run the station ID migration.”
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | itself, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| Container size queries | 105 | 110 | 16 | 16 | itself, internal/approval-parts, internal/approval-stack | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | itself, internal/approval-parts, internal/approval-stack, internal/approval-extras | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/approval-parts, internal/approval-stack, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/approval-parts, internal/approval-stack, internal/approval-extras, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/approval-parts, internal/approval-stack, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/approval-parts, internal/approval-stack, internal/approval-extras, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 
 ### Progressive
@@ -703,7 +787,7 @@ embargo forward a week. Next: Run the station ID migration.”
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/approval-parts, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/approval-parts, internal/approval-extras, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | internal/approval-parts | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
@@ -714,10 +798,11 @@ embargo forward a week. Next: Run the station ID migration.”
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 46.4 KB | 13.5 KB |
+| **This component alone** | 42.4 KB | 13.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/approval-parts` · Shared Trenchcoat code | 24.6 KB | – |
 | `internal/approval-stack` · Shared Trenchcoat code | 16.4 KB | – |
+| `internal/approval-extras` · Shared Trenchcoat code | 15.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -727,8 +812,8 @@ embargo forward a week. Next: Run the station ID migration.”
 | `internal/decision-bar` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **98.3 KB** | **27.1 KB** |
-| With Lit – the first component on a page | 120.4 KB | 34.7 KB |
+| **Added to a page that already has Lit** | **109.6 KB** | **30.0 KB** |
+| With Lit – the first component on a page | 131.5 KB | 37.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -736,13 +821,13 @@ embargo forward a week. Next: Run the station ID migration.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of details replaced |
+| First render | **1.2 ms** | the gallery demo's data, 60 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of details replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | details: first render, 350 nodes; update 0.3 ms |
-| 1,000 items | 13 ms | details: first render, 3,050 nodes; update 1.4 ms |
+| 100 items | 2.9 ms | details: first render, 351 nodes; update 0.4 ms |
+| 1,000 items | 13 ms | details: first render, 3,051 nodes; update 1.5 ms |
 
-1,000 items of details: 13 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of details: 13 ms, 3,051 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -750,7 +835,7 @@ embargo forward a week. Next: Run the station ID migration.”
 
 - At rest with the demo's data: **0 timer callbacks/s** on screen, **0 timer callbacks/s** scrolled away, **0 timer callbacks/s** under reduced motion (measured).
 - No animation-frame loop.
-- Timers: `setInterval, cleared`, `setTimeout`.
+- Timers: `setInterval, cleared`, `setTimeout`, `setTimeout` (internal/approval-extras).
 - 2 infinite CSS animations.
 - Stops or pauses in a hidden tab and under reduced motion.
 - Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController).
@@ -772,6 +857,11 @@ embargo forward a week. Next: Run the station ID migration.”
 - Pass the arguments the call will actually run with, not a summary – that is what people are approving.
 - Label evidence chips by what they are (“Invoice INV-2291”), with the type or age in `detail`.
 - With `scopes`, write the heading as the right – “Push to main” – and put where in `description` (“acme/web”).
+- Name blast-radius groups by what people recognise (“survey sites”, not “rows”), and pick a `noun` that covers them all.
+- Keep the sample to three to five names; they're there to make the count concrete.
+- Mark `reversibility` from what actually happens afterwards, and use `reversibility-note` when the default line isn't
+  true for your action (“The order can be cancelled until it ships”).
+- Give `payment.card` as the masked name people know (“Visa ···· 4242”) – never the number.
 - With `requests`, write each request's `heading` as the action, name the run in `description`, and list in `holds`
   the run's steps that wait on it. Mark `blocking` only on requests that stop the whole run.
 
@@ -790,6 +880,8 @@ embargo forward a week. Next: Run the station ID migration.”
   run's history says a person changed it.
 - Give `argsSchema` `title`s and `enum`s for arguments people should pick rather than type.
 - With `scopes`, listen to `tc-grant-expire` to stop the agent when a timed right runs out, and to `tc-revoke`.
+- Run the action on `tc-execute`, not on the approval, when you set `executeIn` – and keep the window short (5–15 s).
+- Handle `tc-scope-adjust` by letting people narrow the selection – or set `allowChanges` and let the note carry it.
 - With `requests`, keep the decided ones in the list, pass `now` when the page has a clock, and run each call with the
   `args` from `tc-requests-change`.
 
@@ -801,6 +893,8 @@ embargo forward a week. Next: Run the station ID migration.”
 - Don't fill `why` and `consequences` with boilerplate on every card – they lose their weight.
 - Don't offer `editable-args` for arguments a person can't judge, like ids or hashes – mark those calls read-only.
 - Don't offer “always” for anything that spends money or sends messages on someone's behalf.
+- Don't mark something `reversible` because it could be undone in theory – only if people can actually do it.
+- Don't rely on `executeIn` as the only safeguard for an irreversible action – it's a last chance, not a review.
 - Don't use `requests` for one request, and don't reorder them while someone is deciding.
 
 ## Related

@@ -2,6 +2,18 @@
 
 # Changelog
 
+## Unreleased – Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions
+
+- **[Approval Card](../components/approval-card.md):** `blastRadius` shows what approving touches – group counts, a sample with "and N more", and Adjust scope (`tc-scope-adjust`) – and puts the total on Approve and Deny. `reversibility` adds a Reversible / Partly reversible / Irreversible tag with a line saying what it means (`reversibility-note` rewords it). `payment` shows a purchase as a receipt with the card masked. `executeIn` adds a "Runs in 8s · Cancel" window after Approve (`tc-execute`, cancelable `tc-cancel`; React `onExecute`, `onRunCancel`).
+- **[Chat History](../components/chat-history.md):** content search – chats whose `messages` match (or the page's `messageHits`, after a cancelable `tc-search`) show under Messages with the excerpt marked. Tags show as pills, a tag filter sits under the search (`tagFilter`, `tc-tag-filter-change`), and the row menu ticks tags on and off or adds one (`tc-tags-change`).
+- **[Memory Panel](../components/memory-panel.md):** memory scope – each memory can apply to this chat, this project or everywhere (`scope`, `chat-title`, `project-name`). The scope shows on each row and can be changed there (`tc-scope-change`), filtered (`scopeFilter`, `tc-scope-filter-change`), and chosen when adding a memory or keeping a waiting one (`tc-consent`'s `scope`).
+- **[Answer Arena](../components/answer-arena.md):** compares up to six answers (five or six in a grid of three), and with `rank` asks for a full ranking after the best is picked: Alt + ↑ ↓ or move buttons reorder it, the vote carries `ranking` and `tc-value-change` adds `rankingIds` (React: a third `onChange` argument).
+- **[Agent Tree](../components/agent-tree.md):** a context meter per card (`context`, "filling up" from 80 %, "nearly full" from 95 %), a handoff light that runs along the connectors with "Handed off from …" on the receiving card (`lastHandoff`), and a Steer window per agent (`steerable` / `onSteer`) to pause, resume, approve, retry or message it, as a cancelable `tc-steer`.
+- **[Slider Field](../components/slider-field.md):** `ticks` draws marks under the track (every step, every N, or labelled stops), and `snap` settles on the nearest mark when let go, with the arrow keys moving between marks.
+- **[Tooltip](../components/tooltip.md):** hover now waits `openDelay` (500 ms by default; focus and touch are still instant); `closeDelay` added; tooltips in the same `group` share a `skipDelay` warm-up and show one at a time.
+- **[Page State](../illustrations/page-state.md):** a call to action – `action` and `secondaryAction` buttons or links plus `slot="actions"` children, firing a cancelable `tc-action`.
+- **Internals, within the 30 KB element budget:** new `internal/approval-extras.ts`, `chat-history-parts.ts`, `memory-panel-parts.ts`, `arena-parts.ts`, `agent-tree-parts.ts` and `page-state-actions.ts`.
+
 ## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider
 
 ### Clean is the default look

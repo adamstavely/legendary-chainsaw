@@ -1,19 +1,23 @@
 import { html, nothing, svg, type PropertyValues, type TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { allTags, chatHistoryFootCss, chatHistoryPartsCss, excerpt, tagFilter, tagMenu, tagPills } from "./internal/chat-history-parts";
 import type { AgentStatus } from "./internal/agent-status";
-import { chatGroups, chatIcons, extrasCss, extrasDot, extrasLead, extrasText, extrasWords, hasMeta, markMatches, msOf, type ChatGroup, type ChatGroupBy, type ChatIconName as IconName } from "./internal/chat-rows";
+import { chatGroups, chatIcons, chatMatches, extrasCss, extrasDot, extrasLead, extrasText, extrasWords, hasMeta, markMatches, msOf, type ChatGroup, type ChatGroupBy, type ChatIconName as IconName } from "./internal/chat-rows";
 import { FocusRescueController, RowWindowController } from "./internal/controllers";
 
 /*
  * <tc-chat-history> – your conversations, grouped by date: Pinned, then your folders, then Today, Yesterday,
  * Previous 7 days, Previous 30 days and one group per month – relative to `now` (default: when the element was
  * connected; nothing reads the clock while rendering).
- *   · search filters by title and marks the match; the groups stay, with their counts
+ *   · search filters by title and marks the match; the groups stay, with their counts. Chats whose `messages` match
+ *     (or the page's `messageHits`, after a cancelable tc-search) follow under Messages, each with its excerpt
+ *   · `tags` show as pills; a tag filter sits under the search, and the row menu adds or removes tags (tc-tags-change)
  *   · pin, rename in place, move to a folder, delete – Undo stays on the tray (Clean: the card's last row) for a while
  *   · a tree (WAI-ARIA tree pattern): the groups are the parents, the chats their children, rows in a flat list with
  *     aria-level / -posinset / -setsize so it can be windowed. ↑ ↓ Home End move, → ← open and fold, Enter opens a
@@ -55,9 +59,16 @@ export type ChatConversation = {
   detail?: string;
   /** Something new since it was last opened: a dot, and said in words */
   unread?: boolean;
+  /** Its tags, e.g. ["Billing", "Q4"] – shown as pills, filtered by the tag bar */
+  tags?: string[];
+  /** Its messages' text, for search: a chat whose title doesn't match but a message does shows under Messages */
+  messages?: string[];
 };
 export type ChatStatus = AgentStatus;
 export type { ChatGroupBy };
+
+/** A message that matches the search, as the page found it (`messageHits`): the chat's id and the message's text */
+export type ChatMessageHit = { chat: string; text: string };
 
 /** One part of a session's structured summary */
 export type ChatSummaryItem = {
@@ -70,6 +81,9 @@ export type ChatSummaryItem = {
 export type ChatContextItem = ChatSummaryItem & { chat: string; /** The chat's title when it was loaded */ from?: string };
 
 export type ChatFolder = { id: string; label: string };
+export type ChatSearchDetail = { query: string };
+export type ChatTagsChange = { id: string; tags: string[] };
+export type ChatTagFilterChange = { tagFilter: string | null };
 
 /** Details of the events */
 export type ChatValueChange = { value: string | null };
@@ -111,6 +125,9 @@ const historyIcon = svg`<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3
  * @fires tc-archive - Archive was pressed (`archivable`); detail `{ id, conversation }: ChatArchiveDetail`. Cancelable: prevented, the chat stays in the list
  * @fires tc-new-chat - New chat was pressed; detail: null
  * @fires tc-context-change - A chat's summary was loaded as context, or items were removed; detail `{ context, action, chat, items }`: ChatContextChange. Cancelable: prevent it to control `context`
+ * @fires tc-search - The search text changed ({ query }: ChatSearchDetail). Cancelable: prevent it to search messages yourself and pass `messageHits`
+ * @fires tc-tags-change - A chat's tags were changed from its menu ({ id, tags }: ChatTagsChange). Cancelable: prevented, the tags stay
+ * @fires tc-tag-filter-change - A tag was picked in the tag filter ({ tagFilter }: ChatTagFilterChange); `null` is All. Cancelable: prevent it to control `tagFilter`
  */
 export class TcChatHistory extends TcElement {
   static override ui = "chh";
@@ -142,6 +159,12 @@ export class TcChatHistory extends TcElement {
   @property({ attribute: "group-by" }) accessor groupBy: ChatGroupBy = "date";
   /** Adds Archive to each chat's menu and hover actions: a cancelable tc-archive, then the chat leaves the list */
   @property({ type: Boolean }) accessor archivable = false;
+  /** Tags the filter lists first, in order (others the chats use follow by name); set, the menu offers tags even before any chat has one */
+  @property({ attribute: false }) accessor tags: string[] | undefined = undefined;
+  /** The tag the list is filtered to; null shows every chat */
+  @property({ attribute: "tag-filter" }) accessor tagFilter: string | null = null;
+  /** Messages that match the search, found by the page (after preventing tc-search); unset searches `messages` */
+  @property({ attribute: false }) accessor messageHits: ChatMessageHit[] | undefined = undefined;
 
   /** @internal */ @state() accessor query = "";
   /** @internal Folded groups */
@@ -158,6 +181,10 @@ export class TcChatHistory extends TcElement {
   /** @internal Undo waits while the pointer or focus is on it */
   @state() accessor holdUndo = { hover: false, focus: false };
   /** @internal */ @state() accessor status = "";
+  /** @internal The chat a tag is being added to */
+  @state() accessor tagging: string | null = null;
+  /** @internal The page searches messages itself (it prevented tc-search) */
+  @state() accessor remote = false;
 
   private readonly uid = `tc-chh-${++instances}`;
   private clock = 0;
@@ -213,11 +240,31 @@ export class TcChatHistory extends TcElement {
 
   /** @internal The groups, in order: Pinned, then by `groupBy` */
   buildGroups(): Group[] {
-    return chatGroups({ chats: this.conversations, folders: this.folders, query: this.query, now: this.nowMs, by: this.groupBy, locale: this.locale });
+    const q = this.query.trim().toLowerCase();
+    const tag = this.tagFilter;
+    const hits = this.hits;
+    hits.clear();
+    const keep = tag ? (c: ChatConversation) => !!c.tags?.includes(tag) : undefined;
+    const groups = chatGroups({ chats: this.conversations, folders: this.folders, query: this.query, now: this.nowMs, by: this.groupBy, locale: this.locale, keep, narrow: this.narrowed });
+    if (!q) return groups;
+    // Chats whose title doesn't match but a message does: under Messages, with the matching message
+    const found = this.messageHits ?? (this.remote ? [] : null);
+    const pageHits = found ? new Map(found.map((h) => [h.chat, h.text])) : null;
+    const messages: ChatConversation[] = [];
+    const sorted = [...this.conversations].sort((a, b) => (msOf(b.updatedAt) || 0) - (msOf(a.updatedAt) || 0));
+    for (const c of sorted) {
+      if ((keep && !keep(c)) || chatMatches(c, q)) continue;
+      const hit = pageHits ? pageHits.get(c.id) : c.messages?.find((m) => m.toLowerCase().includes(q));
+      if (!hit) continue;
+      hits.set(c.id, hit);
+      messages.push(c);
+    }
+    if (messages.length) groups.push({ key: "messages", label: "Messages", kind: "messages", items: messages, total: messages.length });
+    return groups;
   }
 
   private build() {
-    const from = [this.conversations, this.folders, this.nowMs, this.query, this.folded, this.locale, this.groupBy];
+    const from = [this.conversations, this.folders, this.nowMs, this.query, this.folded, this.locale, this.groupBy, this.tagFilter, this.messageHits, this.remote];
     if (from.length === this.builtFrom.length && from.every((v, i) => v === this.builtFrom[i])) return;
     this.builtFrom = from;
     // A row with a second line makes every row as tall, so the window can still place them
@@ -226,7 +273,7 @@ export class TcChatHistory extends TcElement {
       this.toggleAttribute("data-rich", rich);
       this.win.rowHeight = rich ? 46 : 34;
     }
-    const searching = !!this.query.trim();
+    const searching = this.narrowed;
     this.groups = this.buildGroups();
     const rows: Row[] = [];
     this.groups.forEach((group, g) => {
@@ -235,6 +282,51 @@ export class TcChatHistory extends TcElement {
     });
     this.rows = rows;
     this.rowIndex = new Map(rows.map((r, i) => [r.key, i]));
+  }
+
+  /** @internal Searching or filtered by tag: groups show what matches, with "n of total", and don't fold */
+  get narrowed() {
+    return !!this.query.trim() || !!this.tagFilter;
+  }
+
+  private hits = new Map<string, string>();
+
+  private setQuery(query: string) {
+    if (query === this.query) return;
+    this.query = query;
+    this.remote = !this.emit<ChatSearchDetail>("tc-search", { query }, { cancelable: true });
+  }
+
+  private pickTag(tagFilter: string | null) {
+    if (tagFilter === this.tagFilter) return;
+    if (this.emit<ChatTagFilterChange>("tc-tag-filter-change", { tagFilter }, { cancelable: true })) this.tagFilter = tagFilter;
+  }
+
+  private setTags(id: string, tags: string[]) {
+    const chat = this.find(id);
+    if (!chat || !this.emit<ChatTagsChange>("tc-tags-change", { id, tags }, { cancelable: true })) return;
+    this.change(id, { tags });
+    const added = tags.find((t) => !chat.tags?.includes(t));
+    const removed = chat.tags?.find((t) => !tags.includes(t));
+    this.announce(added ? `Tagged “${chat.title}” ${added}` : removed ? `Removed ${removed} from “${chat.title}”` : "");
+    this.follow(`c:${id}`);
+  }
+
+  private startTagging(id: string) {
+    this.renaming = null;
+    this.tagging = id;
+    this.draft = "";
+    this.active = `c:${id}`;
+  }
+
+  private endTagging(save: boolean, refocus = true) {
+    const id = this.tagging;
+    if (!id) return;
+    this.tagging = null;
+    if (refocus) this.focusKey = `c:${id}`;
+    const tag = this.draft.trim();
+    const tags = this.find(id)?.tags ?? [];
+    if (save && tag && !tags.includes(tag)) this.setTags(id, [...tags, tag]);
   }
 
   /** @internal The rows in order, as the tree lists them */
@@ -297,6 +389,7 @@ export class TcChatHistory extends TcElement {
   private startRename(id: string) {
     const chat = this.find(id);
     if (!chat) return;
+    this.tagging = null;
     this.renaming = id;
     this.draft = chat.title;
     this.active = `c:${id}`;
@@ -500,16 +593,16 @@ export class TcChatHistory extends TcElement {
     } else if (e.key === "ArrowRight") {
       handled();
       if (row.kind !== "head") return;
-      if (this.folded.has(row.group.key) && !this.query.trim()) this.toggleGroup(row.group.key);
+      if (this.folded.has(row.group.key) && !this.narrowed) this.toggleGroup(row.group.key);
       else if (rows[i + 1]?.kind === "chat") go(i + 1);
     } else if (e.key === "ArrowLeft") {
       handled();
       if (row.kind === "chat") this.moveTo(`g:${row.group.key}`);
-      else if (!this.folded.has(row.group.key) && !this.query.trim()) this.toggleGroup(row.group.key);
+      else if (!this.folded.has(row.group.key) && !this.narrowed) this.toggleGroup(row.group.key);
     } else if (e.key === "Enter" || e.key === " ") {
       handled();
       if (row.kind === "chat") this.open(row.chat);
-      else if (!this.query.trim()) this.toggleGroup(row.group.key);
+      else if (!this.narrowed) this.toggleGroup(row.group.key);
     } else if (row.kind === "chat" && e.key === "F2") {
       handled();
       this.startRename(row.chat.id);
@@ -536,7 +629,7 @@ export class TcChatHistory extends TcElement {
   private onSearchKey = (e: KeyboardEvent) => {
     if (e.key === "Escape" && this.query) {
       e.stopPropagation();
-      this.query = "";
+      this.setQuery("");
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
       const first = this.rows.find((r) => r.kind === "chat") ?? this.rows[0];
@@ -551,12 +644,13 @@ export class TcChatHistory extends TcElement {
     this.build();
     // The roving tab stop: the open chat, else the first row; a row that went away gives it to the first
     if (!this.active || !this.rowIndex.has(this.active)) this.active = (this.value && this.rowIndex.has(`c:${this.value}`) ? `c:${this.value}` : this.rows[0]?.key) ?? null;
-    if (changed.has("query") && changed.get("query") !== undefined) {
-      const q = this.query.trim();
+    const was = (k: string) => changed.has(k) && changed.get(k) !== undefined;
+    if (was("query") || was("tagFilter") || (changed.has("messageHits") && this.query.trim())) {
       const n = this.groups.reduce((s, g) => s + g.items.length, 0);
-      this.announce(q ? (n ? `${n} chat${n === 1 ? "" : "s"} match` : "No chats match") : "");
+      this.announce(this.narrowed ? (n ? `${n} chat${n === 1 ? "" : "s"} match` : "No chats match") : "");
     }
     if (this.renaming && !this.find(this.renaming)) this.renaming = null;
+    if (this.tagging && !this.find(this.tagging)) this.tagging = null;
     if (this.menu && !this.find(this.menu.id)) this.closeMenu();
     // Each look has its own row height (CSS below): the spacers start from it until a row has been measured
     const look = this.resolvedLook;
@@ -580,7 +674,7 @@ export class TcChatHistory extends TcElement {
       } else if (i !== undefined) this.win.reveal(i);
       else this.focusKey = null;
     }
-    if (changed.has("renaming") && this.renaming) {
+    if ((changed.has("renaming") && this.renaming) || (changed.has("tagging") && this.tagging)) {
       const input = this.querySelector<HTMLInputElement>(".ui-chh__rename");
       input?.focus();
       input?.select();
@@ -616,7 +710,7 @@ export class TcChatHistory extends TcElement {
 
   private headRow(row: Extract<Row, { kind: "head" }>, icons: Record<IconName, TemplateResult>, top?: number) {
     const { group } = row;
-    const searching = !!this.query.trim();
+    const searching = this.narrowed;
     const open = searching || !this.folded.has(group.key);
     return html`<div
       role="treeitem"
@@ -642,8 +736,17 @@ export class TcChatHistory extends TcElement {
 
   private chatRow(row: Extract<Row, { kind: "chat" }>, icons: Record<IconName, TemplateResult>, top?: number) {
     const { chat } = row;
-    const renaming = this.renaming === chat.id;
+    const tagging = this.tagging === chat.id;
+    const renaming = this.renaming === chat.id || tagging;
     const selected = this.value === chat.id;
+    const hit = row.group.kind === "messages" ? this.hits.get(chat.id) : undefined;
+    const q = this.query.trim().toLowerCase();
+    const tagged = chat.tags?.length ? `tagged ${chat.tags.join(", ")}` : "";
+    const ctx = this.inContext(chat.id) ? "loaded as context" : "";
+    const extras = extrasWords(chat, this.nowMs, this.locale);
+    // Tags or a message match: named from its content, the pills and the title after a match hidden, the words in sr-only text
+    const own = !hit && !tagged;
+    const sr = (t: string) => (t ? html`<span class="ui-chh__sr">, ${t}</span>` : nothing);
     return html`<div
       role="treeitem"
       class="ui-chh__row ui-chh__item"
@@ -652,8 +755,9 @@ export class TcChatHistory extends TcElement {
       aria-posinset=${row.pos}
       aria-setsize=${row.group.items.length}
       aria-selected=${selected ? "true" : "false"}
-      aria-label=${[chat.title, ...extrasWords(chat, this.nowMs, this.locale), this.inContext(chat.id) ? "loaded as context" : ""].filter(Boolean).join(", ")}
+      aria-label=${ifDefined(own ? [chat.title, ...extras, ctx].filter(Boolean).join(", ") : undefined)}
       ?data-renaming=${renaming}
+      ?data-hit=${!!hit}
       ?data-menu=${this.menu?.id === chat.id}
       tabindex=${this.active === row.key ? 0 : -1}
       ?data-float=${top !== undefined}
@@ -670,7 +774,8 @@ export class TcChatHistory extends TcElement {
       ${renaming
         ? html`<input
             class="ui-chh__rename"
-            aria-label="Rename chat"
+            aria-label=${tagging ? "Add tag" : "Rename chat"}
+            placeholder=${tagging ? "New tag" : ""}
             .value=${this.draft}
             @input=${(e: Event) => (this.draft = (e.target as HTMLInputElement).value)}
             @keydown=${(e: KeyboardEvent) => {
@@ -678,11 +783,14 @@ export class TcChatHistory extends TcElement {
               if (e.isComposing) return;
               if (e.key !== "Enter" && e.key !== "Escape") return;
               e.preventDefault();
-              this.endRename(e.key === "Enter");
+              if (tagging) this.endTagging(e.key === "Enter");
+              else this.endRename(e.key === "Enter");
             }}
-            @blur=${() => this.renaming === chat.id && this.endRename(true, false)}
+            @blur=${() => (tagging ? this.endTagging(true, false) : this.renaming === chat.id && this.endRename(true, false))}
           />`
-        : html`${extrasText("chh", chat, markMatches("chh", chat.title, this.query.trim().toLowerCase()), this.nowMs, this.locale)}${extrasDot("chh", chat)}
+        : html`${hit
+              ? html`<span class="ui-chh__hit"><span class="ui-chh__sr">${chat.title}, message: </span><span class="ui-chh__hit-text">${markMatches("chh", excerpt(hit, q), q)}</span><span class="ui-chh__hit-from" aria-hidden="true">${chat.title}</span></span>`
+              : extrasText("chh", chat, markMatches("chh", chat.title, q), this.nowMs, this.locale)}${extrasDot("chh", chat)}${own ? nothing : html`${sr(extras.join(", "))}${sr(tagged)}${sr(ctx)}`}${tagPills(chat.tags)}
             ${this.inContext(chat.id) ? html`<span class="ui-chh__ctx-mark" aria-hidden="true" title="Loaded as context">${icons.context}</span>` : nothing}
             <span class="ui-chh__acts" aria-hidden="true">
               <button
@@ -714,7 +822,7 @@ export class TcChatHistory extends TcElement {
     // The window between two spacers that stay in place (WebKit loses the scroll position when a spacer is swapped
     // for another mid-scroll). The active row, a row being renamed or with its menu open, stays rendered while it's
     // out of the window: out of the flow, placed where it would be
-    const kept = [...new Set([this.active, this.focusKey, this.renaming && `c:${this.renaming}`, this.menu && `c:${this.menu.id}`])]
+    const kept = [...new Set([this.active, this.focusKey, this.renaming && `c:${this.renaming}`, this.tagging && `c:${this.tagging}`, this.menu && `c:${this.menu.id}`])]
       .map((k) => (k ? (this.rowIndex.get(k) ?? -1) : -1))
       .filter((n) => n >= 0 && (n < win.start || n >= win.end));
     const h = win.rowHeight;
@@ -761,6 +869,9 @@ export class TcChatHistory extends TcElement {
                 ><span>${f.label}</span><span class="ui-chh__menu-check" aria-hidden="true">${folder === f.id ? "✓" : ""}</span></button>`,
               )}
             </div>`
+        : nothing}
+      ${this.tags || this.conversations.some((c) => c.tags?.length)
+        ? tagMenu(allTags(this.tags ?? [], this.conversations), chat.tags ?? [], (tags) => this.menuAction(() => this.setTags(chat.id, tags)), item("Add tag…", () => this.startTagging(chat.id)))
         : nothing}
       <div class="ui-chh__menu-sep" role="separator"></div>
       ${this.archivable ? item("Archive", () => this.archive(chat.id)) : nothing}
@@ -843,7 +954,7 @@ export class TcChatHistory extends TcElement {
       aside: html`<span class="ui-chh__count" aria-hidden="true">${total.toLocaleString(this.locale)}</span>
         <button type="button" class="ui-chh__icon" aria-label="New chat" title="New chat" @click=${() => this.emit("tc-new-chat", null)}>${icons.compose}</button>`,
     });
-    const empty = !this.rows.length || (q && !this.groups.some((g) => g.items.length));
+    const empty = !this.rows.length || (this.narrowed && !this.groups.some((g) => g.items.length));
     const body = html`
       <div class="ui-chh__search">
         ${icons.search}
@@ -855,7 +966,7 @@ export class TcChatHistory extends TcElement {
           aria-label="Search chats"
           aria-controls="${this.uid}-tree"
           .value=${this.query}
-          @input=${(e: Event) => (this.query = (e.target as HTMLInputElement).value)}
+          @input=${(e: Event) => this.setQuery((e.target as HTMLInputElement).value)}
           @keydown=${this.onSearchKey}
         />
         ${this.query
@@ -864,18 +975,19 @@ export class TcChatHistory extends TcElement {
               class="ui-chh__icon ui-chh__clear"
               aria-label="Clear search"
               @click=${() => {
-                this.query = "";
+                this.setQuery("");
                 this.querySelector<HTMLInputElement>(".ui-chh__input")?.focus();
               }}
             >${icons.close}</button>`
           : nothing}
       </div>
+      ${tagFilter(allTags(this.tags ?? [], this.conversations), this.tagFilter, (t) => this.pickTag(t))}
       <div class="ui-chh__list" @scroll=${() => this.menu && this.closeMenu()}>
         <div class="ui-chh__rows" id="${this.uid}-tree" role="tree" aria-labelledby="${this.uid}-title" @keydown=${this.onTreeKey} @focusin=${(e: FocusEvent) => {
           const key = (e.target as HTMLElement).closest<HTMLElement>(".ui-chh__row")?.dataset.key;
           if (key && key !== this.active) this.active = key;
         }}>${this.rowsPart(icons)}</div>
-        ${empty ? html`<p class="ui-chh__empty">${q ? `No chats match “${q}”` : "No chats yet"}</p>` : nothing}
+        ${empty ? html`<p class="ui-chh__empty">${q ? `No chats match “${q}”` : this.tagFilter ? `No chats tagged “${this.tagFilter}”` : "No chats yet"}</p>` : nothing}
       </div>
       ${this.contextPart(icons)}
     `;
@@ -990,59 +1102,7 @@ export class TcChatHistory extends TcElement {
 .ui-chh__act { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-instant) var(--tc-ease-standard), color var(--tc-duration-instant) var(--tc-ease-standard); }
 .ui-chh__act:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-chh__act[data-on] { color: var(--tc-text-primary); }
-/* Rename in place: the field pattern inside the row */
-.ui-chh__rename { flex: 1; min-width: 0; height: 26px; margin: 0 0 0 calc(-1 * var(--tc-space-1-5)); padding: 0 var(--tc-space-1-5); border: 0; border-radius: var(--tc-radius-sm); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow-focus); font: inherit; color: var(--tc-text-primary); caret-color: var(--tc-accent); outline: none; }
-.ui-chh__empty { padding: var(--tc-space-6) var(--tc-space-2) var(--tc-space-5); font-size: var(--tc-font-size-md); text-align: center; color: var(--tc-text-muted); overflow-wrap: anywhere; }
-/* ----- Foot: the keyboard hints, or Undo after a delete ----- */
-.ui-chh__foot { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__foot { min-height: 38px; padding: var(--tc-space-1) var(--tc-space-1) 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__foot { min-height: 40px; padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
-.ui-chh__hints { display: flex; flex: 1; align-items: center; gap: var(--tc-space-3); min-width: 0; overflow: hidden; white-space: nowrap; }
-.ui-chh__hint { display: inline-flex; align-items: center; gap: var(--tc-space-1); }
-.ui-chh__hint kbd, .ui-chh__kbd { display: inline-grid; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-bg); box-shadow: var(--tc-kbd-shadow); font-family: inherit; font-size: var(--tc-kbd-font-size); line-height: var(--tc-kbd-h); font-weight: var(--tc-kbd-font-weight); color: var(--tc-kbd-fg); }
-.ui-chh__hint kbd + kbd { margin-left: calc(-1 * var(--tc-space-0-5)); }
-.ui-chh__deleted { display: flex; flex: 1; min-width: 0; animation: ui-chh-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-.ui-chh__deleted-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-/* Undo: Button's secondary (small in Standard, the default size in Clean) */
-.ui-chh__undo { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); line-height: var(--tc-line-height-normal); color: var(--tc-action-secondary-fg); white-space: nowrap; animation: ui-chh-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__undo { gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-md); }
-.ui-chh__undo:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-.ui-chh__undo .ui-chh__glyph { width: 14px; height: 14px; }
-/* ----- In context: what's loaded from earlier chats, each with Remove ----- */
-.ui-chh__ctx { display: grid; border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__ctx { padding: var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__ctx { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
-.ui-chh__ctx-head { display: flex; align-items: center; gap: var(--tc-space-1-5); margin: 0 0 var(--tc-space-1-5); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
-.ui-chh__ctx-head .ui-chh__glyph { width: 14px; height: 14px; color: var(--tc-accent-text); }
-.ui-chh__ctx-count { min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-badge); background: var(--tc-accent-subtle); color: var(--tc-accent-text); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); letter-spacing: normal; text-align: center; display: inline-grid; place-items: center; text-transform: none; font-variant-numeric: tabular-nums; }
-.ui-chh__ctx-body { display: grid; gap: var(--tc-space-2); max-height: 220px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.ui-chh__ctx-src { display: grid; gap: var(--tc-space-0-5); padding: var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-1-5) var(--tc-space-2-5); border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); box-shadow: inset 2px 0 0 var(--tc-accent); }
-.ui-chh__ctx-title { display: flex; align-items: center; gap: var(--tc-space-1); min-width: 0; }
-.ui-chh__ctx-name { flex: 1; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-.ui-chh__ctx-list { display: grid; margin: 0; padding: 0; list-style: none; }
-.ui-chh__ctx-item { display: flex; align-items: flex-start; gap: var(--tc-space-1); min-width: 0; }
-.ui-chh__ctx-text { flex: 1; min-width: 0; padding: var(--tc-space-1) 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); overflow-wrap: anywhere; }
-.ui-chh__ctx-kind { margin-right: var(--tc-space-1-5); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
-.ui-chh__ctx-remove { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-instant) var(--tc-ease-standard), color var(--tc-duration-instant) var(--tc-ease-standard); }
-.ui-chh__ctx-remove:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
-.ui-chh__ctx-remove .ui-chh__glyph { width: 14px; height: 14px; }
-.ui-chh__ctx-mark { display: grid; flex: none; place-items: center; color: var(--tc-accent-text); }
-.ui-chh__ctx-mark .ui-chh__glyph { width: 14px; height: 14px; }
-.ui-chh__item:is(:hover, [data-menu]) .ui-chh__ctx-mark { display: none; }
-
-/* ----- The actions menu: the menu pattern, hung from the row ----- */
-[data-ui="chh"] { position: relative; }
-.ui-chh__menu { position: absolute; z-index: var(--tc-z-dropdown); display: grid; gap: var(--tc-space-0-5); width: 200px; padding: var(--tc-menu-padding); border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); animation: ui-chh-drop var(--tc-duration-fast) var(--tc-ease-move) both; }
-.ui-chh__menu [role="group"] { display: grid; gap: var(--tc-space-0-5); }
-.ui-chh__menu-item { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); width: 100%; height: var(--tc-menu-item-h); padding: 0 var(--tc-menu-item-px) !important; border-radius: var(--tc-menu-item-radius); font-size: var(--tc-menu-item-font-size); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); transition: background-color var(--tc-duration-instant) var(--tc-ease-standard); }
-.ui-chh__menu-item:hover, .ui-chh__menu-item:focus-visible { background: var(--tc-menu-item-hover); }
-[data-ui="chh"] .ui-chh__menu-item:focus-visible { outline: none; }
-.ui-chh__menu-item[aria-checked="true"] { color: var(--tc-menu-item-selected-fg); }
-.ui-chh__menu-item[data-danger] { color: var(--tc-status-danger-fg); }
-.ui-chh__menu-item[data-danger]:hover, .ui-chh__menu-item[data-danger]:focus-visible { background: var(--tc-status-danger-bg); }
-.ui-chh__menu-label { padding: var(--tc-space-1) var(--tc-menu-item-px) var(--tc-space-0-5); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-.ui-chh__menu-sep { height: 1px; margin: var(--tc-space-0-5) var(--tc-space-1); background: var(--tc-divider); }
-${extrasCss("chh")}.ui-chh__menu-check { color: var(--tc-menu-item-selected-fg); }
+${chatHistoryFootCss}${extrasCss("chh")}.ui-chh__menu-check { color: var(--tc-menu-item-selected-fg); }
 @keyframes ui-chh-in { from { opacity: 0; filter: blur(2px); } }
 @keyframes ui-chh-drop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 /* Narrow: the third hint goes */
@@ -1059,7 +1119,7 @@ ${extrasCss("chh")}.ui-chh__menu-check { color: var(--tc-menu-item-selected-fg);
 @media (prefers-reduced-motion: reduce) {
   [data-ui="chh"] *, [data-ui="chh"] *::before, [data-ui="chh"] *::after { animation: none !important; transition: none !important; }
 }
-`;
+` + chatHistoryPartsCss;
 }
 
 if (!customElements.get("tc-chat-history")) customElements.define("tc-chat-history", TcChatHistory);
