@@ -23,6 +23,9 @@ const inView = (el: Element, box: Element) => {
   return r.top >= b.top && r.bottom <= b.bottom;
 };
 
+// Two frames: the observer's first report has come in, so a scroll right after mounting isn't missed (Firefox)
+const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
 /** A 240px thread: `before` read messages, the divider, then `after` unread ones */
 async function thread(before: number, after: number, attrs: Partial<TcUnreadDivider> = {}) {
   const box = await fixture<HTMLElement>(html`<div class="thread" style="height: 240px; overflow-y: auto; padding: 0 8px">
@@ -32,6 +35,7 @@ async function thread(before: number, after: number, attrs: Partial<TcUnreadDivi
   await settle();
   // Arrival scrolls the line into view: let it land, so a test's own scroll isn't undone by it afterwards
   if (!attrs.noScroll) await expect.poll(() => inView(el.querySelector(".ui-unr__rule")!, box), { timeout: 10_000 }).toBe(true);
+  await frames();
   return { box, el };
 }
 const rule = (el: Element) => el.querySelector<HTMLElement>(".ui-unr__rule")!;
