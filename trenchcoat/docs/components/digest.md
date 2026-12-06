@@ -449,13 +449,13 @@ label. The reading-time pill reads “~45 sec to read”, and the “1m” glyph
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of matters replaced |
-| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | matters: first render, 308 nodes; update 0.1 ms |
-| 1,000 items | 15 ms | matters: first render, 2,708 nodes; update 1.2 ms |
+| First render | **1.4 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of matters replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.9 ms | matters: first render, 308 nodes; update 0.5 ms |
+| 1,000 items | 28 ms | matters: first render, 2,708 nodes; update 2.3 ms |
 
-1,000 items of matters: 15 ms, 2,708 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of matters: 28 ms, 2,708 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

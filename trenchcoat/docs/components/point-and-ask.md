@@ -42,7 +42,7 @@ works without a pointer.
 ### When not to use
 
 - Changing part of an image – use [Edit Region](edit-region.md).
-- Asking about text with citations to sources – use [Cited Answer](cited-answer.md).
+- Asking about text with citations to sources – use [AI Answer](ai-answer.md).
 - Leaving notes on a design for people, not a model – use [Comment Thread](comment-thread.md).
 
 ## Anatomy
@@ -484,7 +484,7 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -509,13 +509,13 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of marks replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.7 ms | marks: first render, 2,255 nodes; update 0.9 ms |
-| 1,000 items | 78 ms | marks: first render, 22,055 nodes; update 7.8 ms |
+| First render | **1.4 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of marks replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | marks: first render, 2,255 nodes; update 1.4 ms |
+| 1,000 items | 84 ms | marks: first render, 22,055 nodes; update 7.3 ms |
 
-1,000 items of marks: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
+1,000 items of marks: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -554,5 +554,5 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 - [Edit Region](edit-region.md) – Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 - [Image Grid](image-grid.md) – Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Comment Thread](comment-thread.md) – One comment with replies – an assistant reports what it did, folds open details and answers @mentions

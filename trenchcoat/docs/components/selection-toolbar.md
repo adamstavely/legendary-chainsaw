@@ -556,11 +556,11 @@ changes. Accept or reject it” (focus moves to Accept) or “Couldn't rewrite t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| First render | **2.1 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of items replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.7 ms | items: first render, 0 nodes; update 0.0 ms |
-| 1,000 items | 13 ms | items: first render, 0 nodes; update 0.0 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | items: first render, 0 nodes; update 0.0 ms |
+| 1,000 items | 14 ms | items: first render, 0 nodes; update 0.0 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

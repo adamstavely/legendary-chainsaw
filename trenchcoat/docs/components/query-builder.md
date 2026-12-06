@@ -509,13 +509,13 @@ polite status message, as is Copy. The query string is labelled “Query string�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of fields replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.4 ms | fields: first render, 435 nodes; update 0.6 ms |
-| 1,000 items | 32 ms | fields: first render, 3,135 nodes; update 4.8 ms |
+| First render | **4.3 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of fields replaced |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.0 ms | fields: first render, 435 nodes; update 0.9 ms |
+| 1,000 items | 30 ms | fields: first render, 3,135 nodes; update 3.1 ms |
 
-1,000 items of fields: 32 ms, 3,135 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of fields: 30 ms, 3,135 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

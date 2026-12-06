@@ -461,7 +461,7 @@ hidden tasks.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -485,13 +485,13 @@ hidden tasks.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of tasks replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.0 ms | tasks: first render, 1,601 nodes; update 3.7 ms |
-| 1,000 items | 74 ms | tasks: first render, 15,495 nodes; update 33 ms |
+| First render | **3.2 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of tasks replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | tasks: first render, 1,601 nodes; update 5.7 ms |
+| 1,000 items | 84 ms | tasks: first render, 15,495 nodes; update 31 ms |
 
-1,000 items of tasks: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 670 items – page or filter longer lists.
+1,000 items of tasks: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -462,7 +462,7 @@ The keys are a list labelled by the heading. Each hidden value is read as "Key h
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -487,13 +487,13 @@ The keys are a list labelled by the heading. Each hidden value is read as "Key h
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of keys replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | keys: first render, 2,419 nodes; update 6.0 ms |
-| 1,000 items | 121 ms | keys: first render, 24,019 nodes; update 38 ms |
+| First render | **2.8 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of keys replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | keys: first render, 2,419 nodes; update 6.4 ms |
+| 1,000 items | 120 ms | keys: first render, 24,019 nodes; update 38 ms |
 
-1,000 items of keys: 121 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
+1,000 items of keys: 120 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -459,11 +459,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 177 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of references replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | references: first render, 1,746 nodes; update 1.3 ms |
-| 1,000 items | 119 ms | references: first render, 16,919 nodes; update 8.6 ms |
+| First render | **1.9 ms** | the gallery demo's data, 177 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of references replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | references: first render, 1,746 nodes; update 1.3 ms |
+| 1,000 items | 119 ms | references: first render, 16,919 nodes; update 8.8 ms |
 
 1,000 items of references: 119 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
 

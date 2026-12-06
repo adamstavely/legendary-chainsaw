@@ -436,13 +436,13 @@ start waiting ("Review forms current: Finished").
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 141 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of agents replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.0 ms | agents: first render, 1,332 nodes; update 1.0 ms |
-| 1,000 items | 57 ms | agents: first render, 13,332 nodes; update 7.0 ms |
+| First render | **3.7 ms** | the gallery demo's data, 141 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of agents replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | agents: first render, 1,332 nodes; update 1.8 ms |
+| 1,000 items | 86 ms | agents: first render, 13,332 nodes; update 7.0 ms |
 
-1,000 items of agents: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
+1,000 items of agents: 86 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -514,7 +514,7 @@ the new half an image with the colour's hex. Copy announces what it copied.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -539,11 +539,11 @@ the new half an image with the colour's hex. Copy announces what it copied.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of swatches replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | swatches: first render, 63 nodes; update 0.1 ms |
-| 1,000 items | 1.4 ms | swatches: first render, 63 nodes; update 0.3 ms |
+| First render | **3.0 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of swatches replaced |
+| First on the page | 27 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.1 ms | swatches: first render, 63 nodes; update 0.4 ms |
+| 1,000 items | 3.1 ms | swatches: first render, 63 nodes; update 0.7 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

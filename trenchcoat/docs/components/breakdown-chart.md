@@ -504,7 +504,7 @@ sparkline are hidden from assistive technology – the sentence says the same.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -530,13 +530,13 @@ sparkline are hidden from assistive technology – the sentence says the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 207 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of records replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | records: first render, 206 nodes; update 0.4 ms |
-| 1,000 items | 1.7 ms | records: first render, 207 nodes; update 0.4 ms |
+| First render | **2.5 ms** | the gallery demo's data, 207 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of records replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.1 ms | records: first render, 206 nodes; update 0.8 ms |
+| 1,000 items | 2.9 ms | records: first render, 207 nodes; update 1.0 ms |
 
-1,000 items of records: 1.7 ms, 207 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of records: 2.9 ms, 207 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

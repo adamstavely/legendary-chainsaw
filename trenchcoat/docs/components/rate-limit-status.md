@@ -444,7 +444,7 @@ headroom has a mark (a tick, a warning sign or a no-entry sign) and a word.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -471,13 +471,13 @@ headroom has a mark (a tick, a warning sign or a no-entry sign) and a word.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 121 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of rows replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 35 ms | rows: first render, 3,419 nodes; update 11 ms |
-| 1,000 items | 198 ms | rows: first render, 34,019 nodes; update 65 ms |
+| First render | **2.0 ms** | the gallery demo's data, 121 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of rows replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 37 ms | rows: first render, 3,419 nodes; update 9.8 ms |
+| 1,000 items | 199 ms | rows: first render, 34,019 nodes; update 69 ms |
 
-1,000 items of rows: 198 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
+1,000 items of rows: 199 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

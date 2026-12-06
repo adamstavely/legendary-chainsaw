@@ -1,7 +1,7 @@
 ---
 pattern: toolbar
 status: new
-related: context-tray, usage-meter, budget-guard, kill-switch
+related: session-state, context-tray, usage-meter, budget-guard, kill-switch
 ---
 
 ## Overview
@@ -22,6 +22,8 @@ doesn't pass unnoticed.
 
 ## When not to use
 
+- Use `session-state` instead when the point is where the work stands – health, goal, open loops, pending artifacts
+  and context pressure. This one keeps the declared terms in view; that one says how the session is going.
 - Showing what's in the model's context window – use `context-tray`.
 - A budget or quota on its own, in detail – use `usage-meter` or `budget-guard`.
 - Stopping or pausing what's running – use `kill-switch`.

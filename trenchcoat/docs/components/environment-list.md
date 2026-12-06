@@ -401,7 +401,7 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -426,13 +426,13 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.6 ms | items: first render, 705 nodes; update 0.3 ms |
-| 1,000 items | 34 ms | items: first render, 7,005 nodes; update 2.5 ms |
+| First render | **2.3 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | items: first render, 705 nodes; update 0.5 ms |
+| 1,000 items | 63 ms | items: first render, 7,005 nodes; update 2.8 ms |
 
-1,000 items of items: 34 ms, 7,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 63 ms. It renders every item, so a first render passes 50 ms (a long task) at about 790 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

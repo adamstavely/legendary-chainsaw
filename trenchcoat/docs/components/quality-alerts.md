@@ -474,11 +474,11 @@ rule. Adding, removing and switching rules are confirmed in a polite status mess
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | the gallery demo's data, 207 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of metrics replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.6 ms | metrics: first render, 495 nodes; update 1.1 ms |
-| 1,000 items | 31 ms | metrics: first render, 3,195 nodes; update 4.3 ms |
+| First render | **4.7 ms** | the gallery demo's data, 207 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of metrics replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.1 ms | metrics: first render, 495 nodes; update 1.2 ms |
+| 1,000 items | 31 ms | metrics: first render, 3,195 nodes; update 4.6 ms |
 
 1,000 items of metrics: 31 ms, 3,195 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

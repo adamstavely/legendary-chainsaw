@@ -519,13 +519,13 @@ queue”; the stepper is a group named “Workers” whose count is announced as
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 188 DOM nodes – to layout, median of 7 |
-| Typical update | **1.2 ms** | one item of jobs replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | jobs: first render, 802 nodes; update 1.2 ms |
-| 1,000 items | 73 ms | jobs: first render, 4,599 nodes; update 4.6 ms |
+| First render | **2.7 ms** | the gallery demo's data, 188 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of jobs replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | jobs: first render, 802 nodes; update 1.1 ms |
+| 1,000 items | 72 ms | jobs: first render, 4,599 nodes; update 4.8 ms |
 
-1,000 items of jobs: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
+1,000 items of jobs: 72 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 14 React commits (clean), 16 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -430,13 +430,13 @@ count and name, “3 Outstanding”; picked, its toggle button is pressed. The b
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 25 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of grades replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.8 ms | grades: first render, 481 nodes; update 1.0 ms |
-| 1,000 items | 37 ms | grades: first render, 4,756 nodes; update 4.4 ms |
+| First render | **1.8 ms** | the gallery demo's data, 25 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of grades replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.2 ms | grades: first render, 481 nodes; update 0.9 ms |
+| 1,000 items | 34 ms | grades: first render, 4,756 nodes; update 4.5 ms |
 
-1,000 items of grades: 37 ms, 4,756 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of grades: 34 ms, 4,756 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

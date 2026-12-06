@@ -563,11 +563,11 @@ rows say the same.
 | --- | --- | --- |
 | First render | **3.2 ms** | the gallery demo's data, 311 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of targets replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | targets: first render, 405 nodes; update 0.4 ms |
-| 1,000 items | 19 ms | targets: first render, 1,305 nodes; update 1.4 ms |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.4 ms | targets: first render, 405 nodes; update 0.4 ms |
+| 1,000 items | 16 ms | targets: first render, 1,305 nodes; update 1.2 ms |
 
-1,000 items of targets: 19 ms, 1,305 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of targets: 16 ms, 1,305 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

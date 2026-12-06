@@ -4,7 +4,7 @@
 
 # JSON Viewer
 
-**AI & chat** · New
+**Workspace & sessions** · New
 
 A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog
 
@@ -488,7 +488,7 @@ Follows the WAI-ARIA [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tab
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -514,11 +514,11 @@ Follows the WAI-ARIA [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.5 ms** | the gallery demo's data, 461 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of flags replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | flags: first render, 560 nodes; update 1.4 ms |
-| 1,000 items | 12 ms | flags: first render, 1,460 nodes; update 2.8 ms |
+| First render | **5.4 ms** | the gallery demo's data, 461 DOM nodes – to layout, median of 7 |
+| Typical update | **1.4 ms** | one item of flags replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.4 ms | flags: first render, 560 nodes; update 1.3 ms |
+| 1,000 items | 12 ms | flags: first render, 1,460 nodes; update 2.9 ms |
 
 1,000 items of flags: 12 ms, 1,460 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

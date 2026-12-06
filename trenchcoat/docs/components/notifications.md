@@ -549,11 +549,11 @@ and “Notification dismissed” after those actions.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | items: first render, 9 nodes; update 0.4 ms |
-| 1,000 items | 2.3 ms | items: first render, 9 nodes; update 0.7 ms |
+| First render | **0.4 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of items replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.6 ms | items: first render, 9 nodes; update 0.0 ms |
+| 1,000 items | 1.0 ms | items: first render, 9 nodes; update 0.3 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

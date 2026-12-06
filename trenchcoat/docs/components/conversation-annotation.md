@@ -524,7 +524,7 @@ changed makes the control invalid.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -550,13 +550,13 @@ changed makes the control invalid.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| First render | **2.3 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.4 ms | messages: first render, 1,051 nodes; update 1.0 ms |
-| 1,000 items | 63 ms | messages: first render, 9,601 nodes; update 9.1 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | messages: first render, 1,051 nodes; update 1.8 ms |
+| 1,000 items | 74 ms | messages: first render, 9,601 nodes; update 8.8 ms |
 
-1,000 items of messages: 63 ms. It renders every item, so a first render passes 50 ms (a long task) at about 790 items – page or filter longer lists.
+1,000 items of messages: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 670 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

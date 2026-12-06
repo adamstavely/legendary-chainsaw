@@ -429,7 +429,7 @@ The groups are sections named by their headings, and each row is a button whose 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -452,10 +452,10 @@ The groups are sections named by their headings, and each row is a button whose 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of agents replaced |
+| First render | **3.1 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of agents replaced |
 | First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | agents: first render, 1,822 nodes; update 4.0 ms |
+| 100 items | 22 ms | agents: first render, 1,822 nodes; update 4.6 ms |
 | 1,000 items | 111 ms | agents: first render, 17,842 nodes; update 25 ms |
 
 1,000 items of agents: 111 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.

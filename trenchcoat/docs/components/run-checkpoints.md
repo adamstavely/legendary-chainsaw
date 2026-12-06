@@ -506,13 +506,13 @@ earlier attempt, First attempt: 6 steps.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 164 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of checkpoints replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | checkpoints: first render, 1,491 nodes; update 1.0 ms |
-| 1,000 items | 106 ms | checkpoints: first render, 14,241 nodes; update 7.4 ms |
+| First render | **2.4 ms** | the gallery demo's data, 164 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of checkpoints replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | checkpoints: first render, 1,491 nodes; update 1.3 ms |
+| 1,000 items | 97 ms | checkpoints: first render, 14,241 nodes; update 6.7 ms |
 
-1,000 items of checkpoints: 106 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
+1,000 items of checkpoints: 97 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -498,7 +498,7 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -526,11 +526,11 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 | --- | --- | --- |
 | First render | **3.2 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of steps replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | steps: first render, 923 nodes; update 2.4 ms |
-| 1,000 items | 73 ms | steps: first render, 9,023 nodes; update 14 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | steps: first render, 923 nodes; update 2.4 ms |
+| 1,000 items | 74 ms | steps: first render, 9,023 nodes; update 14 ms |
 
-1,000 items of steps: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
+1,000 items of steps: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 670 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

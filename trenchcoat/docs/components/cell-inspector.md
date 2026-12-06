@@ -44,7 +44,7 @@ It's built to sit in a side panel beside the table: Escape, with nothing open in
 ### When not to use
 
 - Every chunk retrieval returned for one query – use [Retrieval Inspector](retrieval-inspector.md).
-- An answer in a chat with its citations – use [Cited Answer](cited-answer.md).
+- An answer in a chat with its citations – use [AI Answer](ai-answer.md).
 - The table itself – use [Data Table](data-table.md).
 - The versions of a prompt or an agent – use [Version History](version-history.md).
 
@@ -544,11 +544,11 @@ report whether their form is open. While the cell runs again its value is `aria-
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of sources replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.5 ms | sources: first render, 730 nodes; update 0.6 ms |
-| 1,000 items | 35 ms | sources: first render, 6,580 nodes; update 2.9 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.5 ms | sources: first render, 730 nodes; update 0.5 ms |
+| 1,000 items | 35 ms | sources: first render, 6,580 nodes; update 3.0 ms |
 
 1,000 items of sources: 35 ms, 6,580 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
@@ -589,6 +589,6 @@ report whether their form is open. While the cell runs again its value is `aria-
 ## Related
 
 - [Retrieval Inspector](retrieval-inspector.md) – What the model was given to answer with – every retrieved chunk with its score, source, freshness, and whether the answer used it
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 - [Version History](version-history.md) – The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour

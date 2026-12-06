@@ -469,13 +469,13 @@ switch. Each group is a region named by its tier or severity.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 289 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of gaps replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | gaps: first render, 2,413 nodes; update 3.0 ms |
-| 1,000 items | 99 ms | gaps: first render, 23,653 nodes; update 18 ms |
+| First render | **2.0 ms** | the gallery demo's data, 289 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of gaps replaced |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | gaps: first render, 2,413 nodes; update 2.0 ms |
+| 1,000 items | 92 ms | gaps: first render, 23,653 nodes; update 18 ms |
 
-1,000 items of gaps: 99 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of gaps: 92 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -477,13 +477,13 @@ cap and starting are said once in a polite live region.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 89 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of columns replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | columns: first render, 89 nodes; update 0.1 ms |
-| 1,000 items | 1.7 ms | columns: first render, 96 nodes; update 0.2 ms |
+| First render | **2.6 ms** | the gallery demo's data, 89 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of columns replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.2 ms | columns: first render, 89 nodes; update 0.4 ms |
+| 1,000 items | 3.4 ms | columns: first render, 96 nodes; update 0.6 ms |
 
-1,000 items of columns: 1.7 ms, 96 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 3.4 ms, 96 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

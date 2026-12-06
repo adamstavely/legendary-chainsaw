@@ -452,13 +452,13 @@ The chart is an image named with every score and the bar ("Score by round: 5.2/1
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of rounds replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.5 ms | rounds: first render, 1,213 nodes; update 2.1 ms |
-| 1,000 items | 99 ms | rounds: first render, 11,788 nodes; update 54 ms |
+| First render | **1.8 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of rounds replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | rounds: first render, 1,213 nodes; update 3.6 ms |
+| 1,000 items | 95 ms | rounds: first render, 11,788 nodes; update 46 ms |
 
-1,000 items of rounds: 99 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of rounds: 95 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

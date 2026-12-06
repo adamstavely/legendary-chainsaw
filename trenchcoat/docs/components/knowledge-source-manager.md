@@ -509,7 +509,7 @@ says what to do first.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -533,12 +533,12 @@ says what to do first.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 160 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of sources replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 8.6 ms | sources: first render, 820 nodes; update 2.5 ms |
+| First render | **2.1 ms** | the gallery demo's data, 160 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of sources replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 8.8 ms | sources: first render, 820 nodes; update 2.7 ms |
 
-Windowed: 10,000 items of sources render 820 nodes in 8.6 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of sources render 820 nodes in 8.8 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

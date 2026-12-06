@@ -278,6 +278,10 @@
     "AnswerSource": {
       "type": "object",
       "properties": {
+        "id": {
+          "type": "string",
+          "description": "Names the source for `segments`, `preview`, `documents` and the events – defaults to its number (\"1\" for the first)"
+        },
         "title": {
           "type": "string",
           "description": "Headline of the page, message or document"
@@ -292,7 +296,26 @@
         },
         "snippet": {
           "type": "string",
-          "description": "The passage the answer relies on – shown in the preview"
+          "description": "A line about the source – shown in the hover preview"
+        },
+        "date": {
+          "type": "string",
+          "description": "Ready-to-show date, e.g. \"Sep 12, 2026\" – shown with the passage"
+        },
+        "quote": {
+          "type": "string",
+          "description": "The passage the answer relies on: its chips then unfold it in place, with the words that back the answer marked"
+        },
+        "highlight": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Words or phrases of the quote to mark. Without it, words the quote shares with the citing sentences are marked"
+        },
+        "document": {
+          "type": "string",
+          "description": "Id of the full document the quote comes from, for View in document – sources that share one are its passages. Defaults to the source's id"
         }
       },
       "required": [

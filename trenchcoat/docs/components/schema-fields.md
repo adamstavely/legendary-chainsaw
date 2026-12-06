@@ -9,7 +9,7 @@
 The fields of an API's request or response from a JSON Schema – each field's name, type in words ("string · email", "array of Tag"), Required, Optional or Deprecated, allowed values, default and limits, and its meaning with code and links; nested objects folding under their field, Expand all, a filter, and a link to every field
 
 - **Element:** `<tc-schema-fields>`
-- **Size:** 10.4 KB gzip · 31.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 31.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -484,11 +484,11 @@ how many fields match, and Copy link announces "Link copied" through `role="stat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 212 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of expanded replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | expanded: first render, 212 nodes; update 0.3 ms |
-| 1,000 items | 1.5 ms | expanded: first render, 212 nodes; update 0.2 ms |
+| First render | **2.2 ms** | the gallery demo's data, 212 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of expanded replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.9 ms | expanded: first render, 212 nodes; update 0.4 ms |
+| 1,000 items | 2.6 ms | expanded: first render, 212 nodes; update 0.4 ms |
 
 What it renders doesn't grow with expanded (tested to 1,000 items).
 

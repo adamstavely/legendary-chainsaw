@@ -468,13 +468,13 @@ assistive technology – the grid carries the same information.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of fields replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 23 ms | fields: first render, 2,444 nodes; update 2.7 ms |
-| 1,000 items | 109 ms | fields: first render, 24,044 nodes; update 14 ms |
+| First render | **2.3 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of fields replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | fields: first render, 2,444 nodes; update 3.0 ms |
+| 1,000 items | 116 ms | fields: first render, 24,044 nodes; update 13 ms |
 
-1,000 items of fields: 109 ms. It renders every item, so a first render passes 50 ms (a long task) at about 460 items – page or filter longer lists.
+1,000 items of fields: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

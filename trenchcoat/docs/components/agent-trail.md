@@ -454,13 +454,13 @@ The trail is an ordered list named after the task, and each step's status is in 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of steps replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | steps: first render, 1,398 nodes; update 1.3 ms |
-| 1,000 items | 85 ms | steps: first render, 13,818 nodes; update 5.2 ms |
+| First render | **0.9 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of steps replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.3 ms | steps: first render, 1,398 nodes; update 0.7 ms |
+| 1,000 items | 55 ms | steps: first render, 13,818 nodes; update 5.4 ms |
 
-1,000 items of steps: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
+1,000 items of steps: 55 ms. It renders every item, so a first render passes 50 ms (a long task) at about 910 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

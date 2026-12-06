@@ -9,7 +9,7 @@
 What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 
 - **Element:** `<tc-step-picker>`
-- **Size:** 22.0 KB gzip · 75.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.0 KB gzip · 75.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -174,7 +174,7 @@ export class StepPickerExample {
 | --- | --- | --- | --- | --- |
 | `heading` | `heading` | `string` | `"Add a step"` | The heading |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
-| `items` | – | `StepPickerItem[]` | `[ { id: "webhook", kind: "trigger", group: "triggers", label: "Webhook", description: "Starts when another system sends a request", keywords: "http api event" }, { id: "schedule", kind: "trigger", group: "triggers", label: "Schedule", description: "Starts at set times, like every weekday at 9", keywords: "cron time recurring" }, { id: "email-received", kind: "trigger", group: "triggers", label: "Email received", description: "Starts when a message arrives in a mailbox", keywords: "inbox mail" }, { id: "classify", kind: "llm", group: "ai", label: "Classify", description: "Sorts the input into categories you name", keywords: "label categorise route" }, { id: "extract", kind: "llm", group: "ai", label: "Extract fields", description: "Pulls named fields out of a document", keywords: "parse invoice ocr" }, { id: "summarise", kind: "llm", group: "ai", label: "Summarise", description: "Writes a short summary of the input", keywords: "summary tldr" }, { id: "http", kind: "tool", group: "tools", label: "HTTP request", description: "Calls any API and returns its response", keywords: "api rest fetch" }, { id: "search-records", kind: "tool", group: "tools", label: "Search records", description: "Finds matching rows in a connected system", tool: "Records", keywords: "lookup find query" }, { id: "update-record", kind: "tool", group: "tools", label: "Update record", description: "Changes fields on a record", tool: "Records", keywords: "write edit" }, { id: "condition", kind: "condition", group: "logic", label: "Condition", description: "Takes one path or another by a rule", keywords: "if branch else" }, { id: "wait", kind: "condition", group: "logic", label: "Wait", description: "Pauses for a time or until something happens", keywords: "delay sleep timer" }, { id: "approval", kind: "approval", group: "people", label: "Approval", description: "Waits for a person to approve or reject", keywords: "review sign off human" }, { id: "ask", kind: "approval", group: "people", label: "Ask a question", description: "Asks a person for missing information", keywords: "human input form" }, { id: "send-email", kind: "output", group: "output", label: "Send email", description: "Sends a message to people you choose", keywords: "mail notify" }, { id: "post-message", kind: "output", group: "output", label: "Post a message", description: "Posts to a team channel", keywords: "notify chat" }, ]` | Every step that can be added |
+| `items` | – | `StepPickerItem[]` | `[ { id: "webhook", kind: "trigger", group: "triggers", label: "Webhook", description: "Starts when another system sends a request", keywords: "http api event" }, { id: "schedule", kind: "trigger", group: "triggers", label: "Schedule", description: "Starts at set times, like every weekday at 9", keywords: "cron time recurring" }, { id: "email-received", kind: "trigger", group: "triggers", label: "Email received", description: "Starts when a message arrives in a mailbox", keywords: "inbox mail" }, { id: "classify", kind: "llm", group: "ai", label: "Classify", description: "Sorts the input into categories you name", keywords: "label categorise route" }, { id: "extract", kind: "llm", group: "ai", label: "Extract fields", description: "Pulls named fields out of a document", keywords: "parse invoice ocr" }, { id: "summarise", kind: "llm", group: "ai", label: "Summarise", description: "Writes a short summary of the input", keywords: "summary tldr" }, { id: "http", kind: "tool", group: "tools", label: "HTTP request", description: "Calls any API and returns its response", keywords: "api rest fetch" }, { id: "search-records", kind: "tool", group: "tools", label: "Search records", description: "Finds matching rows in a connected system", tool: "Records", keywords: "lookup find query" }, { id: "update-record", kind: "tool", group: "tools", label: "Update record", description: "Changes fields on a record", tool: "Records", keywords: "write edit" }, { id: "condition", kind: "condition", group: "logic", label: "Condition", description: "Takes one path or another by a rule", keywords: "if branch else" }, { id: "wait", kind: "wait", group: "logic", label: "Wait", description: "Pauses for a time or until something happens", keywords: "delay sleep timer" }, { id: "approval", kind: "approval", group: "people", label: "Approval", description: "Waits for a person to approve or reject", keywords: "review sign off human" }, { id: "ask", kind: "approval", group: "people", label: "Ask a question", description: "Asks a person for missing information", keywords: "human input form" }, { id: "send-email", kind: "output", group: "output", label: "Send email", description: "Sends a message to people you choose", keywords: "mail notify" }, { id: "post-message", kind: "output", group: "output", label: "Post a message", description: "Posts to a team channel", keywords: "notify chat" }, ]` | Every step that can be added |
 | `groups` | – | `StepPickerGroup[]` | `[ { id: "triggers", label: "Triggers" }, { id: "ai", label: "AI" }, { id: "tools", label: "Tools" }, { id: "logic", label: "Logic" }, { id: "people", label: "People" }, { id: "output", label: "Output" }, ]` | The groups, in order; an item whose group isn't here is left out |
 | `suggestions` | – | `StepSuggestion[]` | `[]` | Steps to suggest when nothing is typed, each with why ("Usually comes after Classify") |
 | `recent` | – | `string[]` | `[]` | Ids of recently added steps, newest first – shown when nothing is typed |
@@ -205,9 +205,9 @@ export class StepPickerExample {
 | `--tc-stp-h` | `360px` | both |
 | `--tc-stp-kind` | `var(--tc-icon-muted)` | not set – this fallback applies |
 
-#### Design tokens it reads (55)
+#### Design tokens it reads (56)
 
-`--tc-accent`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-divider`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-pill-font-size`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-shadow-overlay`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-divider`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-pill-font-size`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-shadow-overlay`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tray-inset`, `--tc-tray-radius`
 
 #### Functions
 
@@ -460,7 +460,7 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 17.7 KB | 6.3 KB |
+| **This component alone** | 17.8 KB | 6.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
@@ -470,9 +470,9 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [workflow-canvas](workflow-canvas.md) · Element it renders | 39.0 KB | – |
-| **Added to a page that already has Lit** | **75.2 KB** | **22.1 KB** |
-| With Lit – the first component on a page | 97.3 KB | 29.3 KB |
+| [workflow-canvas](workflow-canvas.md) · Element it renders | 39.2 KB | – |
+| **Added to a page that already has Lit** | **75.4 KB** | **22.2 KB** |
+| With Lit – the first component on a page | 97.5 KB | 29.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -480,13 +480,13 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | items: first render, 857 nodes; update 0.4 ms |
-| 1,000 items | 27 ms | items: first render, 7,997 nodes; update 3.6 ms |
+| First render | **2.5 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.9 ms | items: first render, 845 nodes; update 1.1 ms |
+| 1,000 items | 40 ms | items: first render, 7,865 nodes; update 4.0 ms |
 
-1,000 items of items: 27 ms, 7,997 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 40 ms, 7,865 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

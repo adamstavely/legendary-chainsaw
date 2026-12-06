@@ -9,7 +9,7 @@
 Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 
 - **Element:** `<tc-command-menu>`
-- **Size:** 20.1 KB gzip · 63.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.3 KB gzip · 63.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -220,7 +220,7 @@ export class CommandMenuExample {
 | `placeholder` | `placeholder` | `string` | `"Type a command or search…"` | Placeholder text in the search field |
 | `query` | `query` | `string` | `""` | The search text |
 | `onRun` | – | `CommandMenuRun \| undefined` | `undefined` | Runs a command (see CommandMenuRun); may return a promise |
-| `hotkey` | – | `string \| false` | `"mod+k"` | Window shortcut that focuses the field: "mod+k" (⌘K on Apple devices, Ctrl K elsewhere), any other combination like "ctrl+shift+p", or false for none. The most recently connected menu takes it |
+| `hotkey` | – | `string \| false` | `"mod+k"` | Window shortcut that focuses the field: "mod+k" (⌘K on Apple devices, Ctrl K elsewhere), any other combination like "ctrl+shift+p", or false for none. The most recently connected element on a combination takes it (an AI search also defaults to ⌘K); one that doesn't hides its key hint |
 | `autoFocus` | `autofocus` | `boolean` | `false` | Focus the field when the menu appears |
 | `maxRows` | `max-rows` | `number` | `200` | Most rows rendered at once – with more matches the menu shows the first ones and asks to keep typing |
 | `layout` | `layout` | `CommandMenuLayout` | `"panel"` | "panel" (the default): the full menu · "popover": a compact field for an app header that opens the results under it |
@@ -509,23 +509,23 @@ when results arrive the status region says how many (“5 results”), or the em
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 44.6 KB | 14.2 KB |
+| **This component alone** | 44.7 KB | 14.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 1.5 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **63.2 KB** | **20.4 KB** |
-| With Lit – the first component on a page | 85.6 KB | 27.7 KB |
+| **Added to a page that already has Lit** | **63.6 KB** | **20.5 KB** |
+| With Lit – the first component on a page | 86.0 KB | 27.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,13 +533,13 @@ when results arrive the status region says how many (“5 results”), or the em
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of groups replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.3 ms | groups: first render, 1,384 nodes; update 1.1 ms |
-| 1,000 items | 6.8 ms | groups: first render, 1,384 nodes; update 1.2 ms |
+| First render | **3.8 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of groups replaced |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | groups: first render, 1,384 nodes; update 1.9 ms |
+| 1,000 items | 13 ms | groups: first render, 1,384 nodes; update 2.5 ms |
 
-1,000 items of groups: 6.8 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of groups: 13 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

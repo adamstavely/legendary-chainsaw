@@ -483,13 +483,13 @@ what it removes. Saving and removing are announced.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of turns replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 22 ms | turns: first render, 3,214 nodes; update 0.8 ms |
-| 1,000 items | 283 ms | turns: first render, 31,564 nodes; update 6.5 ms |
+| First render | **2.2 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of turns replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 30 ms | turns: first render, 3,214 nodes; update 0.9 ms |
+| 1,000 items | 284 ms | turns: first render, 31,564 nodes; update 6.4 ms |
 
-1,000 items of turns: 283 ms. It renders every item, so a first render passes 50 ms (a long task) at about 180 items – page or filter longer lists.
+1,000 items of turns: 284 ms. It renders every item, so a first render passes 50 ms (a long task) at about 180 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

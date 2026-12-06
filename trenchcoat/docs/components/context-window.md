@@ -9,7 +9,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - **Element:** `<tc-context-window>`
-- **Size:** 14.4 KB gzip · 57.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 57.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -41,7 +41,8 @@ the window nears its limit, and the caption says how much is left.
 
 ### When not to use
 
-- Showing each attachment as a chip in the composer, with its weight – use [Context Tray](context-tray.md).
+- Use [Context Tray](context-tray.md) instead when what matters is the attachments to the conversation, as chips in the composer
+  with their weights, to pin or remove. This one shows the whole window, part by part, with compaction.
 - Explaining what a compaction kept and dropped – use [Segmented Bar](segmented-bar.md).
 - Usage against a plan or a billing limit – use [Usage Meter](usage-meter.md).
 - A map of which sources an answer drew on – use [Context Map](context-map.md).
@@ -363,13 +364,13 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 46.4 KB | 11.3 KB |
+| **This component alone** | 46.4 KB | 11.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -377,9 +378,11 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **57.3 KB** | **14.5 KB** |
-| With Lit – the first component on a page | 79.9 KB | 21.9 KB |
+| `internal/meter` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **57.5 KB** | **14.5 KB** |
+| With Lit – the first component on a page | 80.0 KB | 22.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -387,11 +390,11 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of parts replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| First render | **4.8 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of parts replaced |
+| First on the page | 25 ms | default properties; includes adding its CSS to the document |
 | 100 items | 20 ms | parts: first render, 2,468 nodes; update 2.5 ms |
-| 1,000 items | 114 ms | parts: first render, 22,448 nodes; update 9.6 ms |
+| 1,000 items | 114 ms | parts: first render, 22,448 nodes; update 10 ms |
 
 1,000 items of parts: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 

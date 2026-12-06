@@ -9,7 +9,7 @@
 An agent workflow as a node graph – step cards with their kind, status in a mark and a word, and curved labelled connectors; pan and zoom, drag steps and connect them from their ports or the keyboard (M moves, C connects, A adds), a flowing connector into the running step, and the same graph as a list
 
 - **Element:** `<tc-workflow-canvas>`
-- **Size:** 15.0 KB gzip · 50.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 50.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -28,7 +28,7 @@ The live example is in the gallery at `#/workflow-canvas`, at 320 px, 480 px or 
 ## Overview
 
 An agent workflow drawn as a node graph. Each step is a compact card: its kind's icon, the kind (Trigger, AI, Tool,
-Condition, Approval, Output), the title, a one-line summary and, during a run, its status in a mark and a word.
+Condition, Approval, Output, Wait), the title, a one-line summary and, during a run, its status in a mark and a word.
 Curved connectors with arrowheads join the steps, labelled where a branch needs it ("over 10k"). While a run is in
 flight, the steps colour by status and the connector into the running step flows.
 
@@ -36,6 +36,11 @@ People build the workflow on the canvas. They drag steps to arrange them and dra
 another step to connect them. The keyboard does everything the pointer does: move a step, connect it from a menu,
 add a step after it, or remove it. The same graph is also a list of steps and where each one leads, for screen
 readers and narrow screens.
+
+**Workflow canvas or flow builder?** Both edit a workflow of typed steps and show a run, with the same step kinds,
+labels, icons and step picker. Use the workflow canvas when steps connect freely – several outputs, paths that loop
+back or never rejoin – or when the layout itself matters and people arrange it by hand. For a simple, mostly linear
+automation with If / else paths that join again, built top to bottom without arranging anything, use `flow-builder`.
 
 ### When to use
 
@@ -45,6 +50,8 @@ readers and narrow screens.
 
 ### When not to use
 
+- A linear automation – a trigger, steps in order and If / else paths that join again – use [Flow Builder](flow-builder.md), which lays
+  it out for you and has undo and a test run.
 - A playbook set out phase by phase, without a free layout – use [Playbook Canvas](playbook-canvas.md).
 - Agents calling tools as a live network, laid out for you – use [Agent Graph](agent-graph.md).
 - Adding a step from a catalogue – use [Step Picker](step-picker.md), opened from this canvas's `tc-add-request`.
@@ -190,7 +197,7 @@ export class WorkflowCanvasExample {
 | `selected` | – | `string \| null` | `null` | The selected step. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `view` | `view` | `WorkflowView` | `"canvas"` | "canvas" (the default) or "list" – the same steps as a list. Changed by the user unless prevented |
 | `readonly` | `readonly` | `boolean` | `false` | Watching only: no moving, connecting, adding or removing |
-| `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output) |
+| `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output, wait) |
 | `statusLabels` | – | `Partial<Record<WorkflowStatus, string>>` | `{}` | Words for each run status, merged over `defaultWorkflowStatusLabels` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
@@ -224,13 +231,14 @@ export class WorkflowCanvasExample {
 | `--tc-wfc-condition` | `var(--tc-tone-teal-solid)` | both |
 | `--tc-wfc-approval` | `var(--tc-tone-pink-solid)` | both |
 | `--tc-wfc-output` | `var(--tc-status-success-solid)` | both |
+| `--tc-wfc-wait` | `var(--tc-chart-2)` | both |
 | `--tc-wfc-dot` | `10px` | both |
 | `--tc-wfc-bg` | `var(--tc-surface-raised)` | standard, clean |
 | `--tc-wfc-kind` | `var(--tc-icon-muted)` | not set – this fallback applies |
 
-#### Design tokens it reads (99)
+#### Design tokens it reads (100)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-12`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-12`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -497,7 +505,7 @@ is a numbered list of the same steps.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 41.4 KB | 12.3 KB |
+| **This component alone** | 41.6 KB | 12.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -506,8 +514,8 @@ is a numbered list of the same steps.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **50.7 KB** | **15.0 KB** |
-| With Lit – the first component on a page | 72.4 KB | 22.3 KB |
+| **Added to a page that already has Lit** | **50.9 KB** | **15.1 KB** |
+| With Lit – the first component on a page | 72.6 KB | 22.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -515,13 +523,13 @@ is a numbered list of the same steps.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of nodes replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | nodes: first render, 1,421 nodes; update 1.6 ms |
-| 1,000 items | 94 ms | nodes: first render, 13,379 nodes; update 18 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | nodes: first render, 1,421 nodes; update 1.5 ms |
+| 1,000 items | 89 ms | nodes: first render, 13,379 nodes; update 18 ms |
 
-1,000 items of nodes: 94 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
+1,000 items of nodes: 89 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -560,7 +568,7 @@ is a numbered list of the same steps.
 
 ## Related
 
+- [Flow Builder](flow-builder.md) – An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
 - [Step Picker](step-picker.md) – What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 - [Step Inspector](step-inspector.md) – One workflow step's settings – its title and each input with where it comes from, typed in or mapped from an earlier step's output as a chip ("Extract fields › amount"), what's missing in words, Test with sample, and the last run's input and output as JSON
 - [Playbook Canvas](playbook-canvas.md) – An agent workflow, phase by phase – triggers, intake, context, analysis and review as steps you add and order, with review gates, versions and a dry run
-- [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you

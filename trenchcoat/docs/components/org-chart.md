@@ -448,7 +448,7 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -475,13 +475,13 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 272 DOM nodes – to layout, median of 7 |
+| First render | **2.0 ms** | the gallery demo's data, 272 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of people replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.8 ms | people: first render, 691 nodes; update 0.5 ms |
-| 1,000 items | 32 ms | people: first render, 6,084 nodes; update 3.4 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | people: first render, 691 nodes; update 0.5 ms |
+| 1,000 items | 30 ms | people: first render, 6,084 nodes; update 3.5 ms |
 
-1,000 items of people: 32 ms, 6,084 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of people: 30 ms, 6,084 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -426,7 +426,7 @@ Visible labels name native controls. Form panels group their controls under a he
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -451,12 +451,12 @@ Visible labels name native controls. Form panels group their controls under a he
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.0 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of options replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.8 ms | options: first render, 204 nodes; update 0.7 ms |
-| 1,000 items | 57 ms | options: first render, 2,004 nodes; update 1.8 ms |
+| Typical update | **0.3 ms** | one item of options replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | options: first render, 204 nodes; update 0.7 ms |
+| 1,000 items | 50 ms | options: first render, 2,004 nodes; update 1.7 ms |
 
-1,000 items of options: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
+1,000 items of options: 50 ms, 2,004 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

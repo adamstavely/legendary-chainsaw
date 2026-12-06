@@ -457,7 +457,7 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -480,15 +480,15 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of labels replaced |
+| First render | **3.5 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of labels replaced |
 | First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | labels: first render, 63 nodes; update 0.2 ms |
-| 1,000 items | 1.1 ms | labels: first render, 63 nodes; update 0.4 ms |
+| 100 items | 2.3 ms | labels: first render, 63 nodes; update 0.6 ms |
+| 1,000 items | 3.6 ms | labels: first render, 63 nodes; update 0.9 ms |
 
 What it renders doesn't grow with labels (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 4 React commits (clean), 4 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -543,5 +543,6 @@ What it renders doesn't grow with labels (tested to 1,000 items).
 
 ## Changelog
 
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
 - kpi-chart, progress-tracker, setup-guide and writing-assistant now sit on the Standard tray.
 - kpi-chart `fill`, inline-diff `fill`, usage-meter `layout="wide"` – what screens used to force by overriding internals.

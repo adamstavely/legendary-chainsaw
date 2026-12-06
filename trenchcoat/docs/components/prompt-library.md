@@ -513,7 +513,7 @@ prompt”. A status region announces “All variables filled”, “Prompt copie
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -538,13 +538,13 @@ prompt”. A status region announces “All variables filled”, “Prompt copie
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of templates replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.2 ms | templates: first render, 375 nodes; update 0.8 ms |
-| 1,000 items | 31 ms | templates: first render, 3,075 nodes; update 6.6 ms |
+| First render | **4.0 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of templates replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.2 ms | templates: first render, 375 nodes; update 1.1 ms |
+| 1,000 items | 35 ms | templates: first render, 3,075 nodes; update 7.1 ms |
 
-1,000 items of templates: 31 ms, 3,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of templates: 35 ms, 3,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

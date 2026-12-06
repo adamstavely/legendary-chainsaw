@@ -471,11 +471,11 @@ share and its count. The distribution is a `toolbar` named “Answers by score�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of responses replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.5 ms | responses: first render, 127 nodes; update 0.5 ms |
-| 1,000 items | 1.5 ms | responses: first render, 127 nodes; update 0.4 ms |
+| First render | **3.3 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of responses replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.8 ms | responses: first render, 127 nodes; update 1.0 ms |
+| 1,000 items | 2.9 ms | responses: first render, 127 nodes; update 1.2 ms |
 
 What it renders doesn't grow with responses (tested to 1,000 items).
 

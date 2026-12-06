@@ -545,11 +545,11 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.2 ms** | the gallery demo's data, 515 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of presets replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.1 ms | presets: first render, 611 nodes; update 1.2 ms |
-| 1,000 items | 16 ms | presets: first render, 1,511 nodes; update 6.2 ms |
+| First render | **3.9 ms** | the gallery demo's data, 515 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of presets replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.4 ms | presets: first render, 611 nodes; update 1.2 ms |
+| 1,000 items | 16 ms | presets: first render, 1,511 nodes; update 5.9 ms |
 
 1,000 items of presets: 16 ms, 1,511 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

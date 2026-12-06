@@ -546,10 +546,10 @@ moves focus to the picked run and says “Baseline: Run 5”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **9.8 ms** | the gallery demo's data, 2,074 DOM nodes – to layout, median of 7 |
+| First render | **9.9 ms** | the gallery demo's data, 2,074 DOM nodes – to layout, median of 7 |
 | Typical update | **1.6 ms** | one item of cases replaced |
 | First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 12 ms | cases: first render, 2,074 nodes; update 3.1 ms |
+| 10,000 items | 12 ms | cases: first render, 2,074 nodes; update 3.3 ms |
 
 Windowed: 10,000 items of cases render 2,074 nodes in 12 ms – only the rows near the viewport are in the page.
 

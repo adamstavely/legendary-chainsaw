@@ -499,7 +499,7 @@ starts a comment (“Ada is writing a comment”). Tabs, when set, follow the ta
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -524,13 +524,13 @@ starts a comment (“Ada is writing a comment”). Tabs, when set, follow the ta
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
+| First render | **1.7 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of blocks replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.8 ms | blocks: first render, 315 nodes; update 0.5 ms |
-| 1,000 items | 22 ms | blocks: first render, 2,565 nodes; update 1.8 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.4 ms | blocks: first render, 315 nodes; update 0.3 ms |
+| 1,000 items | 19 ms | blocks: first render, 2,565 nodes; update 2.0 ms |
 
-1,000 items of blocks: 22 ms, 2,565 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of blocks: 19 ms, 2,565 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 50 React commits (clean), 50 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -497,7 +497,7 @@ Review due by Fri 31 Oct”. The time left is on screen, not announced, as with 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -521,11 +521,11 @@ Review due by Fri 31 Oct”. The time left is on screen, not announced, as with 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of preview replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | preview: first render, 68 nodes; update 0.2 ms |
-| 1,000 items | 1.2 ms | preview: first render, 68 nodes; update 0.3 ms |
+| 100 items | 1.0 ms | preview: first render, 68 nodes; update 0.1 ms |
+| 1,000 items | 1.0 ms | preview: first render, 68 nodes; update 0.1 ms |
 
 What it renders doesn't grow with preview (tested to 1,000 items).
 

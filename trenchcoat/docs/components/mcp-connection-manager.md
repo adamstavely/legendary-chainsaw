@@ -557,12 +557,12 @@ described by what goes with it. A polite status message says “Connecting to Da
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.1 ms** | the gallery demo's data, 94 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of value replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | value: first render, 1,646 nodes; update 1.4 ms |
-| 1,000 items | 89 ms | value: first render, 16,046 nodes; update 6.1 ms |
+| Typical update | **0.4 ms** | one item of value replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | value: first render, 1,646 nodes; update 1.5 ms |
+| 1,000 items | 91 ms | value: first render, 16,046 nodes; update 6.2 ms |
 
-1,000 items of value: 89 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
+1,000 items of value: 91 ms. It renders every item, so a first render passes 50 ms (a long task) at about 550 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

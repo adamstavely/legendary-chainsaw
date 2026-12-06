@@ -45,7 +45,7 @@ setting `summary`, `points` and `entities` as they arrive.
 
 ### When not to use
 
-- An answer to a question, with its sources – use [Cited Answer](cited-answer.md) or [AI Answer](ai-answer.md).
+- An answer to a question, with its sources – use [AI Answer](ai-answer.md).
 - Files an agent produced, with versions to compare – use [Artifact Panel](artifact-panel.md).
 - Choosing files to upload – use [Dropzone](dropzone.md).
 
@@ -475,7 +475,7 @@ headed “Key points”, “People & organisations” and “Dates & amounts”.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -501,9 +501,9 @@ headed “Key points”, “People & organisations” and “Dates & amounts”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 24 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| First render | **1.8 ms** | the gallery demo's data, 24 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -544,7 +544,6 @@ headed “Key points”, “People & organisations” and “Dates & amounts”.
 
 ## Related
 
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
 - [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Artifact Panel](artifact-panel.md) – Everything a run produced in one place – files, code, documents and images with a preview for each, versions you can diff, and download
 - [Dropzone](dropzone.md) – Drag files in and watch them upload – fanning documents, colored type badges, progress with time left, errors with retry

@@ -454,7 +454,7 @@ polite status message with the new peak.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -477,13 +477,13 @@ polite status message with the new peak.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
-| Typical update | **1.7 ms** | one item of runs replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 28 ms | runs: first render, 736 nodes; update 15 ms |
-| 1,000 items | 172 ms | runs: first render, 6,856 nodes; update 132 ms |
+| First render | **2.8 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **1.8 ms** | one item of runs replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 26 ms | runs: first render, 736 nodes; update 14 ms |
+| 1,000 items | 176 ms | runs: first render, 6,856 nodes; update 136 ms |
 
-1,000 items of runs: 172 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
+1,000 items of runs: 176 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

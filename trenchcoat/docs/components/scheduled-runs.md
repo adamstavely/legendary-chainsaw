@@ -466,13 +466,13 @@ Each session is a section named by its heading, and its meter is `role="progress
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 215 DOM nodes – to layout, median of 7 |
+| First render | **3.4 ms** | the gallery demo's data, 215 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of tasks replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | tasks: first render, 2,297 nodes; update 3.2 ms |
-| 1,000 items | 170 ms | tasks: first render, 21,557 nodes; update 65 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | tasks: first render, 2,297 nodes; update 3.4 ms |
+| 1,000 items | 164 ms | tasks: first render, 21,557 nodes; update 64 ms |
 
-1,000 items of tasks: 170 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
+1,000 items of tasks: 164 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

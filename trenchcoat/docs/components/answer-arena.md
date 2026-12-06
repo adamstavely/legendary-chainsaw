@@ -47,7 +47,7 @@ winning answer as `winnerId` – its `id`, or its model's name.
 ### When not to use
 
 - Comparing two whole runs – steps, cost and time, not only the final text – use [Run Compare](run-compare.md).
-- A single answer with its sources – use [Cited Answer](cited-answer.md).
+- A single answer with its sources – use [AI Answer](ai-answer.md).
 - Letting people choose which model to use from now on – use [Model Picker](model-picker.md).
 
 ## Anatomy
@@ -516,7 +516,7 @@ the winner, “(writing)” while one streams – each controlling its answer's 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -539,11 +539,11 @@ the winner, “(writing)” while one streams – each controlling its answer's 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of reasons replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | reasons: first render, 38 nodes; update 0.2 ms |
-| 1,000 items | 1.5 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| First render | **2.2 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of reasons replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.7 ms | reasons: first render, 38 nodes; update 0.2 ms |
+| 1,000 items | 1.3 ms | reasons: first render, 38 nodes; update 0.1 ms |
 
 What it renders doesn't grow with reasons (tested to 1,000 items).
 
@@ -587,7 +587,7 @@ What it renders doesn't grow with reasons (tested to 1,000 items).
 ## Related
 
 - [Run Compare](run-compare.md) – Two runs or two prompt versions side by side – outputs, steps, cost and time, with every difference highlighted
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Model Picker](model-picker.md) – The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, while the tray rolls the first-token time and price
 
 ## Changelog

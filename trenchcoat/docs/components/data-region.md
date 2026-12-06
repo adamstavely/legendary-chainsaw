@@ -453,7 +453,7 @@ stored is said in words, not only by its mark.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -477,11 +477,11 @@ stored is said in words, not only by its mark.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of timeZones replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | timeZones: first render, 104 nodes; update 0.0 ms |
-| 1,000 items | 1.0 ms | timeZones: first render, 104 nodes; update 0.0 ms |
+| First render | **2.0 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of timeZones replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.6 ms | timeZones: first render, 104 nodes; update 0.2 ms |
+| 1,000 items | 2.8 ms | timeZones: first render, 104 nodes; update 0.2 ms |
 
 What it renders doesn't grow with timeZones (tested to 1,000 items).
 

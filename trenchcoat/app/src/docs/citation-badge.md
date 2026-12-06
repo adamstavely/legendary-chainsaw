@@ -1,7 +1,7 @@
 ---
 pattern: button
 status: new
-related: citation-sections, publication-impact, cited-answer
+related: citation-sections, publication-impact, ai-answer
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ logo on top; there is no brand line otherwise. The whole badge is one control: a
 
 - Where in citing papers a work is cited – use `citation-sections`.
 - A paper's whole impact – use `publication-impact`.
-- The sources behind an AI answer – use `cited-answer`.
+- The sources behind an AI answer – use `ai-answer`.
 
 ## Anatomy
 

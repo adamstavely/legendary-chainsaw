@@ -1021,6 +1021,7 @@
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
      "ai-answer",
+     "internal/answer-passage",
      "chat-composer",
      "prompt-library",
      "tokens.css"
@@ -1095,6 +1096,8 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
+     "internal/answer-passage",
      "chat-composer",
      "context-tray",
      "model-picker",
@@ -1102,7 +1105,6 @@
      "prompt-library",
      "chat-history",
      "claim-answer",
-     "message-actions",
      "prompt-starters",
      "reflection-gate"
     ]
@@ -1123,14 +1125,14 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
      "internal/controllers",
      "chat-composer",
      "context-tray",
      "model-picker",
      "prompt-library",
      "internal/popover",
-     "claim-answer",
-     "message-actions"
+     "claim-answer"
     ]
    },
    {
@@ -1149,7 +1151,9 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
      "internal/kit",
+     "internal/answer-passage",
      "button",
      "chat-composer",
      "context-tray",
@@ -1161,7 +1165,6 @@
      "chat-history",
      "claim-answer",
      "validity-badge",
-     "message-actions",
      "prompt-starters",
      "reflection-gate"
     ]
@@ -1180,11 +1183,28 @@
     "progressive": false,
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
-     "ai-answer",
      "button",
      "chat-composer",
      "mention-picker",
      "internal/chat-rows"
+    ]
+   },
+   {
+    "id": "dialog",
+    "name": "<dialog> and showModal()",
+    "bcd": "api.HTMLDialogElement.showModal",
+    "versions": {
+     "chrome": "37",
+     "edge": "79",
+     "firefox": "98",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Modals trap focus, close on Escape and sit in the top layer.",
+    "via": [
+     "internal/answer-passage",
+     "internal/modal"
     ]
    },
    {
@@ -1244,7 +1264,9 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "ai-answer",
+     "message-actions",
      "internal/base",
+     "internal/answer-passage",
      "button",
      "chat-composer",
      "context-tray",
@@ -1257,7 +1279,6 @@
      "internal/chat-rows",
      "claim-answer",
      "validity-badge",
-     "message-actions",
      "prompt-starters",
      "reflection-gate",
      "tokens.css"
@@ -1295,8 +1316,8 @@
     "why": "Copy buttons.",
     "via": [
      "ai-answer",
-     "prompt-library",
-     "message-actions"
+     "message-actions",
+     "prompt-library"
     ]
    },
    {
@@ -1314,14 +1335,14 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
      "button",
      "chat-composer",
      "mention-picker",
      "segmented-control",
      "prompt-library",
      "internal/popover",
-     "validity-badge",
-     "message-actions"
+     "validity-badge"
     ]
    },
    {
@@ -1517,15 +1538,16 @@
     "via": [
      "itself",
      "ai-answer",
+     "message-actions",
      "internal/card-head",
      "internal/kit",
+     "internal/answer-passage",
      "chat-composer",
      "mention-picker",
      "internal/popover",
      "internal/chat-rows",
      "internal/agent-status",
      "validity-badge",
-     "message-actions",
      "tokens.css"
     ]
    },
@@ -1544,6 +1566,7 @@
     "without": "Scrolling past the end of a list carries on scrolling the page.",
     "via": [
      "itself",
+     "internal/answer-passage",
      "chat-composer",
      "mention-picker",
      "segmented-control",
@@ -1556,6 +1579,7 @@
   "timers": [
    "setInterval, cleared (ai-answer)",
    "setTimeout (ai-answer)",
+   "setTimeout (message-actions)",
    "setInterval, cleared (chat-composer)",
    "setTimeout (chat-composer)",
    "setTimeout (context-tray)",
@@ -1564,7 +1588,6 @@
    "setTimeout (prompt-library)",
    "setTimeout (internal/popover › PopoverController)",
    "setTimeout (chat-history)",
-   "setTimeout (message-actions)",
    "setTimeout (prompt-starters)"
   ],
   "frames": [
@@ -1584,6 +1607,8 @@
   "observers": [
    "ResizeObserver",
    "ResizeObserver (ai-answer)",
+   "ResizeObserver (message-actions)",
+   "MutationObserver (message-actions)",
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)",
@@ -1597,9 +1622,7 @@
    "ResizeObserver (prompt-library)",
    "ResizeObserver (internal/popover › PopoverController)",
    "ResizeObserver (validity-badge)",
-   "MutationObserver (validity-badge)",
-   "ResizeObserver (message-actions)",
-   "MutationObserver (message-actions)"
+   "MutationObserver (validity-badge)"
   ],
   "clock": [
    "Date.now() (ai-answer)",
@@ -1636,7 +1659,9 @@
    "reducedMotion": [
     "CSS",
     "CSS (ai-answer)",
+    "CSS (message-actions)",
     "CSS (internal/kit › kitCss)",
+    "CSS (internal/answer-passage › answerPassageCss)",
     "CSS (button)",
     "CSS (chat-composer)",
     "CSS (context-tray)",
@@ -1650,7 +1675,6 @@
     "CSS (internal/agent-status › agentStatusCss)",
     "CSS (claim-answer)",
     "CSS (validity-badge)",
-    "CSS (message-actions)",
     "CSS (prompt-starters)",
     "CSS (reflection-gate)"
    ]
@@ -1658,7 +1682,7 @@
   "windowed": false
  },
  "size": {
-  "min": 730277,
-  "gzip": 173544
+  "min": 761455,
+  "gzip": 181351
  }
 }

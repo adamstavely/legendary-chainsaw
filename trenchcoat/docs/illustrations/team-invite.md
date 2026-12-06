@@ -314,11 +314,11 @@ hidden from assistive technology. Nothing in it can be operated.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of avatars replaced |
-| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | avatars: first render, 26 nodes; update 0.1 ms |
-| 1,000 items | 0.5 ms | avatars: first render, 26 nodes; update 0.1 ms |
+| First render | **1.1 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of avatars replaced |
+| First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | avatars: first render, 26 nodes; update 0.1 ms |
+| 1,000 items | 2.6 ms | avatars: first render, 26 nodes; update 0.1 ms |
 
 What it renders doesn't grow with avatars (tested to 1,000 items).
 

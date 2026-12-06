@@ -20,7 +20,8 @@ the window nears its limit, and the caption says how much is left.
 
 ## When not to use
 
-- Showing each attachment as a chip in the composer, with its weight – use `context-tray`.
+- Use `context-tray` instead when what matters is the attachments to the conversation, as chips in the composer
+  with their weights, to pin or remove. This one shows the whole window, part by part, with compaction.
 - Explaining what a compaction kept and dropped – use `segmented-bar`.
 - Usage against a plan or a billing limit – use `usage-meter`.
 - A map of which sources an answer drew on – use `context-map`.

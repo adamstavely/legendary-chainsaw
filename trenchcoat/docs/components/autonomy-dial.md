@@ -427,7 +427,7 @@ stays on its lock.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -443,7 +443,7 @@ stays on its lock.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **33.2 KB** | **9.8 KB** |
-| With Lit – the first component on a page | 55.0 KB | 17.0 KB |
+| With Lit – the first component on a page | 55.0 KB | 17.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -451,13 +451,13 @@ stays on its lock.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 144 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of actions replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | actions: first render, 1,679 nodes; update 1.5 ms |
-| 1,000 items | 48 ms | actions: first render, 16,598 nodes; update 16 ms |
+| First render | **2.7 ms** | the gallery demo's data, 144 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of actions replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | actions: first render, 1,679 nodes; update 2.9 ms |
+| 1,000 items | 76 ms | actions: first render, 16,598 nodes; update 17 ms |
 
-1,000 items of actions: 48 ms, 16,598 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of actions: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 4 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 Notice cards stacked behind each other – dismiss the front one to reveal the next
 
 - **Element:** `<tc-notification-stack>`
-- **Size:** 8.6 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -323,7 +323,7 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -347,13 +347,13 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of notices replaced |
-| First on the page | 5.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 22 ms | notices: first render, 2,001 nodes; update 2.2 ms |
-| 1,000 items | 127 ms | notices: first render, 20,001 nodes; update 13 ms |
+| First render | **1.2 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of notices replaced |
+| First on the page | 1.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.9 ms | notices: first render, 2,001 nodes; update 1.4 ms |
+| 1,000 items | 122 ms | notices: first render, 20,001 nodes; update 13 ms |
 
-1,000 items of notices: 127 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
+1,000 items of notices: 122 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

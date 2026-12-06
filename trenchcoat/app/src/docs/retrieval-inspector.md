@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: cited-answer, trace-waterfall, validity-badge, eval-scorecard
+related: ai-answer, trace-waterfall, validity-badge, eval-scorecard
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ the best match – and it stays fast with 10,000 chunks.
 
 ## When not to use
 
-- Showing people the sources behind an answer as they read it – use `cited-answer`.
+- Showing people the sources behind an answer as they read it – use `ai-answer`.
 - Where a whole agent run spent its time and money – use `trace-waterfall`.
 - One source's freshness on its own – use `validity-badge`.
 - Pass and fail across many test cases – use `eval-scorecard`.

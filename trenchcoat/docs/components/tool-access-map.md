@@ -503,13 +503,13 @@ links and the pulse are hidden; the words carry them.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 181 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of tools replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | tools: first render, 1,344 nodes; update 5.2 ms |
-| 1,000 items | 64 ms | tools: first render, 12,844 nodes; update 24 ms |
+| First render | **2.1 ms** | the gallery demo's data, 181 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of tools replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | tools: first render, 1,344 nodes; update 4.7 ms |
+| 1,000 items | 60 ms | tools: first render, 12,844 nodes; update 23 ms |
 
-1,000 items of tools: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 780 items – page or filter longer lists.
+1,000 items of tools: 60 ms. It renders every item, so a first render passes 50 ms (a long task) at about 830 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

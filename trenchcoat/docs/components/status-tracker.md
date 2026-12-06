@@ -471,13 +471,13 @@ record”. The markers, badge and line are hidden – the words say the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 162 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of steps replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | steps: first render, 1,558 nodes; update 2.8 ms |
-| 1,000 items | 95 ms | steps: first render, 15,358 nodes; update 15 ms |
+| First render | **1.7 ms** | the gallery demo's data, 162 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of steps replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | steps: first render, 1,558 nodes; update 2.2 ms |
+| 1,000 items | 94 ms | steps: first render, 15,358 nodes; update 15 ms |
 
-1,000 items of steps: 95 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
+1,000 items of steps: 94 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

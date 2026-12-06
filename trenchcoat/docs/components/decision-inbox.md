@@ -418,7 +418,7 @@ When nothing is left, the card says “Nothing waiting on you – new decisions 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -441,13 +441,13 @@ When nothing is left, the card says “Nothing waiting on you – new decisions 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of decisions replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | decisions: first render, 1,012 nodes; update 1.3 ms |
-| 1,000 items | 69 ms | decisions: first render, 10,012 nodes; update 4.9 ms |
+| First render | **2.6 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of decisions replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | decisions: first render, 1,012 nodes; update 1.4 ms |
+| 1,000 items | 67 ms | decisions: first render, 10,012 nodes; update 4.9 ms |
 
-1,000 items of decisions: 69 ms. It renders every item, so a first render passes 50 ms (a long task) at about 730 items – page or filter longer lists.
+1,000 items of decisions: 67 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

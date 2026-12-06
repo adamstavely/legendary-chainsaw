@@ -484,11 +484,11 @@ dialog is modal, named by its title, and its text is a focusable region you can 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| First render | **2.7 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of assistants replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.5 ms | assistants: first render, 558 nodes; update 0.9 ms |
-| 1,000 items | 34 ms | assistants: first render, 5,058 nodes; update 4.8 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.1 ms | assistants: first render, 558 nodes; update 1.0 ms |
+| 1,000 items | 34 ms | assistants: first render, 5,058 nodes; update 5.0 ms |
 
 1,000 items of assistants: 34 ms, 5,058 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

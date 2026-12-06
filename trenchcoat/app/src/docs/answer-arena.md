@@ -1,7 +1,7 @@
 ---
 pattern: toolbar
 status: new
-related: run-compare, cited-answer, model-picker
+related: run-compare, ai-answer, model-picker
 ---
 
 ## Overview
@@ -26,7 +26,7 @@ winning answer as `winnerId` – its `id`, or its model's name.
 ## When not to use
 
 - Comparing two whole runs – steps, cost and time, not only the final text – use `run-compare`.
-- A single answer with its sources – use `cited-answer`.
+- A single answer with its sources – use `ai-answer`.
 - Letting people choose which model to use from now on – use `model-picker`.
 
 ## Anatomy

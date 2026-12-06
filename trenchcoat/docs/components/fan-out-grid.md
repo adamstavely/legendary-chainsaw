@@ -476,13 +476,13 @@ toggle buttons in a group named “Show only”. A polite live region reports pr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **6.4 ms** | the gallery demo's data, 176 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of tasks replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.6 ms | tasks: first render, 136 nodes; update 0.5 ms |
-| 1,000 items | 36 ms | tasks: first render, 1,036 nodes; update 2.6 ms |
+| First render | **5.1 ms** | the gallery demo's data, 176 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of tasks replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | tasks: first render, 136 nodes; update 0.4 ms |
+| 1,000 items | 34 ms | tasks: first render, 1,036 nodes; update 2.7 ms |
 
-1,000 items of tasks: 36 ms, 1,036 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tasks: 34 ms, 1,036 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 36 React commits (clean), 36 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

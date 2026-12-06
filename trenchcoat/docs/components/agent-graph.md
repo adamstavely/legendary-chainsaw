@@ -494,7 +494,7 @@ attention – “Writer needs you. Browser failed” – as it changes. Pause is
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -517,13 +517,13 @@ attention – “Writer needs you. Browser failed” – as it changes. Pause is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of nodes replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 26 ms | nodes: first render, 1,231 nodes; update 1.3 ms |
-| 1,000 items | 544 ms | nodes: first render, 11,671 nodes; update 9.9 ms |
+| First render | **3.9 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of nodes replaced |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 33 ms | nodes: first render, 1,231 nodes; update 1.4 ms |
+| 1,000 items | 534 ms | nodes: first render, 11,671 nodes; update 9.5 ms |
 
-1,000 items of nodes: 544 ms. It renders every item, so a first render passes 50 ms (a long task) at about 90 items – page or filter longer lists.
+1,000 items of nodes: 534 ms. It renders every item, so a first render passes 50 ms (a long task) at about 90 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 20 React commits (clean), 19 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

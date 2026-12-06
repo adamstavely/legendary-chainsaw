@@ -30,6 +30,14 @@
      "readonly": false
     },
     {
+     "name": "hideAttach",
+     "attribute": "hide-attach",
+     "type": "boolean",
+     "default": "false",
+     "description": "No plus (tc-attach)",
+     "readonly": false
+    },
+    {
      "name": "placeholder",
      "attribute": "placeholder",
      "type": "string",
@@ -192,9 +200,9 @@
     {
      "name": "modelSwitcher",
      "attribute": "model-switcher",
-     "type": "\"card\" | \"toolbar\"",
+     "type": "\"card\" | \"toolbar\" | \"none\"",
      "default": "\"card\"",
-     "description": "Where the model switch is: in the card (the default), or in the toolbar row as tc-model-picker's menu",
+     "description": "Where the model switch is: in the card (default), in the toolbar row as tc-model-picker's menu, or \"none\"",
      "readonly": false
     },
     {
@@ -867,6 +875,7 @@
   }
  ],
  "changelog": [
+  "**Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.",
   "**Skills in `tc-chat-composer`:** `skills`, `recentSkills`, `searchSkills`, `skill`. - **Typeahead:** typing `/` at the start of a message opens a ranked typeahead, grouped by source, with recent skills first. - **Token:** a pick adds a tinted `/skill` token with its argument hint. - **Events:** `tc-send` gains `skill` and `args`, and there is a new `tc-skill-change`. - **Toolbar:** an optional \"/\" button.",
   "**`tc-chat-composer` toolbar:** - model picker, settings and prompt library; - page context you can connect and disconnect; - a disclaimer line under the input; - `hide*` props for each piece.",
   "chat-composer (the Lit element and `trenchcoat/react`): opt-in `mentions` (a `tc-mention-picker` on the message) and `context` / `context-limit` (a `tc-context-tray` above it). Without them it renders as before."
@@ -907,6 +916,10 @@
     {
      "name": "hideApproval",
      "attribute": "hide-approval"
+    },
+    {
+     "name": "hideAttach",
+     "attribute": "hide-attach"
     },
     {
      "name": "placeholder",
@@ -1556,7 +1569,7 @@
   "windowed": false
  },
  "size": {
-  "min": 397777,
-  "gzip": 92450
+  "min": 397894,
+  "gzip": 92488
  }
 }

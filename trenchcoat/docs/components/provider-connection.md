@@ -524,11 +524,11 @@ also announced. The models are a list headed “Models the endpoint reports”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 61 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of providers replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | providers: first render, 61 nodes; update 0.2 ms |
-| 1,000 items | 1.5 ms | providers: first render, 61 nodes; update 0.2 ms |
+| First render | **1.0 ms** | the gallery demo's data, 61 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of providers replaced |
+| First on the page | 26 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | providers: first render, 61 nodes; update 0.0 ms |
+| 1,000 items | 0.7 ms | providers: first render, 61 nodes; update 0.1 ms |
 
 What it renders doesn't grow with providers (tested to 1,000 items).
 

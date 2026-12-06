@@ -304,18 +304,33 @@ const comboMatches = (e: KeyboardEvent, c: Combo) => {
   return (!c.shift || e.shiftKey) && (!c.alt || e.altKey);
 };
 type HotkeyHandler = () => boolean | void;
-type HotkeyEntry = { handlers: HotkeyHandler[]; listener: (e: KeyboardEvent) => void };
+/** `watchers` hear when the handlers change, so an element can tell whether it still holds the combination. Optional:
+ *  an entry made by an older published file has none until a newer one adds the set */
+type HotkeyEntry = { handlers: HotkeyHandler[]; listener: (e: KeyboardEvent) => void; watchers?: Set<() => void> };
 // The same registry the React useHotkey uses (Symbol.for), so React and Lit components on one page share listeners
 const hotkeys = ((globalThis as { [k: symbol]: Map<string, HotkeyEntry> })[Symbol.for("trenchcoat.hotkeys")] ??= new Map<string, HotkeyEntry>());
 
 /**
  * Runs `run` when `combo()` is pressed anywhere on the page, while the host is connected. One window listener per
  * combination however many elements use it; the newest wins, and a handler returning false passes to the next.
- * `false` registers nothing.
+ * `false` registers nothing. `owns` says whether this one gets the combination now (no other element took it later);
+ * the host re-renders when that changes, so it can show its key hint only while the key works for it.
  */
 export class HotkeyController implements ReactiveController {
   private name: string | null = null;
   private handler: HotkeyHandler = () => this.run();
+  private watcher = () => this.host.requestUpdate();
+
+  /** True while this controller's combination is bound and it is the newest handler for it */
+  get owns() {
+    const handlers = this.name ? hotkeys.get(this.name)?.handlers : undefined;
+    return !!handlers && handlers[handlers.length - 1] === this.handler;
+  }
+
+  /** Tell every other element on this combination that its handlers changed */
+  private notify(entry: HotkeyEntry) {
+    for (const watch of entry.watchers ?? []) if (watch !== this.watcher) watch();
+  }
 
   constructor(
     private host: Host,
@@ -348,7 +363,9 @@ export class HotkeyController implements ReactiveController {
       hotkeys.set(name, (entry = { handlers, listener }));
     }
     entry.handlers.push(this.handler);
+    (entry.watchers ??= new Set()).add(this.watcher);
     this.name = name;
+    this.notify(entry);
   }
 
   private unbind() {
@@ -356,10 +373,11 @@ export class HotkeyController implements ReactiveController {
     const entry = hotkeys.get(this.name);
     if (entry) {
       entry.handlers.splice(entry.handlers.indexOf(this.handler), 1);
+      entry.watchers?.delete(this.watcher);
       if (!entry.handlers.length) {
         window.removeEventListener("keydown", entry.listener);
         hotkeys.delete(this.name);
-      }
+      } else this.notify(entry);
     }
     this.name = null;
   }

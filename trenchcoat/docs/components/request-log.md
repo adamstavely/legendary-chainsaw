@@ -489,11 +489,11 @@ groups. A `role="status"` says when the cURL command is copied.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
+| First render | **2.2 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
 | Typical update | **1.0 ms** | one item of redact replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | redact: first render, 257 nodes; update 0.8 ms |
-| 1,000 items | 2.4 ms | redact: first render, 257 nodes; update 0.7 ms |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | redact: first render, 257 nodes; update 0.6 ms |
+| 1,000 items | 2.3 ms | redact: first render, 257 nodes; update 0.7 ms |
 
 What it renders doesn't grow with redact (tested to 1,000 items).
 

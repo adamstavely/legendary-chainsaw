@@ -482,13 +482,13 @@ step. The bars are drawn and hidden – the value in words says the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.7 ms | steps: first render, 1,556 nodes; update 2.2 ms |
-| 1,000 items | 100 ms | steps: first render, 15,056 nodes; update 17 ms |
+| First render | **2.9 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of steps replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | steps: first render, 1,556 nodes; update 3.5 ms |
+| 1,000 items | 108 ms | steps: first render, 15,056 nodes; update 17 ms |
 
-1,000 items of steps: 100 ms. It renders every item, so a first render passes 50 ms (a long task) at about 500 items – page or filter longer lists.
+1,000 items of steps: 108 ms. It renders every item, so a first render passes 50 ms (a long task) at about 460 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

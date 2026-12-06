@@ -303,7 +303,7 @@ show (“Integrates with Notion, Stripe, Figma, …”). The tiles themselves ar
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -328,9 +328,9 @@ show (“Integrates with Notion, Stripe, Figma, …”). The tiles themselves ar
 | --- | --- | --- |
 | First render | **3.9 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of logos replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.2 ms | logos: first render, 78 nodes; update 0.3 ms |
-| 1,000 items | 3.6 ms | logos: first render, 78 nodes; update 0.3 ms |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.3 ms | logos: first render, 78 nodes; update 0.4 ms |
+| 1,000 items | 2.5 ms | logos: first render, 78 nodes; update 0.3 ms |
 
 What it renders doesn't grow with logos (tested to 1,000 items).
 

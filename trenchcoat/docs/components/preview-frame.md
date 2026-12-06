@@ -530,13 +530,13 @@ are not, so a page that logs in a loop doesn't flood the announcements. "Sent to
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tabs replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.9 ms | tabs: first render, 786 nodes; update 0.8 ms |
-| 1,000 items | 39 ms | tabs: first render, 7,086 nodes; update 4.1 ms |
+| First render | **3.0 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of tabs replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.3 ms | tabs: first render, 786 nodes; update 0.7 ms |
+| 1,000 items | 34 ms | tabs: first render, 7,086 nodes; update 3.6 ms |
 
-1,000 items of tabs: 39 ms, 7,086 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tabs: 34 ms, 7,086 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

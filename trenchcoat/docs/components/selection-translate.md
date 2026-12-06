@@ -456,7 +456,7 @@ target's `lang`, and the detected language reads “Detected: French”. Show or
 
 ## Performance
 
-*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -483,11 +483,11 @@ target's `lang`, and the detected language reads “Detected: French”. Show or
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of languages replaced |
-| First on the page | 2.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | languages: first render, 5 nodes; update 0.1 ms |
-| 1,000 items | 0.3 ms | languages: first render, 5 nodes; update 0.1 ms |
+| First render | **1.1 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of languages replaced |
+| First on the page | 6.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | languages: first render, 5 nodes; update 0.2 ms |
+| 1,000 items | 0.8 ms | languages: first render, 5 nodes; update 0.1 ms |
 
 What it renders doesn't grow with languages (tested to 1,000 items).
 

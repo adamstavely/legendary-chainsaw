@@ -619,15 +619,15 @@ Approving then is held back: a status message says which field to fix, and focus
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of details replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.4 ms | details: first render, 350 nodes; update 0.2 ms |
-| 1,000 items | 12 ms | details: first render, 3,050 nodes; update 1.3 ms |
+| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of details replaced |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | details: first render, 350 nodes; update 0.3 ms |
+| 1,000 items | 12 ms | details: first render, 3,050 nodes; update 1.2 ms |
 
 1,000 items of details: 12 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -688,4 +688,5 @@ Approving then is held back: a status message says which field to fix, and focus
 
 ## Changelog
 
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
 - `tc-approval-card` gains decision detail: why you're seeing it, what each choice does, editable arguments and evidence chips.

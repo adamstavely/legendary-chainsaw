@@ -503,13 +503,13 @@ for a new line”, and is marked invalid with “Couldn't send – press Enter t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 94 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of decisions replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | decisions: first render, 99 nodes; update 0.1 ms |
-| 1,000 items | 1.8 ms | decisions: first render, 99 nodes; update 0.4 ms |
+| First render | **2.0 ms** | the gallery demo's data, 94 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of decisions replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | decisions: first render, 99 nodes; update 0.1 ms |
+| 1,000 items | 2.3 ms | decisions: first render, 99 nodes; update 0.5 ms |
 
-1,000 items of decisions: 1.8 ms, 99 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of decisions: 2.3 ms, 99 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

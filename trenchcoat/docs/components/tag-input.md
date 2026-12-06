@@ -520,9 +520,9 @@ count (“Added Tides. 3 tags”), and a refused tag's reason is announced and l
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of suggestions replaced |
-| First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
+| First render | **1.4 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of suggestions replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 | 100 items | 0.7 ms | suggestions: first render, 26 nodes; update 0.0 ms |
 | 1,000 items | 0.7 ms | suggestions: first render, 26 nodes; update 0.1 ms |
 

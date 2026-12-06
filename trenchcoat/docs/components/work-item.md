@@ -373,11 +373,11 @@ is always in words.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of people replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | people: first render, 43 nodes; update 0.5 ms |
-| 1,000 items | 1.8 ms | people: first render, 43 nodes; update 0.4 ms |
+| First render | **1.9 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of people replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | people: first render, 43 nodes; update 0.2 ms |
+| 1,000 items | 1.8 ms | people: first render, 43 nodes; update 0.3 ms |
 
 1,000 items of people: 1.8 ms, 43 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

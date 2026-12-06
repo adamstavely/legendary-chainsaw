@@ -429,7 +429,7 @@ confirmed in a polite status message. The legend and readout repeat the cells, s
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -455,13 +455,13 @@ confirmed in a polite status message. The legend and readout repeat the cells, s
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of people replaced |
-| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | people: first render, 2,172 nodes; update 8.0 ms |
-| 1,000 items | 259 ms | people: first render, 21,522 nodes; update 166 ms |
+| First render | **3.5 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of people replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 33 ms | people: first render, 2,172 nodes; update 11 ms |
+| 1,000 items | 254 ms | people: first render, 21,522 nodes; update 163 ms |
 
-1,000 items of people: 259 ms. It renders every item, so a first render passes 50 ms (a long task) at about 190 items – page or filter longer lists.
+1,000 items of people: 254 ms. It renders every item, so a first render passes 50 ms (a long task) at about 200 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

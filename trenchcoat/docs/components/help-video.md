@@ -478,7 +478,7 @@ The icon is a button named "Watch video:" with the title, its length and whether
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -502,10 +502,10 @@ The icon is a button named "Watch video:" with the title, its length and whether
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 21 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of chapters replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | chapters: first render, 21 nodes; update 0.1 ms |
+| First render | **1.3 ms** | the gallery demo's data, 21 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of chapters replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | chapters: first render, 21 nodes; update 0.1 ms |
 | 1,000 items | 0.9 ms | chapters: first render, 21 nodes; update 0.1 ms |
 
 What it renders doesn't grow with chapters (tested to 1,000 items).
@@ -514,7 +514,7 @@ What it renders doesn't grow with chapters (tested to 1,000 items).
 
 ### Runtime
 
-- At rest with the demo's data: **89 timer callbacks/s** on screen, **89 timer callbacks/s** scrolled away, **89 timer callbacks/s** under reduced motion (measured).
+- At rest with the demo's data: **90 timer callbacks/s** on screen, **89 timer callbacks/s** scrolled away, **89 timer callbacks/s** under reduced motion (measured).
 - No animation-frame loop.
 - Timers: `setTimeout`.
 - Stops or pauses under reduced motion.
