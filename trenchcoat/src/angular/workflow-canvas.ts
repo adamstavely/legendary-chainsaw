@@ -43,7 +43,7 @@ export class WorkflowCanvas {
   @Input() set readonly(v: TcWorkflowCanvas["readonly"] | "" | "true" | "false") {
     this.#el.readonly = typeof v === "string" ? v !== "false" : v;
   }
-  /** Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output) */
+  /** Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output, wait) */
   @Input() set kinds(v: TcWorkflowCanvas["kinds"]) {
     this.#el.kinds = v;
   }

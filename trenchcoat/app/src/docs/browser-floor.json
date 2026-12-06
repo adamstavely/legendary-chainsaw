@@ -141,7 +141,7 @@
    },
    "progressive": false,
    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
-   "elements": 206
+   "elements": 207
   },
   {
    "id": "resize-observer",
@@ -300,7 +300,7 @@
    },
    "progressive": false,
    "why": "Sizes relative to the component's own width.",
-   "elements": 24
+   "elements": 23
   },
   {
    "id": "relative-time-format",
@@ -417,7 +417,7 @@
    },
    "progressive": true,
    "without": "Scrollbars keep the browser's default width.",
-   "elements": 131
+   "elements": 132
   },
   {
    "id": "overscroll-contain",
@@ -447,7 +447,7 @@
    },
    "progressive": true,
    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
-   "elements": 78
+   "elements": 79
   },
   {
    "id": "at-property",

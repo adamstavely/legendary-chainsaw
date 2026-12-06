@@ -44,7 +44,14 @@
       "items": {
         "$ref": "#/definitions/FlowStepOption"
       },
-      "description": "The steps the + menu offers"
+      "description": "The steps the + picker offers"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/StepPickerGroup"
+      },
+      "description": "The picker's groups, in order – the step picker's own by default (Triggers, AI, Tools, Logic, People, Output)"
     },
     "kinds": {
       "type": "object",
@@ -60,7 +67,7 @@
         },
         "additionalProperties": false
       },
-      "description": "Labels and icons for kinds, merged over the defaults"
+      "description": "Labels and icons for kinds, merged over the shared workflow kinds (also passed to the picker)"
     },
     "statuses": {
       "type": "object",
@@ -112,7 +119,8 @@
             "llm",
             "output",
             "tool",
-            "trigger"
+            "trigger",
+            "wait"
           ]
         },
         {
@@ -128,7 +136,7 @@
         },
         "kind": {
           "$ref": "#/definitions/WorkflowKind",
-          "description": "Sets the icon: llm, output, wait, condition, approval, tool, or the page's own"
+          "description": "Sets the label and icon, shared with tc-workflow-canvas: llm, output, wait, condition, approval, tool, or the page's own"
         },
         "title": {
           "type": "string"
@@ -177,12 +185,24 @@
     },
     "FlowStepOption": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
+        "group": {
+          "type": "string"
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "For a step that forks: its paths' names, e.g. [\"If\", \"Else\"]"
+        },
         "id": {
           "type": "string"
         },
         "kind": {
-          "$ref": "#/definitions/WorkflowKind"
+          "$ref": "#/definitions/WorkflowKind",
+          "description": "The kind of step it adds – sets the icon (trigger, llm, tool, condition, approval, output, wait, or your own)"
         },
         "label": {
           "type": "string"
@@ -191,12 +211,13 @@
           "type": "string",
           "description": "One line on what it does"
         },
-        "branches": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "For a step that forks: its paths' names, e.g. [\"If\", \"Else\"]"
+        "tool": {
+          "type": "string",
+          "description": "The tool or integration it uses, e.g. \"Ledger API\" – shown as a tag and sent with the pick"
+        },
+        "keywords": {
+          "type": "string",
+          "description": "More words that should find it"
         }
       },
       "required": [
@@ -204,8 +225,23 @@
         "kind",
         "label"
       ],
-      "additionalProperties": false,
-      "description": "A step the + menu offers"
+      "description": "A step the + picker offers: a step picker item whose `group` is optional (\"Other steps\" without one)"
+    },
+    "StepPickerGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
     },
     "TemplateResult": {
       "$ref": "#/definitions/UncompiledTemplateResult%3Calias-1%3E",

@@ -21,7 +21,7 @@ import { workflowKindIcon, type WorkflowKind, type WorkflowKindInfo } from "./wo
 
 export type StepPickerItem = {
   id: string;
-  /** The kind of step it adds – sets the icon (trigger, llm, tool, condition, approval, output, or your own) */
+  /** The kind of step it adds – sets the icon (trigger, llm, tool, condition, approval, output, wait, or your own) */
   kind: WorkflowKind;
   label: string;
   /** One line on what it does */
@@ -63,7 +63,7 @@ export const defaultStepItems: StepPickerItem[] = [
   { id: "search-records", kind: "tool", group: "tools", label: "Search records", description: "Finds matching rows in a connected system", tool: "Records", keywords: "lookup find query" },
   { id: "update-record", kind: "tool", group: "tools", label: "Update record", description: "Changes fields on a record", tool: "Records", keywords: "write edit" },
   { id: "condition", kind: "condition", group: "logic", label: "Condition", description: "Takes one path or another by a rule", keywords: "if branch else" },
-  { id: "wait", kind: "condition", group: "logic", label: "Wait", description: "Pauses for a time or until something happens", keywords: "delay sleep timer" },
+  { id: "wait", kind: "wait", group: "logic", label: "Wait", description: "Pauses for a time or until something happens", keywords: "delay sleep timer" },
   { id: "approval", kind: "approval", group: "people", label: "Approval", description: "Waits for a person to approve or reject", keywords: "review sign off human" },
   { id: "ask", kind: "approval", group: "people", label: "Ask a question", description: "Asks a person for missing information", keywords: "human input form" },
   { id: "send-email", kind: "output", group: "output", label: "Send email", description: "Sends a message to people you choose", keywords: "mail notify" },
@@ -379,6 +379,7 @@ export class TcStepPicker extends TcElement {
 [data-ui="stp"] [data-kind="condition"] { --tc-stp-kind: var(--tc-tone-teal-solid); }
 [data-ui="stp"] [data-kind="approval"] { --tc-stp-kind: var(--tc-tone-pink-solid); }
 [data-ui="stp"] [data-kind="output"] { --tc-stp-kind: var(--tc-status-success-solid); }
+[data-ui="stp"] [data-kind="wait"] { --tc-stp-kind: var(--tc-chart-2); }
 .ui-stp__text { display: grid; flex: 1; min-width: 0; }
 .ui-stp__label { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); }
 .ui-stp__label mark { background: none; color: inherit; font-weight: var(--tc-font-weight-strong); }

@@ -20762,18 +20762,23 @@
    }
   },
   "flow-builder": {
-   "measuredAt": "2026-12-05",
-   "hash": "6e27471ef84ac21c",
+   "measuredAt": "2026-12-06",
+   "hash": "ba481610f3baa0a4",
    "bundle": {
     "own": {
-     "min": 33350,
-     "gzip": 9744
+     "min": 32658,
+     "gzip": 9906
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 21703
+      "min": 21737
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9293
      },
      {
       "name": "internal/card-head",
@@ -20813,42 +20818,47 @@
      {
       "name": "workflow-canvas",
       "kind": "element",
-      "min": 39905
+      "min": 40097
+     },
+     {
+      "name": "step-picker",
+      "kind": "element",
+      "min": 15707
      }
     ],
     "withoutLit": {
-     "min": 82945,
-     "gzip": 22168
+     "min": 107635,
+     "gzip": 29796
     },
     "withLit": {
-     "min": 105571,
-     "gzip": 29624
+     "min": 129975,
+     "gzip": 37115
     }
    },
    "render": {
     "tag": "tc-flow-builder",
     "source": "demo",
     "runs": 7,
-    "cold": 20.5,
-    "first": 2.7,
-    "update": 0.3,
-    "updateKind": "one item of options replaced",
-    "nodes": 257,
+    "cold": 12.1,
+    "first": 2.1,
+    "update": 0.4,
+    "updateKind": "one item of groups replaced",
+    "nodes": 259,
     "scale": {
-     "property": "options",
-     "demoItems": 5,
+     "property": "groups",
+     "demoItems": 6,
      "points": [
       {
        "items": 100,
-       "first": 3,
+       "first": 1.9,
        "update": 0.2,
-       "nodes": 257
+       "nodes": 259
       },
       {
        "items": 1000,
-       "first": 2.9,
+       "first": 2,
        "update": 0.2,
-       "nodes": 257
+       "nodes": 259
       }
      ]
     },
@@ -21634,8 +21644,8 @@
    }
   },
   "generated-ui": {
-   "measuredAt": "2026-12-05",
-   "hash": "60b38667a04d5c8a",
+   "measuredAt": "2026-12-06",
+   "hash": "87a3fb13ba76a1d9",
    "bundle": {
     "own": {
      "min": 34126,
@@ -22285,7 +22295,7 @@
      {
       "name": "workflow-canvas",
       "kind": "element",
-      "min": 40474
+      "min": 40666
      },
      {
       "name": "ai-summary",
@@ -22453,11 +22463,6 @@
       "min": 31766
      },
      {
-      "name": "flow-builder",
-      "kind": "element",
-      "min": 31263
-     },
-     {
       "name": "heatmap",
       "kind": "element",
       "min": 31259
@@ -22476,6 +22481,11 @@
       "name": "retrieval-inspector",
       "kind": "element",
       "min": 30699
+     },
+     {
+      "name": "flow-builder",
+      "kind": "element",
+      "min": 30486
      },
      {
       "name": "bibliography",
@@ -23260,7 +23270,7 @@
      {
       "name": "budget-alerts",
       "kind": "element",
-      "min": 18528
+      "min": 18536
      },
      {
       "name": "results-list",
@@ -23473,6 +23483,11 @@
       "min": 16075
      },
      {
+      "name": "step-picker",
+      "kind": "element",
+      "min": 16046
+     },
+     {
       "name": "agent-monitor",
       "kind": "element",
       "min": 16037
@@ -23481,11 +23496,6 @@
       "name": "evidence-coverage",
       "kind": "element",
       "min": 16037
-     },
-     {
-      "name": "step-picker",
-      "kind": "element",
-      "min": 15983
      },
      {
       "name": "publish-readiness",
@@ -24295,7 +24305,7 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 78113
+      "min": 78112
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
@@ -24411,6 +24421,11 @@
       "name": "src/generative/schemas/tc-histogram.json",
       "kind": "other",
       "min": 5511
+     },
+     {
+      "name": "src/generative/schemas/tc-flow-builder.json",
+      "kind": "other",
+      "min": 5490
      },
      {
       "name": "src/generative/schemas/tc-stream-graph.json",
@@ -24623,11 +24638,6 @@
       "min": 4654
      },
      {
-      "name": "src/generative/schemas/tc-flow-builder.json",
-      "kind": "other",
-      "min": 4640
-     },
-     {
       "name": "src/generative/schemas/tc-handoff-brief.json",
       "kind": "other",
       "min": 4626
@@ -24640,7 +24650,7 @@
      {
       "name": "src/generative/schemas/tc-step-inspector.json",
       "kind": "other",
-      "min": 4528
+      "min": 4535
      },
      {
       "name": "src/generative/schemas/tc-mcp-connection-manager.json",
@@ -24685,7 +24695,7 @@
      {
       "name": "src/generative/schemas/tc-step-picker.json",
       "kind": "other",
-      "min": 4347
+      "min": 4360
      },
      {
       "name": "src/generative/schemas/tc-api-keys.json",
@@ -24725,7 +24735,7 @@
      {
       "name": "src/generative/schemas/tc-workflow-canvas.json",
       "kind": "other",
-      "min": 4121
+      "min": 4134
      },
      {
       "name": "src/generative/schemas/tc-trust-center.json",
@@ -26634,21 +26644,21 @@
      }
     ],
     "withoutLit": {
-     "min": 12142081,
-     "gzip": 3047547
+     "min": 12142507,
+     "gzip": 3048558
     },
     "withLit": {
-     "min": 12057952,
-     "gzip": 3016244
+     "min": 12058320,
+     "gzip": 3018190
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 3,
-    "first": 0.7,
-    "update": 0.1,
+    "cold": 2.1,
+    "first": 0.5,
+    "update": 0.2,
     "updateKind": "re-render with the same data",
     "nodes": 9,
     "scale": null,
@@ -51215,8 +51225,8 @@
    }
   },
   "step-inspector": {
-   "measuredAt": "2026-12-05",
-   "hash": "1c50605e0a8bd757",
+   "measuredAt": "2026-12-06",
+   "hash": "9f01fa8b06cdada5",
    "bundle": {
     "own": {
      "min": 27003,
@@ -51266,23 +51276,23 @@
      {
       "name": "workflow-canvas",
       "kind": "element",
-      "min": 39905
+      "min": 40097
      }
     ],
     "withoutLit": {
-     "min": 76631,
-     "gzip": 20543
+     "min": 76823,
+     "gzip": 20587
     },
     "withLit": {
-     "min": 99241,
-     "gzip": 28075
+     "min": 99433,
+     "gzip": 28143
     }
    },
    "render": {
     "tag": "tc-step-inspector",
     "source": "demo",
     "runs": 7,
-    "cold": 7.9,
+    "cold": 7.5,
     "first": 1.2,
     "update": 0.2,
     "updateKind": "one item of upstream replaced",
@@ -51293,7 +51303,7 @@
      "points": [
       {
        "items": 100,
-       "first": 1.2,
+       "first": 1.3,
        "update": 0.1,
        "nodes": 112
       },
@@ -51323,12 +51333,12 @@
    }
   },
   "step-picker": {
-   "measuredAt": "2026-12-05",
-   "hash": "4c23b9f70f6d215f",
+   "measuredAt": "2026-12-06",
+   "hash": "36a32b1d151fcb92",
    "bundle": {
     "own": {
-     "min": 18116,
-     "gzip": 6442
+     "min": 18184,
+     "gzip": 6452
     },
     "shared": [
      {
@@ -51379,42 +51389,42 @@
      {
       "name": "workflow-canvas",
       "kind": "element",
-      "min": 39905
+      "min": 40097
      }
     ],
     "withoutLit": {
-     "min": 76993,
-     "gzip": 22643
+     "min": 77253,
+     "gzip": 22688
     },
     "withLit": {
-     "min": 99619,
-     "gzip": 30039
+     "min": 99879,
+     "gzip": 30089
     }
    },
    "render": {
     "tag": "tc-step-picker",
     "source": "demo",
     "runs": 7,
-    "cold": 18.3,
-    "first": 1.5,
-    "update": 0.3,
+    "cold": 10.2,
+    "first": 1.1,
+    "update": 0.2,
     "updateKind": "one item of items replaced",
-    "nodes": 187,
+    "nodes": 185,
     "scale": {
      "property": "items",
      "demoItems": 15,
      "points": [
       {
        "items": 100,
-       "first": 7.3,
-       "update": 0.8,
-       "nodes": 857
+       "first": 3.3,
+       "update": 0.4,
+       "nodes": 845
       },
       {
        "items": 1000,
-       "first": 40.6,
-       "update": 4.2,
-       "nodes": 7997
+       "first": 27.4,
+       "update": 3.8,
+       "nodes": 7865
       }
      ]
     },
@@ -58217,12 +58227,12 @@
    }
   },
   "workflow-canvas": {
-   "measuredAt": "2026-12-05",
-   "hash": "a667ecb660c6e62f",
+   "measuredAt": "2026-12-06",
+   "hash": "8b78a0dfe3b1152f",
    "bundle": {
     "own": {
-     "min": 42439,
-     "gzip": 12566
+     "min": 42631,
+     "gzip": 12609
     },
     "shared": [
      {
@@ -58267,21 +58277,21 @@
      }
     ],
     "withoutLit": {
-     "min": 51947,
-     "gzip": 15411
+     "min": 52139,
+     "gzip": 15480
     },
     "withLit": {
-     "min": 74166,
-     "gzip": 22856
+     "min": 74358,
+     "gzip": 22905
     }
    },
    "render": {
     "tag": "tc-workflow-canvas",
     "source": "demo",
     "runs": 7,
-    "cold": 14.3,
-    "first": 3.4,
-    "update": 0.4,
+    "cold": 9,
+    "first": 1.8,
+    "update": 0.3,
     "updateKind": "one item of nodes replaced",
     "nodes": 184,
     "scale": {
@@ -58290,13 +58300,13 @@
      "points": [
       {
        "items": 100,
-       "first": 9.9,
-       "update": 1.1,
+       "first": 7.1,
+       "update": 0.9,
        "nodes": 1421
       },
       {
        "items": 1000,
-       "first": 89.3,
+       "first": 83.1,
        "update": 18.9,
        "nodes": 13379
       }
