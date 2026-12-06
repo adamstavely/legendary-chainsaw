@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { Funnel, Hammer, LayoutGrid, RotateCcw } from "@lucide/vue";
-import type { CommandMenuGroup, FilterGroup, FilterValue, SegmentOption } from "@adamstavely/trenchcoat";
+import type { CommandMenuGroup, Facet, FacetValueChange, SegmentOption } from "@adamstavely/trenchcoat";
 import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from "vue";
 import type { LayoutName, ViewName } from "../App.vue";
 import { CATEGORIES, type Look, type Piece, type Theme } from "../data/pieces";
 
-export type Filters = FilterValue;
+/** The ticked options of each facet, by facet id */
+export type Filters = Partial<Record<"library" | "category", string[]>>;
 
 const props = defineProps<{
   pieces: readonly Piece[];
@@ -63,9 +64,9 @@ onMounted(() => {
   if (jumpMenu.value) jumpMenu.value.onRun = runJump;
 });
 
-const filterGroups = computed<FilterGroup[]>(() => [
-  { id: "library", label: "Library", options: Object.entries(props.libraries).map(([id, label]) => ({ id, label })) },
-  { id: "category", label: "Category", options: CATEGORIES.filter((c) => !Object.values(props.libraries).includes(c)).map((c) => ({ id: c, label: c })) },
+const filterFacets = computed<Facet[]>(() => [
+  { id: "library", label: "Library", type: "checkbox", options: Object.entries(props.libraries).map(([value, label]) => ({ value, label })) },
+  { id: "category", label: "Category", type: "checkbox", options: CATEGORIES.filter((c) => !Object.values(props.libraries).includes(c)).map((c) => ({ value: c, label: c })) },
 ]);
 const filterCount = computed(() => Object.values(filters.value).reduce((n, ids) => n + (ids?.length ?? 0), 0));
 
@@ -151,14 +152,14 @@ const picked = <T extends string>(e: Event) => (e as CustomEvent<{ value: string
           <Funnel slot="icon" :size="16" aria-hidden="true" />
         </tc-button>
         <div v-show="filterOpen" :id="filterId" ref="filterPanel" class="filter__panel">
-          <!-- The filter menu's own heading is an h3; this keeps the outline in order -->
+          <!-- The facet sidebar's own heading is an h3; this keeps the outline in order -->
           <h2 class="sr-only">Filters</h2>
-          <tc-filter-menu
+          <tc-facet-sidebar
             heading="Filter pieces"
-            :groups.prop="filterGroups"
+            :facets.prop="filterFacets"
             :value.prop="filters"
-            @tc-value-change="filters = ($event as CustomEvent<{ value: Filters }>).detail.value"
-          ></tc-filter-menu>
+            @tc-value-change="filters = ($event as CustomEvent<FacetValueChange>).detail.value as Filters"
+          ></tc-facet-sidebar>
         </div>
       </div>
     </div>

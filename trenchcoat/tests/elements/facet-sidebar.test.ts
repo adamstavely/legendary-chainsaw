@@ -287,10 +287,9 @@ describe("tc-facet-sidebar", () => {
 /* What <tc-facet-sidebar> took over from <tc-filter-menu>: form submission, chip prefixes, Clean's one line of chips,
    key hints, ↑ ↓ across options, and windowing for long facets */
 describe("tc-facet-sidebar: form, chips, hints and long facets", () => {
-  const until = async (check: () => boolean) => {
-    for (let i = 0; i < 50 && !check(); i++) await new Promise((r) => setTimeout(r, 10));
-    expect(check()).toBe(true);
-  };
+  // Up to 3 s, like the other windowing tests: a slow runner (WebKit on CI) takes longer than half a second to scroll
+  // the window to the end and focus the last option
+  const until = (check: () => boolean) => expect.poll(check, { timeout: 3000 }).toBe(true);
 
   test("name: the form gets name[facet] per picked option, [min]/[max] for a range, [from]/[to] for a date", async () => {
     const value: FacetValues = { kind: ["doc", "note"], access: ["staff"], pages: [10, 60], when: { from: "2026-01-01" } };
