@@ -198,7 +198,7 @@
   "src/elements/chat-composer.ts": {
     "clock/environment read": 1,
     "literal spacing": 3,
-    "KB over the 30 KB element budget": 122,
+    "KB over the 30 KB element budget": 120,
     "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": 4
   },
   "src/elements/chat-history.ts": {
@@ -248,6 +248,9 @@
     "literal spacing": 8,
     "KB over the 30 KB element budget": 8,
     "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": 1
+  },
+  "src/elements/commit-history.ts": {
+    "clock/environment read": 1
   },
   "src/elements/configuration-release-control.ts": {
     "KB over the 30 KB element budget": 41

@@ -1,0 +1,265 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-dry-run.json",
+  "title": "tc-dry-run",
+  "description": "A dry run: an action's simulated effects grouped by kind, with warnings, totals and Run for real.",
+  "type": "object",
+  "properties": {
+    "heading": {
+      "type": "string",
+      "description": "The action, as the heading"
+    },
+    "description": {
+      "type": "string",
+      "description": "A quiet line under the heading – who asked, or what for"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "failed",
+        "ran",
+        "ready",
+        "simulating"
+      ],
+      "description": "Where the dry run stands"
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/DryRunEffect"
+      },
+      "description": "The simulated effects"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Things to know before running it, one sentence each"
+    },
+    "simulatedAt": {
+      "type": "number",
+      "description": "When it was simulated, epoch ms"
+    },
+    "error": {
+      "type": "string",
+      "description": "Why the simulation failed, shown with status \"failed\""
+    },
+    "currency": {
+      "type": "string",
+      "description": "The currency of charges (ISO 4217)"
+    },
+    "locale": {
+      "type": "string",
+      "description": "Locale for numbers, amounts and times"
+    },
+    "expanded": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The ids of the effects that are open"
+    },
+    "noEdit": {
+      "type": "boolean",
+      "description": "Hides Edit"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "cancel": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "warning": {
+          "type": "string"
+        },
+        "create": {
+          "type": "string"
+        },
+        "failed": {
+          "type": "string"
+        },
+        "running": {
+          "type": "string"
+        },
+        "done": {
+          "type": "string"
+        },
+        "edit": {
+          "type": "string"
+        },
+        "run": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "string"
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "change": {
+          "type": "string"
+        },
+        "records": {
+          "type": "string"
+        },
+        "send": {
+          "type": "string"
+        },
+        "record": {
+          "type": "string"
+        },
+        "notYet": {
+          "type": "string"
+        },
+        "ranBanner": {
+          "type": "string"
+        },
+        "simulating": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "string"
+        },
+        "simulatingPill": {
+          "type": "string"
+        },
+        "failedPill": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string"
+        },
+        "charged": {
+          "type": "string"
+        },
+        "simulatedAt": {
+          "type": "string"
+        },
+        "resimulate": {
+          "type": "string"
+        },
+        "runFailed": {
+          "type": "string"
+        },
+        "update": {
+          "type": "string"
+        },
+        "delete": {
+          "type": "string"
+        },
+        "charge": {
+          "type": "string"
+        },
+        "notify": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Any of the words, merged over the defaults"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "DryRunEffect": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/DryRunKind"
+        },
+        "target": {
+          "type": "string",
+          "description": "What it acts on, e.g. \"survey-2019-coastal.csv\" or \"dana.ruiz@example.org\""
+        },
+        "summary": {
+          "type": "string",
+          "description": "A short line of what happens to it"
+        },
+        "diff": {
+          "type": "object",
+          "properties": {
+            "before": {
+              "type": "string"
+            },
+            "after": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "A text before and after, shown as a small diff"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DryRunField"
+          },
+          "description": "Fields it changes, shown as a table"
+        },
+        "amount": {
+          "type": "number",
+          "description": "A charge's amount, in `currency`"
+        },
+        "count": {
+          "type": "number",
+          "description": "How many records it touches (default 1)"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "target"
+      ],
+      "additionalProperties": false,
+      "description": "One simulated effect of the action"
+    },
+    "DryRunKind": {
+      "type": "string",
+      "enum": [
+        "charge",
+        "create",
+        "delete",
+        "notify",
+        "send",
+        "update"
+      ]
+    },
+    "DryRunField": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "One field an update changes"
+    }
+  }
+}

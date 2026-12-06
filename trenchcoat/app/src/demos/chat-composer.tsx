@@ -1,6 +1,6 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import type * as UI from "../../../src/elements/react";
-import type { ChatLimit, ChatModel, ChatPageContext, ChatSendDetails, ChatSkill, ChatTool, PromptTemplate } from "../../../src/elements/react";
+import type { ChatLimit, ChatModel, ChatPageContext, ChatQueuedMessage, ChatSendDetails, ChatSkill, ChatTool, PromptTemplate } from "../../../src/elements/react";
 import { bubble, caption, surface, textButton } from "../demo-kit";
 
 type Sent = { text: string; model: string; page: string; skill: string };
@@ -126,6 +126,15 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const [toolsOn, setToolsOn] = useState<string[]>(["web"]);
   const [temporary, setTemporary] = useState(false);
   const [lastTool, setLastTool] = useState("");
+  // The queue: a reply "streams" for a few seconds after each send; what's sent meanwhile waits in the queue
+  const [busy, setBusy] = useState(true);
+  const [queued, setQueued] = useState<ChatQueuedMessage[]>([{ id: "q1", text: "Also compare it with last quarter" }]);
+  const [queueNote, setQueueNote] = useState("");
+  useEffect(() => {
+    if (!busy) return;
+    const t = setTimeout(() => setBusy(false), 6000);
+    return () => clearTimeout(t);
+  }, [busy]);
   const remember = (skill: ChatSkill | null, reason: string) => {
     if (skill && (reason === "pick" || reason === "replace")) setRecent((r) => [skill.id, ...r.filter((id) => id !== skill.id)].slice(0, 4));
   };
@@ -233,6 +242,29 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         />
         <p style={{ ...caption, margin: 0 }} aria-live="polite">
           {lastTool || "Open Tools to switch web search, research, thinking or images on; the dashed bubble at the end makes the chat temporary."}
+        </p>
+      </div>
+      <div style={{ flex: "1 1 100%", minWidth: 0, maxWidth: 560, display: "grid", gap: 12 }}>
+        <p style={label}>Queue follow-ups while it replies</p>
+        <ChatComposer
+          placeholder={busy ? "Replying… send to queue a follow-up" : "Ask a follow-up…"}
+          queue
+          busy={busy}
+          queued={queued}
+          onQueuedChange={setQueued}
+          hideConnectApps
+          hideProject
+          hideApproval
+          onSend={(text: string, d: ChatSendDetails) => {
+            setQueueNote(`${d.interrupt ? "Interrupted the reply with" : "Sent"} “${text}”`);
+            setBusy(true);
+          }}
+        />
+        <p style={{ ...caption, margin: 0 }} aria-live="polite">
+          {queueNote || (busy ? "A reply is coming – what you send now waits in the queue." : "The reply finished; the first queued message went on its own.")}{" "}
+          <button type="button" style={textButton} onClick={() => setBusy((b) => !b)}>
+            {busy ? "Finish the reply" : "Start a reply"}
+          </button>
         </p>
       </div>
     </div>

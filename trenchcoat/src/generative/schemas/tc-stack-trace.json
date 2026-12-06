@@ -1,0 +1,217 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-stack-trace.json",
+  "title": "tc-stack-trace",
+  "description": "An error and its stack: the message, the project's own frames with file:line buttons, library frames folded, source lines, and the \"Caused by\" chain.",
+  "type": "object",
+  "properties": {
+    "stack": {
+      "type": "string",
+      "description": "The stack as printed (V8, Firefox / Safari, Python or Java); parsed for the error, frames and causes"
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ],
+      "additionalProperties": false,
+      "description": "The error's type and message – overrides what `stack` says (a Firefox stack has no message line)"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/StackFrame"
+      },
+      "description": "The frames as data, most recent first – used instead of `stack`"
+    },
+    "cause": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/StackError"
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/StackFrame"
+          }
+        },
+        "stack": {
+          "type": "string"
+        },
+        "omitted": {
+          "type": "number"
+        },
+        "cause": {
+          "$ref": "#/definitions/StackTraceCause"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false,
+      "description": "The error that caused this one, as data – used instead of the causes `stack` lists"
+    },
+    "projectRoot": {
+      "type": "string",
+      "description": "The project's folder: frames outside it are library frames, and it's left off the paths shown"
+    },
+    "showLibrary": {
+      "type": "boolean",
+      "description": "Shows every frame, with nothing folded"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "copy": {
+          "type": "string"
+        },
+        "copied": {
+          "type": "string"
+        },
+        "causedBy": {
+          "type": "string"
+        },
+        "stack": {
+          "type": "string"
+        },
+        "libraryFrame": {
+          "type": "string"
+        },
+        "libraryFrames": {
+          "type": "string"
+        },
+        "omitted": {
+          "type": "string"
+        },
+        "here": {
+          "type": "string"
+        },
+        "noFrames": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "string"
+        },
+        "topLevel": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Words the element says itself, merged over defaultStackTraceLabels"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "StackFrame": {
+      "type": "object",
+      "properties": {
+        "fn": {
+          "type": "string",
+          "description": "The function or method; empty for top-level code"
+        },
+        "file": {
+          "type": "string",
+          "description": "The file (or URL, or module)"
+        },
+        "line": {
+          "type": "number"
+        },
+        "column": {
+          "type": "number"
+        },
+        "library": {
+          "type": "boolean",
+          "description": "A dependency or the runtime's own frame. Unset, it's worked out from the path"
+        },
+        "source": {
+          "$ref": "#/definitions/StackSource",
+          "description": "Source lines to show under the frame"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "additionalProperties": false,
+      "description": "One call on the stack"
+    },
+    "StackSource": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "number"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "start",
+        "lines"
+      ],
+      "additionalProperties": false,
+      "description": "Source lines around a frame: `lines[0]` is line `start`"
+    },
+    "StackError": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ],
+      "additionalProperties": false,
+      "description": "The error: its type and message"
+    },
+    "StackTraceCause": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/StackError"
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/StackFrame"
+          }
+        },
+        "stack": {
+          "type": "string"
+        },
+        "omitted": {
+          "type": "number"
+        },
+        "cause": {
+          "$ref": "#/definitions/StackTraceCause"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false,
+      "description": "The error that caused this one, as data: its own error, frames (or stack text) and cause"
+    }
+  }
+}

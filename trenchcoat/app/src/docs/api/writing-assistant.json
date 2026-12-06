@@ -416,6 +416,7 @@
      "model-picker",
      "model-settings",
      "prompt-library",
+     "internal/composer-queue",
      "prompt-starters"
     ]
    },
@@ -464,6 +465,7 @@
      "model-settings",
      "segmented-control",
      "prompt-library",
+     "internal/composer-queue",
      "prompt-starters"
     ]
    },
@@ -545,6 +547,7 @@
      "model-settings",
      "segmented-control",
      "prompt-library",
+     "internal/composer-queue",
      "prompt-starters",
      "tokens.css"
     ]
@@ -712,6 +715,7 @@
      "internal/card-head",
      "internal/kit",
      "mention-picker",
+     "internal/composer-queue",
      "internal/popover",
      "tokens.css"
     ]
@@ -797,6 +801,7 @@
     "CSS (model-settings)",
     "CSS (segmented-control)",
     "CSS (prompt-library)",
+    "CSS (internal/composer-queue › composerQueueCss)",
     "CSS (internal/popover › popoverCss)",
     "CSS (prompt-starters)"
    ]
@@ -804,7 +809,7 @@
   "windowed": false
  },
  "size": {
-  "min": 342992,
-  "gzip": 91609
+  "min": 354223,
+  "gzip": 94107
  }
 }

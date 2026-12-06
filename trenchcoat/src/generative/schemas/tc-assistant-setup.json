@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-assistant-setup.json",
+  "title": "tc-assistant-setup",
+  "description": "First-run setup for an assistant: a goal, a role, then a review of the persona, templates and tools it sets up.",
+  "type": "object",
+  "properties": {
+    "heading": {
+      "type": "string",
+      "description": "The heading"
+    },
+    "description": {
+      "type": "string",
+      "description": "A quiet line under the heading"
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SetupChoice"
+      },
+      "description": "The goals to pick from; \"Something else\" is added after them"
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SetupChoice"
+      },
+      "description": "The roles to pick from; none leaves the role step out"
+    },
+    "step": {
+      "type": "number",
+      "description": "The open step, from 0"
+    },
+    "answers": {
+      "type": "object",
+      "properties": {
+        "goal": {
+          "type": "string"
+        },
+        "goalText": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The answers so far"
+    },
+    "recommendation": {
+      "type": "object",
+      "properties": {
+        "personas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SetupItem"
+          }
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SetupItem"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SetupItem"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "What the answers set up – the page's recommendation, used when `recommend` isn't set"
+    },
+    "noSkip": {
+      "type": "boolean",
+      "description": "Hides \"Skip for now\""
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "tools": {
+          "type": "string"
+        },
+        "done": {
+          "type": "string"
+        },
+        "next": {
+          "type": "string"
+        },
+        "goalStep": {
+          "type": "string"
+        },
+        "roleStep": {
+          "type": "string"
+        },
+        "reviewStep": {
+          "type": "string"
+        },
+        "goalQuestion": {
+          "type": "string"
+        },
+        "roleQuestion": {
+          "type": "string"
+        },
+        "reviewQuestion": {
+          "type": "string"
+        },
+        "other": {
+          "type": "string"
+        },
+        "otherDescription": {
+          "type": "string"
+        },
+        "otherPlaceholder": {
+          "type": "string"
+        },
+        "persona": {
+          "type": "string"
+        },
+        "templates": {
+          "type": "string"
+        },
+        "back": {
+          "type": "string"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "finishing": {
+          "type": "string"
+        },
+        "skip": {
+          "type": "string"
+        },
+        "stepOf": {
+          "type": "string"
+        },
+        "pickGoal": {
+          "type": "string"
+        },
+        "describeGoal": {
+          "type": "string"
+        },
+        "pickRole": {
+          "type": "string"
+        },
+        "recommending": {
+          "type": "string"
+        },
+        "recommendFailed": {
+          "type": "string"
+        },
+        "retry": {
+          "type": "string"
+        },
+        "completeFailed": {
+          "type": "string"
+        },
+        "templateCount": {
+          "type": "string"
+        },
+        "templatesCount": {
+          "type": "string"
+        },
+        "toolCount": {
+          "type": "string"
+        },
+        "toolsCount": {
+          "type": "string"
+        },
+        "nothing": {
+          "type": "string"
+        },
+        "progress": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Any of the words, merged over the defaults"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "SetupChoice": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "A goal or a role to pick"
+    },
+    "SetupItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "on": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "A persona, template or tool the review offers"
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-nl-filter.json",
+  "title": "tc-nl-filter",
+  "description": "Filtering by description: the words become editable filter chips, with a line saying how they were read.",
+  "type": "object",
+  "properties": {
+    "heading": {
+      "type": "string",
+      "description": "The heading"
+    },
+    "description": {
+      "type": "string",
+      "description": "One line under the heading"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/NlFilterField"
+      },
+      "description": "The fields a filter can test"
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/NlFilterItem"
+      },
+      "description": "The filters. Changed by the user unless tc-filters-change is prevented"
+    },
+    "query": {
+      "type": "string",
+      "description": "The words in the field"
+    },
+    "interpreted": {
+      "type": "string",
+      "description": "The words the filters were read from – shown as \"Interpreted “…”\"; set by a parse, cleared once the filters are edited"
+    },
+    "pending": {
+      "type": "boolean",
+      "description": "Shows Reading… – set it while your own tc-parse handler works"
+    },
+    "error": {
+      "type": "string",
+      "description": "An error to show under the field, with Try again; set \"\" to clear it"
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Turns the field and the chips off"
+    },
+    "locale": {
+      "type": "string",
+      "description": "The language for numbers and dates, e.g. \"en-GB\"; by default the browser's"
+    },
+    "name": {
+      "type": "string",
+      "description": "The form field name; a hidden input holds the filters as JSON"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "is": {
+          "type": "string"
+        },
+        "is-not": {
+          "type": "string"
+        },
+        "contains": {
+          "type": "string"
+        },
+        "gt": {
+          "type": "string"
+        },
+        "gte": {
+          "type": "string"
+        },
+        "lt": {
+          "type": "string"
+        },
+        "lte": {
+          "type": "string"
+        },
+        "in-last": {
+          "type": "string"
+        },
+        "search": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "apply": {
+          "type": "string"
+        },
+        "reading": {
+          "type": "string"
+        },
+        "filters": {
+          "type": "string"
+        },
+        "filter": {
+          "type": "string"
+        },
+        "interpreted": {
+          "type": "string"
+        },
+        "asText": {
+          "type": "string"
+        },
+        "add": {
+          "type": "string"
+        },
+        "clear": {
+          "type": "string"
+        },
+        "edit": {
+          "type": "string"
+        },
+        "newFilter": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "anyText": {
+          "type": "string"
+        },
+        "days": {
+          "type": "string"
+        },
+        "done": {
+          "type": "string"
+        },
+        "remove": {
+          "type": "string"
+        },
+        "cancel": {
+          "type": "string"
+        },
+        "failed": {
+          "type": "string"
+        },
+        "retry": {
+          "type": "string"
+        },
+        "removed": {
+          "type": "string"
+        },
+        "cleared": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Words to use instead of the defaults, the conditions' names included"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "NlFilterField": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/NlFilterFieldType"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The choices of an enum field"
+        },
+        "prefix": {
+          "type": "string",
+          "description": "Before a number: \"$\""
+        },
+        "suffix": {
+          "type": "string",
+          "description": "After a number: \" pages\""
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "NlFilterFieldType": {
+      "type": "string",
+      "enum": [
+        "date",
+        "enum",
+        "number",
+        "text"
+      ]
+    },
+    "NlFilterItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/definitions/NlFilterOp"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "field",
+        "op",
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "One filter. `field` \"\" is free text (op \"contains\"). Dates are \"YYYY-MM-DD\"; \"in-last\" takes a number of days"
+    },
+    "NlFilterOp": {
+      "type": "string",
+      "enum": [
+        "after",
+        "before",
+        "contains",
+        "gt",
+        "gte",
+        "in-last",
+        "is",
+        "is-not",
+        "lt",
+        "lte"
+      ]
+    }
+  }
+}

@@ -7,6 +7,8 @@ import {
   type ChatModel as ElementModel,
   type ChatActiveToolsChange,
   type ChatTemporaryChange,
+  type ChatQueuedChange,
+  type ChatQueuedMessage,
   type ChatTool as ElementTool,
   type ChatLimitAction,
   type ChatPageContext,
@@ -22,7 +24,7 @@ import type { MentionPickerPick } from "../mention-picker";
 import type { ModelSettingsValue } from "../model-settings";
 import { h, isNode, useControlled, useStaged } from "./internal";
 import { RawChatComposer } from "./raw/chat-composer";
-export type { ChatActiveToolsChange, ChatLimit, ChatLimitAction, ChatPageContext, ChatPageContextChange, ChatPromptPick, ChatSend, ChatSendDetails, ChatSettingsChange, ChatSkillRef, ChatTemporaryChange } from "../chat-composer";
+export type { ChatActiveToolsChange, ChatLimit, ChatLimitAction, ChatPageContext, ChatPageContextChange, ChatPromptPick, ChatSend, ChatSendDetails, ChatSettingsChange, ChatSkillRef, ChatTemporaryChange, ChatQueuedChange, ChatQueuedChangeKind, ChatQueuedMessage } from "../chat-composer";
 
 /** A tool the message can use – a switch in the Tools menu, a chip while it's on; `icon` may be a React node */
 export type ChatTool = Omit<ElementTool, "icon"> & { icon?: React.ReactNode | Element };
@@ -95,7 +97,9 @@ type Own =
   | "activeTools"
   | "temporary"
   | "onTcActiveToolsChange"
-  | "onTcTemporaryChange";
+  | "onTcTemporaryChange"
+  | "queued"
+  | "onTcQueuedChange";
 export type ChatComposerProps = Omit<RawChatComposerProps, Own> & {
   /** The message (controlled). Leave undefined to let the composer keep it, starting at `defaultValue` */
   value?: string;
@@ -173,7 +177,15 @@ export type ChatComposerProps = Omit<RawChatComposerProps, Own> & {
   defaultTemporary?: boolean;
   /** The temporary-chat toggle was pressed */
   onTemporaryChange?: (temporary: boolean) => void;
+  /** The queued messages, with `queue` on (controlled). Leave undefined to let the composer keep them */
+  queued?: ChatQueuedMessage[];
+  /** The queue at first when uncontrolled */
+  defaultQueued?: ChatQueuedMessage[];
+  /** The queue changed: the queue now, what changed and the message it changed */
+  onQueuedChange?: (queued: ChatQueuedMessage[], change: Omit<ChatQueuedChange, "queued">) => void;
 };
+
+const NO_QUEUE: ChatQueuedMessage[] = [];
 
 export function ChatComposer({
   value,
@@ -211,6 +223,9 @@ export function ChatComposer({
   temporary,
   defaultTemporary = false,
   onTemporaryChange,
+  queued,
+  defaultQueued = NO_QUEUE,
+  onQueuedChange,
   ...props
 }: ChatComposerProps) {
   // Logos given as React components render in the staging box; the element gets their DOM nodes
@@ -251,6 +266,8 @@ export function ChatComposer({
   const lastTool = React.useRef({ tool: "", active: false });
   const at = useControlled<string[]>(activeTools, defaultActiveTools, (next) => onActiveToolsChange?.(next, lastTool.current));
   const tmp = useControlled<boolean>(temporary, defaultTemporary, onTemporaryChange);
+  const lastQueued = React.useRef<Omit<ChatQueuedChange, "queued"> | null>(null);
+  const qd = useControlled<ChatQueuedMessage[]>(queued, defaultQueued, (next) => lastQueued.current && onQueuedChange?.(next, lastQueued.current));
   const lastReason = React.useRef<ChatSkillChangeReason>("pick");
   const lastSkill = React.useRef<ChatSkill | null>(null);
   const sk = useControlled<string>(skill, defaultSkill, () => onSkillChange?.(lastSkill.current, lastReason.current));
@@ -265,6 +282,11 @@ export function ChatComposer({
     },
     temporary: tmp.value,
     onTcTemporaryChange: (e: CustomEvent<ChatTemporaryChange>) => tmp.handler(e.detail.temporary, e),
+    queued: qd.value,
+    onTcQueuedChange: (e: CustomEvent<ChatQueuedChange>) => {
+      lastQueued.current = { change: e.detail.change, message: e.detail.message };
+      qd.handler(e.detail.queued, e);
+    },
     skills: skillList,
     searchSkills: search,
     skill: sk.value,

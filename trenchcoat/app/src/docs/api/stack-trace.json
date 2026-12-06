@@ -1,0 +1,448 @@
+{
+ "elements": [
+  {
+   "tag": "tc-stack-trace",
+   "className": "TcStackTrace",
+   "description": "An error and its stack: the message, the project's own frames with file:line buttons, library frames folded, source lines, and the \"Caused by\" chain.",
+   "properties": [
+    {
+     "name": "stack",
+     "attribute": "stack",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The stack as printed (V8, Firefox / Safari, Python or Java); parsed for the error, frames and causes",
+     "readonly": false
+    },
+    {
+     "name": "error",
+     "attribute": null,
+     "type": "StackError | undefined",
+     "default": "undefined",
+     "description": "The error's type and message – overrides what `stack` says (a Firefox stack has no message line)",
+     "readonly": false
+    },
+    {
+     "name": "frames",
+     "attribute": null,
+     "type": "StackFrame[] | undefined",
+     "default": "undefined",
+     "description": "The frames as data, most recent first – used instead of `stack`",
+     "readonly": false
+    },
+    {
+     "name": "cause",
+     "attribute": null,
+     "type": "StackTraceCause | undefined",
+     "default": "undefined",
+     "description": "The error that caused this one, as data – used instead of the causes `stack` lists",
+     "readonly": false
+    },
+    {
+     "name": "projectRoot",
+     "attribute": "project-root",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The project's folder: frames outside it are library frames, and it's left off the paths shown",
+     "readonly": false
+    },
+    {
+     "name": "showLibrary",
+     "attribute": "show-library",
+     "type": "boolean",
+     "default": "false",
+     "description": "Shows every frame, with nothing folded",
+     "readonly": false
+    },
+    {
+     "name": "labels",
+     "attribute": null,
+     "type": "Partial<StackTraceLabels>",
+     "default": "{}",
+     "description": "Words the element says itself, merged over defaultStackTraceLabels",
+     "readonly": false
+    },
+    {
+     "name": "trace",
+     "attribute": null,
+     "type": "StackTraceData",
+     "default": null,
+     "description": "The trace as shown: `stack` parsed, with `error`, `frames` and `cause` laid over it",
+     "readonly": true
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-open",
+     "detail": "",
+     "description": "A frame's file:line was pressed ({ file, line, column, fn }: StackTraceOpen); cancelable",
+     "cancelable": true
+    },
+    {
+     "name": "tc-copy",
+     "detail": "",
+     "description": "Copy was pressed ({ text }: StackTraceCopy); cancelable – prevented, nothing is copied",
+     "cancelable": true
+    }
+   ],
+   "slots": [],
+   "methods": [],
+   "ui": "strc",
+   "cssProperties": [],
+   "tokens": [
+    "--tc-accent-text",
+    "--tc-action-secondary-bg",
+    "--tc-action-secondary-fg",
+    "--tc-action-secondary-shadow",
+    "--tc-action-secondary-shadow-hover",
+    "--tc-caption-color",
+    "--tc-caption-font-size",
+    "--tc-caption-font-weight",
+    "--tc-caption-line-height",
+    "--tc-caption-tracking",
+    "--tc-caption-transform",
+    "--tc-card-radius",
+    "--tc-card-shadow",
+    "--tc-control-font-size",
+    "--tc-control-font-weight",
+    "--tc-control-h-sm",
+    "--tc-control-radius-sm",
+    "--tc-divider",
+    "--tc-duration-fast",
+    "--tc-ease-move",
+    "--tc-fill-hover",
+    "--tc-focus-outline",
+    "--tc-focus-ring-width",
+    "--tc-font-mono",
+    "--tc-font-sans",
+    "--tc-font-size-md",
+    "--tc-font-size-sm",
+    "--tc-font-weight-regular",
+    "--tc-font-weight-semibold",
+    "--tc-font-weight-strong",
+    "--tc-hairline",
+    "--tc-icon-muted",
+    "--tc-line-height-normal",
+    "--tc-line-height-snug",
+    "--tc-radius-md",
+    "--tc-radius-sm",
+    "--tc-space-0-5",
+    "--tc-space-1",
+    "--tc-space-1-5",
+    "--tc-space-2",
+    "--tc-space-2-5",
+    "--tc-space-3",
+    "--tc-space-4",
+    "--tc-space-5",
+    "--tc-status-danger-bg",
+    "--tc-status-danger-fg",
+    "--tc-status-success-fg",
+    "--tc-surface-raised",
+    "--tc-surface-sunken",
+    "--tc-text-muted",
+    "--tc-text-primary",
+    "--tc-text-secondary",
+    "--tc-text-strong"
+   ]
+  }
+ ],
+ "functions": [],
+ "react": [
+  {
+   "component": "StackTraceOwn",
+   "exported": false,
+   "props": [
+    {
+     "name": "onOpenFrame",
+     "type": "(frame: StackTraceOpen) => void",
+     "optional": true,
+     "description": "A frame's file:line was pressed: open it in the app's editor or source viewer"
+    },
+    {
+     "name": "onCopyTrace",
+     "type": "(text: string) => void | boolean",
+     "optional": true,
+     "description": "Copy was pressed. Return false to copy it yourself (nothing is written to the clipboard)"
+    }
+   ],
+   "hides": [],
+   "events": {
+    "tc-open": "onTcOpen",
+    "tc-copy": "onTcCopy"
+   }
+  },
+  {
+   "component": "StackTrace",
+   "exported": true,
+   "props": [
+    {
+     "name": "onOpenFrame",
+     "type": "(frame: StackTraceOpen) => void",
+     "optional": true,
+     "description": "A frame's file:line was pressed: open it in the app's editor or source viewer"
+    },
+    {
+     "name": "onCopyTrace",
+     "type": "(text: string) => void | boolean",
+     "optional": true,
+     "description": "Copy was pressed. Return false to copy it yourself (nothing is written to the clipboard)"
+    }
+   ],
+   "hides": [
+    "children"
+   ],
+   "events": {
+    "tc-open": "onOpenFrame",
+    "tc-copy": "onCopyTrace"
+   }
+  }
+ ],
+ "changelog": [],
+ "frameworks": [
+  {
+   "tag": "tc-stack-trace",
+   "className": "TcStackTrace",
+   "module": "@adamstavely/trenchcoat/stack-trace",
+   "data": [
+    "error",
+    "frames",
+    "cause",
+    "labels"
+   ],
+   "attributes": [
+    {
+     "name": "stack",
+     "attribute": "stack"
+    },
+    {
+     "name": "projectRoot",
+     "attribute": "project-root"
+    },
+    {
+     "name": "showLibrary",
+     "attribute": "show-library"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-open",
+     "cancelable": true
+    },
+    {
+     "name": "tc-copy",
+     "cancelable": true
+    }
+   ],
+   "controlled": [],
+   "form": null,
+   "slots": []
+  }
+ ],
+ "browser": {
+  "floor": {
+   "chrome": "123",
+   "edge": "123",
+   "firefox": "120",
+   "safari": "17.5",
+   "safari_ios": "17.5"
+  },
+  "setBy": {
+   "chrome": [
+    "light-dark"
+   ],
+   "edge": [
+    "light-dark"
+   ],
+   "firefox": [
+    "light-dark"
+   ],
+   "safari": [
+    "light-dark"
+   ],
+   "safari_ios": [
+    "light-dark"
+   ]
+  },
+  "features": [
+   {
+    "id": "light-dark",
+    "name": "light-dark()",
+    "bcd": "css.types.color.light-dark",
+    "versions": {
+     "chrome": "123",
+     "edge": "123",
+     "firefox": "120",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": false,
+    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "color-mix",
+    "name": "color-mix()",
+    "bcd": "css.types.color.color-mix",
+    "versions": {
+     "chrome": "111",
+     "edge": "111",
+     "firefox": "113",
+     "safari": "16.2",
+     "safari_ios": "16.2"
+    },
+    "progressive": false,
+    "why": "Tints and washes mixed from the tokens.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "container-size",
+    "name": "Container size queries",
+    "bcd": "css.at-rules.container",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "110",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": false,
+    "why": "Components adapt to the width they're given, not the window's.",
+    "via": [
+     "itself"
+    ]
+   },
+   {
+    "id": "focus-visible",
+    "name": ":focus-visible",
+    "bcd": "css.selectors.focus-visible",
+    "versions": {
+     "chrome": "86",
+     "edge": "86",
+     "firefox": "85",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Focus rings for keyboard users.",
+    "via": [
+     "itself",
+     "internal/kit"
+    ]
+   },
+   {
+    "id": "is-where",
+    "name": ":is() and :where()",
+    "bcd": "css.selectors.where",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "78",
+     "safari": "14",
+     "safari_ios": "14"
+    },
+    "progressive": false,
+    "why": "Every rule is keyed on :where() so the page can override it.",
+    "via": [
+     "itself",
+     "internal/base",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "clipboard",
+    "name": "Async Clipboard (writeText)",
+    "bcd": "api.Clipboard.writeText",
+    "versions": {
+     "chrome": "66",
+     "edge": "79",
+     "firefox": "63",
+     "safari": "13.1",
+     "safari_ios": "13.4"
+    },
+    "progressive": false,
+    "why": "Copy buttons.",
+    "via": [
+     "itself"
+    ]
+   },
+   {
+    "id": "adopted-stylesheets",
+    "name": "adoptedStyleSheets",
+    "bcd": "api.Document.adoptedStyleSheets",
+    "versions": {
+     "chrome": "73",
+     "edge": "79",
+     "firefox": "101",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": true,
+    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
+    "via": [
+     "internal/styles"
+    ]
+   },
+   {
+    "id": "forced-colors",
+    "name": "forced-colors media query",
+    "bcd": "css.at-rules.media.forced-colors",
+    "versions": {
+     "chrome": "89",
+     "edge": "79",
+     "firefox": "89",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
+    "via": [
+     "itself",
+     "internal/card-head",
+     "internal/kit",
+     "tokens.css"
+    ]
+   }
+  ]
+ },
+ "runtime": {
+  "timers": [
+   "setTimeout"
+  ],
+  "frames": [],
+  "animations": 0,
+  "observers": [
+   "MutationObserver (internal/base › TcElement)",
+   "MutationObserver (internal/controllers › AriaForwardController)"
+  ],
+  "clock": [],
+  "listeners": [],
+  "pauses": {
+   "offscreen": [],
+   "hidden": [],
+   "reducedMotion": [
+    "CSS",
+    "CSS (internal/kit › kitCss)"
+   ]
+  },
+  "windowed": false
+ },
+ "size": {
+  "min": 30302,
+  "gzip": 10386
+ }
+}

@@ -310,6 +310,38 @@
      "readonly": false
     },
     {
+     "name": "queue",
+     "attribute": "queue",
+     "type": "boolean",
+     "default": "false",
+     "description": "Queues what's sent while `busy` instead of sending it: a \"Queued\" stack above the composer to edit, reorder, remove or send now",
+     "readonly": false
+    },
+    {
+     "name": "busy",
+     "attribute": "busy",
+     "type": "boolean",
+     "default": "false",
+     "description": "The reply is still coming – with `queue`, Send adds to the queue; when it turns false the first queued message is sent",
+     "readonly": false
+    },
+    {
+     "name": "queued",
+     "attribute": null,
+     "type": "ChatQueuedMessage[]",
+     "default": "[]",
+     "description": "The queued messages, first to go first (tc-queued-change)",
+     "readonly": false
+    },
+    {
+     "name": "autoSendQueued",
+     "attribute": "auto-send-queued",
+     "type": "boolean",
+     "default": "true",
+     "description": "Sends the first queued message when `busy` turns false; off, they wait for \"Send now\"",
+     "readonly": false
+    },
+    {
      "name": "pickedSkill",
      "attribute": null,
      "type": "ChatSkill | null",
@@ -404,6 +436,12 @@
      "cancelable": true
     },
     {
+     "name": "tc-queued-change",
+     "detail": "",
+     "description": "The queue changed – a message added while `busy`, edited, moved, removed, or taken off to be sent (`ChatQueuedChange`: `{ queued, change, message }`); cancelable – prevent it to control `queued`",
+     "cancelable": true
+    },
+    {
      "name": "tc-temporary-change",
      "detail": "",
      "description": "The temporary-chat toggle was pressed (`ChatTemporaryChange`: `{ temporary }`); cancelable – prevent it to control `temporary`",
@@ -452,7 +490,6 @@
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
-    "--tc-border-control-hover",
     "--tc-border-default",
     "--tc-border-strong",
     "--tc-card-radius",
@@ -480,7 +517,6 @@
     "--tc-ease-spring",
     "--tc-ease-standard",
     "--tc-fill-default",
-    "--tc-fill-selected",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring",
@@ -533,12 +569,6 @@
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-tooltip-bg",
-    "--tc-tooltip-fg",
-    "--tc-tooltip-font-size",
-    "--tc-tooltip-px",
-    "--tc-tooltip-py",
-    "--tc-tooltip-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -764,6 +794,24 @@
      "type": "(temporary: boolean) => void",
      "optional": true,
      "description": "The temporary-chat toggle was pressed"
+    },
+    {
+     "name": "queued",
+     "type": "ChatQueuedMessage[]",
+     "optional": true,
+     "description": "The queued messages, with `queue` on (controlled). Leave undefined to let the composer keep them"
+    },
+    {
+     "name": "defaultQueued",
+     "type": "ChatQueuedMessage[]",
+     "optional": true,
+     "description": "The queue at first when uncontrolled"
+    },
+    {
+     "name": "onQueuedChange",
+     "type": "(queued: ChatQueuedMessage[], change: Omit<ChatQueuedChange, \"queued\">) => void",
+     "optional": true,
+     "description": "The queue changed: the queue now, what changed and the message it changed"
     }
    ],
    "hides": [
@@ -779,7 +827,8 @@
     "onSend",
     "tools",
     "activeTools",
-    "temporary"
+    "temporary",
+    "queued"
    ],
    "events": {
     "tc-value-change": "onValueChange",
@@ -796,6 +845,7 @@
     "tc-limit-action": "onLimitAction",
     "tc-trial-action": "onTrialAction",
     "tc-active-tools-change": null,
+    "tc-queued-change": null,
     "tc-temporary-change": null,
     "tc-items-change": null,
     "tc-pick": "onMentionPick"
@@ -830,7 +880,8 @@
     "pageContext",
     "limit",
     "tools",
-    "activeTools"
+    "activeTools",
+    "queued"
    ],
    "attributes": [
     {
@@ -916,6 +967,18 @@
     {
      "name": "showTemporary",
      "attribute": "show-temporary"
+    },
+    {
+     "name": "queue",
+     "attribute": "queue"
+    },
+    {
+     "name": "busy",
+     "attribute": "busy"
+    },
+    {
+     "name": "autoSendQueued",
+     "attribute": "auto-send-queued"
     }
    ],
    "events": [
@@ -976,6 +1039,10 @@
      "cancelable": true
     },
     {
+     "name": "tc-queued-change",
+     "cancelable": true
+    },
+    {
      "name": "tc-temporary-change",
      "cancelable": true
     },
@@ -1017,6 +1084,10 @@
     {
      "property": "temporary",
      "event": "tc-temporary-change"
+    },
+    {
+     "property": "queued",
+     "event": "tc-queued-change"
     }
    ],
    "form": {
@@ -1142,7 +1213,8 @@
      "context-tray",
      "model-picker",
      "model-settings",
-     "prompt-library"
+     "prompt-library",
+     "internal/composer-queue"
     ]
    },
    {
@@ -1188,7 +1260,8 @@
      "model-picker",
      "model-settings",
      "segmented-control",
-     "prompt-library"
+     "prompt-library",
+     "internal/composer-queue"
     ]
    },
    {
@@ -1267,6 +1340,7 @@
      "model-settings",
      "segmented-control",
      "prompt-library",
+     "internal/composer-queue",
      "tokens.css"
     ]
    },
@@ -1414,6 +1488,7 @@
      "internal/card-head",
      "internal/kit",
      "mention-picker",
+     "internal/composer-queue",
      "internal/popover",
      "tokens.css"
     ]
@@ -1491,13 +1566,14 @@
     "CSS (model-settings)",
     "CSS (segmented-control)",
     "CSS (prompt-library)",
+    "CSS (internal/composer-queue › composerQueueCss)",
     "CSS (internal/popover › popoverCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 309403,
-  "gzip": 81586
+  "min": 320634,
+  "gzip": 84171
  }
 }

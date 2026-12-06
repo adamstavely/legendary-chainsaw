@@ -167,10 +167,10 @@
         "noMatches": {
           "type": "string"
         },
-        "trigger": {
+        "user": {
           "type": "string"
         },
-        "user": {
+        "trigger": {
           "type": "string"
         },
         "tokens": {

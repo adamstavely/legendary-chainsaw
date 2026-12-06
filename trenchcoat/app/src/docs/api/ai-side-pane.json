@@ -1090,6 +1090,7 @@
      "model-picker",
      "model-settings",
      "prompt-library",
+     "internal/composer-queue",
      "chat-history",
      "claim-answer",
      "prompt-starters",
@@ -1149,6 +1150,7 @@
      "model-settings",
      "segmented-control",
      "prompt-library",
+     "internal/composer-queue",
      "chat-history",
      "internal/chat-history-parts",
      "claim-answer",
@@ -1263,6 +1265,7 @@
      "model-settings",
      "segmented-control",
      "prompt-library",
+     "internal/composer-queue",
      "chat-history",
      "internal/chat-history-parts",
      "internal/chat-rows",
@@ -1534,6 +1537,7 @@
      "internal/answer-passage",
      "chat-composer",
      "mention-picker",
+     "internal/composer-queue",
      "internal/popover",
      "internal/chat-rows",
      "internal/agent-status",
@@ -1661,6 +1665,7 @@
     "CSS (model-settings)",
     "CSS (segmented-control)",
     "CSS (prompt-library)",
+    "CSS (internal/composer-queue › composerQueueCss)",
     "CSS (internal/popover › popoverCss)",
     "CSS (chat-history)",
     "CSS (internal/agent-status › agentStatusCss)",
@@ -1673,7 +1678,7 @@
   "windowed": false
  },
  "size": {
-  "min": 630953,
-  "gzip": 165693
+  "min": 642184,
+  "gzip": 167662
  }
 }
