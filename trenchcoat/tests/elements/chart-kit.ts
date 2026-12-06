@@ -31,7 +31,7 @@ export async function chartMenu(el: Element, item: string) {
 export const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent!.trim();
 
-export function chartBasics(o: { tag: string; ui: string; kind: string; make: MakeChart; marks: number; firstRead: RegExp }) {
+export function chartBasics(o: { tag: string; ui: string; kind: string; make: MakeChart; marks: number; firstRead: RegExp; /** Table rows, where they aren't one per mark (a column per series) */ rows?: number }) {
   test(`the shell, a plot named by the heading and described in words, one tab stop`, async () => {
     const el = await drawn(await o.make({}));
     expect(el.tagName.toLowerCase()).toBe(o.tag);
@@ -80,7 +80,7 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
   test("the ⋮ menu: View table swaps the drawing for the numbers, and says View as chart; a prevented tc-view-change keeps the chart", async () => {
     const el = await drawn(await o.make({ still: true }));
     // A screen reader always has the table
-    expect(el.querySelectorAll(".tc-sr-only table tbody tr").length).toBe(o.marks);
+    expect(el.querySelectorAll(".tc-sr-only table tbody tr").length).toBe(o.rows ?? o.marks);
     const more = el.querySelector<HTMLButtonElement>(".tc-chart__more")!;
     expect(more.getAttribute("aria-haspopup")).toBe("menu");
     expect(more.getAttribute("aria-expanded")).toBe("false");
@@ -106,7 +106,7 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
     await settle();
     expect(el.view).toBe("table");
     expect(el.querySelector(".tc-chart__svg")).toBeNull();
-    expect(el.querySelectorAll(".tc-chart__scroll tbody tr").length).toBe(o.marks);
+    expect(el.querySelectorAll(".tc-chart__scroll tbody tr").length).toBe(o.rows ?? o.marks);
     el.querySelector<HTMLButtonElement>(".tc-chart__more")!.click();
     await settle();
     expect(el.querySelector(".tc-chart__menu .tc-chart__toggle")!.textContent!.trim()).toBe("View as chart");

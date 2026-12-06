@@ -121,9 +121,11 @@ describe("tc-line-chart", () => {
     at("pointermove", 0.6);
     at("pointerup", 0.6);
     await settle();
-    const rows = () => el.querySelectorAll(".tc-sr-only tbody tr").length;
+    // The marks the keyboard reaches follow the zoom; the table, like the CSV, keeps every x
+    const rows = () => (el as unknown as { model: { events: unknown[] } }).model.events.length;
     expect(rows()).toBeLessThan(5);
     expect(rows()).toBeGreaterThan(1);
+    expect(el.querySelectorAll(".tc-sr-only tbody tr")).toHaveLength(5);
     el.querySelector<HTMLButtonElement>(".tc-chart__reset")!.click();
     await settle();
     expect(rows()).toBe(5);
@@ -155,7 +157,12 @@ describe("tc-line-chart", () => {
     // The axis grows to hold the band (GPU's top is 70 × 1.25): no edge goes above the plot's top
     const ys = bands.flatMap((b) => b.getAttribute("d")!.match(/-?\d+(\.\d+)?/g)!.map(Number).filter((_, i) => i % 2 === 1));
     expect(Math.min(...ys)).toBeGreaterThanOrEqual(9);
-    expect(el.querySelector(".tc-sr-only table tbody tr")!.textContent).toMatch(/GPU 42 min \(33\.6 min–52\.5 min\)/);
+    // The table and CSV give each band's edges columns of their own
+    const table = el.querySelector(".tc-sr-only table")!;
+    const cells = (r: Element) => [...r.children].map((c) => c.textContent!.trim());
+    expect(cells(table.querySelector("thead tr")!).slice(0, 4)).toEqual(["x", "GPU", "GPU low", "GPU high"]);
+    expect(cells(table.querySelector("tbody tr")!).slice(1, 4)).toEqual(["42 min", "33.6 min", "52.5 min"]);
+    expect(el.toCsv().split("\r\n")[0]).toMatch(/^x,GPU,GPU low,GPU high,/);
   });
 
   test("a wide table's band belongs to the emphasised series; stacked areas have none", async () => {

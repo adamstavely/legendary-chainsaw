@@ -249,7 +249,10 @@ describe("tc-bubble-chart: groups and stat tiles", () => {
     expect(el.querySelector(".tc-chart__value[data-strong]")).toBeNull();
     expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toMatch(/^5 points\. 3 groups\. /);
     // The table names each point's group
-    expect([...el.querySelectorAll(".tc-sr-only table th[scope=row]")].map((t) => t.textContent)).toContain("R1 · Fraud");
+    const table = el.querySelector(".tc-sr-only table")!;
+    expect([...table.querySelectorAll("thead th")].map((t) => t.textContent)[1]).toBe("Group");
+    const r1 = [...table.querySelectorAll("tbody tr")].find((r) => r.querySelector("th")!.textContent === "R1")!;
+    expect(r1.querySelector("td")!.textContent).toBe("Fraud");
     // The tooltip names it too
     key(plot(el), "ArrowRight");
     await settle();

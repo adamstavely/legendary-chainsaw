@@ -9,6 +9,10 @@ import "../../src/elements/bar-chart";
 import "../../src/elements/line-chart";
 import "../../src/elements/sunburst-chart";
 import "../../src/elements/sankey-chart";
+import "../../src/elements/combo-chart";
+import "../../src/elements/bubble-chart";
+import "../../src/elements/pie-chart";
+import "../../src/elements/bump-chart";
 import type { TcBarChart } from "../../src/elements/bar-chart";
 import type { TcLineChart } from "../../src/elements/line-chart";
 import type { TcSunburstChart } from "../../src/elements/sunburst-chart";
@@ -186,5 +190,129 @@ describe("chart downloads", () => {
     el.setAttribute("alt-text", "Genomics processed nearly twice as many samples as Imaging.");
     await settle();
     expect(read()).toMatch(/^Genomics processed nearly twice as many samples as Imaging\. Genomics 182/);
+  });
+});
+
+describe("the table view matches the CSV", () => {
+  /** The table view's text, a row per line: headings first, the Total row last */
+  const grid = (t: HTMLTableElement) => [...t.querySelectorAll("tr")].map((r) => [...r.querySelectorAll("th, td")].map((c) => c.textContent!.trim()));
+  /** The CSV's cells, a row per line */
+  const csv = (el: HTMLElement) =>
+    (el as unknown as { toCsv(): string })
+      .toCsv()
+      .trim()
+      .split("\r\n")
+      .map((l) => l.split(","));
+  const chart = <T extends HTMLElement>(tag: string, tpl: ReturnType<typeof html>) =>
+    fixture<HTMLElement>(html`<div style="width: 640px">${tpl}</div>`)
+      .then((w) => w.querySelector<T>(tag)!)
+      .then(drawn);
+  /** Same headings and row headings; every cell under the same column */
+  const sameShape = (table: string[][], file: string[][]) => {
+    expect(table.map((r) => r.length)).toEqual(file.map((r) => r.length));
+    expect(table[0]).toEqual(file[0]);
+    expect(table.map((r) => r[0])).toEqual(file.map((r) => r[0]));
+  };
+  const PARTITIONS = ["2026-01", "2026-02", "2026-03"].flatMap((x, k) => [
+    { x, series: "GPU", y: [42, 48, 61][k] },
+    { x, series: "CPU", y: [12, 14, 13][k] },
+    { x, series: "High memory", y: [25, 22, 28][k] },
+  ]);
+
+  test("a line chart with three series: a row per month, a column per series – x | GPU | CPU | High memory", async () => {
+    const el = await chart<TcLineChart>("tc-line-chart", html`<tc-line-chart heading="Median queue time" unit=" min" .data=${PARTITIONS} .series=${"series"} still></tc-line-chart>`);
+    const t = grid(await showTable(el));
+    expect(t).toEqual([
+      ["x", "GPU", "CPU", "High memory"],
+      ["Jan", "42 min", "12 min", "25 min"],
+      ["Feb", "48 min", "14 min", "22 min"],
+      ["Mar", "61 min", "13 min", "28 min"],
+    ]);
+    sameShape(t, csv(el));
+    // The screen reader's table, always there under the chart, has the same columns
+    await chartMenu(el, ".tc-chart__toggle");
+    await settle();
+    const hidden = el.querySelector<HTMLTableElement>(".tc-chart__plot ~ .tc-sr-only table")!;
+    expect(grid(hidden)).toEqual(t);
+    expect([...hidden.querySelectorAll("thead th")].every((th) => th.getAttribute("scope") === "col")).toBe(true);
+    expect([...hidden.querySelectorAll("tbody th")].every((th) => th.getAttribute("scope") === "row")).toBe(true);
+    expect(hidden.querySelector("caption")!.textContent).toBe("Median queue time");
+  });
+
+  test("a bar chart with two series: a row per category, a column per series, each series' total", async () => {
+    const rows = [
+      { x: "Genomics", series: "2025", y: 120 },
+      { x: "Genomics", series: "2026", y: 182 },
+      { x: "Imaging", series: "2025", y: 80 },
+      { x: "Imaging", series: "2026", y: 96 },
+    ];
+    const el = await chart<TcBarChart>("tc-bar-chart", html`<tc-bar-chart heading="Samples" .data=${rows} .series=${"series"} still></tc-bar-chart>`);
+    const t = grid(await showTable(el));
+    expect(t).toEqual([
+      ["Category", "2025", "2026"],
+      ["Genomics", "120", "182"],
+      ["Imaging", "80", "96"],
+      ["Total", "200", "278"],
+    ]);
+    expect(csv(el)).toEqual(t);
+  });
+
+  test("a single-series bar chart stays label | value", async () => {
+    const el = await bar();
+    expect(grid(await showTable(el))[0]).toEqual(["Category", "Value"]);
+  });
+
+  test("a combo chart: a column per field, each in its own axis' format", async () => {
+    const rows = [
+      { q: "Q1", spend: 1200, margin: 0.4 },
+      { q: "Q2", spend: 1500, margin: 0.35 },
+    ];
+    const el = await chart<HTMLElement>(
+      "tc-combo-chart",
+      html`<tc-combo-chart heading="Spend and margin" .data=${rows} .x=${"q"} .bars=${["spend"]} .lines=${["margin"]} .seriesLabels=${{ spend: "Spend", margin: "Margin" }} still></tc-combo-chart>`,
+    );
+    const t = grid(await showTable(el));
+    expect(t[0]).toEqual(["Category", "Spend", "Margin"]);
+    expect(t.slice(1, 3).map((r) => r[0])).toEqual(["Q1", "Q2"]);
+    sameShape(t, csv(el));
+    expect(csv(el)[1]).toEqual(["Q1", "1200", "0.4"]);
+  });
+
+  test("a scatter: point | group | x | y", async () => {
+    const pts = [
+      { label: "Run 1", x: 1, y: 3, lab: "A" },
+      { label: "Run 2", x: 2, y: 5, lab: "B" },
+    ];
+    const el = await chart<HTMLElement>("tc-bubble-chart", html`<tc-bubble-chart heading="Runs" .data=${pts} .group=${"lab"} x-label="Hours" y-label="Score" still></tc-bubble-chart>`);
+    const t = grid(await showTable(el));
+    expect(t[0]).toEqual(["Point", "Group", "Hours", "Score"]);
+    expect(t[1]).toEqual(["Run 1", "A", "1", "3"]);
+    expect(csv(el).slice(0, 3)).toEqual([["Point", "Group", "Hours", "Score"], ["Run 1", "A", "1", "3"], ["Run 2", "B", "2", "5"]]);
+  });
+
+  test("a pie: item | value", async () => {
+    const el = await chart<HTMLElement>("tc-pie-chart", html`<tc-pie-chart heading="Jobs" .data=${[{ label: "Pending", value: 4 }, { label: "Running", value: 6 }]} still></tc-pie-chart>`);
+    const t = grid(await showTable(el));
+    expect(t[0]).toEqual(["Item", "Value"]);
+    sameShape(t, csv(el));
+  });
+
+  test("a bump chart: a row per step, a column per item, its rank", async () => {
+    const rows = ["2025", "2026"].flatMap((x, k) => [
+      { x, series: "Genomics", rank: [1, 2][k] },
+      { x, series: "Imaging", rank: [2, 1][k] },
+    ]);
+    const el = await chart<HTMLElement>("tc-bump-chart", html`<tc-bump-chart heading="Ranking" .data=${rows} still></tc-bump-chart>`);
+    const t = grid(await showTable(el));
+    expect(t).toEqual([
+      ["Step", "Genomics", "Imaging"],
+      ["2025", "#1", "#2"],
+      ["2026", "#2", "#1"],
+    ]);
+    expect(csv(el)).toEqual([
+      ["Step", "Genomics", "Imaging"],
+      ["2025", "1", "2"],
+      ["2026", "2", "1"],
+    ]);
   });
 });
