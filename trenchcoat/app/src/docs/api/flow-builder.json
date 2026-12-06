@@ -41,8 +41,16 @@
      "name": "options",
      "attribute": null,
      "type": "FlowStepOption[]",
-     "default": "[ { id: \"ai\", kind: \"llm\", label: \"AI step\", description: \"Asks a model to write, sort or pull out\" }, { id: \"message\", kind: \"output\", label: \"Send message\", description: \"Emails or posts to people you choose\" }, { id: \"wait\", kind: \"wait\", label: \"Wait\", description: \"Pauses for a time or until something happens\" }, { id: \"if-else\", kind: \"condition\", label: \"If / else\", description: \"Splits into two paths by a rule\", branches: [\"If\", \"Else\"] }, { id: \"approval\", kind: \"approval\", label: \"Approval\", description: \"Waits for a person to approve\" }, ]",
-     "description": "The steps the + menu offers",
+     "default": "[ { id: \"ai\", kind: \"llm\", group: \"ai\", label: \"AI step\", description: \"Asks a model to write, sort or pull out\", keywords: \"llm model classify summarise extract\" }, { id: \"message\", kind: \"output\", group: \"output\", label: \"Send message\", description: \"Emails or posts to people you choose\", keywords: \"email notify post\" }, { id: \"wait\", kind: \"wait\", group: \"logic\", label: \"Wait\", description: \"Pauses for a time or until something happens\", keywords: \"delay sleep timer\" }, { id: \"if-else\", kind: \"condition\", group: \"logic\", label: \"If / else\", description: \"Splits into two paths by a rule\", branches: [\"If\", \"Else\"], keywords: \"condition branch\" }, { id: \"approval\", kind: \"approval\", group: \"people\", label: \"Approval\", description: \"Waits for a person to approve\", keywords: \"review sign off human\" }, ]",
+     "description": "The steps the + picker offers",
+     "readonly": false
+    },
+    {
+     "name": "groups",
+     "attribute": null,
+     "type": "StepPickerGroup[]",
+     "default": "defaultStepGroups",
+     "description": "The picker's groups, in order – the step picker's own by default (Triggers, AI, Tools, Logic, People, Output)",
      "readonly": false
     },
     {
@@ -50,7 +58,7 @@
      "attribute": null,
      "type": "Record<string, Partial<WorkflowKindInfo>>",
      "default": "{}",
-     "description": "Labels and icons for kinds, merged over the defaults",
+     "description": "Labels and icons for kinds, merged over the shared workflow kinds (also passed to the picker)",
      "readonly": false
     },
     {
@@ -263,15 +271,6 @@
     "--tc-line-height-normal",
     "--tc-line-height-snug",
     "--tc-line-height-tight",
-    "--tc-menu-bg",
-    "--tc-menu-item-font-size",
-    "--tc-menu-item-h",
-    "--tc-menu-item-hover",
-    "--tc-menu-item-px",
-    "--tc-menu-item-radius",
-    "--tc-menu-padding",
-    "--tc-menu-radius",
-    "--tc-menu-shadow",
     "--tc-pill-font-size",
     "--tc-pill-font-weight",
     "--tc-pill-h",
@@ -312,8 +311,7 @@
     "--tc-tone-violet-solid",
     "--tc-tracking-caps",
     "--tc-tray-inset",
-    "--tc-tray-radius",
-    "--tc-z-dropdown"
+    "--tc-tray-radius"
    ]
   }
  ],
@@ -321,7 +319,7 @@
   {
    "name": "defaultFlowOptions",
    "signature": "defaultFlowOptions: FlowStepOption[]",
-   "description": "The + menu's steps – replace with your own"
+   "description": "The + picker's steps – replace with your own"
   },
   {
    "name": "flowPlaceOf",
@@ -406,6 +404,7 @@
     "trigger",
     "flow",
     "options",
+    "groups",
     "kinds",
     "statuses",
     "statusLabels"
@@ -509,23 +508,6 @@
     ]
    },
    {
-    "id": "container-units",
-    "name": "Container query units (cqi, cqw…)",
-    "bcd": "css.types.length.container_query_length_units",
-    "versions": {
-     "chrome": "105",
-     "edge": "105",
-     "firefox": "110",
-     "safari": "16",
-     "safari_ios": "16"
-    },
-    "progressive": false,
-    "why": "Sizes relative to the component's own width.",
-    "via": [
-     "itself"
-    ]
-   },
-   {
     "id": "container-size",
     "name": "Container size queries",
     "bcd": "css.at-rules.container",
@@ -540,7 +522,25 @@
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
      "itself",
+     "step-picker",
      "workflow-canvas"
+    ]
+   },
+   {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "internal/popover"
     ]
    },
    {
@@ -575,6 +575,7 @@
     },
     "progressive": false,
     "via": [
+     "step-picker",
      "workflow-canvas"
     ]
    },
@@ -592,6 +593,7 @@
     "progressive": false,
     "via": [
      "itself",
+     "internal/popover",
      "workflow-canvas"
     ]
    },
@@ -626,6 +628,7 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
+     "step-picker",
      "internal/base",
      "workflow-canvas",
      "tokens.css"
@@ -644,7 +647,42 @@
     },
     "progressive": false,
     "via": [
+     "internal/popover",
      "workflow-canvas"
+    ]
+   },
+   {
+    "id": "scrollbar-width",
+    "name": "scrollbar-width",
+    "bcd": "css.properties.scrollbar-width",
+    "versions": {
+     "chrome": "121",
+     "edge": "121",
+     "firefox": "64",
+     "safari": "18.2",
+     "safari_ios": "18.2"
+    },
+    "progressive": true,
+    "without": "Scrollbars keep the browser's default width.",
+    "via": [
+     "step-picker"
+    ]
+   },
+   {
+    "id": "popover",
+    "name": "Popover API",
+    "bcd": "api.HTMLElement.popover",
+    "versions": {
+     "chrome": "114",
+     "edge": "114",
+     "firefox": "125",
+     "safari": "17",
+     "safari_ios": "18.3"
+    },
+    "progressive": true,
+    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
+    "via": [
+     "internal/popover"
     ]
    },
    {
@@ -679,8 +717,10 @@
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
      "itself",
+     "step-picker",
      "internal/card-head",
      "internal/kit",
+     "internal/popover",
      "workflow-canvas",
      "tokens.css"
     ]
@@ -688,31 +728,35 @@
   ]
  },
  "runtime": {
-  "timers": [],
-  "frames": [],
+  "timers": [
+   "setTimeout (internal/popover › PopoverController)"
+  ],
+  "frames": [
+   "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
+  ],
   "animations": 4,
   "observers": [
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
+   "ResizeObserver (internal/popover › PopoverController)",
    "ResizeObserver (workflow-canvas)"
   ],
   "clock": [],
-  "listeners": [
-   "document pointerdown"
-  ],
+  "listeners": [],
   "pauses": {
    "offscreen": [],
    "hidden": [],
    "reducedMotion": [
     "CSS",
     "CSS (internal/kit › kitCss)",
+    "CSS (internal/popover › popoverCss)",
     "CSS (workflow-canvas)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 82945,
-  "gzip": 22035
+  "min": 107635,
+  "gzip": 29616
  }
 }

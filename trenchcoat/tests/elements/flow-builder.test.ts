@@ -1,6 +1,6 @@
 /*
- * <tc-flow-builder> in real browsers: the trigger, steps and If / else paths, the + menu adding a step where it was
- * pressed, renaming, moving and removing, undo and redo, the one tab stop, a test run's light and statuses, read-only,
+ * <tc-flow-builder> in real browsers: the trigger, steps and If / else paths, the + opening tc-step-picker and adding a
+ * step where it was pressed, shared kind labels, renaming, moving and removing, undo and redo, the one tab stop, a test run's light and statuses, read-only,
  * the narrow layout, the React wrapper and axe in both looks and both themes.
  */
 import { html } from "lit";
@@ -22,6 +22,7 @@ import {
   type FlowStep,
   type TcFlowBuilder,
 } from "../../src/elements/flow-builder";
+import type { TcStepPicker } from "../../src/elements/step-picker";
 import { FlowBuilder } from "../../src/elements/react/flow-builder";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
@@ -88,49 +89,110 @@ describe("tc-flow-builder", () => {
     expect(flowPlaceOf(FLOW, "nope")).toBeNull();
   });
 
-  test("a + opens the menu; picking adds the step there, focuses it and says so; preventDefault keeps the flow", async () => {
+  const picker = (el: Element) => el.querySelector<TcStepPicker>("tc-step-picker")!;
+  const option = (el: Element, label: string) => [...el.querySelectorAll<HTMLElement>(".ui-stp__option")].find((o) => o.textContent!.includes(label))!;
+
+  test("a + opens the step picker by it; picking adds the step there, focuses it and says so; preventDefault keeps the flow", async () => {
     const el = await make();
     const seen = changes(el);
+    const leaked: string[] = [];
+    for (const n of ["tc-pick", "tc-open-change", "tc-query-change"]) el.parentElement!.addEventListener(n, () => leaked.push(n));
+    expect(picker(el).open).toBe(false);
     nav(el, "add:root:1").click();
     await settle();
-    const menu = el.querySelector(".ui-flb__menu")!;
-    expect(menu.getAttribute("role")).toBe("menu");
+    expect(picker(el).open).toBe(true);
+    expect(picker(el).anchor).toBe(nav(el, "add:root:1"));
     expect(nav(el, "add:root:1").getAttribute("aria-expanded")).toBe("true");
-    await expect.poll(() => document.activeElement?.classList.contains("ui-flb__menu-item")).toBe(true);
-    key(document.activeElement!, "ArrowDown");
-    expect((document.activeElement as HTMLElement).textContent).toContain("Send message");
-    key(document.activeElement!, "ArrowUp");
-    [...menu.querySelectorAll<HTMLElement>(".ui-flb__menu-item")].find((b) => b.textContent!.includes("If / else"))!.click();
+    expect(nav(el, "add:root:1").getAttribute("aria-haspopup")).toBe("dialog");
+    expect(nav(el, "add:root:1").getAttribute("aria-controls")).toBe(picker(el).id);
+    expect(el.querySelector(".ui-stp__pop")!.textContent).toContain("After Sort the request");
+    // The default options, under the step picker's groups, with the shared kind icons
+    expect([...el.querySelectorAll(".ui-stp__group-label")].map((g) => g.textContent)).toEqual(["AI", "Logic", "People", "Output"]);
+    expect(option(el, "Wait").dataset.kind).toBe("wait");
+    await expect.poll(() => document.activeElement?.classList.contains("ui-stp__input")).toBe(true);
+    const input = document.activeElement as HTMLInputElement;
+    input.value = "split";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    await settle();
+    expect([...el.querySelectorAll<HTMLElement>(".ui-stp__option")].map((o) => o.dataset.id)).toEqual(["if-else"]);
+    key(input, "Enter");
     await settle();
     expect(seen.at(-1)!.change).toBe("add");
     expect(titles(el.flow)).toEqual(["Sort the request", "If / else", "Is it a factual error?", "Log it"]);
     expect(el.flow[1].branches!.map((b) => b.label)).toEqual(["If", "Else"]);
-    expect(el.querySelector(".ui-flb__menu")).toBeNull();
+    expect(picker(el).open).toBe(false);
+    expect(el.querySelector(".ui-stp__pop")).toBeNull();
     await expect.poll(() => (document.activeElement as HTMLElement).dataset.nav).toBe(`step:${el.flow[1].id}`);
     expect(el.querySelector('[role="status"]')!.textContent).toBe("Added If / else after Sort the request");
+    expect(leaked).toEqual([]);
+
+    // What was added comes back as Recent
+    nav(el, "add:root:0").click();
+    await settle();
+    expect(el.querySelector(".ui-stp__group-label")!.textContent).toBe("Recent");
 
     el.addEventListener("tc-flow-change", (e) => e.preventDefault(), { once: true });
+    option(el, "AI step").click();
+    await settle();
+    expect(flowCount(el.flow)).toBe(7);
     nav(el, "add:yes:0").click();
     await settle();
-    el.querySelector<HTMLElement>(".ui-flb__menu-item")!.click();
+    el.addEventListener("tc-flow-change", (e) => e.preventDefault(), { once: true });
+    option(el, "Approval").click();
     await settle();
     expect(el.flow[2].branches![0].steps.length).toBe(2);
+    expect(picker(el).open).toBe(false);
   });
 
-  test("Escape closes the menu and returns focus to its +; a click outside closes it", async () => {
+  test("options take their own groups; ungrouped ones go under Other steps, and only-ungrouped ones under Steps", async () => {
+    const el = await make();
+    el.options = [
+      { id: "lookup", kind: "tool", group: "tools", label: "Look up the article", tool: "CMS" },
+      { id: "slack", kind: "output", label: "Tell the desk" },
+    ];
+    nav(el, "add:root:0").click();
+    await settle();
+    expect([...el.querySelectorAll(".ui-stp__group-label")].map((g) => g.textContent)).toEqual(["Tools", "Other steps"]);
+    expect(el.querySelector(".ui-stp__tool")!.textContent).toBe("CMS");
+    el.options = [{ id: "slack", kind: "output", label: "Tell the desk" }];
+    await settle();
+    expect([...el.querySelectorAll(".ui-stp__group-label")].map((g) => g.textContent)).toEqual(["Steps"]);
+    option(el, "Tell the desk").click();
+    await settle();
+    expect(el.flow[0]).toMatchObject({ kind: "output", title: "Tell the desk" });
+  });
+
+  test("Escape closes the picker and returns focus to its +; a click outside closes it; the same + toggles it", async () => {
     const el = await make();
     nav(el, "add:root:0").click();
     await settle();
-    await expect.poll(() => document.activeElement?.classList.contains("ui-flb__menu-item")).toBe(true);
+    await expect.poll(() => document.activeElement?.classList.contains("ui-stp__input")).toBe(true);
     key(document.activeElement!, "Escape");
     await settle();
-    expect(el.querySelector(".ui-flb__menu")).toBeNull();
+    expect(picker(el).open).toBe(false);
+    expect(el.querySelector(".ui-stp__pop")).toBeNull();
     await expect.poll(() => (document.activeElement as HTMLElement).dataset.nav).toBe("add:root:0");
+    expect(nav(el, "add:root:0").getAttribute("aria-expanded")).toBe("false");
     nav(el, "add:root:0").click();
     await settle();
     document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, composed: true }));
     await settle();
-    expect(el.querySelector(".ui-flb__menu")).toBeNull();
+    expect(picker(el).open).toBe(false);
+    nav(el, "add:root:0").click();
+    await settle();
+    nav(el, "add:root:0").click();
+    await settle();
+    expect(picker(el).open).toBe(false);
+  });
+
+  test("step kinds use the shared workflow labels and icons, and the page's own kinds reach the picker", async () => {
+    const el = await make("standard", [{ id: "w", kind: "wait", title: "Wait a day" }, { id: "o", kind: "output", title: "Log it" }]);
+    expect([...el.querySelectorAll(".ui-flb__step:not([data-trigger]) .ui-flb__kind")].map((k) => k.textContent)).toEqual(["Wait", "Output"]);
+    el.kinds = { output: { label: "Message" } };
+    el.options = [{ id: "m", kind: "output", group: "output", label: "Send message" }];
+    await settle();
+    expect(el.querySelector('.ui-flb__step[data-kind="output"] .ui-flb__kind')!.textContent).toBe("Message");
+    expect(picker(el).kinds).toBe(el.kinds);
   });
 
   test("↑ / ↓, Home and End move the tab stop through steps, path names and + buttons in reading order", async () => {
@@ -323,7 +385,7 @@ describe("tc-flow-builder", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with a run and the menu open`, async () => {
+    test(`axe (${theme}): no violations in either look, with a run and the picker open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-flow-builder look="standard" heading="Corrections" .flow=${FLOW} .statuses=${{ classify: "done", factual: "done", draft: "running", reply: "skipped" }}></tc-flow-builder>
         <tc-flow-builder look="clean" heading="Corrections, clean" .flow=${FLOW}></tc-flow-builder>

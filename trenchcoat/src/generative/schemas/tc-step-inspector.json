@@ -110,7 +110,8 @@
             "llm",
             "output",
             "tool",
-            "trigger"
+            "trigger",
+            "wait"
           ]
         },
         {
