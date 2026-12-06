@@ -208,9 +208,11 @@ describe("tc-assistant-setup", () => {
     const el = await make({ answers: { goal: "survey", role: "steward" } });
     const asked: SetupAnswers[] = [];
     let fail = true;
+    // Each run waits until the test lets it go, so the skeleton is there to see however slow the runner is
+    let release = () => {};
     el.recommend = async (answers) => {
       asked.push(answers);
-      await new Promise((r) => setTimeout(r, 30));
+      if (fail) await new Promise<void>((r) => (release = r));
       if (fail) throw new Error("no");
       return { templates: [{ id: answers.goal!, label: `For ${answers.goal}` }] };
     };
@@ -218,6 +220,7 @@ describe("tc-assistant-setup", () => {
     await settle();
     expect(el.querySelector(".ui-asu__pending")!.getAttribute("aria-busy")).toBe("true");
     expect(button(el, "Start").disabled).toBe(true);
+    release();
     await expect.poll(() => text(el.querySelector(".ui-asu__failed p"))).toBe("Couldn't put a setup together.");
     fail = false;
     button(el, "Try again").click();
