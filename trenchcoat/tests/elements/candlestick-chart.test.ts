@@ -28,9 +28,9 @@ const DAYS = [
   { date: "2026-10-06", open: -79.3, high: -79.0, low: -79.9, close: -79.6, door: 5 },
 ];
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcCandlestickChart>(
-    html`<div style="width: 600px"><tc-candlestick-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Freezer B" .data=${o.data ?? DAYS}></tc-candlestick-chart></div>`,
+    html`<div style="width: 600px"><tc-candlestick-chart ?bare=${o.bare} ?still=${o.still} heading="Freezer B" .data=${o.data ?? DAYS}></tc-candlestick-chart></div>`,
   ).then((w) => w.querySelector("tc-candlestick-chart")!);
 const candles = (el: Element) => [...el.querySelectorAll<SVGGElement>(".ui-cdl__candle")];
 
@@ -167,7 +167,7 @@ const CANDLE_NOTES = [
   { kind: "forecast", from: "2026-10-05", label: "Projected" },
 ] as TcCandlestickChart["annotations"];
 const makeCandleNotes = (scheme = "light", props: Partial<TcCandlestickChart> = {}) =>
-  fixture<HTMLElement>(html`<div style=${`width: 600px; color-scheme: ${scheme}`}><tc-candlestick-chart look="clean" still heading="Freezer B" .data=${DAYS}></tc-candlestick-chart></div>`).then(async (w) => {
+  fixture<HTMLElement>(html`<div style=${`width: 600px; color-scheme: ${scheme}`}><tc-candlestick-chart still heading="Freezer B" .data=${DAYS}></tc-candlestick-chart></div>`).then(async (w) => {
     const el = w.querySelector<TcCandlestickChart>("tc-candlestick-chart")!;
     Object.assign(el, props);
     return drawn(el);

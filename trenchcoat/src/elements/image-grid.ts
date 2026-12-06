@@ -16,8 +16,7 @@ import { clamp } from "./internal/util";
  * generates, with its progress when the app knows it), done or failed (with Try again). A done tile has a floating
  * row of actions – Regenerate, Upscale, Compare, Download – and an alt-text line under it that is required and
  * editable. Compare puts two tiles on top of each other with a divider you drag (or move with the arrow keys) to wipe
- * from one to the other. Standard puts the header on a gray tray, then the white card, then the summary on the tray.
- * Clean drops the tray: one white card whose first row is the header and whose last row holds the summary.
+ * from one to the other. One white card whose first row is the header and whose last row holds the summary.
  *
  *   <tc-image-grid heading="Lighthouse at dusk" .tiles=${tiles} @tc-regenerate=${(e) => regenerate(e.detail.tile)}></tc-image-grid>
  *
@@ -126,7 +125,7 @@ async function saveImage(src: string, filename: string, keep: (url: string) => b
   a.remove();
 }
 
-/* ---------- Icons: 24px line glyphs – thinner in Clean ---------- */
+/* ---------- Icons: 24px line glyphs ---------- */
 
 const glyph = (d: string, className = "") =>
   html`<svg viewBox="0 0 24 24" class=${["ui-igrid__glyph", className].filter(Boolean).join(" ")} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
@@ -792,10 +791,8 @@ export class TcImageGrid extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const pair = this.pair;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: svg`<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>`,
       title: this.heading,
@@ -805,7 +802,7 @@ export class TcImageGrid extends TcElement {
     const body = html`<div class="ui-igrid__body">${pair ? this.renderCompare(pair) : this.renderGrid()}</div>`;
     const foot = this.renderFoot(pair);
     return html`
-      ${clean ? html`<div class="ui-igrid__card">${head}${body}${foot}</div>` : html`${head}<div class="ui-igrid__card">${body}</div>${foot}`}
+      ${html`<div class="ui-igrid__card">${head}${body}${foot}</div>`}
       <span class="ui-igrid__sr" id=${`${this.uid}-keys`}>${this.openable ? "Space to open, " : ""}Enter for actions, F2 to edit alt text, R regenerate, U upscale, C compare, D download</span>
       <span class="ui-igrid__sr" role="status">${this.said}</span>
     `;
@@ -813,29 +810,7 @@ export class TcImageGrid extends TcElement {
 
   static override css = /* css */ `
 /* Colors and motion as variables – override them on [data-ui="igrid"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="igrid"] {
-  /* The empty and pending tiles: a faint well */
-  --tc-image-grid-well: var(--tc-surface-well);
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 560px;
-  min-width: 0;
-  /* A gray tray: the header on it, the white card, the summary below */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors and motion as variables – override them on [data-ui="igrid"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="igrid"] {
+[data-ui="igrid"] {
   --tc-image-grid-well: var(--tc-fill-subtle);
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   box-sizing: border-box;
@@ -860,25 +835,17 @@ export class TcImageGrid extends TcElement {
 :where([data-ui="igrid"]) svg { display: block; flex: none; }
 [data-ui="igrid"] button:focus-visible, .ui-igrid__handle:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-igrid__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* Icons: 24px line glyphs drawn at 16px – thinner in Clean */
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-/* The white card */
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__card { min-width: 0; border-radius: var(--tc-radius-2xl); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-igrid__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* One white card – the edge is a shadow, not a border; the last row sits inside it */
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__card { min-width: 0; overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-igrid__card { min-width: 0; overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 /* The prompt under the header's title: two lines at most */
 .ui-igrid__prompt { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-/* ----- The grid ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__body { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__body { padding: 0 var(--tc-space-3) var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__grid { display: grid; gap: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__grid { display: grid; gap: var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__row { display: grid; grid-template-columns: repeat(var(--tc-image-grid-cols, 2), minmax(0, 1fr)); gap: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__row { display: grid; grid-template-columns: repeat(var(--tc-image-grid-cols, 2), minmax(0, 1fr)); gap: var(--tc-space-2-5); }
+.ui-igrid__body { padding: 0 var(--tc-space-3) var(--tc-space-2); }
+.ui-igrid__grid { display: grid; gap: var(--tc-space-2-5); }
+.ui-igrid__row { display: grid; grid-template-columns: repeat(var(--tc-image-grid-cols, 2), minmax(0, 1fr)); gap: var(--tc-space-2-5); }
 .ui-igrid__tile { position: relative; min-width: 0; border-radius: var(--tc-radius-lg); outline: none; animation: ui-igrid-in var(--tc-duration-slow) var(--tc-ease-move) both; }
 .ui-igrid__tile:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__tile { border-radius: var(--tc-radius-md); }
+.ui-igrid__tile { border-radius: var(--tc-radius-md); }
 /* The image: the tile's ratio, rounded, with a hairline that keeps light images off the white card */
 .ui-igrid__media { position: relative; display: grid; place-items: center; aspect-ratio: var(--tc-image-grid-ratio, 1); overflow: hidden; border-radius: inherit; background: var(--tc-image-grid-well); }
 .ui-igrid__media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--tc-border-subtle); pointer-events: none; }
@@ -907,12 +874,11 @@ export class TcImageGrid extends TcElement {
 .ui-igrid__state-text { display: flex; gap: var(--tc-space-1); justify-content: center; flex-wrap: wrap; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-igrid__pct { font-variant-numeric: tabular-nums; color: var(--tc-text-secondary); }
 .ui-igrid__spark { color: var(--tc-icon-muted); animation: ui-igrid-twinkle var(--tc-duration-shimmer) var(--tc-ease-in-out) infinite; }
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__spark { color: var(--tc-text-secondary); }
 /* The progress bar along the bottom edge */
 .ui-igrid__bar { position: absolute; left: var(--tc-space-3); right: var(--tc-space-3); bottom: var(--tc-space-3); height: 3px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__bar { height: 2px; }
+.ui-igrid__bar { height: 2px; }
 .ui-igrid__bar > span { position: absolute; inset: 0; border-radius: inherit; background: var(--tc-text-primary); transform-origin: left; transition: transform var(--tc-duration-base) linear; }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__bar > span { background: var(--tc-accent); }
+.ui-igrid__bar > span { background: var(--tc-accent); }
 .ui-igrid__bar[data-indeterminate] > span { animation: ui-igrid-slide var(--tc-duration-shimmer) var(--tc-ease-in-out) infinite; }
 [data-ui="igrid"][data-offscreen] .ui-igrid__bar > span { animation-play-state: paused; }
 /* ----- Failed ----- */
@@ -937,7 +903,7 @@ export class TcImageGrid extends TcElement {
 .ui-igrid__alt { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; height: var(--tc-control-h-sm); margin-top: var(--tc-space-1-5); }
 .ui-igrid__alt-tag { flex: none; height: var(--tc-pill-h); padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-pill-h); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; color: var(--tc-text-muted); }
 .ui-igrid__alt-text { display: block; align-items: center; gap: var(--tc-space-1); flex: 1; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__alt-text { color: var(--tc-text-muted); }
+.ui-igrid__alt-text { color: var(--tc-text-muted); }
 .ui-igrid__alt-text[data-missing] { display: flex; color: var(--tc-status-warning-fg); }
 .ui-igrid__alt-text[data-missing] .ui-igrid__glyph { width: 14px; height: 14px; }
 .ui-igrid__edit { flex: none; }
@@ -952,7 +918,7 @@ export class TcImageGrid extends TcElement {
 /* ----- Compare: the second image wipes over the first up to the divider ----- */
 .ui-igrid__compare { animation: ui-igrid-in var(--tc-duration-slow) var(--tc-ease-move) both; }
 .ui-igrid__stage { position: relative; aspect-ratio: var(--tc-image-grid-ratio, 1); overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-image-grid-well); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__stage { border-radius: var(--tc-radius-md); }
+.ui-igrid__stage { border-radius: var(--tc-radius-md); }
 .ui-igrid__cmp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 .ui-igrid__cmp-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--tc-image-grid-split, 50%)); }
 .ui-igrid__cmp-tag { position: absolute; top: var(--tc-space-2); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: color-mix(in srgb, var(--tc-surface-raised) 90%, transparent); box-shadow: var(--tc-shadow-control); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); color: var(--tc-text-primary); white-space: nowrap; pointer-events: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -962,28 +928,21 @@ export class TcImageGrid extends TcElement {
 .ui-igrid__divider { position: absolute; top: 0; bottom: 0; left: var(--tc-image-grid-split, 50%); width: 2px; transform: translateX(-50%); background: var(--tc-gray-0); box-shadow: 0 0 0 0.5px var(--tc-shadow-color-strong); }
 .ui-igrid__handle { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid transparent; border-radius: var(--tc-radius-full); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); cursor: ew-resize; transform: translate(-50%, -50%); transition: transform var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-igrid__stage[data-dragging] .ui-igrid__handle { transform: translate(-50%, -50%) scale(1.08); }
-/* ----- The tray below the card (Standard) / the card's last row (Clean) ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 40px; padding: 0 var(--tc-space-2) 0 var(--tc-space-3); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 44px; margin-top: var(--tc-space-1); padding: 0 var(--tc-space-2) 0 var(--tc-space-3); border-top: 0.5px solid var(--tc-border-default); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
+.ui-igrid__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 44px; margin-top: var(--tc-space-1); padding: 0 var(--tc-space-2) 0 var(--tc-space-3); border-top: 0.5px solid var(--tc-border-default); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
 .ui-igrid__summary { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; animation: ui-igrid-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-igrid__summary > span { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }
 .ui-igrid__summary > .ui-igrid__clip { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ui-igrid__dot { color: var(--tc-text-disabled); }
 .ui-igrid__needs { color: var(--tc-status-warning-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__ok { width: 14px; height: 14px; stroke-width: 2.2; }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__ok { color: var(--tc-status-success-fg); }
+.ui-igrid__ok { color: var(--tc-status-success-fg); }
 .ui-igrid__muted { color: var(--tc-icon-muted); }
 .ui-igrid__working .ui-igrid__glyph { width: 14px; height: 14px; }
 .ui-igrid__foot-actions { display: flex; flex: none; gap: var(--tc-space-1); }
 .ui-igrid__foot-actions:empty { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__foot-btn { height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); animation: ui-igrid-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__foot-btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__foot-btn[data-ghost] { background: none; box-shadow: none; color: var(--tc-action-ghost-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-igrid__foot-btn[data-ghost]:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__foot-btn { height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); line-height: var(--tc-line-height-normal); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); transition: box-shadow var(--tc-duration-quick) var(--tc-ease-standard); animation: ui-igrid-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__foot-btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__foot-btn[data-ghost] { background: none; box-shadow: none; color: var(--tc-action-ghost-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igrid__foot-btn[data-ghost]:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-igrid__foot-btn { height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); line-height: var(--tc-line-height-normal); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); transition: box-shadow var(--tc-duration-quick) var(--tc-ease-standard); animation: ui-igrid-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
+.ui-igrid__foot-btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
+.ui-igrid__foot-btn[data-ghost] { background: none; box-shadow: none; color: var(--tc-action-ghost-fg); }
+.ui-igrid__foot-btn[data-ghost]:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 @keyframes ui-igrid-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @keyframes ui-igrid-reveal { from { opacity: 0; filter: blur(12px); transform: scale(1.04); } to { opacity: 1; filter: none; transform: none; } }
 @keyframes ui-igrid-sweep { to { transform: translateX(100%); } }

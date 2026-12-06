@@ -16,7 +16,7 @@ import { lucide } from "./internal/icons";
  *     ends; narrow, the tab row scrolls
  *   · `status` is the tab showing (tc-status-change) and `mediaType` the body's type (tc-media-type-change)
  *   · a body may be text or any JSON value; JSON is pretty-printed
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-response-examples heading="GET /records/{id}" .examples=${[{ status: 200, body: record }, { status: 404 }]}></tc-response-examples>
  */
@@ -263,24 +263,8 @@ export class TcResponseExamples extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rex"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rex"] {
+/* One quiet white card */
+[data-ui="rex"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -300,7 +284,6 @@ export class TcResponseExamples extends TcElement {
 [data-ui="rex"] *, [data-ui="rex"] *::before, [data-ui="rex"] *::after { box-sizing: border-box; }
 :where([data-ui="rex"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="rex"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rex__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-rex__tabs { display: flex; gap: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-3) 0; overflow-x: auto; border-bottom: var(--tc-hairline) solid var(--tc-divider); scrollbar-width: thin; }
 .ui-rex__tab { position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-height: var(--tc-control-h-sm); padding: var(--tc-space-1-5) var(--tc-space-2-5); border-radius: var(--tc-radius-md) var(--tc-radius-md) 0 0; color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); white-space: nowrap; }
 .ui-rex__tab:hover { background: var(--tc-fill-hover); }

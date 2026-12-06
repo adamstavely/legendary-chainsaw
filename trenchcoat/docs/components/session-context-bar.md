@@ -9,7 +9,7 @@
 The session's declared terms kept in view – intent, knowledge mode, scope, review, posture, limits, deadline and budget
 
 - **Element:** `<tc-session-context-bar>`
-- **Size:** 12.5 KB gzip · 39.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 37.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,10 @@ doesn't pass unnoticed.
 4. **Meter** `.ui-scxb__meter` – how much is used, for a term like a budget
 5. **More** `.ui-scxb__more` – “+N more”: the terms that don't fit
 
-## Looks
+## Appearance
 
-Standard is a gray tray strip with each term on its own white pill, the label in the caption style. Clean is a white
-strip with the terms as plain text between hairlines, regular-weight values and quieter labels, as in a document
-header. In both, “+N more” is a quiet button, and its list is a menu card that floats above the page.
+A white strip with the terms as plain text between hairlines, regular-weight values and quieter labels, as in a
+document header. “+N more” is a quiet button, and its list is a menu card that floats above the page.
 
 ## Usage
 
@@ -191,7 +190,6 @@ export class SessionContextBarExample {
 | `meterWarn` | `meter-warn` | `number` | `0.75` | The meter's tone turns warning from this share used (default 0.75) |
 | `meterDanger` | `meter-danger` | `number` | `0.9` | … and danger from this share (default 0.9) |
 | `visibleCount` | – | `` | – | How many chips show: what fits, capped by `maxVisible` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -210,13 +208,13 @@ export class SessionContextBarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-session-context-bar-top` | `0px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-session-context-bar-top` | `0px` – not set; this fallback applies |
 
-#### Design tokens it reads (58)
+#### Design tokens it reads (54)
 
-`--tc-accent`, `--tc-accent-highlight`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-session-context-bar-tone`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-sticky`
+`--tc-accent`, `--tc-accent-highlight`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-session-context-bar-tone`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-sticky`
 
 #### Functions
 
@@ -320,7 +318,7 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -366,19 +364,18 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.6 KB | 6.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.7 KB | 6.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.8 KB** | **12.6 KB** |
-| With Lit – the first component on a page | 62.2 KB | 20.0 KB |
+| **Added to a page that already has Lit** | **37.5 KB** | **12.0 KB** |
+| With Lit – the first component on a page | 56.5 KB | 18.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -388,11 +385,11 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of terms replaced |
-| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.6 ms | terms: first render, 1,238 nodes; update 1.5 ms |
-| 1,000 items | 81 ms | terms: first render, 12,590 nodes; update 15 ms |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.0 ms | terms: first render, 1,238 nodes; update 1.4 ms |
+| 1,000 items | 67 ms | terms: first render, 12,590 nodes; update 16 ms |
 
-1,000 items of terms: 81 ms. It renders every item, so a first render passes 50 ms (a long task) at about 620 items – page or filter longer lists.
+1,000 items of terms: 67 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

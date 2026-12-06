@@ -20,7 +20,7 @@ import type { SegmentOption, SegmentValueChange } from "./segmented-control";
  *     missing ones say so under their fields, the first takes focus and the count is announced
  *   · the next run is worked out in `timeZone` (the browser's by default), from `now` or the element's own clock –
  *     nextRoutineRun() is exported for a page or a server that needs the same answer
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-routine-form time-zone="America/Los_Angeles" .value=${{ ...emptyRoutine(), name: "Weekly update" }}></tc-routine-form>
  */
@@ -519,7 +519,6 @@ export class TcRoutineForm extends TcElement {
             l.firstRun,
             html`<tc-segmented-control
               class="ui-rtn__seg"
-              look=${this.resolvedLook}
               full-width
               aria-labelledby=${`${id}-first-label`}
               .options=${[
@@ -574,25 +573,8 @@ export class TcRoutineForm extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rtn"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  --tc-rtn-label-w: 148px;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rtn"] {
+/* One quiet white card */
+[data-ui="rtn"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -615,8 +597,7 @@ export class TcRoutineForm extends TcElement {
 [data-ui="rtn"] button:focus-visible, [data-ui="rtn"] a:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="rtn"] p { margin: 0; }
 [data-ui="rtn"] form { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rtn__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rtn__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-rtn__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* The Routines link in the description */
 .ui-rtn__link { color: var(--tc-accent-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: var(--tc-space-0-5); }
 .ui-rtn__link:hover { text-decoration-color: currentColor; }

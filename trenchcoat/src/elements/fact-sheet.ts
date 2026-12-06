@@ -16,7 +16,7 @@ import { copyText } from "./internal/util";
  *   · a fact with `alternatives` is conflicting: every reading shows with its own source, under a "Conflicting" pill
  *   · a fact with no value reads `missingLabel` ("Not known")
  *   · `copyable` (on the element or a fact) adds a Copy button to the value; it fires a cancelable tc-copy
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row. Sections sit
+ * One white card, the header its first row. Sections sit
  * side by side when the element is wide enough, unless `columns` is 1.
  *
  *   <tc-fact-sheet .sections=${[{ id: "bio", title: "Biographic", facts: [{ id: "dob", label: "Date of birth",
@@ -262,24 +262,8 @@ export class TcFactSheet extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fsh"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fsh"] {
+/* One quiet white card */
+[data-ui="fsh"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -302,9 +286,8 @@ export class TcFactSheet extends TcElement {
 [data-ui="fsh"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="fsh"] h4, [data-ui="fsh"] p, [data-ui="fsh"] dl, [data-ui="fsh"] dd { margin: 0; }
 [data-ui="fsh"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fsh"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="fsh"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-fsh__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fsh__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's legend button, and the scale it opens ----- */
 .ui-fsh__legend-btn { flex: none; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm) !important; border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); color: var(--tc-action-ghost-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-fsh__legend-btn:hover, .ui-fsh__legend-btn[aria-expanded="true"] { background: var(--tc-action-ghost-bg-hover); }
@@ -319,7 +302,7 @@ export class TcFactSheet extends TcElement {
 .ui-fsh__band-rule { color: var(--tc-text-muted); }
 /* ----- Sections, side by side when there's room ----- */
 .ui-fsh__sections { display: grid; gap: var(--tc-space-1) var(--tc-space-6); padding: var(--tc-space-2) var(--tc-space-4) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fsh__sections { padding-top: 0; }
+.ui-fsh__sections { padding-top: 0; }
 @container (min-width: 720px) { .ui-fsh__sections[data-columns] { grid-template-columns: 1fr 1fr; align-items: start; } }
 .ui-fsh__section { min-width: 0; padding-top: var(--tc-space-2); }
 .ui-fsh__section-title { padding-bottom: var(--tc-space-1-5); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
@@ -329,7 +312,6 @@ export class TcFactSheet extends TcElement {
 .ui-fsh__value { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-fsh__reading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--tc-space-1) var(--tc-space-2); min-width: 0; }
 .ui-fsh__text, .ui-fsh__items { flex: 1 1 auto; min-width: 0; color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fsh__text { font-weight: var(--tc-font-weight-medium); }
 .ui-fsh__items li + li { margin-top: var(--tc-space-0-5); }
 .ui-fsh__missing { flex: 1 1 auto; font-style: italic; color: var(--tc-text-muted); }
 .ui-fsh__reading--alt { padding-top: var(--tc-space-1-5); border-top: var(--tc-hairline) dashed var(--tc-border-default); }

@@ -2,7 +2,7 @@
  * <tc-api-reference-nav> in real browsers: the landmark and tree, method badges in words, the current endpoint, the
  * filter (words, count, prevented, Escape), the tree keys (arrows, ← →, Home/End, type-ahead), opening and closing
  * groups, tc-navigate (prevented, and left to the browser on modifier clicks), the Paths switch, deprecated
- * endpoints, scrolling the current one into view, the React wrapper and axe in both looks and both themes.
+ * endpoints, scrolling the current one into view, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -57,8 +57,8 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) =>
   target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const item = (el: Element, k: string) => el.querySelector<HTMLElement>(`[data-key="${k}"]`)!;
 const focused = () => (document.activeElement as HTMLElement | null)?.dataset.key;
-const make = (look = "standard", attrs = html``) =>
-  fixture<TcApiReferenceNav>(html`<tc-api-reference-nav look=${look} heading="Records API" current="records-update" .groups=${GROUPS}>${attrs}</tc-api-reference-nav>`);
+const make = (attrs = html``) =>
+  fixture<TcApiReferenceNav>(html`<tc-api-reference-nav heading="Records API" current="records-update" .groups=${GROUPS}>${attrs}</tc-api-reference-nav>`);
 
 describe("tc-api-reference-nav", () => {
   test("apiMethodTone and apiEndpointMatches", () => {
@@ -70,31 +70,29 @@ describe("tc-api-reference-nav", () => {
     expect(apiEndpointMatches(ep, "update delete")).toBe(false);
   });
 
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: a named nav holding a tree with one tab stop; method badges in words; the current endpoint`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("arn");
-      expect(el.dataset.look).toBe(look);
-      const nav = el.querySelector("nav")!;
-      expect(document.getElementById(nav.getAttribute("aria-labelledby")!)?.textContent).toBe("Records API");
-      const tree = el.querySelector("[role=tree]")!;
-      expect(tree.querySelectorAll("[role=treeitem][aria-level='1']")).toHaveLength(3);
-      expect(tree.querySelectorAll("[role=treeitem][aria-level='2']")).toHaveLength(8);
-      expect(text(item(el, "g:records"))).toBe("Records 5 endpoints");
-      expect([...el.querySelectorAll(".ui-arn__method")].map(text)).toEqual(["GET", "GET", "POST", "PATCH", "DELETE", "POST", "GET", "GET"]);
-      expect(el.querySelector(".ui-arn__method[data-tone=delete]")).not.toBeNull();
-      const current = el.querySelectorAll("[aria-current=page]");
-      expect(current).toHaveLength(1);
-      expect(text(current[0])).toContain("Update a record");
-      // One tab stop in the tree: the current endpoint
-      expect(tree.querySelectorAll("[tabindex='0']")).toHaveLength(1);
-      expect(item(el, "e:records-update").tabIndex).toBe(0);
-      expect(text(el.querySelector(".ui-arn__count"))).toBe("8 endpoints");
-      // The path is the description of the name, for screen readers
-      const desc = document.getElementById(item(el, "e:records-update").getAttribute("aria-describedby")!);
-      expect(text(desc)).toBe("/v1/records/{id}");
-    });
-  }
+  test(`a named nav holding a tree with one tab stop; method badges in words; the current endpoint`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("arn");
+    expect(el.dataset.tc).toBe("");
+    const nav = el.querySelector("nav")!;
+    expect(document.getElementById(nav.getAttribute("aria-labelledby")!)?.textContent).toBe("Records API");
+    const tree = el.querySelector("[role=tree]")!;
+    expect(tree.querySelectorAll("[role=treeitem][aria-level='1']")).toHaveLength(3);
+    expect(tree.querySelectorAll("[role=treeitem][aria-level='2']")).toHaveLength(8);
+    expect(text(item(el, "g:records"))).toBe("Records 5 endpoints");
+    expect([...el.querySelectorAll(".ui-arn__method")].map(text)).toEqual(["GET", "GET", "POST", "PATCH", "DELETE", "POST", "GET", "GET"]);
+    expect(el.querySelector(".ui-arn__method[data-tone=delete]")).not.toBeNull();
+    const current = el.querySelectorAll("[aria-current=page]");
+    expect(current).toHaveLength(1);
+    expect(text(current[0])).toContain("Update a record");
+    // One tab stop in the tree: the current endpoint
+    expect(tree.querySelectorAll("[tabindex='0']")).toHaveLength(1);
+    expect(item(el, "e:records-update").tabIndex).toBe(0);
+    expect(text(el.querySelector(".ui-arn__count"))).toBe("8 endpoints");
+    // The path is the description of the name, for screen readers
+    const desc = document.getElementById(item(el, "e:records-update").getAttribute("aria-describedby")!);
+    expect(text(desc)).toBe("/v1/records/{id}");
+  });
 
   test("deprecated endpoints say so; an endpoint without href is a non-link tree item", async () => {
     const el = await make();
@@ -299,11 +297,11 @@ describe("tc-api-reference-nav", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with paths and a filter`, async () => {
+    test(`axe (${theme}): no violations, with paths and a filter`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-api-reference-nav heading="Records API" description="v1" current="records-update" .groups=${GROUPS}></tc-api-reference-nav>
-        <tc-api-reference-nav look="clean" heading="Clean API" current="exports-csv" show-paths .groups=${GROUPS}></tc-api-reference-nav>
-        <tc-api-reference-nav look="clean" heading="Filtered API" query="post" .groups=${GROUPS}></tc-api-reference-nav>
+        <tc-api-reference-nav heading="Clean API" current="exports-csv" show-paths .groups=${GROUPS}></tc-api-reference-nav>
+        <tc-api-reference-nav heading="Filtered API" query="post" .groups=${GROUPS}></tc-api-reference-nav>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

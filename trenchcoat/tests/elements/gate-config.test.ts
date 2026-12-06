@@ -22,15 +22,15 @@ const VALUE: GateConfigValue = { triggers: ["low-confidence", "irreversible"], r
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (value: GateConfigValue = VALUE, look: "standard" | "clean" = "standard") =>
-  fixture<TcGateConfig>(html`<tc-gate-config look=${look} .value=${value}></tc-gate-config>`);
+const mount = (value: GateConfigValue = VALUE) =>
+  fixture<TcGateConfig>(html`<tc-gate-config .value=${value}></tc-gate-config>`);
 // A condition's switch: the native one inside the shared <tc-switch>
 const sw = (el: Element, id: string) => el.querySelector<HTMLInputElement>(`.ui-gc__switch[data-id="${id}"] [role="switch"]`)!;
 const box = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-gc__check[data-id="${id}"]`)!;
 const sentence = (el: Element) => el.querySelector(".ui-gc__sentence")!.textContent;
 const segOption = (el: Element, label: string) =>
   [...el.querySelectorAll<HTMLButtonElement>("tc-segmented-control .ui-seg__opt")].find((b) => {
-    // Standard draws the label twice (regular and an aria-hidden bold copy that keeps the width)
+    // The label is drawn twice (regular and an aria-hidden bold copy that keeps the width)
     const text = b.querySelector(".ui-seg__label")!.textContent!.trim();
     return text === label || text === label + label;
   })!;
@@ -50,26 +50,21 @@ describe("describeGate", () => {
 });
 
 describe("tc-gate-config", () => {
-  test("the host is the root and a group named by the heading, in either look; flat drops the card", async () => {
+  test("the host is the root and a group named by the heading; flat drops the header", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("gcfg");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Review gate");
-    expect(el.querySelector(".ui-gc__card")).toBeTruthy();
-    // Standard: the header sits on the tray, above the card
-    expect(el.querySelector(".tc-head + .ui-gc__card")).toBeTruthy();
+    // The host is the card; the header sits inside it, above the rows
+    expect(el.querySelector(":scope > .tc-head + .ui-gc__rows")).toBeTruthy();
     expect(el.querySelector(".tc-head__aside .ui-gc__pill")!.textContent).toBe("Pauses on 2 of 5");
-    el.look = "clean";
     el.heading = "Before refunds go out";
     el.description = "Step 4 · Review";
     await settle();
-    expect(el.dataset.look).toBe("clean");
-    expect(el.querySelector(".ui-gc__card")).toBeNull();
     expect(el.getAttribute("aria-label")).toBe("Before refunds go out");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Step 4 · Review");
-    expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.look).toBe("clean");
-    el.look = "standard";
+    expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.tc).toBe("");
     el.flat = true;
     await settle();
     expect(el.hasAttribute("flat")).toBe(true);
@@ -264,11 +259,11 @@ describe("tc-gate-config", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-gate-config .value=${VALUE} description="Step 4 · Review"></tc-gate-config>
-        <tc-gate-config look="clean" heading="Clean" .value=${{ ...VALUE, actions: [] }}></tc-gate-config>
-        <tc-gate-config look="clean" heading="Clean off" .value=${{ ...VALUE, triggers: [], actions: ["escalate"] }}></tc-gate-config>
+        <tc-gate-config heading="Clean" .value=${{ ...VALUE, actions: [] }}></tc-gate-config>
+        <tc-gate-config heading="Clean off" .value=${{ ...VALUE, triggers: [], actions: ["escalate"] }}></tc-gate-config>
         <div style="background: var(--tc-surface-raised); padding: 16px"><tc-gate-config flat heading="Flat" .value=${VALUE}></tc-gate-config></div>
       </div>`);
       await settle();

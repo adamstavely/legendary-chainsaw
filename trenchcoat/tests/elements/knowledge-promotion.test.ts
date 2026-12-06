@@ -1,9 +1,9 @@
 /*
- * <tc-knowledge-promotion> in real browsers: the host and both looks, the fact and its disputed versions side by side,
+ * <tc-knowledge-promotion> in real browsers: the host, the fact and its disputed versions side by side,
  * the checklist (required, recommended, the confidence condition from the threshold) with who and when, Promote held
  * back until the required conditions are met and the warning for recommended ones, tc-promote (and controlled use,
  * promoting, errors and retry), the dispute form (validation, Escape, Ctrl+Enter, tc-dispute and controlled use, focus),
- * the React wrapper and axe in both looks and themes.
+ * the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -18,7 +18,6 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const FACT: KnowledgeFact = { text: "The notice period in the master agreement is 30 days.", by: "Ana Ruiz", at: "12 Oct", source: "Session 14", confidence: 0.86 };
@@ -30,26 +29,24 @@ const OPEN: KnowledgeCondition[] = [
   { id: "second", label: "Second reviewer", met: false, required: false },
 ];
 const VERSIONS: KnowledgeVersion[] = [{ id: "v2", text: "The notice period is 30 business days.", by: "Sam Okafor", at: "14 Oct", note: "Clause 9.2 says business days." }];
-const card = (o: { look?: string; conditions?: KnowledgeCondition[]; versions?: KnowledgeVersion[]; fact?: KnowledgeFact } = {}) =>
+const card = (o: { conditions?: KnowledgeCondition[]; versions?: KnowledgeVersion[]; fact?: KnowledgeFact } = {}) =>
   fixture<TcKnowledgePromotion>(
-    html`<tc-knowledge-promotion look=${o.look ?? "standard"} scope="Acme lease review" .fact=${o.fact ?? FACT} .conditions=${o.conditions ?? OPEN} .versions=${o.versions ?? []}></tc-knowledge-promotion>`,
+    html`<tc-knowledge-promotion scope="Acme lease review" .fact=${o.fact ?? FACT} .conditions=${o.conditions ?? OPEN} .versions=${o.versions ?? []}></tc-knowledge-promotion>`,
   );
 const promoteBtn = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-kpro__promote");
 
 describe("tc-knowledge-promotion", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading`, async () => {
-      const el = await card({ look });
-      expect(el.dataset.ui).toBe("kpro");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Promote to team knowledge");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Acme lease review");
-      expect(!!el.querySelector(".ui-kpro__card .tc-head")).toBe(look === "clean");
-      expect(!!el.querySelector(".ui-kpro__card .ui-kpro__foot")).toBe(look === "clean");
-      expect(el.querySelector(".ui-kpro__pill")!.textContent).toBe("2 of 3 required");
-    });
-  }
+  test(`the host is the root and a region named by its heading`, async () => {
+    const el = await card();
+    expect(el.dataset.ui).toBe("kpro");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Promote to team knowledge");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Acme lease review");
+    expect(!!el.querySelector(".ui-kpro__card .tc-head")).toBe(true);
+    expect(!!el.querySelector(".ui-kpro__card .ui-kpro__foot")).toBe(true);
+    expect(el.querySelector(".ui-kpro__pill")!.textContent).toBe("2 of 3 required");
+  });
 
   test("the fact leads: quoted, with who proposed it, when, where and its confidence", async () => {
     const el = await card();
@@ -307,13 +304,13 @@ describe("tc-knowledge-promotion", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-knowledge-promotion scope="Waiting" .fact=${FACT} .conditions=${OPEN}></tc-knowledge-promotion>
         <tc-knowledge-promotion heading="Disputed" disputing .fact=${FACT} .conditions=${OPEN} .versions=${VERSIONS}></tc-knowledge-promotion>
-        <tc-knowledge-promotion look="clean" heading="Ready" .fact=${FACT} .conditions=${[ALL_MET[0], ALL_MET[1], OPEN[2]]}></tc-knowledge-promotion>
-        <tc-knowledge-promotion look="clean" heading="Promoted" status="promoted" .fact=${FACT} .conditions=${ALL_MET} .versions=${VERSIONS}></tc-knowledge-promotion>
-        <tc-knowledge-promotion look="clean" heading="Error" error="Didn't save." disputing .fact=${FACT} .conditions=${ALL_MET}></tc-knowledge-promotion>
+        <tc-knowledge-promotion heading="Ready" .fact=${FACT} .conditions=${[ALL_MET[0], ALL_MET[1], OPEN[2]]}></tc-knowledge-promotion>
+        <tc-knowledge-promotion heading="Promoted" status="promoted" .fact=${FACT} .conditions=${ALL_MET} .versions=${VERSIONS}></tc-knowledge-promotion>
+        <tc-knowledge-promotion heading="Error" error="Didn't save." disputing .fact=${FACT} .conditions=${ALL_MET}></tc-knowledge-promotion>
       </div>`);
       await wait(500);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

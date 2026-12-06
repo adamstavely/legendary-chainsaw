@@ -9,7 +9,7 @@
 Two models answer the same prompt side by side, streaming together – then A is better, B is better or a tie, with a reason
 
 - **Element:** `<tc-answer-arena>`
-- **Size:** 12.9 KB gzip · 47.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 40.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -65,11 +65,10 @@ Alt + ↑ ↓ or the move buttons. Moving another answer to the top makes it the
 6. **Ranking** `.ui-arena__rank` – with `rank`, every answer in order once the best is picked: its place, a button with its letter and name, and move up / move down
 7. **Tabs** `.ui-arena__tabs` – three or more answers on a narrow screen: one tab per answer, with its name once revealed
 
-## Looks
+## Appearance
 
-Standard sets the prompt, then the two answers as white cards, then the vote, all on a gray tray. Clean is one white
-card split by hairlines: the prompt as the header row on top, the answers side by side, the vote as the
-last row. Both stack two answers in containers narrower than 560 px. Three or four answers stay columns, five or six
+One white card split by hairlines: the prompt as the header row on top, the answers side by side, the vote as the
+last row. Two answers stack in containers narrower than 560 px. Three or four answers stay columns, five or six
 a grid of three, while each has about 230 px, then show one at a time behind the tabs; with them the arena may grow
 to 1200 px wide. The ranking's first place takes the selected fill, like the vote it came from.
 
@@ -216,7 +215,6 @@ export class AnswerArenaExample {
 | `tieReasons` | – | `array` | `["Both good", "Both wrong", "Too close to call"]` | Reasons offered after a tie |
 | `allGoodReasons` | – | `array` | `["All accurate", "Too close to call"]` | Reasons offered after "All equally good", with three or more answers |
 | `badReasons` | – | `array` | `["All inaccurate", "All incomplete", "All off-topic"]` | Reasons offered after "All bad", with three or more answers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,9 +223,9 @@ export class AnswerArenaExample {
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | The vote changed (`{ value: ArenaVote \| null, winnerId? }`: ArenaValueChange); cancelable – prevent it to keep `value` (controlled use) |
 
-#### Design tokens it reads (79)
+#### Design tokens it reads (69)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-avatar-font-weight`, `--tc-avatar-radius-agent`, `--tc-border-default`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-avatar-font-weight`, `--tc-avatar-radius-agent`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`
 
 ## Frameworks
 
@@ -497,7 +495,7 @@ move buttons are named “Move B up” and “Move B down”, `aria-disabled` at
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -522,7 +520,7 @@ move buttons are named “Move B up” and “Move B down”, `aria-disabled` at
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/arena-parts, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
@@ -543,17 +541,16 @@ move buttons are named “Move B up” and “Move B down”, `aria-disabled` at
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 27.9 KB | 8.5 KB |
-| Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/arena-parts` · Shared Trenchcoat code | 8.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 24.0 KB | 8.0 KB |
+| Lit · the library every element is built on, the parts it uses | 15.7 KB | – |
+| `internal/arena-parts` · Shared Trenchcoat code | 7.9 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **47.0 KB** | **12.9 KB** |
-| With Lit – the first component on a page | 67.1 KB | 19.3 KB |
+| **Added to a page that already has Lit** | **40.9 KB** | **12.0 KB** |
+| With Lit – the first component on a page | 57.5 KB | 17.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -561,11 +558,11 @@ move buttons are named “Move B up” and “Move B down”, `aria-disabled` at
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of reasons replaced |
+| First render | **2.4 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of reasons replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | reasons: first render, 38 nodes; update 0.1 ms |
-| 1,000 items | 0.8 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| 100 items | 2.2 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| 1,000 items | 2.3 ms | reasons: first render, 38 nodes; update 0.4 ms |
 
 What it renders doesn't grow with reasons (tested to 1,000 items).
 
@@ -576,7 +573,7 @@ What it renders doesn't grow with reasons (tested to 1,000 items).
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - No animation-frame loop.
 - No timers.
-- 2 infinite CSS animations.
+- 1 infinite CSS animation.
 - Stops or pauses off screen and under reduced motion.
 - Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OffScreenController).
 - Doesn't read the clock.

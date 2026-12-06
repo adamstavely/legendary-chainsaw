@@ -35,12 +35,11 @@ keyboards and screen readers.
 4. **Panel** `.ui-rgr__panel` – what's selected and its connections, grouped by relationship
 5. **Node list** `.ui-rgr__list` – every node shown, in ring order: the keyboard's way in
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-Each kind takes a tone: people violet, organisations teal, then amber, pink and rose in the order kinds appear. Lines
-run from 1 to 4 px by `weight` (1–5). Below 620 px the panel goes under the drawing. A page can set
-`--tc-rgr-side-w` for the panel's width.
+One white card with the header as its first row. Each kind takes a tone: people violet, organisations teal, then
+amber, pink and rose in the order kinds appear. Lines run from 1 to 4 px by `weight` (1–5). Below 620 px the panel
+goes under the drawing. A page can set `--tc-rgr-side-w` for the panel's width.
 
 ## Keyboard
 

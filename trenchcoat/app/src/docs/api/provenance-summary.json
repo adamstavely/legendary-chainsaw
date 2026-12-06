@@ -70,14 +70,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -100,27 +92,15 @@
    "cssProperties": [
     {
      "name": "--tc-provenance-summary-sourced",
-     "value": "var(--tc-source-grounded-fg)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-source-grounded-fg)"
     },
     {
      "name": "--tc-provenance-summary-synthesis",
-     "value": "var(--tc-source-model-fg)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-source-model-fg)"
     },
     {
      "name": "--tc-provenance-summary-original",
-     "value": "var(--tc-text-muted)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-text-muted)"
     }
    ],
    "tokens": [
@@ -134,7 +114,6 @@
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-2xl",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-size-xl",
@@ -144,7 +123,6 @@
     "--tc-hairline",
     "--tc-line-height-display",
     "--tc-line-height-normal",
-    "--tc-line-height-snug",
     "--tc-line-height-tight",
     "--tc-meter-h",
     "--tc-meter-h-hero",
@@ -154,7 +132,6 @@
     "--tc-source-grounded-fg",
     "--tc-source-model-fg",
     "--tc-space-0-5",
-    "--tc-space-1",
     "--tc-space-1-5",
     "--tc-space-2",
     "--tc-space-2-5",
@@ -162,15 +139,10 @@
     "--tc-space-3-5",
     "--tc-space-4",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-tracking-snug",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-snug"
    ]
   }
  ],
@@ -460,7 +432,7 @@
   "windowed": false
  },
  "size": {
-  "min": 29068,
-  "gzip": 9214
+  "min": 25449,
+  "gzip": 8564
  }
 }

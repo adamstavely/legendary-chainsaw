@@ -16,7 +16,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *     countdown, and a polite announcement when it's done. Timers count whole seconds with setInterval – no clock
  *     reads – and `tick-ms` speeds them up for tests and demos
  *   · the current step is marked (aria-current="step"); pick one by its number, or with Previous and Next
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row. Wide, the
+ * One white card, the header its first row. Wide, the
  * ingredients sit beside the method; narrow, above it.
  *
  *   <tc-recipe-card heading="Vegetable curry" base-servings="4" .ingredients=${[…]} .steps=${[…]}></tc-recipe-card>
@@ -512,7 +512,7 @@ export class TcRecipeCard extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="rcpe"] {
+[data-ui="rcpe"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -525,10 +525,8 @@ export class TcRecipeCard extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rcpe"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcpe__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rcpe"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcpe__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="rcpe"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-rcpe__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="rcpe"] *, [data-ui="rcpe"] *::before, [data-ui="rcpe"] *::after { box-sizing: border-box; }
 :where([data-ui="rcpe"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="rcpe"]) button:disabled { color: var(--tc-text-disabled); cursor: default; }

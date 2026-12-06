@@ -9,7 +9,7 @@
 A native keyboard-operated single choice
 
 - **Element:** `<tc-radio-group>`
-- **Size:** 7.4 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.0 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -145,7 +145,6 @@ export class RadioGroupExample {
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
 | `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -386,11 +385,11 @@ Tab enters the radio group once; arrow keys move between native radio inputs.
 
 ### Screen readers
 
-Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region. Standard and Clean use the same semantics.
+Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -435,16 +434,15 @@ Visible labels name native controls. Form panels group their controls under a he
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 3.3 KB | 1.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.1 KB** | **7.4 KB** |
-| With Lit – the first component on a page | 46.8 KB | 14.1 KB |
+| **Added to a page that already has Lit** | **24.6 KB** | **7.0 KB** |
+| With Lit – the first component on a page | 41.8 KB | 12.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -453,12 +451,12 @@ Visible labels name native controls. Form panels group their controls under a he
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.4 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of options replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.1 ms** | one item of options replaced |
+| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
 | 100 items | 2.0 ms | options: first render, 204 nodes; update 0.2 ms |
-| 1,000 items | 37 ms | options: first render, 2,004 nodes; update 1.4 ms |
+| 1,000 items | 38 ms | options: first render, 2,004 nodes; update 2.2 ms |
 
-1,000 items of options: 37 ms, 2,004 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of options: 38 ms, 2,004 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

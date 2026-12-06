@@ -20,8 +20,7 @@ import "./code-block";
  *   · each problem in the strip is a button that opens and focuses the field it's about
  *   · approval says what the tool itself needs. Who may call it belongs in tool-permissions, and review rules in
  *     gate-config
- * Standard puts the head on the gray tray above a white card: a tinted column-header band and a sunken example well.
- * Clean is one white card – the head as its first row, hairlines between rows and beside the example, thinner icons.
+ * One white card – the head as its first row, hairlines between rows and beside the example, thinner icons.
  *
  *   <tc-tool-configuration .value=${{ name: "search_orders", description: "…", parameters: [...], approval: "auto" }}></tc-tool-configuration>
  *
@@ -598,7 +597,7 @@ export class TcToolConfiguration extends TcElement {
     </section>`;
   }
 
-  private renderSide(look: "standard" | "clean") {
+  private renderSide() {
     if (!this.showExample && !this.showSchema) return nothing;
     const id = this.uid;
     const args = this.exampleCall;
@@ -621,7 +620,7 @@ ${keys.map(
         ? html`<div class="ui-tdef__schema">
             <button type="button" class="ui-tdef__schema-toggle" aria-expanded=${this.schemaOpen ? "true" : "false"} aria-controls=${`${id}-schema`} @click=${() => (this.schemaOpen = !this.schemaOpen)}>${chevronRight()}JSON Schema<span class="ui-tdef__schema-note">what the model receives</span></button>
             <div id=${`${id}-schema`} class="ui-tdef__schema-body" ?hidden=${!this.schemaOpen}>
-              ${this.schemaOpen ? html`<tc-code-block look=${look} bare language="json" filename="Input schema" .code=${JSON.stringify(this.schema, null, 2)} .lineNumbers=${false} max-height="280"></tc-code-block>` : nothing}
+              ${this.schemaOpen ? html`<tc-code-block bare language="json" filename="Input schema" .code=${JSON.stringify(this.schema, null, 2)} .lineNumbers=${false} max-height="280"></tc-code-block>` : nothing}
             </div>
           </div>`
         : nothing}
@@ -650,7 +649,6 @@ ${keys.map(
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const v = this.value;
     const issues = this.issues;
     const errors = new Map(issues.filter((x) => x.level === "error").map((x) => [x.field, x.message]));
@@ -664,10 +662,10 @@ ${keys.map(
     });
     const content = html`<div class="ui-tdef__body" ?data-side=${this.showExample || this.showSchema}>
         <div class="ui-tdef__ref">${this.renderLead(errors)}${this.renderParams(errors)}</div>
-        ${this.renderSide(look)}
+        ${this.renderSide()}
       </div>
       ${this.renderSummary(issues)}`;
-    return html`<span class="ui-tdef__sr" role="status">${this.announcement}</span>${head}${look === "clean" ? content : html`<div class="ui-tdef__card">${content}</div>`}`;
+    return html`<span class="ui-tdef__sr" role="status">${this.announcement}</span>${head}${content}`;
   }
 
   static override css = /* css */ `
@@ -690,13 +688,10 @@ ${keys.map(
 :where([data-ui="tdef"]) :is(p, ul, h4, pre) { margin: 0; padding: 0; }
 :where([data-ui="tdef"]) ul { list-style: none; }
 [data-ui="tdef"] svg { display: block; flex: none; }
-/* Standard: the head on the gray tray, the reference on a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tdef"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-.ui-tdef__card { display: flow-root; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card, the head its first row; thinner icons */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tdef"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tdef"] svg[stroke-width] { stroke-width: 1.5; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdef__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+/* One white card, the head its first row; thinner icons */
+[data-ui="tdef"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="tdef"] svg[stroke-width] { stroke-width: 1.5; }
+.ui-tdef__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-tdef__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Head: the tool's name is the title; the approval picker sits at the right ---------- */
@@ -706,7 +701,7 @@ ${keys.map(
 .ui-tdef__approval:focus-within { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-tdef__approval-select { min-width: 0; height: 100%; margin: 0; padding: 0 var(--tc-space-6) 0 var(--tc-space-1-5); border: 0; outline: 0; background: none; color: var(--tc-action-secondary-fg); font: inherit; font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); text-overflow: ellipsis; field-sizing: content; appearance: none; cursor: pointer; }
 .ui-tdef__approval-select:disabled { cursor: not-allowed; opacity: 0.55; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tdef__approval { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-tdef__approval { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 
 /* ---------- Body: the reference, and the example beside it when there's room ---------- */
 .ui-tdef__body { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -731,7 +726,7 @@ ${keys.map(
 .ui-tdef__lead[data-editing] .ui-tdef__sig-desc { display: none; }
 .ui-tdef__row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: start; gap: var(--tc-space-1) var(--tc-space-3); }
 .ui-tdef__label { display: flex; align-items: center; min-height: var(--tc-field-h); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tdef__label { color: var(--tc-text-muted); }
+.ui-tdef__label { color: var(--tc-text-muted); }
 .ui-tdef__field-error { grid-column: 2; color: var(--tc-status-danger-fg); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); }
 .ui-tdef__field-error:empty { display: none; }
 
@@ -799,7 +794,6 @@ ${keys.map(
 .ui-tdef__param[data-mode="edit"] .ui-tdef__c-name { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--tc-space-1-5); cursor: auto; }
 .ui-tdef__param[data-mode="edit"] .ui-tdef__c-desc { padding-top: 0; cursor: auto; }
 .ui-tdef__param[data-mode="edit"] .ui-tdef__c-act { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-tdef__param[data-mode="edit"] .ui-tdef__input { background: var(--tc-surface-on-tray); }
 .ui-tdef__req { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); white-space: nowrap; cursor: pointer; }
 .ui-tdef__check { width: 15px; height: 15px; margin: 0; accent-color: var(--tc-accent); cursor: pointer; }
 .ui-tdef__check:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -811,9 +805,9 @@ ${keys.map(
 /* Allowed values: chips and a field, on one line that wraps */
 .ui-tdef__values { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1); min-height: var(--tc-control-h-sm); }
 .ui-tdef__chip { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-space-0-5) 0 var(--tc-space-2); border-radius: var(--tc-pill-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-control); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); color: var(--tc-syntax-string); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdef__chip { background: var(--tc-fill-default); box-shadow: none; }
-/* Clean: on the shaded row being edited, a tinted chip would darken under the value text – it sits on the raised surface, outlined */
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdef__param[data-mode="edit"] .ui-tdef__chip { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-tdef__chip { background: var(--tc-fill-default); box-shadow: none; }
+/* On the shaded row being edited, a tinted chip would darken under the value text – it sits on the raised surface, outlined */
+.ui-tdef__param[data-mode="edit"] .ui-tdef__chip { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-tdef__values[data-invalid] .ui-tdef__chip { box-shadow: inset 0 0 0 1px var(--tc-status-danger-border); }
 .ui-tdef__chip-x { display: grid; place-items: center; width: 18px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--tc-icon-muted); cursor: pointer; }
 .ui-tdef__chip-x:hover:not(:disabled) { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
@@ -839,12 +833,11 @@ ${keys.map(
 /* ---------- Example call and the schema ---------- */
 .ui-tdef__side { display: grid; align-content: start; gap: var(--tc-space-2); min-width: 0; margin: 0 var(--tc-space-4) var(--tc-space-4); }
 .ui-tdef__example { display: grid; min-width: 0; padding: var(--tc-space-3) var(--tc-space-3-5); border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdef__example { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-tdef__example { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-tdef__side-head { margin-bottom: var(--tc-space-1-5) !important; color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); line-height: var(--tc-caption-line-height); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
 .ui-tdef__json { min-width: 0; margin: 0 calc(-1 * var(--tc-space-1)) !important; padding: 0 var(--tc-space-1) !important; color: var(--tc-syntax-text); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-relaxed); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ui-tdef__j-line { display: inline-block; min-width: 100%; border-radius: var(--tc-radius-xs); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-tdef__j-line[data-hot] { background: var(--tc-fill-subtle); box-shadow: inset 2px 0 0 var(--tc-accent); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-tdef__j-line[data-hot] { background: var(--tc-surface-on-tray); box-shadow: var(--tc-shadow-control); }
 .ui-tdef__j-key { color: var(--tc-syntax-property); }
 .ui-tdef__j-str { color: var(--tc-syntax-string); }
 .ui-tdef__j-num { color: var(--tc-syntax-number); }
@@ -882,13 +875,12 @@ ${keys.map(
   .ui-tdef__read-enum { display: block; margin-left: 0; }
   .ui-tdef__c-desc { padding-top: 0; }
 }
-:where([data-look="standard"], [data-look="standard"] *) .ui-tdef__tr-head { background: var(--tc-fill-subtle); }
 /* Wide component: the example beside the reference */
 @container ui-tdef (min-width: 640px) {
   .ui-tdef__body[data-side] { grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.55fr); }
   .ui-tdef__side { margin: var(--tc-space-4) var(--tc-space-4) var(--tc-space-4) 0; }
-  :where([data-look="clean"], [data-look="clean"] *) .ui-tdef__side { margin: 0; padding: var(--tc-space-4); border-left: var(--tc-hairline) solid var(--tc-divider); }
-  :where([data-look="clean"], [data-look="clean"] *) .ui-tdef__example { padding: 0; box-shadow: none; }
+  .ui-tdef__side { margin: 0; padding: var(--tc-space-4); border-left: var(--tc-hairline) solid var(--tc-divider); }
+  .ui-tdef__example { padding: 0; box-shadow: none; }
 }
 /* Narrow: tighter gutters, labels over their fields, a shorter approval picker */
 @container ui-tdef (max-width: 420px) {

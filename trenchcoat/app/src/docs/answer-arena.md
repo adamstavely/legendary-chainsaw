@@ -43,11 +43,10 @@ Alt + ↑ ↓ or the move buttons. Moving another answer to the top makes it the
 6. **Ranking** `.ui-arena__rank` – with `rank`, every answer in order once the best is picked: its place, a button with its letter and name, and move up / move down
 7. **Tabs** `.ui-arena__tabs` – three or more answers on a narrow screen: one tab per answer, with its name once revealed
 
-## Looks
+## Appearance
 
-Standard sets the prompt, then the two answers as white cards, then the vote, all on a gray tray. Clean is one white
-card split by hairlines: the prompt as the header row on top, the answers side by side, the vote as the
-last row. Both stack two answers in containers narrower than 560 px. Three or four answers stay columns, five or six
+One white card split by hairlines: the prompt as the header row on top, the answers side by side, the vote as the
+last row. Two answers stack in containers narrower than 560 px. Three or four answers stay columns, five or six
 a grid of three, while each has about 230 px, then show one at a time behind the tabs; with them the arena may grow
 to 1200 px wide. The ranking's first place takes the selected fill, like the vote it came from.
 

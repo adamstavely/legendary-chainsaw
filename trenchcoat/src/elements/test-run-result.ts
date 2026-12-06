@@ -14,7 +14,7 @@ import { FocusRescueController } from "./internal/controllers";
  * the stack trimmed to the project's own frames, with the file and line as a link (tc-open). The passed and skipped
  * tests fold into one line each, "212 passed", that opens to the list. Re-run failed asks the page to run them again
  * (tc-rerun). While `running`, the counts tick up live and the bar fills towards `total`.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-test-run-result command="npx vitest run" .tests=${tests} duration="12400"></tc-test-run-result>
  *
@@ -334,33 +334,14 @@ export class TcTestRunResult extends TcElement {
           )}</ul>`
         : nothing}
       ${this.renderFold("passed", c.passed)} ${this.renderFold("skipped", c.skipped)}`;
-    const clean = this.resolvedLook === "clean";
-    return html`${clean ? html`<div class="ui-trr__card">${head}${body}</div>` : html`${head}<div class="ui-trr__card">${body}</div>`}
+    return html`${html`<div class="ui-trr__card">${head}${body}</div>`}
       <span class="ui-trr__sr" id=${`${this.uid}-keys`}>Up and down arrows or J and K move between failures</span>
       <span class="ui-trr__sr" role="status">${this.said}</span>`;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="trr"] {
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: block;
-  width: 100%;
-  max-width: 760px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="trr"] {
+/* One quiet white card */
+[data-ui="trr"] {
   box-sizing: border-box;
   container-type: inline-size;
   display: block;
@@ -380,14 +361,13 @@ export class TcTestRunResult extends TcElement {
 [data-ui="trr"] ul { margin: 0; padding: 0; list-style: none; }
 .ui-trr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-trr__glyph { display: block; flex: none; width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-trr__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-trr__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-trr__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-trr__cmd { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-sm); overflow-wrap: anywhere; }
 .ui-trr__meta { font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); white-space: nowrap; }
 .ui-trr__meta[data-running] { color: var(--tc-status-info-fg); }
 /* ----- The summary: words, the bar, Re-run failed ----- */
 .ui-trr__summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--tc-space-3); row-gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-trr__card > .tc-head + .ui-trr__summary { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-trr__card > .tc-head + .ui-trr__summary { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-trr__words { grid-column: 1; margin: 0; color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-trr__summary[data-state="failed"] .ui-trr__words { color: var(--tc-status-danger-fg); }
 .ui-trr__live { color: var(--tc-status-info-fg); }

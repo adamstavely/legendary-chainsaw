@@ -15,7 +15,7 @@ import { formatDate } from "./internal/util";
  *   · above the list: a search over names, descriptions and triggers, the source to show, and on / off / all
  *   · Add skill is a menu: Upload, From a URL, Create – the page does the adding (tc-add)
  *   · keyboard: Tab through each row's name, Update and switch; the Add skill menu takes ↑/↓, Home, End and Escape
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-skill-library .skills=${skills} .now=${now}></tc-skill-library>
  *
@@ -435,10 +435,8 @@ export class TcSkillLibrary extends TcElement {
 [data-ui="skl"] *, [data-ui="skl"] *::before, [data-ui="skl"] *::after { box-sizing: border-box; }
 :where([data-ui="skl"]) :is(p, ul, h4) { margin: 0; padding: 0; }
 :where([data-ui="skl"]) ul { list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="skl"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-skl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="skl"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="skl"] svg[stroke-width] { stroke-width: 1.5; }
+[data-ui="skl"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="skl"] svg[stroke-width] { stroke-width: 1.5; }
 .ui-skl__glyph { flex: none; width: var(--tc-space-4); height: var(--tc-space-4); }
 .ui-skl__aside { display: inline-flex; align-items: center; gap: var(--tc-space-2); }
 .ui-skl__count { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -453,7 +451,7 @@ export class TcSkillLibrary extends TcElement {
 
 /* Search and filters */
 .ui-skl__tools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-skl__tools { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-skl__tools { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-skl__search { position: relative; display: block; flex: 1 1 12rem; min-width: 0; }
 .ui-skl__search-icon { position: absolute; top: 50%; left: var(--tc-field-px); width: var(--tc-space-4); height: var(--tc-space-4); color: var(--tc-icon-muted); transform: translateY(-50%); pointer-events: none; }
 .ui-skl__search-input, .ui-skl__select > select { width: 100%; min-width: 0; height: var(--tc-field-h); margin: 0; padding: 0 var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); outline: 0; background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); color: var(--tc-text-primary); font: inherit; font-size: var(--tc-field-font-size); }
@@ -482,7 +480,7 @@ export class TcSkillLibrary extends TcElement {
 .ui-skl__row[data-off] .ui-skl__name { color: var(--tc-text-secondary); }
 .ui-skl__version { color: var(--tc-text-muted); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); }
 .ui-skl__badge { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-skl__badge { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-skl__badge { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-skl__desc { color: var(--tc-text-secondary); line-height: var(--tc-line-height-snug); }
 .ui-skl__triggers { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); font-style: italic; }
 .ui-skl__used { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); }

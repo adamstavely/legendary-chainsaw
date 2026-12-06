@@ -1,8 +1,8 @@
 /*
  * <tc-anomaly-card> in real browsers: the headline in words and numbers (a cost spike and a quality drop), the chart
  * and its caption and table, causes with their shares and confidence, evidence and where it clusters, an action that
- * asks first (focus, Escape, preventDefault), Mark as expected and Undo, the React wrapper and axe in both looks and
- * both themes.
+ * asks first (focus, Escape, preventDefault), Mark as expected and Undo, the React wrapper and axe in both
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -60,14 +60,13 @@ const ROLLBACK: AnomalyAction[] = [
 
 const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, " ").trim();
 const btn = (el: Element, label: string) => [...el.querySelectorAll<HTMLButtonElement>("button")].find((b) => text(b) === label)!;
-const cost = (look: "standard" | "clean" = "standard") =>
+const cost = () =>
   fixture<TcAnomalyCard>(
-    html`<tc-anomaly-card look=${look} locale="en-US" metric="Spend" .format=${USD} .labels=${LABELS} .series=${DAYS} .causes=${CAUSES} .evidence=${EVIDENCE} .actions=${LIMIT}></tc-anomaly-card>`,
+    html`<tc-anomaly-card locale="en-US" metric="Spend" .format=${USD} .labels=${LABELS} .series=${DAYS} .causes=${CAUSES} .evidence=${EVIDENCE} .actions=${LIMIT}></tc-anomaly-card>`,
   );
-const quality = (look: "standard" | "clean" = "standard") =>
+const quality = () =>
   fixture<TcAnomalyCard>(
     html`<tc-anomaly-card
-      look=${look}
       locale="en-GB"
       metric="Correctness"
       .at=${AT}
@@ -82,35 +81,33 @@ const quality = (look: "standard" | "clean" = "standard") =>
   );
 
 describe("tc-anomaly-card", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a cost spike – the headline, the status, the chart and its caption`, async () => {
-      const el = await cost(look);
-      expect(el.dataset.ui).toBe("anc");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".ui-anc__headline"))).toBe("$1,240 over expected on Nov 14");
-      expect(text(el.querySelector(".ui-anc__subline"))).toBe("Spend was $1,640 against an expected $400 – 310% above");
-      expect(text(el.querySelector(".ui-anc__status"))).toBe("Open");
-      const chart = el.querySelector("tc-line-chart")!;
-      expect(chart.bare).toBe(true);
-      expect(chart.data).toHaveLength(6);
-      expect(chart.lower).toBe("low");
-      expect(chart.compare).toBe("expected");
-      expect(text(el.querySelector(".ui-anc__summary"))).toBe("Daily spend from Nov 9 to Nov 14. Usually $340–$460; on Nov 14 it was $1,640.");
-    });
+  test(`a cost spike – the headline, the status, the chart and its caption`, async () => {
+    const el = await cost();
+    expect(el.dataset.ui).toBe("anc");
+    expect(el.dataset.tc).toBe("");
+    expect(text(el.querySelector(".ui-anc__headline"))).toBe("$1,240 over expected on Nov 14");
+    expect(text(el.querySelector(".ui-anc__subline"))).toBe("Spend was $1,640 against an expected $400 – 310% above");
+    expect(text(el.querySelector(".ui-anc__status"))).toBe("Open");
+    const chart = el.querySelector("tc-line-chart")!;
+    expect(chart.bare).toBe(true);
+    expect(chart.data).toHaveLength(6);
+    expect(chart.lower).toBe("low");
+    expect(chart.compare).toBe("expected");
+    expect(text(el.querySelector(".ui-anc__summary"))).toBe("Daily spend from Nov 9 to Nov 14. Usually $340–$460; on Nov 14 it was $1,640.");
+  });
 
-    test(`${look}: a quality drop – under expected, the cause in words, the quotes, where it clusters`, async () => {
-      const el = await quality(look);
-      expect(text(el.querySelector(".ui-anc__headline"))).toBe("0.6 under expected on 3 Nov");
-      expect(text(el.querySelector(".ui-anc__subline"))).toBe("Correctness was 3.8 against an expected 4.4 – 14% below");
-      expect(text(el.querySelector(".ui-anc__sub"))).toBe("Likely cause");
-      expect(text(el.querySelector(".ui-anc__cause-top"))).toBe("Prompt v13 → v14 Prompt · 3 Nov High confidence");
-      expect(el.querySelectorAll(".ui-anc__ev q")).toHaveLength(2);
-      expect([...el.querySelectorAll(".ui-anc__chip")].map((c) => text(c))).toEqual(["Travel 46% of failing chats", "Leave 27% of failing chats"]);
-      expect([...el.querySelectorAll(".ui-anc__buttons button")].map((b) => text(b))).toEqual(["Roll back to v13", "Investigate", "Dismiss as expected"]);
-      // No range: no band
-      expect(el.querySelector("tc-line-chart")!.lower).toBeUndefined();
-    });
-  }
+  test(`a quality drop – under expected, the cause in words, the quotes, where it clusters`, async () => {
+    const el = await quality();
+    expect(text(el.querySelector(".ui-anc__headline"))).toBe("0.6 under expected on 3 Nov");
+    expect(text(el.querySelector(".ui-anc__subline"))).toBe("Correctness was 3.8 against an expected 4.4 – 14% below");
+    expect(text(el.querySelector(".ui-anc__sub"))).toBe("Likely cause");
+    expect(text(el.querySelector(".ui-anc__cause-top"))).toBe("Prompt v13 → v14 Prompt · 3 Nov High confidence");
+    expect(el.querySelectorAll(".ui-anc__ev q")).toHaveLength(2);
+    expect([...el.querySelectorAll(".ui-anc__chip")].map((c) => text(c))).toEqual(["Travel 46% of failing chats", "Leave 27% of failing chats"]);
+    expect([...el.querySelectorAll(".ui-anc__buttons button")].map((b) => text(b))).toEqual(["Roll back to v13", "Investigate", "Dismiss as expected"]);
+    // No range: no band
+    expect(el.querySelector("tc-line-chart")!.lower).toBeUndefined();
+  });
 
   test("anomalyPoint: the given one, else the furthest from expected", () => {
     expect(anomalyPoint(DAYS)!.value).toBe(1640);
@@ -318,11 +315,11 @@ describe("tc-anomaly-card", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look – open, table, confirming, folded`, async () => {
+    test(`axe (${theme}): no violations – open, table, confirming, folded`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-anomaly-card metric="Spend" .format=${USD} .series=${DAYS} .causes=${CAUSES} .evidence=${EVIDENCE} .actions=${LIMIT}></tc-anomaly-card>
-        <tc-anomaly-card look="clean" class="table" .series=${DAYS} .causes=${CAUSES}></tc-anomaly-card>
-        <tc-anomaly-card look="clean" class="confirming" metric="Correctness" .series=${SCORES} .causes=${[{ ...PROMPT, confidence: "medium" }]} .evidence=${QUOTES} .segments=${SEGMENTS} .actions=${ROLLBACK}></tc-anomaly-card>
+        <tc-anomaly-card class="table" .series=${DAYS} .causes=${CAUSES}></tc-anomaly-card>
+        <tc-anomaly-card class="confirming" metric="Correctness" .series=${SCORES} .causes=${[{ ...PROMPT, confidence: "medium" }]} .evidence=${QUOTES} .segments=${SEGMENTS} .actions=${ROLLBACK}></tc-anomaly-card>
         <tc-anomaly-card status="expected" .series=${SCORES} .causes=${[{ ...PROMPT, confidence: "low" }]}></tc-anomaly-card>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".table .ui-anc__toggle")!.click();

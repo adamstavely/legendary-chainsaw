@@ -31,10 +31,9 @@ grid drops to one column when the gallery is narrow.
 2. **Summary** `.ui-evg__summary` – items shown, how many are attested, and their linked claims
 3. **Panes** `.ui-evg__panes` – the image grid and the attestation table, side by side or stacked
 
-## Looks
+## Appearance
 
-The gallery itself has no card; its pieces carry the look. Standard puts the grid and the table on gray trays with
-white cards; Clean draws them as single white cards. The filter follows the same look.
+The gallery itself has no card; its grid and table are single white cards, and the filter matches.
 
 ## Keyboard
 

@@ -22,7 +22,7 @@ function fontFor(font, fonts = DEFAULT_FONTS) {
   return { fontFamily: fonts[family], fontStyle: style };
 }
 
-const VARIANT_LABEL = { "standard-light": "Standard · Light", "standard-dark": "Standard · Dark", "clean-light": "Clean · Light", "clean-dark": "Clean · Dark" };
+const VARIANT_LABEL = { light: "Light", dark: "Dark" };
 const BACKDROP = { light: { r: 250, g: 250, b: 249, a: 1 }, dark: { r: 14, g: 14, b: 16, a: 1 } };
 const INK = { light: { r: 82, g: 82, b: 91, a: 1 }, dark: { r: 161, g: 161, b: 170, a: 1 } };
 
@@ -265,7 +265,7 @@ function makeBuilder(xd, options = {}) {
     return g;
   }
 
-  /** One component: its name above it, its layers grouped and named "<Name> / <Look> · <Theme>" */
+  /** One component: its name above it, its layers grouped and named "<Name> / <Theme>" */
   function component(item, board, variant, theme) {
     const tree = item.tree;
     // The tree's origin can sit left of or above zero (shadows, popovers): shift so its box starts at the item's corner

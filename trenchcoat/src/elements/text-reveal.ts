@@ -27,7 +27,7 @@ export type TextRevealTag = "p" | "h1" | "h2" | "h3" | "span";
  */
 export class TcTextReveal extends TcElement {
   static override ui = "trv";
-  static override looks = false;
+  static override scoped = false;
 
   /** The text to reveal */
   @property() accessor text = "";

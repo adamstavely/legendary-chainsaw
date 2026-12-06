@@ -38,10 +38,9 @@ filter box appears once there are enough fields to need one.
 11. **Limits** `.ui-scf__meta` – the default and the limits in words
 12. **Children** `.ui-scf__group` – a nested field's fields, indented under it
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`--tc-scf-indent` sets how far each level is indented.
+One white card with the header as its first row. `--tc-scf-indent` sets how far each level is indented.
 
 ## Keyboard
 

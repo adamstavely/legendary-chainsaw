@@ -123,7 +123,7 @@ const css = /* css */ `
  */
 export class TcModelWheel extends TcElement {
   static override ui = "mw";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Models on the wheel – brand marks as a single SVG path; at least 7 keep the drum full */

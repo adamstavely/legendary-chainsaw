@@ -1,6 +1,6 @@
 /*
  * <tc-checkbox> in real browsers: its label and second line, the partly checked state, the card row, the error line,
- * the check that draws itself, the React wrapper and axe in both looks and both themes. Form association and the
+ * the check that draws itself, the React wrapper and axe in both themes. Form association and the
  * scoped primitive styles are covered in settings-controls and dialog.
  */
 import { html } from "lit";
@@ -20,11 +20,10 @@ const input = (el: Element) => el.querySelector<HTMLInputElement>("input")!;
 const byId = (id: string | null) => (id ? id.split(" ").map((i) => document.getElementById(i)!.textContent!.trim()) : []);
 
 describe("tc-checkbox", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: named by its label, described by its second line`, async () => {
-      const el = await fixture<TcCheckbox>(html`<tc-checkbox look=${look} label="Include citations" description="Sources go under each answer"></tc-checkbox>`);
+  test(`named by its label, described by its second line`, async () => {
+      const el = await fixture<TcCheckbox>(html`<tc-checkbox label="Include citations" description="Sources go under each answer"></tc-checkbox>`);
       expect(el.dataset.ui).toBe("checkbox");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.tc).toBe("");
       expect(byId(input(el).getAttribute("aria-labelledby"))).toEqual(["Include citations"]);
       expect(byId(input(el).getAttribute("aria-describedby"))).toEqual(["Sources go under each answer"]);
       expect(el.querySelector(".ui-checkbox__tick")!.getAttribute("aria-hidden")).toBe("true");
@@ -117,15 +116,14 @@ describe("tc-checkbox", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: every state – ${look}, ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: every state – clean, ${theme}`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; display: grid; gap: 8px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-checkbox look=${look} label="Include citations" description="Sources under each answer" .value=${true}></tc-checkbox>
-          <tc-checkbox look=${look} label="Select all" indeterminate></tc-checkbox>
-          <tc-checkbox look=${look} variant="card" label="Weekly digest" description="Every Monday" .value=${true}></tc-checkbox>
-          <tc-checkbox look=${look} variant="card" label="Accept the terms" error-message="Accept the terms to go on"></tc-checkbox>
-          <tc-checkbox look=${look} label="Locked" disabled></tc-checkbox>
+          <tc-checkbox label="Include citations" description="Sources under each answer" .value=${true}></tc-checkbox>
+          <tc-checkbox label="Select all" indeterminate></tc-checkbox>
+          <tc-checkbox variant="card" label="Weekly digest" description="Every Monday" .value=${true}></tc-checkbox>
+          <tc-checkbox variant="card" label="Accept the terms" error-message="Accept the terms to go on"></tc-checkbox>
+          <tc-checkbox label="Locked" disabled></tc-checkbox>
         </div>`);
         await finish(wrap);
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

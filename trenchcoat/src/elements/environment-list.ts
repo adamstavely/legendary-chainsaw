@@ -11,7 +11,7 @@ import "./switch";
  * so only the actions and switches take focus.
  *   · long paths end in an ellipsis, and the whole text is in the row's title
  *   · `bare` drops the tray and card, for a place that already has one
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-environment-list .items=${[{ id: "repo", kind: "repo", label: "institute/sample-tracker" }]}></tc-environment-list>
  */
@@ -123,24 +123,8 @@ export class TcEnvironmentList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="enl"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="enl"] {
+/* One quiet white card */
+[data-ui="enl"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -162,7 +146,6 @@ export class TcEnvironmentList extends TcElement {
 [data-ui="enl"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="enl"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="enl"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-enl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="enl"][bare] .ui-enl__card { border-radius: 0; background: none; box-shadow: none; }
 .ui-enl__list { display: grid; gap: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-3); }
 .ui-enl__row { display: flex; align-items: center; gap: var(--tc-space-3); min-width: 0; min-height: var(--tc-control-h-sm); }

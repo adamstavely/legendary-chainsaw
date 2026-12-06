@@ -9,7 +9,7 @@
 A field of free-text chips: add with Enter, a comma or Tab, or paste several at once, with suggestions, a limit, no duplicates, your own validation with the reason shown, and keyboard removal
 
 - **Element:** `<tc-tag-input>`
-- **Size:** 9.0 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,10 +57,9 @@ under `name`, `required` needs at least one, and it resets with the form.
 5. **Suggestions** `.ui-tgi__pop` – the matching suggestions, the typed text marked
 6. **Error** `.ui-tgi__error` – why the last tag was refused
 
-## Looks
+## Appearance
 
-Standard sets the field in the gray tray with outlined chips. Clean is a white field with filled chips in a smaller,
-medium-weight type. Both grow line by line as chips are added.
+A white field with filled chips in a smaller, medium-weight type. It grows line by line as chips are added.
 
 ## Usage
 
@@ -184,7 +183,6 @@ export class TagInputExample {
 | `disabled` | `disabled` | `boolean` | `false` | Can't be changed or focused; also disabled inside a disabled &lt;fieldset> |
 | `required` | `required` | `boolean` | `false` | At least one tag before the form submits |
 | `invalid` | `invalid` | `boolean` | `false` | Shows the field as invalid |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -199,9 +197,9 @@ export class TagInputExample {
 | --- | --- | --- |
 | `focus(options?: FocusOptions)` | `void` | – |
 
-#### Design tokens it reads (51)
+#### Design tokens it reads (50)
 
-`--tc-accent-highlight`, `--tc-border-default`, `--tc-border-strong`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-status-danger-fg`, `--tc-text-disabled`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
+`--tc-accent-highlight`, `--tc-border-strong`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-status-danger-fg`, `--tc-text-disabled`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -459,7 +457,7 @@ count (“Added Tides. 3 tags”), and a refused tag's reason is announced and l
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -503,16 +501,15 @@ count (“Added Tides. 3 tags”), and a refused tag's reason is announced and l
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.4 KB | 6.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.0 KB | 6.7 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.7 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 50.0 KB | 16.4 KB |
+| **Added to a page that already has Lit** | **25.9 KB** | **8.6 KB** |
+| With Lit – the first component on a page | 44.7 KB | 15.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -520,11 +517,11 @@ count (“Added Tides. 3 tags”), and a refused tag's reason is announced and l
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of suggestions replaced |
-| First on the page | 7.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | suggestions: first render, 26 nodes; update 0.0 ms |
-| 1,000 items | 0.4 ms | suggestions: first render, 26 nodes; update 0.1 ms |
+| First render | **0.7 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of suggestions replaced |
+| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | suggestions: first render, 26 nodes; update 0.0 ms |
+| 1,000 items | 0.7 ms | suggestions: first render, 26 nodes; update 0.1 ms |
 
 What it renders doesn't grow with suggestions (tested to 1,000 items).
 

@@ -36,11 +36,9 @@ Rows can be selected, so the page can show more about one.
 6. **Status** `.ui-bios__pill` – the status's mark and name
 7. **Quality** `.ui-bios__quality` – a meter and its percentage
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight names. Clean is one
-white card with the header as its first row. The rows, pills and meters are the same in both. Below 460 px the
-meter moves under the name.
+One white card with the header as its first row. Below 460 px the meter moves under the name.
 
 ## Keyboard
 

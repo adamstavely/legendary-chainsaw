@@ -57,11 +57,10 @@ without a zone.
 Inside the card, each kind draws its own parts – a header with the kind and value, facts that follow from the value,
 what the app knows (or loading, an error with Retry, or "Nothing more known."), Copy, and links or actions.
 
-## Looks
+## Appearance
 
-Standard tints each mark with a soft accent fill and a solid underline, and gives the kind a tinted icon. Clean marks
-with a dotted underline only and frames the icon with a hairline. Identifiers are set in the monospace face; times
-get a dotted underline in both looks. The card is the shared floating surface. A page can set `--tc-txd-map-h` for
+Each mark has a dotted underline, and the kind's icon is framed with a hairline. Identifiers are set in the monospace
+face. The card is the shared floating surface. A page can set `--tc-txd-map-h` for
 the map's height.
 
 ## Keyboard

@@ -1,6 +1,6 @@
 /*
  * <tc-run-compare> in real browsers: the word diff on both sides, the steps lined up, the numbers and their change,
- * the tabs (APG, controlled and not), "Use this", a streaming candidate, the wrapper, axe in both looks and themes.
+ * the tabs (APG, controlled and not), "Use this", a streaming candidate, the wrapper, axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -60,71 +60,69 @@ describe("tc-run-compare", () => {
     expect(alignRunSteps([{ name: "x", status: "ok" }], [{ name: "x", status: "error" }]).map((r) => r.kind)).toEqual(["changed"]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; the outputs are diffed word by word, one side per column`, async () => {
-      const el = await fixture<TcRunCompare>(html`<tc-run-compare look=${look} heading="Refund reply" .baseline=${A} .candidate=${B}></tc-run-compare>`);
-      expect(el.dataset.ui).toBe("rc");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("block");
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Refund reply");
-      const [left, right] = el.querySelectorAll(".ui-rc__body > .ui-rc__cell");
-      expect([...left.querySelectorAll("del")].map((d) => d.textContent)).toEqual(["5"]);
-      expect(left.querySelector("ins")).toBeNull();
-      expect([...right.querySelectorAll("ins")].map((d) => d.textContent)).toEqual(["3"]);
-      expect(right.querySelector("del")).toBeNull();
-      expect(text(right.querySelector(".ui-rc__text"))).toBe("Your refund of $89 is on its way. It takes 3 days.");
-      // Output 1, steps 3, prompt 2
-      expect(tabs(el).map((t) => text(t))).toEqual(["Output, 1 difference", "Steps, 3 differences", "Prompt, 2 differences"]);
-      expect(el.querySelector(".ui-rc__count")!.textContent).toBe("6 differences");
-    });
+  test(`the host is the root; the outputs are diffed word by word, one side per column`, async () => {
+    const el = await fixture<TcRunCompare>(html`<tc-run-compare heading="Refund reply" .baseline=${A} .candidate=${B}></tc-run-compare>`);
+    expect(el.dataset.ui).toBe("rc");
+    expect(el.dataset.tc).toBe("");
+    expect(getComputedStyle(el).display).toBe("block");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Refund reply");
+    const [left, right] = el.querySelectorAll(".ui-rc__body > .ui-rc__cell");
+    expect([...left.querySelectorAll("del")].map((d) => d.textContent)).toEqual(["5"]);
+    expect(left.querySelector("ins")).toBeNull();
+    expect([...right.querySelectorAll("ins")].map((d) => d.textContent)).toEqual(["3"]);
+    expect(right.querySelector("del")).toBeNull();
+    expect(text(right.querySelector(".ui-rc__text"))).toBe("Your refund of $89 is on its way. It takes 3 days.");
+    // Output 1, steps 3, prompt 2
+    expect(tabs(el).map((t) => text(t))).toEqual(["Output, 1 difference", "Steps, 3 differences", "Prompt, 2 differences"]);
+    expect(el.querySelector(".ui-rc__count")!.textContent).toBe("6 differences");
+  });
 
-    test(`${look}: tabs – one tab stop; arrows, Home and End move and select (APG); a click reports`, async () => {
-      const el = await fixture<TcRunCompare>(html`<tc-run-compare look=${look} .baseline=${A} .candidate=${B}></tc-run-compare>`);
-      const views: string[] = [];
-      el.addEventListener("tc-view-change", (e) => views.push((e as CustomEvent<RunCompareViewChange>).detail.view));
-      const list = el.querySelector('[role="tablist"]')!;
-      expect(list.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(tabs(el).map((t) => t.tabIndex)).toEqual([0, -1, -1]);
-      const panel = el.querySelector('[role="tabpanel"]')!;
-      expect(panel.getAttribute("aria-labelledby")).toBe(tab(el, "Output").id);
-      expect(tab(el, "Output").getAttribute("aria-controls")).toBe(panel.id);
-      tab(el, "Output").focus();
-      key(tab(el, "Output"), "ArrowRight");
-      await settle();
-      expect(views).toEqual(["steps"]);
-      expect(document.activeElement).toBe(tab(el, "Steps"));
-      expect(tab(el, "Steps").getAttribute("aria-selected")).toBe("true");
-      expect(el.querySelector(".ui-rc__steps")).toBeTruthy();
-      key(document.activeElement!, "End");
-      await settle();
-      expect(document.activeElement).toBe(tab(el, "Prompt"));
-      key(document.activeElement!, "ArrowRight");
-      await settle();
-      expect(document.activeElement).toBe(tab(el, "Output"));
-      key(document.activeElement!, "ArrowLeft");
-      await settle();
-      expect(el.view).toBe("prompt");
-      expect([...el.querySelectorAll(".ui-rc__body del")].map((d) => d.textContent)).toEqual(["polite", "thorough"]);
-      key(document.activeElement!, "Home");
-      await settle();
-      expect(el.view).toBe("output");
-      tab(el, "Steps").click();
-      await settle();
-      expect(views).toEqual(["steps", "prompt", "output", "prompt", "output", "steps"]);
-    });
+  test(`tabs – one tab stop; arrows, Home and End move and select (APG); a click reports`, async () => {
+    const el = await fixture<TcRunCompare>(html`<tc-run-compare .baseline=${A} .candidate=${B}></tc-run-compare>`);
+    const views: string[] = [];
+    el.addEventListener("tc-view-change", (e) => views.push((e as CustomEvent<RunCompareViewChange>).detail.view));
+    const list = el.querySelector('[role="tablist"]')!;
+    expect(list.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(tabs(el).map((t) => t.tabIndex)).toEqual([0, -1, -1]);
+    const panel = el.querySelector('[role="tabpanel"]')!;
+    expect(panel.getAttribute("aria-labelledby")).toBe(tab(el, "Output").id);
+    expect(tab(el, "Output").getAttribute("aria-controls")).toBe(panel.id);
+    tab(el, "Output").focus();
+    key(tab(el, "Output"), "ArrowRight");
+    await settle();
+    expect(views).toEqual(["steps"]);
+    expect(document.activeElement).toBe(tab(el, "Steps"));
+    expect(tab(el, "Steps").getAttribute("aria-selected")).toBe("true");
+    expect(el.querySelector(".ui-rc__steps")).toBeTruthy();
+    key(document.activeElement!, "End");
+    await settle();
+    expect(document.activeElement).toBe(tab(el, "Prompt"));
+    key(document.activeElement!, "ArrowRight");
+    await settle();
+    expect(document.activeElement).toBe(tab(el, "Output"));
+    key(document.activeElement!, "ArrowLeft");
+    await settle();
+    expect(el.view).toBe("prompt");
+    expect([...el.querySelectorAll(".ui-rc__body del")].map((d) => d.textContent)).toEqual(["polite", "thorough"]);
+    key(document.activeElement!, "Home");
+    await settle();
+    expect(el.view).toBe("output");
+    tab(el, "Steps").click();
+    await settle();
+    expect(views).toEqual(["steps", "prompt", "output", "prompt", "output", "steps"]);
+  });
 
-    test(`${look}: controlled – preventDefault keeps the tab until the app passes it back`, async () => {
-      const el = await fixture<TcRunCompare>(html`<tc-run-compare look=${look} .baseline=${A} .candidate=${B}></tc-run-compare>`);
-      el.addEventListener("tc-view-change", (e) => e.preventDefault());
-      tab(el, "Steps").click();
-      await settle();
-      expect(el.view).toBe("output");
-      expect(tab(el, "Output").getAttribute("aria-selected")).toBe("true");
-      el.view = "steps";
-      await settle();
-      expect(tab(el, "Steps").getAttribute("aria-selected")).toBe("true");
-    });
-  }
+  test(`controlled – preventDefault keeps the tab until the app passes it back`, async () => {
+    const el = await fixture<TcRunCompare>(html`<tc-run-compare .baseline=${A} .candidate=${B}></tc-run-compare>`);
+    el.addEventListener("tc-view-change", (e) => e.preventDefault());
+    tab(el, "Steps").click();
+    await settle();
+    expect(el.view).toBe("output");
+    expect(tab(el, "Output").getAttribute("aria-selected")).toBe("true");
+    el.view = "steps";
+    await settle();
+    expect(tab(el, "Steps").getAttribute("aria-selected")).toBe("true");
+  });
 
   test("steps: Added, Dropped and Changed are said in words; a changed detail is diffed; the missing side says so", async () => {
     const el = await fixture<TcRunCompare>(html`<tc-run-compare view="steps" .baseline=${A} .candidate=${B}></tc-run-compare>`);
@@ -245,13 +243,13 @@ describe("tc-run-compare", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme, on every tab", async () => {
+  test("axe: no violations or theme, on every tab", async () => {
     for (const theme of ["light", "dark"]) {
       for (const view of ["output", "steps", "prompt"] as const) {
         const wrap = await fixture(html`<div data-tc-theme=${theme}>
           <div style="width: 760px"><tc-run-compare can-pick view=${view} .baseline=${A} .candidate=${B}></tc-run-compare></div>
-          <div style="width: 760px"><tc-run-compare look="clean" view=${view} .baseline=${A} .candidate=${{ ...B, status: "running" }}></tc-run-compare></div>
-          <div style="width: 320px"><tc-run-compare look="clean" view=${view} .baseline=${A} .candidate=${B}></tc-run-compare></div>
+          <div style="width: 760px"><tc-run-compare view=${view} .baseline=${A} .candidate=${{ ...B, status: "running" }}></tc-run-compare></div>
+          <div style="width: 320px"><tc-run-compare view=${view} .baseline=${A} .candidate=${B}></tc-run-compare></div>
         </div>`);
         wrap.getAnimations({ subtree: true }).forEach((a) => a.finish());
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

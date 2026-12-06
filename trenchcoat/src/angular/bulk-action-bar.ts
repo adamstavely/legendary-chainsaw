@@ -39,10 +39,6 @@ export class BulkActionBar {
   @Input() set labels(v: TcBulkActionBar["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcBulkActionBar["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An action was chosen and confirmed ({ action, count }: BulkActionDetail); cancelable – prevented, no Undo is offered
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Recorded audio or video with a transcript that follows playback – speakers, timestamps, recognition confidence and low-confidence segments to verify
 
 - **Element:** `<tc-transcript-review>`
-- **Size:** 18.9 KB gzip · 65.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.4 KB gzip · 63.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,12 +58,10 @@ makes the uncertain parts easy to find, search and send to verification.
 6. **Low-confidence count** `.ui-tsr__pill` – how many segments fall below the threshold
 7. **Segment actions** `.ui-tsr__foot` – the selected segment's time, speaker and confidence, Copy and Send to verification
 
-## Looks
+## Appearance
 
-Standard puts the heading on the gray tray, the player, tools and segments in a white card, and the selected
-segment's actions on the tray below; played bars are the accent colour. Clean is one white card divided by
-hairlines, with thinner icons and the played bars in ink. Both mark uncertainty the same way: an amber flag with the
-score, an amber line under that stretch of the waveform, and a dotted underline under uncertain words.
+One white card divided by hairlines, with thin icons and the played bars in ink. Uncertainty is marked by an amber
+flag with the score, an amber line under that stretch of the waveform, and a dotted underline under uncertain words.
 
 While the recording plays, the playhead moves every frame. Scrolled off-screen, that frame loop pauses (the host
 gets `data-offscreen`); the recording keeps playing and the current segment still follows it, and the playhead
@@ -212,7 +210,6 @@ export class TranscriptReviewExample {
 | `maxHeight` | `max-height` | `number` | `360` | The tallest the list grows, in px, before it scrolls |
 | `totalDuration` | – | `` | – | The recording's length in seconds: `duration`, else what the media reports, else the last segment's end |
 | `currentSegment` | – | `TranscriptSegment \| null` | – | The segment being played, if any |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -238,13 +235,13 @@ export class TranscriptReviewExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-transcript-review-max` | `360px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-transcript-review-max` | `360px` – not set; this fallback applies |
 
-#### Design tokens it reads (108)
+#### Design tokens it reads (102)
 
-`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h-sm`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-scrim`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-transcript-review-bg`, `--tc-transcript-review-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h-sm`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-scrim`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-transcript-review-bg`, `--tc-transcript-review-fg`
 
 #### Functions
 
@@ -486,7 +483,7 @@ recording that fails to load is announced as an alert with Try again.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -539,20 +536,19 @@ recording that fails to load is announced as an alert with Try again.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 52.6 KB | 14.8 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 51.7 KB | 14.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **65.8 KB** | **19.0 KB** |
-| With Lit – the first component on a page | 88.8 KB | 26.5 KB |
+| **Added to a page that already has Lit** | **63.3 KB** | **18.4 KB** |
+| With Lit – the first component on a page | 82.9 KB | 25.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -560,12 +556,12 @@ recording that fails to load is announced as an alert with Try again.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 361 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of peaks replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 2.0 ms | peaks: first render, 361 nodes; update 0.3 ms |
+| First render | **2.3 ms** | the gallery demo's data, 361 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of peaks replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 2.3 ms | peaks: first render, 361 nodes; update 0.3 ms |
 
-Windowed: 10,000 items of peaks render 361 nodes in 2.0 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of peaks render 361 nodes in 2.3 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

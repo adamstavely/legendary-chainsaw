@@ -33,7 +33,7 @@ const FLOWS = [
 
 const make = (o: { still?: boolean; theme?: "light" | "dark" } = {}) =>
   fixture<HTMLElement>(
-    html`<div data-tc-theme=${o.theme ?? "light"} style="width: 720px"><tc-flow-map look="clean" ?still=${o.still ?? true} heading="Commuters" .regions=${SALTMERE} .places=${SALTMERE_TOWNS} .data=${FLOWS}></tc-flow-map></div>`,
+    html`<div data-tc-theme=${o.theme ?? "light"} style="width: 720px"><tc-flow-map ?still=${o.still ?? true} heading="Commuters" .regions=${SALTMERE} .places=${SALTMERE_TOWNS} .data=${FLOWS}></tc-flow-map></div>`,
   ).then((w) => drawn(w.querySelector<TcFlowMap>("tc-flow-map")!));
 const shafts = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-flm__shaft")];
 const placeBtn = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-flm__place[data-place="${id}"]`)!;
@@ -44,7 +44,7 @@ describe("tc-flow-map", () => {
   test("Clean: the card, a plot described in words, each place a tab stop after the plot", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("flm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toBe(
       "8 flows between 8 places. Largest: Fennick Cross to Port Saltmere 610, Harrow to Port Saltmere 420, Brindle to Port Saltmere 260. 1 row without both places left out.",
     );
@@ -126,7 +126,7 @@ describe("tc-flow-map", () => {
     await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect([...el.querySelectorAll(".tc-chart__table thead th")].map((t) => t.textContent)).toEqual(["Source", "Target", "Value"]);
-    expect([...el.querySelectorAll(".tc-chart__table tbody tr")][0].textContent!.replace(/\s+/g, " ").trim()).toBe("Harrow Port Saltmere 420");
+    expect([...[...el.querySelectorAll(".tc-chart__table tbody tr")][0].children].map((c) => c.textContent!.trim()).join(" ")).toBe("Harrow Port Saltmere 420");
   });
 
   test("the entrance draws the arrows out, the heads last", async () => {

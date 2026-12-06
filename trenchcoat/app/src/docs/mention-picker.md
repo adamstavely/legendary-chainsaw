@@ -45,15 +45,13 @@ the values in `tc-pick`'s `args`.
    with `.ui-mnp__arg-input` or the choices `.ui-mnp__arg-choices`), the assembled command (`.ui-mnp__assembled`), and
    Cancel and Insert
 
-## Looks
+## Appearance
 
-Standard sets the list on a white card inside a gray tray, with the key hints on the tray below it. Clean is one
-white popover with hairline shadows and the key hints as its last row (“esc” in lower case). Both glide the same
-highlight between rows and place the list the same way. A trigger's `note` sits over the list, under a hairline, in
-both.
+One white popover with hairline shadows and the key hints as its last row (“esc” in lower case). A highlight glides
+between rows. A trigger's `note` sits over the list, under a hairline.
 
-The argument form takes the list's place in the same popover, in both looks; the chosen choice gets the selected fill
-and ring, and a required field left empty gets a red edge and “Required”.
+The argument form takes the list's place in the same popover; the chosen choice gets the selected fill and ring, and a
+required field left empty gets a red edge and “Required”.
 
 ## Keyboard
 

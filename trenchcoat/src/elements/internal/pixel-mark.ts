@@ -81,7 +81,7 @@ export function pixelGrid(parts: PixelParts, pattern: PixelPattern, ending: Pixe
 
 /**
  * The grid's CSS for the element whose root is [data-ui="<ui>"]: the dots, how each pattern moves them, the end shapes
- * and reduced motion. The host carries `pattern` and `data-status` (working, done or error); the look sets
+ * and reduced motion. The host carries `pattern` and `data-status` (working, done or error); the tokens set
  * --tc-thinking-loader-pixel-ink, and the size --tc-thinking-loader-pixel-dot and --tc-thinking-loader-pixel-gap.
  */
 export function pixelMarkCss(ui: string, parts: PixelParts) {

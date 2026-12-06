@@ -9,7 +9,7 @@
 Complete assistant app – sidebar, welcome, streaming chat and projects, built on the Chat Composer (uses `chat-composer`, `button`)
 
 - **Element:** `<tc-ai-workspace>`
-- **Size:** 105.5 KB gzip · 450.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 94.8 KB gzip · 362.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Complete assistant app – sidebar, welcome, streaming chat and projects, built 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/ai-workspace`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/ai-workspace`; Replay restarts its animations.
 
 ## Overview
 
@@ -65,11 +65,9 @@ narrow container it becomes an overlay that starts closed.
 10. **Project card** `.ui-aw__project` – a project with its options menu
 11. **Dialog** `.ui-aw__dialog` – Create project
 
-## Looks
+## Appearance
 
-Standard sets the sidebar on a sunken frame and the main panel as a white card with a hairline border. Clean uses the
-tray colour for the frame, the card shadow on the panel and the Clean composer and buttons. Everything else – the
-orb, menus, project cards and dialog – is the same in both.
+The frame uses the tray colour and the panel the card shadow.
 
 ## Usage
 
@@ -188,7 +186,6 @@ export class AiWorkspaceExample {
 | `conversations` | – | `AiWorkspaceConversation[]` | `[ { id: "c1", title: "Summarize interview notes", messages: [ { id: "m1", role: "user", text: "Summarize the notes from this week's customer interviews." }, { id: "m2", role: "assistant", text: "Three themes stood out:\n\n1. People compare plans in a table before they read anything else.\n2. Seat pricing feels fair once the per-seat price is visible.\n3. Two interviewees asked for an annual invoice for their finance team.", }, ], }, { id: "c2", title: "Draft launch email", messages: [ { id: "m3", role: "user", text: "Draft a launch email for the new pricing." }, { id: "m4", role: "assistant", text: "Subject: Pricing is live\n\nHi everyone – our new plans are out today. Existing customers keep their price." }, ], }, { id: "c3", title: "Rewrite onboarding copy", messages: [ { id: "m5", role: "user", text: "Make the onboarding copy shorter." }, { id: "m6", role: "assistant", text: "Here's a tighter version: “Create your first project – it takes a minute.”" }, ], }, { id: "c4", title: "Plan sprint goals", messages: [ { id: "m7", role: "user", text: "Help me plan goals for the next sprint." }, { id: "m8", role: "assistant", text: "Pick one outcome per team and two stretch goals. Want a template?" }, ], }, ]` | The conversations, newest first |
 | `projects` | – | `AiWorkspaceProject[]` | `[ { id: "p1", name: "Brand Refresh", description: "Logo, colors and type for the new identity", updatedDaysAgo: 2 }, { id: "p2", name: "Customer Research", description: "Interview notes and survey results", updatedDaysAgo: 5 }, { id: "p3", name: "Pricing Page", description: "Plans, copy and the comparison table", updatedDaysAgo: 7 }, { id: "p4", name: "Mobile App", description: "Navigation patterns and offline mode", updatedDaysAgo: 10 }, { id: "p5", name: "Help Center", description: "Guides, FAQs and release notes", updatedDaysAgo: 12 }, { id: "p6", name: "Q4 Planning", description: "Goals, budgets and the launch calendar", updatedDaysAgo: 14 }, ]` | The projects |
 | `respond` | – | `AiWorkspaceRespond \| undefined` | `undefined` | Your model call – resolve with the full answer; a rejection shows an error with Try again. The demo answers without it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -208,12 +205,12 @@ export class AiWorkspaceExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-aw-side` | `240px` | both |
-| `--tc-aw-h` | `640px` | both |
-| `--tc-aw-chat-w` | `620px` | both |
-| `--tc-aw-page-w` | `640px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-aw-side` | `240px` |
+| `--tc-aw-h` | `640px` |
+| `--tc-aw-chat-w` | `620px` |
+| `--tc-aw-page-w` | `640px` |
 
 #### Design tokens it reads (111)
 
@@ -422,7 +419,7 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -474,38 +471,37 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 50.1 KB | 13.7 KB |
-| Lit · the library every element is built on, the parts it uses | 22.3 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This piece alone** | 49.7 KB | 13.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](../components/chat-composer.md) · Element it renders | 148.2 KB | – |
-| [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
-| [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
-| [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [model-settings](../components/model-settings.md) · Element it renders | 30.7 KB | – |
-| [context-tray](../components/context-tray.md) · Element it renders | 25.0 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [chat-composer](../components/chat-composer.md) · Element it renders | 103.6 KB | – |
+| [mention-picker](../components/mention-picker.md) · Element it renders | 37.6 KB | – |
+| [prompt-library](../components/prompt-library.md) · Element it renders | 32.2 KB | – |
+| [model-settings](../components/model-settings.md) · Element it renders | 29.4 KB | – |
+| [model-picker](../components/model-picker.md) · Element it renders | 28.4 KB | – |
+| [context-tray](../components/context-tray.md) · Element it renders | 22.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **450.2 KB** | **106.0 KB** |
-| With Lit – the first component on a page | 470.9 KB | 113.0 KB |
+| **Added to a page that already has Lit** | **362.9 KB** | **94.8 KB** |
+| With Lit – the first component on a page | 380.2 KB | 101.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -513,11 +509,11 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | default properties, 266 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
+| First render | **2.9 ms** | default properties, 266 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
 | First on the page | 20 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

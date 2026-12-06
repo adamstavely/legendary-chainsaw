@@ -54,10 +54,6 @@ export class AgentTree {
   @Input() set steerable(v: TcAgentTree["steerable"] | "" | "true" | "false") {
     this.#el.steerable = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcAgentTree["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcAgentTree["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

@@ -9,7 +9,7 @@
 Where a document stands, as one illustration whose `status` picks the badge's drawing, colours, motion and words – draft, awaiting review, approved, changes requested, in translation, in quality control, in coordination, pending release, scheduled, released, queued, processing, in progress, success, partly processed, failed, uploading, downloading, malware scan or blocked, preview unavailable, locked, restricted, on legal hold, redacted, password protected, encrypted, shared, awaiting signature, signed, comments waiting, update available, converting to text, archived, in trash, expired, duplicate, metadata cleansing (required, in progress, failed, done), added to Readbook, working offline and sync conflict
 
 - **Element:** `<tc-doc-status>`
-- **Size:** 12.0 KB gzip · 43.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 41.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -99,10 +99,11 @@ It replaces the eleven illustrations that were each one of these – `released`,
 3. **Mark** `.ui-dst-badge` – the round badge, with the status drawn on it in ink (for `malware-blocked`, a shield `.ui-dst-shield` in front of the file instead; for `preview-unavailable`, a smaller badge over a dashed outline `.ui-dst-ghost`)
 4. **Words** `.ui-dst-caption` – where it stands
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it
+sits on.
 
 ## Usage
 
@@ -252,7 +253,7 @@ The host is `role="img"`, named by `label` or else by its words, so where the do
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -298,16 +299,15 @@ The host is `role="img"`, named by `label` or else by its words, so where the do
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 29.5 KB | 7.7 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
 | `internal/doc-stage` · Shared Trenchcoat code | 4.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **43.1 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 62.8 KB | 18.6 KB |
+| **Added to a page that already has Lit** | **41.7 KB** | **11.6 KB** |
+| With Lit – the first component on a page | 57.9 KB | 17.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -317,7 +317,7 @@ The host is `role="img"`, named by `label` or else by its words, so where the do
 | --- | --- | --- |
 | First render | **0.4 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

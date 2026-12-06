@@ -30,9 +30,9 @@ const WIDE = [
   { label: "Imaging", y2024: 27, y2025: 22 },
   { label: "Proteomics", y2024: 19, y2025: 29 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcSlopeChart>(
-    html`<div style="width: 600px"><tc-slope-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Uptime" .data=${o.data ?? UPTIME}></tc-slope-chart></div>`,
+    html`<div style="width: 600px"><tc-slope-chart ?bare=${o.bare} ?still=${o.still} heading="Uptime" .data=${o.data ?? UPTIME}></tc-slope-chart></div>`,
   ).then((w) => w.querySelector("tc-slope-chart")!);
 const lines = (el: Element) => [...el.querySelectorAll<SVGLineElement>(".ui-slc__line")];
 const periods = (el: Element) => [...el.querySelectorAll(".ui-slc__period")].map((t) => t.textContent);

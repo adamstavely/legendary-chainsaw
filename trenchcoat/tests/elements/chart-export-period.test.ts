@@ -33,7 +33,7 @@ const PERIODS = [
 ];
 const bar = (opts: { periods?: typeof PERIODS; data?: typeof LABS; scheme?: "light" | "dark" } = {}) =>
   fixture<HTMLElement>(
-    html`<div style=${`width: 600px; color-scheme: ${opts.scheme ?? "light"}`}><tc-bar-chart look="clean" heading="Samples processed" .data=${opts.data ?? LABS} .periodOptions=${opts.periods ?? []} still></tc-bar-chart></div>`,
+    html`<div style=${`width: 600px; color-scheme: ${opts.scheme ?? "light"}`}><tc-bar-chart heading="Samples processed" .data=${opts.data ?? LABS} .periodOptions=${opts.periods ?? []} still></tc-bar-chart></div>`,
   )
     .then((w) => w.querySelector<TcBarChart>("tc-bar-chart")!)
     .then(drawn);
@@ -249,7 +249,7 @@ describe("the period switcher", () => {
     const rows = ["NovaSeq", "MiSeq", "PacBio"].flatMap((series, k) => ["Mon", "Tue"].map((x, i) => ({ x, series, y: 3 + k + i })));
     for (const width of [720, 340]) {
       const el = await fixture<HTMLElement>(
-        html`<div style=${`width: ${width}px`}><tc-bar-chart look="clean" heading="Sequencing runs" description="By day and instrument" .data=${rows} .series=${"series"} .periodOptions=${PERIODS} still></tc-bar-chart></div>`,
+        html`<div style=${`width: ${width}px`}><tc-bar-chart heading="Sequencing runs" description="By day and instrument" .data=${rows} .series=${"series"} .periodOptions=${PERIODS} still></tc-bar-chart></div>`,
       )
         .then((w) => w.querySelector<TcBarChart>("tc-bar-chart")!)
         .then(drawn);

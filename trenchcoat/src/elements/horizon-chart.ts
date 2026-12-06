@@ -23,7 +23,7 @@ import type { Accessor, ChartEvent, Row, TooltipData } from "./internal/chart/ty
  * their peak. Above `canvas-threshold` points the layers are painted on a canvas under the drawing.
  *   · one tab stop: ← → move along the time axis, ↑ ↓ from series to series, Home / End to the first and last time,
  *     Page Up / Down a tenth of the range, ⌘/Ctrl+Home / End to the first and last series
- * One look: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-horizon-chart heading="Lab sensors" unit=" °C" .data=${[{ x: "2026-03-02T00:00", series: "Freezer A1", y: 0.4 }, …]}></tc-horizon-chart>
  */

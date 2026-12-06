@@ -13,7 +13,7 @@ import { lucide } from "./internal/icons";
  *   · narrow (under ~32rem of its own width) the chips hide, and Share and the toggles fold into the menu
  * `heading` and `panels` are the element's own unless a tc-title-change or tc-panels-change listener calls
  * preventDefault(). Share and the menu's actions are requests: tc-share and tc-action.
- * Standard: a bar on the gray tray. Clean: one white bar.
+ * One white bar.
  *
  *   <tc-thread-header heading="Q3 reconciliation" model="Analyst model" project="Annual audit"
  *     .toggles=${[{ id: "sources", label: "Sources" }]}></tc-thread-header>
@@ -308,24 +308,8 @@ export class TcThreadHeader extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a bar on the gray tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="thd"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-space-1-5) var(--tc-space-2);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-muted);
-  container-type: inline-size;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white bar */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="thd"] {
+/* One white bar */
+[data-ui="thd"] {
   position: relative;
   display: block;
   box-sizing: border-box;

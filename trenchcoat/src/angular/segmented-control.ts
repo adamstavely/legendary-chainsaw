@@ -30,7 +30,7 @@ export class SegmentedControl {
   @Input() set size(v: TcSegmentedControl["size"]) {
     this.#el.size = v;
   }
-  /** "tray", "underline" or "buttons" (Clean only – Standard shows it as "tray"). Unset: "tray" in Standard, "buttons" in Clean */
+  /** "tray", "underline" or "buttons" (default "buttons") */
   @Input() set variant(v: TcSegmentedControl["variant"]) {
     this.#el.variant = v;
   }
@@ -65,10 +65,6 @@ export class SegmentedControl {
   /** With `multiple`: how many options must stay on – the last ones can't be turned off */
   @Input() set min(v: TcSegmentedControl["min"] | `${number}`) {
     this.#el.min = typeof v === "string" ? Number(v) : v;
-  }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcSegmentedControl["look"]) {
-    this.#el.look = v;
   }
   /**
    * The user picked an option ({ value }: SegmentValueChange); cancelable

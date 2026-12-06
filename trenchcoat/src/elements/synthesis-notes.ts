@@ -14,8 +14,7 @@ import { FocusRescueController, rescueFocus } from "./internal/controllers";
  *   · the grip on each note reorders it from the keyboard: ↑ ↓ within its list, ← → to the list before or after,
  *     Home / End to the top or bottom; Alt + ↑ ↓ does the same from the note's other buttons
  *   · Export fires tc-export with the notes, the session id, the author and a Markdown copy
- * Standard is a gray tray with the lists on a white card and the provenance line on the tray; Clean is one white card
- * with that line in its last row.
+ * One white card with the provenance line in its last row.
  *
  *   <tc-synthesis-notes author="Maya Chen" .sessionId=${session} .notes=${notes}></tc-synthesis-notes>
  *
@@ -414,7 +413,6 @@ export class TcSynthesisNotes extends TcElement {
   }
 
   protected override render() {
-    const cleanLook = this.resolvedLook === "clean";
     const total = this.notes.length;
     const r = this.removed;
     const setHold = (h: Partial<{ hover: boolean; focus: boolean }>) => (this.hold = { ...this.hold, ...h });
@@ -432,7 +430,7 @@ export class TcSynthesisNotes extends TcElement {
         : html`<span class="ui-syn__line">${provenance}</span>`}
     </div>`;
     return html`
-      ${/* The header (.tc-head): on the tray in Standard, the card's first row in Clean; "Written by you" and Export at the right */ cardHead({
+      ${/* The header (.tc-head): the card's first row; "Written by you" and Export at the right */ cardHead({
         icon: pen,
         title: this.heading,
         id: `${this.uid}-title`,
@@ -446,9 +444,8 @@ export class TcSynthesisNotes extends TcElement {
       })}
       <div class="ui-syn__card">
         ${this.sections.map((s, i) => this.sectionPart(s, i))}
-        ${cleanLook ? foot : nothing}
+        ${foot}
       </div>
-      ${cleanLook ? nothing : foot}
       <span class="ui-syn__sr" id=${`${this.uid}-hint`}>Up and down arrows move it in its list, left and right to the list before or after, Delete removes it.</span>
       <span class="ui-syn__sr" role="status">${this.announce}</span>
     `;
@@ -473,8 +470,8 @@ export class TcSynthesisNotes extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-syn / inline-size;
 }
-/* Clean: no tray – one white card, the provenance line in its last row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="syn"] {
+/* No tray – one white card, the provenance line in its last row */
+[data-ui="syn"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -496,10 +493,10 @@ export class TcSynthesisNotes extends TcElement {
 .ui-syn__btn:disabled { cursor: default; opacity: 0.45; }
 /* ----- The card: one section per list, under hairlines ----- */
 .ui-syn__card { display: grid; min-width: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-syn__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-syn__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-syn__section { display: grid; gap: var(--tc-space-1); min-width: 0; padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); }
 .ui-syn__section + .ui-syn__section { border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-syn__section { padding: var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-2); }
+.ui-syn__section { padding: var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-2); }
 .ui-syn__heading { display: flex; align-items: center; gap: var(--tc-space-1-5); padding: 0 var(--tc-space-2); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-syn__dot { flex: none; width: 6px; height: 6px; border-radius: var(--tc-radius-full); background: var(--tc-accent); }
 .ui-syn__section[data-tone="1"] .ui-syn__dot { background: var(--tc-tone-amber-solid); }
@@ -509,7 +506,7 @@ export class TcSynthesisNotes extends TcElement {
 .ui-syn__list { display: grid; padding: 0; list-style: none; }
 /* A note: the grip, the text, and Edit and Remove on hover or focus */
 .ui-syn__item { display: flex; align-items: flex-start; gap: var(--tc-space-1); min-width: 0; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) 0; border-radius: var(--tc-radius-lg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-syn__item { border-radius: var(--tc-radius-md); transition-duration: var(--tc-duration-instant); }
+.ui-syn__item { border-radius: var(--tc-radius-md); transition-duration: var(--tc-duration-instant); }
 .ui-syn__item:hover, .ui-syn__item:focus-within, .ui-syn__item[data-editing] { background: var(--tc-fill-subtle); }
 .ui-syn__item[data-fresh] { animation: ui-syn-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-syn__handle { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); cursor: grab; transition: color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -522,7 +519,7 @@ export class TcSynthesisNotes extends TcElement {
 [data-ui="syn"] .ui-syn__icon:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 [data-ui="syn"] .ui-syn__icon--remove:hover { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-syn__glyph { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-syn__glyph { stroke-width: 1.5; }
+.ui-syn__glyph { stroke-width: 1.5; }
 /* Editing in place, and the new note's field */
 .ui-syn__field { display: grid; flex: 1; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-syn__edit { display: block; width: 100%; min-height: 24px; margin: 0; padding: var(--tc-space-0-5) 0; border: 0; outline: none; background: none; font: inherit; color: var(--tc-text-primary); caret-color: var(--tc-accent); resize: none; overflow: hidden; }
@@ -535,14 +532,14 @@ export class TcSynthesisNotes extends TcElement {
 [data-ui="syn"] .ui-syn__text-btn--main:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); color: var(--tc-action-primary-fg); }
 .ui-syn__text-btn:disabled { cursor: default; opacity: 0.4; }
 .ui-syn__new-row { display: grid; gap: var(--tc-space-1-5); padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-2-5); border-radius: var(--tc-radius-lg); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow-focus); animation: ui-syn-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-syn__new-row { border-radius: var(--tc-radius-md); }
+.ui-syn__new-row { border-radius: var(--tc-radius-md); }
 .ui-syn__empty { padding: var(--tc-space-1) var(--tc-space-2); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-syn__add { display: flex; align-items: center; gap: var(--tc-space-1-5); justify-self: start; height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-syn__add .ui-syn__glyph { width: 14px; height: 14px; }
 [data-ui="syn"] .ui-syn__add:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 /* ----- The tray line: the provenance, or Undo after a removal ----- */
 .ui-syn__foot { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; min-height: calc(var(--tc-control-h-sm) + var(--tc-space-2)); padding: var(--tc-space-1) var(--tc-space-1) 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-syn__foot { min-height: calc(var(--tc-control-h-sm) + var(--tc-space-4)); padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-syn__foot { min-height: calc(var(--tc-control-h-sm) + var(--tc-space-4)); padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-syn__line { flex: 1; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; animation: ui-syn-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-syn__line--removed { display: flex; min-width: 0; }
 .ui-syn__flat { flex: none; }

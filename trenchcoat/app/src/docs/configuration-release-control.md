@@ -41,13 +41,11 @@ finding through, with who granted each and when it expires. A waiver the app mar
 5. **Compare** `.ui-rls__compare` – asks the app to open the full diff
 6. **Rollback target** `.ui-rls__rollback` – the stage and version Roll back returns to
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the stages are filled tiles joined by chevrons, the target outlined, and the
-gate a raised tile between them with a coloured rule – amber while blocked, green when ready, blue while moving. Clean
-is one white card: the stages sit on a quiet track with dots, the gate is a hairline box on it, and the evidence is
-three columns between hairlines, with quieter text and thinner icons. Gate suites and open findings follow the same
-pattern under the evidence: tiles in Standard, columns between hairlines in Clean. Narrow, the pipeline runs down the card in both.
+One white card: the stages sit on a quiet track with dots, the gate is a hairline box on it, and the evidence is three
+columns between hairlines, with quieter text and thinner icons. Gate suites and open findings follow the same pattern
+under the evidence: columns between hairlines. Narrow, the pipeline runs down the card.
 
 ## Keyboard
 

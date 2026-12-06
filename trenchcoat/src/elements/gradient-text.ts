@@ -52,7 +52,7 @@ function watchOnScreen(el: Element, onChange: (active: boolean) => void) {
  */
 export class TcGradientText extends TcElement {
   static override ui = "gt";
-  static override looks = false;
+  static override scoped = false;
 
   /** The text */
   @property() accessor text = "";

@@ -1,7 +1,7 @@
 /*
  * <tc-profile-header> in real browsers: the avatar, name, pills, other names and facts, the actions and the overflow
  * button, the tabs with manual activation and a cancelable change, the narrow layout, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,9 +27,8 @@ const TABS: ProfileTab[] = [
 ];
 const tab = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-tab="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = () =>
   fixture<TcProfileHeader>(html`<tc-profile-header
-    look=${look}
     name="Dana Whitfield"
     more
     .status=${{ label: "Enhanced review", tone: "warning" }}
@@ -41,30 +40,28 @@ const make = (look: "standard" | "clean" = "standard") =>
   ></tc-profile-header>`);
 
 describe("tc-profile-header", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the avatar, name, pills, other names, facts and actions`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("phd");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h2")!.textContent).toBe("Dana Whitfield");
-      const avatar = el.querySelector<HTMLElement>(".ui-phd__avatar")!;
-      expect(avatar.textContent).toBe("DW");
-      expect(avatar.dataset.shape).toBe("round");
-      expect(avatar.getAttribute("aria-hidden")).toBe("true");
-      expect([...el.querySelectorAll<HTMLElement>(".ui-phd__pill")].map((p) => [p.dataset.kind, p.dataset.tone, p.textContent])).toEqual([
-        ["status", "warning", "Enhanced review"],
-        ["tag", "danger", "High priority"],
-      ]);
-      expect(el.querySelector(".ui-phd__chips")!.getAttribute("aria-label")).toBe("Also known as");
-      expect([...el.querySelectorAll(".ui-phd__chip")].map((c) => c.textContent)).toEqual(["D. Ross", "Dana Whitfield-Ross"]);
-      expect([...el.querySelectorAll(".ui-phd__fact")].map((f) => f.textContent)).toEqual(["Retail customer", "Leeds, UK", "Case KYC-2291"]);
-      expect(el.querySelector<HTMLElement>(".ui-phd__fact .ui-phd__dot")!.dataset.tone).toBe("warning");
-      const buttons = [...el.querySelectorAll<HTMLButtonElement>(".ui-phd__btn")];
-      expect(buttons.map((b) => b.textContent!.trim() || b.getAttribute("aria-label"))).toEqual(["Flag for review", "Report", "More actions"]);
-      expect(buttons[0].dataset.variant).toBe("primary");
-      expect(buttons[0].querySelector("svg")).toBeTruthy();
-    });
-  }
+  test(`the avatar, name, pills, other names, facts and actions`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("phd");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector("h2")!.textContent).toBe("Dana Whitfield");
+    const avatar = el.querySelector<HTMLElement>(".ui-phd__avatar")!;
+    expect(avatar.textContent).toBe("DW");
+    expect(avatar.dataset.shape).toBe("round");
+    expect(avatar.getAttribute("aria-hidden")).toBe("true");
+    expect([...el.querySelectorAll<HTMLElement>(".ui-phd__pill")].map((p) => [p.dataset.kind, p.dataset.tone, p.textContent])).toEqual([
+      ["status", "warning", "Enhanced review"],
+      ["tag", "danger", "High priority"],
+    ]);
+    expect(el.querySelector(".ui-phd__chips")!.getAttribute("aria-label")).toBe("Also known as");
+    expect([...el.querySelectorAll(".ui-phd__chip")].map((c) => c.textContent)).toEqual(["D. Ross", "Dana Whitfield-Ross"]);
+    expect([...el.querySelectorAll(".ui-phd__fact")].map((f) => f.textContent)).toEqual(["Retail customer", "Leeds, UK", "Case KYC-2291"]);
+    expect(el.querySelector<HTMLElement>(".ui-phd__fact .ui-phd__dot")!.dataset.tone).toBe("warning");
+    const buttons = [...el.querySelectorAll<HTMLButtonElement>(".ui-phd__btn")];
+    expect(buttons.map((b) => b.textContent!.trim() || b.getAttribute("aria-label"))).toEqual(["Flag for review", "Report", "More actions"]);
+    expect(buttons[0].dataset.variant).toBe("primary");
+    expect(buttons[0].querySelector("svg")).toBeTruthy();
+  });
 
   test("actions and the overflow button fire tc-action with their id; level, picture, kind and an own icon", async () => {
     const el = await make();
@@ -209,10 +206,10 @@ describe("tc-profile-header", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-profile-header name="Dana Whitfield" more .status=${{ label: "Enhanced review", tone: "warning" }} .tags=${[{ label: "High priority", tone: "danger" }, { label: "Verified", tone: "success" }, { label: "New", tone: "info" }]} .aliases=${["D. Ross"]} .meta=${["Retail customer", { label: "Case KYC-2291", tone: "danger" }]} .actions=${ACTIONS} .tabs=${TABS}></tc-profile-header>
-        <tc-profile-header look="clean" kind="account" name="Larkspur Trading Ltd" .status=${{ label: "Active", tone: "success" }} .meta=${["Wholesale"]} .actions=${ACTIONS} .tabs=${TABS} selected="docs"></tc-profile-header>
+        <tc-profile-header kind="account" name="Larkspur Trading Ltd" .status=${{ label: "Active", tone: "success" }} .meta=${["Wholesale"]} .actions=${ACTIONS} .tabs=${TABS} selected="docs"></tc-profile-header>
         <div id="panel-overview" role="tabpanel" aria-label="Overview" style="color: var(--tc-text-primary)">The overview section</div>
       </div>`);
       await finish(wrap);

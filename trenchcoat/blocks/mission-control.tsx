@@ -3,7 +3,6 @@
 import type { ComponentPropsWithoutRef, Ref } from "react";
 import {
   MissionControl as TcMissionControl,
-  type Look,
   type MissionAgent,
   type MissionDecision,
   type MissionEvent,
@@ -21,7 +20,7 @@ import {
  * `agents` and `tasks`); on the side, what needs you in the library's Decision Inbox. One status filter – All,
  * Running, Waiting, Failed – applies to all three. Narrow, it stacks with what needs you first.
  * The block is the <tc-mission-control> element through `@adamstavely/trenchcoat/react` – the same component Angular, Vue and
- * plain HTML get. The look follows the nearest <LookProvider>, or the `look` prop.
+ * plain HTML get.
  */
 
 export type { MissionAgent, MissionDecision, MissionEvent, MissionFilter, MissionLabels, MissionLaneAgent, MissionLaneTask, MissionView } from "@adamstavely/trenchcoat/react";
@@ -64,8 +63,6 @@ type OwnProps = {
   title?: string;
   /** Rename any of the words */
   labels?: Partial<MissionLabels>;
-  /** "standard" or "clean"; unset follows the nearest LookProvider */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-mission-control> element */
   ref?: Ref<HTMLDivElement>;
@@ -73,14 +70,13 @@ type OwnProps = {
 
 export type MissionControlProps = Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps;
 
-export function MissionControl({ view = "tree", root, agents = [], tasks = [], span = 30 * 60_000, events = [], decisions = [], since, now, filter, defaultFilter, onFilterChange, onSelectAgent, onApprove, onReject, onOpenTask, onDecide, title, labels, look, className, ref, ...rest }: MissionControlProps) {
+export function MissionControl({ view = "tree", root, agents = [], tasks = [], span = 30 * 60_000, events = [], decisions = [], since, now, filter, defaultFilter, onFilterChange, onSelectAgent, onApprove, onReject, onOpenTask, onDecide, title, labels, className, ref, ...rest }: MissionControlProps) {
   return (
     <TcMissionControl
       // The block's DOM props land on the element, its root
       {...(rest as object)}
       ref={ref as Ref<never>}
       className={["ui-mctl", className].filter(Boolean).join(" ")}
-      look={look}
       view={view}
       {...(root ? { root } : {})}
       agents={agents}

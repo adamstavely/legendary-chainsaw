@@ -27,101 +27,99 @@ const button = (el: Element, name: string) => buttons(el).find((b) => b.textCont
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-live-view", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; an image URL is the frame`, async () => {
-      const el = await fixture<TcLiveView>(html`<tc-live-view look=${look} heading="Booking" src=${IMG} alt="Checkout page" .actions=${ACTIONS}></tc-live-view>`);
-      expect(el.dataset.ui).toBe("lv");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("grid");
-      const img = el.querySelector<HTMLImageElement>(".ui-lv__screen img")!;
-      expect(img.alt).toBe("Checkout page");
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Booking");
-      expect(el.querySelector(".tc-head__aside > .ui-lv__state")!.textContent!.trim()).toBe("Live");
-      expect(el.querySelector(".ui-lv__screen")!.getAttribute("aria-label")).toBe("The agent's screen – Booking");
-    });
+  test(`the host is the root; an image URL is the frame`, async () => {
+    const el = await fixture<TcLiveView>(html`<tc-live-view heading="Booking" src=${IMG} alt="Checkout page" .actions=${ACTIONS}></tc-live-view>`);
+    expect(el.dataset.ui).toBe("lv");
+    expect(el.dataset.tc).toBe("");
+    expect(getComputedStyle(el).display).toBe("grid");
+    const img = el.querySelector<HTMLImageElement>(".ui-lv__screen img")!;
+    expect(img.alt).toBe("Checkout page");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Booking");
+    expect(el.querySelector(".tc-head__aside > .ui-lv__state")!.textContent!.trim()).toBe("Live");
+    expect(el.querySelector(".ui-lv__screen")!.getAttribute("aria-label")).toBe("The agent's screen – Booking");
+  });
 
-    test(`${look}: Pause reports and pauses; preventDefault keeps it running (controlled)`, async () => {
-      const el = await fixture<TcLiveView>(html`<tc-live-view look=${look} src=${IMG} .actions=${ACTIONS}></tc-live-view>`);
-      const got: boolean[] = [];
-      el.addEventListener("tc-paused-change", (e) => got.push((e as CustomEvent<LiveViewPausedChange>).detail.paused));
-      button(el, "Pause").click();
-      await settle();
-      expect(got).toEqual([true]);
-      expect(el.paused).toBe(true);
-      expect(el.hasAttribute("paused")).toBe(true);
-      expect(el.querySelector(".ui-lv__state")!.textContent!.trim()).toBe("Paused");
-      expect(el.querySelector(".ui-lv__badge")!.textContent!.trim()).toBe("Paused");
-      expect(el.querySelector('[role="status"]')!.textContent).toBe("Paused.");
-      // Controlled: the app says no
-      el.addEventListener("tc-paused-change", (e) => e.preventDefault());
-      button(el, "Resume").click();
-      await settle();
-      expect(got).toEqual([true, false]);
-      expect(el.paused).toBe(true);
-      el.paused = false;
-      await settle();
-      expect(button(el, "Pause")).toBeTruthy();
-    });
+  test(`Pause reports and pauses; preventDefault keeps it running (controlled)`, async () => {
+    const el = await fixture<TcLiveView>(html`<tc-live-view src=${IMG} .actions=${ACTIONS}></tc-live-view>`);
+    const got: boolean[] = [];
+    el.addEventListener("tc-paused-change", (e) => got.push((e as CustomEvent<LiveViewPausedChange>).detail.paused));
+    button(el, "Pause").click();
+    await settle();
+    expect(got).toEqual([true]);
+    expect(el.paused).toBe(true);
+    expect(el.hasAttribute("paused")).toBe(true);
+    expect(el.querySelector(".ui-lv__state")!.textContent!.trim()).toBe("Paused");
+    expect(el.querySelector(".ui-lv__badge")!.textContent!.trim()).toBe("Paused");
+    expect(el.querySelector('[role="status"]')!.textContent).toBe("Paused.");
+    // Controlled: the app says no
+    el.addEventListener("tc-paused-change", (e) => e.preventDefault());
+    button(el, "Resume").click();
+    await settle();
+    expect(got).toEqual([true, false]);
+    expect(el.paused).toBe(true);
+    el.paused = false;
+    await settle();
+    expect(button(el, "Pause")).toBeTruthy();
+  });
 
-    test(`${look}: Take over hands you the screen – the overlays step aside, clicks report frame pixels`, async () => {
-      const el = await fixture<TcLiveView>(html`<div style="width: 640px"><tc-live-view look=${look} src=${IMG} frame-width="1280" frame-height="800" .actions=${ACTIONS}></tc-live-view></div>`).then((w) => w.firstElementChild as TcLiveView);
-      const changes: string[] = [];
-      const clicks: LiveViewScreenClick[] = [];
-      el.addEventListener("tc-control-change", (e) => changes.push((e as CustomEvent<LiveViewControlChange>).detail.control));
-      el.addEventListener("tc-screen-click", (e) => clicks.push((e as CustomEvent<LiveViewScreenClick>).detail));
-      const screen = el.querySelector<HTMLElement>(".ui-lv__screen")!;
-      const center = () => {
-        const r = screen.getBoundingClientRect();
-        return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 4, bubbles: true };
-      };
-      // Not while the agent drives
-      screen.dispatchEvent(new MouseEvent("click", center()));
-      expect(clicks).toEqual([]);
-      button(el, "Take over").click();
-      await settle();
-      expect(changes).toEqual(["user"]);
-      expect(el.getAttribute("control")).toBe("user");
-      expect(track(el)).toBeNull();
-      expect(buttons(el).map((b) => b.textContent!.trim())).toEqual(["Hand back"]);
-      expect(el.querySelector(".ui-lv__state")!.textContent!.trim()).toBe("You're in control");
-      screen.dispatchEvent(new MouseEvent("click", center()));
-      // The event's client coordinates are whole pixels, so the frame point can be a pixel or two off
-      expect(clicks).toHaveLength(1);
-      expect(Math.abs(clicks[0].x - 640)).toBeLessThanOrEqual(3);
-      expect(Math.abs(clicks[0].y - 200)).toBeLessThanOrEqual(3);
-      // Focus stays on the button that changed its label
-      button(el, "Hand back").focus();
-      el.addEventListener("tc-control-change", (e) => e.preventDefault(), { once: true });
-      button(el, "Hand back").click();
-      await settle();
-      expect(el.control).toBe("user");
-      button(el, "Hand back").click();
-      await settle();
-      expect(el.control).toBe("agent");
-      expect(document.activeElement).toBe(button(el, "Take over"));
-    });
+  test(`Take over hands you the screen – the overlays step aside, clicks report frame pixels`, async () => {
+    const el = await fixture<TcLiveView>(html`<div style="width: 640px"><tc-live-view src=${IMG} frame-width="1280" frame-height="800" .actions=${ACTIONS}></tc-live-view></div>`).then((w) => w.firstElementChild as TcLiveView);
+    const changes: string[] = [];
+    const clicks: LiveViewScreenClick[] = [];
+    el.addEventListener("tc-control-change", (e) => changes.push((e as CustomEvent<LiveViewControlChange>).detail.control));
+    el.addEventListener("tc-screen-click", (e) => clicks.push((e as CustomEvent<LiveViewScreenClick>).detail));
+    const screen = el.querySelector<HTMLElement>(".ui-lv__screen")!;
+    const center = () => {
+      const r = screen.getBoundingClientRect();
+      return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 4, bubbles: true };
+    };
+    // Not while the agent drives
+    screen.dispatchEvent(new MouseEvent("click", center()));
+    expect(clicks).toEqual([]);
+    button(el, "Take over").click();
+    await settle();
+    expect(changes).toEqual(["user"]);
+    expect(el.getAttribute("control")).toBe("user");
+    expect(track(el)).toBeNull();
+    expect(buttons(el).map((b) => b.textContent!.trim())).toEqual(["Hand back"]);
+    expect(el.querySelector(".ui-lv__state")!.textContent!.trim()).toBe("You're in control");
+    screen.dispatchEvent(new MouseEvent("click", center()));
+    // The event's client coordinates are whole pixels, so the frame point can be a pixel or two off
+    expect(clicks).toHaveLength(1);
+    expect(Math.abs(clicks[0].x - 640)).toBeLessThanOrEqual(3);
+    expect(Math.abs(clicks[0].y - 200)).toBeLessThanOrEqual(3);
+    // Focus stays on the button that changed its label
+    button(el, "Hand back").focus();
+    el.addEventListener("tc-control-change", (e) => e.preventDefault(), { once: true });
+    button(el, "Hand back").click();
+    await settle();
+    expect(el.control).toBe("user");
+    button(el, "Hand back").click();
+    await settle();
+    expect(el.control).toBe("agent");
+    expect(document.activeElement).toBe(button(el, "Take over"));
+  });
 
-    test(`${look}: toolbar – one tab stop, arrows, Home and End move between the buttons (APG)`, async () => {
-      const el = await fixture<TcLiveView>(html`<tc-live-view look=${look} src=${IMG}></tc-live-view>`);
-      const toolbar = el.querySelector('[role="toolbar"]')!;
-      expect(toolbar.getAttribute("aria-label")).toBe("Live view");
-      expect(buttons(el).map((b) => b.tabIndex)).toEqual([0, -1]);
-      buttons(el)[0].focus();
-      key(document.activeElement!, "ArrowRight");
-      await settle();
-      expect(document.activeElement).toBe(button(el, "Take over"));
-      expect(buttons(el).map((b) => b.tabIndex)).toEqual([-1, 0]);
-      key(document.activeElement!, "ArrowRight");
-      await settle();
-      expect(document.activeElement).toBe(button(el, "Pause"));
-      key(document.activeElement!, "End");
-      await settle();
-      expect(document.activeElement).toBe(button(el, "Take over"));
-      key(document.activeElement!, "Home");
-      await settle();
-      expect(document.activeElement).toBe(button(el, "Pause"));
-    });
-  }
+  test(`toolbar – one tab stop, arrows, Home and End move between the buttons (APG)`, async () => {
+    const el = await fixture<TcLiveView>(html`<tc-live-view src=${IMG}></tc-live-view>`);
+    const toolbar = el.querySelector('[role="toolbar"]')!;
+    expect(toolbar.getAttribute("aria-label")).toBe("Live view");
+    expect(buttons(el).map((b) => b.tabIndex)).toEqual([0, -1]);
+    buttons(el)[0].focus();
+    key(document.activeElement!, "ArrowRight");
+    await settle();
+    expect(document.activeElement).toBe(button(el, "Take over"));
+    expect(buttons(el).map((b) => b.tabIndex)).toEqual([-1, 0]);
+    key(document.activeElement!, "ArrowRight");
+    await settle();
+    expect(document.activeElement).toBe(button(el, "Pause"));
+    key(document.activeElement!, "End");
+    await settle();
+    expect(document.activeElement).toBe(button(el, "Take over"));
+    key(document.activeElement!, "Home");
+    await settle();
+    expect(document.activeElement).toBe(button(el, "Pause"));
+  });
 
   test("the pointer sits at the latest action with a place, as a share of the frame; typing keeps it there", async () => {
     const el = await fixture<TcLiveView>(html`<tc-live-view src=${IMG} frame-width="1280" frame-height="800" agent="Operator" .actions=${ACTIONS}></tc-live-view>`);
@@ -253,12 +251,12 @@ describe("tc-live-view", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme", async () => {
+  test("axe: no violations or theme", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 720px">
         <tc-live-view heading="Booking" agent="Operator" step="2" steps="5" src=${IMG} .actions=${ACTIONS}></tc-live-view>
-        <tc-live-view look="clean" heading="Clean" paused src=${IMG} .actions=${ACTIONS}></tc-live-view>
-        <tc-live-view look="clean" control="user" src=${IMG}></tc-live-view>
+        <tc-live-view heading="Clean" paused src=${IMG} .actions=${ACTIONS}></tc-live-view>
+        <tc-live-view control="user" src=${IMG}></tc-live-view>
         <tc-live-view></tc-live-view>
       </div>`);
       wrap.getAnimations({ subtree: true }).forEach((a) => a.finish());

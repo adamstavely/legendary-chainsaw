@@ -32,11 +32,10 @@ field from the keyboard while the page view follows; a correction keeps the extr
 4. **Actions** `.ui-xrev__act` – Accept, Correct and Reject; the pressed one takes its status colour
 5. **Progress** `.ui-xrev__foot` – “3 of 10 reviewed · 2 low confidence” and Confirm
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card with the page and the fields, and the progress and Confirm on the tray
-below. Clean is one white card with hairline dividers, a lighter value weight and thinner icons; the progress is its
-last row, and the active field is tinted with the accent rather than gray.
+One white card with hairline dividers, a lighter value weight and thinner icons; the progress is its last row, and the
+active field is tinted with the accent rather than gray.
 
 ## Keyboard
 

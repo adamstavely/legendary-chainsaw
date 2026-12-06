@@ -27,7 +27,7 @@ const ROWS: Record<string, unknown>[] = [
 
 const make = (o: { width?: number; still?: boolean; theme?: "light" | "dark"; rows?: Record<string, unknown>[] } = {}) =>
   fixture<HTMLElement>(
-    html`<div data-tc-theme=${o.theme ?? "light"} style=${`width: ${o.width ?? 720}px`}><tc-symbol-map look="clean" ?still=${o.still ?? true} heading="Towns" unit="k" .regions=${SALTMERE} .data=${o.rows ?? ROWS}></tc-symbol-map></div>`,
+    html`<div data-tc-theme=${o.theme ?? "light"} style=${`width: ${o.width ?? 720}px`}><tc-symbol-map ?still=${o.still ?? true} heading="Towns" unit="k" .regions=${SALTMERE} .data=${o.rows ?? ROWS}></tc-symbol-map></div>`,
   ).then((w) => drawn(w.querySelector<TcSymbolMap>("tc-symbol-map")!));
 const symbols = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-smap__symbol")];
 const bubbles = (el: Element) => [...el.querySelectorAll(".ui-smap__cluster")];
@@ -39,7 +39,7 @@ describe("tc-symbol-map", () => {
   test("Clean: the card, a plot named by the heading and described in words, the zoom buttons", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("smap");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const p = plot(el);
     expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe("Towns");
     expect(document.getElementById(p.getAttribute("aria-describedby")!)!.textContent).toBe("9 places in 3 categories. Largest: Port Saltmere 182k, Fennick Cross 64k, Brindle 57k.");

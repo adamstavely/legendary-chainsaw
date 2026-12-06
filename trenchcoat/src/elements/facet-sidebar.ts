@@ -21,8 +21,8 @@ import { ChipLineController, FACET_WINDOW_FROM, FacetWindows, facetChips, facetC
  *     near the viewport (RowWindowController)
  *   · with `name`, the filters are submitted with the surrounding form as hidden inputs: `name[facetId]` per picked
  *     option, `name[facetId][min]` / `[max]` for a range, `name[facetId][from]` / `[to]` for a date
- *   · Clean keeps the chips on one line – as many as fit, "+N" for the rest; `hints` adds a row of key hints
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ *   · The chips stay on one line – as many as fit, "+N" for the rest; `hints` adds a row of key hints
+ * One white card, the header its first row.
  *
  *   <tc-facet-sidebar .facets=${[{ id: "kind", label: "Kind", type: "checkbox", options: [{ value: "doc", label: "Documents", count: 12 }] }]}></tc-facet-sidebar>
  */
@@ -107,7 +107,7 @@ export class TcFacetSidebar extends TcElement {
   @property() accessor query = "";
   /** Name for native form submission: hidden inputs named `name[facetId]` (see above); unset, nothing is submitted */
   @property() accessor name = "";
-  /** Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row) */
+  /** Show a row of keyboard hints under the filters (the card's last row) */
   @property({ type: Boolean }) accessor hints = false;
 
   @state() private accessor expanded = new Set<string>();
@@ -133,7 +133,7 @@ export class TcFacetSidebar extends TcElement {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
-    this.line.sync(this.resolvedLook === "clean", this.chips.map((c) => c.label).join("|"));
+    this.line.sync(true, this.chips.map((c) => c.label).join("|"));
     if (changed.has("value") && this.refocus !== null) {
       const at = this.refocus;
       this.refocus = null;
@@ -528,13 +528,13 @@ export class TcFacetSidebar extends TcElement {
         ${facetChips(
           "fct",
           chips.map((c, i) => ({ key: `${c.facet.id}:${c.option ?? ""}`, label: c.label, remove: () => this.removeChip(c, i) })),
-          this.resolvedLook === "clean" ? this.line : null,
+          this.line,
         )}
         ${this.facets.map((f) => this.renderFacet(f))}
         ${this.facets.length ? nothing : html`<p class="ui-fct__none">No filters for these results.</p>`}
-        ${this.hints && this.resolvedLook === "clean" ? facetHints("fct") : nothing}
+        ${this.hints ? facetHints("fct") : nothing}
       </div>
-      ${this.hints && this.resolvedLook !== "clean" ? facetHints("fct") : nothing}
+      ${this.hints && false ? facetHints("fct") : nothing}
       ${facetInputs(this.name, this.formEntries())}
     `;
   }

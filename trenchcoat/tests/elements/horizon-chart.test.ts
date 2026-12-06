@@ -28,7 +28,7 @@ const SERIES: Record<string, (number | null)[]> = {
 const DATA = Object.entries(SERIES).flatMap(([series, ys]) => ys.map((y, h) => ({ x: `2026-03-02T0${h}:00`, series, y })));
 const make = (o: { theme?: "light" | "dark"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; sync?: string } = {}) =>
   fixture<HTMLElement>(
-    html`<div data-tc-theme=${o.theme ?? "light"} style="width: 640px"><tc-horizon-chart look="clean" ?bare=${o.bare} ?still=${o.still ?? true} heading="Lab sensors" sync=${o.sync ?? ""} .data=${o.data ?? DATA}></tc-horizon-chart></div>`,
+    html`<div data-tc-theme=${o.theme ?? "light"} style="width: 640px"><tc-horizon-chart ?bare=${o.bare} ?still=${o.still ?? true} heading="Lab sensors" sync=${o.sync ?? ""} .data=${o.data ?? DATA}></tc-horizon-chart></div>`,
   ).then((w) => w.querySelector<TcHorizonChart>("tc-horizon-chart")!);
 const bands = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-hzn__band")];
 /** Spaces as plain spaces, and WebKit's "Mar 2 at 1:00 AM" written as the others do, "Mar 2, 1:00 AM" */
@@ -43,7 +43,7 @@ describe("tc-horizon-chart", () => {
   test("Clean: one card, a plot named by the heading and described in words, one tab stop and the ⋮ menu", async () => {
     const el = await drawn(await make());
     expect(el.dataset.ui).toBe("hzn");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.hasAttribute("data-chart")).toBe(true);
     const p = plot(el);
     expect(p.getAttribute("role")).toBe("group");
@@ -227,7 +227,7 @@ describe("tc-horizon-chart", () => {
     const root = createRoot(host);
     const views: string[] = [];
     const hovers: (string | null)[] = [];
-    await act(async () => root.render(React.createElement(HorizonChart, { title: "Sensors", data: DATA, still: true, look: "clean", view: "table", onViewChange: (v) => views.push(v) })));
+    await act(async () => root.render(React.createElement(HorizonChart, { title: "Sensors", data: DATA, still: true, view: "table", onViewChange: (v) => views.push(v) })));
     const el = host.querySelector<TcHorizonChart>("tc-horizon-chart")!;
     await settle();
     expect(el.heading).toBe("Sensors");
@@ -236,7 +236,7 @@ describe("tc-horizon-chart", () => {
     await settle();
     expect(views).toEqual(["chart"]);
     expect(el.view).toBe("table");
-    await act(async () => root.render(React.createElement(HorizonChart, { title: "Sensors", data: DATA, still: true, look: "clean", sort: "peak", bands: 2, onMarkHover: (e) => hovers.push(e?.key ?? null) })));
+    await act(async () => root.render(React.createElement(HorizonChart, { title: "Sensors", data: DATA, still: true, sort: "peak", bands: 2, onMarkHover: (e) => hovers.push(e?.key ?? null) })));
     await drawn(el);
     expect(el.sort).toBe("peak");
     expect(el.bands).toBe(2);

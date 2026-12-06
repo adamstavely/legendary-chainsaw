@@ -5,7 +5,6 @@ import { keyed } from "lit/directives/keyed.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OffScreenController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { arenaPartsCss, blocks, inline, ordinal, rankKey, rankList } from "./internal/arena-parts";
 import { adoptStyles } from "./internal/styles";
 
@@ -13,7 +12,7 @@ import { adoptStyles } from "./internal/styles";
  * <tc-answer-arena> – two models answer the same prompt side by side, streaming together. Once both are done you
  * pick: A is better, B is better, or a tie – and then a reason. In blind mode the model names stay hidden ("Model A",
  * "Model B") until you've voted, so the vote is about the answers, not the brands. The panes stack on narrow widths.
- * Standard is two white cards on a gray tray with the vote on the tray; Clean is one white card split by a hairline.
+ * One white card split by a hairline.
  *
  *   <tc-answer-arena prompt="Explain RAG to a PM" .answers=${[{ model: "Atlas", answer: "…" }, { model: "Nova", answer: "…", streaming: true }]} blind></tc-answer-arena>
  *
@@ -80,8 +79,8 @@ const manyVotes = (n: number): { id: ArenaWinner; label: string }[] => [
 
 /* ---------- Icons ---------- */
 
-const checkIcon = (look: Look) =>
-  html`<svg class="ui-arena__check" viewBox=${look === "clean" ? "0 0 16 16" : "0 0 24 24"} aria-hidden="true">${look === "clean" ? svg`<path d="m4 8.4 2.6 2.6L12 5.4"></path>` : svg`<path d="M5 12.5l4.5 4.5L19 7.5"></path>`}</svg>`;
+const checkIcon = () =>
+  html`<svg class="ui-arena__check" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="m4 8.4 2.6 2.6L12 5.4"></path>`}</svg>`;
 
 /**
  * Two to six models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.
@@ -313,7 +312,7 @@ export class TcAnswerArena extends TcElement {
 
   /* ---------- Render ---------- */
 
-  private renderPane(s: Side, look: Look) {
+  private renderPane(s: Side) {
     const a = this.side(s);
     const i = SIDES.indexOf(s);
     const paged = this.paged;
@@ -340,7 +339,7 @@ export class TcAnswerArena extends TcElement {
         <span class="ui-arena__glyph" aria-hidden="true">${glyph}</span>
         ${keyed(revealed, html`<span class="ui-arena__model" ?data-revealed=${revealed && this.blind}>${name}</span>`)}
         ${winner
-          ? html`<span class="ui-arena__pill" data-winner>${checkIcon(look)}Preferred</span>`
+          ? html`<span class="ui-arena__pill" data-winner>${checkIcon()}Preferred</span>`
           : revealed
             ? html`<span class="ui-arena__pill"><span class="ui-arena__sr">Side </span>${LETTER(s)}</span>`
             : nothing}
@@ -363,7 +362,7 @@ export class TcAnswerArena extends TcElement {
     // The default question reads "best" once there are more than two
     return this.many && this.question === "Which answer is better?" ? "Which answer is best?" : this.question;
   }
-  private renderVote(look: Look) {
+  private renderVote() {
     const v = this.value;
     const ready = this.ready;
     const reasons = this.reasonsFor(v?.winner);
@@ -392,7 +391,7 @@ export class TcAnswerArena extends TcElement {
               tabindex=${i === this.voteIndex ? 0 : -1}
               @focus=${() => (this.voteIndex = i)}
               @click=${() => this.vote(x.id)}
-            >${v?.winner === x.id ? checkIcon(look) : nothing}${x.label}</button>`,
+            >${v?.winner === x.id ? checkIcon() : nothing}${x.label}</button>`,
           )}
         </div>
       </div>
@@ -419,7 +418,6 @@ export class TcAnswerArena extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     // The prompt is the card's title; "Prompt" is said, the icon shows it
     const prompt = this.prompt ? cardHead({ icon: arenaIcon, title: html`<span class="ui-arena__sr">Prompt: </span>${this.prompt}` }) : nothing;
     const sides = SIDES.slice(0, Math.max(2, this.shown.length));
@@ -440,7 +438,7 @@ export class TcAnswerArena extends TcElement {
               tabindex=${i === this.page ? 0 : -1}
               ?data-winner=${this.value?.winner === s}
               @click=${() => this.goTo(i)}
-            >${this.value?.winner === s ? checkIcon(look) : nothing}<span class="ui-arena__sr">Answer </span>${LETTER(s)}${named}${this.value?.winner === s ? html`<span class="ui-arena__sr"> (preferred)</span>` : nothing}${a?.streaming ? html`<span class="ui-arena__sr"> (writing)</span>` : nothing}</button>`;
+            >${this.value?.winner === s ? checkIcon() : nothing}<span class="ui-arena__sr">Answer </span>${LETTER(s)}${named}${this.value?.winner === s ? html`<span class="ui-arena__sr"> (preferred)</span>` : nothing}${a?.streaming ? html`<span class="ui-arena__sr"> (writing)</span>` : nothing}</button>`;
           })}
         </div>`
       : nothing;
@@ -452,9 +450,9 @@ export class TcAnswerArena extends TcElement {
       @pointerdown=${this.onSwipeStart}
       @pointerup=${this.onSwipeEnd}
       @pointercancel=${() => (this.swipeFrom = null)}
-    >${sides.map((s) => this.renderPane(s, look))}</div>`;
+    >${sides.map((s) => this.renderPane(s))}</div>`;
     return html`
-      ${look === "clean" ? html`<div class="ui-arena__card">${prompt}${panes}${this.renderVote(look)}</div>` : html`${prompt}${panes}${this.renderVote(look)}`}
+      ${html`<div class="ui-arena__card">${prompt}${panes}${this.renderVote()}</div>`}
       <span class="ui-arena__sr" role="status">${this.said}</span>
     `;
   }
@@ -478,17 +476,8 @@ export class TcAnswerArena extends TcElement {
 }
 /* Three or more answers get room for their columns */
 [data-ui="arena"]:not([data-count="2"]) { max-width: 1200px; }
-/* Standard: two white cards on a gray tray; the prompt and the vote sit on the tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="arena"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-relaxed);
-  color: var(--tc-text-secondary);
-}
-/* Clean: one white card with hairline shadows */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="arena"] {
+/* One white card with hairline shadows */
+[data-ui="arena"] {
   font-size: var(--tc-font-size-md);
   line-height: var(--tc-line-height-normal);
   font-weight: var(--tc-font-weight-regular);
@@ -499,41 +488,28 @@ export class TcAnswerArena extends TcElement {
 :where([data-ui="arena"]) svg { display: block; flex: none; }
 [data-ui="arena"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-arena__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-arena__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 
 /* ----- The prompt ----- */
-/* Clean: a hairline between the header row and the answers */
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__panes[data-headed] { border-top: var(--tc-hairline) solid var(--tc-divider); }
+/* A hairline between the header row and the answers */
+.ui-arena__panes[data-headed] { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-arena__why { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 
 /* ----- The two panes: side by side, stacked when narrow ----- */
 .ui-arena__panes { display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__panes { gap: var(--tc-tray-inset); }
 .ui-arena__pane { display: flex; flex-direction: column; min-width: 0; margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__pane {
-  padding: var(--tc-space-4) var(--tc-space-5) var(--tc-space-4);
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-  transition: box-shadow var(--tc-duration-base) var(--tc-ease-standard);
-}
-/* The preferred answer: a ≥ 3:1 ring, not only a colour */
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__pane[data-winner] { box-shadow: var(--tc-card-shadow), 0 0 0 1.5px var(--tc-border-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__pane { padding: var(--tc-space-4); transition: background-color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__pane + .ui-arena__pane { border-left: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__pane[data-winner] { background: var(--tc-accent-subtle); }
+.ui-arena__pane { padding: var(--tc-space-4); transition: background-color var(--tc-duration-base) var(--tc-ease-standard); }
+.ui-arena__pane + .ui-arena__pane { border-left: var(--tc-hairline) solid var(--tc-divider); }
+.ui-arena__pane[data-winner] { background: var(--tc-accent-subtle); }
 
 .ui-arena__head { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__head { margin-bottom: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__head { margin-bottom: var(--tc-space-2-5); }
+.ui-arena__head { margin-bottom: var(--tc-space-2-5); }
 /* The glyph: model-picker's small tile with a hairline */
 .ui-arena__glyph { display: grid; flex: none; place-items: center; overflow: hidden; font-size: var(--tc-font-size-2xs); font-weight: var(--tc-avatar-font-weight); line-height: var(--tc-line-height-none); }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__glyph { width: 22px; height: 22px; border-radius: var(--tc-radius-sm); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__glyph { width: 20px; height: 20px; border-radius: var(--tc-avatar-radius-agent); background: var(--tc-surface-control); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-strong); }
+.ui-arena__glyph { width: 20px; height: 20px; border-radius: var(--tc-avatar-radius-agent); background: var(--tc-surface-control); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-strong); }
 .ui-arena__glyph > svg, .ui-arena__glyph > img { width: 12px; height: 12px; }
 .ui-arena__model { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__model { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__model { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); }
+.ui-arena__model { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); }
 /* Blind: the name arrives out of a blur once the vote is in */
 .ui-arena__model[data-revealed] { animation: ui-arena-reveal var(--tc-duration-slowest) var(--tc-ease-move) both; }
 .ui-arena__pill {
@@ -552,45 +528,32 @@ export class TcAnswerArena extends TcElement {
   white-space: nowrap;
 }
 .ui-arena__pill[data-winner] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); animation: ui-arena-pop var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__check { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__check { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.ui-arena__check { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Three or four answers: a column each, or one at a time behind the tabs */
 .ui-arena__panes[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ui-arena__panes[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* Five or six: a grid of three; the panes in a row are as tall as each other */
 .ui-arena__panes:is([data-count="5"], [data-count="6"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__panes:is([data-count="5"], [data-count="6"]) .ui-arena__pane:nth-child(3n + 1) { border-left: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__panes:is([data-count="5"], [data-count="6"]):not([data-paged]) .ui-arena__pane:nth-child(n + 4) { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-arena__panes:is([data-count="5"], [data-count="6"]) .ui-arena__pane:nth-child(3n + 1) { border-left: 0; }
+.ui-arena__panes:is([data-count="5"], [data-count="6"]):not([data-paged]) .ui-arena__pane:nth-child(n + 4) { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-arena__panes[data-paged] { grid-template-columns: 1fr; touch-action: pan-y; }
 .ui-arena__pane[hidden] { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__panes[data-paged] .ui-arena__pane { border-left: 0; }
+.ui-arena__panes[data-paged] .ui-arena__pane { border-left: 0; }
 [data-ui="arena"] .ui-arena__pane[role="tabpanel"]:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
 
 /* ----- The answer text ----- */
 .ui-arena__answer { flex: 1; overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__answer { color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__answer { color: var(--tc-text-primary); }
+.ui-arena__answer { color: var(--tc-text-primary); }
 .ui-arena__answer p { margin: 0 0 var(--tc-space-2-5); }
 .ui-arena__answer ul { margin: 0 0 var(--tc-space-2-5); padding: 0 0 0 var(--tc-space-5); }
 .ui-arena__answer li { margin: 0 0 var(--tc-space-1); padding-left: var(--tc-space-0-5); }
 .ui-arena__answer li::marker { color: var(--tc-text-disabled); }
 .ui-arena__answer > :last-child { margin-bottom: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__answer strong { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__answer strong { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-arena__answer strong { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
 .ui-arena__waiting { color: var(--tc-text-muted); }
 .ui-arena__meta { margin: var(--tc-space-3) 0 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); animation: ui-arena-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__caret {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-left: var(--tc-space-1);
-  border-radius: 50%;
-  background: var(--tc-text-primary);
-  vertical-align: 0.05em;
-  animation: ui-arena-pulse var(--tc-duration-reveal-slow) var(--tc-ease-in-out) infinite;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__caret {
+.ui-arena__caret {
   display: inline-block;
   width: 6px;
   height: 6px;
@@ -598,16 +561,13 @@ export class TcAnswerArena extends TcElement {
   border-radius: var(--tc-radius-2xs);
   background: var(--tc-accent);
   vertical-align: 0.1em;
-  animation: ui-arena-pulse-clean var(--tc-duration-reveal-slow) var(--tc-ease-in-out) infinite;
+  animation: ui-arena-pulse var(--tc-duration-reveal-slow) var(--tc-ease-in-out) infinite;
 }
 [data-ui="arena"][data-offscreen] .ui-arena__caret { animation-play-state: paused; }
 
-/* ----- The vote ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__foot { padding: var(--tc-space-1) var(--tc-space-1) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__foot { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-arena__foot { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-arena__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2) var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__ask { min-height: 48px; padding: var(--tc-space-1) 0 var(--tc-space-1) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__ask { min-height: 52px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); }
+.ui-arena__ask { min-height: 52px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); }
 .ui-arena__question { margin: 0; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); }
 .ui-arena__question[data-waiting] { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
 .ui-arena__votes { display: flex; gap: var(--tc-space-1); }
@@ -636,13 +596,12 @@ export class TcAnswerArena extends TcElement {
 @keyframes ui-arena-reveal { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
 @keyframes ui-arena-pop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
 @keyframes ui-arena-pulse { 50% { transform: scale(0.6); opacity: 0.45; } }
-@keyframes ui-arena-pulse-clean { 50% { opacity: 0.3; } }
+@keyframes ui-arena-pulse { 50% { opacity: 0.3; } }
 
 /* Narrow: the answers stack; the vote takes the whole row */
 @container (max-width: 560px) {
   .ui-arena__panes { grid-template-columns: 1fr; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-arena__pane + .ui-arena__pane { border-left: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-arena__pane { padding: var(--tc-space-4); }
+  .ui-arena__pane + .ui-arena__pane { border-left: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
 }
 @container (max-width: 400px) {
   .ui-arena__votes { flex: 1; }

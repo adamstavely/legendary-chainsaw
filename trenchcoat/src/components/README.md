@@ -1,6 +1,6 @@
 # Trenchcoat – components
 
-One source per component, with both looks: the `look` prop picks Standard (the default) or Clean. Components share
+One source per component. Components share
 the helpers in `src/internal/` and read their values from `tokens/tokens.css`, which an app loads once. These React
 components are being ported to Lit web components (`audit/lit-port-plan.md`); the package build follows.
 
@@ -189,7 +189,6 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Line Items** (`line-items.tsx`) – Rows a model reads off an invoice, receipt or claim, to fix, total and confirm – rows that stream in, "Check" on the cells it wasn't sure of, every cell edited in place with locale numbers, a subtotal, tax and total that recompute as you type, and a warning when the total doesn't match the document's
 - **Lineage Graph** (`lineage-graph.tsx`) – Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 - **Live View** (`live-view.tsx`) – Watch the agent's screen as it works – its clicks and typing drawn on top, a caption for each step, and Pause or Take over at any moment
-- **Look Provider** (`look-provider.tsx`) – Sets the look, Standard or Clean, for every Trenchcoat element inside it – one wrapper for a whole app, with any element still free to choose its own
 - **Loupe** (`loupe.tsx`) – A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
 - **Map Itinerary** (`map-itinerary.tsx`) – A trip planned day by day – the days as tabs, each day's stops in order with times, kinds and travel between them, and the stops on a map drawn from their coordinates, the chosen day's route standing out and tiles loading only on request
 - **Marimekko Chart** (`marimekko-chart.tsx`) – Two shares in one picture – columns as wide as their share of the whole, each stacked to 100% by series – one series emphasised and named in a legend, blocks that rise and glide when the data changes, and a table view

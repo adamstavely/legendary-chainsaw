@@ -44,7 +44,7 @@ category and coordinates, and fires `tc-point-select`; `selected` is controllabl
 
 ## Looks
 
-One look: a white card with the header as its first row; `bare` drops the card. With no category every symbol is a
+A white card with the header as its first row; `bare` drops the card. With no category every symbol is a
 circle in `--tc-plot-accent`; categories take `--tc-plot-ink-1` to `-6` and a shape each. `max-radius` and
 `min-radius` set the largest and smallest symbol; `cluster=false` draws every symbol; `max-zoom` limits how far in the
 map goes (bubbles always part at the deepest zoom).

@@ -31,11 +31,11 @@ reduced motion it's a static, wrapping row.
 4. **Logo** `.ui-lm__link` – the mark `.ui-lm__mark` and, with `labels`, the name `.ui-lm__name`
 5. **Static row** `.ui-lm__wrap` – the wrapping row shown with reduced motion
 
-## Looks
+## Appearance
 
-One look: the strip takes the page's background. Component tokens on the element: `--tc-lm-h` (the marks' height,
-28 px, 22 px when narrow), `--tc-lm-row-gap`, `--tc-lm-fade` (the edges' fade) and `--tc-lm-dim` (how far the other
-logos step back while one is hovered in full colour).
+The strip takes the page's background. Component tokens on the element: `--tc-lm-h` (the marks' height, 28 px, 22 px
+when narrow), `--tc-lm-row-gap`, `--tc-lm-fade` (the edges' fade) and `--tc-lm-dim` (how far the other logos step back
+while one is hovered in full colour).
 
 ## Keyboard
 

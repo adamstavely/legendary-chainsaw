@@ -20,7 +20,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * lines, named above the plot. Bars grow up from the baseline when the chart comes on screen and glide when the data
  * changes.
  *   · one tab stop: arrows move bin to bin, each read with its range, count and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-histogram heading="Assay turnaround" unit=" h" .data=${[{ value: 12.5 }, { value: 18 }, …]}></tc-histogram>
  */

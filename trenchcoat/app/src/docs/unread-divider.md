@@ -38,13 +38,12 @@ where it is while the reader is in the thread: it marks where "new" began on thi
 5. **Jump** `.ui-unr__jump` – "↑ 4 new messages", back to the line
 6. **Mark as read** `.ui-unr__mark` – clears the line
 
-## Looks
+## Appearance
 
-Standard draws the line and the word in the accent, the word in medium weight. Clean keeps the line in the accent and
-quietens the word to secondary text at normal weight. `variant` picks the line: `wavy` (the default), `zigzag`, `line`
-(straight), `dashed` or `dotted`. A page can set `--tc-unr-color` (the line), `--tc-unr-word` (the word),
-`--tc-unr-wave-h` (the height of a wave or zigzag), `--tc-unr-line-w` (a straight or dashed rule's weight) and
-`--tc-unr-dot` (the dots' size).
+The line is in the accent and the word is in secondary text at normal weight. `variant` picks the line: `wavy` (the
+default), `zigzag`, `line` (straight), `dashed` or `dotted`. A page can set `--tc-unr-color` (the line),
+`--tc-unr-word` (the word), `--tc-unr-wave-h` (the height of a wave or zigzag), `--tc-unr-line-w` (a straight or
+dashed rule's weight) and `--tc-unr-dot` (the dots' size).
 
 ## Keyboard
 

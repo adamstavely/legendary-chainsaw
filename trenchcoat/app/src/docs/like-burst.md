@@ -27,9 +27,10 @@ A toggle for liking, saving or starring. Pressing it on fills the icon with a sp
 4. **Burst** `.ui-lkb__burst` – the `.ui-lkb__ring` and eight `.ui-lkb__particle`s
 5. **Count** `.ui-lkb__count` – the number, rolling between `.ui-lkb__out` and `.ui-lkb__in`
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-like-burst-color` (the filled icon and ring), `--tc-like-burst-idle` (the empty icon), `--tc-like-burst-size` and `--tc-like-burst-reach` (how far the particles fly).
+A page can set `--tc-like-burst-color` (the filled icon and ring), `--tc-like-burst-idle` (the empty icon),
+`--tc-like-burst-size` and `--tc-like-burst-reach` (how far the particles fly).
 
 ## Keyboard
 

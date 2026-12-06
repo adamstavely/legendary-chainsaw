@@ -18,7 +18,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *   · the events are one tab stop: ↑ / ↓ move between them, Home / End to the first and last; Enter or Space opens or
  *     closes an event's detail, Escape closes it
  *   · filtering and opening each fire a cancelable event (tc-filter-change, tc-selected-change), so a page can own them
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-entity-timeline .events=${[{ id: "e1", date: Date.parse("2026-06-09"), title: "Account reopened",
  *     category: "account", source: { label: "Core banking", grade: "A1" } }]}></tc-entity-timeline>
@@ -275,24 +275,8 @@ export class TcEntityTimeline extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="etl"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="etl"] {
+/* One quiet white card */
+[data-ui="etl"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -315,9 +299,8 @@ export class TcEntityTimeline extends TcElement {
 [data-ui="etl"] ul, [data-ui="etl"] ol { margin: 0; padding: 0; list-style: none; }
 [data-ui="etl"] p, [data-ui="etl"] h4 { margin: 0; }
 [data-ui="etl"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="etl"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="etl"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-etl__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-etl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-etl__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* ----- Filter chips ----- */
 .ui-etl__filters { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-1); }
@@ -346,7 +329,6 @@ export class TcEntityTimeline extends TcElement {
 .ui-etl__date { padding-top: var(--tc-space-0-5); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); text-transform: uppercase; white-space: nowrap; }
 .ui-etl__main { display: grid; gap: var(--tc-space-1); min-width: 0; }
 .ui-etl__title { display: inline-flex; align-items: center; gap: var(--tc-space-1); justify-self: start; max-width: 100%; border-radius: var(--tc-radius-sm); color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-etl__title { font-weight: var(--tc-font-weight-medium); }
 .ui-etl__title:hover .ui-etl__title-text { text-decoration: underline; text-underline-offset: 2px; }
 .ui-etl__chevron { color: var(--tc-icon-muted); transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
 .ui-etl__event[data-open] .ui-etl__chevron { transform: rotate(180deg); }

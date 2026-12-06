@@ -14,7 +14,7 @@ import { workflowKind, workflowKindIcon, type WorkflowKind, type WorkflowKindInf
  *   · each input is a fieldset: "Value" or "From a step" (radio buttons), then the field or the mapping button; the
  *     mapping opens a list of earlier steps' outputs – ↑ / ↓ move, Enter picks, Escape closes back to the button
  *   · the last run's Input and Output are tabs (← / →), each a scrollable, focusable block
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-step-inspector .step=${step} .upstream=${[{ id: "extract", title: "Extract fields", kind: "llm", outputs: [{ name: "amount" }] }]}
  *     @tc-step-change=${(e) => save(e.detail.step)} @tc-test=${(e) => run(e.detail.step)}></tc-step-inspector>
@@ -418,24 +418,8 @@ export class TcStepInspector extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sti"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sti"] {
+/* One quiet white card */
+[data-ui="sti"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -459,7 +443,6 @@ export class TcStepInspector extends TcElement {
 [data-ui="sti"] p, [data-ui="sti"] h4, [data-ui="sti"] pre { margin: 0; }
 [data-ui="sti"] svg { display: block; flex: none; }
 .ui-sti__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sti__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-sti__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }
 .ui-sti__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-sti__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }

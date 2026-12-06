@@ -1,6 +1,6 @@
 /*
  * <tc-org-unit-card> in real browsers: the header, lead, health and stats, teams that fold open onto their items,
- * the row keyboard, controlled use, the React wrapper and axe in both looks and both themes.
+ * the row keyboard, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -39,9 +39,8 @@ const TEAMS: OrgTeam[] = [
 
 const row = (el: Element, key: string) => el.querySelector<HTMLElement>(`[data-key="${key}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", expanded: string[] = []) =>
+const make = (expanded: string[] = []) =>
   fixture<TcOrgUnitCard>(html`<tc-org-unit-card
-    look=${look}
     code="CIS"
     heading="Intelligent Systems"
     description="Learning and autonomy."
@@ -55,32 +54,30 @@ const make = (look: "standard" | "clean" = "standard", expanded: string[] = []) 
   ></tc-org-unit-card>`);
 
 describe("tc-org-unit-card", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the header, lead, health, stats and teams, with one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("orgu");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Intelligent Systems");
-      expect(el.querySelector(".ui-orgu__code")!.textContent).toBe("CIS");
-      expect(el.querySelector(".ui-orgu__lead")!.textContent!.replace(/\s+/g, " ").trim()).toBe("MO Centre lead Marcus Okonkwo Principal Investigator");
-      const health = el.querySelector('[role="group"][aria-label="Health"]')!;
-      expect([...health.querySelectorAll(".ui-orgu__health")].map((h) => h.textContent!.replace(/\s+/g, " ").trim())).toEqual(["2On track", "1Watch", "1At risk"]);
-      const stats = [...el.querySelectorAll(".ui-orgu__stat")].map((s) => [s.querySelector("dt")!.textContent, s.querySelector(".ui-orgu__stat-value")!.textContent]);
-      expect(stats).toEqual([
-        ["Teams", "2"],
-        ["Budget", "$9.2M (55%)"],
-      ]);
-      expect(el.querySelector<HTMLElement>(".ui-orgu__stat-meter > span")!.style.inlineSize).toBe("55%");
-      const teams = el.querySelectorAll<HTMLElement>(".ui-orgu__team-row");
-      expect(teams).toHaveLength(2);
-      expect(teams[0].getAttribute("aria-expanded")).toBe("false");
-      expect(teams[0].textContent).toContain("3 people");
-      expect(teams[0].querySelector(".ui-orgu__team-health")!.textContent!.replace(/\s+/g, " ").trim()).toBe("1 On track, 1 At risk");
-      expect(el.querySelectorAll('.ui-orgu__team-list [tabindex="0"]')).toHaveLength(1);
-      expect(row(el, "t:cog").getAttribute("tabindex")).toBe("0");
-      expect(el.querySelectorAll(".ui-orgu__item")).toHaveLength(0);
-    });
-  }
+  test(`the header, lead, health, stats and teams, with one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("orgu");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Intelligent Systems");
+    expect(el.querySelector(".ui-orgu__code")!.textContent).toBe("CIS");
+    expect(el.querySelector(".ui-orgu__lead")!.textContent!.replace(/\s+/g, " ").trim()).toBe("MO Centre lead Marcus Okonkwo Principal Investigator");
+    const health = el.querySelector('[role="group"][aria-label="Health"]')!;
+    expect([...health.querySelectorAll(".ui-orgu__health")].map((h) => h.textContent!.replace(/\s+/g, " ").trim())).toEqual(["2On track", "1Watch", "1At risk"]);
+    const stats = [...el.querySelectorAll(".ui-orgu__stat")].map((s) => [s.querySelector("dt")!.textContent, s.querySelector(".ui-orgu__stat-value")!.textContent]);
+    expect(stats).toEqual([
+      ["Teams", "2"],
+      ["Budget", "$9.2M (55%)"],
+    ]);
+    expect(el.querySelector<HTMLElement>(".ui-orgu__stat-meter > span")!.style.inlineSize).toBe("55%");
+    const teams = el.querySelectorAll<HTMLElement>(".ui-orgu__team-row");
+    expect(teams).toHaveLength(2);
+    expect(teams[0].getAttribute("aria-expanded")).toBe("false");
+    expect(teams[0].textContent).toContain("3 people");
+    expect(teams[0].querySelector(".ui-orgu__team-health")!.textContent!.replace(/\s+/g, " ").trim()).toBe("1 On track, 1 At risk");
+    expect(el.querySelectorAll('.ui-orgu__team-list [tabindex="0"]')).toHaveLength(1);
+    expect(row(el, "t:cog").getAttribute("tabindex")).toBe("0");
+    expect(el.querySelectorAll(".ui-orgu__item")).toHaveLength(0);
+  });
 
   test("a team opens on click and shows its items; tc-expanded-change fires; preventing it keeps the team closed", async () => {
     const el = await make();
@@ -114,7 +111,7 @@ describe("tc-org-unit-card", () => {
   });
 
   test("keyboard: ↑ ↓ Home End through teams and open items; → opens and steps in; ← steps out and closes; Enter opens an item", async () => {
-    const el = await make("standard", ["cog"]);
+    const el = await make(["cog"]);
     const opened: OrgOpen[] = [];
     el.addEventListener("tc-open", (e) => opened.push((e as CustomEvent<OrgOpen>).detail));
     const at = () => document.activeElement?.getAttribute("data-key");
@@ -147,7 +144,7 @@ describe("tc-org-unit-card", () => {
   });
 
   test("the tab stop moves back to the team when its items close while one has it", async () => {
-    const el = await make("standard", ["cog"]);
+    const el = await make(["cog"]);
     row(el, "i:cog:adv").focus();
     await settle();
     expect(row(el, "i:cog:adv").getAttribute("tabindex")).toBe("0");
@@ -262,10 +259,10 @@ describe("tc-org-unit-card", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-org-unit-card code="CIS" heading="Intelligent Systems" description="Learning and autonomy." .lead=${{ name: "Marcus Okonkwo", title: "PI" }} .health=${{ "on-track": 2, watch: 1, "at-risk": 1 }} .stats=${STATS} .teams=${TEAMS} .expanded=${["cog"]} .actions=${[{ id: "brief", label: "Brief", variant: "primary" }]}></tc-org-unit-card>
-        <tc-org-unit-card look="clean" heading="Autonomy" .stats=${STATS} .teams=${TEAMS} .expanded=${["auto"]}></tc-org-unit-card>
+        <tc-org-unit-card heading="Autonomy" .stats=${STATS} .teams=${TEAMS} .expanded=${["auto"]}></tc-org-unit-card>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -9,7 +9,7 @@
 Select text and translate it – the translation in a card with the detected language, copy, replace in place and show original
 
 - **Element:** `<tc-selection-translate>`
-- **Size:** 16.8 KB gzip · 53.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 50.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,11 +55,11 @@ language.
 3. **Card** `.ui-strn__card` – the translation, the detected language and the target select
 4. **Actions** `.ui-strn__acts` – Copy, Replace and Show original
 
-## Looks
+## Appearance
 
-Neither look draws a card around the text; both use the shared popover surface for the toolbar and the card. Standard
-sets the text and the translation a step larger, with Copy as a secondary button and Replace filled. Clean keeps both
-at body size, all its actions as ghost buttons with Replace in the accent colour, and thinner icons.
+No card is drawn around the text; the toolbar and the card use the shared popover surface. The text and the
+translation are at body size, all the actions are ghost buttons with Replace in the accent colour, and the icons are
+thin.
 
 ## Usage
 
@@ -183,7 +183,6 @@ export class SelectionTranslateExample {
 | `languages` | – | `TranslateLanguage[]` | `[ { code: "en", name: "English" }, { code: "es", name: "Spanish" }, { code: "fr", name: "French" }, { code: "de", name: "German" }, { code: "it", name: "Italian" }, { code: "pt", name: "Portuguese" }, { code: "nl", name: "Dutch" }, { code: "pl", name: "Polish" }, { code: "ja", name: "Japanese" }, { code: "ko", name: "Korean" }, { code: "zh", name: "Chinese" }, { code: "ar", name: "Arabic" }, { code: "hi", name: "Hindi" }, ]` | The languages the card offers |
 | `resolveTranslate` | – | `SelectionTranslateResolver \| undefined` | `undefined` | Translates when no tc-translate listener answers: (text, target, signal) => { text, source? } |
 | `textLabel` | `text-label` | `string` | `"Text"` | The text's accessible name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -204,13 +203,13 @@ export class SelectionTranslateExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-selection-translate-card-w` | `340px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-selection-translate-card-w` | `340px` |
 
-#### Design tokens it reads (66)
+#### Design tokens it reads (59)
 
-`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-highlight-blue-bg`, `--tc-highlight-blue-fg`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-radius-2xs`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-highlight-blue-bg`, `--tc-highlight-blue-fg`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-radius-2xs`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -414,7 +413,7 @@ target's `lang`, and the detected language reads “Detected: French”. Show or
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -456,26 +455,25 @@ target's `lang`, and the detected language reads “Detected: French”. Show or
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.2 KB | 7.2 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
+| **This component alone** | 22.2 KB | 7.1 KB |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 10.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/selection-toolbar` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **53.2 KB** | **17.0 KB** |
-| With Lit – the first component on a page | 73.8 KB | 23.5 KB |
+| **Added to a page that already has Lit** | **50.9 KB** | **16.4 KB** |
+| With Lit – the first component on a page | 68.0 KB | 22.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -483,11 +481,11 @@ target's `lang`, and the detected language reads “Detected: French”. Show or
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of languages replaced |
-| First on the page | 6.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | languages: first render, 5 nodes; update 0.2 ms |
-| 1,000 items | 0.8 ms | languages: first render, 5 nodes; update 0.1 ms |
+| First render | **0.4 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of languages replaced |
+| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | languages: first render, 5 nodes; update 0.1 ms |
+| 1,000 items | 0.4 ms | languages: first render, 5 nodes; update 0.1 ms |
 
 What it renders doesn't grow with languages (tested to 1,000 items).
 

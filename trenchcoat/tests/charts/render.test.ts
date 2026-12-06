@@ -1,6 +1,6 @@
 // @vitest-environment node
 /*
- * Charts as SVG text in Node, with no DOM: templates to markup, tokens resolved for a look and theme, every chart type
+ * Charts as SVG text in Node, with no DOM: templates to markup, tokens resolved for a theme, every chart type
  * drawn from its own example spec, and bad specs refused with their problems.
  */
 import { readFileSync } from "node:fs";
@@ -20,12 +20,11 @@ describe("chart rendering without a browser", async () => {
     expect(templateToString(t).replace(/\s+/g, " ")).toBe('<g class="a b" style="fill: red"><circle r="3" data-hi ></circle>&lt;x&gt;</g>');
   });
 
-  test("tokens: the look's block over the base, light-dark settled for the theme", () => {
-    const light = tokenValues(tokensCss, "standard", "light");
-    const dark = tokenValues(tokensCss, "standard", "dark");
+  test("tokens: the semantic block over the base, light-dark settled for the theme", () => {
+    const light = tokenValues(tokensCss, "light");
+    const dark = tokenValues(tokensCss, "dark");
     expect(light.get("--tc-chart-1")).not.toContain("light-dark");
     expect(light.get("--tc-chart-1")).not.toBe(dark.get("--tc-chart-1"));
-    expect(tokenValues(tokensCss, "clean", "light").get("--tc-chart-1")).not.toBe(light.get("--tc-chart-1"));
   });
 
   test("a bar chart as standalone SVG: no var() left, the heading as its name, the data in words", async () => {

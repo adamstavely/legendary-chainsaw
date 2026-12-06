@@ -1,6 +1,6 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { Button, Combobox, DataTable, LookProvider, type ComboboxOption, type DataColumn, type DataRow } from "@adamstavely/trenchcoat/react";
+import { Button, Combobox, DataTable, type ComboboxOption, type DataColumn, type DataRow } from "@adamstavely/trenchcoat/react";
 
 const people: ComboboxOption[] = [
   { value: "ana", label: "Ana Lima", group: "People" },
@@ -39,9 +39,6 @@ export function Demo() {
       <output id="value">{JSON.stringify(who)}</output>
       <output id="submitted">{submitted ? JSON.stringify(submitted) : ""}</output>
       <DataTable id="table" title="Accounts" columns={columns} rows={rows} onRowsChange={setRows} renderCell={renderCell} />
-      <LookProvider look="clean">
-        <Button id="clean" variant="ghost">Clean</Button>
-      </LookProvider>
     </main>
   );
 }

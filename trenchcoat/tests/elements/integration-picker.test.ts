@@ -30,10 +30,9 @@ describe("tc-integration-picker", () => {
   test("the host is the root; the list is grouped into Connected and Available", async () => {
     const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker></tc-integration-picker>`);
     expect(el.dataset.ui).toBe("ip");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "standard";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll('[role="group"]')].map((g) => g.getAttribute("aria-label"))).toEqual(["Connected", "Available"]);
     expect(el.querySelector(".ui-ip__count")!.textContent).toBe("3 of 10 connected");
     expect(picked(el)).toBe("linear");
@@ -41,69 +40,66 @@ describe("tc-integration-picker", () => {
     expect(el.hasAttribute("data-on")).toBe(true);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the integrations' connected flags are followed when a parent changes them`, async () => {
-      const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker look=${look} selected="linear" .integrations=${allOff}></tc-integration-picker>`);
-      expect(sw(el).getAttribute("aria-checked")).toBe("false");
-      el.integrations = allOff.map((i) => (i.id === "linear" ? { ...i, connected: true } : i));
-      await settle();
-      expect(sw(el).getAttribute("aria-checked")).toBe("true");
-    });
+  test(`the integrations' connected flags are followed when a parent changes them`, async () => {
+    const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker selected="linear" .integrations=${allOff}></tc-integration-picker>`);
+    expect(sw(el).getAttribute("aria-checked")).toBe("false");
+    el.integrations = allOff.map((i) => (i.id === "linear" ? { ...i, connected: true } : i));
+    await settle();
+    expect(sw(el).getAttribute("aria-checked")).toBe("true");
+  });
 
-    test(`${look}: controlled connected only reports; onToggle and the event both hear it`, async () => {
-      const onToggle = vi.fn();
-      const seen: string[][] = [];
-      const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker
-        look=${look}
-        selected="linear"
-        .connected=${[]}
-        .onToggle=${onToggle}
-        @tc-connected-change=${(e: CustomEvent<{ connected: string[] }>) => (e.preventDefault(), seen.push(e.detail.connected))}
-      ></tc-integration-picker>`);
-      sw(el).click();
-      await settle();
-      expect(onToggle).toHaveBeenCalledWith("linear", true, expect.objectContaining({ signal: expect.any(AbortSignal) }));
-      expect(seen).toEqual([["linear"]]);
-      expect(sw(el).getAttribute("aria-checked")).toBe("false");
-    });
+  test(`controlled connected only reports; onToggle and the event both hear it`, async () => {
+    const onToggle = vi.fn();
+    const seen: string[][] = [];
+    const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker
+      selected="linear"
+      .connected=${[]}
+      .onToggle=${onToggle}
+      @tc-connected-change=${(e: CustomEvent<{ connected: string[] }>) => (e.preventDefault(), seen.push(e.detail.connected))}
+    ></tc-integration-picker>`);
+    sw(el).click();
+    await settle();
+    expect(onToggle).toHaveBeenCalledWith("linear", true, expect.objectContaining({ signal: expect.any(AbortSignal) }));
+    expect(seen).toEqual([["linear"]]);
+    expect(sw(el).getAttribute("aria-checked")).toBe("false");
+  });
 
-    test(`${look}: an async toggle shows pending, flips on success, and says so on failure`, async () => {
-      let s!: { resolve: () => void; reject: () => void };
-      const onToggle = vi.fn(() => new Promise<void>((resolve, reject) => (s = { resolve, reject: () => reject(new Error("no")) })));
-      const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker look=${look} selected="linear" .integrations=${allOff} .onToggle=${onToggle}></tc-integration-picker>`);
-      sw(el).click();
-      await settle();
-      expect(sw(el).getAttribute("aria-busy")).toBe("true");
-      expect(sw(el).getAttribute("aria-checked")).toBe("false");
-      s.reject();
-      await settle();
-      expect(el.querySelector('[role="alert"]')!.textContent).toMatch(/Couldn't connect Linear/);
-      expect(sw(el).getAttribute("aria-checked")).toBe("false");
-      sw(el).click();
-      s.resolve();
-      await settle();
-      await settle();
-      expect(sw(el).getAttribute("aria-checked")).toBe("true");
-      expect(el.querySelector('[role="alert"]')).toBeNull();
-    });
+  test(`an async toggle shows pending, flips on success, and says so on failure`, async () => {
+    let s!: { resolve: () => void; reject: () => void };
+    const onToggle = vi.fn(() => new Promise<void>((resolve, reject) => (s = { resolve, reject: () => reject(new Error("no")) })));
+    const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker selected="linear" .integrations=${allOff} .onToggle=${onToggle}></tc-integration-picker>`);
+    sw(el).click();
+    await settle();
+    expect(sw(el).getAttribute("aria-busy")).toBe("true");
+    expect(sw(el).getAttribute("aria-checked")).toBe("false");
+    s.reject();
+    await settle();
+    expect(el.querySelector('[role="alert"]')!.textContent).toMatch(/Couldn't connect Linear/);
+    expect(sw(el).getAttribute("aria-checked")).toBe("false");
+    sw(el).click();
+    s.resolve();
+    await settle();
+    await settle();
+    expect(sw(el).getAttribute("aria-checked")).toBe("true");
+    expect(el.querySelector('[role="alert"]')).toBeNull();
+  });
 
-    test(`${look}: the switch keeps its name; a status region there from the start announces the result`, async () => {
-      const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker look=${look} selected="linear" .integrations=${allOff}></tc-integration-picker>`);
-      const status = el.querySelector('[role="status"]')!;
-      expect(status.textContent).toBe("");
-      expect(sw(el).getAttribute("aria-label")).toBe("Connect Linear");
-      sw(el).click();
-      await settle();
-      expect(sw(el).getAttribute("aria-label")).toBe("Connect Linear");
-      expect(sw(el).getAttribute("aria-checked")).toBe("true");
-      expect(el.querySelector('[role="status"]')).toBe(status);
-      expect(status.textContent).toBe("Linear connected");
-      expect(el.querySelector(".ui-ip__detail")!.closest("[aria-live]")).toBeNull();
-      key(input(el), { key: "Enter" });
-      await settle();
-      expect(status.textContent).toBe("Linear disconnected");
-    });
-  }
+  test(`the switch keeps its name; a status region there from the start announces the result`, async () => {
+    const el = await fixture<TcIntegrationPicker>(html`<tc-integration-picker selected="linear" .integrations=${allOff}></tc-integration-picker>`);
+    const status = el.querySelector('[role="status"]')!;
+    expect(status.textContent).toBe("");
+    expect(sw(el).getAttribute("aria-label")).toBe("Connect Linear");
+    sw(el).click();
+    await settle();
+    expect(sw(el).getAttribute("aria-label")).toBe("Connect Linear");
+    expect(sw(el).getAttribute("aria-checked")).toBe("true");
+    expect(el.querySelector('[role="status"]')).toBe(status);
+    expect(status.textContent).toBe("Linear connected");
+    expect(el.querySelector(".ui-ip__detail")!.closest("[aria-live]")).toBeNull();
+    key(input(el), { key: "Enter" });
+    await settle();
+    expect(status.textContent).toBe("Linear disconnected");
+  });
 
   test("⌘/ uses one window listener for several pickers; hotkey false leaves it alone", async () => {
     const add = vi.spyOn(window, "addEventListener");
@@ -202,10 +198,10 @@ describe("tc-integration-picker", () => {
     expect(el.querySelector("h3")!.textContent).toBe("Acme + Linear");
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-integration-picker back></tc-integration-picker>
-      <tc-integration-picker look="clean" back></tc-integration-picker>
+      <tc-integration-picker back></tc-integration-picker>
     </div>`);
     await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

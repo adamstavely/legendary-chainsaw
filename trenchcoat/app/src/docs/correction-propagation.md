@@ -34,11 +34,10 @@ the correction's reach has been handled.
 5. **Item** `.ui-cpr__row` – what cites the claim, where, the citing passage, and its actions or state
 6. **Note** `.ui-cpr__note` – what the component won't do
 
-## Looks
+## Appearance
 
-Standard sets the card on a gray tray with the header above it, and the actions are raised secondary buttons. Clean is
-one white card with the header as its first row: captions in small capitals, thinner icons and hairline-outlined actions. Both strike
-the old wording through in red and mark released packages with a violet tag.
+One white card with the header as its first row: captions in small capitals, thinner icons and hairline-outlined
+actions. The old wording is struck through in red and released packages carry a violet tag.
 
 ## Keyboard
 

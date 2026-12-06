@@ -30,7 +30,7 @@ let seq = 0;
  */
 export class TcTabOverload extends TcElement {
   static override ui = "to";
-  static override looks = false;
+  static override scoped = false;
 
   /** Describes the scene to assistive tech (role="img"); without it the illustration is decorative and hidden */
   @property() accessor label: string | undefined = undefined;

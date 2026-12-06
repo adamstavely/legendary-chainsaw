@@ -48,9 +48,6 @@ const submit = (e: Event) => {
     <output id="value">{{ JSON.stringify(who) }}</output>
     <output id="submitted">{{ submitted ? JSON.stringify(submitted) : "" }}</output>
     <tc-data-table id="table" heading="Accounts" :columns="columns" :rows="rows" :renderCell="renderCell" @tc-rows-change="onRows"></tc-data-table>
-    <tc-look-provider look="clean">
-      <tc-button id="clean" variant="ghost" label="Clean"></tc-button>
-    </tc-look-provider>
   </main>
   <template #fallback><main style="min-height: 480px" aria-busy="true"></main></template>
   </ClientOnly>

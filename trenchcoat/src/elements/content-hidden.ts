@@ -89,7 +89,7 @@ const MOSAIC: [number, number, 1 | 2 | 3][] = (() => {
  */
 export class TcContentHidden extends TcElement {
   static override ui = "chd";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** The words under the drawing; "" leaves them out */

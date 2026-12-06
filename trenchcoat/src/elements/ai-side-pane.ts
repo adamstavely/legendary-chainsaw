@@ -33,8 +33,7 @@ export type { ChatPromptPick } from "./chat-composer";
  * answer, prompt-starters before the first message, chat-history in a panel, reflection-gate for answers the app
  * marks high-stakes, and the chat-composer with its toolbar – model, settings, prompts, page context – and the
  * disclaimer under it.
- * Standard: the header on the gray tray, the conversation and composer on a white card. Clean: one white surface, the
- * header its first row and a hairline from the page.
+ * One white surface, the header its first row and a hairline from the page.
  *
  *   <tc-ai-side-pane heading="Assistant" .messages=${messages}>
  *     <article>… the host page …</article>
@@ -569,7 +568,6 @@ export class TcAiSidePane extends TcElement {
   private stop = (e: Event) => e.stopPropagation();
 
   private assistant(m: SidePaneMessage, last: boolean) {
-    const look = this.resolvedLook;
     const phase = this.phases[m.id];
     const reflecting = !!m.reflect && !m.streaming && !m.error;
     const settled = phase === "done" || phase === "skipped";
@@ -578,7 +576,6 @@ export class TcAiSidePane extends TcElement {
     const gate = reflecting
       ? html`<div class="ui-sp__gate">
           <tc-reflection-gate
-            look=${look}
             mode=${m.reflect!}
             answer=${m.text || (m.claims ? claimText(m.claims) : "")}
             .claims=${m.reflect === "checkpoint" && m.claims ? m.claims.filter((c) => c.source).map((c) => ({ id: c.id, text: c.text.trim() })) : []}
@@ -605,7 +602,6 @@ export class TcAiSidePane extends TcElement {
       m.streaming
         ? nothing
         : html`<tc-message-actions
-            look=${look}
             text=${text}
             .actions=${ACTIONS}
             .onRegenerate=${() => this.regenerate(m.id)}
@@ -617,7 +613,6 @@ export class TcAiSidePane extends TcElement {
     let answer: unknown = nothing;
     if (!hidden && m.claims) {
       answer = html`<tc-claim-answer
-          look=${look}
           .claims=${m.claims}
           .sources=${m.claimSources ?? []}
           counter=${m.counter ?? ""}
@@ -631,7 +626,6 @@ export class TcAiSidePane extends TcElement {
         ${actions(claimText(m.claims))}
         ${last && !m.streaming && m.followUps?.length
           ? html`<tc-prompt-starters
-              look=${look}
               variant="follow-ups"
               heading="Follow up"
               .hints=${false}
@@ -645,7 +639,6 @@ export class TcAiSidePane extends TcElement {
           : nothing}`;
     } else if (!hidden && (m.text || m.streaming)) {
       answer = html`<tc-ai-answer
-          look=${look}
           answer=${m.text}
           .sources=${m.sources ?? []}
           ?streaming=${!!m.streaming}
@@ -670,7 +663,7 @@ export class TcAiSidePane extends TcElement {
       ${m.error
         ? html`<div class="ui-sp__error" role="alert">
             <span>${m.error}</span>
-            <tc-button look=${look} variant="secondary" size="sm" data-action="retry" label="Try again" @click=${() => void this.regenerate(m.id)}></tc-button>
+            <tc-button variant="secondary" size="sm" data-action="retry" label="Try again" @click=${() => void this.regenerate(m.id)}></tc-button>
           </div>`
         : nothing}
     </article>`;
@@ -691,7 +684,6 @@ export class TcAiSidePane extends TcElement {
   /* ---------- Render ---------- */
 
   override render() {
-    const look = this.resolvedLook;
     const uid = this.uid;
     const titleId = `${uid}-title`;
     const paneId = `${uid}-pane`;
@@ -710,10 +702,9 @@ export class TcAiSidePane extends TcElement {
     const side = this.side === "left" ? "left" : "right";
 
     const tools = html`<div class="ui-sp__tools">
-      <tc-button look=${look} variant="ghost" size="sm" data-action="new-chat" hide-label label="New chat" @click=${() => this.newChat()}>${glyph(NEW_CHAT)}</tc-button>
+      <tc-button variant="ghost" size="sm" data-action="new-chat" hide-label label="New chat" @click=${() => this.newChat()}>${glyph(NEW_CHAT)}</tc-button>
       ${this.conversations
         ? html`<tc-button
-            look=${look}
             variant="ghost"
             size="sm"
             hide-label
@@ -726,11 +717,11 @@ export class TcAiSidePane extends TcElement {
           >`
         : nothing}
       ${docked
-        ? html`<tc-button look=${look} variant="ghost" size="sm" data-action="collapse" hide-label label="Collapse to rail" @click=${() => this.collapse(true)}
+        ? html`<tc-button variant="ghost" size="sm" data-action="collapse" hide-label label="Collapse to rail" @click=${() => this.collapse(true)}
             >${glyph(panelIcon(side, true))}</tc-button
           >`
         : nothing}
-      <tc-button look=${look} variant="ghost" size="sm" data-action="close" hide-label label="Close ${this.heading}" aria-keyshortcuts=${ifDefined(keys.aria)} @click=${() => this.closePane()}
+      <tc-button variant="ghost" size="sm" data-action="close" hide-label label="Close ${this.heading}" aria-keyshortcuts=${ifDefined(keys.aria)} @click=${() => this.closePane()}
         >${glyph(CLOSE)}</tc-button
       >
     </div>`;
@@ -747,7 +738,6 @@ export class TcAiSidePane extends TcElement {
                 <p class="ui-sp__hint">${connected ? "The assistant can see this page." : page ? "Page context is off – answers won't use this page." : "Answers appear here."}</p>
                 ${this.starters.length
                   ? html`<tc-prompt-starters
-                      look=${look}
                       heading=${this.startersTitle ?? (connected ? `From ${page!.title}` : "Suggestions")}
                       .items=${this.starters}
                       @tc-send=${(e: CustomEvent<PromptStarterPick>) => {
@@ -771,9 +761,8 @@ export class TcAiSidePane extends TcElement {
       </div>
       ${this.conversations
         ? html`<div class="ui-sp__history" id=${historyId} role="region" aria-label="Chat history" ?hidden=${!showHistory}>
-            <tc-button look=${look} variant="ghost" size="sm" data-action="back" label="Back to chat" @click=${() => this.toggleHistory(false)}>${glyph(BACK)}</tc-button>
+            <tc-button variant="ghost" size="sm" data-action="back" label="Back to chat" @click=${() => this.toggleHistory(false)}>${glyph(BACK)}</tc-button>
             <tc-chat-history
-              look=${look}
               .conversations=${this.conversations}
               .value=${this.conversation ?? null}
               .hints=${false}
@@ -801,7 +790,6 @@ export class TcAiSidePane extends TcElement {
         : nothing}
       <div class="ui-sp__composer" ?hidden=${showHistory}>
         <tc-chat-composer
-          look=${look}
           placeholder=${this.placeholder}
           .value=${this.draft}
           .models=${this.models ?? defaultChatModels}
@@ -878,7 +866,6 @@ export class TcAiSidePane extends TcElement {
       >
         <div class="ui-sp__rail" ?hidden=${!rail}>
           <tc-button
-            look=${look}
             variant="ghost"
             size="sm"
             hide-label
@@ -888,7 +875,7 @@ export class TcAiSidePane extends TcElement {
             @click=${() => this.collapse(false)}
             >${glyph(panelIcon(side, false))}</tc-button
           >
-          <tc-button look=${look} variant="ghost" size="sm" data-action="rail-new-chat" hide-label label="New chat" @click=${() => this.newChat()}>${glyph(NEW_CHAT)}</tc-button>
+          <tc-button variant="ghost" size="sm" data-action="rail-new-chat" hide-label label="New chat" @click=${() => this.newChat()}>${glyph(NEW_CHAT)}</tc-button>
           <span class="ui-sp__rail-mark" aria-hidden="true">${glyph(SPARKLE, "")}</span>
         </div>
         <div class="ui-sp__frame" ?hidden=${rail}>
@@ -949,16 +936,11 @@ export class TcAiSidePane extends TcElement {
 [data-ui="sp"][data-resizing] { cursor: col-resize; user-select: none; }
 .ui-sp__frame { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 
-/* Standard: the header on the gray tray, the conversation and composer on the white card */
-[data-ui="sp"][data-look="standard"] .ui-sp__pane { background: var(--tc-surface-tray); padding: var(--tc-tray-inset); }
-[data-ui="sp"][data-look="standard"] .ui-sp__body { background: var(--tc-surface-raised); border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
-[data-ui="sp"][data-look="standard"][data-side="right"]:not([data-overlay]) .ui-sp__pane { border-left: var(--tc-hairline) solid var(--tc-border-subtle); }
-[data-ui="sp"][data-look="standard"][data-side="left"]:not([data-overlay]) .ui-sp__pane { border-right: var(--tc-hairline) solid var(--tc-border-subtle); }
-/* Clean: one white surface – the header is its first row, a hairline from the page */
-[data-ui="sp"][data-look="clean"] .ui-sp__pane { background: var(--tc-surface-raised); }
-[data-ui="sp"][data-look="clean"][data-side="right"]:not([data-overlay]) .ui-sp__pane { box-shadow: calc(var(--tc-hairline) * -1) 0 0 var(--tc-border-default); }
-[data-ui="sp"][data-look="clean"][data-side="left"]:not([data-overlay]) .ui-sp__pane { box-shadow: var(--tc-hairline) 0 0 var(--tc-border-default); }
-[data-ui="sp"][data-look="clean"] .ui-sp__frame > .tc-head { border-bottom: var(--tc-hairline) solid var(--tc-border-subtle); }
+/* One white surface – the header is its first row, a hairline from the page */
+[data-ui="sp"][data-ui] .ui-sp__pane { background: var(--tc-surface-raised); }
+[data-ui="sp"][data-ui][data-side="right"]:not([data-overlay]) .ui-sp__pane { box-shadow: calc(var(--tc-hairline) * -1) 0 0 var(--tc-border-default); }
+[data-ui="sp"][data-ui][data-side="left"]:not([data-overlay]) .ui-sp__pane { box-shadow: var(--tc-hairline) 0 0 var(--tc-border-default); }
+[data-ui="sp"][data-ui] .ui-sp__frame > .tc-head { border-bottom: var(--tc-hairline) solid var(--tc-border-subtle); }
 
 /* The tools stay on the title's row, however narrow: the title gives way */
 .ui-sp__frame > .tc-head { flex: none; flex-wrap: nowrap; }
@@ -1010,7 +992,7 @@ export class TcAiSidePane extends TcElement {
 .ui-sp__history > tc-chat-history { align-self: stretch; }
 
 .ui-sp__composer { flex: none; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2-5); }
-[data-ui="sp"][data-look="clean"] .ui-sp__composer { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-3); }
+[data-ui="sp"][data-ui] .ui-sp__composer { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-3); }
 
 /* The rail */
 .ui-sp__rail { display: flex; flex-direction: column; align-items: center; gap: var(--tc-space-1); flex: 1 1 auto; padding-top: var(--tc-space-2); }

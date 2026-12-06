@@ -13,7 +13,7 @@ import { safeUrl } from "./internal/safe-url";
  * modifier key, or not the main button, are left to the browser). An unsafe `href` is dropped and the note shows
  * without a link. With no notes the element renders nothing at all – no card with only a heading.
  * The host is a region named by the heading.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-footnotes .notes=${[{ id: "src", text: "Papers counted by first author's centre.", href: "/method" }]}></tc-footnotes>
  */
@@ -93,21 +93,8 @@ export class TcFootnotes extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fnt"] {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fnt"] {
+/* One quiet white card */
+[data-ui="fnt"] {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -124,9 +111,8 @@ export class TcFootnotes extends TcElement {
 [data-ui="fnt"] *, [data-ui="fnt"] *::before, [data-ui="fnt"] *::after { box-sizing: border-box; }
 /* Lower in emphasis than the cards above it: a muted icon */
 [data-ui="fnt"] .tc-head__icon { color: var(--tc-icon-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fnt__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-fnt__card { padding: var(--tc-space-3) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fnt__card { padding-top: 0; }
+.ui-fnt__card { padding-top: 0; }
 .ui-fnt__list { display: grid; gap: var(--tc-space-1-5); margin: 0; padding: 0 0 0 var(--tc-space-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
 .ui-fnt__note { padding-left: var(--tc-space-1); }
 .ui-fnt__note::marker { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }

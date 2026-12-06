@@ -9,7 +9,7 @@
 Lifts its child while it's dragged – it follows the pointer and leaves a gap, Escape cancels and it glides home, and where it lands is the page's call
 
 - **Element:** `<tc-drag-lift>`
-- **Size:** 5.3 KB gzip · 14.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.8 KB gzip · 13.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -47,9 +47,9 @@ Picks its child up while it's dragged: it lifts, follows the pointer and leaves 
 2. **Child** `[data-ui="dlf"] > :first-child` – what's lifted
 3. **Handle** `[data-drag-handle]` – optional; touch drags only from it
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-drag-lift-scale`, `--tc-drag-lift-shadow`, `--tc-drag-lift-gap` and `--tc-drag-lift-radius`.
+A page can set `--tc-drag-lift-scale`, `--tc-drag-lift-shadow`, `--tc-drag-lift-gap` and `--tc-drag-lift-radius`.
 
 ## Usage
 
@@ -158,14 +158,14 @@ export class DragLiftExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-drag-lift-scale` | `1.02` | both |
-| `--tc-drag-lift-shadow` | `var(--tc-menu-shadow)` | both |
-| `--tc-drag-lift-gap` | `var(--tc-border-strong)` | both |
-| `--tc-drag-lift-radius` | `var(--tc-control-radius-md)` | both |
-| `--tc-dlf-x` | `0` | not set – this fallback applies |
-| `--tc-dlf-y` | `0` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-drag-lift-scale` | `1.02` |
+| `--tc-drag-lift-shadow` | `var(--tc-menu-shadow)` |
+| `--tc-drag-lift-gap` | `var(--tc-border-strong)` |
+| `--tc-drag-lift-radius` | `var(--tc-control-radius-md)` |
+| `--tc-dlf-x` | `0` – not set; this fallback applies |
+| `--tc-dlf-y` | `0` – not set; this fallback applies |
 
 #### Design tokens it reads (4)
 
@@ -239,7 +239,7 @@ It adds no role and announces nothing. Announce what a drag did with a `role="st
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -284,16 +284,15 @@ It adds no role and announces nothing. Announce what a drag did with a `role="st
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 6.1 KB | 2.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **14.5 KB** | **5.3 KB** |
-| With Lit – the first component on a page | 34.3 KB | 11.7 KB |
+| **Added to a page that already has Lit** | **13.1 KB** | **4.8 KB** |
+| With Lit – the first component on a page | 29.3 KB | 10.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -301,9 +300,9 @@ It adds no role and announces nothing. Announce what a drag did with a `role="st
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.1 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.0 ms** | re-render with the same data |
-| First on the page | 0.9 ms | default properties; includes adding its CSS to the document |
+| First render | **0.2 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 0.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

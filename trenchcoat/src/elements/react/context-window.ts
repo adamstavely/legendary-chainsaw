@@ -21,7 +21,7 @@ export type ContextWindowProps = Omit<RawContextWindowProps, "heading" | "modelI
    * only listen to it
    */
   onRemoveItem?: (partId: string, itemId: string) => void;
-  /** A button on the tray (Clean: in the card's last row), e.g. { label: "New chat", onClick } */
+  /** A button in the card's last row, e.g. { label: "New chat", onClick } */
   action?: { label: string; onClick: () => void };
 };
 

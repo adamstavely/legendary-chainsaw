@@ -32,14 +32,13 @@ Nothing here reads a real console: the page passes `entries` and decides what Cl
 5. **Summary** `.ui-dcon__summary` – the error and warning counts in the header
 6. **Empty** `.ui-dcon__empty` – "No messages", or "No messages match" when the filters hide everything
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Error rows are tinted red with a circled cross and warning rows amber with a triangle; info has a circled i, logs a
-chevron and debug a code mark in a quieter colour. A page can set `--tc-dcon-indent`, how far stack frames sit under
-their entry, and `--tc-dcon-mark-nudge`, which lines the mark up with the message's first line. When the card is
-narrower than 420 px, sources drop under their message, times are left out and the chips show only their marks and
-counts.
+One white card with the header as its first row. Error rows are tinted red with a circled cross and warning rows amber
+with a triangle; info has a circled i, logs a chevron and debug a code mark in a quieter colour. A page can set
+`--tc-dcon-indent`, how far stack frames sit under their entry, and `--tc-dcon-mark-nudge`, which lines the mark up
+with the message's first line. When the card is narrower than 420 px, sources drop under their message, times are left
+out and the chips show only their marks and counts.
 
 ## Keyboard
 

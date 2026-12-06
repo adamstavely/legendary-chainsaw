@@ -35,11 +35,10 @@ Typing @ in the composer offers the model and the other people.
 7. **Mention** `.ui-mpt__mention` – an @-mention of a person or the model, marked in the text
 8. **Composer** `.ui-mpt__composer` – the field, Send, and a hint about when the model answers
 
-## Looks
+## Appearance
 
-Standard puts the header, the presence strip and the composer on a gray tray, with the conversation in a white card
-between them. Clean is one white card: header, presence, conversation and composer as rows divided by hairlines, with
-smaller avatars. `--tc-mpt-max-height` sets how tall the conversation grows before it scrolls.
+One white card: header, presence, conversation and composer as rows divided by hairlines, with small avatars.
+`--tc-mpt-max-height` sets how tall the conversation grows before it scrolls.
 
 ## Keyboard
 

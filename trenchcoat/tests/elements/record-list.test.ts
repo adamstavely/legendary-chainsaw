@@ -2,7 +2,7 @@
  * <tc-record-list> in real browsers: rows with icons, avatars, masked values, meta, amounts and statuses; groups;
  * the stats strip; the header's total or counts by status; revealing values; Copy, the page's actions and Open; the
  * roving keyboard across groups; single selection as a listbox; sort, filter chips, limit and View all; the React
- * wrapper; and axe in both looks and both themes. (It replaced account, asset, document, contact, place and watch lists.)
+ * wrapper; and axe in both themes. (It replaced account, asset, document, contact, place and watch lists.)
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -88,8 +88,8 @@ const rowOf = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-
 const text = (n: Element | null) => n!.textContent!.replace(/\s+/g, " ").trim();
 const titles = (el: Element) => [...el.querySelectorAll(".ui-rcl__name")].map((n) => n.textContent);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const makeAssets = (look: "standard" | "clean" = "standard") =>
-  fixture<TcRecordList>(html`<tc-record-list look=${look} heading="Assets" noun="asset" description="Review." .groups=${GROUPS} .records=${ASSETS} .statuses=${ASSET_STATUSES}></tc-record-list>`);
+const makeAssets = () =>
+  fixture<TcRecordList>(html`<tc-record-list heading="Assets" noun="asset" description="Review." .groups=${GROUPS} .records=${ASSETS} .statuses=${ASSET_STATUSES}></tc-record-list>`);
 const makeAccounts = () => fixture<TcRecordList>(html`<tc-record-list heading="Linked accounts" noun="account" open-label="View" .records=${ACCOUNTS} .stats=${STATS}></tc-record-list>`);
 
 describe("tc-record-list", () => {
@@ -102,28 +102,26 @@ describe("tc-record-list", () => {
     expect(maskValue("handle", "@elena")).toBe("@••••");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: groups with headers and counts, empty groups left out, a row per record with its details and status`, async () => {
-      const el = await makeAssets(look);
-      expect(el.dataset.ui).toBe("rcl");
-      expect(el.dataset.look).toBe(look);
-      expect([...el.querySelectorAll(".ui-rcl__group-head")].map(text)).toEqual(["Vehicles2 assets", "Devices2 assets"]);
-      expect(text(el.querySelector(".ui-rcl__total"))).toBe("4 assets");
-      const car = rowOf(el, "car");
-      expect(car.querySelector(".ui-rcl__name")!.textContent).toBe("Audi A6");
-      expect(car.querySelector(".ui-rcl__icon svg")).toBeTruthy();
-      expect(car.querySelector(".ui-rcl__meta-item")!.textContent).toBe("Black · 2023");
-      expect(car.querySelector(".ui-rcl__note")!.textContent).toBe("Registered to customer");
-      expect(text(car.querySelector(".ui-rcl__pill"))).toBe("Confirmed");
-      expect(text(rowOf(el, "phone").querySelector(".ui-rcl__pill"))).toBe("In analysis");
-      // A status the element doesn't know is named from its key, in a neutral tone
-      expect(text(rowOf(el, "key").querySelector(".ui-rcl__pill"))).toBe("Custom");
-      expect(rowOf(el, "key").dataset.tone).toBe("neutral");
-      // One tab stop across all groups: the first row's Open
-      expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
-      expect(car.querySelector(".ui-rcl__open")!.getAttribute("tabindex")).toBe("0");
-    });
-  }
+  test(`groups with headers and counts, empty groups left out, a row per record with its details and status`, async () => {
+    const el = await makeAssets();
+    expect(el.dataset.ui).toBe("rcl");
+    expect(el.dataset.tc).toBe("");
+    expect([...el.querySelectorAll(".ui-rcl__group-head")].map(text)).toEqual(["Vehicles2 assets", "Devices2 assets"]);
+    expect(text(el.querySelector(".ui-rcl__total"))).toBe("4 assets");
+    const car = rowOf(el, "car");
+    expect(car.querySelector(".ui-rcl__name")!.textContent).toBe("Audi A6");
+    expect(car.querySelector(".ui-rcl__icon svg")).toBeTruthy();
+    expect(car.querySelector(".ui-rcl__meta-item")!.textContent).toBe("Black · 2023");
+    expect(car.querySelector(".ui-rcl__note")!.textContent).toBe("Registered to customer");
+    expect(text(car.querySelector(".ui-rcl__pill"))).toBe("Confirmed");
+    expect(text(rowOf(el, "phone").querySelector(".ui-rcl__pill"))).toBe("In analysis");
+    // A status the element doesn't know is named from its key, in a neutral tone
+    expect(text(rowOf(el, "key").querySelector(".ui-rcl__pill"))).toBe("Custom");
+    expect(rowOf(el, "key").dataset.tone).toBe("neutral");
+    // One tab stop across all groups: the first row's Open
+    expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+    expect(car.querySelector(".ui-rcl__open")!.getAttribute("tabindex")).toBe("0");
+  });
 
   test("values are masked until revealed; a reveal is cancelable and announced; masked off shows everything", async () => {
     const el = await makeAssets();
@@ -458,13 +456,13 @@ describe("tc-record-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-record-list description="Review." .groups=${GROUPS} .records=${ASSETS} .revealed=${["phone"]} .statuses=${ASSET_STATUSES}></tc-record-list>
-        <tc-record-list look="clean" status-counts open-label="View" .records=${ACCOUNTS} .stats=${STATS}></tc-record-list>
+        <tc-record-list status-counts open-label="View" .records=${ACCOUNTS} .stats=${STATS}></tc-record-list>
         <tc-record-list copyable .records=${CHANNELS} .revealed=${["e1"]} .actions=${[{ id: "message", label: "Message" }]}></tc-record-list>
         <tc-record-list selectable filters view-all="View all" .records=${WATCH} .statuses=${RISKS} .selected=${"a"}></tc-record-list>
-        <tc-record-list look="clean" selectable .groups=${GROUPS} .records=${ASSETS}></tc-record-list>
+        <tc-record-list selectable .groups=${GROUPS} .records=${ASSETS}></tc-record-list>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -14,7 +14,7 @@ import { formatDate } from "./internal/util";
  *   · variant="notice" – a quiet paragraph for the top of an assistant panel or a generated page: what the assistant
  *     is, that it can be wrong, where to check, and how to reach a person; `dismissible` adds a close button
  * Report a problem is a link (`report-href`), or a button that fires a cancelable tc-report and then says "Reported".
- * Standard: a tinted pill and a tinted band. Clean: an outlined pill and a white card with a thin accent rule.
+ * An outlined pill and a white card with a thin accent rule.
  *
  *   <p>Case summary <tc-ai-disclosure model="Review assistant" .madeAt=${…} .limits=${["Can miss handwritten notes"]}></tc-ai-disclosure></p>
  *   <tc-ai-disclosure variant="notice" contact-href="/help/contact" dismissible></tc-ai-disclosure>
@@ -306,14 +306,12 @@ export class TcAiDisclosure extends TcElement {
 :where([data-ui="aid"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="aid"] button:focus-visible, [data-ui="aid"] a:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-aid__glyph { display: block; flex: none; width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aid__glyph { stroke-width: 1.6; }
+.ui-aid__glyph { stroke-width: 1.6; }
 /* ----- The mark: a small pill ----- */
 .ui-aid__mark { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-aid-mark-h); padding: 0 var(--tc-space-2); border-radius: var(--tc-pill-radius); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-aid__mark .ui-aid__glyph { width: 12px; height: 12px; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-aid__mark { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-aid__mark:hover, :where([data-look="standard"], [data-look="standard"] *) .ui-aid__mark[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--tc-status-info-border); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aid__mark { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aid__mark:hover, :where([data-look="clean"], [data-look="clean"] *) .ui-aid__mark[aria-expanded="true"] { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
+.ui-aid__mark { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-text-secondary); }
+.ui-aid__mark:hover, .ui-aid__mark[aria-expanded="true"] { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 .ui-aid__mark[data-kind="edited"] .ui-aid__glyph { opacity: 0.7; }
 /* ----- The card the mark opens ----- */
 .ui-aid__card { display: grid; gap: var(--tc-space-2); width: min(var(--tc-aid-card-w), calc(100vw - var(--tc-space-4))); padding: var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); text-align: left; white-space: normal; }
@@ -336,9 +334,8 @@ export class TcAiDisclosure extends TcElement {
 .ui-aid__reported { display: inline-flex; align-items: center; justify-self: start; gap: var(--tc-space-1); min-height: var(--tc-control-h-sm); font-size: var(--tc-font-size-xs); color: var(--tc-status-success-fg); outline: none; }
 /* ----- The notice ----- */
 .ui-aid__notice { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-3-5); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-aid__notice { border-radius: var(--tc-radius-xl); background: var(--tc-status-info-bg); box-shadow: inset 0 0 0 1px var(--tc-status-info-border); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aid__notice { position: relative; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); padding-left: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aid__notice::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--tc-status-info-fg); opacity: 0.8; }
+.ui-aid__notice { position: relative; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); padding-left: var(--tc-space-4); }
+.ui-aid__notice::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--tc-status-info-fg); opacity: 0.8; }
 .ui-aid__notice-icon { display: grid; flex: none; place-items: center; width: 24px; height: 24px; color: var(--tc-status-info-fg); }
 .ui-aid__notice-icon .ui-aid__glyph { width: 16px; height: 16px; }
 .ui-aid__notice-text { display: grid; flex: 1; gap: var(--tc-space-1); min-width: 0; }

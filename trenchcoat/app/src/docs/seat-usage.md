@@ -34,12 +34,11 @@ Reclaim, or a row's own Reclaim seat; a confirmation says who loses access and w
 6. **Idle members** `.ui-seat__idle` – checkboxes, last active and Reclaim seat
 7. **Confirmation** `.ui-seat__confirm` – who loses access, with Cancel and Reclaim
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. Active seats fill with `--tc-meter-fill`; idle seats are striped in the warning colours, so they
-differ by pattern as well as colour; unassigned seats are the empty track. Narrow, the last-active time drops under the
-name and the table's bars go.
+One white card with the header as its first row. Active seats fill with `--tc-meter-fill`; idle seats are striped in
+the warning colours, so they differ by pattern as well as colour; unassigned seats are the empty track. Narrow, the
+last-active time drops under the name and the table's bars go.
 
 ## Keyboard
 

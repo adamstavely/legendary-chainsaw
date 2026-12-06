@@ -32,12 +32,11 @@ detected automatically, and can offer "Ask the model to reconsider".
 3. **Marker** `.ui-rfl__marker` – the small flag after the passage; focus or hover it to explain
 4. **Card** `.ui-rfl__pop` – the pattern's name, the explanation, the advisory note and Reconsider
 
-## Looks
+## Appearance
 
-Both looks keep the flags quiet: a dotted amber underline that fills in only while its card is open. Standard
-gives each marker a small filled badge and the summary chip a tinted fill; Clean draws the marker as a thin
-outlined flag, the chip with a hairline, and the answer's text a step quieter. It's inline, so neither look adds a
-header or tray.
+The flags are quiet: a dotted amber underline that fills in only while its card is open. The marker is a thin outlined
+flag, the summary chip has a hairline, and the answer's text is a step quieter. It's inline, so it adds no header or
+card.
 
 ## Keyboard
 

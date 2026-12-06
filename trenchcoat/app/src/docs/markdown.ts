@@ -35,7 +35,6 @@ const PERF = Object.values(import.meta.glob<PerfFile>("./perf.json", { eager: tr
 const BUDGETS = (Object.values(import.meta.glob<Record<string, number>>("../../../tests/render-budgets.json", { eager: true, import: "default" }))[0] ?? {}) as Record<string, number>;
 const PROSE = import.meta.glob<string>("./foundations/*.md", { query: "?raw", import: "default", eager: true });
 const SPOT_FILES = import.meta.glob<string>("../../../illustrations/spot/*/*.svg", { query: "?raw", import: "default", eager: true });
-const litBlocks = new Set(Object.keys(import.meta.glob("../../../blocks/*.tsx")).map((p) => p.match(/([^/]+)\.tsx$/)![1]));
 
 type FloorFile = {
   floor: Record<Browser, string | null>;
@@ -62,7 +61,6 @@ export const PIECES: Piece[] = LIBRARY_META.flatMap((lib) => {
 
 export const FOUNDATION_PAGES: [string, string][] = [
   ["getting-started", "Getting started"],
-  ["looks", "Looks"],
   ["themes", "Themes"],
   ["tokens", "Tokens"],
   ["patterns", "Patterns"],
@@ -90,7 +88,7 @@ export function exportPages(): [string, string][] {
 }
 
 // ── Markdown helpers ──────────────────────────────────────────────────────────────────────────────────────────────
-/** Tag names in JSDoc prose ("<tc-look-provider>") are text, not HTML – escaped outside code spans */
+/** Tag names in JSDoc prose ("<tc-dialog>") are text, not HTML – escaped outside code spans */
 const esc = (text: string) => text.split(/(`[^`]*`)/).map((part, i) => (i % 2 ? part : part.replace(/</g, "&lt;"))).join("");
 const code = (s: string) => {
   const ticks = "`".repeat(Math.max(0, ...[...s.matchAll(/`+/g)].map((m) => m[0].length)) + 1);
@@ -122,7 +120,7 @@ const anchor = (title: string) => title.toLowerCase().replace(/[^\w\s-]/g, "").t
 
 /** The site's section ids, for #/<id>/<section> links */
 const SECTION_TITLES: Record<string, string> = {
-  example: "Example", overview: "Overview", anatomy: "Anatomy", looks: "Looks", theme: "Theme", usage: "Usage", api: "API", frameworks: "Frameworks",
+  example: "Example", overview: "Overview", anatomy: "Anatomy", appearance: "Appearance", theme: "Theme", usage: "Usage", api: "API", frameworks: "Frameworks",
   accessibility: "Accessibility", "browser-support": "Browser support", performance: "Performance", content: "Content", "do-dont": "Do and don't",
   related: "Related", changelog: "Changelog",
 };
@@ -191,25 +189,6 @@ function home() {
       }),
     ),
     section(
-      "Standard and Clean",
-      'Every component comes in two styles, picked with its `look` prop: `"standard"` or `"clean"` (the default). They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same. Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Illustrations and Motion come in a single style.',
-      table(
-        ["", "Standard", "Clean"],
-        [
-          ["Feel", "Tactile and branded – solid outlines, gradient fills on dark buttons, a subtle shine", "Flat and quiet, in the style of Linear or Vercel – hairline shadows instead of borders"],
-          ["Surfaces", "Cards often sit in a gray tray", "One white card, 0.5px dividers"],
-          ["Colour", "Solid greys and solid accents (e.g. bright red for destructive)", "Translucent greys and soft tints (e.g. an 8% red fill)"],
-          ["Icons", "1.5–1.6px strokes", "1.1–1.25px strokes"],
-        ],
-      ),
-      list([
-        "**API:** Same props and behaviour. A few clean files go further: Decision Tree adds follow-up questions, Combobox and Filter Menu fold extra chips into “+N”.",
-        "**Theming:** Both read the shared `--tc-` design tokens: override one (e.g. `--tc-accent`) to theme every component, or a component token (e.g. `--tc-button-radius`) for one. Each style carries its own values as fallbacks.",
-        "**Mixing:** Each style has its own CSS class prefix, so both can appear on one page without clashing.",
-      ]),
-      "See the difference live in the gallery: [Button](#/button), [Change Summary](#/change-summary) and [Segmented Control](#/segmented-control).",
-    ),
-    section(
       "Using a file",
       [
         "Components need `tokens/tokens.css` on the page – it holds every value they use. While they're ported to Lit, copy `src/components/<name>.tsx` together with `src/internal/`.",
@@ -247,16 +226,11 @@ function libraryPage(lib: LibraryMeta) {
 // ── A block: the focus view ─────────────────────────────────────────────────────────────────────────────
 function focusPage(p: Piece) {
   const lib = LIBRARY_META.find((l) => l.key === p.library)!;
-  const both = p.library === "blocks" && litBlocks.has(p.slug);
-  const files = both ? [`${p.files[0]}`, `${p.files[0]} · look="clean"`] : p.files;
   return blocks(
     `[← ${lib.label}](#/library/${lib.key})`,
     `# ${p.name}`,
     esc(p.description),
-    list(files.map((f) => code(f))),
-    both
-      ? "Shown in both looks, Standard and Clean: the block follows the nearest look provider."
-      : "One style.",
+    list(p.files.map((f) => code(f))),
     `The live example is in the gallery at ${code(`#/${p.id}`)}; Replay restarts its animations.`,
   );
 }
@@ -292,7 +266,7 @@ function docsPage(p: Piece) {
       "Example",
       DOCUMENTED.has(p.library)
         ? `The live example is in the gallery at ${code(`#/${p.id}`)}, at 320 px, 480 px or full width${guide?.anatomy.length ? ", with “Show anatomy” to number its parts" : ""}.`
-        : `The live example is in the gallery at ${code(`#/${p.id}`)}, in both looks; Replay restarts its animations.`,
+        : `The live example is in the gallery at ${code(`#/${p.id}`)}; Replay restarts its animations.`,
     ),
     s.Overview &&
       section(
@@ -308,10 +282,10 @@ function docsPage(p: Piece) {
         DOCUMENTED.has(p.library) && hint("Turn on “Show anatomy” on the example to see each part numbered on the live component."),
         guide.anatomy.map((a) => `${a.n}. **${a.label}** ${code(a.selector)}${a.text ? ` – ${a.text}` : ""}`).join("\n"),
       ),
-    s.Looks && section("Looks", s.Looks),
+    s.Appearance && section("Appearance", s.Appearance),
     s.Theme && section("Theme", s.Theme),
     main && section("Usage", usage(p.slug, main, guide, api!)),
-    api && section("API", ...api.elements.map((el) => elementApi(el, api.elements.length > 1, p.library !== "components" && p.library !== "blocks")), api.functions?.length ? functionsApi(api) : null),
+    api && section("API", ...api.elements.map((el) => elementApi(el, api.elements.length > 1)), api.functions?.length ? functionsApi(api) : null),
     main && api && section("Frameworks", frameworks(p.slug, api)),
     section("Accessibility", accessibility(p, guide)),
     api?.browser && section("Browser support", browserSupport(api, p.library === "components" ? "the component" : "the piece")),
@@ -366,7 +340,7 @@ function usage(slug: string, el: ApiElement, guide: Guidance | undefined, api: A
   );
 }
 
-function elementApi(el: ApiElement, several: boolean, singleLook: boolean) {
+function elementApi(el: ApiElement, several: boolean) {
   const opt = (s: string) => (s ? esc(s) : dash);
   return blocks(
     several && `### ${code(`<${el.tag}>`)}`,
@@ -374,7 +348,7 @@ function elementApi(el: ApiElement, several: boolean, singleLook: boolean) {
     "#### Properties and attributes",
     table(
       ["Property", "Attribute", "Type", "Default", "Description"],
-      el.properties.filter((x) => !(singleLook && x.name === "look")).map((x) => [code(x.name), x.attribute ? code(x.attribute) : dash, code(x.type), x.default ? code(x.default) : dash, opt(x.description)]),
+      el.properties.map((x) => [code(x.name), x.attribute ? code(x.attribute) : dash, code(x.type), x.default ? code(x.default) : dash, opt(x.description)]),
     ),
     el.events.length > 0 && blocks("#### Events", table(["Event", "Detail", "Cancelable", "Description"], el.events.map((e) => [code(e.name), e.detail ? code(e.detail) : dash, e.cancelable ? "Yes" : "No", opt(e.description)]))),
     el.slots.length > 0 && blocks("#### Slots", table(["Slot", "Description"], el.slots.map((x) => [code(x.name), opt(x.description)]))),
@@ -383,7 +357,7 @@ function elementApi(el: ApiElement, several: boolean, singleLook: boolean) {
       blocks(
         "#### Component tokens",
         hint("Custom properties on the element – set them on the element or an ancestor to adjust it."),
-        table(["Custom property", "Value", "Look"], el.cssProperties.map((c) => [code(c.name), code(c.value), c.fallback ? "not set – this fallback applies" : c.looks.join(", ")])),
+        table(["Custom property", "Value"], el.cssProperties.map((c) => [code(c.name), `${code(c.value)}${c.fallback ? " – not set; this fallback applies" : ""}`])),
       ),
     el.tokens.length > 0 && blocks(`#### Design tokens it reads (${el.tokens.length})`, el.tokens.map(code).join(", ")),
   );
@@ -421,7 +395,7 @@ const TWO_WAY_NOTE: Record<Framework, string> = {
 
 function typing(fw: Framework, f: FrameworkFacts, react?: ApiReact) {
   const el = code(`import type { ${f.className} } from "${f.module}";`);
-  const first = f.data[0] ?? f.attributes[0]?.name ?? "look";
+  const first = f.data[0] ?? f.attributes[0]?.name ?? "heading";
   switch (fw) {
     case "html":
       return `With TypeScript or \`// @ts-check\`, ${code(`document.querySelector("${f.tag}")`)} returns a ${code(f.className)} (the module adds the tag to \`HTMLElementTagNameMap\`). The class: ${el}`;
@@ -536,7 +510,7 @@ function accessibility(p: Piece, guide: Guidance | undefined) {
     sub(
       components ? "Every component" : "Every piece",
       list([
-        `Passes axe (WCAG 2.2 A and AA)${components ? " in both looks," : ""} light and dark, in Chromium, Firefox and WebKit.`,
+        "Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.",
         "Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.",
         "Reduced motion: animations stop or shorten under `prefers-reduced-motion`.",
         "Not yet tested with a screen reader by a person (VoiceOver, NVDA).",
@@ -775,27 +749,26 @@ function tokenBlock(css: string, start: string): Token[] {
 
 function tokens() {
   const primitives = tokenBlock(tokensCss, ":where(:root) {");
-  const standard = tokenBlock(tokensCss, ':where(:root, [data-tc-look="standard"]');
-  const clean = new Map(tokenBlock(tokensCss, ':where([data-tc-look="clean"]').map((t) => [t.name, t.value]));
+  const semantic = tokenBlock(tokensCss, ":where(:root, [data-tc]) {");
   const grouped = (ts: Token[], row: (t: Token) => string[], head: string[]) =>
     [...new Set(ts.map((t) => t.group))].map((g) => sub(g, table(head, ts.filter((t) => t.group === g).map(row))));
   return blocks(
     "**Foundations**",
     "# Tokens",
-    "Every value the components read. Colours are `light-dark()` pairs, so the browser resolves them where they're used – the site shows each one live in both looks and both themes. Override any of them with a plain rule: `:root { --tc-accent: … }`.",
+    "Every value the components read. Colours are `light-dark()` pairs, so the browser resolves them where they're used – the site shows each one live in both themes. Override any of them with a plain rule: `:root { --tc-accent: … }`.",
     "For design tools, the same tokens ship in the Design Tokens Community Group format (DTCG 2025.10), in `@adamstavely/trenchcoat/tokens/dtcg/`:",
     list([
       "`primitives.json` holds the primitives.",
-      "One file per look and theme holds the semantic and pattern tokens, as aliases where the CSS points at another token – a shadow's or border's colour and width included: `standard-light.json`, `standard-dark.json`, `clean-light.json` and `clean-dark.json`. Values built with `color-mix()` or `calc()` have no DTCG form, so they're exported resolved. Style Dictionary reads these files as they are.",
+      "One file per theme holds the semantic and pattern tokens, as aliases where the CSS points at another token – a shadow's or border's colour and width included: `light.json` and `dark.json`. Values built with `color-mix()` or `calc()` have no DTCG form, so they're exported resolved. Style Dictionary reads these files as they are.",
       '`tokens-studio/` holds the same sets for Tokens Studio, whose DTCG mode doesn\'t read 2025.10 colour and dimension objects yet: values are strings (`"#2f68ff"`, `"4px"`), types are its own (`boxShadow`, `fontWeights`), a group\'s own token is `DEFAULT`, and `$themes.json` pairs each mode with the primitives.',
       "A few tokens have no DTCG type (em letter-spacing, `uppercase`, a padding shorthand, a shadow of `none`). They're listed with their CSS under `$extensions` in each file.",
-      "CI checks every exported token against what a browser computes from `tokens.css`, in each look and theme.",
+      "CI checks every exported token against what a browser computes from `tokens.css`, in each theme.",
     ]),
-    section("Primitives", hint("Raw values – look- and theme-independent. Components don't use the colour primitives directly."), ...grouped(primitives, (t) => [code(t.name), code(t.value)], ["Token", "Value"])),
+    section("Primitives", hint("Raw values – theme-independent. Components don't use the colour primitives directly."), ...grouped(primitives, (t) => [code(t.name), code(t.value)], ["Token", "Value"])),
     section(
       "Semantic and pattern tokens",
-      hint("What components use: text, surfaces, borders, status, and one recipe per UI pattern (controls, menus, cards, trays…). Valued per look; every colour is a light / dark pair."),
-      ...grouped(standard, (t) => [code(t.name), code(t.value), code(clean.get(t.name) ?? t.value)], ["Token", "Standard", "Clean"]),
+      hint("What components use: text, surfaces, borders, status, and one recipe per UI pattern (controls, menus, cards, trays…). Every colour is a light / dark pair."),
+      ...grouped(semantic, (t) => [code(t.name), code(t.value)], ["Token", "Value"]),
     ),
   );
 }

@@ -15,7 +15,7 @@ import { cardHead } from "./internal/card-head";
  *   · a conflict whose edits say their `approach` can be settled: the detail offers each agent's way as a radio group, and
  *     keeping one marks the file Settled. With `mergeable`, the header's merge button waits until no conflict is unsettled.
  *     This records a choice and asks: your merge tool does the merging
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-conflict-radar .agents=${agents} .files=${files}></tc-conflict-radar>
  */
@@ -410,13 +410,10 @@ export class TcConflictRadar extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cfr"] { position: relative; display: block; box-sizing: border-box; width: 100%; container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cfr"] { position: relative; display: block; box-sizing: border-box; width: 100%; container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="cfr"] { position: relative; display: block; box-sizing: border-box; width: 100%; container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="cfr"] *, [data-ui="cfr"] *::before, [data-ui="cfr"] *::after { box-sizing: border-box; }
 [data-ui="cfr"] :where(p, ul, ol, h4) { margin: 0; padding: 0; }
 [data-ui="cfr"] { --tc-cfr-bg: var(--tc-surface-raised); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cfr"] { --tc-cfr-bg: var(--tc-surface-on-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cfr"] .ui-cfr__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-cfr__summary { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); white-space: nowrap; }
 .ui-cfr__summary[data-any="true"] { color: var(--tc-status-danger-fg); font-weight: var(--tc-font-weight-medium); }
 .ui-cfr__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2) var(--tc-space-4); padding: var(--tc-space-3) var(--tc-space-4); }

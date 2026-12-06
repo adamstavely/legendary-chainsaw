@@ -276,7 +276,7 @@ export type GlowKeyboardSubmit = { text: string };
  */
 export class TcGlowKeyboard extends TcElement {
   static override ui = "gk";
-  static override looks = false;
+  static override scoped = false;
 
   /** Prompts the demo types one after another, once each – each one is sent with Enter */
   @property({ attribute: false }) accessor prompts: string[] = defaultPrompts;

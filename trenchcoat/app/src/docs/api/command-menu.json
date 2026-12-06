@@ -116,14 +116,6 @@
      "default": "false",
      "description": "In popover layout, on a dark header bar: the field takes the dark theme's colours, the popover keeps the page's",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -147,9 +139,6 @@
     {
      "name": "--tc-cm-field-w",
      "value": "320px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -165,11 +154,8 @@
     "--tc-caption-line-height",
     "--tc-caption-tracking",
     "--tc-caption-transform",
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-control-h-md",
     "--tc-divider",
-    "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-instant",
     "--tc-duration-moderate",
@@ -185,11 +171,8 @@
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
-    "--tc-font-size-xs",
-    "--tc-font-weight-medium",
     "--tc-font-weight-regular",
     "--tc-hairline",
     "--tc-icon-muted",
@@ -205,7 +188,6 @@
     "--tc-line-height-normal",
     "--tc-line-height-tight",
     "--tc-radius-2xs",
-    "--tc-radius-lg",
     "--tc-radius-sm",
     "--tc-radius-xl",
     "--tc-radius-xs",
@@ -218,21 +200,14 @@
     "--tc-space-2-5",
     "--tc-space-3",
     "--tc-space-3-5",
-    "--tc-space-4",
     "--tc-status-danger-fg",
     "--tc-status-danger-solid",
     "--tc-status-success-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tracking-caps",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -755,7 +730,7 @@
   "windowed": false
  },
  "size": {
-  "min": 65156,
-  "gzip": 20756
+  "min": 57382,
+  "gzip": 19912
  }
 }

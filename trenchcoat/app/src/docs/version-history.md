@@ -37,13 +37,11 @@ nothing on its own: every action is an event the app answers.
 6. **Changes** `.ui-vhist__changes` – what it does differently: + added, − removed, ~ changed
 7. **Actions** `.ui-vhist__acts` – Approve and activate, Restore as draft, Compare with the active version
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray and the timeline and detail in a white card, the detail on a light gray
-well; the version label in the detail is the card's strongest line. Clean is one white card divided by hairlines,
-with the list count as a small caption, quieter text and thinner icons. Both draw the same rail: a filled dot for
-the active version, a ring inside a ring for a draft and a hollow dot for a deprecated one. When the card is narrow
-the detail moves under the timeline.
+One white card divided by hairlines, with the list count as a small caption, quiet text and thin icons. The rail uses
+a filled dot for the active version, a ring inside a ring for a draft and a hollow dot for a deprecated one. When the
+card is narrow the detail moves under the timeline.
 
 ## Keyboard
 

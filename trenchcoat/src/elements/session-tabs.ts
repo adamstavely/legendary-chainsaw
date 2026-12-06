@@ -15,8 +15,7 @@ import { lucide } from "./internal/icons";
  *     the ones out of view
  * The page owns the tabs: tc-close and tc-new are requests, so it removes a tab or adds one. `active` and `order` are
  * the element's own unless a tc-active-change or tc-order-change listener calls preventDefault().
- * Standard: the strip sits on the gray tray, the open tab a white card on it. Clean: one white bar, the open tab filled
- * with an underline.
+ * One white bar, the open tab filled with an underline.
  *
  *   <tc-session-tabs active="q3" .tabs=${[{ id: "q3", title: "Q3 reconciliation" }, { id: "vr", title: "Vendor risk summary", status: "running" }]}>
  *   </tc-session-tabs>
@@ -444,23 +443,8 @@ export class TcSessionTabs extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: the strip on the gray tray, the open tab a white card on it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="stab"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-space-1);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-muted);
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white bar; the open tab filled, with an underline */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="stab"] {
+/* One white bar; the open tab filled, with an underline */
+[data-ui="stab"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -499,9 +483,8 @@ export class TcSessionTabs extends TcElement {
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
 .ui-stab__tab:hover { background: var(--tc-fill-hover); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-stab__tab[data-selected] { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-stab__tab[data-selected] { background: var(--tc-fill-selected); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-stab__tab[data-selected]::after { content: ""; position: absolute; left: var(--tc-space-2); right: var(--tc-space-2); bottom: 0; height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-accent); }
+.ui-stab__tab[data-selected] { background: var(--tc-fill-selected); color: var(--tc-text-primary); }
+.ui-stab__tab[data-selected]::after { content: ""; position: absolute; left: var(--tc-space-2); right: var(--tc-space-2); bottom: 0; height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-accent); }
 .ui-stab__tab[data-dragging] { z-index: var(--tc-z-drag); opacity: 0.6; cursor: grabbing; }
 .ui-stab__tab[data-drop-before]::before, .ui-stab__bar[data-drop-end] .ui-stab__tab:last-child::before { content: ""; position: absolute; top: var(--tc-space-1); bottom: var(--tc-space-1); left: calc(var(--tc-space-0-5) * -1); width: 2px; border-radius: var(--tc-radius-full); background: var(--tc-accent); }
 .ui-stab__bar[data-drop-end] .ui-stab__tab:last-child::before { left: auto; right: calc(var(--tc-space-0-5) * -1); }

@@ -27,7 +27,7 @@ import { copyText, formatDate } from "./internal/util";
  * the two panes stack.
  *
  * Paths are JSON Pointers ("/line_items/0/amount"). Long lists show their first 50 entries in Document, with Show all.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-json-viewer heading="Invoice INV-2207" .value=${extraction}></tc-json-viewer>
  *   <tc-json-viewer modal open heading="Response" .source=${text} @tc-open-change=${close}></tc-json-viewer>
@@ -1025,7 +1025,7 @@ export class TcJsonViewer extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="jsv"] {
+[data-ui="jsv"] {
   --tc-jsv-body-h: 520px;
   --tc-jsv-key-w: 34%;
   --tc-jsv-count-w: 6.5rem;
@@ -1041,11 +1041,8 @@ export class TcJsonViewer extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card. Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="jsv"]:not([modal]) { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-jsv__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="jsv"]:not([modal]) { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-jsv__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="jsv"]:not([modal]) { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-jsv__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="jsv"] *, [data-ui="jsv"] *::before, [data-ui="jsv"] *::after { box-sizing: border-box; }
 :where([data-ui="jsv"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="jsv"] :is(button, a, [tabindex], textarea):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -1053,14 +1050,13 @@ export class TcJsonViewer extends TcElement {
 [data-ui="jsv"] :is(ul, ol) { list-style: none; }
 [data-ui="jsv"] svg { display: block; flex: none; }
 /* ----- As a dialog ----- */
-/* As a dialog the host has no box of its own: the dialog is the tray (Standard) or the card (Clean) */
+/* As a dialog the host has no box of its own: the dialog is the card */
 [data-ui="jsv"][modal] { display: contents; }
 .ui-jsv__dialog { box-sizing: border-box; width: min(960px, calc(100vw - 2 * var(--tc-space-4))); height: min(820px, calc(100dvh - 2 * var(--tc-space-4))); max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden; border: 0; color: var(--tc-text-secondary); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); text-align: left; }
 .ui-jsv__dialog:not([open]) { display: none; }
 .ui-jsv__dialog::backdrop { background: var(--tc-scrim); }
 .ui-jsv__dialog[open] { animation: ui-jsv-pop var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-jsv__dialog { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); box-shadow: var(--tc-shadow-overlay); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-jsv__dialog { border-radius: var(--tc-card-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); }
+.ui-jsv__dialog { border-radius: var(--tc-card-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); }
 .ui-jsv__panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .ui-jsv__panel > .ui-jsv__card { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .ui-jsv__panel .ui-jsv__body { flex: 1; max-height: none; }
@@ -1070,7 +1066,6 @@ export class TcJsonViewer extends TcElement {
 .ui-jsv__tabs { display: inline-flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-jsv__tab { display: inline-flex; align-items: center; height: calc(var(--tc-control-h-sm) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-2-5); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-jsv__tab[aria-selected="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-jsv__tab[aria-selected="true"] { font-weight: var(--tc-font-weight-strong); }
 .tc-head__aside:has(.ui-jsv__close) { display: inline-flex; align-items: center; gap: var(--tc-space-2); }
 /* ----- Toolbar: search, Side by side, Copy and Download ----- */
 .ui-jsv__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-2); }

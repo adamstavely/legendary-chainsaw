@@ -36,11 +36,10 @@ doesn't pass unnoticed.
 4. **Meter** `.ui-scxb__meter` – how much is used, for a term like a budget
 5. **More** `.ui-scxb__more` – “+N more”: the terms that don't fit
 
-## Looks
+## Appearance
 
-Standard is a gray tray strip with each term on its own white pill, the label in the caption style. Clean is a white
-strip with the terms as plain text between hairlines, regular-weight values and quieter labels, as in a document
-header. In both, “+N more” is a quiet button, and its list is a menu card that floats above the page.
+A white strip with the terms as plain text between hairlines, regular-weight values and quieter labels, as in a
+document header. “+N more” is a quiet button, and its list is a menu card that floats above the page.
 
 ## Keyboard
 

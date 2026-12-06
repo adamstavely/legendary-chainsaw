@@ -70,14 +70,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -107,63 +99,36 @@
    "cssProperties": [
     {
      "name": "--tc-context-tray-file",
-     "value": "var(--tc-chart-1)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-chart-1)"
     },
     {
      "name": "--tc-context-tray-source",
-     "value": "var(--tc-chart-3)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-chart-3)"
     },
     {
      "name": "--tc-context-tray-mention",
-     "value": "var(--tc-chart-2)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-chart-2)"
     },
     {
      "name": "--tc-context-tray-other",
-     "value": "var(--tc-chart-4)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-chart-4)"
     },
     {
      "name": "--tc-context-tray-reserved",
-     "value": "var(--tc-chart-neutral)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-chart-neutral)"
     }
    ],
    "tokens": [
     "--tc-accent-subtle",
     "--tc-accent-text",
-    "--tc-action-ghost-bg-hover",
-    "--tc-action-ghost-fg",
     "--tc-action-secondary-bg",
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
-    "--tc-border-default",
-    "--tc-border-selected",
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-chart-1",
     "--tc-chart-2",
     "--tc-chart-3",
     "--tc-chart-4",
-    "--tc-chart-5",
     "--tc-chart-neutral",
     "--tc-control-font-size",
     "--tc-control-font-weight",
@@ -214,14 +179,10 @@
     "--tc-status-danger-fg",
     "--tc-status-danger-solid",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -556,7 +517,7 @@
   "windowed": false
  },
  "size": {
-  "min": 39833,
-  "gzip": 12015
+  "min": 35207,
+  "gzip": 11204
  }
 }

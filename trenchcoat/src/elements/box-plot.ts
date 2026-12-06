@@ -17,7 +17,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * the rest stay quiet (`highlight` picks others, by group name). Boxes open out from their medians when the chart
  * comes on screen and glide when the data changes.
  *   · one tab stop: arrows move group to group, each read with its median and quartiles
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-box-plot heading="Assay turnaround" .data=${[{ group: "Genomics", value: 3.2 }, …]}></tc-box-plot>
  */

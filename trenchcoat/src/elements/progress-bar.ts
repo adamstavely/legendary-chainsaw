@@ -17,7 +17,7 @@ import { TcElement } from "./internal/base";
  */
 export class TcProgressBar extends TcElement {
   static override ui = "pgb";
-  static override looks = false;
+  static override scoped = false;
 
   /** How far along, 0 to 1. Unset, the length of the wait isn't known */
   @property({ type: Number }) accessor value: number | undefined = undefined;

@@ -45,7 +45,7 @@ Enter or Space selects a region; `selected` is controllable.
 
 ## Looks
 
-One look: a white card with the header as its first row; `bare` drops the card, for a map inside another component.
+A white card with the header as its first row; `bare` drops the card, for a map inside another component.
 The steps mix `--tc-cho-high` (by default `--tc-plot-accent`) – and for a diverging scale `--tc-cho-low` (by default
 `--tc-chart-3`) – into `--tc-cho-base` (the card); override them on the element. A hairline between regions keeps
 pale steps apart. `projection` picks `"mercator"` (the default) or `"equirectangular"`.

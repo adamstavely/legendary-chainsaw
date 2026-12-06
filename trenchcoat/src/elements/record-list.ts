@@ -19,7 +19,7 @@ import { canMask, checkIcon, copyIcon, listIcon, recordLead, recordListCss, reco
  *   · `selectable` makes it a single-select listbox instead: ↑ / ↓ / Home / End move, Enter or Space picks or clears,
  *     Escape clears; tc-selected-change is cancelable
  *   · statuses carry a word and a mark as well as a tint, so colour is never the only cue
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-record-list .records=${[{ id: "a1", icon: "car", title: "Audi A6 Avant", value: "AB-441-KX",
  *     valueLabel: "Plate", status: "confirmed", group: "vehicles" }]} .groups=${[{ id: "vehicles", label: "Vehicles" }]}></tc-record-list>

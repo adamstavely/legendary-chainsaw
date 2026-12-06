@@ -1,7 +1,7 @@
 /*
  * <tc-change-impact> in real browsers: the verdict maths (scores and pass counts, lower-is-better), the rows and the
  * summary line, cost and latency, the segment switch (controlled and not), the examples event, the wrapper, axe in
- * both looks and themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -61,39 +61,36 @@ describe("tc-change-impact", () => {
     expect(changeImpact({ id: "x", label: "X", before: { mean: 4, n: 0 }, after: { mean: 3, n: 0 } }).verdict).toBe("same");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a row per criterion with its verdict in words; the summary line; samples; cost and latency`, async () => {
-      const el = await fixture<TcChangeImpact>(html`<tc-change-impact
-        look=${look}
-        .change=${CHANGE}
-        .criteria=${CRITERIA}
-        .cost=${{ before: 0.0118, after: 0.0096 }}
-        .latency=${{ before: 2140, after: 1820 }}
-      ></tc-change-impact>`);
-      expect(el.dataset.ui).toBe("chi");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__sub"))).toBe("Prompt v13 → v14");
-      expect(text(el.querySelector(".ui-chi__overall"))).toBe("Mixed");
-      expect(verdicts(el)).toEqual(["Worse, likely", "Worse, likely", "No clear change", "Better, likely"]);
-      expect(text(el.querySelector(".ui-chi__line"))).toBe("Better on Tone, worse on Correctness and Cites policy, no clear change on Helpfulness, cost down 19%.");
-      expect(text(el.querySelector(".ui-chi__samples"))).toBe("1,240 chats on v13 · 1,184 on v14");
-      const first = el.querySelector(".ui-chi__row")!;
-      expect(text(first.querySelector(".ui-chi__nums"))).toBe("4.42→ to 3.81 −0.61");
-      expect(text(first.querySelector(".ui-chi__n"))).toBe("1,240 → 1,184 chats");
-      expect(text(el.querySelectorAll(".ui-chi__row")[1].querySelector(".ui-chi__nums"))).toMatch(/^86%→ to 70% −1[56](\.\d)? pts$/);
-      // The dumbbell is drawn and hidden; the after dot left of the before one when it fell
-      const bell = first.querySelector<HTMLElement>(".ui-chi__bell")!;
-      expect(bell.getAttribute("aria-hidden")).toBe("true");
-      const [before, after] = [...bell.querySelectorAll<HTMLElement>(".ui-chi__dot")];
-      expect(parseFloat(after.style.left)).toBeLessThan(parseFloat(before.style.left));
-      expect(el.querySelector(".ui-chi__rows")!.getAttribute("aria-label")).toBe("Criteria");
-      const metrics = [...el.querySelectorAll(".ui-chi__metric")].map((m) => text(m));
-      expect(metrics).toEqual(["Cost per chat $0.0118 → to $0.0096 −19%, lower", "Median latency 2.1 s → to 1.8 s −15%, lower"]);
-      // Example buttons: visible side name, named with the criterion
-      const ex = [...first.querySelectorAll<HTMLButtonElement>(".ui-chi__ex")];
-      expect(ex.map((b) => text(b))).toEqual(["v13 examples, Correctness", "v14 examples, Correctness"]);
-    });
-  }
+  test(`a row per criterion with its verdict in words; the summary line; samples; cost and latency`, async () => {
+    const el = await fixture<TcChangeImpact>(html`<tc-change-impact
+      .change=${CHANGE}
+      .criteria=${CRITERIA}
+      .cost=${{ before: 0.0118, after: 0.0096 }}
+      .latency=${{ before: 2140, after: 1820 }}
+    ></tc-change-impact>`);
+    expect(el.dataset.ui).toBe("chi");
+    expect(el.dataset.tc).toBe("");
+    expect(text(el.querySelector(".tc-head__sub"))).toBe("Prompt v13 → v14");
+    expect(text(el.querySelector(".ui-chi__overall"))).toBe("Mixed");
+    expect(verdicts(el)).toEqual(["Worse, likely", "Worse, likely", "No clear change", "Better, likely"]);
+    expect(text(el.querySelector(".ui-chi__line"))).toBe("Better on Tone, worse on Correctness and Cites policy, no clear change on Helpfulness, cost down 19%.");
+    expect(text(el.querySelector(".ui-chi__samples"))).toBe("1,240 chats on v13 · 1,184 on v14");
+    const first = el.querySelector(".ui-chi__row")!;
+    expect(text(first.querySelector(".ui-chi__nums"))).toBe("4.42→ to 3.81 −0.61");
+    expect(text(first.querySelector(".ui-chi__n"))).toBe("1,240 → 1,184 chats");
+    expect(text(el.querySelectorAll(".ui-chi__row")[1].querySelector(".ui-chi__nums"))).toMatch(/^86%→ to 70% −1[56](\.\d)? pts$/);
+    // The dumbbell is drawn and hidden; the after dot left of the before one when it fell
+    const bell = first.querySelector<HTMLElement>(".ui-chi__bell")!;
+    expect(bell.getAttribute("aria-hidden")).toBe("true");
+    const [before, after] = [...bell.querySelectorAll<HTMLElement>(".ui-chi__dot")];
+    expect(parseFloat(after.style.left)).toBeLessThan(parseFloat(before.style.left));
+    expect(el.querySelector(".ui-chi__rows")!.getAttribute("aria-label")).toBe("Criteria");
+    const metrics = [...el.querySelectorAll(".ui-chi__metric")].map((m) => text(m));
+    expect(metrics).toEqual(["Cost per chat $0.0118 → to $0.0096 −19%, lower", "Median latency 2.1 s → to 1.8 s −15%, lower"]);
+    // Example buttons: visible side name, named with the criterion
+    const ex = [...first.querySelectorAll<HTMLButtonElement>(".ui-chi__ex")];
+    expect(ex.map((b) => text(b))).toEqual(["v13 examples, Correctness", "v14 examples, Correctness"]);
+  });
 
   test("examples fire tc-examples-open with the criterion and side", async () => {
     const el = await fixture<TcChangeImpact>(html`<tc-change-impact .change=${CHANGE} .criteria=${CRITERIA}></tc-change-impact>`);
@@ -188,12 +185,12 @@ describe("tc-change-impact", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme, wide and narrow", async () => {
+  test("axe: no violations or theme, wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 780px"><tc-change-impact .change=${CHANGE} .criteria=${CRITERIA} .cost=${{ before: 0.0118, after: 0.0096 }} .latency=${{ before: 2140, after: 1820 }} .segments=${SEGMENTS}></tc-change-impact></div>
-        <div style="width: 780px"><tc-change-impact look="clean" .change=${CHANGE} .criteria=${CRITERIA} .latency=${{ before: 1800, after: 2400 }}></tc-change-impact></div>
-        <div style="width: 340px"><tc-change-impact look="clean" .change=${CHANGE} .criteria=${CRITERIA} .segments=${SEGMENTS}></tc-change-impact></div>
+        <div style="width: 780px"><tc-change-impact .change=${CHANGE} .criteria=${CRITERIA} .latency=${{ before: 1800, after: 2400 }}></tc-change-impact></div>
+        <div style="width: 340px"><tc-change-impact .change=${CHANGE} .criteria=${CRITERIA} .segments=${SEGMENTS}></tc-change-impact></div>
         <div style="width: 340px"><tc-change-impact></tc-change-impact></div>
       </div>`);
       await finish(wrap);

@@ -33,12 +33,10 @@ own.
 2. **Icon** `[slot="icon"]` – optional, before the label; `icon-right` puts one after it
 3. **Label** `.ui-button__label` – the text, and the button's accessible name
 
-## Looks
+## Appearance
 
-Standard is the heavier of the two: a 28 · 32 · 40 px scale, a secondary button that's white with the card ring,
-and a large size with bigger text and icons. Clean is smaller (24 · 28 · 32 px) with hairline shadows on secondary,
-muted icons on secondary and ghost that darken on hover, and a quieter red fill for destructive. Primary is the
-same flat ink chip in both.
+A 24 · 28 · 32 px scale with hairline shadows on secondary, muted icons on secondary and ghost that darken on hover,
+and a quieter red fill for destructive. Primary is a flat ink chip.
 
 ## Keyboard
 

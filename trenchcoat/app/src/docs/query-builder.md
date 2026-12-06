@@ -36,12 +36,11 @@ in mono, with Copy and Run. A condition without a value is left out of both unti
 5. **Add** `.ui-qb__adds` – Condition, and Group in the top group
 6. **Read-back** `.ui-qb__read` – the query in words, then the query string with Copy and Run
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The fields, switches and read-back are the same in both. Each condition sits on one line; below about
-600 px the joining words go (the group's switch still says AND or OR), and below about 460 px the value takes its own
-line. The width of the joining words is `--tc-qb-conj`.
+One white card with the header as its first row. Each condition sits on one line; below about 600 px the joining words
+go (the group's switch still says AND or OR), and below about 460 px the value takes its own line. The width of the
+joining words is `--tc-qb-conj`.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
 
 - **Element:** `<tc-heatmap>`
-- **Size:** 14.3 KB gzip · 48.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -76,13 +76,12 @@ and its value. It is the same grid underneath: the same keys, selection, events,
 10. **Plot** `.ui-heat__plot` – canvas mode: the painted cells under the focused cell `.ui-heat__vcell` and the
 11. **Clock** `.ui-heat__clock` – `layout="clock"`: a row's clock in the grid `.ui-heat__clocks`, its hours the
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The cells mix `--tc-heat-ink` (by default `--tc-chart-1`) into `--tc-heat-track`; a diverging scale
-uses `--tc-heat-ink-low` (`--tc-chart-3`) below the midpoint. `--tc-heat-cell-w`, `--tc-heat-cell-h`,
-`--tc-heat-label` and `--tc-heat-gap` size the cells, the row labels and the gaps. All can be set on the element.
-The canvas reads the same inks, resolved to real colours when it paints.
+One white card with the header as its first row. The cells mix `--tc-heat-ink` (by default `--tc-chart-1`) into
+`--tc-heat-track`; a diverging scale uses `--tc-heat-ink-low` (`--tc-chart-3`) below the midpoint. `--tc-heat-cell-w`,
+`--tc-heat-cell-h`, `--tc-heat-label` and `--tc-heat-gap` size the cells, the row labels and the gaps. All can be set
+on the element. The canvas reads the same inks, resolved to real colours when it paints.
 
 ## Usage
 
@@ -231,7 +230,6 @@ export class HeatmapExample {
 | `legendLabels` | – | `[string, string] \| undefined` | `undefined` | Words at the two ends of the legend, low then high, e.g. ["Fewer", "More"]; by default the end values |
 | `canvasThreshold` | `canvas-threshold` | `number` | `2500` | Above this many cells (rows × columns) they're painted on a canvas; the focused cell stays in the DOM |
 | `layout` | `layout` | `HeatmapLayout` | `"grid"` | "grid", or "clock": a clock per row, its 24 columns the hours on an AM and a PM ring |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -245,20 +243,20 @@ export class HeatmapExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-heat-ink` | `var(--tc-chart-1)` | both |
-| `--tc-heat-ink-low` | `var(--tc-chart-3)` | both |
-| `--tc-heat-track` | `var(--tc-fill-default)` | both |
-| `--tc-heat-cell-w` | `36px` | both |
-| `--tc-heat-cell-h` | `32px` | both |
-| `--tc-heat-label` | `56px` | both |
-| `--tc-heat-gap` | `2px` | both |
-| `--tc-heat-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-heat-ink` | `var(--tc-chart-1)` |
+| `--tc-heat-ink-low` | `var(--tc-chart-3)` |
+| `--tc-heat-track` | `var(--tc-fill-default)` |
+| `--tc-heat-cell-w` | `36px` |
+| `--tc-heat-cell-h` | `32px` |
+| `--tc-heat-label` | `56px` |
+| `--tc-heat-gap` | `2px` |
+| `--tc-heat-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (49)
+#### Design tokens it reads (45)
 
-`--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-3`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-3`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`
 
 ## Frameworks
 
@@ -466,7 +464,7 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -493,7 +491,7 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 | aspect-ratio | 88 | 89 | 15 | 15 | internal/heatmap-layouts | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/heatmap-layouts | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 
 ### Progressive
@@ -514,19 +512,18 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.3 KB | 9.7 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
+| **This component alone** | 30.3 KB | 9.5 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
 | `internal/heatmap-layouts` · Shared Trenchcoat code | 6.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/canvas` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **48.0 KB** | **14.3 KB** |
-| With Lit – the first component on a page | 69.7 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **45.5 KB** | **13.8 KB** |
+| With Lit – the first component on a page | 63.7 KB | 20.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -534,13 +531,13 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
-| Typical update | **1.1 ms** | one item of columns replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.9 ms | columns: first render, 1,659 nodes; update 2.3 ms |
-| 1,000 items | 2.6 ms | columns: first render, 155 nodes; update 0.5 ms |
+| First render | **3.0 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of columns replaced |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | columns: first render, 1,659 nodes; update 2.3 ms |
+| 1,000 items | 2.5 ms | columns: first render, 155 nodes; update 0.4 ms |
 
-1,000 items of columns: 2.6 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 2.5 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

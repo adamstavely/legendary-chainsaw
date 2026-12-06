@@ -5,7 +5,6 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { OffScreenController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { diffWords } from "./inline-diff";
 
 /*
@@ -19,8 +18,7 @@ import { diffWords } from "./inline-diff";
  *
  * The colours are a small tokenizer per language (TypeScript/JavaScript, Python, JSON, HTML/XML, CSS, shell, plain),
  * mapped onto existing tokens through --tc-code-block-* properties. The diff is line by line – inline-diff's Myers diff
- * run over one token per line – with long unchanged runs folded behind a button. Standard sits on the gray tray with
- * the head on the tray and the code on a white card; Clean is one white card with a hairline head row. `bare` drops the
+ * run over one token per line – with long unchanged runs folded behind a button. One white card with a hairline head row. `bare` drops the
  * frame (for use inside another component's card).
  */
 
@@ -551,14 +549,12 @@ async function copyText(text: string) {
 /* ---------- Icons ---------- */
 
 const icon = (cls: string, body: TemplateResult) => html`<svg class=${cls} viewBox="0 0 16 16" aria-hidden="true">${body}</svg>`;
-const fileIcon = (look: Look) =>
-  icon("ui-cblk__file", look === "clean" ? svg`<path d="M4.25 1.75h4.5l3.5 3.5v8a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1Z"></path><path d="M8.5 1.75v3.75h3.75"></path>` : svg`<path d="M4 1.75h4.75L12.25 5.25v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2.75a1 1 0 0 1 1-1Z"></path><path d="M8.5 1.75V5.5h3.75"></path>`);
-const copyIcon = (look: Look) =>
+const fileIcon = () =>
+  icon("ui-cblk__file", svg`<path d="M4.25 1.75h4.5l3.5 3.5v8a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1Z"></path><path d="M8.5 1.75v3.75h3.75"></path>`);
+const copyIcon = () =>
   icon(
     "ui-cblk__copy-icon",
-    look === "clean"
-      ? svg`<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25"></path>`
-      : svg`<rect x="5.25" y="5.25" width="8" height="8" rx="2"></rect><path d="M10.75 5.25v-1a1.5 1.5 0 0 0-1.5-1.5h-4.5a2 2 0 0 0-2 2v4.5a1.5 1.5 0 0 0 1.5 1.5h1"></path>`,
+    svg`<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25"></path>`,
   );
 const checkPath = svg`<path d="M3.5 8.4 6.6 11.3 12.5 4.9"></path>`;
 const copyDone = icon("ui-cblk__copy-done", checkPath);
@@ -810,7 +806,7 @@ export class TcCodeBlock extends TcElement {
     });
   }
 
-  private tools(look: Look, diffOn: boolean) {
+  private tools(diffOn: boolean) {
     const d = this.diff;
     const buttons: TemplateResult[] = [];
     const showDiff = this.current !== undefined && !this.bare;
@@ -844,7 +840,7 @@ export class TcCodeBlock extends TcElement {
       title=${this.copied ? "Copied" : "Copy code"}
       @focus=${() => (this.tool = idx.copy)}
       @click=${() => void this.copy()}
-    >${copyIcon(look)}${copyDone}</button>`);
+    >${copyIcon()}${copyDone}</button>`);
     if (this.applyable)
       buttons.push(html`<button
         type="button"
@@ -859,7 +855,6 @@ export class TcCodeBlock extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const view = this.shownView;
     const diffOn = view === "diff";
     const label = codeBlockLanguageLabel(this.language);
@@ -872,12 +867,12 @@ export class TcCodeBlock extends TcElement {
     const digits = String(Math.max(this.lines.length, d && diffOn ? (this.diff!.old.length ?? 0) : 0, 9)).length;
     const head = html`<div class="ui-cblk__head">
       <span class="ui-cblk__title">
-        ${name ? html`${fileIcon(look)}<span class="ui-cblk__name" title=${name}>${dir ? html`<span class="ui-cblk__dir">${dir}</span>` : nothing}<span class="ui-cblk__base">${base}</span></span>` : nothing}
+        ${name ? html`${fileIcon()}<span class="ui-cblk__name" title=${name}>${dir ? html`<span class="ui-cblk__dir">${dir}</span>` : nothing}<span class="ui-cblk__base">${base}</span></span>` : nothing}
         <span class="ui-cblk__lang">${label}</span>
         ${this.streaming ? html`<span class="ui-cblk__writing"><span class="ui-cblk__dot" aria-hidden="true"></span>Writing</span>` : nothing}
         ${this.bare && diffOn && d ? html`<span class="ui-cblk__stat"><span class="ui-cblk__plus">+${d.added}</span><span class="ui-cblk__minus">−${d.removed}</span></span>` : nothing}
       </span>
-      ${this.tools(look, diffOn)}
+      ${this.tools(diffOn)}
     </div>`;
     const scrollStyle = styleMap({ maxHeight: this.maxHeight > 0 ? `${this.maxHeight}px` : undefined, "--tc-code-block-digits": String(digits) });
     const what = name || `${label} code`;
@@ -897,12 +892,11 @@ export class TcCodeBlock extends TcElement {
       <div class="ui-cblk__rows">${diffOn ? this.diffBody() : this.codeRows()}</div>
     </div>`;
     const status = html`<span class="ui-cblk__sr" role="status">${this.message}</span>`;
-    if (look === "clean" || this.bare) return html`<div class="ui-cblk__card">${head}${body}</div>${status}`;
-    return html`${head}<div class="ui-cblk__card">${body}</div>${status}`;
+    return html`<div class="ui-cblk__card">${head}${body}</div>${status}`;
   }
 
   static override css = /* css */ `
-/* Syntax colours: existing tokens, so they follow both looks and both themes. Override them on [data-ui="cblk"] */
+/* Syntax colours: existing tokens, so they follow both themes. Override them on [data-ui="cblk"] */
 [data-ui="cblk"] {
   --tc-code-block-keyword: var(--tc-syntax-keyword);
   --tc-code-block-string: var(--tc-syntax-string);
@@ -923,17 +917,7 @@ export class TcCodeBlock extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="cblk"] *, [data-ui="cblk"] *::before, [data-ui="cblk"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cblk"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-secondary);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cblk"] {
+[data-ui="cblk"] {
   color: var(--tc-text-primary);
   font-family: var(--tc-font-sans);
   font-size: var(--tc-font-size-md);
@@ -950,19 +934,18 @@ export class TcCodeBlock extends TcElement {
   background: var(--tc-surface-on-tray);
   box-shadow: var(--tc-card-shadow);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-cblk__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 [data-ui="cblk"][bare] > .ui-cblk__card { border-radius: 0; background: none; box-shadow: none; }
 /* Head: file name and language on the left, the toolbar on the right */
 .ui-cblk__head { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cblk__head { min-height: 40px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1-5) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__head { min-height: 44px; padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-3-5); border-bottom: 0.5px solid var(--tc-border-default); }
+.ui-cblk__head { min-height: 44px; padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-3-5); border-bottom: 0.5px solid var(--tc-border-default); }
 [data-ui="cblk"][bare] .ui-cblk__head { min-height: 40px; padding: var(--tc-space-1) var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-border-default); }
 .ui-cblk__title { display: flex; flex: 1; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-cblk__file { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__file { width: 16px; height: 16px; stroke-width: 1.1; }
+.ui-cblk__file { width: 16px; height: 16px; stroke-width: 1.1; }
 .ui-cblk__name { display: flex; min-width: 0; color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
 .ui-cblk__dir { min-width: 0; overflow: hidden; color: var(--tc-text-secondary); text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__dir { color: var(--tc-text-muted); font-weight: var(--tc-font-weight-regular); }
+.ui-cblk__dir { color: var(--tc-text-muted); font-weight: var(--tc-font-weight-regular); }
 .ui-cblk__base { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .ui-cblk__lang { flex: none; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); white-space: nowrap; }
 .ui-cblk__name + .ui-cblk__lang::before { content: "·"; margin-right: var(--tc-space-2); }
@@ -1009,22 +992,20 @@ export class TcCodeBlock extends TcElement {
 .ui-cblk__scroll:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-cblk__scroll:focus-visible { outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-cblk__btn:disabled { cursor: default; opacity: 0.4; }
-/* Diff pressed: the selected chip – a white card on the tray, a soft fill in Clean */
-:where([data-look="standard"], [data-look="standard"] *).ui-cblk__btn--toggle[aria-pressed="true"] { background: var(--tc-surface-on-tray); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__btn--toggle[aria-pressed="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); }
+.ui-cblk__btn--toggle[aria-pressed="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-cblk__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
 .ui-cblk__btn--primary:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); color: var(--tc-action-primary-fg); }
 .ui-cblk__btn--primary:active:not(:disabled) { background: var(--tc-action-primary-bg-active); }
 .ui-cblk__btn--done:disabled { opacity: 1; color: var(--tc-status-success-fg); }
 .ui-cblk__glyph { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__glyph { width: 16px; height: 16px; stroke-width: 1.1; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__btn:not(.ui-cblk__btn--primary) .ui-cblk__glyph { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__btn--done .ui-cblk__glyph { color: currentColor; }
+.ui-cblk__glyph { width: 16px; height: 16px; stroke-width: 1.1; }
+.ui-cblk__btn:not(.ui-cblk__btn--primary) .ui-cblk__glyph { color: var(--tc-icon-muted); }
+.ui-cblk__btn--done .ui-cblk__glyph { color: currentColor; }
 /* Copy: the icon swaps for a check */
 .ui-cblk__icon svg { position: absolute; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), filter var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__icon svg { width: 16px; height: 16px; stroke-width: 1.1; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__icon { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__copy-icon rect { fill: currentColor; stroke: none; }
+.ui-cblk__icon svg { width: 16px; height: 16px; stroke-width: 1.1; }
+.ui-cblk__icon { color: var(--tc-icon-muted); }
+.ui-cblk__copy-icon rect { fill: currentColor; stroke: none; }
 .ui-cblk__copy-done { opacity: 0; transform: scale(0.6); filter: blur(2px); }
 .ui-cblk__icon[data-copied] { color: var(--tc-status-success-fg); }
 .ui-cblk__icon[data-copied] .ui-cblk__copy-icon { opacity: 0; transform: scale(0.6); filter: blur(2px); }
@@ -1042,7 +1023,7 @@ export class TcCodeBlock extends TcElement {
   overscroll-behavior: contain;
 }
 .ui-cblk__rows { display: grid; width: max-content; min-width: 100%; padding: var(--tc-space-3) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cblk__rows { padding: var(--tc-space-2-5) 0 var(--tc-space-3); }
+.ui-cblk__rows { padding: var(--tc-space-2-5) 0 var(--tc-space-3); }
 .ui-cblk__scroll[data-wrap] .ui-cblk__rows { width: auto; }
 .ui-cblk__row { display: flex; min-width: 0; }
 .ui-cblk__no {

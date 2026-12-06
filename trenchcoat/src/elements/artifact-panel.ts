@@ -9,7 +9,6 @@ import { diffWords } from "./inline-diff";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OffScreenController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { safeMediaUrl } from "./internal/safe-media";
 
 /*
@@ -26,7 +25,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  *
  *   <tc-artifact-panel .artifacts=${artifacts}></tc-artifact-panel>
  *
- * Standard is a white card on the gray tray, with a caption on the tray below; Clean is one white card with hairline
+ * One white card with hairline
  * rows. The host is a region named by the heading.
  */
 
@@ -461,7 +460,7 @@ export class TcArtifactPanel extends TcElement {
     </div>`;
   }
 
-  private preview(a: Artifact, at: number, diffOn: boolean, look: Look) {
+  private preview(a: Artifact, at: number, diffOn: boolean) {
     const v = a.versions[at];
     const prev = diffOn ? a.versions[at - 1] : undefined;
     const writing = a.status === "writing" && at === a.versions.length - 1;
@@ -470,7 +469,6 @@ export class TcArtifactPanel extends TcElement {
       case "code":
         return html`<div class="ui-artp__frame"><tc-code-block
           bare
-          .look=${look}
           .code=${textOf(v.content)}
           .language=${a.language ?? ""}
           .current=${prev ? textOf(prev.content) : undefined}
@@ -498,7 +496,7 @@ export class TcArtifactPanel extends TcElement {
     }
   }
 
-  private pane(a: Artifact, look: Look) {
+  private pane(a: Artifact) {
     const at = this.versionIndex(a);
     const v = a.versions[at];
     const canDiff = at > 0;
@@ -521,12 +519,11 @@ export class TcArtifactPanel extends TcElement {
             ${diffOn ? html`<span class="ui-artp__since">since ${before}</span>` : nothing}
           </div>`
         : nothing}
-      <div class="ui-artp__preview">${this.preview(a, at, diffOn, look)}</div>
+      <div class="ui-artp__preview">${this.preview(a, at, diffOn)}</div>
     </div>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const list = this.artifacts;
     const a = this.currentArtifact;
     const writing = list.filter((x) => x.status === "writing");
@@ -543,20 +540,20 @@ export class TcArtifactPanel extends TcElement {
       id: `${this.uid}-title`,
       aside: list.length ? html`<span class="ui-artp__count" aria-hidden="true">${list.length}</span>` : nothing,
     });
-    // Standard: the header sits on the tray above the card; Clean: it's the card's first row
+    // The header is the card's first row
     const card = html`<div class="ui-artp__card" style=${styleMap({ "--tc-artifact-panel-preview-h": `${this.previewHeight}px` })}>
-      ${look === "clean" ? head : nothing}
+      ${head}
       ${list.length && a
         ? html`<div class="ui-artp__body">
             <div class="ui-artp__list" role="listbox" aria-label="Files" aria-orientation="vertical" tabindex="-1" @keydown=${(e: KeyboardEvent) => this.onListKey(e)}>
               ${repeat(list, (x) => x.id, (x) => this.option(x, x === a))}
             </div>
-            ${this.pane(a, look)}
+            ${this.pane(a)}
           </div>`
         : html`<div class="ui-artp__empty"><p class="ui-artp__empty-title">${this.emptyLabel}</p></div>`}
-      ${look === "clean" ? foot : nothing}
+      ${foot}
     </div>`;
-    return html`${look === "clean" ? nothing : head}${card}${look === "clean" ? nothing : foot}<span class="ui-artp__sr" role="status">${this.message}</span>`;
+    return html`${nothing}${card}${nothing}<span class="ui-artp__sr" role="status">${this.message}</span>`;
   }
 
   protected override updated(changed: PropertyValues) {
@@ -576,17 +573,7 @@ export class TcArtifactPanel extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="artp"] *, [data-ui="artp"] *::before, [data-ui="artp"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="artp"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-secondary);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="artp"] {
+[data-ui="artp"] {
   color: var(--tc-text-primary);
   font-family: var(--tc-font-sans);
   font-size: var(--tc-font-size-md);
@@ -594,12 +581,11 @@ export class TcArtifactPanel extends TcElement {
   font-weight: var(--tc-font-weight-regular);
 }
 .ui-artp__card { position: relative; min-width: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *).ui-artp__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-artp__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 /* ----- Head: the count of files beside the title ----- */
 .ui-artp__count { flex: none; min-width: 20px; height: 20px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); color: var(--tc-text-muted); font-size: var(--tc-pill-font-size); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); text-align: center; font-variant-numeric: tabular-nums; }
 /* ----- Body: the list beside the preview; above it on narrow cards ----- */
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__body { border-top: 0.5px solid var(--tc-border-default); }
+.ui-artp__body { border-top: 0.5px solid var(--tc-border-default); }
 .ui-artp__body { display: grid; grid-template-columns: minmax(176px, 32%) minmax(0, 1fr); min-width: 0; }
 .ui-artp__list {
   display: flex;
@@ -611,8 +597,7 @@ export class TcArtifactPanel extends TcElement {
   overflow-y: auto;
   outline: none;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-artp__list { border-right: var(--tc-hairline) solid var(--tc-border-default); background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__list { border-right: 0.5px solid var(--tc-border-default); }
+.ui-artp__list { border-right: 0.5px solid var(--tc-border-default); }
 .ui-artp__option {
   position: relative;
   display: flex;
@@ -629,17 +614,15 @@ export class TcArtifactPanel extends TcElement {
   -webkit-tap-highlight-color: transparent;
 }
 .ui-artp__option:hover { background: var(--tc-fill-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-artp__option[aria-selected="true"] { background: var(--tc-surface-on-tray); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__option[aria-selected="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); }
+.ui-artp__option[aria-selected="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-artp__option:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-artp__kind { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: var(--tc-radius-sm); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-artp__kind { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__kind { width: 20px; color: var(--tc-icon-muted); }
+.ui-artp__kind { width: 20px; color: var(--tc-icon-muted); }
 .ui-artp__kind[data-kind="code"] { color: var(--tc-tone-violet-fg); }
 .ui-artp__kind[data-kind="image"] { color: var(--tc-tone-pink-fg); }
 .ui-artp__kind[data-kind="table"] { color: var(--tc-status-success-fg); }
 .ui-artp__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__glyph { width: 16px; height: 16px; stroke-width: 1.1; }
+.ui-artp__glyph { width: 16px; height: 16px; stroke-width: 1.1; }
 .ui-artp__otext { display: grid; flex: 1; min-width: 0; }
 .ui-artp__oname { overflow: hidden; color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
 .ui-artp__ometa { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); text-overflow: ellipsis; white-space: nowrap; }
@@ -699,14 +682,14 @@ export class TcArtifactPanel extends TcElement {
 .ui-artp__btn:disabled { cursor: default; opacity: 0.4; }
 .ui-artp__bar > .ui-artp__btn { flex: none; background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
 .ui-artp__bar > .ui-artp__btn:hover:not(:disabled) { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__btn .ui-artp__glyph { color: var(--tc-icon-muted); }
+.ui-artp__btn .ui-artp__glyph { color: var(--tc-icon-muted); }
 .ui-artp__btn--toggle[aria-pressed="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-artp__chip:focus-visible,
 .ui-artp__btn:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* ----- Previews ----- */
 .ui-artp__preview { display: grid; flex: 1; min-width: 0; padding: 0 var(--tc-space-3) var(--tc-space-3) var(--tc-space-4); }
 .ui-artp__frame { min-width: 0; overflow: hidden; border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__frame { box-shadow: inset 0 0 0 0.5px var(--tc-border-strong); }
+.ui-artp__frame { box-shadow: inset 0 0 0 0.5px var(--tc-border-strong); }
 .ui-artp__scroll { max-height: var(--tc-artifact-panel-preview-h, 360px); overflow: auto; overscroll-behavior: contain; }
 .ui-artp__scroll:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 /* Documents */
@@ -753,10 +736,9 @@ p.ui-artp__li + .ui-artp__p, p.ui-artp__li + .ui-artp__h { margin-top: var(--tc-
 /* ----- Empty ----- */
 .ui-artp__empty { display: grid; place-items: center; min-height: 160px; padding: var(--tc-space-6) var(--tc-space-4); }
 .ui-artp__empty-title { margin: 0; color: var(--tc-text-muted); }
-/* ----- Foot: the tray line (Standard), the card's last row (Clean) ----- */
+/* ----- Foot: the card's last row ----- */
 .ui-artp__foot { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-artp__foot { min-height: 34px; padding: var(--tc-space-1) var(--tc-space-2-5) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-artp__foot { min-height: 40px; padding: 0 var(--tc-space-4); border-top: 0.5px solid var(--tc-border-default); }
+.ui-artp__foot { min-height: 40px; padding: 0 var(--tc-space-4); border-top: 0.5px solid var(--tc-border-default); }
 .ui-artp__caption { flex: 1; min-width: 0; overflow: hidden; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-artp__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes ui-artp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -765,7 +747,7 @@ p.ui-artp__li + .ui-artp__p, p.ui-artp__li + .ui-artp__h { margin-top: var(--tc-
 @container (max-width: 600px) {
   .ui-artp__body { grid-template-columns: minmax(0, 1fr); }
   .ui-artp__list { max-height: 168px; border-right: 0 !important; border-bottom: var(--tc-hairline) solid var(--tc-border-default); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-artp__list { border-bottom-width: 0.5px; }
+  .ui-artp__list { border-bottom-width: 0.5px; }
   .ui-artp__option { min-height: 44px; }
   .ui-artp__bar, .ui-artp__tools, .ui-artp__preview { padding-left: var(--tc-space-3); }
   .ui-artp__btn-label { display: none; }

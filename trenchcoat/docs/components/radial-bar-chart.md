@@ -9,7 +9,7 @@
 A few ratios as rings round a centre, each filled towards its target – the largest emphasised, each named with its value where its ring starts, or activity rings with a lap past each target and a tile per ring – rings that sweep round in turn
 
 - **Element:** `<tc-radial-bar-chart>`
-- **Size:** 26.7 KB gzip · 82.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.7 KB gzip · 81.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -68,18 +68,17 @@ tile isolates its ring, and pointing at a ring marks its tile. Values are plain 
 7. **Glyph** `.ui-rbr__glyph` – rings: the mark where each ring starts
 8. **Tile** `.ui-rbr__tile` – rings: one per ring under the chart, its name `.ui-rbr__tile-name` and its value against
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, and `--tc-rbr-track` (the
-grid ink) for the tracks. Names are written in the text inks beside the rings rather than on them, so they stay
-legible whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and
+`--tc-plot-rest` for emphasis, and `--tc-rbr-track` (the grid ink) for the tracks. Names are written in the text inks
+beside the rings rather than on them, so they stay legible whatever the inks are. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
-Activity rings take `--tc-plot-ink-1` onwards; `--tc-rbr-ring-tint` sets how much of a ring's ink tints its track,
-and `--tc-rbr-lap-mix` and `--tc-rbr-lap-ink` the darker lap past the target. Tiles are white tiles on the Standard
-tray and wells in the Clean card, at least `--tc-rbr-tile-min` wide and wrapping on narrow cards; the active tile is
-outlined in its ring's ink.
+Activity rings take `--tc-plot-ink-1` onwards; `--tc-rbr-ring-tint` sets how much of a ring's ink tints its track, and
+`--tc-rbr-lap-mix` and `--tc-rbr-lap-ink` the darker lap past the target. Tiles are wells in the card, at least
+`--tc-rbr-tile-min` wide and wrapping on narrow cards; the active tile is outlined in its ring's ink.
 
 ## Usage
 
@@ -235,7 +234,6 @@ export class RadialBarChartExample {
 | `periodOptions` | – | `readonly ChartPeriod[]` | `[]` | Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change |
 | `currentPeriod` | `current-period` | `string \| undefined` | `undefined` | The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() |
 | `pngScale` | `png-scale` | `number` | `2` | Device pixels per CSS pixel in Download as PNG and toPng() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -262,17 +260,17 @@ export class RadialBarChartExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rbr-track` | `var(--tc-plot-grid)` | both |
-| `--tc-rbr-ring-tint` | `18%` | both |
-| `--tc-rbr-lap-mix` | `70%` | both |
-| `--tc-rbr-lap-ink` | `var(--tc-zinc-950)` | both |
-| `--tc-rbr-tile-min` | `112px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rbr-track` | `var(--tc-plot-grid)` |
+| `--tc-rbr-ring-tint` | `18%` |
+| `--tc-rbr-lap-mix` | `70%` |
+| `--tc-rbr-lap-ink` | `var(--tc-zinc-950)` |
+| `--tc-rbr-tile-min` | `112px` |
 
-#### Design tokens it reads (29)
+#### Design tokens it reads (26)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-lg`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-plot-bg`, `--tc-plot-focus`, `--tc-plot-grid`, `--tc-radius-full`, `--tc-radius-md`, `--tc-rbr-ink`, `--tc-space-0-5`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-on-tray`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-zinc-950`
+`--tc-control-h-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-lg`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-plot-bg`, `--tc-plot-focus`, `--tc-plot-grid`, `--tc-radius-full`, `--tc-radius-md`, `--tc-rbr-ink`, `--tc-space-0-5`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-zinc-950`
 
 ## Frameworks
 
@@ -483,7 +481,7 @@ With `variant="rings"`, the tiles are a second tab stop:
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -513,7 +511,7 @@ With `variant="rings"`, the tiles are a second tab stop:
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | internal/chart/element, internal/chart/png-export | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -536,16 +534,17 @@ With `variant="rings"`, the tiles are a second tab stop:
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 13.3 KB | 5.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 29.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| **This component alone** | 12.9 KB | 5.3 KB |
+| Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 28.0 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/chart/period` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
@@ -553,15 +552,14 @@ With `variant="rings"`, the tiles are a second tab stop:
 | `internal/chart/accessor` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **82.3 KB** | **26.8 KB** |
-| With Lit – the first component on a page | 101.9 KB | 33.0 KB |
+| **Added to a page that already has Lit** | **81.0 KB** | **26.9 KB** |
+| With Lit – the first component on a page | 97.0 KB | 32.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -569,13 +567,13 @@ With `variant="rings"`, the tiles are a second tab stop:
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 41 DOM nodes – to layout, median of 7 |
+| First render | **0.6 ms** | the gallery demo's data, 45 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of data replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | data: first render, 208 nodes; update 0.4 ms |
-| 1,000 items | 4.2 ms | data: first render, 208 nodes; update 1.4 ms |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | data: first render, 212 nodes; update 0.4 ms |
+| 1,000 items | 3.7 ms | data: first render, 212 nodes; update 1.4 ms |
 
-1,000 items of data: 4.2 ms, 208 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 3.7 ms, 212 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

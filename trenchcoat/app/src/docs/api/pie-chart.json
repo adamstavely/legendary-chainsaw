@@ -220,14 +220,6 @@
      "default": "2",
      "description": "Device pixels per CSS pixel in Download as PNG and toPng()",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -709,7 +701,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "internal/chart/element",
      "internal/base",
      "tokens.css"
     ]
@@ -860,7 +851,7 @@
   "windowed": false
  },
  "size": {
-  "min": 82455,
-  "gzip": 27498
+  "min": 81446,
+  "gzip": 27497
  }
 }

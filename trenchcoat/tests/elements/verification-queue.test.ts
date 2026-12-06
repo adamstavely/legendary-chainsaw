@@ -50,7 +50,7 @@ describe("tc-verification-queue", () => {
   test("the host is the root and a region named by the heading; the head counts what's reviewed", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("vq");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Verification queue");
     expect(text(el.querySelector(".ui-vq__progress-text"))).toBe("2 of 5 reviewed");
@@ -305,7 +305,7 @@ describe("tc-verification-queue", () => {
   });
 
   test("clean: one card", async () => {
-    const el = await fixture<TcVerificationQueue>(html`<tc-verification-queue look="clean" .claims=${CLAIMS}></tc-verification-queue>`);
+    const el = await fixture<TcVerificationQueue>(html`<tc-verification-queue .claims=${CLAIMS}></tc-verification-queue>`);
     expect(el.querySelector(".ui-vq__body")).toBeTruthy();
     expect(el.querySelector(".ui-vq__card")).toBeNull();
   });
@@ -370,11 +370,11 @@ describe("tc-verification-queue", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-verification-queue .claims=${CLAIMS} .sources=${SOURCES} .now=${NOW}></tc-verification-queue>
-        <tc-verification-queue look="clean" heading="Clean queue" filter="all" .claims=${CLAIMS} .sources=${SOURCES} .now=${NOW}></tc-verification-queue>
-        <tc-verification-queue look="clean" heading="Empty queue"></tc-verification-queue>
+        <tc-verification-queue heading="Clean queue" filter="all" .claims=${CLAIMS} .sources=${SOURCES} .now=${NOW}></tc-verification-queue>
+        <tc-verification-queue heading="Empty queue"></tc-verification-queue>
       </div>`);
       const [, clean] = [...wrap.querySelectorAll<TcVerificationQueue>("tc-verification-queue")];
       row(clean, "b").click();
@@ -527,10 +527,10 @@ describe("tc-verification-queue – verdicts per source type", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: verdicts and the new source types pass in both looks (${theme})`, async () => {
+    test(`axe: verdicts and the new source types pass (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-verification-queue filter="all" .claims=${MEDIA} .verdicts=${VERDICTS}></tc-verification-queue>
-        <tc-verification-queue look="clean" aria-label="Clean queue" filter="all" .claims=${[{ ...MEDIA[1], status: "incorrect", verdict: "misread" }, ...MEDIA.slice(2)]} .verdicts=${VERDICTS}></tc-verification-queue>
+        <tc-verification-queue aria-label="Clean queue" filter="all" .claims=${[{ ...MEDIA[1], status: "incorrect", verdict: "misread" }, ...MEDIA.slice(2)]} .verdicts=${VERDICTS}></tc-verification-queue>
       </div>`);
       await settle();
       await Promise.all(document.getAnimations().map((x) => (x.finish(), x.finished)));

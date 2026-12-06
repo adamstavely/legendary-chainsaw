@@ -9,7 +9,7 @@
 A small trend chart that sits in text or a table cell – line, area, bars or win-loss, sized from the text – with markers, a reference line, a tone for which way it went and, when interactive, a tooltip per point
 
 - **Element:** `<tc-sparkline>`
-- **Size:** 8.3 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.9 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,13 +61,12 @@ as one phrase.
 6. **Tooltip** `.ui-spk__tip` – the point's label and value, in interactive mode
 7. **Value** `.ui-spk__value` – the last value after the chart, with `show-value`
 
-## Looks
+## Appearance
 
-There's no tray or card: it's inline, so Standard and Clean draw it the same. It takes the colour of its tone –
-`--tc-spk-ink`, by default `--tc-chart-1` – and its size from `--tc-spk-w` (5em) and `--tc-spk-h` (1.25em), or from
-`width` and `height` in px. `--tc-spk-stroke` sets the line's width. All of them can be set on the element. The value
-from `show-value` is set at the surrounding font size in `--tc-text-primary`, centred beside the chart, so the whole
-thing is still no taller than the line it sits in.
+There's no card: it's inline. It takes the colour of its tone – `--tc-spk-ink`, by default `--tc-chart-1` – and its
+size from `--tc-spk-w` (5em) and `--tc-spk-h` (1.25em), or from `width` and `height` in px. `--tc-spk-stroke` sets the
+line's width. All of them can be set on the element. The value from `show-value` is set at the surrounding font size
+in `--tc-text-primary`, centred beside the chart, so the whole thing is still no taller than the line it sits in.
 
 ## Usage
 
@@ -190,7 +189,6 @@ export class SparklineExample {
 | `unit` | `unit` | `string \| undefined` | `undefined` | What the values count, after the number: "148 samples" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `showValue` | `show-value` | `boolean` | `false` | Writes the last value after the line, in the text's ink, with `format` / `unit` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -202,13 +200,13 @@ export class SparklineExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-spk-w` | `5em` | both |
-| `--tc-spk-h` | `1.25em` | both |
-| `--tc-spk-ink` | `var(--tc-chart-1)` | both |
-| `--tc-spk-stroke` | `1.5px` | both |
-| `--tc-spk-ref-ink` | `var(--tc-text-muted)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-spk-w` | `5em` |
+| `--tc-spk-h` | `1.25em` |
+| `--tc-spk-ink` | `var(--tc-chart-1)` |
+| `--tc-spk-stroke` | `1.5px` |
+| `--tc-spk-ref-ink` | `var(--tc-text-muted)` – not set; this fallback applies |
 
 #### Design tokens it reads (28)
 
@@ -301,7 +299,7 @@ screen readers – the summary already ends on it.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -344,15 +342,14 @@ screen readers – the summary already ends on it.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 16.4 KB | 5.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **24.8 KB** | **8.4 KB** |
-| With Lit – the first component on a page | 44.5 KB | 14.8 KB |
+| **Added to a page that already has Lit** | **23.3 KB** | **7.9 KB** |
+| With Lit – the first component on a page | 39.6 KB | 13.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -360,11 +357,11 @@ screen readers – the summary already ends on it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of values replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.3 ms | values: first render, 7 nodes; update 0.1 ms |
-| 1,000 items | 0.6 ms | values: first render, 7 nodes; update 0.3 ms |
+| First render | **0.4 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of values replaced |
+| First on the page | 4.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.6 ms | values: first render, 7 nodes; update 0.1 ms |
+| 1,000 items | 0.7 ms | values: first render, 7 nodes; update 0.4 ms |
 
 What it renders doesn't grow with values (tested to 1,000 items).
 

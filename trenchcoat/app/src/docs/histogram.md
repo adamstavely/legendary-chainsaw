@@ -37,13 +37,12 @@ the chart scrolls into view and glide when the data changes.
 6. **Axis** `.tc-chart__grid` – the count grid and its values; the value ticks under the bars
 7. **Tooltip** `.tc-chart__tip` – the bin's range, count and share (and running total)
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both. Bars take `--tc-plot-accent` and `--tc-plot-rest`, parted by a hairline of `--tc-plot-bg`. The
-density curve and marker lines take component tokens, `--tc-hst-density` and `--tc-hst-marker`. No text sits on a
-bar; the markers' names are on the card above the plot. `still` (or the system's reduced-motion setting) draws
-everything at once.
+One white card with the header as its first row; `bare` drops it. Bars take `--tc-plot-accent` and `--tc-plot-rest`,
+parted by a hairline of `--tc-plot-bg`. The density curve and marker lines take component tokens, `--tc-hst-density`
+and `--tc-hst-marker`. No text sits on a bar; the markers' names are on the card above the plot. `still` (or the
+system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

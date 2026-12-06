@@ -2,7 +2,7 @@ import * as React from "react";
 import { type GlowKeyboardSubmit } from "../glow-keyboard";
 import { RawGlowKeyboard } from "./raw/glow-keyboard";
 
-export type GlowKeyboardProps = Omit<React.ComponentProps<typeof RawGlowKeyboard>, "children" | "look" | "onTcSubmit" | "onSubmit"> & {
+export type GlowKeyboardProps = Omit<React.ComponentProps<typeof RawGlowKeyboard>, "children" | "onTcSubmit" | "onSubmit"> & {
   /** Called when a prompt is sent with Enter – by the demo or by the user */
   onSubmit?: (text: string) => void;
 };

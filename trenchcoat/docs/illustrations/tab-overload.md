@@ -9,7 +9,7 @@
 Overlapping browser windows where the highlight follows the hovered tab
 
 - **Element:** `<tc-tab-overload>`
-- **Size:** 6.1 KB gzip · 18.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.7 KB gzip · 16.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -143,16 +143,16 @@ export class TabOverloadExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-tab-overload-frame` | `light-dark(#f4f5f7, #1b1b1d)` | both |
-| `--tc-tab-overload-frame-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` | both |
-| `--tc-tab-overload-dot` | `light-dark(#cccccc, #3a3a3f)` | both |
-| `--tc-tab-overload-page` | `light-dark(#ffffff, #232326)` | both |
-| `--tc-tab-overload-page-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))` | both |
-| `--tc-tab-overload-bar` | `light-dark(#eff1f4, #2e2e32)` | both |
-| `--tc-tab-overload-bar-peak` | `light-dark(#dde1e5, #3a3a3f)` | both |
-| `--tc-tab-overload-shimmer` | `2.4s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-tab-overload-frame` | `light-dark(#f4f5f7, #1b1b1d)` |
+| `--tc-tab-overload-frame-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` |
+| `--tc-tab-overload-dot` | `light-dark(#cccccc, #3a3a3f)` |
+| `--tc-tab-overload-page` | `light-dark(#ffffff, #232326)` |
+| `--tc-tab-overload-page-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))` |
+| `--tc-tab-overload-bar` | `light-dark(#eff1f4, #2e2e32)` |
+| `--tc-tab-overload-bar-peak` | `light-dark(#dde1e5, #3a3a3f)` |
+| `--tc-tab-overload-shimmer` | `2.4s` |
 
 #### Design tokens it reads (2)
 
@@ -208,7 +208,7 @@ No slots: everything it shows comes from its properties.
 
 *The wrapper takes every element property above under the same name, plus these. Values with a `default…` twin are controlled when given and kept by the element otherwise.*
 
-*Renamed or hidden on the wrapper: `children`, `look`*
+*Renamed or hidden on the wrapper: `children`*
 
 ## Accessibility
 
@@ -223,7 +223,7 @@ label; take the label away and it is decorative again.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -264,22 +264,21 @@ label; take the label away and it is decorative again.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 9.4 KB | 3.4 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **18.2 KB** | **6.2 KB** |
-| With Lit – the first component on a page | 38.0 KB | 12.6 KB |
+| **Added to a page that already has Lit** | **16.8 KB** | **5.7 KB** |
+| With Lit – the first component on a page | 33.0 KB | 11.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -287,11 +286,11 @@ label; take the label away and it is decorative again.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 3.2 ms | default properties; includes adding its CSS to the document |
+| First on the page | 4.8 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

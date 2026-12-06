@@ -174,14 +174,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -210,41 +202,26 @@
    "cssProperties": [
     {
      "name": "--tc-prl-cols",
-     "value": "minmax(0, 1fr) 108px 120px 72px 40px",
-     "looks": [
-      "both"
-     ]
+     "value": "minmax(0, 1fr) 108px 120px 72px 40px"
     },
     {
      "name": "--tc-prl-f-momentum",
      "value": "0px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-prl-f-coverage",
      "value": "0px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-prl-f-open",
      "value": "0px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-prl-f-work",
      "value": "0px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -318,15 +295,11 @@
     "--tc-status-warning-fg",
     "--tc-surface-control",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-on-inverse",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -675,7 +648,7 @@
   "windowed": false
  },
  "size": {
-  "min": 56693,
-  "gzip": 16288
+  "min": 54176,
+  "gzip": 15672
  }
 }

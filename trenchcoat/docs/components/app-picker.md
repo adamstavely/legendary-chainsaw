@@ -9,7 +9,7 @@
 The app launcher for a suite header – a grid button that opens your apps as tiles, with pinned and recent apps, search, the current app marked and arrow keys that move in two dimensions
 
 - **Element:** `<tc-app-picker>`
-- **Size:** 17.0 KB gzip · 55.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.5 KB gzip · 53.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,12 +58,11 @@ cancelable event, so a single-page app can route instead of loading a page.
 6. **Description** `.ui-apk__hint` – what the pointed-at or focused app does
 7. **Footer** `.ui-apk__foot` – Edit pins and the "All apps" or "Manage apps" link
 
-## Looks
+## Appearance
 
-Standard draws each icon on a tinted 40 px tile with the name in medium weight, and sets the inline panel's header on
-the gray tray above a white card. Clean uses smaller icons with a hairline ring, regular-weight names in a quieter
-colour and section labels in small capitals; the inline panel is one white card with the header as its first row.
-Opened from the button, both looks use the menu surface and carry no card header.
+Icons are small with a hairline ring, names are regular weight in a quieter colour and section labels are small
+capitals; the inline panel is one white card with the header as its first row. Opened from the button, it uses the
+menu surface and carries no card header.
 
 ## Usage
 
@@ -209,7 +208,6 @@ export class AppPickerExample {
 | `error` | `error` | `string` | `""` | Fetching the apps failed: this message shows, with Retry |
 | `emptyText` | `empty-text` | `string` | `"No apps yet"` | Shown when there are no apps |
 | `labels` | – | `Partial<AppPickerLabels>` | `{}` | Replaces any of the panel's words (Pinned, Recent, Search apps, Edit pins…) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,15 +223,15 @@ export class AppPickerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-hn-trigger-size` | `var(--tc-control-h-md)` | not set – this fallback applies |
-| `--tc-hn-icon-size` | `18px` | not set – this fallback applies |
-| `--tc-app-picker-tile-w` | `92px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-hn-trigger-size` | `var(--tc-control-h-md)` – not set; this fallback applies |
+| `--tc-hn-icon-size` | `18px` – not set; this fallback applies |
+| `--tc-app-picker-tile-w` | `92px` – not set; this fallback applies |
 
-#### Design tokens it reads (104)
+#### Design tokens it reads (100)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-xl`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-xl`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tracking-tight`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -453,7 +451,7 @@ A tile is a link named by the app's name, described by its `description`; the cu
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -500,21 +498,20 @@ A tile is a link named by the app's name, described by its `description`; the cu
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 36.2 KB | 10.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 35.2 KB | 10.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **55.9 KB** | **17.1 KB** |
-| With Lit – the first component on a page | 78.4 KB | 24.5 KB |
+| **Added to a page that already has Lit** | **53.6 KB** | **16.5 KB** |
+| With Lit – the first component on a page | 72.6 KB | 23.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -522,11 +519,11 @@ A tile is a link named by the app's name, described by its `description`; the cu
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of pinned replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | pinned: first render, 13 nodes; update 0.1 ms |
-| 1,000 items | 1.1 ms | pinned: first render, 13 nodes; update 0.3 ms |
+| First render | **0.4 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of pinned replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | pinned: first render, 13 nodes; update 0.0 ms |
+| 1,000 items | 0.5 ms | pinned: first render, 13 nodes; update 0.0 ms |
 
 What it renders doesn't grow with pinned (tested to 1,000 items).
 

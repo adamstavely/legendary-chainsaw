@@ -100,14 +100,6 @@
      "default": "{ pause: \"Pause logos\", play: \"Play logos\" }",
      "description": "The Pause button's name, and the Play button's",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -124,68 +116,41 @@
    "cssProperties": [
     {
      "name": "--tc-lm-h",
-     "value": "28px",
-     "looks": [
-      "both"
-     ]
+     "value": "28px"
     },
     {
      "name": "--tc-lm-g",
-     "value": "var(--tc-lm-gap, 56px)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-lm-gap, 56px)"
     },
     {
      "name": "--tc-lm-row-gap",
-     "value": "20px",
-     "looks": [
-      "both"
-     ]
+     "value": "20px"
     },
     {
      "name": "--tc-lm-fade",
-     "value": "min(14%, 120px)",
-     "looks": [
-      "both"
-     ]
+     "value": "min(14%, 120px)"
     },
     {
      "name": "--tc-lm-dim",
-     "value": "0.75",
-     "looks": [
-      "both"
-     ]
+     "value": "0.75"
     },
     {
      "name": "--tc-lm-touch",
-     "value": "40px",
-     "looks": [
-      "both"
-     ]
+     "value": "40px"
     },
     {
      "name": "--tc-lm-gap",
      "value": "56px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-lm-scale",
      "value": "1",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-lm-brand",
      "value": "var(--tc-text-primary)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -651,7 +616,7 @@
   "windowed": false
  },
  "size": {
-  "min": 40571,
-  "gzip": 12632
+  "min": 38565,
+  "gzip": 12165
  }
 }

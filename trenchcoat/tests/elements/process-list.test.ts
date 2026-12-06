@@ -1,6 +1,6 @@
 /*
  * <tc-process-list> in real browsers: rows, statuses and words, uptime, meters, the row buttons and their events,
- * selection and keyboard, the empty state, narrow width, the React wrapper and axe in both looks and both themes.
+ * selection and keyboard, the empty state, narrow width, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -23,23 +23,21 @@ const PROCS: ProcessItem[] = [
   { id: "tests", name: "tests", command: "vitest --watch", status: "stopped" },
   { id: "docs", name: "docs", status: "crashed", port: 6006, exitCode: 1, lastLine: "Error: Cannot find module" },
 ];
-const make = (look: "standard" | "clean" = "standard") => fixture<TcProcessList>(html`<tc-process-list look=${look} .processes=${PROCS} .now=${NOW}></tc-process-list>`);
+const make = () => fixture<TcProcessList>(html`<tc-process-list .processes=${PROCS} .now=${NOW}></tc-process-list>`);
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-rproc__row[data-id="${id}"]`)!;
 const btn = (el: Element, id: string, act: string) => row(el, id).querySelector<HTMLButtonElement>(`[data-act="${act}"]`)!;
 
 describe("tc-process-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a named list of rows with one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rproc");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Processes");
-      expect(el.querySelectorAll(".ui-rproc__row")).toHaveLength(4);
-      const stops = [...el.querySelectorAll<HTMLElement>(".ui-rproc__list [data-at]")].filter((b) => b.tabIndex === 0);
-      expect(stops).toHaveLength(1);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Processes");
-    });
-  }
+  test(`a named list of rows with one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rproc");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Processes");
+    expect(el.querySelectorAll(".ui-rproc__row")).toHaveLength(4);
+    const stops = [...el.querySelectorAll<HTMLElement>(".ui-rproc__list [data-at]")].filter((b) => b.tabIndex === 0);
+    expect(stops).toHaveLength(1);
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Processes");
+  });
 
   test("each row says its status in words, with the exit code for a crash", async () => {
     const el = await make();
@@ -212,10 +210,10 @@ describe("tc-process-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-process-list look="standard" heading="A"></tc-process-list><tc-process-list look="clean" heading="B"></tc-process-list><tc-process-list look="clean"></tc-process-list>`;
+      wrap.innerHTML = `<tc-process-list heading="A"></tc-process-list><tc-process-list heading="B"></tc-process-list><tc-process-list></tc-process-list>`;
       wrap.querySelectorAll<TcProcessList>("tc-process-list").forEach((el, i) => {
         if (i < 2) {
           el.processes = PROCS;

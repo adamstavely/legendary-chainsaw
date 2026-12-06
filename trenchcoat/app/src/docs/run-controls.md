@@ -48,10 +48,10 @@ Every button is an event: the app streams, stops and resumes, and owns the state
 7. **Context** `.ui-runc__context` – a ring and "62% of context"
 8. **Main button** `.ui-runc__round` – Send, or Stop while it answers
 
-## Looks
+## Appearance
 
-Standard puts the composer card on the gray tray; Clean is one white card. `heading` adds a card header. Under 440 px
-the mode and permissions fold into **More** and the context shows its percentage only.
+One white card. `heading` adds a card header. Under 440 px the mode and permissions fold into **More** and the context
+shows its percentage only.
 
 ## Keyboard
 

@@ -13,7 +13,7 @@ import { TcElement } from "./internal/base";
  * matched; ← → fold and unfold, ↑ ↓ move, Home / End jump, * unfolds a branch's siblings, Enter or Space picks. With
  * `multiple`, every row has a checkbox; checking a parent checks everything enabled beneath it (`cascade`, on by
  * default) and a parent with some of its children checked shows a dash. × clears.
- * Standard: the field in the gray tray, the tree on a tray card. Clean: a white field and one white popover.
+ * A white field and one white popover.
  *
  *   <tc-tree-select label="Subject" name="subject" .options=${subjects} value="optics"></tc-tree-select>
  *
@@ -539,7 +539,6 @@ export class TcTreeSelect extends TcElement {
     const rows = this.visibleRows(q.toLowerCase());
     this.rows = rows;
     const active = rows.some((r) => r.node.option.id === this.active) ? this.active : (rows[0]?.node.option.id ?? null);
-    const clean = this.resolvedLook === "clean";
     const count = asList(this.value).length;
     const body = html`
       <div class="ui-tsel__search">
@@ -582,7 +581,7 @@ export class TcTreeSelect extends TcElement {
         : nothing}
     `;
     return html`<div class="ui-tsel__pop" @mousedown=${(e: MouseEvent) => !(e.target as HTMLElement).closest("input") && keepFocus(e)}>
-      ${clean ? body : html`<div class="ui-tsel__card">${body}</div>`}
+      ${body}
     </div>`;
   }
 
@@ -656,8 +655,7 @@ export class TcTreeSelect extends TcElement {
 :where([data-ui="tsel"]) svg { display: block; flex: none; }
 .ui-tsel__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ui-tsel__label { display: block; font-weight: var(--tc-font-weight-medium); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tsel__label { margin: 0 0 var(--tc-space-2) var(--tc-space-0-5); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tsel__label { margin: 0 0 var(--tc-space-1-5) var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-tsel__label { margin: 0 0 var(--tc-space-1-5) var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 .ui-tsel__box { position: relative; }
 /* The field: a select-only combobox, the reference text field's edge and focus */
 .ui-tsel__field {
@@ -697,8 +695,7 @@ export class TcTreeSelect extends TcElement {
   text-overflow: ellipsis;
   font-size: var(--tc-font-size-sm);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-tsel__chip { box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tsel__chip { font-weight: var(--tc-font-weight-medium); }
+.ui-tsel__chip { font-weight: var(--tc-font-weight-medium); }
 .ui-tsel__more { color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-tsel__caret { position: absolute; top: 50%; right: var(--tc-space-2-5); color: var(--tc-icon-muted); transform: translateY(-50%); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); pointer-events: none; }
 [data-ui="tsel"][open] .ui-tsel__caret { transform: translateY(-50%) rotate(180deg); }
@@ -707,11 +704,9 @@ export class TcTreeSelect extends TcElement {
 .ui-tsel__clear:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-tsel__clear:focus-visible { outline: var(--tc-focus-ring-width) solid var(--tc-focus-ring); outline-offset: 1px; }
 .ui-tsel__clear .ui-tsel__glyph { width: 14px; height: 14px; }
-/* The tree: a menu popover the width of the field. Standard puts the card on a tray */
+/* The tree: a menu popover the width of the field. */
 .ui-tsel__pop { position: absolute; z-index: var(--tc-z-dropdown); top: calc(100% + var(--tc-space-1-5)); left: 0; right: 0; box-shadow: var(--tc-menu-shadow); animation: ui-tsel-open var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tsel__pop { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tsel__card { overflow: hidden; border-radius: calc(var(--tc-tray-radius) - var(--tc-tray-inset)); background: var(--tc-menu-bg); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tsel__pop { overflow: hidden; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); }
+.ui-tsel__pop { overflow: hidden; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); }
 .ui-tsel__search { padding: var(--tc-menu-padding); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-tsel__filter {
   width: 100%;

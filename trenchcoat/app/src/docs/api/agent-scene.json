@@ -36,14 +36,6 @@
      "default": "96",
      "description": "The face's size in pixels",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -53,24 +45,15 @@
    "cssProperties": [
     {
      "name": "--tc-agent-scene-line",
-     "value": "light-dark(#c3cad4, #5c6068)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#c3cad4, #5c6068)"
     },
     {
      "name": "--tc-agent-scene-page",
-     "value": "light-dark(#ffffff, #2a2a2e)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #2a2a2e)"
     },
     {
      "name": "--tc-agent-scene-bar",
-     "value": "light-dark(#e6e9ee, #44464d)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e6e9ee, #44464d)"
     }
    ],
    "tokens": []
@@ -353,7 +336,7 @@
   "windowed": false
  },
  "size": {
-  "min": 30922,
-  "gzip": 11046
+  "min": 29420,
+  "gzip": 10694
  }
 }

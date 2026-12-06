@@ -1,5 +1,5 @@
 /*
- * <tc-app-picker> in real browsers: the host and both looks, the button and its popover (focus, Escape and focus
+ * <tc-app-picker> in real browsers: the host, the button and its popover (focus, Escape and focus
  * return), sections, tiles as links, the grid's keyboard, search, tc-app-select and its cancelation, modified clicks,
  * pins, loading / error / empty, columns at narrow widths, the React wrapper and axe.
  */
@@ -36,14 +36,12 @@ const APPS: AppPickerApp[] = [
   { id: "forms", name: "Forms" },
 ];
 const MANY: AppPickerApp[] = [...APPS, { id: "sites", name: "Sites", href: "#sites" }, { id: "keep", name: "Keep notes", href: "#keep" }];
-const looks = ["standard", "clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 
-type Opts = { look?: string; apps?: AppPickerApp[]; layout?: string; pinned?: string[]; recent?: string[]; current?: string; search?: string; pinnable?: boolean; footer?: boolean; style?: string };
+type Opts = { apps?: AppPickerApp[]; layout?: string; pinned?: string[]; recent?: string[]; current?: string; search?: string; pinnable?: boolean; footer?: boolean; style?: string };
 const make = (o: Opts = {}) =>
   fixture<TcAppPicker>(html`<tc-app-picker
-    look=${o.look ?? "standard"}
     layout=${o.layout ?? "trigger"}
     current=${o.current ?? ""}
     search=${o.search ?? "auto"}
@@ -81,35 +79,33 @@ const clickStopped = async (target: HTMLElement, init: MouseEventInit = {}) => {
 };
 
 describe("tc-app-picker", () => {
-  for (const look of looks) {
-    test(`${look}: the host, and a button named “Apps” with aria-haspopup and aria-expanded`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("apk");
-      expect(el.dataset.look).toBe(look);
-      const b = trigger(el);
-      expect(b.getAttribute("aria-label")).toBe("Apps");
-      expect(b.getAttribute("aria-haspopup")).toBe("dialog");
-      expect(b.getAttribute("aria-expanded")).toBe("false");
-      expect(pop(el)).toBeNull();
-      await openPanel(el);
-      expect(b.getAttribute("aria-expanded")).toBe("true");
-      expect(b.getAttribute("aria-controls")).toBe(pop(el)!.id);
-      expect(pop(el)!.getAttribute("role")).toBe("dialog");
-      expect(pop(el)!.getAttribute("aria-label")).toBe("Apps");
-      // The popover carries no card header
-      expect(pop(el)!.querySelector(".tc-head")).toBeNull();
-    });
+  test(`the host, and a button named “Apps” with aria-haspopup and aria-expanded`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("apk");
+    expect(el.dataset.tc).toBe("");
+    const b = trigger(el);
+    expect(b.getAttribute("aria-label")).toBe("Apps");
+    expect(b.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(b.getAttribute("aria-expanded")).toBe("false");
+    expect(pop(el)).toBeNull();
+    await openPanel(el);
+    expect(b.getAttribute("aria-expanded")).toBe("true");
+    expect(b.getAttribute("aria-controls")).toBe(pop(el)!.id);
+    expect(pop(el)!.getAttribute("role")).toBe("dialog");
+    expect(pop(el)!.getAttribute("aria-label")).toBe("Apps");
+    // The popover carries no card header
+    expect(pop(el)!.querySelector(".tc-head")).toBeNull();
+  });
 
-    test(`${look}: the panel layout is a region with the card header`, async () => {
-      const el = await make({ look, layout: "panel" });
-      expect(el.getAttribute("role")).toBe("region");
-      expect(trigger(el)).toBeNull();
-      const title = el.querySelector(".tc-head__title")!;
-      expect(plain(title.textContent)).toBe("Apps");
-      expect(el.getAttribute("aria-labelledby")).toBe(title.id);
-      expect(tiles(el)).toHaveLength(APPS.length);
-    });
-  }
+  test(`the panel layout is a region with the card header`, async () => {
+    const el = await make({ layout: "panel" });
+    expect(el.getAttribute("role")).toBe("region");
+    expect(trigger(el)).toBeNull();
+    const title = el.querySelector(".tc-head__title")!;
+    expect(plain(title.textContent)).toBe("Apps");
+    expect(el.getAttribute("aria-labelledby")).toBe(title.id);
+    expect(tiles(el)).toHaveLength(APPS.length);
+  });
 
   test("opening with few apps: no search, focus on the current app; Escape closes and returns focus to the button", async () => {
     const el = await make({ current: "sheets" });
@@ -516,14 +512,14 @@ describe("tc-app-picker", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look, the popover open, the panel, editing, loading and error (${theme})`, async () => {
+    test(`axe: no violations, the popover open, the panel, editing, loading and error (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-app-picker current="mail" footer-href="#all" .apps=${MANY} .pinned=${["docs"]} .recent=${["chat"]}></tc-app-picker>
-        <tc-app-picker look="clean" current="docs" .apps=${APPS} .pinned=${["mail"]}></tc-app-picker>
+        <tc-app-picker current="docs" .apps=${APPS} .pinned=${["mail"]}></tc-app-picker>
         <tc-app-picker layout="panel" current="mail" pinnable footer-href="#all" .apps=${APPS} .pinned=${["sheets"]} .recent=${["meet"]}></tc-app-picker>
-        <tc-app-picker layout="panel" look="clean" current="mail" pinnable .apps=${MANY}></tc-app-picker>
+        <tc-app-picker layout="panel" current="mail" pinnable .apps=${MANY}></tc-app-picker>
         <tc-app-picker layout="panel" loading></tc-app-picker>
-        <tc-app-picker layout="panel" look="clean" error="Couldn't load your apps"></tc-app-picker>
+        <tc-app-picker layout="panel" error="Couldn't load your apps"></tc-app-picker>
       </div>`);
       const pickers = [...wrap.querySelectorAll<TcAppPicker>("tc-app-picker")];
       await openPanel(pickers[0]);

@@ -19,7 +19,7 @@ import { formatDate } from "./internal/util";
  *   · a grant expiring within `expiring-days` reads "Expires in 3 days" and offers Renew (tc-renew); an expired one
  *     reads as expired
  *   · one tab stop for the rows' buttons: ↑ ↓ move between rows, ← → between a row's buttons
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-access-grants .grants=${[{ id: "g1", source: "Case files", scope: "Read cases in Team North", level: "read",
  *     grantedBy: "Priya Shah", grantedAt: …, expiresAt: … }]}></tc-access-grants>
@@ -526,24 +526,8 @@ export class TcAccessGrants extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="acg"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="acg"] {
+/* One quiet white card */
+[data-ui="acg"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -565,8 +549,7 @@ export class TcAccessGrants extends TcElement {
 [data-ui="acg"] p, [data-ui="acg"] h4 { margin: 0; }
 :where([data-ui="acg"]) button { font: inherit; -webkit-tap-highlight-color: transparent; }
 .ui-acg__glyph { display: block; flex: none; width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-acg__glyph { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-acg__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+.ui-acg__glyph { stroke-width: 1.6; }
 .ui-acg__card { display: grid; min-width: 0; }
 /* The summary line and the tabs */
 .ui-acg__summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-1); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
@@ -610,7 +593,7 @@ export class TcAccessGrants extends TcElement {
 .ui-acg__btn[aria-expanded="true"] { background: var(--tc-fill-selected); box-shadow: none; }
 /* The panel under a row: confirm a revoke, or review a change */
 .ui-acg__panel { grid-column: 1 / -1; display: grid; gap: var(--tc-space-1-5); padding: var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); animation: ui-acg-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-acg__panel { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
+.ui-acg__panel { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
 .ui-acg__panel-title { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-acg__panel-body { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
 .ui-acg__panel-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--tc-space-2); margin-top: var(--tc-space-1); }

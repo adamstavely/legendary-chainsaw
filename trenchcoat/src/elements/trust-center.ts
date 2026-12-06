@@ -16,7 +16,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *   · the documents' actions are one tab stop, and so are the questions: ↑ / ↓ move, Home / End go to the ends
  *   · Request access fires a cancelable tc-request; unless prevented, the document says Requested from then on
  *   · the open questions are a property the page may own, changed through a cancelable tc-open-change
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-trust-center .certifications=${[{ id: "iso", name: "ISO 27001", status: "certified", period: "2026–2029" }]}
  *     .documents=${[{ id: "pen", title: "Penetration test summary", access: "request", nda: true }]}
@@ -379,24 +379,8 @@ export class TcTrustCenter extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tcn"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tcn"] {
+/* One quiet white card */
+[data-ui="tcn"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -420,8 +404,7 @@ export class TcTrustCenter extends TcElement {
 [data-ui="tcn"] h4, [data-ui="tcn"] h5 { margin: 0; font: inherit; }
 [data-ui="tcn"] a { text-decoration: none; }
 [data-ui="tcn"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tcn"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tcn__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="tcn"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-tcn__updated { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 /* ----- Sections ----- */
 .ui-tcn__section { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-4); }

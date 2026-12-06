@@ -9,7 +9,7 @@
 dev servers and background jobs with status, port link, uptime, CPU and memory, and last output, with Stop, Start, Restart and View output.
 
 - **Element:** `<tc-process-list>`
-- **Size:** 11.6 KB gzip · 34.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 32.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,10 +57,10 @@ plain data, listens for the actions and passes the new statuses.
 9. **Buttons** `.ui-rproc__act` – Stop or Start, Restart and View output
 10. **Count** `.ui-rproc__count` – how many are running, beside Stop all in the header
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. A page can set `--tc-rproc-meter`, the CPU meter's width.
+One white card with the header as its first row. `bare` drops the card. A page can set `--tc-rproc-meter`, the CPU
+meter's width.
 
 Below about 34rem the meters hide and the buttons show only their icons; below about 26rem the command hides too and
 the buttons move under the name.
@@ -183,7 +183,6 @@ export class ProcessListExample {
 | `maxHeight` | `max-height` | `number` | `0` | The list's tallest height in px before it scrolls; 0 for no limit |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -204,13 +203,13 @@ export class ProcessListExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rproc-meter` | `var(--tc-space-10)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rproc-meter` | `var(--tc-space-10)` |
 
-#### Design tokens it reads (51)
+#### Design tokens it reads (47)
 
-`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-reveal-slow`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-reveal-slow`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -410,7 +409,7 @@ icons show. Stop, Start, Restart and Stop all are announced through a polite sta
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -455,18 +454,17 @@ icons show. Stop, Start, Restart and Stop all are announced through a polite sta
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 21.5 KB | 7.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 21.0 KB | 7.0 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/ansi` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **34.8 KB** | **11.7 KB** |
-| With Lit – the first component on a page | 57.3 KB | 19.0 KB |
+| **Added to a page that already has Lit** | **32.8 KB** | **11.1 KB** |
+| With Lit – the first component on a page | 51.8 KB | 17.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -474,13 +472,13 @@ icons show. Stop, Start, Restart and Stop all are announced through a polite sta
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of processes replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 28 ms | processes: first render, 3,441 nodes; update 4.2 ms |
-| 1,000 items | 139 ms | processes: first render, 34,266 nodes; update 22 ms |
+| First render | **1.3 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of processes replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | processes: first render, 3,441 nodes; update 3.0 ms |
+| 1,000 items | 154 ms | processes: first render, 34,266 nodes; update 22 ms |
 
-1,000 items of processes: 139 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
+1,000 items of processes: 154 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

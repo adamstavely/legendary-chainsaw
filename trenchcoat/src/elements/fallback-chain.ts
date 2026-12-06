@@ -11,7 +11,7 @@ import { cardHead } from "./internal/card-head";
  * model shows its reason and how long it took. It shows one request: configure routing with tc-model-routing.
  *   · the models are one tab stop: arrows move between them, Home / End to the ends, Enter or Space opens one, Escape
  *     closes it. Across on a wide page, down on a narrow one
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-fallback-chain request="Summarise the report" .attempts=${attempts}></tc-fallback-chain>
  */
@@ -214,13 +214,10 @@ export class TcFallbackChain extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fbc"] { position: relative; display: block; box-sizing: border-box; width: 100%; container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fbc"] { position: relative; display: block; box-sizing: border-box; width: 100%; container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="fbc"] { position: relative; display: block; box-sizing: border-box; width: 100%; container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="fbc"] *, [data-ui="fbc"] *::before, [data-ui="fbc"] *::after { box-sizing: border-box; }
 [data-ui="fbc"] :where(p, ul, ol, h4) { margin: 0; padding: 0; }
 [data-ui="fbc"] { --tc-fbc-bg: var(--tc-surface-raised); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fbc"] { --tc-fbc-bg: var(--tc-surface-on-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fbc"] .ui-fbc__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="fbc"] { --tc-fbc-link: var(--tc-space-4); --tc-fbc-beat: var(--tc-duration-reveal); }
 .ui-fbc__flow { display: flex; align-items: stretch; min-width: 0; padding: var(--tc-space-4); }
 .ui-fbc__request { display: grid; flex: 0 1 10em; align-content: center; gap: var(--tc-space-0-5); min-width: 0; padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-control-radius-md); background: var(--tc-fill-hover); }

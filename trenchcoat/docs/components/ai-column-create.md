@@ -9,7 +9,7 @@
 One prompt filled in for every row of a table – the column's name and what it holds (text, number, yes or no, choices, link or JSON), the prompt with the table's columns as {{variables}} inserted from chips and unknown ones called out, the model and web search, Try on 3 rows with the answers shown, and Create column beside the run's estimate
 
 - **Element:** `<tc-ai-column-create>`
-- **Size:** 12.7 KB gzip · 48.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 45.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,9 @@ hands the column back, beside the page's estimate of what the run will take.
 9. **Estimate** `.ui-aic__estimate` – what the run will take, from the page
 10. **Try on 3 rows** `.ui-aic__try` and **Create column** `.ui-aic__create`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card holding the form, with the estimate and the buttons on the
-tray below. Clean is one white card: the header its first row, the buttons its last. Narrower than 460 px, the paired
-fields stack.
+One white card: the header its first row, the buttons its last. Narrower than 460 px, the paired fields stack.
 
 ## Usage
 
@@ -205,7 +203,6 @@ export class AiColumnCreateExample {
 | `previewing` | `previewing` | `boolean` | `false` | A preview is running – set by Try unless prevented; clear it when `preview` is in |
 | `estimate` | `estimate` | `string \| undefined` | `undefined` | What running the column will take, in words – "2,000 rows · about 3 min · about $1.40" |
 | `createLabel` | `create-label` | `string` | `"Create column"` | The label of the button that creates the column |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -220,15 +217,15 @@ export class AiColumnCreateExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-aic-track-w` | `32px` | standard, clean |
-| `--tc-aic-track-h` | `18px` | standard, clean |
-| `--tc-aic-knob` | `14px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-aic-track-w` | `32px` |
+| `--tc-aic-track-h` | `18px` |
+| `--tc-aic-knob` | `14px` |
 
-#### Design tokens it reads (68)
+#### Design tokens it reads (63)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shimmer`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shimmer`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`
 
 #### Functions
 
@@ -468,7 +465,7 @@ While the column can't run, Try and Create are `aria-disabled` with the reasons 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -514,18 +511,17 @@ While the column can't run, Try and Create are `aria-disabled` with the reasons 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.0 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 20.7 KB | 6.8 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **48.7 KB** | **12.7 KB** |
-| With Lit – the first component on a page | 69.1 KB | 19.4 KB |
+| **Added to a page that already has Lit** | **45.9 KB** | **12.1 KB** |
+| With Lit – the first component on a page | 62.8 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,13 +529,13 @@ While the column can't run, Try and Create are `aria-disabled` with the reasons 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 72 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of columns replaced |
+| First render | **1.2 ms** | the gallery demo's data, 72 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of columns replaced |
 | First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.0 ms | columns: first render, 557 nodes; update 0.3 ms |
-| 1,000 items | 18 ms | columns: first render, 5,057 nodes; update 2.3 ms |
+| 100 items | 3.0 ms | columns: first render, 557 nodes; update 0.4 ms |
+| 1,000 items | 19 ms | columns: first render, 5,057 nodes; update 2.5 ms |
 
-1,000 items of columns: 18 ms, 5,057 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 19 ms, 5,057 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

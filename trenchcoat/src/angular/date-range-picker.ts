@@ -59,10 +59,6 @@ export class DateRangePicker {
   @Input() set today(v: TcDateRangePicker["today"]) {
     this.#el.today = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcDateRangePicker["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Apply; detail `{ value, compare, mode }: DateRangeValueChange` – the range, the comparison range (or null) and the compare mode. Cancelable: preventDefault() keeps `value` as it is (controlled use)
    * Types $event; the element dispatches the event itself.

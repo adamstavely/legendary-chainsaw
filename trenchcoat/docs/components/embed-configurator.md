@@ -9,7 +9,7 @@
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 
 - **Element:** `<tc-embed-configurator>`
-- **Size:** 52.3 KB gzip · 204.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 48.5 KB gzip · 175.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,12 +62,11 @@ it, whichever reads better) and whether the launcher stands out on a white page.
 7. **Preview** `.ui-emc__preview` – the open widget on a sunken stage `.ui-emc__stage`
 8. **Install snippet** `.ui-emc__snippet` – the script tag in a code block with Copy
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above one white card that holds the settings, the preview and the snippet;
-Clean is one white card with the header as its first row. The preview sits on a sunken surface in both, so the widget
-reads as something placed on a page. Below 760px the preview goes under the settings, and below 480px the labels go
-above their fields. `--tc-emc-label-w` sets the label column (132px).
+One white card with the header as its first row. The preview sits on a sunken surface, so the widget reads as
+something placed on a page. Below 760px the preview goes under the settings, and below 480px the labels go above their
+fields. `--tc-emc-label-w` sets the label column (132px).
 
 ## Usage
 
@@ -196,7 +195,6 @@ export class EmbedConfiguratorExample {
 | `widgetId` | `widget-id` | `string` | `"my-widget"` | The widget's id, for the snippet |
 | `swatches` | – | `string[]` | `["#2563eb", "#0f766e", "#7c3aed", "#c2410c", "#be123c", "#18181b"]` | Colours offered under the colour picker |
 | `labels` | – | `Partial<EmbedConfiguratorLabels>` | `{}` | The configurator's words, merged over defaultEmbedConfiguratorLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -210,14 +208,14 @@ export class EmbedConfiguratorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-emc-label-w` | `132px` | both |
-| `--tc-emc-swatch` | `var(--tc-accent)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-emc-label-w` | `132px` |
+| `--tc-emc-swatch` | `var(--tc-accent)` |
 
-#### Design tokens it reads (59)
+#### Design tokens it reads (53)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -457,7 +455,7 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -486,7 +484,7 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 | :has() | 105 | 121 | 15.4 | 15.4 | inline-diff | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | color-picker | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, code-block, internal/base, inline-diff, color-picker, segmented-control, embed-widget, tag-input, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, inline-diff, color-picker, segmented-control, embed-widget, tag-input, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | code-block, color-picker | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | inline-diff, segmented-control | – |
 | conic-gradient() | 69 (Edge 79) | 83 | 12.1 | 12.1 | color-picker | – |
@@ -508,32 +506,31 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.8 KB | 7.5 KB |
-| Lit · the library every element is built on, the parts it uses | 22.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.2 KB | 7.4 KB |
+| Lit · the library every element is built on, the parts it uses | 19.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| [color-picker](color-picker.md) · Element it renders | 26.2 KB | – |
-| [embed-widget](embed-widget.md) · Element it renders | 18.9 KB | – |
-| [tag-input](tag-input.md) · Element it renders | 17.1 KB | – |
-| **Added to a page that already has Lit** | **204.4 KB** | **52.5 KB** |
-| With Lit – the first component on a page | 226.7 KB | 60.0 KB |
+| [code-block](code-block.md) · Element it renders | 30.4 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 29.0 KB | – |
+| [color-picker](color-picker.md) · Element it renders | 25.6 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
+| [embed-widget](embed-widget.md) · Element it renders | 18.3 KB | – |
+| [tag-input](tag-input.md) · Element it renders | 16.7 KB | – |
+| **Added to a page that already has Lit** | **175.6 KB** | **48.5 KB** |
+| With Lit – the first component on a page | 194.4 KB | 55.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -541,11 +538,11 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 270 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of swatches replaced |
-| First on the page | 32 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.0 ms | swatches: first render, 270 nodes; update 0.3 ms |
-| 1,000 items | 3.4 ms | swatches: first render, 270 nodes; update 0.2 ms |
+| First render | **3.1 ms** | the gallery demo's data, 270 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of swatches replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | swatches: first render, 270 nodes; update 0.2 ms |
+| 1,000 items | 3.0 ms | swatches: first render, 270 nodes; update 0.2 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

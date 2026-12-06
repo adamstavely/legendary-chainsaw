@@ -14,8 +14,7 @@ import { FocusRescueController } from "./internal/controllers";
  *   · the confirmation is a modal dialog: focus moves to Cancel, Tab and Shift+Tab stay inside it, Escape cancels, and
  *     focus returns to the button that opened it (or the new stop's Resume when that button is gone)
  *   · posture follows the active stops unless the app sets it: a stop on everything → stopped, any stop → elevated
- * Standard: the header on a gray tray, then a white card, then Stop everything on the tray. Clean: one white card – the
- * header is its first row, the button its last.
+ * One white card – the header is its first row, the button its last.
  *
  *   <tc-kill-switch .running=${running} .stops=${stops}></tc-kill-switch>
  */
@@ -407,24 +406,8 @@ export class TcKillSwitch extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; Stop everything sits on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ks"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card; the button is its last row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ks"] {
+/* One quiet white card; the button is its last row */
+[data-ui="ks"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -447,9 +430,8 @@ export class TcKillSwitch extends TcElement {
 [data-ui="ks"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="ks"] h3, [data-ui="ks"] h4, [data-ui="ks"] p { margin: 0; }
 [data-ui="ks"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ks"] svg[stroke-width] { stroke-width: 1.5; }
+[data-ui="ks"] svg[stroke-width] { stroke-width: 1.5; }
 .ui-ks__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ks__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- Posture ----- */
 /* The posture pill, in the header's aside */
 .ui-ks__posture { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-none); white-space: nowrap; }
@@ -459,10 +441,9 @@ export class TcKillSwitch extends TcElement {
 .ui-ks__posture[data-posture="stopped"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 /* ----- Running and the active stops ----- */
 .ui-ks__section { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); border-top: var(--tc-hairline) solid var(--tc-divider); }
-/* Standard: the card's first part needs no divider above it */
+/* The card's first part needs no divider above it */
 .ui-ks__card > :first-child { border-top: 0; }
 .ui-ks__label { display: flex; align-items: center; gap: var(--tc-space-1-5); margin: 0 var(--tc-space-2) var(--tc-space-1) !important; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ks__label { font-weight: var(--tc-font-weight-medium); }
 .ui-ks__count { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-ks__list { display: grid; }
 .ui-ks__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--tc-space-3); min-height: 44px; padding: var(--tc-space-1-5) var(--tc-space-2); }
@@ -493,8 +474,7 @@ export class TcKillSwitch extends TcElement {
 .ui-ks__resume > svg { color: var(--tc-status-success-fg); }
 /* ----- Stop everything ----- */
 .ui-ks__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2) var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ks__foot { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ks__foot { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-ks__foot { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-ks__foot-note { flex: 1 1 14rem; min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 /* ----- The confirmation ----- */
 .ui-ks__dialog { width: min(440px, calc(100vw - 2 * var(--tc-space-4))); max-height: calc(100vh - 2 * var(--tc-space-4)); margin: auto; padding: 0; overflow: auto; border: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); color: var(--tc-text-secondary); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); text-align: left; }

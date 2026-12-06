@@ -1,5 +1,5 @@
 // Reads every gallery component out of the browser as layers Adobe XD can rebuild, into xd-kit/plugin/kit/ for the
-// plugin to bundle: one JSON file per component (Standard and Clean, light and dark), an index, and the tokens.
+// plugin to bundle: one JSON file per component (light and dark), an index, and the tokens.
 //   node xd-kit/extract.mjs                 every component (about 10 minutes)
 //   node xd-kit/extract.mjs button dialog   only those
 // Each demo mounts alone on app/thumb.html under a fake clock with reduced motion, as scripts/capture-thumbs.mjs does,
@@ -15,7 +15,6 @@ import { createServer } from "vite";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "plugin", "kit");
-const LOOKS = ["standard", "clean"];
 /** Modals whose demos start closed, behind a button: drawn open, which is what a designer needs from them */
 const OPEN = ["tc-dialog", "tc-terms-dialog"];
 const THEMES = ["light", "dark"];
@@ -74,14 +73,13 @@ const fontFace = readFileSync(interCss, "utf8").replace(/url\(\.\/files\//g, `ur
 async function extract(e) {
   const errors = [];
   const variants = {};
-  for (const look of LOOKS) {
-    if (!e.looks.includes(look)) continue;
-    // A page per look: the fake clock is installed once per page
+  {
+    // The fake clock is installed once per page
     const page = await context.newPage();
     page.on("pageerror", (err) => errors.push(String(err.message).split("\n")[0]));
     try {
       await page.clock.install({ time: new Date("2026-10-24T12:00:00Z") });
-      await page.goto(`${base}?id=${encodeURIComponent(e.id)}&look=${look}`);
+      await page.goto(`${base}?id=${encodeURIComponent(e.id)}`);
       await page.waitForSelector("body[data-ready]", { timeout: 60_000 });
       // Inter, under the family name tokens.css asks for first
       await page.addStyleTag({ content: fontFace.replaceAll("'Inter Variable'", "'Inter'") });
@@ -105,9 +103,9 @@ async function extract(e) {
           s.classList.toggle("dark", t === "dark");
         }, theme);
         await settle(600);
-        variants[`${look}-${theme}`] = await page.evaluate(() => {
+        variants[theme] = await page.evaluate(() => {
           const stage = document.querySelector(".thumb-stage");
-          // The demo's components: the outermost tc-* elements (the look provider has no box of its own)
+          // The demo's components: the outermost tc-* elements
           const roots = [...stage.querySelectorAll("*")].filter(
             (el) => el.tagName.startsWith("TC-") && el.tagName !== "TC-LOOK-PROVIDER" && getComputedStyle(el).display !== "none",
           );
@@ -134,7 +132,7 @@ async function extract(e) {
 /** The tokens: every semantic colour in both themes, and the type scale */
 async function tokens() {
   const page = await context.newPage();
-  await page.goto(`${base}?id=button&look=standard`);
+  await page.goto(`${base}?id=button`);
   await page.waitForSelector("body[data-ready]");
   const out = {};
   for (const theme of THEMES) {

@@ -172,15 +172,8 @@ export const recordPill = (p: string, st: { label: string; tone: RecordTone }) =
 
 /** The element's CSS, scoped by its `ui` prefix */
 export const recordListCss = (u: string) => /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="${u}"] {
-  position: relative; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted); text-align: left; -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="${u}"] {
+/* One quiet white card */
+[data-ui="${u}"] {
   position: relative; box-sizing: border-box; width: 100%; overflow: hidden;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-regular);
@@ -192,9 +185,8 @@ export const recordListCss = (u: string) => /* css */ `
 [data-ui="${u}"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="${u}"] p, [data-ui="${u}"] h4, [data-ui="${u}"] dl, [data-ui="${u}"] dd { margin: 0; }
 [data-ui="${u}"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="${u}"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="${u}"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-${u}__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-${u}__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's total, or its counts by status ----- */
 .ui-${u}__total { flex: none; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-${u}__total-n { font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
@@ -237,7 +229,6 @@ export const recordListCss = (u: string) => /* css */ `
 .ui-${u}__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-${u}__title { overflow: hidden; line-height: var(--tc-line-height-snug); text-overflow: ellipsis; white-space: nowrap; }
 .ui-${u}__name { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-${u}__name { font-weight: var(--tc-font-weight-medium); }
 .ui-${u}__subtitle { color: var(--tc-text-secondary); }
 .ui-${u}__meta { display: flex; flex-wrap: wrap; gap: var(--tc-space-0-5) var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-${u}__value { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); color: var(--tc-text-secondary); overflow-wrap: anywhere; }

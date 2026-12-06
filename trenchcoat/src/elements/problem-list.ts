@@ -14,7 +14,7 @@ import { cardHead } from "./internal/card-head";
  *   · the list is one tab stop, a tree: ↑ / ↓ move, → opens a file, goes to its first problem or to a problem's fix,
  *     ← goes back, Enter opens a problem (tc-open) or folds a file
  *   · `group-by="none"` lists the problems without files, each with its path
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-problem-list .problems=${[{ path: "src/a.ts", line: 4, severity: "error", message: "Cannot find name 'x'." }]}>
  *   </tc-problem-list>
@@ -447,17 +447,7 @@ export class TcProblemList extends TcElement {
   --tc-prob-mark-nudge: 3px;
 }
 [data-ui="prob"] *, [data-ui="prob"] *::before, [data-ui="prob"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="prob"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="prob"] .ui-prob__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="prob"] {
+[data-ui="prob"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

@@ -3,7 +3,7 @@ import { Funnel, Hammer, LayoutGrid, RotateCcw } from "@lucide/vue";
 import type { CommandMenuGroup, Facet, FacetValueChange, SegmentOption } from "@adamstavely/trenchcoat";
 import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from "vue";
 import type { LayoutName, ViewName } from "../App.vue";
-import { CATEGORIES, type Look, type Piece, type Theme } from "../data/pieces";
+import { CATEGORIES, type Piece, type Theme } from "../data/pieces";
 
 /** The ticked options of each facet, by facet id */
 export type Filters = Partial<Record<"library" | "category", string[]>>;
@@ -17,7 +17,6 @@ const props = defineProps<{
 }>();
 const layout = defineModel<LayoutName>("layout", { required: true });
 const view = defineModel<ViewName>("view", { required: true });
-const look = defineModel<Look>("look", { required: true });
 const theme = defineModel<Theme>("theme", { required: true });
 const filters = defineModel<Filters>("filters", { required: true });
 /** The New component panel is open */
@@ -30,16 +29,12 @@ const layoutOptions: SegmentOption[] = [
   { value: "graph", label: "Graph" },
   { value: "free", label: "Free" },
 ];
-// The list groups by category or by look too; Free is the canvas's alone, and the list shows it by category
+// The list groups by category or by how pieces look too; Free is the canvas's alone, and the list shows it by category
 const layoutChoices = computed(() => (view.value === "list" ? layoutOptions.filter((o) => o.value !== "free") : layoutOptions));
 const layoutValue = computed(() => (view.value === "list" && layout.value === "free" ? "grid" : layout.value));
 const viewOptions: SegmentOption[] = [
   { value: "canvas", label: "Canvas" },
   { value: "list", label: "List" },
-];
-const lookOptions: SegmentOption[] = [
-  { value: "standard", label: "Standard" },
-  { value: "clean", label: "Clean" },
 ];
 const themeOptions: SegmentOption[] = [
   { value: "light", label: "Light" },
@@ -187,13 +182,6 @@ const picked = <T extends string>(e: Event) => (e as CustomEvent<{ value: string
         :options.prop="viewOptions"
         :value.prop="view"
         @tc-value-change="view = picked($event)"
-      ></tc-segmented-control>
-      <tc-segmented-control
-        aria-label="Look"
-        size="sm"
-        :options.prop="lookOptions"
-        :value.prop="look"
-        @tc-value-change="look = picked($event)"
       ></tc-segmented-control>
       <tc-segmented-control
         aria-label="Theme"

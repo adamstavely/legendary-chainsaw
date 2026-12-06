@@ -11,6 +11,7 @@ import { fitDomain, scaleLinear, timeTicks } from "./internal/chart/scale";
 import { textWidth } from "./internal/chart/text";
 import type { Accessor, Row, TooltipData } from "./internal/chart/types";
 import { referenceLabels, referenceLines, type ReferenceLine } from "./internal/chart/reference";
+import { maPeriods, mergeCandles, movingAverage, type Candle } from "./internal/chart/candles";
 import { annotate, annotationsBehind, annotationsOver, bandAxis, noAnnotations, noteText, numberAxis, zoomAndList, type ChartAnnotation } from "./internal/chart/annotations";
 
 /*
@@ -23,6 +24,7 @@ import { annotate, annotationsBehind, annotationsOver, bandAxis, noAnnotations, 
  * when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move candle to candle, each read with its open, high, low and close
  *   · `annotations` (periods, events, a forecast), `reference-lines` and `shade-weekends`
+ * One white card, the header its first row.
  *
  *   <tc-candlestick-chart heading="Freezer B temperature" unit=" °C" .data=${[{ date: "2026-10-01", open: -79.8, high: -78.9, low: -80.2, close: -79.4 }, …]}></tc-candlestick-chart>
  */
@@ -61,72 +63,10 @@ export const defaultCandlestickLabels: CandlestickLabels = {
   ohlc: "open {open}, high {high}, low {low}, close {close}",
 };
 
-type Candle<T> = {
-  /** The first row's place in the sorted rows */
-  i: number;
-  /** How many rows it merges */
-  span: number;
-  key: string;
-  label: string;
-  t: number;
-  o: number;
-  h: number;
-  l: number;
-  c: number;
-  v: number;
-  datum: T;
-};
-
-/** At most three moving averages, each with its own ink and dash */
-const MA_MAX = 3;
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 
 /** Details of tc-brush */
 export type CandlestickBrushChange = { range: XRange | null };
-
-/** The moving-average periods to draw: 2 or more, fewer than the candles, the first three */
-function maPeriods(ma: readonly number[] | undefined, count: number): number[] {
-  return (ma ?? []).filter((d) => d >= 2 && d < count).slice(0, MA_MAX);
-}
-
-/** A simple moving average; the first period − 1 are NaN */
-function movingAverage(values: readonly number[], period: number): number[] {
-  const out = new Array<number>(values.length).fill(NaN);
-  if (period < 1) return out;
-  let sum = 0;
-  for (let k = 0; k < values.length; k++) {
-    sum += values[k];
-    if (k >= period) sum -= values[k - period];
-    if (k >= period - 1) out[k] = sum / period;
-  }
-  return out;
-}
-
-/** Neighbouring candles merged so there are at most `max`: the first open, the last close, the extreme high and low */
-function mergeCandles<T>(cs: Candle<T>[], max: number): Candle<T>[] {
-  if (cs.length <= max || max < 2) return cs;
-  const size = Math.ceil(cs.length / max);
-  const out: Candle<T>[] = [];
-  for (let a = 0; a < cs.length; a += size) {
-    const g = cs.slice(a, a + size);
-    const first = g[0];
-    const last = g[g.length - 1];
-    let h = -Infinity;
-    let l = Infinity;
-    let v = 0;
-    let hasV = false;
-    for (const q of g) {
-      h = Math.max(h, q.h);
-      l = Math.min(l, q.l);
-      if (Number.isFinite(q.v)) {
-        v += q.v;
-        hasV = true;
-      }
-    }
-    out.push({ i: first.i, span: g.reduce((s, q) => s + q.span, 0), key: first.key, label: g.length > 1 ? `${first.label} – ${last.label}` : first.label, t: first.t, o: first.o, h, l, c: last.c, v: hasV ? v : NaN, datum: last.datum });
-  }
-  return out;
-}
 
 /**
  * A reading's open, high, low and close per period as candles – hollow when it rose, solid when it fell – with moving

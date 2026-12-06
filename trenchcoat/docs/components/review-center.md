@@ -9,7 +9,7 @@
 A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, Approve, Edit, Reject and Skip on single keys, a stamp as each one leaves and the next one rising in
 
 - **Element:** `<tc-review-center>`
-- **Size:** 25.6 KB gzip · 113.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.5 KB gzip · 86.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ and the last decision can be undone.
 5. **Unsure span** `.ui-rvc__flag` – a part the agent isn't sure about; its note shows on hover or focus
 6. **Actions** `.ui-rvc__actions` – Approve, Edit, Reject and Skip, each with its key
 
-## Looks
+## Appearance
 
-Standard is a white card on a soft gray tray, with the header and progress on the tray above it. Clean is one quiet
-white card with hairline dividers. Both mark unsure spans with an amber highlight, turn a
-waiting time amber as it nears `sla` and red past it, and put the queue above the item when the element is narrower than about 650 px.
+One quiet white card with hairline dividers. It marks unsure spans with an amber highlight, turns a waiting time amber
+as it nears `sla` and red past it, and puts the queue above the item when the element is narrower than about 650 px.
 
 ## Usage
 
@@ -193,7 +192,6 @@ export class ReviewCenterExample {
 | `heading` | `heading` | `string` | `"Review center"` | The heading |
 | `undoTimeout` | – | `number \| false` | `6000` | How long the Undo chip stays after a decision, in ms – false keeps it until the next decision |
 | `shortcuts` | `shortcuts` | `boolean` | `true` | The single-key shortcuts while focus is inside – false turns them off; Esc and ⌘/Ctrl combinations keep working |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,38 +223,37 @@ export class ReviewCenterExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-review-center-tok-kw` | `light-dark(color(display-p3 0.843 0.298 0.507), color(display-p3 0.98 0.52 0.68))` | standard, clean |
-| `--tc-review-center-tok-str` | `light-dark(color(display-p3 0.38 0.647 0.378), color(display-p3 0.56 0.82 0.54))` | standard, clean |
-| `--tc-review-center-tok-type` | `light-dark(color(display-p3 0.247 0.556 0.969), color(display-p3 0.48 0.7 1))` | standard, clean |
-| `--tc-review-center-tok-fn` | `light-dark(color(display-p3 0.587 0.29 0.667), color(display-p3 0.78 0.56 0.88))` | standard, clean |
-| `--tc-review-center-progress-edge` | `light-dark(rgba(0, 96, 226, 0.32), rgba(91, 154, 255, 0.42))` | standard, clean |
-| `--tc-review-center-progress-mark` | `light-dark(rgba(0, 96, 226, 0.7), rgba(112, 170, 255, 0.85))` | standard, clean |
-| `--tc-review-center-queue-bg` | `light-dark(#fafafa, #1f1f22)` | standard |
-| `--tc-review-center-code-dim` | `light-dark(rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.42))` | standard, clean |
-| `--tc-review-center-diff-add-bg` | `light-dark(rgba(0, 160, 80, 0.06), rgba(60, 220, 130, 0.07))` | standard, clean |
-| `--tc-review-center-diff-del-bg` | `light-dark(rgba(215, 36, 0, 0.05), rgba(255, 90, 70, 0.07))` | standard, clean |
-| `--tc-review-center-ins-bg` | `light-dark(rgba(0, 164, 51, 0.13), rgba(60, 220, 130, 0.18))` | standard, clean |
-| `--tc-review-center-high-edge` | `light-dark(rgba(215, 36, 0, 0.34), rgba(255, 90, 70, 0.4))` | standard, clean |
-| `--tc-review-center-mid-edge` | `light-dark(rgba(204, 110, 0, 0.4), rgba(255, 150, 60, 0.42))` | standard, clean |
-| `--tc-review-center-low-edge` | `light-dark(rgba(0, 140, 50, 0.3), rgba(60, 220, 130, 0.36))` | standard, clean |
-| `--tc-review-center-flag-bg` | `light-dark(rgba(255, 166, 0, 0.16), rgba(255, 170, 40, 0.16))` | standard, clean |
-| `--tc-review-center-flag-edge` | `light-dark(rgba(214, 130, 0, 0.55), rgba(255, 180, 70, 0.55))` | standard, clean |
-| `--tc-review-center-flag-hot` | `light-dark(rgba(255, 166, 0, 0.28), rgba(255, 170, 40, 0.28))` | standard, clean |
-| `--tc-review-center-flag-ink` | `light-dark(#8a4600, #ffcf8a)` | standard, clean |
-| `--tc-review-center-height` | `552px` | standard, clean |
-| `--tc-review-center-queue` | `296px` | standard, clean |
-| `--tc-review-center-row` | `max(56px, 3.5rem)` | standard, clean |
-| `--tc-review-center-arrive` | `2600ms` | standard, clean |
-| `--tc-review-center-glow` | `1100ms` | standard, clean |
-| `--tc-review-center-tone-bg` | `var(--tc-fill-subtle)` | not set – this fallback applies |
-| `--tc-review-center-tone-edge` | `var(--tc-border-default)` | not set – this fallback applies |
-| `--tc-review-center-tone-fg` | `var(--tc-text-primary)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-review-center-progress-edge` | `light-dark(rgba(0, 96, 226, 0.32), rgba(91, 154, 255, 0.42))` |
+| `--tc-review-center-progress-mark` | `light-dark(rgba(0, 96, 226, 0.7), rgba(112, 170, 255, 0.85))` |
+| `--tc-review-center-code-dim` | `light-dark(rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.42))` |
+| `--tc-review-center-diff-add-bg` | `light-dark(rgba(0, 160, 80, 0.06), rgba(60, 220, 130, 0.07))` |
+| `--tc-review-center-diff-del-bg` | `light-dark(rgba(215, 36, 0, 0.05), rgba(255, 90, 70, 0.07))` |
+| `--tc-review-center-ins-bg` | `light-dark(rgba(0, 164, 51, 0.13), rgba(60, 220, 130, 0.18))` |
+| `--tc-review-center-tok-kw` | `light-dark(color(display-p3 0.843 0.298 0.507), color(display-p3 0.98 0.52 0.68))` |
+| `--tc-review-center-tok-str` | `light-dark(color(display-p3 0.38 0.647 0.378), color(display-p3 0.56 0.82 0.54))` |
+| `--tc-review-center-tok-type` | `light-dark(color(display-p3 0.247 0.556 0.969), color(display-p3 0.48 0.7 1))` |
+| `--tc-review-center-tok-fn` | `light-dark(color(display-p3 0.587 0.29 0.667), color(display-p3 0.78 0.56 0.88))` |
+| `--tc-review-center-high-edge` | `light-dark(rgba(215, 36, 0, 0.34), rgba(255, 90, 70, 0.4))` |
+| `--tc-review-center-mid-edge` | `light-dark(rgba(204, 110, 0, 0.4), rgba(255, 150, 60, 0.42))` |
+| `--tc-review-center-low-edge` | `light-dark(rgba(0, 140, 50, 0.3), rgba(60, 220, 130, 0.36))` |
+| `--tc-review-center-flag-bg` | `light-dark(rgba(255, 166, 0, 0.16), rgba(255, 170, 40, 0.16))` |
+| `--tc-review-center-flag-edge` | `light-dark(rgba(214, 130, 0, 0.55), rgba(255, 180, 70, 0.55))` |
+| `--tc-review-center-flag-hot` | `light-dark(rgba(255, 166, 0, 0.28), rgba(255, 170, 40, 0.28))` |
+| `--tc-review-center-flag-ink` | `light-dark(#8a4600, #ffcf8a)` |
+| `--tc-review-center-height` | `552px` |
+| `--tc-review-center-queue` | `296px` |
+| `--tc-review-center-row` | `max(56px, 3.5rem)` |
+| `--tc-review-center-arrive` | `2600ms` |
+| `--tc-review-center-glow` | `1100ms` |
+| `--tc-review-center-tone-bg` | `var(--tc-fill-subtle)` – not set; this fallback applies |
+| `--tc-review-center-tone-edge` | `var(--tc-border-default)` – not set; this fallback applies |
+| `--tc-review-center-tone-fg` | `var(--tc-text-strong)` – not set; this fallback applies |
 
-#### Design tokens it reads (134)
+#### Design tokens it reads (123)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-loose`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-radius`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xl`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-12`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tracking-snug`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-loose`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-radius`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-12`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`
 
 ## Frameworks
 
@@ -470,7 +467,7 @@ queue.” when saving fails.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -522,19 +519,18 @@ queue.” when saving fails.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 102.5 KB | 22.1 KB |
-| Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 76.5 KB | 20.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/decision-bar` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **113.7 KB** | **25.6 KB** |
-| With Lit – the first component on a page | 136.8 KB | 33.1 KB |
+| **Added to a page that already has Lit** | **86.1 KB** | **23.5 KB** |
+| With Lit – the first component on a page | 105.8 KB | 30.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -542,15 +538,15 @@ queue.” when saving fails.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 165 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of items replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | items: first render, 1,629 nodes; update 2.2 ms |
-| 1,000 items | 98 ms | items: first render, 15,354 nodes; update 19 ms |
+| First render | **2.5 ms** | the gallery demo's data, 165 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of items replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | items: first render, 1,629 nodes; update 2.4 ms |
+| 1,000 items | 134 ms | items: first render, 15,354 nodes; update 26 ms |
 
-1,000 items of items: 98 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of items: 134 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -1,7 +1,7 @@
 /*
- * What every chart built on internal/chart shares, tested once per chart: the shell in both looks, one tab stop and
+ * What every chart built on internal/chart shares, tested once per chart: the shell, one tab stop and
  * how the plot is named, the keyboard and what it announces, the tooltip, the table view and its switch, the mark
- * events, empty data, `bare`, `still`, and axe in both looks and both themes.
+ * events, empty data, `bare`, `still`, and axe in both themes.
  */
 import axe from "axe-core";
 import { expect, test } from "vitest";
@@ -9,7 +9,7 @@ import type { TcChartElement } from "../../src/elements/internal/chart/element";
 import { finish, settle } from "./helpers";
 
 type Chart = TcChartElement<unknown, Record<string, unknown>>;
-export type MakeChart = (opts?: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] }) => Promise<Chart>;
+export type MakeChart = (opts?: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] }) => Promise<Chart>;
 
 /** Waits until the chart has measured its plot and drawn */
 export async function drawn<T extends Element>(el: T) {
@@ -31,24 +31,22 @@ export async function chartMenu(el: Element, item: string) {
 export const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent!.trim();
 
-export function chartBasics(o: { tag: string; ui: string; kind: string; make: MakeChart; marks: number; firstRead: RegExp }) {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the shell, a plot named by the heading and described in words, one tab stop`, async () => {
-      const el = await drawn(await o.make({ look }));
-      expect(el.tagName.toLowerCase()).toBe(o.tag);
-      expect(el.dataset.ui).toBe(o.ui);
-      expect(el.dataset.look).toBe(look);
-      expect(el.hasAttribute("data-chart")).toBe(true);
-      const p = plot(el);
-      expect(p.getAttribute("role")).toBe("group");
-      expect(p.getAttribute("aria-roledescription")).toBe("Chart");
-      expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe(el.heading);
-      expect(document.getElementById(p.getAttribute("aria-describedby")!)!.textContent!.length).toBeGreaterThan(10);
-      expect(el.querySelector(".tc-chart__svg")!.getAttribute("aria-hidden")).toBe("true");
-      // The plot and the ⋮ menu button, named Chart options
-      expect([...el.querySelectorAll("button, [tabindex]")].map((b) => (b.tagName === "BUTTON" ? b.getAttribute("aria-label") : b.className))).toEqual(["Chart options", "tc-chart__plot"]);
-    });
-  }
+export function chartBasics(o: { tag: string; ui: string; kind: string; make: MakeChart; marks: number; firstRead: RegExp; /** Table rows, where they aren't one per mark (a column per series) */ rows?: number }) {
+  test(`the shell, a plot named by the heading and described in words, one tab stop`, async () => {
+    const el = await drawn(await o.make({}));
+    expect(el.tagName.toLowerCase()).toBe(o.tag);
+    expect(el.dataset.ui).toBe(o.ui);
+    expect(el.dataset.tc).toBe("");
+    expect(el.hasAttribute("data-chart")).toBe(true);
+    const p = plot(el);
+    expect(p.getAttribute("role")).toBe("group");
+    expect(p.getAttribute("aria-roledescription")).toBe("Chart");
+    expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe(el.heading);
+    expect(document.getElementById(p.getAttribute("aria-describedby")!)!.textContent!.length).toBeGreaterThan(10);
+    expect(el.querySelector(".tc-chart__svg")!.getAttribute("aria-hidden")).toBe("true");
+    // The plot and the ⋮ menu button, named Chart options
+    expect([...el.querySelectorAll("button, [tabindex]")].map((b) => (b.tagName === "BUTTON" ? b.getAttribute("aria-label") : b.className))).toEqual(["Chart options", "tc-chart__plot"]);
+  });
 
   test("the keyboard moves through the marks, announcing each; Escape lets go; Enter fires tc-mark-click", async () => {
     const el = await drawn(await o.make({ still: true }));
@@ -82,7 +80,7 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
   test("the ⋮ menu: View table swaps the drawing for the numbers, and says View as chart; a prevented tc-view-change keeps the chart", async () => {
     const el = await drawn(await o.make({ still: true }));
     // A screen reader always has the table
-    expect(el.querySelectorAll(".tc-sr-only table tbody tr").length).toBe(o.marks);
+    expect(el.querySelectorAll(".tc-sr-only table tbody tr").length).toBe(o.rows ?? o.marks);
     const more = el.querySelector<HTMLButtonElement>(".tc-chart__more")!;
     expect(more.getAttribute("aria-haspopup")).toBe("menu");
     expect(more.getAttribute("aria-expanded")).toBe("false");
@@ -108,7 +106,7 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
     await settle();
     expect(el.view).toBe("table");
     expect(el.querySelector(".tc-chart__svg")).toBeNull();
-    expect(el.querySelectorAll(".tc-chart__scroll tbody tr").length).toBe(o.marks);
+    expect(el.querySelectorAll(".tc-chart__scroll tbody tr").length).toBe(o.rows ?? o.marks);
     el.querySelector<HTMLButtonElement>(".tc-chart__more")!.click();
     await settle();
     expect(el.querySelector(".tc-chart__menu .tc-chart__toggle")!.textContent!.trim()).toBe("View as chart");
@@ -148,10 +146,9 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
     expect(plot(el).getAttribute("aria-label")).toBe(el.heading);
   });
 
-  for (const look of ["standard", "clean"] as const)
-    test(`axe: ${look}, light and dark, with a mark active`, async () => {
+  test(`axe: clean, light and dark, with a mark active`, async () => {
       for (const scheme of ["light", "dark"]) {
-        const el = await drawn(await o.make({ look, still: true }));
+        const el = await drawn(await o.make({ still: true }));
         const wrap = el.parentElement!;
         wrap.style.colorScheme = scheme;
         key(plot(el), "ArrowRight");

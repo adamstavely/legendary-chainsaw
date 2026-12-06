@@ -1,7 +1,7 @@
 /*
  * <tc-model-access> in real browsers: models grouped by provider, the switch and Require approval, the warning for a
  * blocked model agents use, the default model limited to allowed ones, the new-model rule, controlled use, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,30 +27,28 @@ const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-mo
 const toggle = (el: Element, id: string) => row(el, id).querySelector<HTMLButtonElement>(".ui-mac__switch")!;
 const approval = (el: Element, id: string) => row(el, id).querySelector<HTMLInputElement>(".ui-mac__check")!;
 const select = (el: Element) => el.querySelector<HTMLSelectElement>(".ui-mac__select")!;
-const make = (look: "standard" | "clean" = "standard", access: ModelAccessValue = START) =>
-  fixture<TcModelAccess>(html`<tc-model-access look=${look} description="Which models we use." .models=${models} .access=${access} .changedBy=${{ name: "Priya Shah", at: Date.UTC(2026, 10, 9, 12) }} locale="en-GB"></tc-model-access>`);
+const make = (access: ModelAccessValue = START) =>
+  fixture<TcModelAccess>(html`<tc-model-access description="Which models we use." .models=${models} .access=${access} .changedBy=${{ name: "Priya Shah", at: Date.UTC(2026, 10, 9, 12) }} locale="en-GB"></tc-model-access>`);
 
 describe("tc-model-access", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: models grouped by provider, with capabilities, tier and residency; the count and who changed it`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("mac");
-      expect(el.dataset.look).toBe(look);
-      expect([...el.querySelectorAll(".ui-mac__provider")].map((h) => h.textContent)).toEqual(["Provider A", "Provider B"]);
-      const sections = el.querySelectorAll("section.ui-mac__group");
-      expect(document.getElementById(sections[0].getAttribute("aria-labelledby")!)!.textContent).toBe("Provider A");
-      expect([...row(el, "large-1").querySelectorAll(".ui-mac__chip")].map((c) => c.textContent)).toEqual(["Tools", "Long context"]);
-      expect(row(el, "large-1").querySelector(".ui-mac__tier .ui-mac__sr")!.textContent).toBe("High cost");
-      expect(row(el, "large-1").querySelector(".ui-mac__residency")!.textContent).toBe("Data in EU");
-      expect(row(el, "vision-1").querySelector(".ui-mac__new")!.textContent).toBe("New");
-      // A new model with blockNew and no rule of its own is blocked
-      expect(toggle(el, "vision-1").getAttribute("aria-checked")).toBe("false");
-      expect(row(el, "vision-1").hasAttribute("data-blocked")).toBe(true);
-      expect(el.querySelector(".ui-mac__count")!.textContent).toBe("2 of 3 allowed");
-      expect(el.querySelector(".ui-mac__footer")!.textContent).toContain("Last changed by Priya Shah");
-      expect(el.querySelector(".ui-mac__footer time")!.textContent).toBe("9 Nov 2026");
-    });
-  }
+  test(`models grouped by provider, with capabilities, tier and residency; the count and who changed it`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("mac");
+    expect(el.dataset.tc).toBe("");
+    expect([...el.querySelectorAll(".ui-mac__provider")].map((h) => h.textContent)).toEqual(["Provider A", "Provider B"]);
+    const sections = el.querySelectorAll("section.ui-mac__group");
+    expect(document.getElementById(sections[0].getAttribute("aria-labelledby")!)!.textContent).toBe("Provider A");
+    expect([...row(el, "large-1").querySelectorAll(".ui-mac__chip")].map((c) => c.textContent)).toEqual(["Tools", "Long context"]);
+    expect(row(el, "large-1").querySelector(".ui-mac__tier .ui-mac__sr")!.textContent).toBe("High cost");
+    expect(row(el, "large-1").querySelector(".ui-mac__residency")!.textContent).toBe("Data in EU");
+    expect(row(el, "vision-1").querySelector(".ui-mac__new")!.textContent).toBe("New");
+    // A new model with blockNew and no rule of its own is blocked
+    expect(toggle(el, "vision-1").getAttribute("aria-checked")).toBe("false");
+    expect(row(el, "vision-1").hasAttribute("data-blocked")).toBe(true);
+    expect(el.querySelector(".ui-mac__count")!.textContent).toBe("2 of 3 allowed");
+    expect(el.querySelector(".ui-mac__footer")!.textContent).toContain("Last changed by Priya Shah");
+    expect(el.querySelector(".ui-mac__footer time")!.textContent).toBe("9 Nov 2026");
+  });
 
   test("the switch is named by its model; Require approval is named for its model and off while blocked", async () => {
     const el = await make();
@@ -193,10 +191,10 @@ describe("tc-model-access", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-model-access description="Which models we use." .models=${models} .access=${START} .changedBy=${{ name: "Priya Shah" }}></tc-model-access>
-        <tc-model-access look="clean" .models=${models} .access=${START}></tc-model-access>
+        <tc-model-access .models=${models} .access=${START}></tc-model-access>
       </div>`);
       const [a] = wrap.querySelectorAll<TcModelAccess>("tc-model-access");
       // One with a warning and the default blocked

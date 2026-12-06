@@ -12,8 +12,7 @@ import { copyText } from "./internal/util";
  * stay. Long labels are cut with an ellipsis and show in full on hover. Items with `href` are links; items without one
  * are buttons – every click fires a cancelable `tc-navigate` ({ item, index }), so a single-page app can route it
  * itself. `copy-path` adds a button that copies the trail as text.
- * Both looks are plain navigation, not a card: Standard draws chevrons in the secondary text colour, Clean is a
- * shade lighter and tighter, the current page in medium weight.
+ * Plain navigation, not a card: chevrons a shade lighter and tighter than the text, the current page in medium weight.
  *
  *   <tc-breadcrumbs .items=${[{ label: "Library", href: "/" }, { label: "Archives", href: "/archives" }, { label: "Maps" }]}></tc-breadcrumbs>
  */
@@ -123,7 +122,7 @@ export class TcBreadcrumbs extends TcElement {
       this.ro = new ResizeObserver(() => this.measure());
       this.ro.observe(nav);
     }
-    if (changed.has("items") || changed.has("separator") || changed.has("copyPath") || changed.has("look")) this.measure();
+    if (changed.has("items") || changed.has("separator") || changed.has("copyPath")) this.measure();
     if (this.focusMenu && this.menuOpen) {
       this.focusMenu = false;
       this.querySelector<HTMLElement>(".ui-crumb__menu .ui-crumb__menu-link")?.focus();
@@ -278,8 +277,7 @@ export class TcBreadcrumbs extends TcElement {
   line-height: var(--tc-line-height-tight);
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="crumb"] { --tc-crumb-gap: var(--tc-space-1); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="crumb"] { --tc-crumb-gap: var(--tc-space-0-5); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
+[data-ui="crumb"] { --tc-crumb-gap: var(--tc-space-0-5); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 [data-ui="crumb"] *, [data-ui="crumb"] *::before, [data-ui="crumb"] *::after { box-sizing: border-box; }
 :where([data-ui="crumb"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 :where([data-ui="crumb"]) svg { display: block; flex: none; }
@@ -306,10 +304,10 @@ a.ui-crumb__link:hover, button.ui-crumb__link:hover { background: var(--tc-fill-
 .ui-crumb__link:focus-visible, .ui-crumb__menu-link:focus-visible, .ui-crumb__copy:focus-visible { outline: var(--tc-focus-ring-width) solid var(--tc-focus-ring); outline-offset: 1px; }
 .ui-crumb__text { min-width: 0; max-width: var(--tc-crumb-label-max); overflow: hidden; text-overflow: ellipsis; }
 .ui-crumb__current { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-crumb__current { font-weight: var(--tc-font-weight-medium); }
+.ui-crumb__current { font-weight: var(--tc-font-weight-medium); }
 .ui-crumb__icon { color: var(--tc-icon-muted); }
 .ui-crumb__sep { display: grid; place-items: center; flex: none; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-crumb__sep { color: var(--tc-text-disabled); }
+.ui-crumb__sep { color: var(--tc-text-disabled); }
 .ui-crumb__sep .ui-crumb__glyph { width: 12px; height: 12px; }
 .ui-crumb__more { min-width: 24px; justify-content: center; }
 .ui-crumb__more[aria-expanded="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); }

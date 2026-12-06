@@ -20,14 +20,6 @@
      "default": "\"Cleared\"",
      "description": "Announced after clearing",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -51,17 +43,11 @@
    "cssProperties": [
     {
      "name": "--tc-dissolve-clear-button",
-     "value": "22px",
-     "looks": [
-      "both"
-     ]
+     "value": "22px"
     },
     {
      "name": "--tc-dissolve-clear-room",
-     "value": "calc(var(--tc-dissolve-clear-button) + var(--tc-space-2))",
-     "looks": [
-      "both"
-     ]
+     "value": "calc(var(--tc-dissolve-clear-button) + var(--tc-space-2))"
     }
    ],
    "tokens": [
@@ -315,7 +301,7 @@
   "windowed": false
  },
  "size": {
-  "min": 16044,
-  "gzip": 5963
+  "min": 14550,
+  "gzip": 5543
  }
 }

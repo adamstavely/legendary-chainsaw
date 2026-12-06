@@ -58,7 +58,7 @@ describe("tc-version-history", () => {
   test("the host is the root and a region named by the heading; the header says which version is active", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("vhist");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Version history");
     expect(el.querySelector(".tc-head h3")!.textContent).toBe("Version history");
@@ -397,8 +397,8 @@ describe("tc-version-history", () => {
   });
 
   test("clean: one card, the header as its first row", async () => {
-    const el = await fixture<TcVersionHistory>(html`<tc-version-history look="clean" .versions=${VERSIONS}></tc-version-history>`);
-    expect(el.dataset.look).toBe("clean");
+    const el = await fixture<TcVersionHistory>(html`<tc-version-history .versions=${VERSIONS}></tc-version-history>`);
+    expect(el.dataset.tc).toBe("");
     expect(el.firstElementChild!.classList.contains("tc-head")).toBe(true);
   });
 
@@ -468,11 +468,11 @@ describe("tc-version-history", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px; width: 720px">
         <tc-version-history .versions=${VERSIONS}></tc-version-history>
-        <tc-version-history look="clean" heading="Clean history" .versions=${VERSIONS}></tc-version-history>
-        <tc-version-history look="clean" heading="Empty history"></tc-version-history>
+        <tc-version-history heading="Clean history" .versions=${VERSIONS}></tc-version-history>
+        <tc-version-history heading="Empty history"></tc-version-history>
       </div>`);
       const [, clean] = [...wrap.querySelectorAll<TcVersionHistory>("tc-version-history")];
       acts(clean).find((b) => text(b).startsWith("Compare"))!.click();

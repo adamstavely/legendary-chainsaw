@@ -102,14 +102,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -156,10 +148,7 @@
    "cssProperties": [
     {
      "name": "--tc-playbook-canvas-rail",
-     "value": "var(--tc-border-default)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-border-default)"
     }
    ],
    "tokens": [
@@ -213,7 +202,6 @@
     "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-font-weight-semibold",
     "--tc-font-weight-strong",
     "--tc-hairline",
     "--tc-icon-muted",
@@ -257,17 +245,12 @@
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
-    "--tc-surface-well",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -816,7 +799,7 @@
   "windowed": false
  },
  "size": {
-  "min": 134897,
-  "gzip": 32468
+  "min": 118755,
+  "gzip": 30572
  }
 }

@@ -8,7 +8,6 @@ import { easeOutQuart } from "../internal/ease";
 import { reducedMotion } from "../internal/reduced-motion";
 import { TcElement } from "./internal/base";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-experiment-card> – the Lit port of src/components/experiment-card.tsx: an A/B test in two lines that unfolds
@@ -16,9 +15,9 @@ import type { Look } from "./internal/look";
  * one column per variant. Hovering (or tapping) unfolds the variants below. Inside the open card:
  *   · hover a variant and its column lights up in the head (and the other way round)
  *   · switch the metric and every number rolls, the bars and columns glide, the leader chip follows
- *   · click a variant to pick it as the winner – the action on the tray appears with its name
- *   · the line on the gray tray always says what you are pointing at: visitors and confidence
- * Clean has no tray – one white card with hairline shadows; the caption and action are the card's last row.
+ *   · click a variant to pick it as the winner – the action in the card's last row appears with its name
+ *   · the line in the card's last row always says what you are pointing at: visitors and confidence
+ * One white card with hairline shadows; the caption and action are the card's last row.
  *
  *   <tc-experiment-card heading="Checkout" .variants=${variants} .metrics=${metrics}></tc-experiment-card>
  *
@@ -74,26 +73,18 @@ let nextId = 0;
 
 /* ---------- Icons ---------- */
 
-// Standard: 1.4–1.7px lines and a ringed status mark · Clean: a size up, thinner lines, a solid dot in a soft ring
-const checkIcon = (look: Look) =>
-  look === "clean"
-    ? html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${svg`<path d="m3 6.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`
-    : html`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">${svg`<path d="m2.2 5.2 1.9 1.9 3.7-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
-const arrowIcon = (look: Look) =>
-  look === "clean"
-    ? html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${svg`<path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`
-    : html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${svg`<path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
-const trendIcon = (look: Look, down: boolean) => {
+// A size up, thinner lines, a solid dot in a soft ring
+const checkIcon = () =>
+  html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${svg`<path d="m3 6.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
+const arrowIcon = () =>
+  html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${svg`<path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
+const trendIcon = (down: boolean) => {
   const style = down ? "transform: scaleY(-1)" : undefined;
-  return look === "clean"
-    ? html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" style=${ifDefined(style)}>${svg`<path d="M1.5 8.5 4.5 5.5l2 2 4-4M8 3.5h2.5V6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`
-    : html`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" style=${ifDefined(style)}>${svg`<path d="M1.5 7 4 4.5l1.6 1.6L8.5 3M6.2 3h2.3v2.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
+  return html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" style=${ifDefined(style)}>${svg`<path d="M1.5 8.5 4.5 5.5l2 2 4-4M8 3.5h2.5V6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
 };
-/** Status – Standard: a ring with a dot · Clean: a solid dot in a soft ring */
-const pulseIcon = (look: Look) =>
-  look === "clean"
-    ? html`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">${svg`<circle cx="5" cy="5" r="4.5" fill="currentColor" opacity="0.22"></circle><circle cx="5" cy="5" r="2.25" fill="currentColor"></circle>`}</svg>`
-    : html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${svg`<circle cx="6" cy="6" r="4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="6" cy="6" r="1.5" fill="currentColor"></circle>`}</svg>`;
+/** Status – a solid dot in a soft ring */
+const pulseIcon = () =>
+  html`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">${svg`<circle cx="5" cy="5" r="4.5" fill="currentColor" opacity="0.22"></circle><circle cx="5" cy="5" r="2.25" fill="currentColor"></circle>`}</svg>`;
 
 /**
  * An A/B test that unfolds into the full comparison; pick a winner and run an action on it.
@@ -119,13 +110,13 @@ export class TcExperimentCard extends TcElement {
   @property({ attribute: false }) accessor status: ExperimentStatus | undefined = undefined;
   /** Short text next to the status, e.g. "Day 9 of 14" */
   @property() accessor note = "";
-  /** The button that appears on the tray once a winner is picked */
+  /** The button that appears in the card's last row once a winner is picked */
   @property({ attribute: false }) accessor action: ExperimentAction | undefined = undefined;
-  /** Replaces the line on the tray while nothing is hovered or picked: text, or an element (cloned) */
+  /** Replaces the line in the card's last row while nothing is hovered or picked: text, or an element (cloned) */
   @property() accessor hint: string | Element | undefined = undefined;
   /** "hover" opens under the pointer (taps and the keyboard still toggle), "click" only on click */
   @property() accessor trigger: "hover" | "click" = "hover";
-  /** Whether the card is unfolded, showing the metric switch, the variants and the tray */
+  /** Whether the card is unfolded, showing the metric switch, the variants and the last row */
   @property({ type: Boolean, reflect: false }) accessor open = false;
 
   /** The variant under the pointer (row or column) */
@@ -264,7 +255,7 @@ export class TcExperimentCard extends TcElement {
       else document.removeEventListener("pointerdown", this.onOutside);
     }
     // The metric switch's thumb: measured when the metric changes or the card opens – not on every update
-    if (changed.has("metric") || changed.has("metrics") || changed.has("open") || changed.has("look") || changed.has("contextLook")) {
+    if (changed.has("metric") || changed.has("metrics") || changed.has("open")) {
       const el = this.querySelector<HTMLElement>('.ui-xc__switch [aria-checked="true"]');
       const next = el ? { left: el.offsetLeft, width: el.offsetWidth } : null;
       if (next?.left !== this.pill?.left || next?.width !== this.pill?.width) this.pill = next;
@@ -323,7 +314,7 @@ export class TcExperimentCard extends TcElement {
 
   /* ---------- Render ---------- */
 
-  /** The line on the tray: what you are pointing at, the pick, or the hint */
+  /** The line in the card's last row: what you are pointing at, the pick, or the hint */
   private captionFor(about: ExperimentVariant | null, picked: ExperimentVariant | null, failed: boolean): { key: string; caption: unknown } {
     const metricId = this.metricNow?.id;
     if (about) {
@@ -339,7 +330,7 @@ export class TcExperimentCard extends TcElement {
     return { key: "rest", caption: hint === undefined || hint === "" ? "Pick a winner" : typeof hint === "string" ? hint : hint.cloneNode(true) };
   }
 
-  private renderTray(look: Look, picked: ExperimentVariant | null, about: ExperimentVariant | null): TemplateResult {
+  private renderTray(picked: ExperimentVariant | null, about: ExperimentVariant | null): TemplateResult {
     const pending = this.actionState === "pending";
     const failed = this.actionState === "error";
     const { key, caption } = this.captionFor(about, picked, failed);
@@ -353,7 +344,7 @@ export class TcExperimentCard extends TcElement {
             ? keyed(
                 picked.id,
                 html`<button type="button" class="ui-xc__action" aria-disabled=${ifDefined(pending ? "true" : undefined)} aria-busy=${ifDefined(pending ? "true" : undefined)} @click=${() => this.runAction(picked)}>
-                  ${label}${arrowIcon(look)}
+                  ${label}${arrowIcon()}
                 </button>`,
               )
             : nothing}
@@ -363,7 +354,7 @@ export class TcExperimentCard extends TcElement {
     </div>`;
   }
 
-  private renderRow(v: ExperimentVariant, look: Look, max: number): TemplateResult {
+  private renderRow(v: ExperimentVariant, max: number): TemplateResult {
     const control = this.control;
     const isControl = v === control;
     const metricId = this.metricNow?.id ?? "";
@@ -391,17 +382,16 @@ export class TcExperimentCard extends TcElement {
       @blur=${() => (this.hot = null)}
       @click=${() => this.pick(v.id)}
     >
-      <span class="ui-xc__badge"><span>${v.key}</span>${checkIcon(look)}</span> <span class="ui-xc__label">${v.name}</span>
+      <span class="ui-xc__badge"><span>${v.key}</span>${checkIcon()}</span> <span class="ui-xc__label">${v.name}</span>
       <span class="ui-xc__value" data-id=${v.id}>${format(value)}</span>
       ${isControl
         ? html`<span class="ui-xc__lift" data-tone="gray">Base</span>`
-        : html`<span class="ui-xc__lift" data-tone=${lift > 0.05 ? "green" : lift < -0.05 ? "red" : "gray"}>${Math.abs(lift) > 0.05 ? trendIcon(look, lift < 0) : nothing}${signed(change)}</span>`}
+        : html`<span class="ui-xc__lift" data-tone=${lift > 0.05 ? "green" : lift < -0.05 ? "red" : "gray"}>${Math.abs(lift) > 0.05 ? trendIcon(lift < 0) : nothing}${signed(change)}</span>`}
       <span class="ui-xc__track"><span class="ui-xc__bar" style=${styleMap({ transform: `scaleX(${Math.max(0.02, value / max)})` })}></span></span>
     </button>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const variants = this.variants;
     const metrics = this.metrics;
     const metricNow = this.metricNow;
@@ -417,7 +407,7 @@ export class TcExperimentCard extends TcElement {
     const about = variants.find((v) => v.id === this.hot) ?? null;
     const hot = this.hot;
     const status = this.status;
-    const tray = this.renderTray(look, picked, about);
+    const tray = this.renderTray(picked, about);
     const clearHot = () => (this.hot = null);
 
     return html`
@@ -450,14 +440,14 @@ export class TcExperimentCard extends TcElement {
           <span class="ui-xc__titles">
             <span class="ui-xc__name">${this.heading}</span>
             <span class="ui-xc__sub">
-              ${status ? html`<span class="ui-xc__tag" data-tone=${status.tone ?? "gray"}>${pulseIcon(look)}${status.label}</span>` : nothing}
+              ${status ? html`<span class="ui-xc__tag" data-tone=${status.tone ?? "gray"}>${pulseIcon()}${status.label}</span>` : nothing}
               ${this.note ? html`<span class="ui-xc__note">${this.note}</span>` : nothing}
             </span>
           </span>
           ${ahead
             ? keyed(
                 `${ahead.id}-${metricNow?.id}`,
-                html`<span class="ui-xc__lead" data-tone="green"><b>${ahead.key}</b>${trendIcon(look, this.changeOf(ahead) < 0)}${signed(this.changeOf(ahead))}</span>`,
+                html`<span class="ui-xc__lead" data-tone="green"><b>${ahead.key}</b>${trendIcon(this.changeOf(ahead) < 0)}${signed(this.changeOf(ahead))}</span>`,
               )
             : keyed(`none-${metricNow?.id}`, html`<span class="ui-xc__lead" data-tone="gray">No lift yet</span>`)}
         </div>
@@ -485,43 +475,20 @@ export class TcExperimentCard extends TcElement {
                 ${repeat(
                   variants,
                   (v) => v.id,
-                  (v) => this.renderRow(v, look, max),
+                  (v) => this.renderRow(v, max),
                 )}
               </div>
             </div>
           </div>
         </div>
-        ${look === "clean" ? tray : nothing}
+        ${tray}
       </div>
-      ${look !== "clean" ? tray : nothing}
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="xc"] {
-  /* Series: the control variant, then the others in order */
-  --tc-experiment-card-series-control: light-dark(#b4b4ba, #6e6e76);
-  --tc-experiment-card-series-1: light-dark(#2f6bff, #5b8cff);
-  --tc-experiment-card-series-2: light-dark(#7c5cff, #9b83ff);
-  --tc-experiment-card-series-3: #f0a020;
-  --tc-experiment-card-series-4: #22a05a;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 340px;
-  /* The tray recipe */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="xc"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="xc"] {
+[data-ui="xc"] {
   /* Series: the control variant, then the others in order */
   --tc-experiment-card-series-control: light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.3));
   --tc-experiment-card-series-1: light-dark(rgba(0, 96, 226, 0.765), #4d8dff);
@@ -544,7 +511,6 @@ export class TcExperimentCard extends TcElement {
 [data-ui="xc"] *, [data-ui="xc"] *::before, [data-ui="xc"] *::after { box-sizing: border-box; }
 :where([data-ui="xc"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="xc"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="xc"] svg { display: block; flex: none; }
 [data-ui="xc"] b { font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); }
 /* Tags and lifts: the status / tone colours – every fg ≥ 4.5:1 on its tint */
 [data-ui="xc"] [data-tone="red"] { --tc-experiment-card-tag-fg: var(--tc-status-danger-fg); --tc-experiment-card-tag-bg: var(--tc-status-danger-bg); }
@@ -556,133 +522,91 @@ export class TcExperimentCard extends TcElement {
 .ui-xc__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 /* Everything that opens does it the same quiet way: it unfolds and fades, nothing travels */
 .ui-xc__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard); }
-:where([data-ui="xc"][data-look="clean"]) svg { display: block; flex: none; }
+:where([data-ui="xc"]) svg { display: block; flex: none; }
 /* One white card – the edge is a shadow, not a border (the card rule above) */
 /* Everything that opens does it the same quiet way: it unfolds and fades, nothing travels */
 .ui-xc__clip { min-height: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="xc"][data-open] > .ui-xc__fold,
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="xc"][data-open] > .ui-xc__card > .ui-xc__fold { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-slower) var(--tc-ease-standard) var(--tc-duration-quick); }
-/* ----- Head: the same in both states ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__head { position: relative; display: flex; align-items: center; gap: var(--tc-space-2-5); padding: var(--tc-space-2-5) var(--tc-space-3); }
 .ui-xc__toggle { position: absolute; inset: 0; border-radius: var(--tc-card-radius); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="xc"][data-open] > .ui-xc__card > .ui-xc__fold { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-slower) var(--tc-ease-standard) var(--tc-duration-quick); }
+[data-ui="xc"][data-open] > .ui-xc__card > .ui-xc__fold { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-slower) var(--tc-ease-standard) var(--tc-duration-quick); }
 /* ----- Head: the same in both states ----- */
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__head { position: relative; display: flex; align-items: center; gap: var(--tc-space-2-5); padding: var(--tc-space-3); }
+.ui-xc__head { position: relative; display: flex; align-items: center; gap: var(--tc-space-2-5); padding: var(--tc-space-3); }
 .ui-xc__head > :not(.ui-xc__toggle) { position: relative; pointer-events: none; }
 [data-ui="xc"][data-open] .ui-xc__chart { pointer-events: auto; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__chart { display: flex; flex: none; align-items: flex-end; justify-content: center; gap: var(--tc-space-1); width: 34px; height: 34px; padding: var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-1); border-radius: var(--tc-radius-lg); background: var(--tc-surface-sunken); box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__col { flex: 1; max-width: 7px; height: calc(var(--tc-experiment-card-size) * 100%); border-radius: var(--tc-radius-2xs); background: var(--tc-experiment-card-color); cursor: pointer; transition: height var(--tc-duration-slowest) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-moderate) var(--tc-ease-move); transform-origin: 50% 100%; }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__chart { display: flex; flex: none; align-items: flex-end; justify-content: center; gap: var(--tc-space-1); width: 36px; height: 36px; padding: var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-1-5); border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__col { flex: 1; max-width: 6px; height: calc(var(--tc-experiment-card-size) * 100%); border-radius: var(--tc-radius-2xs); background: var(--tc-experiment-card-color); cursor: pointer; transition: height var(--tc-duration-slowest) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-moderate) var(--tc-ease-move); transform-origin: 50% 100%; }
+.ui-xc__chart { display: flex; flex: none; align-items: flex-end; justify-content: center; gap: var(--tc-space-1); width: 36px; height: 36px; padding: var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-1-5); border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-xc__col { flex: 1; max-width: 6px; height: calc(var(--tc-experiment-card-size) * 100%); border-radius: var(--tc-radius-2xs); background: var(--tc-experiment-card-color); cursor: pointer; transition: height var(--tc-duration-slowest) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-moderate) var(--tc-ease-move); transform-origin: 50% 100%; }
 .ui-xc__col[data-hot] { transform: scaleX(1.25); }
 .ui-xc__col[data-dim] { opacity: 0.3; }
 .ui-xc__col[data-passed]:not([data-hot]) { opacity: 0.35; }
 .ui-xc__titles { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-width: 0; }
 .ui-xc__name { overflow: hidden; font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); color: var(--tc-title-color); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__sub { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; min-height: 20px; margin-top: 1px; overflow: hidden; font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); color: var(--tc-subtitle-color); white-space: nowrap; }
 /* Status tag, lift and leader chips: the pill pattern */
 .ui-xc__tag { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px) 0 calc(var(--tc-pill-px) - 2px); border-radius: var(--tc-pill-radius); background: var(--tc-experiment-card-tag-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-experiment-card-tag-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__sub { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; min-height: 20px; overflow: hidden; font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); color: var(--tc-subtitle-color); white-space: nowrap; }
+.ui-xc__sub { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; min-height: 20px; overflow: hidden; font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); color: var(--tc-subtitle-color); white-space: nowrap; }
 .ui-xc__note { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ui-xc__lead { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-experiment-card-tag-bg); font-size: var(--tc-pill-font-size-lg); line-height: var(--tc-line-height-tight); font-weight: var(--tc-pill-font-weight); color: var(--tc-experiment-card-tag-fg); white-space: nowrap; font-variant-numeric: tabular-nums; animation: ui-xc-pop var(--tc-duration-slow) var(--tc-ease-move) both; }
 .ui-xc__lead b { color: inherit; }
 /* ----- Body ----- */
 .ui-xc__body { padding: 0 var(--tc-space-3) var(--tc-space-2-5); }
-/* Metric switch: the segmented pattern */
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__switch { position: relative; display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__thumb { position: absolute; top: var(--tc-seg-pad); left: 0; height: calc(100% - var(--tc-seg-pad) * 2); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); transition: transform var(--tc-duration-slower) var(--tc-ease-move), width var(--tc-duration-slower) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__metric { position: relative; height: 26px; padding: 0 var(--tc-space-2); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); text-align: center; white-space: nowrap; transition: color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__metric:hover { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__metric[aria-checked="true"] { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-strong); }
 /* Metric switch: the tab-button look – the active one: fill-selected plus a border-selected ring (≥ 3:1) */
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__switch { position: relative; display: flex; gap: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__thumb { position: absolute; top: 0; left: 0; height: 100%; border-radius: var(--tc-radius-sm); background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); transition: transform var(--tc-duration-instant) var(--tc-ease-decelerate), width var(--tc-duration-instant) var(--tc-ease-decelerate); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__metric { position: relative; height: 28px; padding: var(--tc-space-1) var(--tc-space-2-5); border-radius: var(--tc-radius-sm); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); text-align: center; white-space: nowrap; transition: color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__metric:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__metric[aria-checked="true"] { background: none; box-shadow: none; color: var(--tc-text-primary); }
+.ui-xc__switch { position: relative; display: flex; gap: var(--tc-space-1); }
+.ui-xc__thumb { position: absolute; top: 0; left: 0; height: 100%; border-radius: var(--tc-radius-sm); background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); transition: transform var(--tc-duration-instant) var(--tc-ease-decelerate), width var(--tc-duration-instant) var(--tc-ease-decelerate); }
+.ui-xc__metric { position: relative; height: 28px; padding: var(--tc-space-1) var(--tc-space-2-5); border-radius: var(--tc-radius-sm); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); text-align: center; white-space: nowrap; transition: color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-xc__metric:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-xc__metric[aria-checked="true"] { background: none; box-shadow: none; color: var(--tc-text-primary); }
 .ui-xc__rows { display: grid; gap: var(--tc-space-0-5); margin-top: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--tc-space-2); row-gap: var(--tc-space-1-5); width: calc(100% + 12px); margin: 0 -6px; padding: var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-lg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__row[data-hot] { background: var(--tc-surface-sunken); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__row[data-dim] { opacity: 0.5; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__row[aria-pressed="true"] { background: var(--tc-surface-sunken); box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__badge { display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--tc-radius-sm); background: color-mix(in srgb, var(--tc-experiment-card-color) 16%, transparent); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-none); color: color-mix(in srgb, var(--tc-experiment-card-color) 72%, var(--tc-text-primary)); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-xc__badge > * { grid-area: 1 / 1; transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--tc-space-2); row-gap: var(--tc-space-1-5); width: calc(100% + 12px); margin: 0 -6px; padding: var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-sm); transition: background-color var(--tc-duration-quick) var(--tc-ease-decelerate), opacity var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__row[data-hot] { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__row[data-dim] { opacity: 0.55; }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__row[aria-pressed="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__badge { display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--tc-radius-badge); background: color-mix(in srgb, var(--tc-experiment-card-color) 14%, transparent); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); color: color-mix(in srgb, var(--tc-experiment-card-color) 80%, var(--tc-text-strong)); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard); }
+.ui-xc__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--tc-space-2); row-gap: var(--tc-space-1-5); width: calc(100% + 12px); margin: 0 -6px; padding: var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-sm); transition: background-color var(--tc-duration-quick) var(--tc-ease-decelerate), opacity var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-xc__row[data-hot] { background: var(--tc-fill-subtle); }
+.ui-xc__row[data-dim] { opacity: 0.55; }
+.ui-xc__row[aria-pressed="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
+.ui-xc__badge { display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--tc-radius-badge); background: color-mix(in srgb, var(--tc-experiment-card-color) 14%, transparent); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); color: color-mix(in srgb, var(--tc-experiment-card-color) 80%, var(--tc-text-strong)); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-xc__badge svg { opacity: 0; transform: scale(0.5); }
 .ui-xc__row[aria-pressed="true"] .ui-xc__badge { background: var(--tc-experiment-card-color); color: var(--tc-text-on-inverse); }
 .ui-xc__row[aria-pressed="true"] .ui-xc__badge span { opacity: 0; transform: scale(0.5); }
 .ui-xc__row[aria-pressed="true"] .ui-xc__badge svg { opacity: 1; transform: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__label { overflow: hidden; color: var(--tc-text-secondary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__value { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-xc__lift { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-0-5); min-width: 50px; height: var(--tc-pill-h); padding: 0 var(--tc-space-1-5); border-radius: var(--tc-pill-radius); background: var(--tc-experiment-card-tag-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-experiment-card-tag-fg); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard), color var(--tc-duration-moderate) var(--tc-ease-standard); }
-/* Clean's status fills are see-through: on a hovered or picked row they'd take on its tint and lose contrast, so they
+/* The status fills are see-through: on a hovered or picked row they'd take on its tint and lose contrast, so they
    sit on the card's own surface there */
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__row:is(:hover, [data-hot], [aria-pressed="true"]) .ui-xc__lift { background: linear-gradient(var(--tc-experiment-card-tag-bg), var(--tc-experiment-card-tag-bg)), var(--tc-surface-raised); }
+.ui-xc__row:is(:hover, [data-hot], [aria-pressed="true"]) .ui-xc__lift { background: linear-gradient(var(--tc-experiment-card-tag-bg), var(--tc-experiment-card-tag-bg)), var(--tc-surface-raised); }
 /* The bar behind each row: the meter pattern */
 .ui-xc__track { grid-column: 2 / -1; height: var(--tc-meter-h); overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-xc__bar { display: block; width: 100%; height: 100%; border-radius: var(--tc-radius-2xs); background: var(--tc-experiment-card-color); transform-origin: 0 50%; transition: transform var(--tc-duration-slowest) var(--tc-ease-move); }
-/* ----- Tray ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__foot { display: flex; align-items: center; gap: var(--tc-space-2); height: 38px; padding: var(--tc-space-1) var(--tc-space-1) 0 var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__caption { flex: 1; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .ui-xc__caption > span { display: inline-block; animation: ui-xc-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-/* The action: the primary button – flat ink, the control geometry */
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__action { display: inline-flex; align-items: center; gap: var(--tc-space-1); flex: none; height: var(--tc-control-h-sm); padding: 0 calc(var(--tc-control-px-sm) - 3px) 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-primary-fg); white-space: nowrap; animation: ui-xc-pop var(--tc-duration-slow) var(--tc-ease-move) both; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-xc__action:hover { background: var(--tc-action-primary-bg-hover); }
 .ui-xc__action:active { background: var(--tc-action-primary-bg-active); }
 .ui-xc__action[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
 .ui-xc__action svg { transition: transform var(--tc-duration-base) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__label { overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__value { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); font-variant-numeric: tabular-nums; }
+.ui-xc__label { overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
+.ui-xc__value { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); font-variant-numeric: tabular-nums; }
 /* ----- The last row inside the card ----- */
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__foot { display: flex; align-items: center; gap: var(--tc-space-2); height: 44px; padding: 0 var(--tc-space-2) 0 var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__caption { flex: 1; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.ui-xc__foot { display: flex; align-items: center; gap: var(--tc-space-2); height: 44px; padding: 0 var(--tc-space-2) 0 var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-xc__caption { flex: 1; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 /* Primary: the dark chip */
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__action { display: inline-flex; align-items: center; gap: var(--tc-space-1); flex: none; height: var(--tc-control-h-md); padding: 0 calc(var(--tc-control-px-md) - 3px) 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); font-size: var(--tc-control-font-size); line-height: var(--tc-line-height-normal); font-weight: var(--tc-control-font-weight); color: var(--tc-action-primary-fg); white-space: nowrap; animation: ui-xc-pop var(--tc-duration-slow) var(--tc-ease-move) both; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-xc__action { display: inline-flex; align-items: center; gap: var(--tc-space-1); flex: none; height: var(--tc-control-h-md); padding: 0 calc(var(--tc-control-px-md) - 3px) 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); font-size: var(--tc-control-font-size); line-height: var(--tc-line-height-normal); font-weight: var(--tc-control-font-weight); color: var(--tc-action-primary-fg); white-space: nowrap; animation: ui-xc-pop var(--tc-duration-slow) var(--tc-ease-move) both; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-xc__action:hover svg { transform: translateX(2px); }
 .ui-xc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-xc__lift svg { flex: none; }
 @keyframes ui-xc-in { from { opacity: 0; transform: translateY(3px); } }
 @keyframes ui-xc-pop { from { opacity: 0; transform: scale(0.94); } }
-/* Narrow cards: the note gives way first, then the lift chip loses its padding */
-@container (max-width: 300px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__head { gap: var(--tc-space-2); padding: var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__chart { width: 30px; height: 30px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1); gap: 2.5px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__note { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__lead { gap: var(--tc-space-1); padding: 0 var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__lead svg { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__body { padding: 0 var(--tc-space-2-5) var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__metric { padding: 0 var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__row { column-gap: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__lift { min-width: 44px; padding: 0 var(--tc-space-1); }
-}
-@media (pointer: coarse) {
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__metric { height: 32px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__row { padding: var(--tc-space-2-5) var(--tc-space-1-5) var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-xc__action { height: 30px; }
-}
 /* Narrow cards: the note gives way first, then the chips lose their padding */
 @container (max-width: 300px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__head { gap: var(--tc-space-2); padding: var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__chart { width: 32px; height: 32px; padding: var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-1); gap: 2.5px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__note { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__lead { gap: var(--tc-space-1); padding: 0 var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__lead svg { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__body { padding: 0 var(--tc-space-2-5) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__switch { gap: var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__metric { flex: 1; padding: var(--tc-space-1) var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__row { column-gap: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__lift { min-width: 44px; padding: 0 var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__foot { padding: 0 var(--tc-space-2) 0 var(--tc-space-2-5); }
+.ui-xc__head { gap: var(--tc-space-2); padding: var(--tc-space-2-5); }
+.ui-xc__chart { width: 32px; height: 32px; padding: var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-1); gap: 2.5px; }
+.ui-xc__note { display: none; }
+.ui-xc__lead { gap: var(--tc-space-1); padding: 0 var(--tc-space-1-5); }
+.ui-xc__lead svg { display: none; }
+.ui-xc__body { padding: 0 var(--tc-space-2-5) var(--tc-space-2-5); }
+.ui-xc__switch { gap: var(--tc-space-0-5); }
+.ui-xc__metric { flex: 1; padding: var(--tc-space-1) var(--tc-space-1-5); }
+.ui-xc__row { column-gap: var(--tc-space-2); }
+.ui-xc__lift { min-width: 44px; padding: 0 var(--tc-space-1); }
+.ui-xc__foot { padding: 0 var(--tc-space-2) 0 var(--tc-space-2-5); }
 }
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__metric { height: 34px; padding: var(--tc-space-2) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__row { padding: var(--tc-space-2-5) var(--tc-space-1-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__foot { height: 52px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-xc__action { height: 34px; }
+.ui-xc__metric { height: 34px; padding: var(--tc-space-2) var(--tc-space-3); }
+.ui-xc__row { padding: var(--tc-space-2-5) var(--tc-space-1-5) var(--tc-space-3); }
+.ui-xc__foot { height: 52px; }
+.ui-xc__action { height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="xc"] *, [data-ui="xc"] *::before, [data-ui="xc"] *::after { animation: none !important; transition: none !important; }

@@ -17,7 +17,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * its values underneath. `range-tone="status"` paints the bands from the danger to the success tint. Bars grow from the
  * left when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move row to row, each read with its value, target and how much of it is reached
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-bullet-chart heading="Audit readiness" .data=${[{ label: "Biosafety", value: 72, target: 85, poor: 50, ok: 75 }]}
  *     .ranges=${["poor", "ok"]}></tc-bullet-chart>

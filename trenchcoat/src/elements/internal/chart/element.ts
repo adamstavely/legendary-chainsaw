@@ -1,8 +1,7 @@
 /*
  * The base of the ztd-charts ports (audit/ztd-charts-port-plan.md, D3–D6) – what ztd-charts' useChart and ChartFrame
  * did (MIT, © 2026 Junhan2 – https://github.com/Junhan2/ztd-charts), as a Lit element:
- *   · the shell: the card header (icon, heading, description, legend and a Table button) on the Standard tray or the
- *     Clean card, or `bare` with no card for a chart inside another component;
+ *   · the shell: the card header (icon, heading, description, legend and a Table button) as a card, or `bare` with no card for a chart inside another component;
  *   · the plot measures its width and draws an SVG that wide, `height` tall (or the chart's own height for that width);
  *   · the entrance waits until the chart is on screen; `still` or reduced motion draws everything at once;
  *   · one tab stop: arrows move through the marks, Home and End go to the ends, Enter or Space picks one, Escape
@@ -27,6 +26,7 @@ import { MotionController } from "./motion-controller";
 import type { EasingName, Mark } from "./motion";
 import { formatPercent, makeFormatter, type FormatName, type FormatSpec, type ValueFormatter } from "./format";
 import { dataSignature } from "./parse";
+import { longTable, pivotEvents, tableCsvRows, type ChartTable } from "./table";
 import type { ChartEvent, Highlight, Row, TooltipData } from "./types";
 
 export type ChartView = "chart" | "table";
@@ -647,14 +647,28 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
     return t === null ? null : this.frame.fv(t);
   }
 
+  /** Whether marks that each sit at a label in a series (a grouped or stacked bar) make a table with a column per series */
+  protected pivotSeries() {
+    return false;
+  }
+
+  /**
+   * The chart's numbers as one table – the table view and Download as CSV both read it, so they have the same rows and
+   * columns. By default a row per mark (label, series where the marks have one, value); a column per series where
+   * `pivotSeries()` says so and the marks make a grid. `limit` builds only the first rows, for the table view
+   */
+  protected tableModel(limit?: number): ChartTable {
+    const ev = this.model.events;
+    const fv = this.frame.fv;
+    const shown = this.shownTotal;
+    const header = this.tableHeader();
+    const wide = this.pivotSeries() ? pivotEvents(ev, { header, text: fv, total: shown !== null, limit }) : null;
+    return wide ?? longTable(ev, { header, seriesHeader: this.seriesHeader(), valueHeader: this.words.value, text: fv, total: shown === null ? null : { raw: this.totalValue(), text: shown }, limit });
+  }
+
   /** The table's numbers as rows for CSV: its columns, every row (not only the ones the table shows), the total last, values raw */
   protected csvRows(): CsvCell[][] {
-    const ev = this.model.events;
-    const series = ev.some((e) => e.series);
-    const rows: CsvCell[][] = [[this.tableHeader(), ...(series ? [this.seriesHeader()] : []), this.words.value]];
-    for (const e of ev) rows.push([e.label, ...(series ? [e.series ?? ""] : []), e.value]);
-    if (this.shownTotal !== null) rows.push([this.words.total, ...(series ? [""] : []), this.totalValue()]);
-    return rows;
+    return tableCsvRows(this.tableModel(), this.words.total);
   }
 
   /** The table's numbers as CSV text – what Download CSV saves */
@@ -719,28 +733,24 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
   }
 
   private renderTable(visible: boolean) {
-    const ev = this.model.events;
+    const t = this.tableModel(MAX_TABLE_ROWS);
     const w = this.words;
-    const series = ev.some((e) => e.series);
-    const total = this.shownTotal;
+    const isText = (i: number) => t.textColumns.includes(i + 1);
     return html`<div class=${visible ? "tc-chart__scroll" : "tc-sr-only"}>
       <table class="tc-chart__table">
         <caption class="tc-sr-only">${this.heading || this.kind}</caption>
-        ${visible
-          ? html`<thead><tr><th scope="col">${this.tableHeader()}</th>${series ? html`<th scope="col">${this.seriesHeader()}</th>` : nothing}<th scope="col">${w.value}</th></tr></thead>`
-          : nothing}
+        <thead><tr>${t.columns.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead>
         <tbody>
-          ${ev.slice(0, MAX_TABLE_ROWS).map(
-            (e) => html`<tr>
-              <th scope="row">${visible || !e.series ? e.label : `${e.label} · ${e.series}`}</th>
-              ${visible && series ? html`<td data-text>${e.series ?? ""}</td>` : nothing}
-              <td ?data-none=${e.value === null}>${e.formatted ?? (e.value === null ? "–" : String(e.value))}</td>
+          ${t.rows.map(
+            (r) => html`<tr>
+              <th scope="row">${r.head}</th>
+              ${r.cells.map((c, i) => html`<td ?data-text=${isText(i)} ?data-none=${!!c.none}>${c.text}</td>`)}
             </tr>`,
           )}
-          ${ev.length > MAX_TABLE_ROWS ? html`<tr><td colspan="3">${fill(w.more, { count: ev.length - MAX_TABLE_ROWS })}</td></tr>` : nothing}
+          ${t.count > t.rows.length ? html`<tr><td colspan=${t.columns.length}>${fill(w.more, { count: t.count - t.rows.length })}</td></tr>` : nothing}
         </tbody>
-        ${total !== null
-          ? html`<tfoot><tr class="tc-chart__total-row"><th scope="row">${w.total}</th>${visible && series ? html`<td data-text></td>` : nothing}<td>${total}</td></tr></tfoot>`
+        ${t.total
+          ? html`<tfoot><tr class="tc-chart__total-row"><th scope="row">${w.total}</th>${t.total.map((c, i) => html`<td ?data-text=${isText(i)}>${c.text}</td>`)}</tr></tfoot>`
           : nothing}
       </table>
     </div>`;
@@ -818,27 +828,10 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
   }
 }
 
-/* The shared look of every ported chart – adopted once, like the card header. Each chart adds its own marks' CSS */
+/* The shared styles of every ported chart – adopted once, like the card header. Each chart adds its own marks' CSS */
 const chartCss = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-chart] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-chart] {
+/* One quiet white card */
+[data-chart] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -873,18 +866,15 @@ const chartCss = /* css */ `
   --tc-plot-zero: var(--tc-border-strong);
   --tc-plot-focus: var(--tc-text-primary);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-chart] { --tc-plot-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-chart], [data-chart][bare] { --tc-plot-bg: var(--tc-surface-raised); }
+[data-chart], [data-chart][bare] { --tc-plot-bg: var(--tc-surface-raised); }
 [data-chart] *, [data-chart] *::before, [data-chart] *::after { box-sizing: border-box; }
 [data-chart] p { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).tc-chart__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-chart][bare] .tc-chart__card { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
 /* The ⋮ button and its menu: View table / View as chart, Download as CSV, Download as SVG */
 /* ⋮ is pinned to the header's top-right corner, level with the title, whatever the legend does: the header keeps
    room for it on the right, so the title and a legend that wraps onto its own line never run under it.
-   --tc-chart-more-top / -right are the header's own top and right padding in each look */
-[data-chart] { --tc-chart-more-top: var(--tc-space-2); --tc-chart-more-right: var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *)[data-chart] { --tc-chart-more-top: var(--tc-space-4); --tc-chart-more-right: var(--tc-space-4); }
+   --tc-chart-more-top / -right are the header's own top and right padding */
+[data-chart] { --tc-chart-more-top: var(--tc-space-4); --tc-chart-more-right: var(--tc-space-4); }
 [data-chart] > .tc-head:has(.tc-chart__more) { position: relative; padding-right: calc(var(--tc-chart-more-right) + var(--tc-control-h-sm) + var(--tc-space-2)); }
 [data-chart] .tc-chart__more { position: absolute; top: calc(var(--tc-chart-more-top) + (var(--tc-title-line-height) - var(--tc-control-h-sm)) / 2); right: var(--tc-chart-more-right); }
 .tc-chart__more { flex: none; display: inline-grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin: 0; padding: 0; border: 0; border-radius: var(--tc-control-radius-sm); background: none; color: var(--tc-text-secondary); cursor: pointer; }
@@ -898,7 +888,7 @@ const chartCss = /* css */ `
 .tc-chart__menu-item[data-state="pending"] { color: var(--tc-text-secondary); cursor: progress; }
 .tc-chart__menu-item[data-state="failed"] { color: var(--tc-status-danger-fg); }
 .tc-chart__body { padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).tc-chart__body { padding-top: var(--tc-space-2); }
+.tc-chart__body { padding-top: var(--tc-space-2); }
 [data-chart][bare] .tc-chart__body { padding: 0; }
 /* ----- The plot: as wide as the card, the SVG drawn at that width ----- */
 .tc-chart__plot { position: relative; width: 100%; border-radius: var(--tc-radius-sm); }

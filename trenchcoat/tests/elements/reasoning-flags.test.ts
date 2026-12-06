@@ -1,5 +1,5 @@
 /*
- * <tc-reasoning-flags> in real browsers: the host and both looks, spans and markers from the flags (overlapping and
+ * <tc-reasoning-flags> in real browsers: the host, spans and markers from the flags (overlapping and
  * custom kinds), the summary chip, the explanation card by hover (intent delay, moving into it) and by keyboard (focus,
  * Tab in and out, Escape), tooltip vs dialog, "Ask the model to reconsider", the React wrapper and axe.
  */
@@ -28,10 +28,9 @@ const FLAGS: ReasoningFlag[] = [
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 
-const make = (o: { look?: string; flags?: ReasoningFlag[]; reconsider?: boolean; noSummary?: boolean } = {}) =>
+const make = (o: { flags?: ReasoningFlag[]; reconsider?: boolean; noSummary?: boolean } = {}) =>
   fixture<TcReasoningFlags>(html`<tc-reasoning-flags
     style="width: 560px"
-    look=${o.look ?? "standard"}
     hover-delay="60"
     .text=${TEXT}
     .flags=${o.flags ?? FLAGS}
@@ -50,25 +49,23 @@ const ready = async (el: Element, ms = 20) => {
 };
 
 describe("tc-reasoning-flags", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: inline – no header; spans and markers from the flags; the text is unchanged`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("rfl");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head")).toBeNull();
-      expect(el.querySelector(".ui-rfl__text")!.textContent!.length).toBeGreaterThan(0);
-      // The markers are the only extra text-less nodes: the text itself reads as written
-      const text = el.querySelector(".ui-rfl__text")!;
-      expect([...text.childNodes].map((n) => (n.nodeType === Node.COMMENT_NODE || (n instanceof Element && n.matches(".ui-rfl__marker")) ? "" : n.textContent)).join("")).toBe(TEXT);
-      expect(markers(el).map((m) => m.getAttribute("aria-label"))).toEqual([
-        "Reasoning flag: Circular reasoning",
-        "Reasoning flag: Unsourced figure",
-        "Reasoning flag: Hedged, then certain",
-        "Reasoning flag: Self-contradiction",
-      ]);
-      expect(spans(el, 0).map((s) => s.textContent).join("")).toBe("The new cache is faster because it serves requests more quickly");
-    });
-  }
+  test(`inline – no header; spans and markers from the flags; the text is unchanged`, async () => {
+    const el = await make({});
+    expect(el.dataset.ui).toBe("rfl");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head")).toBeNull();
+    expect(el.querySelector(".ui-rfl__text")!.textContent!.length).toBeGreaterThan(0);
+    // The markers are the only extra text-less nodes: the text itself reads as written
+    const text = el.querySelector(".ui-rfl__text")!;
+    expect([...text.childNodes].map((n) => (n.nodeType === Node.COMMENT_NODE || (n instanceof Element && n.matches(".ui-rfl__marker")) ? "" : n.textContent)).join("")).toBe(TEXT);
+    expect(markers(el).map((m) => m.getAttribute("aria-label"))).toEqual([
+      "Reasoning flag: Circular reasoning",
+      "Reasoning flag: Unsourced figure",
+      "Reasoning flag: Hedged, then certain",
+      "Reasoning flag: Self-contradiction",
+    ]);
+    expect(spans(el, 0).map((s) => s.textContent).join("")).toBe("The new cache is faster because it serves requests more quickly");
+  });
 
   test("overlapping flags: the inner span is marked for both; each marker sits where its flag ends", async () => {
     const el = await make();
@@ -270,10 +267,10 @@ describe("tc-reasoning-flags", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look, with a tooltip and a dialog card open (${theme})`, async () => {
+    test(`axe: no violations, with a tooltip and a dialog card open (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-reasoning-flags .text=${TEXT} .flags=${FLAGS}></tc-reasoning-flags>
-        <tc-reasoning-flags look="clean" reconsider .text=${TEXT} .flags=${FLAGS}></tc-reasoning-flags>
+        <tc-reasoning-flags reconsider .text=${TEXT} .flags=${FLAGS}></tc-reasoning-flags>
       </div>`);
       const [std, clean] = [...wrap.querySelectorAll<TcReasoningFlags>("tc-reasoning-flags")];
       markers(std)[0].dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));

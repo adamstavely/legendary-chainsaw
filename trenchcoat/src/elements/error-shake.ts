@@ -27,7 +27,7 @@ const FIELDS = "input:not([type='hidden']), textarea, select";
  */
 export class TcErrorShake extends TcElement {
   static override ui = "esk";
-  static override looks = false;
+  static override scoped = false;
 
   /** Shows the error: the outline and the message; turning it on shakes the content once */
   @property({ type: Boolean, reflect: true }) accessor invalid = false;

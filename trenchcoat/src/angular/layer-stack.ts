@@ -31,10 +31,6 @@ export class LayerStack {
   @Input() set rounds(v: TcLayerStack["rounds"] | `${number}`) {
     this.#el.rounds = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcLayerStack["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Cancelable, before the chosen entry changes; detail: LayerStackIndexChange ({ index, user })
    * Types $event; the element dispatches the event itself.

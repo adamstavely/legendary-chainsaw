@@ -59,10 +59,6 @@ export class MultimodalInput {
   @Input() set disabled(v: TcMultimodalInput["disabled"] | "" | "true" | "false") {
     this.#el.disabled = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcMultimodalInput["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The attachments changed ({ value, change }: MultimodalValueChange – change is { type: "add", files } with each new File, { type: "remove", attachment } or { type: "clear" } after a send); cancelable – prevent it to control `value`
    * Types $event; the element dispatches the event itself.

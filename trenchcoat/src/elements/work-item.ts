@@ -15,7 +15,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  *     target; opening fires tc-open, which a listener can cancel (a link then doesn't follow)
  *   · overdue compares `due` with `now`, else with today, read once when the card connects
  *   · the card fills its column; under 280 px wide the money and effort line wraps under the progress
- * Standard: a white card with a lift. Clean: a quieter card with a hairline. The content is the same in both.
+ * A quiet card with a hairline.
  *
  *   <tc-work-item heading="NeuroBench-E harness" status="active" .progress=${0.6} .due=${Date.parse("2026-08-15")}></tc-work-item>
  */
@@ -176,7 +176,7 @@ export class TcWorkItem extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wki"], :where([data-look="clean"], [data-look="clean"] *)[data-ui="wki"] {
+[data-ui="wki"] {
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -195,7 +195,7 @@ export class TcWorkItem extends TcElement {
   -webkit-font-smoothing: antialiased;
   transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wki"] { font-weight: var(--tc-font-weight-regular); }
+[data-ui="wki"] { font-weight: var(--tc-font-weight-regular); }
 [data-ui="wki"]:hover { box-shadow: var(--tc-card-shadow-hover); }
 /* A focused title rings the whole card, which is its target */
 [data-ui="wki"]:has(.ui-wki__title:focus-visible) { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }

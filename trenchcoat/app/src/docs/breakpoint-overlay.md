@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: loupe, look-provider
+related: loupe
 ---
 
 ## Overview
@@ -36,15 +36,15 @@ It's Loupe's breakpoint ruler on its own, small enough to leave on while you wor
 4. **Breakpoints** `.ui-bpo__bps` – each breakpoint's name, media query and range, the current one marked
 5. **Ruler** `.ui-bpo__ruler` – breakpoints across the top of the window, with the width, while it's open
 
-## Looks
+## Appearance
 
-Standard puts the panel's header on a gray tray above a white card; Clean is one white card with the header as its
-first row. Floating (the default) the badge and panel sit in the window's `corner` (bottom left by default, so it
-doesn't sit on Loupe's) with an overlay shadow. With `floating` off it's a card in the page, always open, with no badge.
+One white card with the header as its first row. Floating (the default) the badge and panel sit in the window's
+`corner` (bottom left by default, so it doesn't sit on Loupe's) with an overlay shadow. With `floating` off it's a
+card in the page, always open, with no badge.
 
 A breakpoint is min-width only, max-width only, or a range. The one in force is the one that applies with the largest
-min, so a list of min-widths reads as it does in CSS. Breakpoints are coloured from the theme's tones, in order. A page
-can set `--tc-bpo-w` (the panel's width) and `--tc-bpo-ruler-h`.
+min, so a list of min-widths reads as it does in CSS. Breakpoints are coloured from the theme's tones, in order. A
+page can set `--tc-bpo-w` (the panel's width) and `--tc-bpo-ruler-h`.
 
 ## Keyboard
 

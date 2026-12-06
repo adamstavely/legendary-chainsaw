@@ -52,7 +52,7 @@ as SVG; the table and the CSV are the same grid, cohorts by period.
 
 ## Looks
 
-There is one look: a white card with the header as its first row. `bare` drops the card and the header, for a chart
+A white card with the header as its first row. `bare` drops the card and the header, for a chart
 inside another component. The shades are `--tc-coh-ink` (by default `--tc-plot-accent`) mixed into `--tc-plot-bg`:
 light for a small share and the full ink at 100%. Values on dark cells are written in `--tc-text-on-accent`.
 `--tc-coh-best` and `--tc-coh-worst` colour the ▲ and ▼ marks. Set any of them on the element. `still`, or the

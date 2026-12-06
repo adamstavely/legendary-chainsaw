@@ -29,7 +29,7 @@ const DATA = [
 ];
 const make = (o: { theme?: "light" | "dark"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; metric?: "share" | "count" } = {}) =>
   fixture<HTMLElement>(
-    html`<div data-tc-theme=${o.theme ?? "light"} style="width: 640px"><tc-cohort-chart look="clean" ?bare=${o.bare} ?still=${o.still ?? true} heading="Participant retention" metric=${o.metric ?? "share"} .data=${o.data ?? DATA}></tc-cohort-chart></div>`,
+    html`<div data-tc-theme=${o.theme ?? "light"} style="width: 640px"><tc-cohort-chart ?bare=${o.bare} ?still=${o.still ?? true} heading="Participant retention" metric=${o.metric ?? "share"} .data=${o.data ?? DATA}></tc-cohort-chart></div>`,
   ).then((w) => w.querySelector<TcCohortChart>("tc-cohort-chart")!);
 const cells = (el: Element) => [...el.querySelectorAll<SVGRectElement>(".ui-coh__cell")];
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent!.trim();
@@ -39,7 +39,7 @@ describe("tc-cohort-chart", () => {
   test("Clean: one card, a plot named by the heading and described in words, one tab stop and the ⋮ menu", async () => {
     const el = await drawn(await make());
     expect(el.dataset.ui).toBe("coh");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.hasAttribute("data-chart")).toBe(true);
     const p = plot(el);
     expect(p.getAttribute("role")).toBe("group");
@@ -231,7 +231,7 @@ describe("tc-cohort-chart", () => {
     const root = createRoot(host);
     const views: string[] = [];
     const clicks: string[] = [];
-    await act(async () => root.render(React.createElement(CohortChart, { title: "Retention", data: DATA, still: true, look: "clean", view: "table", onViewChange: (v) => views.push(v) })));
+    await act(async () => root.render(React.createElement(CohortChart, { title: "Retention", data: DATA, still: true, view: "table", onViewChange: (v) => views.push(v) })));
     const el = host.querySelector<TcCohortChart>("tc-cohort-chart")!;
     await drawn(el).catch(() => undefined);
     expect(el.heading).toBe("Retention");
@@ -241,7 +241,7 @@ describe("tc-cohort-chart", () => {
     // Controlled: the change is reported and the element keeps the table
     expect(views).toEqual(["chart"]);
     expect(el.view).toBe("table");
-    await act(async () => root.render(React.createElement(CohortChart, { title: "Retention", data: DATA, still: true, look: "clean", metric: "count", onMarkClick: (e) => clicks.push(e.label) })));
+    await act(async () => root.render(React.createElement(CohortChart, { title: "Retention", data: DATA, still: true, metric: "count", onMarkClick: (e) => clicks.push(e.label) })));
     await drawn(el);
     expect(el.metric).toBe("count");
     expect(el.view).toBe("chart");

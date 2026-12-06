@@ -10,7 +10,6 @@
  *   · icons and logos may be React nodes, as before: the wrapper renders them into a hidden staging box and hands
  *     the element their DOM nodes, which it clones (the elements take icons as data – audit/lit-patterns.md)
  */
-export * from "./react/look-provider";
 export * from "./react/button";
 export * from "./react/combobox";
 export * from "./react/data-table";

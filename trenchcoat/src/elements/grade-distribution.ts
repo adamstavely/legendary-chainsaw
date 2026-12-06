@@ -9,7 +9,7 @@ import { TcElement } from "./internal/base";
  * muted, and an optional bar in proportion underneath. A grade can be picked as a filter.
  *   · the grades are a toolbar of toggle buttons, one tab stop: ← / → move, Home / End to the ends; Enter or Space
  *     picks a grade (again clears), Escape clears
- * Standard: the heading on a gray tray above a white card. Clean: one white card, the heading its first row.
+ * One white card, the heading its first row.
  *
  *   <tc-grade-distribution .grades=${[{ id: "outstanding", label: "Outstanding", count: 1 }, …]}></tc-grade-distribution>
  */
@@ -130,24 +130,8 @@ export class TcGradeDistribution extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="grd"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-space-2-5) var(--tc-tray-inset) var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="grd"] {
+/* One quiet white card */
+[data-ui="grd"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -170,9 +154,8 @@ export class TcGradeDistribution extends TcElement {
 [data-ui="grd"] ul { margin: 0; padding: 0; list-style: none; }
 /* The heading: a caption with how many were assessed */
 .ui-grd__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-1); padding: 0 var(--tc-space-1) var(--tc-space-2); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
-:where([data-look="clean"], [data-look="clean"] *).ui-grd__head { padding: 0 0 var(--tc-space-2); }
+.ui-grd__head { padding: 0 0 var(--tc-space-2); }
 .ui-grd__assessed { color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-grd__card { padding: var(--tc-space-3) var(--tc-space-3-5); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* The grades: a count over each name, in a row */
 .ui-grd__grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: var(--tc-space-2); }
 .ui-grd__grade { min-width: 0; }

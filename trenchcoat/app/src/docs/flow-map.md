@@ -44,7 +44,7 @@ through every flow.
 
 ## Looks
 
-One look: a white card with the header as its first row; `bare` drops the card. Arrows take `--tc-flm-ink` (by
+A white card with the header as its first row; `bare` drops the card. Arrows take `--tc-flm-ink` (by
 default `--tc-plot-accent`), a little lighter so crossings read; while one flow is pointed at the rest turn gray.
 `max-width` and `min-width` set the widest and narrowest arrow; `curvature` how far arcs bow (0 draws straight lines,
 and flows both ways then overlap).

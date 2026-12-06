@@ -60,14 +60,6 @@
      "default": "{}",
      "description": "Rename any of the words, over the defaults",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -84,24 +76,15 @@
    "cssProperties": [
     {
      "name": "--tc-asg-avatar",
-     "value": "var(--tc-space-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-5)"
     },
     {
      "name": "--tc-asg-pop-w",
-     "value": "calc(var(--tc-space-16) * 5)",
-     "looks": [
-      "both"
-     ]
+     "value": "calc(var(--tc-space-16) * 5)"
     },
     {
      "name": "--tc-asg-load-w",
-     "value": "var(--tc-space-10)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-10)"
     }
    ],
    "tokens": [
@@ -144,7 +127,6 @@
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary"
@@ -364,7 +346,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -486,7 +467,7 @@
   "windowed": false
  },
  "size": {
-  "min": 36729,
-  "gzip": 12051
+  "min": 35038,
+  "gzip": 11661
  }
 }

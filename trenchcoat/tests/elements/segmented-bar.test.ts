@@ -23,9 +23,9 @@ const COMPUTE = [
   { label: "Climate", value: 250 },
   { label: "Neuro", value: 100 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcSegmentedBar>(
-    html`<div style="width: 600px"><tc-segmented-bar look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Compute by lab" .data=${o.data ?? COMPUTE}></tc-segmented-bar></div>`,
+    html`<div style="width: 600px"><tc-segmented-bar ?bare=${o.bare} ?still=${o.still} heading="Compute by lab" .data=${o.data ?? COMPUTE}></tc-segmented-bar></div>`,
   ).then((w) => w.querySelector("tc-segmented-bar")!);
 const parts = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-sgb__part")];
 const widths = (el: Element) => parts(el).map((p) => Math.round(p.getBBox().width));
@@ -114,10 +114,10 @@ describe("tc-segmented-bar", () => {
     expect(el.querySelector(".ui-sgb__total")).toBeNull();
   });
 
-  test("axe: the headline total in both looks", async () => {
+  test("axe: the headline total", async () => {
     const wrap = await fixture(html`<div style="width: 600px">
       <tc-segmented-bar still heading="Revenue" total="Total" .delta=${12.4} .data=${COMPUTE}></tc-segmented-bar>
-      <tc-segmented-bar still look="clean" heading="Clean" total="Total" .delta=${-2} .data=${COMPUTE}></tc-segmented-bar>
+      <tc-segmented-bar still heading="Clean" total="Total" .delta=${-2} .data=${COMPUTE}></tc-segmented-bar>
     </div>`);
     for (const el of wrap.querySelectorAll<TcSegmentedBar>("tc-segmented-bar")) await drawn(el);
     await Promise.all(document.getAnimations().map((a) => a.finished));

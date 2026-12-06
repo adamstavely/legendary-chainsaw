@@ -23,9 +23,9 @@ A number that briefly highlights when it changes, tinted by direction, with an a
 1. **Number** `.ui-nch-value` – the formatted number
 2. **Arrow** `.ui-nch-arrow` – which way it moved, while highlighted
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-number-change-up` and `--tc-number-change-down`.
+A page can set `--tc-number-change-up` and `--tc-number-change-down`.
 
 ## Keyboard
 

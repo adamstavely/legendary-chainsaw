@@ -21,9 +21,8 @@ the URL or a store.
 - **Long facets** – a facet listing more than 60 options (after "Show more") draws only the options near the
   viewport, with spacers holding the rest of the height, so thousands of options stay quick. ↑ / ↓ / Home / End reach
   any of them, drawn or not.
-- **Clean's chips** stay on one line – as many as fit, then "+N", which shows them all (wrapping) until pressed again.
-  Standard's chips wrap onto as many lines as they need.
-- **`hints`** – a row of key hints under the filters: in the tray in Standard, the card's last row in Clean.
+- **The chips** stay on one line – as many as fit, then "+N", which shows them all (wrapping) until pressed again.
+- **`hints`** – a row of key hints under the filters, as the card's last row.
 
 ## When to use
 
@@ -44,14 +43,13 @@ the URL or a store.
 4. **Option** `.ui-fct__option` – a checkbox or radio, its label and count
 5. **Range** `.ui-fct__range` – a track with two thumbs, and From and To fields
 6. **Show more** `.ui-fct__more` – the rest of a long facet
-7. **More chips** `.ui-fct__chip-more` – Clean: "+N", the chips that don't fit on the line
+7. **More chips** `.ui-fct__chip-more` – "+N", the chips that don't fit on the line
 8. **Hints** `.ui-fct__hints` – the optional row of key hints
 
-## Looks
+## Appearance
 
-Standard puts the header and Clear all on a gray tray above a white card; Clean is one white card. Picked boxes are
-filled (ink in Standard, accent in Clean) with a tick that draws itself, and a facet's badge says how many of its
-options are on. It's made for a sidebar about 280 px wide.
+One white card. Picked boxes are filled with the accent and a tick that draws itself, and a facet's badge says how
+many of its options are on. It's made for a sidebar about 280 px wide.
 
 A page can set `--tc-fct-thumb` (the range thumbs' size).
 
@@ -74,7 +72,7 @@ A page can set `--tc-fct-thumb` (the range thumbs' size).
 - Options are real checkboxes and radios named by their label and count.
 - Range thumbs are sliders: "Length, lowest", with the value and its unit ("5 pages").
 - Chips are a list; each × says what it removes. Changes are announced in a polite status line, and focus moves to
-  the next chip when one goes. Clean's "+N" says "Show 3 more:" and the chips it holds, and whether it's expanded.
+  the next chip when one goes. "+N" says "Show 3 more:" and the chips it holds, and whether it's expanded.
 - The key hints are hidden from screen readers; the keys are the controls' own.
 - The options' own boxes stay out of the form; only the hidden inputs `name` adds are submitted.
 

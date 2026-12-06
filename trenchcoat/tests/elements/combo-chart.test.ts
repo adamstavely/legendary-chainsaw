@@ -23,9 +23,9 @@ const MONTHS = [
   { month: "Apr", genomics: 188, proteomics: 122, hours: 43 },
 ];
 const LABELS = { genomics: "Genomics", proteomics: "Proteomics", hours: "Turnaround" };
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; bars?: string[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; bars?: string[] } = {}) =>
   fixture<TcComboChart>(
-    html`<div style="width: 640px"><tc-combo-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Samples and turnaround"
+    html`<div style="width: 640px"><tc-combo-chart ?bare=${o.bare} ?still=${o.still} heading="Samples and turnaround"
       .data=${o.data ?? MONTHS} .x=${"month"} .bars=${o.bars ?? ["genomics"]} .lines=${["hours"]} .seriesLabels=${LABELS} line-unit=" h"></tc-combo-chart></div>`,
   ).then((w) => w.querySelector("tc-combo-chart")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-cmb__bar")];
@@ -92,13 +92,15 @@ describe("tc-combo-chart", () => {
     expect(el.querySelector(".tc-chart__focus")).not.toBeNull();
   });
 
-  test("the table: one row per category with every series", async () => {
+  test("the table: one row per category, one column per series, as the CSV has them", async () => {
     const el = await drawn(await make({ still: true }));
     el.view = "table";
     await settle();
     const rows = [...el.querySelectorAll(".tc-chart__scroll tbody tr")].map((r) => [...r.children].map((c) => c.textContent!.trim()));
-    expect(rows[0]).toEqual(["Jan", "Genomics 182, Turnaround 41 h"]);
+    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((c) => c.textContent!.trim())).toEqual(["Category", "Genomics", "Turnaround"]);
+    expect(rows[0]).toEqual(["Jan", "182", "41 h"]);
     expect(rows).toHaveLength(4);
+    expect(el.toCsv().split("\r\n")[1]).toBe("Jan,182,41");
   });
 
   test("the entrance: bars grow from the baseline, then the line draws in", async () => {

@@ -25,9 +25,9 @@ const RAW: Record<string, number[]> = {
 };
 const DATA = Object.entries(RAW).flatMap(([group, vs]) => vs.map((value) => ({ group, value })));
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcBoxPlot>(
-    html`<div style="width: 600px"><tc-box-plot look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Assay turnaround" .data=${o.data ?? DATA}></tc-box-plot></div>`,
+    html`<div style="width: 600px"><tc-box-plot ?bare=${o.bare} ?still=${o.still} heading="Assay turnaround" .data=${o.data ?? DATA}></tc-box-plot></div>`,
   ).then((w) => w.querySelector("tc-box-plot")!);
 const boxes = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-bxp__box")];
 const tipRows = (el: Element) => [...el.querySelectorAll(".tc-chart__tip-row")].map((r) => r.textContent!.replace(/\s+/g, " ").trim());
@@ -78,7 +78,7 @@ describe("tc-box-plot", () => {
   });
 
   test("raincloud: half a curve, a thin box and a dot per value, laid out the same every time; thinned past maxDots with a note", async () => {
-    const el = await drawn(await make({ look: "clean", still: true }));
+    const el = await drawn(await make({ still: true }));
     el.variant = "raincloud";
     el.heading = "";
     await settle();
@@ -112,7 +112,7 @@ describe("tc-box-plot", () => {
 
   for (const scheme of ["light", "dark"])
     test(`raincloud axe: clean, ${scheme}, thinned, with a group active`, async () => {
-      const el = await drawn(await make({ look: "clean", still: true }));
+      const el = await drawn(await make({ still: true }));
       const wrap = el.parentElement!;
       wrap.setAttribute("data-tc-theme", scheme);
       el.variant = "raincloud";

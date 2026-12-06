@@ -36,13 +36,13 @@ changes. Ported from ztd-charts (MIT).
 5. **Value** `.tc-chart__value` – the actual value at the row's end
 6. **Tooltip** `.tc-chart__tip` – the actual value, the target and how much of it is reached
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks are component tokens on the element:
-`--tc-blt-ink` for the bars and targets, `--tc-plot-accent` for the emphasised bar, `--tc-blt-range-1` … `-3` for the
-quiet bands and `--tc-blt-range-low`, `-mid` and `-high` for the status tints. Names and values are written in the
-text inks beside the bars. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Inks are component tokens on the element: `--tc-blt-ink` for the bars and targets, `--tc-plot-accent` for
+the emphasised bar, `--tc-blt-range-1` … `-3` for the quiet bands and `--tc-blt-range-low`, `-mid` and `-high` for the
+status tints. Names and values are written in the text inks beside the bars. `still` (or the system's reduced-motion
+setting) draws everything at once.
 
 ## Keyboard
 

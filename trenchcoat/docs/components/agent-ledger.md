@@ -9,7 +9,7 @@
 Everything an agent changed in your systems, each change with an undo – before and after per row, and pointing at Undo shows what builds on it: what would be undone too, and what can't be taken back
 
 - **Element:** `<tc-agent-ledger>`
-- **Size:** 11.2 KB gzip · 42.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,10 @@ through, their dependents a beat after each other, and Redo brings them back.
 4. **Change** `.ui-alg__change` – before → after, or one line of detail
 5. **Undo** `.ui-alg__act` – appears in place of the time on hover or focus; Redo on an undone row
 
-## Looks
+## Appearance
 
-Standard sets a soft gray tray with the agent and the count above a white card of rows, and Undo / Redo as raised
-pills. Clean drops the tray for one quiet white card with the header as its first row: smaller logo tiles, medium weights, 0.5 px
-dividers, and Undo / Redo as flat text buttons. Both preview the same chain and use the same keys.
+One quiet white card with the header as its first row: small logo tiles, medium weights, 0.5 px dividers, and Undo /
+Redo as flat text buttons.
 
 ## Usage
 
@@ -181,7 +180,6 @@ export class AgentLedgerExample {
 | `pointAt` | `point-at` | `string \| null` | `null` | Lights up a change and what builds on it, as if its Undo were pointed at – e.g. for a walkthrough |
 | `onUndo` | – | `LedgerAction \| undefined` | `undefined` | Called with the ids an Undo takes back; a returned promise holds the rows until it settles, a rejection reverts them |
 | `onRedo` | – | `LedgerAction \| undefined` | `undefined` | Called with the ids a Redo brings back; a returned promise holds the rows until it settles, a rejection reverts them |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -196,19 +194,17 @@ export class AgentLedgerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agent-ledger-tray-bg` | `var(--tc-surface-tray)` | standard |
-| `--tc-agent-ledger-panel-bg` | `var(--tc-surface-on-tray)` | standard |
-| `--tc-agent-ledger-card-bg` | `var(--tc-surface-control)` | standard, clean |
-| `--tc-agent-ledger-also-bg` | `light-dark(rgba(0, 96, 226, 0.045), rgba(91, 154, 255, 0.07))` | standard, clean |
-| `--tc-agent-ledger-also-chip-bg` | `light-dark(rgba(0, 96, 226, 0.09), rgba(91, 154, 255, 0.16))` | standard, clean |
-| `--tc-agent-ledger-kept-bg` | `light-dark(#ff9c0014, rgba(255, 160, 40, 0.09))` | standard, clean |
-| `--tc-agent-ledger-row` | `56px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agent-ledger-card-bg` | `var(--tc-surface-control)` |
+| `--tc-agent-ledger-also-chip-bg` | `light-dark(rgba(0, 96, 226, 0.09), rgba(91, 154, 255, 0.16))` |
+| `--tc-agent-ledger-also-bg` | `light-dark(rgba(0, 96, 226, 0.045), rgba(91, 154, 255, 0.07))` |
+| `--tc-agent-ledger-kept-bg` | `light-dark(#ff9c0014, rgba(255, 160, 40, 0.09))` |
+| `--tc-agent-ledger-row` | `56px` |
 
-#### Design tokens it reads (70)
+#### Design tokens it reads (55)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -410,7 +406,7 @@ alert: “Couldn't undo – try again”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -455,16 +451,15 @@ alert: “Couldn't undo – try again”.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.8 KB | 8.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.3 KB | 7.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **42.5 KB** | **11.3 KB** |
-| With Lit – the first component on a page | 65.0 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **31.6 KB** | **10.1 KB** |
+| With Lit – the first component on a page | 50.6 KB | 16.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -472,15 +467,15 @@ alert: “Couldn't undo – try again”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 60 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of entries replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.4 ms | entries: first render, 2,167 nodes; update 2.9 ms |
-| 1,000 items | 118 ms | entries: first render, 21,517 nodes; update 30 ms |
+| First render | **0.8 ms** | the gallery demo's data, 60 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of entries replaced |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.7 ms | entries: first render, 2,167 nodes; update 2.7 ms |
+| 1,000 items | 100 ms | entries: first render, 21,517 nodes; update 31 ms |
 
-1,000 items of entries: 118 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
+1,000 items of entries: 100 ms. It renders every item, so a first render passes 50 ms (a long task) at about 500 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 7 React commits (clean), 7 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

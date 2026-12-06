@@ -66,10 +66,6 @@ export class AiSearch {
   @Input() set hotkey(v: TcAiSearch["hotkey"]) {
     this.#el.hotkey = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcAiSearch["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A search or a question was sent ({ query, mode, contents, scopes }: AiSearchSubmit)
    * Types $event; the element dispatches the event itself.

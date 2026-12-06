@@ -13,7 +13,7 @@ import { copyText } from "./internal/util";
  *   · the line items are real tables, with captions and column headers
  *   · a model's `cost` is before cache savings; its `cacheSavings` comes off the subtotal as a discount
  *   · narrow, the cached-tokens column is left out (the discount line still says what caching saved)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-run-receipt agent="Invoice matcher" .runId=${"run_8f2c41"} .models=${[{ model: "large-1", calls: 6, inputTokens: 48200, outputTokens: 3100, cost: 0.31 }]}>
  *   </tc-run-receipt>
@@ -388,17 +388,7 @@ export class TcRunReceipt extends TcElement {
   --tc-rrc-icon: 14px;
 }
 [data-ui="rrc"] *, [data-ui="rrc"] *::before, [data-ui="rrc"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rrc"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rrc"] .ui-rrc__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rrc"] {
+[data-ui="rrc"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

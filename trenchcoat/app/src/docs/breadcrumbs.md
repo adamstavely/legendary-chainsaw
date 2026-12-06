@@ -36,11 +36,10 @@ button that copies the trail as text.
 7. **Menu** `.ui-crumb__menu` – the folded steps as a list of links
 8. **Copy path** `.ui-crumb__copy` – copies the trail as text
 
-## Looks
+## Appearance
 
-Standard is secondary text with chevrons and a little room between steps. Clean is a size smaller, muted and
-tighter, with the current page in medium weight. Neither is a card. `--tc-crumb-label-max` on `tc-breadcrumbs` sets
-how long a label grows before it's cut (it shows in full on hover).
+Small, muted and tight text, with the current page in medium weight. It isn't a card. `--tc-crumb-label-max` on
+`tc-breadcrumbs` sets how long a label grows before it's cut (it shows in full on hover).
 
 ## Keyboard
 

@@ -13,7 +13,7 @@ import "./switch";
  * out – then pick the model and whether it may search the web. "Try on 3 rows" asks the page for a preview and shows
  * the three answers; Create column hands the column back, beside the page's estimate of what the run will take
  * ("2,000 rows · about 3 min · about $1.40").
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-ai-column-create .columns=${[{ id: "vendor", label: "Vendor" }]} .models=${models} estimate="2,000 rows · about 3 min"></tc-ai-column-create>
  *
@@ -258,7 +258,6 @@ export class TcAiColumnCreate extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const v = this.value;
     const problems = aiColumnProblems(v, this.columns);
     const can = !Object.keys(problems).length;
@@ -363,35 +362,13 @@ export class TcAiColumnCreate extends TcElement {
         ${reason ? html`<span class="ui-aic__sr" id=${reason}>${Object.values(problems).join(". ")}</span>` : nothing}
       </div>
     </div>`;
-    return html`${clean ? html`<div class="ui-aic__card">${head}${body}${foot}</div>` : html`${head}<div class="ui-aic__card">${body}</div>${foot}`}
+    return html`${html`<div class="ui-aic__card">${head}${body}${foot}</div>`}
       <span class="ui-aic__sr" role="status">${this.said}</span>`;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the estimate and actions on the tray below */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="aic"] {
-  --tc-aic-track-w: 32px;
-  --tc-aic-track-h: 18px;
-  --tc-aic-knob: 14px;
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 620px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aic"] {
+/* One white card */
+[data-ui="aic"] {
   --tc-aic-track-w: 32px;
   --tc-aic-track-h: 18px;
   --tc-aic-knob: 14px;
@@ -414,9 +391,8 @@ export class TcAiColumnCreate extends TcElement {
 [data-ui="aic"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-aic__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-aic__glyph { display: block; flex: none; width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-aic__card { min-width: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aic__card { min-width: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aic__card > .tc-head + * { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-aic__card { min-width: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-aic__card > .tc-head + * { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-aic__body { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
 .ui-aic__row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--tc-space-3); }
 .ui-aic__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
@@ -450,9 +426,9 @@ export class TcAiColumnCreate extends TcElement {
 .ui-aic__wait { margin: 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-aic__shim { position: relative; height: var(--tc-space-2); overflow: hidden; border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); }
 .ui-aic__shim::after { content: ""; position: absolute; inset: 0; background: var(--tc-shimmer); transform: translateX(-100%); animation: ui-aic-shimmer var(--tc-duration-shimmer) linear infinite; }
-/* The estimate and actions: on the tray (Standard), the card's last row (Clean) */
+/* The estimate and actions: the card's last row */
 .ui-aic__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aic__foot { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-aic__foot { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-aic__estimate { margin: 0; font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
 .ui-aic__actions { display: flex; gap: var(--tc-space-2); margin-left: auto; }
 .ui-aic__btn { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }

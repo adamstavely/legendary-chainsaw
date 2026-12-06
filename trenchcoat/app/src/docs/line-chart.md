@@ -85,13 +85,13 @@ a chart that's following another keeps its point as the window slides.
 7. **Cursor** `.tc-xy__cursor` – the line at the pointed-at x, with a point on every series
 8. **Tooltip** `.tc-chart__tip` – the x and every series' value there
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, `--tc-plot-ink-1` … `-6` for
-categories, `--tc-plot-grid` for grid lines. Values are written in the text inks, beside marks rather than on them, so
-they stay legible whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Inks come from
+the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for
+emphasis, `--tc-plot-ink-1` … `-6` for categories, `--tc-plot-grid` for grid lines. Values are written in the text
+inks, beside marks rather than on them, so they stay legible whatever the inks are. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

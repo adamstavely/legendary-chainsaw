@@ -15,7 +15,6 @@ import { TcElement } from "./internal/base";
  *   · once opened, a small check sits on the icon's corner (tc-read-change); a page stores it and passes `read` back
  *   · `updated-on` (a date) puts a small dot on the top-right corner for `new-days` days (14 by default) to say the
  *     guide changed; opening it clears the dot (tc-update-seen-change), and a page passes `update-seen` back
- * The icon looks the same in Standard and Clean.
  *
  *   <h2>Risk rules <tc-help-guide heading="Write a risk rule" href="/help/risk-rules" minutes="5"></tc-help-guide></h2>
  */

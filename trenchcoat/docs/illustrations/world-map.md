@@ -9,7 +9,7 @@
 World map with one highlighted continent and a pastel band along its coastline, switchable between all six
 
 - **Element:** `<tc-world-map>`
-- **Size:** 21.6 KB gzip · 65.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.2 KB gzip · 63.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,15 +172,15 @@ export class WorldMapExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-world-map-travel` | `14s` | both |
-| `--tc-world-map-loops` | `2` | both |
-| `--tc-world-map-drop` | `light-dark(rgba(31, 33, 40, 0.1), rgba(0, 0, 0, 0.45))` | both |
-| `--tc-world-map-land` | `light-dark(#e8e8e8, #2a2a2d)` | both |
-| `--tc-world-map-focus` | `light-dark(#ffffff, #46464c)` | both |
-| `--tc-world-map-focus-edge` | `light-dark(#e2e2e2, rgba(255, 255, 255, 0.12))` | both |
-| `--tc-world-map-s` | `1` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-world-map-travel` | `14s` |
+| `--tc-world-map-loops` | `2` |
+| `--tc-world-map-drop` | `light-dark(rgba(31, 33, 40, 0.1), rgba(0, 0, 0, 0.45))` |
+| `--tc-world-map-land` | `light-dark(#e8e8e8, #2a2a2d)` |
+| `--tc-world-map-focus` | `light-dark(#ffffff, #46464c)` |
+| `--tc-world-map-focus-edge` | `light-dark(#e2e2e2, rgba(255, 255, 255, 0.12))` |
+| `--tc-world-map-s` | `1` – not set; this fallback applies |
 
 #### Design tokens it reads (5)
 
@@ -367,7 +367,7 @@ region: the new name reaches screen readers through the trigger when focus retur
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -394,7 +394,7 @@ region: the new name reaches screen readers through the trigger when focus retur
 | aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | select | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, select, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
@@ -418,16 +418,15 @@ region: the new name reaches screen readers through the trigger when focus retur
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 38.7 KB | 14.2 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [select](../components/select.md) · Element it renders | 17.4 KB | – |
-| **Added to a page that already has Lit** | **65.2 KB** | **21.7 KB** |
-| With Lit – the first component on a page | 87.5 KB | 28.8 KB |
+| [select](../components/select.md) · Element it renders | 16.9 KB | – |
+| **Added to a page that already has Lit** | **63.2 KB** | **21.2 KB** |
+| With Lit – the first component on a page | 82.1 KB | 27.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -435,11 +434,11 @@ region: the new name reaches screen readers through the trigger when focus retur
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| First render | **0.9 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

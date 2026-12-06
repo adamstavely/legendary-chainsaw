@@ -34,12 +34,11 @@ reset brings back the first list.
 5. **Remove** `.ui-dz__icon-btn` – removes the file and cancels its upload; failed uploads also get Retry
 6. **Summary** `.ui-dz__foot` – “Uploading 2 of 4 · 1.2 of 8.1 MB”, then what was uploaded, and Clear
 
-## Looks
+## Appearance
 
-Standard sets the dashed drop area and the rows in a card on the gray tray, with the summary in the tray below.
-Clean is one white card with hairline shadows: a dashed drop area, quieter rows with small file icons, and the
-summary as the card's last row, with a shimmer on “Uploading …”. Both fan out the little documents while files are
-dragged over, and the card glides to its new height as rows come and go.
+One white card with hairline shadows: a dashed drop area, quieter rows with small file icons, and the summary as the
+card's last row, with a shimmer on “Uploading …”. The little documents fan out while files are dragged over, and the
+card glides to its new height as rows come and go.
 
 ## Keyboard
 

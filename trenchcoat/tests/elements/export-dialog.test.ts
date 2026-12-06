@@ -2,7 +2,7 @@
  * <tc-export-dialog> in real browsers: opening as a modal, format, rows with counts and disabled choices, columns with
  * required ones, Email me and its threshold, Export's request, the statuses the page drives (preparing, ready, emailed,
  * failed) with announcements and focus, closing and focus return, cancelable events, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -229,27 +229,25 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}, the form and the ready state`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-            <tc-export-dialog look=${look} description="Fraud-review cases" .counts=${{ selected: 0, filtered: 340, all: 12480 }} .columns=${COLUMNS} email="noor@ledgerline.example"></tc-export-dialog>
-          </div>`,
-        );
-        const el = wrap.querySelector<TcExportDialog>("tc-export-dialog")!;
-        el.open = true;
-        await finish(wrap);
-        let { violations } = await axe.run(dialog(el));
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-        el.fileName = "cases.csv";
-        el.fileSize = 2048;
-        el.downloadUrl = "blob:x";
-        el.status = "ready";
-        await finish(wrap);
-        ({ violations } = await axe.run(dialog(el)));
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}, the form and the ready state`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-export-dialog description="Fraud-review cases" .counts=${{ selected: 0, filtered: 340, all: 12480 }} .columns=${COLUMNS} email="noor@ledgerline.example"></tc-export-dialog>
+        </div>`,
+      );
+      const el = wrap.querySelector<TcExportDialog>("tc-export-dialog")!;
+      el.open = true;
+      await finish(wrap);
+      let { violations } = await axe.run(dialog(el));
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+      el.fileName = "cases.csv";
+      el.fileSize = 2048;
+      el.downloadUrl = "blob:x";
+      el.status = "ready";
+      await finish(wrap);
+      ({ violations } = await axe.run(dialog(el)));
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

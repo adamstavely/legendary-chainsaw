@@ -11,7 +11,7 @@ import type { Row } from "./internal/chart/types";
  * beside it when there's room and under it when narrow, and its total counts up as the slices sweep round from twelve
  * o'clock when the chart comes on screen. The pointed-at slice lifts out.
  *   · one tab stop: arrows move slice to slice, each read with its value and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-pie-chart heading="Where reviews come from" .data=${[{ label: "Audit", value: 42 }, …]}></tc-pie-chart>
  *   <tc-pie-chart heading="Open findings" inner-radius="0.62" center-label="Findings" .data=${rows}></tc-pie-chart>

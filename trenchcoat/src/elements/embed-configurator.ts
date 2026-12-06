@@ -26,7 +26,7 @@ import type { TagInputValueChange } from "./tag-input";
  * Every change fires a cancelable tc-value-change ({ value, field }) – call preventDefault() to control `value`.
  * The settings are a plain form: native fields, a segmented control for the side, a range for the radius, and a tag
  * field for the domains; the colour picker opens under its swatch. Narrow, the preview goes under the settings.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  */
 
 /** Everything the widget's snippet carries */
@@ -377,7 +377,6 @@ export class TcEmbedConfigurator extends TcElement {
   protected override render() {
     const l = this.l;
     const v = this.v;
-    const look = this.resolvedLook;
     const headId = `${this.uid}-h`;
     const posOptions: SegmentOption[] = [
       { value: "right", label: l.right },
@@ -462,8 +461,7 @@ export class TcEmbedConfigurator extends TcElement {
     const body = html`<div class="ui-emc__grid">${settings}${preview}</div>
       ${snippet}
       <span class="ui-emc__sr" role="status">${this.said}</span>`;
-    if (look === "clean") return html`<div class="ui-emc__card">${head}${body}</div>`;
-    return html`${head}<div class="ui-emc__card">${body}</div>`;
+    return html`<div class="ui-emc__card">${head}${body}</div>`;
   }
 
   static override css = /* css */ `
@@ -483,21 +481,19 @@ export class TcEmbedConfigurator extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="emc"] *, [data-ui="emc"] *::before, [data-ui="emc"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="emc"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 :where([data-ui="emc"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="emc"] :is(button, input[type="range"]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="emc"] :is(p, h4, ol, ul) { margin: 0; padding: 0; }
 .ui-emc__icon { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-emc__icon { stroke-width: 1.75; }
+.ui-emc__icon { stroke-width: 1.75; }
 .ui-emc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-emc__card { min-width: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *).ui-emc__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-emc__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-emc__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 /* Settings beside the preview */
 .ui-emc__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
 .ui-emc__settings { display: grid; align-content: start; gap: var(--tc-space-4); padding: var(--tc-space-5); }
 .ui-emc__preview { display: grid; grid-template-rows: auto 1fr; gap: var(--tc-space-3); padding: var(--tc-space-5); border-inline-start: var(--tc-hairline) solid var(--tc-divider); background: var(--tc-surface-sunken, var(--tc-fill-default)); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-emc__grid { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-emc__grid { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-emc__section { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-1) var(--tc-space-2); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-emc__note { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); letter-spacing: normal; text-transform: none; color: var(--tc-text-muted); }
 .ui-emc__stage { display: flex; justify-content: center; align-items: flex-end; min-height: 0; }

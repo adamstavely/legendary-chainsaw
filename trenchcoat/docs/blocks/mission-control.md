@@ -9,7 +9,7 @@
 The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom as a tree, or every agent on its own lane of a live timeline (`view="lanes"`), and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 45.4 KB gzip · 179.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 41.7 KB gzip · 150.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The home of an agent product – what happened since you looked as a small chart
 
 ## Example
 
-The live example is in the gallery at `#/blocks/mission-control`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/mission-control`; Replay restarts its animations.
 
 ## Overview
 
@@ -56,10 +56,10 @@ needs you first.
 3. **Chart** `[data-ui="mctl"] > section > svg` – the period in bins, stacked by done, failed and needs you
 5. **Needs you** `[data-ui="mctl"] > div > aside` – the Decision Inbox, filtered
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. “Since you looked” sits on the gray tray in Standard and on a white card in
-Clean; the tree or the lanes and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight.
+The block is a page section, not a card. “Since you looked” sits on a white card, and the heading is set in a lighter
+weight; the tree or the lanes and the inbox follow.
 
 ## Usage
 
@@ -227,7 +227,6 @@ export class MissionControlExample {
 | `onApprove` | – | `LaneTaskHandler \| undefined` | `undefined` | Lanes view: Approve on a waiting task; it may return a promise |
 | `onReject` | – | `LaneTaskHandler \| undefined` | `undefined` | Lanes view: Reject on a waiting task; it may return a promise |
 | `openable` | `openable` | `boolean` | `false` | Lanes view: a task's details show Open, which fires tc-open |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -347,7 +346,7 @@ The tree and the inbox announce their own changes.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -376,7 +375,7 @@ The tree and the inbox announce their own changes.
 | :has() | 105 | 121 | 15.4 | 15.4 | agent-tree, agent-lanes | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover, agent-lanes | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-tree, agent-lanes, segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, internal/agent-tree-parts, agent-lanes, internal/mission, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, agent-lanes, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | agent-tree, internal/popover, segmented-control | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers, agent-lanes | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | agent-lanes, segmented-control | – |
@@ -403,25 +402,24 @@ The tree and the inbox announce their own changes.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 5.4 KB | 2.4 KB |
-| Lit · the library every element is built on, the parts it uses | 21.7 KB | – |
-| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.7 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/mission` · Shared Trenchcoat code | 8.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.3 KB | – |
+| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.4 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/mission` · Shared Trenchcoat code | 8.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [agent-tree](../components/agent-tree.md) · Element it renders | 46.4 KB | – |
-| [agent-lanes](../components/agent-lanes.md) · Element it renders | 35.6 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
-| **Added to a page that already has Lit** | **179.3 KB** | **45.4 KB** |
-| With Lit – the first component on a page | 200.6 KB | 52.5 KB |
+| [agent-tree](../components/agent-tree.md) · Element it renders | 36.4 KB | – |
+| [agent-lanes](../components/agent-lanes.md) · Element it renders | 32.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [decision-inbox](../components/decision-inbox.md) · Element it renders | 13.3 KB | – |
+| **Added to a page that already has Lit** | **150.3 KB** | **41.7 KB** |
+| With Lit – the first component on a page | 168.2 KB | 48.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -429,9 +427,9 @@ The tree and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | default properties, 84 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| First render | **2.8 ms** | default properties, 84 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 30 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

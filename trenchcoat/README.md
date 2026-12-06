@@ -4,7 +4,7 @@ A UI kit for AI-native products: four libraries of single-file React components,
 
 | Folder | What |
 |---|---|
-| `src/components/` | The components – one file per component with both looks (the `look` prop picks one) |
+| `src/components/` | The components – one file per component |
 | `src/internal/` | Helpers the components share |
 | `blocks/` | Sections composed from components |
 | `illustrations/` | Animated visuals for empty states and marketing |
@@ -33,16 +33,16 @@ and a token that has `read:packages` (see Getting started in the gallery).
 
 ## How a component is built
 
-Edit `src/components/<name>.tsx`. There's no build step: the gallery and the tests load the source directly, and the `look` prop (`"standard"`, the default, or `"clean"`) picks the look; the root renders `data-look`. Components read their values from `tokens/tokens.css`. The components are being ported to Lit web components and packaged (`audit/remediation-plan.md`, Part 2; `audit/lit-port-plan.md`).
+Edit `src/components/<name>.tsx`. There's no build step: the gallery and the tests load the source directly, and every host carries a `data-tc` marker, the scope the tokens apply to. Components read their values from `tokens/tokens.css`. The components are being ported to Lit web components and packaged (`audit/remediation-plan.md`, Part 2; `audit/lit-port-plan.md`).
 
 ## Guard rails (Phase 0 of audit/code-quality-fix-plan.md)
 
-- **Smoke tests** (`tests/smoke.test.tsx`) mount every gallery demo in every style under StrictMode with fake timers for 5 simulated seconds, frame by frame. They fail on any error, on re-rendering more than half of all frames, on exceeding the recorded render budget (`tests/render-budgets.json`, +25%), and on timers left pending after unmount. After an intended change in render behaviour: `UPDATE_BUDGETS=1 npm test`.
+- **Smoke tests** (`tests/smoke.test.tsx`) mount every gallery demo under StrictMode with fake timers for 5 simulated seconds, frame by frame. They fail on any error, on re-rendering more than half of all frames, on exceeding the recorded render budget (`tests/render-budgets.json`, +25%), and on timers left pending after unmount. After an intended change in render behaviour: `UPDATE_BUDGETS=1 npm test`.
 - **Known-bug tests** (`tests/known-bugs.test.tsx`) reproduce High-severity bugs from the review as `test.fails`.
 - **Known issues** (`tests/known-issues.ts`) list smoke failures that exist today. Fixing one makes the suite fail until it's removed, so these lists only shrink.
 - **Prefix check** (`scripts/check-prefixes.mjs`) fails when two files render the same CSS root class; existing collisions are listed and must be fixed, not added to.
-- **Design tokens** (`scripts/check-tokens.mjs`): no legacy `--ui-` tokens; in blocks, illustrations and motion every dictionary token reference carries the exact fallback for its file's look, so a single copied file renders without `tokens.css` (components rely on `tokens.css`). After editing `tokens/tokens.css`, run `node scripts/tokens.mjs && node scripts/check-tokens.mjs --fix`.
-- **Visual regression** (`scripts/visual.mjs`): deterministic screenshots of every gallery entry in both styles and themes; `capture <dir>` then `compare <base> <dir>` (reports changed, and colour shifts too subtle for pixelmatch as "subtle").
+- **Design tokens** (`scripts/check-tokens.mjs`): no legacy `--ui-` tokens; in blocks, illustrations and motion every dictionary token reference carries a single exact fallback, so a single copied file renders without `tokens.css` (components rely on `tokens.css`). After editing `tokens/tokens.css`, run `node scripts/tokens.mjs && node scripts/check-tokens.mjs --fix`.
+- **Visual regression** (`scripts/visual.mjs`): deterministic screenshots of every gallery entry in both themes; `capture <dir>` then `compare <base> <dir>` (reports changed, and colour shifts too subtle for pixelmatch as "subtle").
 - **Ratchet** (`scripts/check-ratchet.mjs`) counts risky patterns per file (unexplained eslint-disables, hard-coded ids, render-time clock reads, `any`, `dangerouslySetInnerHTML`); counts may only go down. Lock in an improvement with `node scripts/check-ratchet.mjs --update`.
 
 ## Tools
@@ -58,7 +58,7 @@ with `--strict`, and has `--json` for CI. `--rules` lists the rules, and `<!-- t
 line. It reads text only: values in expressions are skipped, and React props are left to TypeScript.
 
 **Charts from data.** `npx trenchcoat chart types` lists the chart types a JSON spec can draw; `chart validate spec.json` checks a
-spec; `chart render spec.json --out chart.svg` draws it as a standalone SVG, the tokens resolved for `--look` and `--theme`; and
+spec; `chart render spec.json --out chart.svg` draws it as a standalone SVG, the tokens resolved for `--theme`; and
 `chart suggest data.csv` proposes charts for a table, each with a spec. In code, `@adamstavely/trenchcoat/charts` does the same (in Node, call
 `installDomShim()` first), and `<tc-chart>` draws a spec as a live chart.
 

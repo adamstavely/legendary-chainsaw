@@ -32,10 +32,10 @@ source name or logo on top, and a "See more details" link under the caption.
 5. **Legend** `.ui-cts__legend` – each section's chip, name and count
 6. **Details** `.ui-cts__more` – the optional link or button
 
-## Looks
+## Appearance
 
-Standard is a white card with a soft shadow. Clean is a hairline card. The shades mix `--tc-cts-ink` (by default
-`--tc-chart-1`) into `--tc-cts-track`; set either on the element to change them.
+A hairline card. The shades mix `--tc-cts-ink` (by default `--tc-chart-1`) into `--tc-cts-track`; set either on the
+element to change them.
 
 ## Keyboard
 

@@ -1,7 +1,7 @@
 /*
  * <tc-ai-column-create> in real browsers: the fields and their labels, variables and the chips that insert them,
  * problems in words, the choices field, Try with its preview, Create, the switch, narrow width, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,9 +26,9 @@ const MODELS = [
 ];
 const GOOD: AiColumnValue = { name: "Industry", type: "text", options: [], prompt: "What industry is {{vendor}} in?", model: "fast", web: false };
 
-const make = (look: "standard" | "clean" = "standard", value?: AiColumnValue) =>
+const make = (value?: AiColumnValue) =>
   fixture<TcAiColumnCreate>(
-    html`<tc-ai-column-create look=${look} estimate="2,000 rows · about 3 min" .columns=${COLUMNS} .models=${MODELS} .value=${value ?? { ...GOOD, name: "", prompt: "" }}></tc-ai-column-create>`,
+    html`<tc-ai-column-create estimate="2,000 rows · about 3 min" .columns=${COLUMNS} .models=${MODELS} .value=${value ?? { ...GOOD, name: "", prompt: "" }}></tc-ai-column-create>`,
   );
 const field = <T extends HTMLElement = HTMLInputElement>(el: Element, f: string) => el.querySelector<T>(`[data-field="${f}"]`)!;
 async function type(input: HTMLInputElement | HTMLTextAreaElement, text: string) {
@@ -41,22 +41,20 @@ async function type(input: HTMLInputElement | HTMLTextAreaElement, text: string)
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
 
 describe("tc-ai-column-create", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: labelled fields, the column chips, the estimate and both actions`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("aic");
-      expect(el.dataset.look).toBe(look);
-      for (const f of ["name", "type", "prompt", "model"]) expect(el.querySelector(`label[for="${field(el, f).id}"]`)).not.toBeNull();
-      // The shared <tc-switch>
-      expect(field(el, "web").querySelector('[role="switch"]')).not.toBeNull();
-      expect(field(el, "web").textContent!.trim()).toBe("Search the web");
-      expect([...el.querySelectorAll(".ui-aic__chip")].map((c) => c.textContent!.trim())).toEqual(["Vendor {{vendor}}", "Website {{website}}"]);
-      expect(el.querySelector(".ui-aic__estimate")!.textContent).toBe("2,000 rows · about 3 min");
-      expect(el.querySelector(".ui-aic__try")!.getAttribute("aria-disabled")).toBe("true");
-      expect(el.querySelector(".ui-aic__create")!.getAttribute("aria-disabled")).toBe("true");
-      expect(field<HTMLSelectElement>(el, "model").value).toBe("fast");
-    });
-  }
+  test(`labelled fields, the column chips, the estimate and both actions`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("aic");
+    expect(el.dataset.tc).toBe("");
+    for (const f of ["name", "type", "prompt", "model"]) expect(el.querySelector(`label[for="${field(el, f).id}"]`)).not.toBeNull();
+    // The shared <tc-switch>
+    expect(field(el, "web").querySelector('[role="switch"]')).not.toBeNull();
+    expect(field(el, "web").textContent!.trim()).toBe("Search the web");
+    expect([...el.querySelectorAll(".ui-aic__chip")].map((c) => c.textContent!.trim())).toEqual(["Vendor {{vendor}}", "Website {{website}}"]);
+    expect(el.querySelector(".ui-aic__estimate")!.textContent).toBe("2,000 rows · about 3 min");
+    expect(el.querySelector(".ui-aic__try")!.getAttribute("aria-disabled")).toBe("true");
+    expect(el.querySelector(".ui-aic__create")!.getAttribute("aria-disabled")).toBe("true");
+    expect(field<HTMLSelectElement>(el, "model").value).toBe("fast");
+  });
 
   test("helpers: the variables a prompt uses, and its problems in words", () => {
     expect(promptVariables("{{vendor}} at {{ website }}, again {{vendor}}")).toEqual(["vendor", "website"]);
@@ -113,7 +111,7 @@ describe("tc-ai-column-create", () => {
   });
 
   test("the choices field shows for a choice column and needs two choices", async () => {
-    const el = await make("standard", GOOD);
+    const el = await make(GOOD);
     expect(field(el, "options")).toBeNull();
     const type = field<HTMLSelectElement>(el, "type");
     type.value = "choice";
@@ -135,7 +133,7 @@ describe("tc-ai-column-create", () => {
   });
 
   test("Try fires tc-preview and waits; the preview's rows show and are announced", async () => {
-    const el = await make("standard", GOOD);
+    const el = await make(GOOD);
     let column: AiColumnValue | null = null;
     el.addEventListener("tc-preview", (e) => (column = (e as CustomEvent<AiColumnRequest>).detail.column));
     el.querySelector<HTMLButtonElement>(".ui-aic__try")!.click();
@@ -156,7 +154,7 @@ describe("tc-ai-column-create", () => {
   });
 
   test("Create fires tc-create with the column and the default model; the web switch toggles", async () => {
-    const el = await make("standard", { ...GOOD, model: "" });
+    const el = await make({ ...GOOD, model: "" });
     const fired: AiColumnValueChange[] = [];
     el.addEventListener("tc-value-change", (e) => fired.push((e as CustomEvent<AiColumnValueChange>).detail));
     const web = field(el, "web").querySelector<HTMLInputElement>('[role="switch"]')!;
@@ -208,10 +206,10 @@ describe("tc-ai-column-create", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-ai-column-create look="standard" estimate="2,000 rows"></tc-ai-column-create><tc-ai-column-create look="clean"></tc-ai-column-create>`;
+      wrap.innerHTML = `<tc-ai-column-create estimate="2,000 rows"></tc-ai-column-create><tc-ai-column-create></tc-ai-column-create>`;
       const [a, b] = wrap.querySelectorAll<TcAiColumnCreate>("tc-ai-column-create");
       for (const el of [a, b]) {
         el.columns = COLUMNS;

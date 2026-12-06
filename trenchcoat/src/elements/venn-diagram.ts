@@ -15,7 +15,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * names sit outside their circles. With more than three sets the three largest are drawn, and a note under the
  * drawing says so. The circles grow from their centres when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move region to region, each read with its count and share of everyone
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-venn-diagram heading="Researchers by lab" .data=${[{ sets: ["Genomics"], size: 48 }, …]}></tc-venn-diagram>
  */

@@ -35,11 +35,10 @@ are sorted by load, most loaded first, and moving along a bar names each piece i
 6. **Legend** `.ui-capb__legend` – each piece's name and amount, under the bar
 7. **Readout** `.ui-capb__readout` – the person or piece in focus, in full
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. Pieces take `--tc-chart-1` to `--tc-chart-6`, by the order work first appears, so the same
-topic has the same colour on every row.
+One white card with the header as its first row. Pieces take `--tc-chart-1` to `--tc-chart-6`, by the order work first
+appears, so the same topic has the same colour on every row.
 
 ## Keyboard
 

@@ -156,14 +156,6 @@
      "default": null,
      "description": "What was found in `text`, in order",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -217,14 +209,10 @@
    "cssProperties": [
     {
      "name": "--tc-txd-map-h",
-     "value": "160px",
-     "looks": [
-      "both"
-     ]
+     "value": "160px"
     }
    ],
    "tokens": [
-    "--tc-accent-highlight",
     "--tc-accent-subtle",
     "--tc-accent-text",
     "--tc-duration-fast",
@@ -593,11 +581,9 @@
     "via": [
      "itself",
      "internal/text-details/coordinate",
-     "geo-location",
      "internal/base",
      "internal/text-details/time",
      "internal/text-details/isbn",
-     "internal/text-details/shared",
      "tokens.css"
     ]
    },
@@ -730,7 +716,7 @@
   "windowed": false
  },
  "size": {
-  "min": 107529,
-  "gzip": 34466
+  "min": 103824,
+  "gzip": 34003
  }
 }

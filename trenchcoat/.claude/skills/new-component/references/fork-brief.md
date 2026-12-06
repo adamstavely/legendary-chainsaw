@@ -6,10 +6,10 @@ conventions; the brief fixes the scope and the rules that keep parallel forks fr
 
 ```
 Build exactly these <N> new Trenchcoat elements in <absolute path to trenchcoat>, following
-.claude/skills/new-component/references/conventions.md (TcElement, light DOM, Standard tray + Clean card, cardHead,
+.claude/skills/new-component/references/conventions.md (TcElement, light DOM, one white card, cardHead,
 tokens only, roving focus, cancelable change events with the property's own name in the detail, React wrapper with
 useControlled for controllable state, demo, docs page with every required section, browser tests incl. the React
-wrapper and axe in both looks and both themes, expect.poll – no fixed waits). Read <closest existing element(s)>
+wrapper and axe in both themes, expect.poll – no fixed waits). Read <closest existing element(s)>
 first and reuse their patterns without editing them.
 
 1. `tc-<slug>` (src/elements/<slug>.ts, prefix "<prefix>"): <what it shows, its data shape, its states and words,

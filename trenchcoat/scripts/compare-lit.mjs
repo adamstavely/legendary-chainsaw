@@ -1,7 +1,7 @@
 // Screenshot parity between each React component and its Lit port (lit-port-plan.md acceptance check 4).
-//   node scripts/compare-lit.mjs                    the pilot's cases; writes .visual/lit-compare/<case>-<look>-<theme>-{react,lit,diff}.png and a table
+//   node scripts/compare-lit.mjs                    the pilot's cases; writes .visual/lit-compare/<case>-<theme>-{react,lit,diff}.png and a table
 //   node scripts/compare-lit.mjs <slug> [<slug>…]   each component's gallery demo, React vs the wrappers
-// Same props, both looks, both themes, reduced motion. The diff counts pixels pixelmatch flags at its default
+// Same props, both themes, reduced motion. The diff counts pixels pixelmatch flags at its default
 // threshold; under 1 % is a match (antialiasing and subpixel text differ between any two renders).
 import { chromium } from "@playwright/test";
 import { createServer } from "vite";

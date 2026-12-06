@@ -36,11 +36,10 @@ performance rating.
 6. **Signal** `.ui-egq__signal` – its value and meter, what was observed, the explanation and the Example disclosure
 7. **Shared note** `.ui-egq__note` – who else sees the score
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray above a white card, with the shared note on the tray below. Clean is one
-white card with a shadow: the note becomes its last row under a hairline, the index is a step smaller, the section
-label is a small caption, and strokes are thinner.
+One white card with a shadow: the shared note is its last row under a hairline, the index is a step smaller, the
+section label is a small caption, and strokes are thinner.
 
 ## Keyboard
 

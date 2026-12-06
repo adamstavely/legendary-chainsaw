@@ -36,11 +36,10 @@ couldn't, and stays as it was.
 5. **Switch** `.ui-ip__switch` – connects or disconnects the picked service
 6. **Capabilities** `.ui-ip__features` – up to three things the integration adds
 
-## Looks
+## Appearance
 
-Standard sets a white card in a gray tray, with “Integrations”, a back arrow and the “2 of 9 connected” count on
-the tray above it. Clean has no tray: one white card with hairline shadows, the crumb and search in its top row,
-and a last row with the connected count and the ↑ ↓ ↵ key hints.
+One white card with hairline shadows, the crumb and search in its top row, and a last row with the connected count and
+the ↑ ↓ ↵ key hints.
 
 ## Keyboard
 

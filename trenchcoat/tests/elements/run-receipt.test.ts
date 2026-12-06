@@ -1,6 +1,6 @@
 /*
  * <tc-run-receipt> in real browsers: the facts, line-item tables, totals with cache savings, the costliest step,
- * copying the run id, Open trace, the CSV, empty and narrow states, the React wrapper and axe in both looks and both
+ * copying the run id, Open trace, the CSV, empty and narrow states, the React wrapper and axe and both
  * themes.
  */
 import { html } from "lit";
@@ -25,29 +25,27 @@ const STEPS = [
   { name: "Read the invoice", cost: 0.04 },
   { name: "Match purchase order lines", cost: 0.2 },
 ];
-const make = (look: "standard" | "clean" = "standard") =>
+const make = () =>
   fixture<TcRunReceipt>(
-    html`<tc-run-receipt look=${look} agent="Invoice matcher" locale="en-US" .runId=${"run_8f2c"} .at=${Date.UTC(2026, 10, 3, 9, 14)} .duration=${48_600} .models=${MODELS} .tools=${TOOLS} .lookups=${{ count: 2, cost: 0.01 }} .steps=${STEPS}></tc-run-receipt>`,
+    html`<tc-run-receipt agent="Invoice matcher" locale="en-US" .runId=${"run_8f2c"} .at=${Date.UTC(2026, 10, 3, 9, 14)} .duration=${48_600} .models=${MODELS} .tools=${TOOLS} .lookups=${{ count: 2, cost: 0.01 }} .steps=${STEPS}></tc-run-receipt>`,
   );
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 
 describe("tc-run-receipt", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: facts, line-item tables with captions, and totals`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rrc");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".ui-rrc__id"))).toBe("run_8f2c");
-      expect(text(el.querySelector(".ui-rrc__status"))).toBe("Succeeded");
-      expect([...el.querySelectorAll("caption")].map(text)).toEqual(["Models", "Tools", "Other"]);
-      const first = el.querySelector(".ui-rrc__models tbody tr")!;
-      expect(text(first.querySelector("th"))).toBe("large-1");
-      expect([...first.querySelectorAll("td")].map(text)).toEqual(["6", "48,200", "3,140", "31,600", "$0.31"]);
-      expect([...el.querySelectorAll(".ui-rrc__sum")].map((d) => `${text(d.querySelector("dt"))} ${text(d.querySelector("dd"))}`)).toEqual(["Subtotal $0.35", "Cache savings -$0.09", "Total $0.26"]);
-      expect(text(el.querySelector(".ui-rrc__head-total"))).toBe("$0.26");
-      expect(text(el.querySelector(".ui-rrc__costliest"))).toBe("Costliest step Match purchase order lines $0.20 · 57% of the total");
-    });
-  }
+  test(`facts, line-item tables with captions, and totals`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rrc");
+    expect(el.dataset.tc).toBe("");
+    expect(text(el.querySelector(".ui-rrc__id"))).toBe("run_8f2c");
+    expect(text(el.querySelector(".ui-rrc__status"))).toBe("Succeeded");
+    expect([...el.querySelectorAll("caption")].map(text)).toEqual(["Models", "Tools", "Other"]);
+    const first = el.querySelector(".ui-rrc__models tbody tr")!;
+    expect(text(first.querySelector("th"))).toBe("large-1");
+    expect([...first.querySelectorAll("td")].map(text)).toEqual(["6", "48,200", "3,140", "31,600", "$0.31"]);
+    expect([...el.querySelectorAll(".ui-rrc__sum")].map((d) => `${text(d.querySelector("dt"))} ${text(d.querySelector("dd"))}`)).toEqual(["Subtotal $0.35", "Cache savings -$0.09", "Total $0.26"]);
+    expect(text(el.querySelector(".ui-rrc__head-total"))).toBe("$0.26");
+    expect(text(el.querySelector(".ui-rrc__costliest"))).toBe("Costliest step Match purchase order lines $0.20 · 57% of the total");
+  });
 
   test("receiptTotals and a sub-cent amount keep their precision", async () => {
     expect(receiptTotals({ models: MODELS, tools: TOOLS, lookups: { count: 2, cost: 0.01 } })).toEqual({ subtotal: 0.3124 + 0.0211 + 0.0045 + 0.01, savings: 0.0853, total: 0.3124 + 0.0211 + 0.0045 + 0.01 - 0.0853 });
@@ -132,12 +130,11 @@ describe("tc-run-receipt", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make(look);
+        const el = await make();
         el.status = "failed";
         await finish(el.parentElement!);
         const r = await axe.run(el);

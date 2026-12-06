@@ -1,5 +1,5 @@
-// Trenchcoat UI kit for Adobe XD: Plugins › Trenchcoat UI Kit › Build kit… asks which categories, looks and themes to
-// build, then draws them as artboards – one per category per look and theme – and adds the colours and type scale to
+// Trenchcoat UI kit for Adobe XD: Plugins › Trenchcoat UI Kit › Build kit… asks which categories and themes to
+// build, then draws them as artboards – one per category per theme – and adds the colours and type scale to
 // the Assets panel. The components themselves come from kit/ (made by xd-kit/extract.mjs).
 const scenegraph = require("scenegraph");
 const commands = require("commands");
@@ -30,7 +30,7 @@ const h = (tag, props = {}, ...children) => {
 function ask(index) {
   const cats = index.categories.map((c) => ({ name: c, count: index.components.filter((x) => x.category === c).length }));
   const catBoxes = cats.map((c) => h("input", { type: "checkbox", checked: true, value: c.name }));
-  const variantBoxes = VARIANTS.map((v) => h("input", { type: "checkbox", checked: v === "standard-light", value: v }));
+  const variantBoxes = VARIANTS.map((v) => h("input", { type: "checkbox", checked: v === "light", value: v }));
   const assetsBox = h("input", { type: "checkbox", checked: true });
   const sans = h("input", { type: "text", value: DEFAULT_FONTS.sans, style: { width: "160px" } });
   const mono = h("input", { type: "text", value: DEFAULT_FONTS.mono, style: { width: "160px" } });
@@ -57,7 +57,7 @@ function ask(index) {
     h("h2", {}, "Categories"),
     h("div", { className: "row" }, all, none),
     h("div", { className: "row", style: { flexWrap: "wrap" } }, cats.map((c, i) => h("label", { className: "row", style: { width: "240px", alignItems: "center" } }, catBoxes[i], h("span", {}, `${c.name} (${c.count})`)))),
-    h("h2", {}, "Looks and themes"),
+    h("h2", {}, "Themes"),
     h("div", { className: "row", style: { flexWrap: "wrap" } }, VARIANTS.map((v, i) => h("label", { className: "row", style: { width: "240px", alignItems: "center" } }, variantBoxes[i], h("span", {}, VARIANT_LABEL[v])))),
     h("h2", {}, "Fonts"),
     h("label", { className: "row" }, h("span", { style: { width: "60px" } }, "Text"), sans),

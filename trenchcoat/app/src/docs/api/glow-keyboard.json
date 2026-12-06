@@ -28,14 +28,6 @@
      "default": "\"AI chat input above a glass keyboard and a moving colour gradient\"",
      "description": "Accessible name of the scene (the host is a group)",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -107,7 +99,6 @@
    ],
    "hides": [
     "children",
-    "look",
     "onSubmit"
    ],
    "events": {
@@ -432,7 +423,7 @@
   "windowed": false
  },
  "size": {
-  "min": 39533,
-  "gzip": 13179
+  "min": 38030,
+  "gzip": 12817
  }
 }

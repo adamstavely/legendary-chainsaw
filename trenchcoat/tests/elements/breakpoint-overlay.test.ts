@@ -1,7 +1,7 @@
 /*
  * <tc-breakpoint-overlay> in real browsers: the breakpoint in force (min-widths stacking, ranges, none), following an
  * element's width, opening and closing (the badge, the hotkey, Escape, Close), the ruler, the events, the helpers, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -28,8 +28,8 @@ const RANGES = [
 ];
 
 /** A box of a given width and an overlay following it */
-async function make(width: number, opts: { floating?: boolean; look?: string } = {}) {
-  const wrap = await fixture<HTMLElement>(html`<div data-look=${opts.look ?? "standard"}>
+async function make(width: number, opts: { floating?: boolean } = {}) {
+  const wrap = await fixture<HTMLElement>(html`<div data-tc>
     <div id="box" style=${`width: ${width}px; height: 120px`}></div>
     <tc-breakpoint-overlay ?floating=${opts.floating ?? true} .hotkey=${false}></tc-breakpoint-overlay>
   </div>`);
@@ -212,18 +212,16 @@ describe("tc-breakpoint-overlay", () => {
     host.remove();
   });
 
-  test("axe: no violations, open and as a card, in both looks and themes", async () => {
-    for (const look of ["standard", "clean"]) {
-      for (const scheme of ["light", "dark"]) {
-        const { wrap, el } = await make(600, { look });
-        wrap.style.background = "Canvas";
-        wrap.style.colorScheme = scheme;
-        el.open = true;
-        await settle();
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => v.id)).toEqual([]);
-        cleanup();
-      }
+  test("axe: no violations, open and as a card, in both themes", async () => {
+    for (const scheme of ["light", "dark"]) {
+      const { wrap, el } = await make(600, {});
+      wrap.style.background = "Canvas";
+      wrap.style.colorScheme = scheme;
+      el.open = true;
+      await settle();
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => v.id)).toEqual([]);
+      cleanup();
     }
     const { wrap } = await make(600, { floating: false });
     const { violations } = await axe.run(wrap);

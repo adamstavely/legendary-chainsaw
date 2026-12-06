@@ -1,7 +1,7 @@
 /*
  * <tc-person-hovercard> in real browsers: the trigger (a link inside, or its own over text), opening on focus, hover
  * and tap, the card's contents and safe links, Escape, the actions, looking people up (resolve, the event, caching,
- * Retry), the time-zone helpers, the React wrapper and axe in both looks and both themes.
+ * Retry), the time-zone helpers, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -250,10 +250,10 @@ describe("tc-person-hovercard", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the card open`, async () => {
+    test(`axe (${theme}): no violations, with the card open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); color: var(--tc-text-primary)">
         <p>Ask <tc-person-hovercard .person=${MIRA} .now=${NOW}><a href="#m" style="color: var(--tc-accent-text)">Mira Lindqvist</a></tc-person-hovercard> or
-        <tc-person-hovercard look="clean" .person=${{ ...MIRA, id: "h", name: "Hana Sato", status: { state: "away" } }} .now=${NOW}>Hana Sato</tc-person-hovercard>.</p>
+        <tc-person-hovercard .person=${{ ...MIRA, id: "h", name: "Hana Sato", status: { state: "away" } }} .now=${NOW}>Hana Sato</tc-person-hovercard>.</p>
       </div>`);
       wrap.querySelector<TcPersonHovercard>("tc-person-hovercard")!.openCard();
       await finish(wrap);

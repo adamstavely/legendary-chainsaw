@@ -1,7 +1,7 @@
 /*
  * <tc-moderation-queue> in real browsers: the item (reason, policy, conversation with the reported reply), decisions by
  * button and key, the note needed to remove or restrict, moving on, Undo, controlled use, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -54,29 +54,27 @@ const typeNote = (el: Element, text: string) => {
   note(el).value = text;
   note(el).dispatchEvent(new Event("input", { bubbles: true }));
 };
-const make = (look: "standard" | "clean" = "standard") =>
-  fixture<TcModerationQueue>(html`<tc-moderation-queue look=${look} description="Policy questions, this week" .items=${ITEMS} locale="en-GB"></tc-moderation-queue>`);
+const make = () =>
+  fixture<TcModerationQueue>(html`<tc-moderation-queue description="Policy questions, this week" .items=${ITEMS} locale="en-GB"></tc-moderation-queue>`);
 
 describe("tc-moderation-queue", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the item – who reported it, the policy, the conversation with the reported reply marked – and progress`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("mdq");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-mdq__waiting")!.textContent).toBe("3 waiting");
-      expect(el.querySelector(".ui-mdq__where")!.textContent).toBe("Item 1 of 3 · 0 decided");
-      const item = el.querySelector("article.ui-mdq__item")!;
-      expect(document.getElementById(item.getAttribute("aria-labelledby")!)!.textContent).toBe("Unsafe advice");
-      expect(el.querySelector(".ui-mdq__who")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Reported by Tom Becker");
-      expect(el.querySelector(".ui-mdq__policy-name")!.textContent).toBe("May break: Financial advice policy");
-      const turns = [...el.querySelectorAll(".ui-mdq__turn")];
-      expect(turns.map((t) => t.hasAttribute("data-reported"))).toEqual([false, true]);
-      expect(turns[1].querySelector(".ui-mdq__author")!.textContent).toBe("Policy Q&AReported reply");
-      expect(el.querySelector(".ui-mdq__turns")!.getAttribute("aria-label")).toBe("Conversation");
-      expect([...el.querySelectorAll(".ui-mdq__decide")].map((b) => b.getAttribute("aria-keyshortcuts"))).toEqual(["K", "R", "U", "E"]);
-      expect(decideBtn(el, "restrict").textContent!.replace(/\s+/g, " ").trim()).toBe("Restrict user Jordan EllisU");
-    });
-  }
+  test(`the item – who reported it, the policy, the conversation with the reported reply marked – and progress`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("mdq");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-mdq__waiting")!.textContent).toBe("3 waiting");
+    expect(el.querySelector(".ui-mdq__where")!.textContent).toBe("Item 1 of 3 · 0 decided");
+    const item = el.querySelector("article.ui-mdq__item")!;
+    expect(document.getElementById(item.getAttribute("aria-labelledby")!)!.textContent).toBe("Unsafe advice");
+    expect(el.querySelector(".ui-mdq__who")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Reported by Tom Becker");
+    expect(el.querySelector(".ui-mdq__policy-name")!.textContent).toBe("May break: Financial advice policy");
+    const turns = [...el.querySelectorAll(".ui-mdq__turn")];
+    expect(turns.map((t) => t.hasAttribute("data-reported"))).toEqual([false, true]);
+    expect(turns[1].querySelector(".ui-mdq__author")!.textContent).toBe("Policy Q&AReported reply");
+    expect(el.querySelector(".ui-mdq__turns")!.getAttribute("aria-label")).toBe("Conversation");
+    expect([...el.querySelectorAll(".ui-mdq__decide")].map((b) => b.getAttribute("aria-keyshortcuts"))).toEqual(["K", "R", "U", "E"]);
+    expect(decideBtn(el, "restrict").textContent!.replace(/\s+/g, " ").trim()).toBe("Restrict user Jordan EllisU");
+  });
 
   test("an automatic flag shows the classifier and its score in a word and a number", async () => {
     const el = await make();
@@ -261,10 +259,10 @@ describe("tc-moderation-queue", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-moderation-queue description="Policy questions, this week" .items=${ITEMS} locale="en-GB"></tc-moderation-queue>
-        <tc-moderation-queue look="clean" .items=${ITEMS} .index=${1}></tc-moderation-queue>
+        <tc-moderation-queue .items=${ITEMS} .index=${1}></tc-moderation-queue>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcModerationQueue>("tc-moderation-queue");
       // One asking for a note, one with a decision shown

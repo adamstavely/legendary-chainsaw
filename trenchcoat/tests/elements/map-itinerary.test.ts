@@ -1,7 +1,7 @@
 /*
  * <tc-map-itinerary> in real browsers: the days as tabs, each day's stops in order, the map drawn from coordinates,
  * picking a stop on either side, the tabs', list's and markers' keyboards, fitting to the day or the trip, map tiles
- * only on request, the narrow layout, the React wrapper and axe in both looks and both themes.
+ * only on request, the narrow layout, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -42,7 +42,7 @@ const tab = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-da
 const opt = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-mit__stops [data-stop="${id}"]`)!;
 const marker = (el: Element, id: string) => el.querySelector<SVGGElement>(`[data-marker="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") => fixture<TcMapItinerary>(html`<tc-map-itinerary look=${look} heading="Lisbon visit" .days=${DAYS}></tc-map-itinerary>`);
+const make = () => fixture<TcMapItinerary>(html`<tc-map-itinerary heading="Lisbon visit" .days=${DAYS}></tc-map-itinerary>`);
 
 describe("tc-map-itinerary", () => {
   test("mercator: the world as 0–1, x east and y south", () => {
@@ -52,44 +52,42 @@ describe("tc-map-itinerary", () => {
     expect(mercator(-60, 0)[1]).toBeGreaterThan(0.5);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: day tabs, the first day's stops in order, and its markers on the map`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("mit");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-mit__count")!.textContent).toBe("2 days · 6 stops");
-      const tabs = el.querySelectorAll('[role="tab"]');
-      expect(tabs).toHaveLength(2);
-      expect(tab(el, "d1").getAttribute("aria-selected")).toBe("true");
-      const panel = el.querySelector('[role="tabpanel"]')!;
-      expect(panel.getAttribute("aria-labelledby")).toBe(tab(el, "d1").id);
-      expect(tab(el, "d1").getAttribute("aria-controls")).toBe(panel.id);
-      const box = el.querySelector('[role="listbox"]')!;
-      expect(document.getElementById(box.getAttribute("aria-labelledby")!)!.textContent).toContain("Day 1");
-      expect(box.querySelectorAll('[role="option"]')).toHaveLength(3);
-      expect(opt(el, "hotel").querySelector(".ui-mit__stop-name")!.textContent).toBe("1. Hotel Avenida");
-      expect(opt(el, "hotel").querySelector(".ui-mit__kind")!.textContent).toBe("Stay");
-      expect(opt(el, "hotel").querySelector(".ui-mit__travel")).toBeNull();
-      expect(opt(el, "market").querySelector(".ui-mit__travel")!.textContent).toBe("Getting there: 15 min walk");
-      expect(opt(el, "market").querySelector(".ui-mit__duration")!.textContent).toBe("1 h");
-      expect(opt(el, "square").querySelector(".ui-mit__note")!.textContent).toBe("Meet at the arch");
-      // The map: the day's three markers, the other day muted and hidden from screen readers
-      const map = el.querySelector('svg[role="group"]')!;
-      expect(map.getAttribute("aria-label")).toBe("Map of Day 1");
-      expect(map.querySelectorAll(".ui-mit__marker")).toHaveLength(3);
-      expect(marker(el, "market").getAttribute("aria-label")).toBe("2. Time Out Market, 13:00");
-      expect(map.querySelectorAll(".ui-mit__day--muted .ui-mit__dot")).toHaveLength(2);
-      expect(map.querySelector(".ui-mit__day--muted")!.getAttribute("aria-hidden")).toBe("true");
-      expect(map.querySelectorAll(".ui-mit__route--current")).toHaveLength(1);
-      // One tab stop each: tabs, stops, markers
-      expect(el.querySelectorAll('[role="tab"][tabindex="0"]')).toHaveLength(1);
-      expect(box.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(map.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      // No tiles and no prompt without tileUrl
-      expect(el.querySelector(".ui-mit__tile, .ui-mit__tiles-ask")).toBeNull();
-      expect(el.querySelectorAll(".ui-mit__grid line").length).toBeGreaterThan(0);
-    });
-  }
+  test(`day tabs, the first day's stops in order, and its markers on the map`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("mit");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-mit__count")!.textContent).toBe("2 days · 6 stops");
+    const tabs = el.querySelectorAll('[role="tab"]');
+    expect(tabs).toHaveLength(2);
+    expect(tab(el, "d1").getAttribute("aria-selected")).toBe("true");
+    const panel = el.querySelector('[role="tabpanel"]')!;
+    expect(panel.getAttribute("aria-labelledby")).toBe(tab(el, "d1").id);
+    expect(tab(el, "d1").getAttribute("aria-controls")).toBe(panel.id);
+    const box = el.querySelector('[role="listbox"]')!;
+    expect(document.getElementById(box.getAttribute("aria-labelledby")!)!.textContent).toContain("Day 1");
+    expect(box.querySelectorAll('[role="option"]')).toHaveLength(3);
+    expect(opt(el, "hotel").querySelector(".ui-mit__stop-name")!.textContent).toBe("1. Hotel Avenida");
+    expect(opt(el, "hotel").querySelector(".ui-mit__kind")!.textContent).toBe("Stay");
+    expect(opt(el, "hotel").querySelector(".ui-mit__travel")).toBeNull();
+    expect(opt(el, "market").querySelector(".ui-mit__travel")!.textContent).toBe("Getting there: 15 min walk");
+    expect(opt(el, "market").querySelector(".ui-mit__duration")!.textContent).toBe("1 h");
+    expect(opt(el, "square").querySelector(".ui-mit__note")!.textContent).toBe("Meet at the arch");
+    // The map: the day's three markers, the other day muted and hidden from screen readers
+    const map = el.querySelector('svg[role="group"]')!;
+    expect(map.getAttribute("aria-label")).toBe("Map of Day 1");
+    expect(map.querySelectorAll(".ui-mit__marker")).toHaveLength(3);
+    expect(marker(el, "market").getAttribute("aria-label")).toBe("2. Time Out Market, 13:00");
+    expect(map.querySelectorAll(".ui-mit__day--muted .ui-mit__dot")).toHaveLength(2);
+    expect(map.querySelector(".ui-mit__day--muted")!.getAttribute("aria-hidden")).toBe("true");
+    expect(map.querySelectorAll(".ui-mit__route--current")).toHaveLength(1);
+    // One tab stop each: tabs, stops, markers
+    expect(el.querySelectorAll('[role="tab"][tabindex="0"]')).toHaveLength(1);
+    expect(box.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(map.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    // No tiles and no prompt without tileUrl
+    expect(el.querySelector(".ui-mit__tile, .ui-mit__tiles-ask")).toBeNull();
+    expect(el.querySelectorAll(".ui-mit__grid line").length).toBeGreaterThan(0);
+  });
 
   test("markers sit where the coordinates say: west is left, north is up", async () => {
     const el = await make();
@@ -304,10 +302,10 @@ describe("tc-map-itinerary", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-map-itinerary description="Field visit" .days=${DAYS} stop="market" tile-url="https://tile.example.org/{z}/{x}/{y}.png"></tc-map-itinerary>
-        <tc-map-itinerary look="clean" .days=${[DAYS[1]]}></tc-map-itinerary>
+        <tc-map-itinerary .days=${[DAYS[1]]}></tc-map-itinerary>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

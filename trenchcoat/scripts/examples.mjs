@@ -54,8 +54,8 @@ async function everyElement(page, port) {
   if (!facePainted) return ["tc-agent-face painted nothing: the vendored face may have been left out of the package"];
   const { tags, missing } = await page.evaluate(() => ({
     tags: Number(document.body.dataset.tags),
-    // Upgraded: defined, and rendered (every element but the look provider marks its root with data-ui)
-    missing: [...document.querySelectorAll("#all > *")].filter((el) => !el.matches(":defined") || (el.localName !== "tc-look-provider" && !el.hasAttribute("data-ui"))).map((el) => el.localName),
+    // Upgraded: defined, and rendered (every element marks its root with data-ui)
+    missing: [...document.querySelectorAll("#all > *")].filter((el) => !el.matches(":defined") || !el.hasAttribute("data-ui")).map((el) => el.localName),
   }));
   return [tags < 100 && `all elements: only ${tags} tags in the manifest`, ...missing.map((t) => `all elements: ${t} didn't upgrade`)].filter(Boolean);
 }
@@ -101,8 +101,6 @@ async function check(page) {
   // Data table: renderCell from the app
   const arr = (await page.textContent('#table [data-cell="0-2"]'))?.trim();
   expect(arr === "€1200", `data-table: renderCell drew the cell (got ${arr})`);
-  // Look provider
-  expect((await page.getAttribute("#clean", "data-look")) === "clean", "look-provider: Clean below it");
   return problems;
 }
 

@@ -108,14 +108,6 @@
      "default": "false",
      "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -145,10 +137,7 @@
    "cssProperties": [
     {
      "name": "--tc-slider-thumb",
-     "value": "var(--tc-space-4)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-4)"
     }
    ],
    "tokens": [
@@ -467,7 +456,7 @@
   "windowed": false
  },
  "size": {
-  "min": 32008,
-  "gzip": 9201
+  "min": 30464,
+  "gzip": 8773
  }
 }

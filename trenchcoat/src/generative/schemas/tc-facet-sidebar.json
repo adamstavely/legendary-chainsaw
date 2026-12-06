@@ -52,7 +52,7 @@
     },
     "hints": {
       "type": "boolean",
-      "description": "Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row)"
+      "description": "Show a row of keyboard hints under the filters (the card's last row)"
     },
     "hideIcon": {
       "type": "boolean",

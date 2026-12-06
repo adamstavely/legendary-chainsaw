@@ -84,7 +84,7 @@ describe("tc-ghosted-chat", () => {
       if (/\.dark\b|data-(?:tc-)?theme="dark"/.test(selector.replace(/\/\*[\s\S]*?\*\//g, ""))) expect(body.trim()).toBe("color-scheme: dark;");
     }
     const wrap = await fixture(html`<div data-tc-theme="dark"><tc-ghosted-chat></tc-ghosted-chat></div>`);
-    expect(getComputedStyle(wrap.querySelector(".ui-gc-bubble")!).backgroundColor).toBe("rgb(35, 35, 38)");
+    expect(getComputedStyle(wrap.querySelector(".ui-gc-bubble")!).backgroundColor).toBe("rgb(37, 37, 39)");
   });
 
   test("React wrapper: className is merged, DOM props reach the host, and the ref gets the host", async () => {

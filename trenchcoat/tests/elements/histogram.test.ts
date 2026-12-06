@@ -21,9 +21,9 @@ afterEach(cleanup);
 const VALUES = [1, 2, 2, 3, 3, 3, 4, 4, 5, 10];
 const DATA = VALUES.map((value) => ({ value }));
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcHistogram>(
-    html`<div style="width: 600px"><tc-histogram look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Assay turnaround" bin-width="2" .data=${o.data ?? DATA}></tc-histogram></div>`,
+    html`<div style="width: 600px"><tc-histogram ?bare=${o.bare} ?still=${o.still} heading="Assay turnaround" bin-width="2" .data=${o.data ?? DATA}></tc-histogram></div>`,
   ).then((w) => w.querySelector("tc-histogram")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-hst__bar")];
 const tipRows = (el: Element) => [...el.querySelectorAll(".tc-chart__tip-row")].map((r) => r.textContent!.replace(/\s+/g, " ").trim());

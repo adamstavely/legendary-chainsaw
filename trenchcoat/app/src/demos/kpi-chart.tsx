@@ -36,7 +36,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const series = useMemo(() => {
     const bump = (arr: number[], per: number) => arr.map((v, i) => (i === DAYS - 1 ? Math.round(v * 0.55 + tick * per) : v));
     return [
-      // No colours given: the lines take the look's --tc-chart-1…3 tokens, in both themes
+      // No colours given: the lines take the --tc-chart-1…3 tokens, in both themes
       { label: "Subscriptions", values: bump(BASE.subscriptions, 130) },
       { label: "Services", values: bump(BASE.services, 70) },
       { label: "One-off", values: bump(BASE.oneOff, 25) },

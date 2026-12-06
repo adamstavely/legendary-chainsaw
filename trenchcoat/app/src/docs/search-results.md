@@ -33,11 +33,11 @@ be replaced. Nothing here searches: the page answers `tc-search` and passes back
 6. **Actions** `.ui-srh__actions` – the page's buttons, then Collapse all or Expand all
 7. **Empty** `.ui-srh__empty` – before a search, no results, or an error
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-A page can set `--tc-srh-line-w`, the width kept for line numbers, and `--tc-srh-toggle`, the size of the three toggles.
-When the card is narrower than 300 px, the folder beside a file's name is left out.
+One white card with the header as its first row. A page can set `--tc-srh-line-w`, the width kept for line numbers,
+and `--tc-srh-toggle`, the size of the three toggles. When the card is narrower than 300 px, the folder beside a
+file's name is left out.
 
 ## Keyboard
 

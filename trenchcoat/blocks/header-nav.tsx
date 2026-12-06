@@ -11,7 +11,7 @@ import { HeaderNav as Base, headerNavInitials, type HeaderNavPanel, type HeaderN
  *   · the avatar – a round button (the person's image, or their initials on a tone) with an optional presence dot. It
  *     opens <ProfileMenu> – the account card – in a popover under it, aligned to its end
  * One popover is open at a time: opening one closes the others. Which one is open is the block's own state, or the
- * parent's through `open` / `defaultOpen` / `onOpenChange`. The look follows the nearest <LookProvider>, or `look`.
+ * parent's through `open` / `defaultOpen` / `onOpenChange`.
  */
 
 export type { HeaderNavPanel, HeaderNavPresence, HeaderNavTone, HeaderNavUser };

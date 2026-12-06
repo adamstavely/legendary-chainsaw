@@ -15,9 +15,9 @@ export { breakpointApplies, breakpointRange };
  * <tc-loupe> – a design-system inspector laid over a live page, for the people building it. Turn it on (⌘⇧L / Ctrl
  * Shift L, or `active`) and:
  *   · Components – every element that's one of the system's components (`selector`: [data-ds-component] and the
- *     library's own [data-ui]) gets an outline; point at one for a card with its name, where it lives, its size and
- *     look, and links to its docs, source and design file. The panel lists them all: pick one to scroll to it and keep
- *     its card up
+ *     library's own [data-ui]) gets an outline; point at one for a card with its name, where it lives, its size, and
+ *     links to its docs, source and design file. The panel lists them all: pick one to scroll to it and keep its card
+ *     up
  *   · Breakpoints – a ruler across the top of the window with each breakpoint marked and the window's width on it;
  *     the panel says which ones apply now
  *   · Layouts – flex and grid containers outlined, listed with their direction, gap and alignment; pick one to see it
@@ -30,7 +30,7 @@ export { breakpointApplies, breakpointRange };
  *
  * Floating (the default) the panel sits at the window's bottom right while it's on, and nothing shows while it's off
  * (unless `launcher`). With `floating` off it's an ordinary card in the page, with a button to start.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-loupe .components=${{ Button: { docs: "/docs/button", source: "https://github.com/…/button.ts" } }}></tc-loupe>
  */
@@ -523,13 +523,12 @@ export class TcLoupe extends TcElement {
   }
 
   private renderCard(f: Found) {
-    const look = f.el.getAttribute("data-look");
     const size = f.box ? `${Math.round(f.box.w)} × ${Math.round(f.box.h)}` : "";
     return html`<div class="ui-lpe__card" role="note" aria-label=${`${f.info.name} details`} style=${`left:${this.card!.x}px;top:${this.card!.y}px`}>
       <p class="ui-lpe__card-name">${f.info.name}</p>
       ${f.info.path ? html`<p class="ui-lpe__card-path">${f.info.path}</p>` : nothing}
       ${f.info.description ? html`<p class="ui-lpe__card-desc">${f.info.description}</p>` : nothing}
-      <p class="ui-lpe__card-meta">${size}${look ? html` · ${look === "clean" ? "Clean" : "Standard"} look` : nothing}</p>
+      <p class="ui-lpe__card-meta">${size}</p>
       ${f.info.links?.length
         ? html`<div class="ui-lpe__links">
             ${f.info.links.map((l) => {
@@ -697,7 +696,7 @@ export class TcLoupe extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="lpe"] {
+[data-ui="lpe"] {
   --tc-lpe-w: 340px;
   --tc-lpe-outline: var(--tc-status-info-solid);
   --tc-lpe-layout: var(--tc-tone-pink-solid);
@@ -722,10 +721,8 @@ export class TcLoupe extends TcElement {
 /* ----- The panel: floating at the window's corner, or a card in the page ----- */
 [data-ui="lpe"][floating] { position: fixed; z-index: var(--tc-z-toast); right: var(--tc-space-4); bottom: var(--tc-space-4); width: min(var(--tc-lpe-w), calc(100vw - 2 * var(--tc-space-4))); }
 [data-ui="lpe"]:not([floating]) { width: 100%; max-width: var(--tc-lpe-w); }
-:where([data-look="standard"], [data-look="standard"] *).ui-lpe__panel { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-lpe__body { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lpe__panel { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lpe__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-lpe__panel { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-lpe__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="lpe"][floating] .ui-lpe__panel { box-shadow: var(--tc-shadow-overlay); }
 .ui-lpe__body { display: grid; gap: var(--tc-space-3); max-height: min(70vh, 640px); overflow-y: auto; padding: var(--tc-space-3); scrollbar-width: thin; }
 [data-ui="lpe"]:not([floating]) .ui-lpe__body { max-height: none; }

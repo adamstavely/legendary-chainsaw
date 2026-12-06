@@ -1,8 +1,8 @@
 // The canvas reads Trenchcoat from its source in ../trenchcoat, the way the gallery does, so it always shows the
 // elements as they are on this branch – never a stale build.
 //
-//   · "@adamstavely/trenchcoat/<slug>" resolves to src/elements/<slug>.ts (and the package root, tokens.css and the
-//     look provider to their sources)
+//   · "@adamstavely/trenchcoat/<slug>" resolves to src/elements/<slug>.ts (and the package root and tokens.css to
+//     their sources)
 //   · "virtual:tc-examples" maps each piece's slug to a loader for its live example, made from the ```html block on
 //     its docs page (app/src/docs/<slug>.md). Each example becomes a module: the markup, plus a setup function that
 //     runs the snippet's script against the card it renders in (see src/data/examples.ts)
@@ -109,7 +109,6 @@ export function trenchcoat(root: string): Plugin {
       if (id.startsWith(EXAMPLE)) return `\0${id}`;
       if (id === "@adamstavely/trenchcoat") return join(elements, "index.ts");
       if (id === "@adamstavely/trenchcoat/tokens.css") return join(root, "tokens/tokens.css");
-      if (id === "@adamstavely/trenchcoat/look-provider") return join(elements, "internal/look.ts");
       const m = id.match(/^@adamstavely\/trenchcoat\/([a-z0-9-]+)$/);
       if (m && existsSync(join(elements, `${m[1]}.ts`))) return join(elements, `${m[1]}.ts`);
     },
@@ -145,7 +144,7 @@ export function trenchcoat(root: string): Plugin {
         const snippet = htmlSnippet(readFileSync(file, "utf8"));
         if (snippet === null) throw new Error(`${slug}.md has no html example`);
         const example = parseSnippet(snippet);
-        const exists = (tag: string) => tag === "look-provider" || existsSync(join(elements, `${tag}.ts`));
+        const exists = (tag: string) => existsSync(join(elements, `${tag}.ts`));
         return exampleModule({ ...example, imports: [...example.imports, ...elementImports(example, exists)] });
       }
     },

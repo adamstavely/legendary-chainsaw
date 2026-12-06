@@ -294,14 +294,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -385,45 +377,27 @@
    "cssProperties": [
     {
      "name": "--tc-cdl-up",
-     "value": "var(--tc-status-success-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-solid)"
     },
     {
      "name": "--tc-cdl-down",
-     "value": "var(--tc-status-danger-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-solid)"
     },
     {
      "name": "--tc-cdl-ma-1",
-     "value": "var(--tc-text-primary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-primary)"
     },
     {
      "name": "--tc-cdl-ma-2",
-     "value": "var(--tc-text-muted)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-muted)"
     },
     {
      "name": "--tc-cdl-ma-3",
-     "value": "var(--tc-plot-zero)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-plot-zero)"
     },
     {
      "name": "--tc-cdl-stroke",
-     "value": "1.5px",
-     "looks": [
-      "both"
-     ]
+     "value": "1.5px"
     }
    ],
    "tokens": [
@@ -870,7 +844,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "internal/chart/element",
      "internal/base",
      "internal/chart/annotations",
      "tokens.css"
@@ -1026,7 +999,7 @@
   "windowed": false
  },
  "size": {
-  "min": 105855,
-  "gzip": 35714
+  "min": 104830,
+  "gzip": 35724
  }
 }

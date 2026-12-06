@@ -9,7 +9,7 @@
 The full-page and empty states as one illustration – nothing found, first use, offline, something wrong, page not found, link expired, no access, access requested, session expired, limit reached, maintenance, coming soon, not available in your region and AI unavailable – each its own small scene with a colour, finite motion and words that follow the status unless `caption` sets its own
 
 - **Element:** `<tc-page-state>`
-- **Size:** 10.0 KB gzip · 36.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -71,11 +71,11 @@ Words follow the status unless `caption` sets its own. `nothing-found`, `somethi
 4. **Frame** `.ui-pgs-frame` – the 3 : 2 box holding the scene and its words; the image when there are actions
 5. **Actions** `.ui-pgs-actions` – the call to action: `.ui-pgs-btn` buttons or links (`data-variant` primary or secondary), then the page's `slot="actions"` children
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting, and each status has its own colour – slate, blue, amber or purple. It has no background of its own,
-so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting, and each status has its own colour – slate, blue, amber or purple. It has no background of its own, so
+it takes on whatever it sits on.
 
 ## Usage
 
@@ -294,7 +294,7 @@ An image's children are hidden from screen readers, so with a call to action the
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -339,17 +339,16 @@ An image's children are hidden from screen readers, so with a call to action the
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 24.7 KB | 6.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| **This piece alone** | 24.7 KB | 6.7 KB |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/page-state-actions` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **36.6 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 56.3 KB | 16.4 KB |
+| **Added to a page that already has Lit** | **35.2 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 51.4 KB | 15.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -357,9 +356,9 @@ An image's children are hidden from screen readers, so with a call to action the
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 18 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.5 ms | default properties; includes adding its CSS to the document |
+| First render | **0.6 ms** | the gallery demo's data, 18 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 6.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -26,7 +26,7 @@
     },
     "actionLabel": {
       "type": "string",
-      "description": "Label of a button on the tray (Clean: in the card's last row), e.g. \"New chat\" – it fires tc-action"
+      "description": "Label of a button in the card's last row, e.g. \"New chat\" – it fires tc-action"
     },
     "warnAt": {
       "type": "number",

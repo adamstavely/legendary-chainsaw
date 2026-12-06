@@ -118,14 +118,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -166,24 +158,15 @@
    "cssProperties": [
     {
      "name": "--tc-quality-trend-band",
-     "value": "0.14",
-     "looks": [
-      "both"
-     ]
+     "value": "0.14"
     },
     {
      "name": "--tc-quality-trend-tip-w",
-     "value": "220px",
-     "looks": [
-      "both"
-     ]
+     "value": "220px"
     },
     {
      "name": "--tc-quality-trend-pin",
-     "value": "22px",
-     "looks": [
-      "both"
-     ]
+     "value": "22px"
     }
    ],
    "tokens": [
@@ -653,7 +636,7 @@
   "windowed": false
  },
  "size": {
-  "min": 35623,
-  "gzip": 11389
+  "min": 33941,
+  "gzip": 10971
  }
 }

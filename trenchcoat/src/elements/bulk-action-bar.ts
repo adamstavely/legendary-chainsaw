@@ -274,15 +274,13 @@ export class TcBulkActionBar extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bab"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bab"] {
+[data-ui="bab"] {
   display: block; box-sizing: border-box; width: 100%; container-type: inline-size;
   font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
 }
 [data-ui="bab"] *, [data-ui="bab"] *::before, [data-ui="bab"] *::after { box-sizing: border-box; }
 [data-ui="bab"][sticky] { position: sticky; bottom: var(--tc-space-2); z-index: 1; }
 .ui-bab__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bab"] .ui-bab__bar { background: var(--tc-surface-on-tray); }
 .ui-bab__count, .ui-bab__question, .ui-bab__done { font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; }
 .ui-bab__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1); }
 .ui-bab__quiet { margin-inline-start: auto; }

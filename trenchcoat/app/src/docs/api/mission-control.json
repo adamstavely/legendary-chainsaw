@@ -100,14 +100,6 @@
      "default": "false",
      "description": "Lanes view: a task's details show Open, which fires tc-open",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -486,9 +478,7 @@
     "via": [
      "agent-tree",
      "internal/base",
-     "internal/agent-tree-parts",
      "agent-lanes",
-     "internal/mission",
      "decision-inbox",
      "segmented-control",
      "tokens.css"
@@ -718,7 +708,7 @@
   "windowed": false
  },
  "size": {
-  "min": 183576,
-  "gzip": 46440
+  "min": 153871,
+  "gzip": 42696
  }
 }

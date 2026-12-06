@@ -33,7 +33,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  *     hatched; `trend` draws a least-squares line, `shade-weekends` shades date categories on a weekend
  *   · `sync` (on every chart): charts with the same name follow each other's pointer, matched by category
  *   · one tab stop: arrows move bar to bar, each read with its category, series and value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-bar-chart heading="Reviews closed" .data=${[{ x: "Mon", y: 12 }, { x: "Tue", y: 18 }]}></tc-bar-chart>
  */
@@ -129,6 +129,11 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
     shown: null as Set<number> | null,
     showValues: false,
   };
+
+  /** Several series: the table and CSV have a row per category and a column per series */
+  protected override pivotSeries() {
+    return true;
+  }
 
   protected override defaultHeight(w: number) {
     if (this.pop && this.horizontal) return Math.max(150, Math.min(380, this.data.length * 28 + 30));

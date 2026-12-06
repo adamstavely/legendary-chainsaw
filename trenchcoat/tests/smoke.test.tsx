@@ -10,7 +10,7 @@ import { Component, Profiler, StrictMode, type ReactNode } from "react";
 import { act, render } from "@testing-library/react";
 import { afterAll, afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { writeFileSync } from "node:fs";
-import { ENTRIES, type Variant } from "../app/src/registry";
+import { ENTRIES } from "../app/src/registry";
 import { BUDGET_FILE, KNOWN_ISSUES, readBudgets } from "./known-issues";
 
 // Step one frame at a time: act() batches every update inside a step into one commit,
@@ -65,24 +65,22 @@ class Boundary extends Component<{ children: ReactNode }, { error: Error | null 
 const SLOW: Record<string, number> = {
   // Measures each row of the components it frames – getComputedStyle per row and per parent, 19 calls: about 11 s
   // locally and over 30 s on a CI runner
-  "illustrations/inspect-frame:standard": 120_000,
+  "illustrations/inspect-frame": 120_000,
 };
 
-const cases = ENTRIES.flatMap((entry) =>
-  (Object.keys(entry.load) as Variant[]).filter(() => entry.Demo).map((variant) => ({ entry, variant, key: `${entry.id}:${variant}` })),
-);
+const cases = ENTRIES.filter((entry) => entry.Demo).map((entry) => ({ entry, key: entry.id }));
 
 describe("smoke", () => {
   test("every gallery entry has a demo", () => {
     expect(ENTRIES.filter((e) => !e.Demo).map((e) => e.id)).toEqual([]);
   });
 
-  for (const { entry, variant, key } of cases) {
+  for (const { entry, key } of cases) {
     const known = KNOWN_ISSUES[key];
     const run = known ? test.fails : test;
 
     run(`${key}${known ? ` – known: ${known}` : ""}`, async () => {
-      const ui = await entry.load[variant]!();
+      const ui = await entry.load();
       const Demo = entry.Demo!;
       let commits = 0;
 

@@ -46,14 +46,13 @@ alone.
 4. **Name** `.tc-chart__value` – on a chip of the card's colour `.ui-nwg__chip` beside the node
 5. **Tooltip** `.tc-chart__tip` – the node's name, group, number of links and who it's linked to
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Groups take `--tc-plot-ink-1` to `--tc-plot-ink-6`;
-without groups the emphasised node takes `--tc-plot-accent` and the rest `--tc-plot-rest`. Links use
-`--tc-nwg-link` (by default `--tc-plot-line-rest`); nodes are parted by a ring of `--tc-plot-bg`. Names sit on chips
-of the card's colour, never on a node or across a line. `still` (or the system's reduced-motion setting) draws
-everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Groups take
+`--tc-plot-ink-1` to `--tc-plot-ink-6`; without groups the emphasised node takes `--tc-plot-accent` and the rest
+`--tc-plot-rest`. Links use `--tc-nwg-link` (by default `--tc-plot-line-rest`); nodes are parted by a ring of
+`--tc-plot-bg`. Names sit on chips of the card's colour, never on a node or across a line. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

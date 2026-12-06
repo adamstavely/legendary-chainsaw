@@ -35,10 +35,6 @@ export class EvidenceGallery {
   @Input() set subtitle(v: TcEvidenceGallery["subtitle"]) {
     this.#el.subtitle = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcEvidenceGallery["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Another filter was picked ({ filter }: EvidenceFilterChange); cancelable – prevented, `filter` stays
    * Types $event; the element dispatches the event itself.

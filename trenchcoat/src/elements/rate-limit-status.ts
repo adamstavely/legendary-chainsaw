@@ -17,7 +17,7 @@ import "./sparkline";
  *   · the headroom is the fullest of the three meters: under 70% is Plenty, under 100% Near limit, at or over it Limited
  *   · the countdown comes from `now`, or the element's own clock, which ticks once a second while a row is limited
  *   · the sort is a native select; changing it fires a cancelable tc-sort-change ({ sort })
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-rate-limit-status .rows=${[{ id: "l1", provider: "Model provider", model: "large-1", tier: "Tier 3",
  *     requests: { used: 4200, limit: 5000 }, inputTokens: { used: 610000, limit: 800000 } }]}></tc-rate-limit-status>
@@ -319,24 +319,8 @@ export class TcRateLimitStatus extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rlst"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rlst"] {
+/* One quiet white card */
+[data-ui="rlst"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -356,8 +340,7 @@ export class TcRateLimitStatus extends TcElement {
 [data-ui="rlst"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="rlst"] p { margin: 0; }
 [data-ui="rlst"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rlst"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rlst__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="rlst"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-rlst__card { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
 /* Tones */
 [data-ui="rlst"] [data-tone="success"] { --tc-rlst-tone: var(--tc-status-success-fg); --tc-rlst-tone-bg: var(--tc-status-success-bg); }
@@ -377,7 +360,6 @@ export class TcRateLimitStatus extends TcElement {
 .ui-rlst__row-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); }
 .ui-rlst__name { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-1-5); margin-right: auto; min-width: 0; }
 .ui-rlst__model { color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rlst__model { font-weight: var(--tc-font-weight-medium); }
 .ui-rlst__provider { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-rlst__tier { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size); white-space: nowrap; }
 .ui-rlst__headroom { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-rlst-tone-bg); color: var(--tc-rlst-tone); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; font-variant-numeric: tabular-nums; }

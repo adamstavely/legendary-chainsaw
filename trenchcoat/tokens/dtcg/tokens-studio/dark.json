@@ -1,9 +1,9 @@
 {
-  "$description": "Trenchcoat's Standard look in the dark theme: every semantic and pattern token. Aliases point at primitives.json.",
+  "$description": "Trenchcoat in the dark theme: every semantic and pattern token. Aliases point at primitives.json.",
   "text": {
     "strong": {
       "$type": "color",
-      "$value": "{zinc.50}",
+      "$value": "#ffffff",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-text-strong"
@@ -12,7 +12,7 @@
     },
     "primary": {
       "$type": "color",
-      "$value": "{zinc.100}",
+      "$value": "#ffffffe6",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-text-primary"
@@ -21,7 +21,7 @@
     },
     "secondary": {
       "$type": "color",
-      "$value": "{zinc.300}",
+      "$value": "#ffffffa8",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-text-secondary"
@@ -30,7 +30,7 @@
     },
     "muted": {
       "$type": "color",
-      "$value": "{zinc.450}",
+      "$value": "#ffffff85",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-text-muted"
@@ -39,7 +39,7 @@
     },
     "disabled": {
       "$type": "color",
-      "$value": "{zinc.600}",
+      "$value": "#ffffff4d",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-text-disabled"
@@ -48,7 +48,7 @@
     },
     "placeholder": {
       "$type": "color",
-      "$value": "{zinc.475}",
+      "$value": "#ffffff80",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-text-placeholder"
@@ -66,7 +66,7 @@
     },
     "on-inverse": {
       "$type": "color",
-      "$value": "{zinc.950}",
+      "$value": "#161618",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-text-on-inverse"
@@ -77,7 +77,7 @@
   "icon": {
     "muted": {
       "$type": "color",
-      "$value": "{zinc.500}",
+      "$value": "#ffffff75",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-icon-muted"
@@ -88,7 +88,7 @@
   "surface": {
     "base": {
       "$type": "color",
-      "$value": "{zinc.950}",
+      "$value": "#141416",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-base"
@@ -97,7 +97,7 @@
     },
     "raised": {
       "$type": "color",
-      "$value": "{zinc.900}",
+      "$value": "{zinc.875}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-raised"
@@ -106,7 +106,7 @@
     },
     "overlay": {
       "$type": "color",
-      "$value": "{zinc.850}",
+      "$value": "#252527",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-overlay"
@@ -115,7 +115,7 @@
     },
     "sunken": {
       "$type": "color",
-      "$value": "{zinc.950}",
+      "$value": "{zinc.925}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-sunken"
@@ -124,7 +124,7 @@
     },
     "tray": {
       "$type": "color",
-      "$value": "{zinc.900}",
+      "$value": "{zinc.925}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-tray"
@@ -133,7 +133,7 @@
     },
     "on-tray": {
       "$type": "color",
-      "$value": "{zinc.850}",
+      "$value": "{zinc.875}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-on-tray"
@@ -142,7 +142,7 @@
     },
     "control": {
       "$type": "color",
-      "$value": "{zinc.850}",
+      "$value": "#252527",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-control"
@@ -151,7 +151,7 @@
     },
     "inverse": {
       "$type": "color",
-      "$value": "{zinc.100}",
+      "$value": "#ffffffeb",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-inverse"
@@ -160,7 +160,7 @@
     },
     "inverse-hover": {
       "$type": "color",
-      "$value": "#ffffff",
+      "$value": "#ffffffd1",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-inverse-hover"
@@ -169,7 +169,7 @@
     },
     "inverse-active": {
       "$type": "color",
-      "$value": "{zinc.300}",
+      "$value": "#ffffffbd",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-surface-inverse-active"
@@ -198,7 +198,7 @@
     },
     "default": {
       "$type": "color",
-      "$value": "#ffffff12",
+      "$value": "#ffffff14",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-fill-default"
@@ -207,7 +207,7 @@
     },
     "strong": {
       "$type": "color",
-      "$value": "#ffffff1f",
+      "$value": "#ffffff24",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-fill-strong"
@@ -216,7 +216,7 @@
     },
     "hover": {
       "$type": "color",
-      "$value": "#ffffff0d",
+      "$value": "#ffffff0a",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-fill-hover"
@@ -225,7 +225,7 @@
     },
     "selected": {
       "$type": "color",
-      "$value": "#5b9aff24",
+      "$value": "#4d8dff24",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-fill-selected"
@@ -236,7 +236,7 @@
   "border": {
     "subtle": {
       "$type": "color",
-      "$value": "#ffffff0f",
+      "$value": "#ffffff0d",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-border-subtle"
@@ -245,7 +245,7 @@
     },
     "default": {
       "$type": "color",
-      "$value": "{zinc.800}",
+      "$value": "#ffffff14",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-border-default"
@@ -254,7 +254,7 @@
     },
     "strong": {
       "$type": "color",
-      "$value": "{zinc.700}",
+      "$value": "#ffffff24",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-border-strong"
@@ -263,7 +263,7 @@
     },
     "control": {
       "$type": "color",
-      "$value": "{zinc.500}",
+      "$value": "#ffffff66",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-border-control"
@@ -272,7 +272,7 @@
     },
     "control-hover": {
       "$type": "color",
-      "$value": "{zinc.450}",
+      "$value": "#ffffff85",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-border-control-hover"
@@ -281,7 +281,7 @@
     },
     "selected": {
       "$type": "color",
-      "$value": "{blue.400}",
+      "$value": "{cobalt.400}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-border-selected"
@@ -292,7 +292,7 @@
   "focus-ring": {
     "DEFAULT": {
       "$type": "color",
-      "$value": "{blue.400}",
+      "$value": "{cobalt.400}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-focus-ring"
@@ -310,7 +310,7 @@
     },
     "offset": {
       "$type": "dimension",
-      "$value": "2px",
+      "$value": "1px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-focus-ring-offset"
@@ -334,7 +334,7 @@
     },
     "halo": {
       "$type": "color",
-      "$value": "#6b95ff3d",
+      "$value": "#5b9aff3d",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-focus-halo"
@@ -345,7 +345,7 @@
   "accent": {
     "DEFAULT": {
       "$type": "color",
-      "$value": "{blue.500}",
+      "$value": "{cobalt.450}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-accent"
@@ -354,7 +354,7 @@
     },
     "hover": {
       "$type": "color",
-      "$value": "{blue.600}",
+      "$value": "{cobalt.600}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-accent-hover"
@@ -363,7 +363,7 @@
     },
     "text": {
       "$type": "color",
-      "$value": "{blue.300}",
+      "$value": "{cobalt.300}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-accent-text"
@@ -372,7 +372,7 @@
     },
     "subtle": {
       "$type": "color",
-      "$value": "#4f82ff29",
+      "$value": "#4d8dff24",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-accent-subtle"
@@ -381,7 +381,7 @@
     },
     "highlight": {
       "$type": "color",
-      "$value": "#6d8bff42",
+      "$value": "#4d8dff3d",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-accent-highlight"
@@ -390,7 +390,7 @@
     },
     "solid": {
       "$type": "color",
-      "$value": "{accent.DEFAULT}",
+      "$value": "#4d8dff",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-accent-solid"
@@ -410,7 +410,7 @@
     },
     "success-bg": {
       "$type": "color",
-      "$value": "{green.950}",
+      "$value": "#00f04a1f",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-status-success-bg"
@@ -446,7 +446,7 @@
     },
     "warning-bg": {
       "$type": "color",
-      "$value": "{amber.950}",
+      "$value": "#fb6a0026",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-status-warning-bg"
@@ -482,7 +482,7 @@
     },
     "danger-bg": {
       "$type": "color",
-      "$value": "{red.950}",
+      "$value": "#ff35232b",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-status-danger-bg"
@@ -509,7 +509,7 @@
     },
     "info-fg": {
       "$type": "color",
-      "$value": "{blue.300}",
+      "$value": "{cobalt.300}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-status-info-fg"
@@ -518,7 +518,7 @@
     },
     "info-bg": {
       "$type": "color",
-      "$value": "{blue.950}",
+      "$value": "#0077ff3b",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-status-info-bg"
@@ -527,7 +527,7 @@
     },
     "info-solid": {
       "$type": "color",
-      "$value": "{blue.400}",
+      "$value": "{cobalt.400}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-status-info-solid"
@@ -536,7 +536,7 @@
     },
     "info-border": {
       "$type": "color",
-      "$value": "#6b95ff66",
+      "$value": "#5b9aff66",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-status-info-border"
@@ -547,7 +547,7 @@
   "tone": {
     "violet-fg": {
       "$type": "color",
-      "$value": "{violet.300}",
+      "$value": "#b7a6f5",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-tone-violet-fg"
@@ -556,7 +556,7 @@
     },
     "violet-bg": {
       "$type": "color",
-      "$value": "#966ef029",
+      "$value": "#8278f026",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-tone-violet-bg"
@@ -592,7 +592,7 @@
     },
     "pink-bg": {
       "$type": "color",
-      "$value": "#f472b629",
+      "$value": "#f472b624",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-tone-pink-bg"
@@ -628,7 +628,7 @@
     },
     "amber-bg": {
       "$type": "color",
-      "$value": "#f5a52424",
+      "$value": "#f5a52421",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-tone-amber-bg"
@@ -664,7 +664,7 @@
     },
     "rose-bg": {
       "$type": "color",
-      "$value": "#fb718529",
+      "$value": "#fb718524",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-tone-rose-bg"
@@ -790,15 +790,6 @@
         }
       }
     },
-    "primary-shadow": {
-      "$type": "boxShadow",
-      "$value": "{shadow.control}",
-      "$extensions": {
-        "com.trenchcoat": {
-          "css": "--tc-action-primary-shadow"
-        }
-      }
-    },
     "secondary-bg": {
       "$type": "color",
       "$value": "{surface.control}",
@@ -846,7 +837,7 @@
     },
     "ghost-bg-hover": {
       "$type": "color",
-      "$value": "{fill.default}",
+      "$value": "{fill.subtle}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-action-ghost-bg-hover"
@@ -1207,7 +1198,7 @@
   "chart": {
     "1": {
       "$type": "color",
-      "$value": "{blue.400}",
+      "$value": "{cobalt.400}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-chart-1"
@@ -1216,7 +1207,7 @@
     },
     "2": {
       "$type": "color",
-      "$value": "{violet.400}",
+      "$value": "#8585f0",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-chart-2"
@@ -1225,7 +1216,7 @@
     },
     "3": {
       "$type": "color",
-      "$value": "{pink.400}",
+      "$value": "#4d8dff9e",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-chart-3"
@@ -1234,7 +1225,7 @@
     },
     "4": {
       "$type": "color",
-      "$value": "#4d82ff",
+      "$value": "#4d8dff66",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-chart-4"
@@ -1243,7 +1234,7 @@
     },
     "5": {
       "$type": "color",
-      "$value": "#7c6bd6",
+      "$value": "{green.400}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-chart-5"
@@ -1252,7 +1243,7 @@
     },
     "6": {
       "$type": "color",
-      "$value": "#c25a93",
+      "$value": "#f0b43a",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-chart-6"
@@ -1261,7 +1252,7 @@
     },
     "neutral": {
       "$type": "color",
-      "$value": "{zinc.600}",
+      "$value": "#ffffff29",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-chart-neutral"
@@ -1290,14 +1281,32 @@
     },
     "control": {
       "$type": "boxShadow",
-      "$value": {
-        "x": "0px",
-        "y": "1px",
-        "blur": "2px",
-        "spread": "0px",
-        "color": "{shadow.color}",
-        "type": "dropShadow"
-      },
+      "$value": [
+        {
+          "x": "0px",
+          "y": "0px",
+          "blur": "0px",
+          "spread": "0.5px",
+          "color": "{border.default}",
+          "type": "dropShadow"
+        },
+        {
+          "x": "0px",
+          "y": "1px",
+          "blur": "1px",
+          "spread": "-1px",
+          "color": "{shadow.color}",
+          "type": "dropShadow"
+        },
+        {
+          "x": "0px",
+          "y": "1px",
+          "blur": "2px",
+          "spread": "0px",
+          "color": "{shadow.color}",
+          "type": "dropShadow"
+        }
+      ],
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-shadow-control"
@@ -1311,8 +1320,16 @@
           "x": "0px",
           "y": "0px",
           "blur": "0px",
-          "spread": "1px",
+          "spread": "0.5px",
           "color": "{border.default}",
+          "type": "dropShadow"
+        },
+        {
+          "x": "0px",
+          "y": "1px",
+          "blur": "1px",
+          "spread": "-1px",
+          "color": "{shadow.color}",
           "type": "dropShadow"
         },
         {
@@ -1337,16 +1354,24 @@
           "x": "0px",
           "y": "0px",
           "blur": "0px",
-          "spread": "1px",
+          "spread": "0.5px",
           "color": "{border.strong}",
           "type": "dropShadow"
         },
         {
           "x": "0px",
-          "y": "6px",
-          "blur": "16px",
-          "spread": "-8px",
-          "color": "{shadow.color-strong}",
+          "y": "1px",
+          "blur": "1px",
+          "spread": "-1px",
+          "color": "{shadow.color}",
+          "type": "dropShadow"
+        },
+        {
+          "x": "0px",
+          "y": "1px",
+          "blur": "3px",
+          "spread": "0px",
+          "color": "{shadow.color}",
           "type": "dropShadow"
         }
       ],
@@ -1363,16 +1388,24 @@
           "x": "0px",
           "y": "0px",
           "blur": "0px",
-          "spread": "1px",
-          "color": "{border.default}",
+          "spread": "0.5px",
+          "color": "{border.strong}",
           "type": "dropShadow"
         },
         {
           "x": "0px",
-          "y": "16px",
-          "blur": "36px",
-          "spread": "-12px",
+          "y": "12px",
+          "blur": "28px",
+          "spread": "-10px",
           "color": "{shadow.color-strong}",
+          "type": "dropShadow"
+        },
+        {
+          "x": "0px",
+          "y": "1px",
+          "blur": "2px",
+          "spread": "0px",
+          "color": "{shadow.color}",
           "type": "dropShadow"
         }
       ],
@@ -1388,8 +1421,8 @@
         "x": "0px",
         "y": "0px",
         "blur": "0px",
-        "spread": "1px",
-        "color": "{border.subtle}",
+        "spread": "0.5px",
+        "color": "{border.default}",
         "type": "innerShadow"
       },
       "$extensions": {
@@ -1401,7 +1434,7 @@
   },
   "shimmer": {
     "$type": "color",
-    "$value": "#ffffff47",
+    "$value": "#ffffff4d",
     "$extensions": {
       "com.trenchcoat": {
         "css": "--tc-shimmer"
@@ -1419,7 +1452,7 @@
   },
   "hairline": {
     "$type": "dimension",
-    "$value": "1px",
+    "$value": "0.5px",
     "$extensions": {
       "com.trenchcoat": {
         "css": "--tc-hairline"
@@ -1429,7 +1462,7 @@
   "font-weight": {
     "strong": {
       "$type": "fontWeights",
-      "$value": "{font-weight.semibold}",
+      "$value": "{font-weight.medium}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-font-weight-strong"
@@ -1440,7 +1473,7 @@
   "ease": {
     "move": {
       "$type": "other",
-      "$value": "{ease.out}",
+      "$value": "{ease.emphasized}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-ease-move"
@@ -1451,7 +1484,7 @@
   "radius": {
     "badge": {
       "$type": "dimension",
-      "$value": "{radius.full}",
+      "$value": "5px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-radius-badge"
@@ -1462,7 +1495,7 @@
   "control": {
     "h-sm": {
       "$type": "dimension",
-      "$value": "28px",
+      "$value": "24px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-h-sm"
@@ -1471,7 +1504,7 @@
     },
     "h-md": {
       "$type": "dimension",
-      "$value": "32px",
+      "$value": "28px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-h-md"
@@ -1480,7 +1513,7 @@
     },
     "h-lg": {
       "$type": "dimension",
-      "$value": "40px",
+      "$value": "32px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-h-lg"
@@ -1489,7 +1522,7 @@
     },
     "radius-sm": {
       "$type": "dimension",
-      "$value": "{radius.md}",
+      "$value": "{radius.sm}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-radius-sm"
@@ -1498,7 +1531,7 @@
     },
     "radius-md": {
       "$type": "dimension",
-      "$value": "{radius.lg}",
+      "$value": "{radius.sm}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-radius-md"
@@ -1507,7 +1540,7 @@
     },
     "radius-lg": {
       "$type": "dimension",
-      "$value": "{radius.xl}",
+      "$value": "{radius.sm}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-radius-lg"
@@ -1516,7 +1549,7 @@
     },
     "px-sm": {
       "$type": "dimension",
-      "$value": "10px",
+      "$value": "8px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-px-sm"
@@ -1525,7 +1558,7 @@
     },
     "px-md": {
       "$type": "dimension",
-      "$value": "12px",
+      "$value": "10px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-px-md"
@@ -1534,7 +1567,7 @@
     },
     "px-lg": {
       "$type": "dimension",
-      "$value": "16px",
+      "$value": "12px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-control-px-lg"
@@ -1563,7 +1596,7 @@
   "field": {
     "h": {
       "$type": "dimension",
-      "$value": "36px",
+      "$value": "32px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-field-h"
@@ -1581,7 +1614,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.lg}",
+      "$value": "{radius.md}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-field-radius"
@@ -1590,7 +1623,7 @@
     },
     "px": {
       "$type": "dimension",
-      "$value": "12px",
+      "$value": "10px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-field-px"
@@ -1626,24 +1659,14 @@
     },
     "shadow": {
       "$type": "boxShadow",
-      "$value": [
-        {
-          "x": "0px",
-          "y": "0px",
-          "blur": "0px",
-          "spread": "1px",
-          "color": "{border.control}",
-          "type": "innerShadow"
-        },
-        {
-          "x": "0px",
-          "y": "1px",
-          "blur": "2px",
-          "spread": "0px",
-          "color": "{shadow.color}",
-          "type": "dropShadow"
-        }
-      ],
+      "$value": {
+        "x": "0px",
+        "y": "0px",
+        "blur": "0px",
+        "spread": "1px",
+        "color": "{border.control}",
+        "type": "innerShadow"
+      },
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-field-shadow"
@@ -1652,24 +1675,14 @@
     },
     "shadow-hover": {
       "$type": "boxShadow",
-      "$value": [
-        {
-          "x": "0px",
-          "y": "0px",
-          "blur": "0px",
-          "spread": "1px",
-          "color": "{border.control-hover}",
-          "type": "innerShadow"
-        },
-        {
-          "x": "0px",
-          "y": "1px",
-          "blur": "2px",
-          "spread": "0px",
-          "color": "{shadow.color}",
-          "type": "dropShadow"
-        }
-      ],
+      "$value": {
+        "x": "0px",
+        "y": "0px",
+        "blur": "0px",
+        "spread": "1px",
+        "color": "{border.control-hover}",
+        "type": "innerShadow"
+      },
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-field-shadow-hover"
@@ -1731,7 +1744,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.xl}",
+      "$value": "{radius.lg}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-menu-radius"
@@ -1767,7 +1780,7 @@
     },
     "item-radius": {
       "$type": "dimension",
-      "$value": "{radius.md}",
+      "$value": "{radius.sm}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-menu-item-radius"
@@ -1776,7 +1789,7 @@
     },
     "item-px": {
       "$type": "dimension",
-      "$value": "10px",
+      "$value": "8px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-menu-item-px"
@@ -1814,7 +1827,7 @@
   "pill": {
     "h": {
       "$type": "dimension",
-      "$value": "20px",
+      "$value": "18px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-pill-h"
@@ -1823,7 +1836,7 @@
     },
     "px": {
       "$type": "dimension",
-      "$value": "8px",
+      "$value": "6px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-pill-px"
@@ -1859,7 +1872,7 @@
     },
     "h-lg": {
       "$type": "dimension",
-      "$value": "22px",
+      "$value": "20px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-pill-h-lg"
@@ -1868,7 +1881,7 @@
     },
     "px-lg": {
       "$type": "dimension",
-      "$value": "10px",
+      "$value": "8px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-pill-px-lg"
@@ -1888,7 +1901,7 @@
   "kbd": {
     "h": {
       "$type": "dimension",
-      "$value": "18px",
+      "$value": "16px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-kbd-h"
@@ -1906,7 +1919,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "5px",
+      "$value": "{radius.xs}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-kbd-radius"
@@ -1915,7 +1928,7 @@
     },
     "font-size": {
       "$type": "dimension",
-      "$value": "10.5px",
+      "$value": "{font-size.2xs}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-kbd-font-size"
@@ -1951,24 +1964,7 @@
     },
     "shadow": {
       "$type": "boxShadow",
-      "$value": [
-        {
-          "x": "0px",
-          "y": "0px",
-          "blur": "0px",
-          "spread": "1px",
-          "color": "{border.strong}",
-          "type": "innerShadow"
-        },
-        {
-          "x": "0px",
-          "y": "1px",
-          "blur": "0px",
-          "spread": "0px",
-          "color": "{border.default}",
-          "type": "dropShadow"
-        }
-      ],
+      "$value": "{shadow.raised}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-kbd-shadow"
@@ -1988,7 +1984,7 @@
   "switch": {
     "w": {
       "$type": "dimension",
-      "$value": "32px",
+      "$value": "28px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-switch-w"
@@ -1997,7 +1993,7 @@
     },
     "h": {
       "$type": "dimension",
-      "$value": "20px",
+      "$value": "16px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-switch-h"
@@ -2006,7 +2002,7 @@
     },
     "knob": {
       "$type": "dimension",
-      "$value": "16px",
+      "$value": "12px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-switch-knob"
@@ -2015,7 +2011,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.full}",
+      "$value": "{radius.badge}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-switch-radius"
@@ -2062,7 +2058,7 @@
     },
     "track-radius": {
       "$type": "dimension",
-      "$value": "{radius.lg}",
+      "$value": "{radius.md}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-seg-track-radius"
@@ -2089,7 +2085,7 @@
     },
     "thumb-shadow": {
       "$type": "boxShadow",
-      "$value": "{shadow.control}",
+      "$value": "{shadow.raised}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-seg-thumb-shadow"
@@ -2100,7 +2096,7 @@
   "card": {
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.2xl}",
+      "$value": "{radius.lg}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-card-radius"
@@ -2138,7 +2134,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "20px",
+      "$value": "14px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-tray-radius"
@@ -2176,7 +2172,7 @@
     },
     "font-weight": {
       "$type": "fontWeights",
-      "$value": "{font-weight.semibold}",
+      "$value": "{font-weight.medium}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-avatar-font-weight"
@@ -2205,7 +2201,7 @@
     },
     "icon-size": {
       "$type": "dimension",
-      "$value": "28px",
+      "$value": "40px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-head-icon-size"
@@ -2223,7 +2219,7 @@
     },
     "icon-bg": {
       "$type": "color",
-      "$value": "{surface.on-tray}",
+      "$value": "{surface.control}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-head-icon-bg"
@@ -2250,7 +2246,7 @@
     },
     "glyph": {
       "$type": "dimension",
-      "$value": "16px",
+      "$value": "21px",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-head-glyph"
@@ -2259,7 +2255,7 @@
     },
     "glyph-stroke": {
       "$type": "number",
-      "$value": 1.75,
+      "$value": 1.5,
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-head-glyph-stroke"
@@ -2270,7 +2266,7 @@
   "title": {
     "font-size": {
       "$type": "dimension",
-      "$value": "{font-size.lg}",
+      "$value": "{font-size.lg-plus}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-title-font-size"
@@ -2288,7 +2284,7 @@
     },
     "line-height": {
       "$type": "dimension",
-      "$value": "{line-height.normal}",
+      "$value": "{line-height.loose}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-title-line-height"
@@ -2337,7 +2333,7 @@
   "caption": {
     "font-size": {
       "$type": "dimension",
-      "$value": "{font-size.sm}",
+      "$value": "{font-size.2xs}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-caption-font-size"
@@ -2362,15 +2358,6 @@
         }
       }
     },
-    "tracking": {
-      "$type": "dimension",
-      "$value": "{tracking.normal}",
-      "$extensions": {
-        "com.trenchcoat": {
-          "css": "--tc-caption-tracking"
-        }
-      }
-    },
     "color": {
       "$type": "color",
       "$value": "{text.muted}",
@@ -2384,7 +2371,7 @@
   "eyebrow": {
     "font-size": {
       "$type": "dimension",
-      "$value": "{font-size.xs}",
+      "$value": "{font-size.2xs}",
       "$extensions": {
         "com.trenchcoat": {
           "css": "--tc-eyebrow-font-size"
@@ -2534,10 +2521,12 @@
   "$extensions": {
     "com.trenchcoat": {
       "cssOnly": {
-        "--tc-head-pad": "8px 10px 10px",
-        "--tc-title-tracking": "-0.006em",
-        "--tc-caption-transform": "none",
-        "--tc-eyebrow-tracking": "0.04em",
+        "--tc-action-primary-shadow": "none",
+        "--tc-head-pad": "16px 16px 12px",
+        "--tc-title-tracking": "-0.01em",
+        "--tc-caption-tracking": "0.05em",
+        "--tc-caption-transform": "uppercase",
+        "--tc-eyebrow-tracking": "0.05em",
         "--tc-eyebrow-transform": "uppercase"
       }
     }

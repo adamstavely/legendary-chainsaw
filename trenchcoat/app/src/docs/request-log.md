@@ -33,13 +33,13 @@ masked, and Copy as cURL, whose auth header is redacted too.
 5. **Details** `.ui-rqlg__detail` – the Request, Response and Headers tabs `.ui-rqlg__tabs`, Copy as cURL `.ui-rqlg__curl`, Close `.ui-rqlg__close`, header lists `.ui-rqlg__pairs`, and a text body `.ui-rqlg__text` or a JSON Viewer `.ui-rqlg__json`
 6. **Empty** `.ui-rqlg__empty` – "No requests yet", or "No requests match" when the filters hide everything
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Successful codes are green; 4xx and rate-limited ones amber, 5xx and no response red – and every error is also
-written in words. Latency bars are scaled to the slowest request shown. Masked values read "[redacted]" in italics. A
-page can set `--tc-rqlg-cols` and `--tc-rqlg-cols-narrow`, the column widths, `--tc-rqlg-bar-h`, the latency bar's
-height, and `--tc-rqlg-icon`. When the card is narrower than 560 px only time, model, status and latency show.
+One white card with the header as its first row. Successful codes are green; 4xx and rate-limited ones amber, 5xx and
+no response red – and every error is also written in words. Latency bars are scaled to the slowest request shown.
+Masked values read "[redacted]" in italics. A page can set `--tc-rqlg-cols` and `--tc-rqlg-cols-narrow`, the column
+widths, `--tc-rqlg-bar-h`, the latency bar's height, and `--tc-rqlg-icon`. When the card is narrower than 560 px only
+time, model, status and latency show.
 
 ## Keyboard
 

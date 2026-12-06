@@ -254,14 +254,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -345,10 +337,7 @@
    "cssProperties": [
     {
      "name": "--tc-nwg-link",
-     "value": "var(--tc-plot-line-rest)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-plot-line-rest)"
     }
    ],
    "tokens": [
@@ -772,7 +761,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "internal/base",
-     "internal/chart/element",
      "tokens.css"
     ]
    },
@@ -924,7 +912,7 @@
   "windowed": false
  },
  "size": {
-  "min": 90876,
-  "gzip": 31073
+  "min": 89853,
+  "gzip": 31022
  }
 }

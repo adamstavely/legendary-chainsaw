@@ -164,14 +164,6 @@
      "default": null,
      "description": "Whether the mark's card is open",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -213,17 +205,11 @@
    "cssProperties": [
     {
      "name": "--tc-aid-mark-h",
-     "value": "20px",
-     "looks": [
-      "both"
-     ]
+     "value": "20px"
     },
     {
      "name": "--tc-aid-card-w",
-     "value": "280px",
-     "looks": [
-      "both"
-     ]
+     "value": "280px"
     }
    ],
    "tokens": [
@@ -254,7 +240,6 @@
     "--tc-line-height-tight",
     "--tc-pill-radius",
     "--tc-radius-full",
-    "--tc-radius-xl",
     "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
@@ -263,8 +248,6 @@
     "--tc-space-3",
     "--tc-space-3-5",
     "--tc-space-4",
-    "--tc-status-info-bg",
-    "--tc-status-info-border",
     "--tc-status-info-fg",
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
@@ -688,7 +671,7 @@
   "windowed": false
  },
  "size": {
-  "min": 37502,
-  "gzip": 11937
+  "min": 35264,
+  "gzip": 11506
  }
 }

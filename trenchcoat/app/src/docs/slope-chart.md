@@ -36,13 +36,13 @@ the chart scrolls into view and glide when the data changes. Ported from ztd-cha
 5. **Label** `.tc-chart__tick` – the item's name and value on each side
 6. **Tooltip** `.tc-chart__tip` – both values and the change
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised line, `--tc-plot-rest` for the quiet ones,
-`--tc-plot-line-rest` for the line under the pointer, `--tc-plot-grid` for the two side rules. `--tc-slc-line` and
-`--tc-slc-line-hi` set the lines' widths. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised
+line, `--tc-plot-rest` for the quiet ones, `--tc-plot-line-rest` for the line under the pointer, `--tc-plot-grid` for
+the two side rules. `--tc-slc-line` and `--tc-slc-line-hi` set the lines' widths. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

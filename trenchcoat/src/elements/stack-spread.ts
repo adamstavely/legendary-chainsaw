@@ -25,7 +25,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  */
 export class TcStackSpread extends TcElement {
   static override ui = "sspr";
-  static override looks = false;
+  static override scoped = false;
 
   /** How many items show; the rest become a "+N" count */
   @property({ type: Number }) accessor max = 5;

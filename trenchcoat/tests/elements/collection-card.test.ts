@@ -1,6 +1,6 @@
 /*
  * <tc-collection-card> in real browsers: the parts and their words, counts and labels, the names that fit in two lines,
- * the whole card as one target that keeps its words selectable, previews, the React wrapper and axe in both looks and
+ * the whole card as one target that keeps its words selectable, previews, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -17,9 +17,8 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const NAMES = Array.from({ length: 40 }, (_, i) => `Component number ${i + 1}`);
-const card = (look = "standard") =>
+const card = () =>
   fixture<TcCollectionCard>(html`<tc-collection-card
-    look=${look}
     heading="Components"
     count="273"
     files="273"
@@ -30,24 +29,22 @@ const card = (look = "standard") =>
 const action = (el: Element) => el.querySelector<HTMLElement>(".ui-clc__action")!;
 
 describe("tc-collection-card", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: a heading with its counts, the words, and one link to tab to`, async () => {
-      const el = await card(look);
-      expect(el.dataset.ui).toBe("clc");
-      expect(el.dataset.look).toBe(look);
-      const title = el.querySelector(".ui-clc__title")!;
-      expect(title.getAttribute("role")).toBe("heading");
-      expect(title.getAttribute("aria-level")).toBe("3");
-      expect(title.textContent).toBe("Components");
-      expect(el.querySelector(".ui-clc__meta")!.textContent).toBe("273 items · 273 files");
-      expect(el.querySelector(".ui-clc__subtitle")!.textContent).toBe("Building blocks");
-      expect(el.querySelector(".ui-clc__description")!.textContent).toBe("Self-contained pieces.");
-      expect(action(el).tagName).toBe("BUTTON");
-      expect(action(el).textContent).toContain("Browse Components");
-      expect(action(el).getAttribute("aria-describedby")).toBe(title.id);
-      expect(el.querySelectorAll("a, button, [tabindex]")).toHaveLength(1);
-    });
-  }
+  test(`a heading with its counts, the words, and one link to tab to`, async () => {
+    const el = await card();
+    expect(el.dataset.ui).toBe("clc");
+    expect(el.dataset.tc).toBe("");
+    const title = el.querySelector(".ui-clc__title")!;
+    expect(title.getAttribute("role")).toBe("heading");
+    expect(title.getAttribute("aria-level")).toBe("3");
+    expect(title.textContent).toBe("Components");
+    expect(el.querySelector(".ui-clc__meta")!.textContent).toBe("273 items · 273 files");
+    expect(el.querySelector(".ui-clc__subtitle")!.textContent).toBe("Building blocks");
+    expect(el.querySelector(".ui-clc__description")!.textContent).toBe("Self-contained pieces.");
+    expect(action(el).tagName).toBe("BUTTON");
+    expect(action(el).textContent).toContain("Browse Components");
+    expect(action(el).getAttribute("aria-describedby")).toBe(title.id);
+    expect(el.querySelectorAll("a, button, [tabindex]")).toHaveLength(1);
+  });
 
   test("counts in the singular, renamed labels, written meta and the heading level", async () => {
     const el = await card();
@@ -148,19 +145,17 @@ describe("tc-collection-card", () => {
     host.remove();
   });
 
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`axe: ${look}, ${scheme}`, async () => {
-        document.documentElement.style.colorScheme = scheme;
-        const wrap = await fixture<HTMLElement>(html`<div>
-          <tc-collection-card look=${look} heading="Components" count="273" files="273" subtitle="Building blocks" description="Self-contained pieces." href="#c"
-            .items=${NAMES} .previews=${[{ src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", alt: "A checklist" }, { alt: "" }]}></tc-collection-card>
-        </div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        document.documentElement.style.colorScheme = "";
-        expect(violations.map((v) => v.id)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`axe: clean, ${scheme}`, async () => {
+      document.documentElement.style.colorScheme = scheme;
+      const wrap = await fixture<HTMLElement>(html`<div>
+        <tc-collection-card heading="Components" count="273" files="273" subtitle="Building blocks" description="Self-contained pieces." href="#c"
+          .items=${NAMES} .previews=${[{ src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", alt: "A checklist" }, { alt: "" }]}></tc-collection-card>
+      </div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      document.documentElement.style.colorScheme = "";
+      expect(violations.map((v) => v.id)).toEqual([]);
+    });
   }
 });

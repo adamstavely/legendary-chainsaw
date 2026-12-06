@@ -9,7 +9,7 @@
 Two shares in one picture – columns as wide as their share of the whole, each stacked to 100% by series – one series emphasised and named in a legend, blocks that rise and glide when the data changes, and a table view
 
 - **Element:** `<tc-marimekko-chart>`
-- **Size:** 26.0 KB gzip · 77.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.9 KB gzip · 76.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,14 +57,13 @@ changes. Ported from ztd-charts (MIT).
 4. **Column label** `.tc-chart__tick` – each column's name and its share of the whole, under it
 5. **Tooltip** `.tc-chart__tip` – the block's share in its column, its value and the column's share
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised series, `--tc-plot-ink-2` … `-6` for the others
-(`--tc-plot-rest` when there's only one), and blocks are parted by lines of `--tc-plot-bg`. Shares are left to the
-tooltip and the table rather than written on the blocks, so they stay legible whatever the inks are. `still` (or the
-system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Inks come from
+the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised series,
+`--tc-plot-ink-2` … `-6` for the others (`--tc-plot-rest` when there's only one), and blocks are parted by lines of
+`--tc-plot-bg`. Shares are left to the tooltip and the table rather than written on the blocks, so they stay legible
+whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -199,7 +198,6 @@ export class MarimekkoChartExample {
 | `periodOptions` | – | `readonly ChartPeriod[]` | `[]` | Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change |
 | `currentPeriod` | `current-period` | `string \| undefined` | `undefined` | The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() |
 | `pngScale` | `png-scale` | `number` | `2` | Device pixels per CSS pixel in Download as PNG and toPng() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -424,7 +422,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -454,7 +452,7 @@ No slots: everything it shows comes from its properties.
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | internal/chart/element, internal/chart/png-export | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -478,15 +476,16 @@ No slots: everything it shows comes from its properties.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 7.0 KB | 3.5 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 29.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 27.9 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/chart/period` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
@@ -497,13 +496,12 @@ No slots: everything it shows comes from its properties.
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **77.4 KB** | **26.1 KB** |
-| With Lit – the first component on a page | 96.9 KB | 32.2 KB |
+| **Added to a page that already has Lit** | **76.4 KB** | **26.1 KB** |
+| With Lit – the first component on a page | 92.5 KB | 31.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -511,11 +509,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of data replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | data: first render, 86 nodes; update 0.1 ms |
-| 1,000 items | 1.2 ms | data: first render, 86 nodes; update 0.3 ms |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | data: first render, 74 nodes; update 0.2 ms |
+| 1,000 items | 1.0 ms | data: first render, 74 nodes; update 0.3 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

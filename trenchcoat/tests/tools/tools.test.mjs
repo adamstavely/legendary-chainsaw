@@ -189,8 +189,8 @@ describe("trenchcoat chart", () => {
     const out = run("chart", "types");
     assert.equal(out.status, 0, out.stderr);
     assert.match(out.stdout, /^bar\s+tc-bar-chart/m);
-    assert.match(out.stdout, /39 chart types/);
-    assert.equal(JSON.parse(run("chart", "types", "--json").stdout).length, 39);
+    assert.match(out.stdout, /46 chart types/);
+    assert.equal(JSON.parse(run("chart", "types", "--json").stdout).length, 46);
   });
 
   test("validate: exits 0 on a valid spec, 1 with the problems on a bad one", () => {
@@ -203,12 +203,12 @@ describe("trenchcoat chart", () => {
     assert.equal(run("chart", "validate", "missing.json").status, 1);
   });
 
-  test("render writes a standalone SVG for the look and theme asked", () => {
+  test("render writes a standalone SVG for the theme asked", () => {
     write("pie.json", JSON.stringify({ type: "pie", title: "Funding", data: [{ label: "Federal", value: 48 }, { label: "Industry", value: 14 }] }));
-    const out = run("chart", "render", "pie.json", "--out", "pie.svg", "--width", "400", "--theme", "dark", "--look", "clean");
+    const out = run("chart", "render", "pie.json", "--out", "pie.svg", "--width", "400", "--theme", "dark");
     assert.equal(out.status, 0, out.stderr);
     const svg = readFileSync(join(dir, "pie.svg"), "utf8");
-    assert.match(svg, /^<svg [^>]*viewBox="0 0 400 [^>]*aria-label="Funding"[^>]*data-look="clean"/);
+    assert.match(svg, /^<svg [^>]*viewBox="0 0 400 [^>]*aria-label="Funding"[^>]*data-tc/);
     assert.match(run("chart", "render", "pie.json").stdout, /^<svg /);
     assert.equal(run("chart", "render", "bad.json").status, 1);
     assert.equal(run("chart", "render", "pie.json", "--theme", "sepia").status, 1);
@@ -290,7 +290,7 @@ describe("trenchcoat-mcp", () => {
 
   test("charts: types, checking a spec, drawing one as SVG (inline data only), and suggestions", async () => {
     const types = JSON.parse((await tool("list_chart_types", {})).content[0].text);
-    assert.equal(types.length, 39);
+    assert.equal(types.length, 46);
     assert.ok(types.every((t) => t.tag.startsWith("tc-") && t.channels.length));
     const bad = JSON.parse((await tool("validate_chart_spec", { spec: { type: "bar", data: [{ a: 1 }] } })).content[0].text);
     assert.equal(bad.valid, false);

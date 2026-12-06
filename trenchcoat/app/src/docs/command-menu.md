@@ -34,16 +34,15 @@ devices) focuses the field from anywhere on the page.
 5. **State** `.ui-cm__state` – “Searching…” while `loading`, or the empty text when nothing matches
 6. **Popover** `.ui-cm__pop` – with `layout="popover"`, the results under the field
 
-## Looks
+## Appearance
 
-Standard sets the card on a gray tray and puts the key hints – "↑ ↓ to move, ↵ to run" and the shortcut that opens
-the menu – in the tray below it. Clean is one white panel with hairline shadows: group titles in capitals, an
-↵ key in the field, the hints as the panel's last row, and a highlight that fades when the pointer leaves the list.
-Both filter, run and announce the same way; below 480 px wide the keys and hints are hidden.
+One white panel with hairline shadows: group titles in capitals, an ↵ key in the field, the hints – “↑ ↓ to move, ↵ to
+run” – as the panel's last row, and a highlight that fades when the pointer leaves the list. Below 480 px wide the
+keys and hints are hidden.
 
 ### In an app header, over results from a server
 
-For a top bar's ⌘K search, set `layout="popover"`: a compact field, 32 px tall (28 px in Clean) and 280–420 px wide
+For a top bar's ⌘K search, set `layout="popover"`: a compact field, 28 px tall and 280–420 px wide
 as its container allows, with the placeholder and a ⌘K (Ctrl K) hint. Focus or typing opens the results in a popover
 under it – in the top layer, so the header's `overflow` never clips it. Esc or a click outside closes it and keeps
 the text; Enter runs the active row and closes it.

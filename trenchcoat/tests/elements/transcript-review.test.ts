@@ -118,7 +118,7 @@ describe("tc-transcript-review", () => {
   test("the host is a region named by the heading; the header gives the length, the speakers and the low-confidence count", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("tsr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Transcript");
     expect(el.querySelector("h3.tc-head__title")!.textContent).toBe("Transcript");
@@ -656,8 +656,8 @@ describe("tc-transcript-review", () => {
   });
 
   test("clean: one card", async () => {
-    const el = await fixture<TcTranscriptReview>(html`<tc-transcript-review look="clean" .segments=${SEGS}></tc-transcript-review>`);
-    expect(el.dataset.look).toBe("clean");
+    const el = await fixture<TcTranscriptReview>(html`<tc-transcript-review .segments=${SEGS}></tc-transcript-review>`);
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-tsr__body")).toBeTruthy();
     expect(el.querySelector(".ui-tsr__card")).toBeNull();
   });
@@ -731,11 +731,11 @@ describe("tc-transcript-review", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-transcript-review .segments=${SEGS} .speakers=${SPEAKERS} .peaks=${PEAKS} duration="20" .sent=${["s2"]}></tc-transcript-review>
-        <tc-transcript-review look="clean" heading="Clean" translation-mode="both" query="pedido" .segments=${SEGS} .speakers=${SPEAKERS} .peaks=${PEAKS} .hiddenSpeakers=${["a"]}></tc-transcript-review>
-        <tc-transcript-review look="clean" heading="Narrow" style="width: 320px" translation-mode="both" .segments=${SEGS} .speakers=${SPEAKERS}></tc-transcript-review>
+        <tc-transcript-review heading="Clean" translation-mode="both" query="pedido" .segments=${SEGS} .speakers=${SPEAKERS} .peaks=${PEAKS} .hiddenSpeakers=${["a"]}></tc-transcript-review>
+        <tc-transcript-review heading="Narrow" style="width: 320px" translation-mode="both" .segments=${SEGS} .speakers=${SPEAKERS}></tc-transcript-review>
         <tc-transcript-review heading="Empty"></tc-transcript-review>
       </div>`);
       const [first] = [...wrap.querySelectorAll<TcTranscriptReview>("tc-transcript-review")];

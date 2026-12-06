@@ -37,15 +37,13 @@ open folds back. A branch where someone waits for you has an Answer button that 
 7. **Cost and time** `.ui-flt__cost` – the whole branch's cost, and how long the agent has run
 8. **Tree** `.ui-flt__panel` – the open agent's `tc-agent-tree`, with a Close button `.ui-flt__close`
 
-## Looks
+## Appearance
 
-Standard sets the header and the cards on a gray tray, each card white; the open tree sits on its own white card.
-Clean is one white card with the agents as small raised cards inside it, and the tree drawn straight on the card. In
-both, a container at least 640 px wide opens the tree to the right of a column of cards; a narrower one opens it under
-its card.
+One white card with the agents as small raised cards inside it, and the tree drawn straight on the card. A container
+at least 640 px wide opens the tree to the right of a column of cards; a narrower one opens it under its card.
 
 Component tokens: `--tc-agent-fleet-card-min` – a card's smallest width in the grid (220 px);
-`--tc-agent-fleet-column` – the column of cards beside an open tree (260 px Standard, 250 px Clean).
+`--tc-agent-fleet-column` – the column of cards beside an open tree (250 px).
 
 ## Keyboard
 

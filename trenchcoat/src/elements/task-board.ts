@@ -11,8 +11,7 @@ import "./button";
  * <tc-task-board> – the Lit build of blocks/task-board.tsx: a kanban board for a sprint. Drag cards between columns
  * and reorder them, add cards per column, open a card to change its status, priority, labels, assignee and title,
  * search, filter by label and switch to a compact view.
- * Standard: a white panel with a hairline border; gray lanes with white cards. Clean: the same panel lifted by the
- * card shadow, quieter lanes.
+ * A white panel lifted by the card shadow, quiet lanes.
  *
  *   <tc-task-board .statuses=${statuses} .labels=${labels} .people=${people} .tasks=${tasks}></tc-task-board>
  *
@@ -377,10 +376,9 @@ export class TcTaskBoard extends TcElement {
   }
 
   private details(task: Task) {
-    const look = this.resolvedLook;
     return html`<div class="ui-tb__panel-head">
         <span class="ui-tb__key">${task.key}</span>
-        <tc-button look=${look} variant="ghost" size="sm" class="ui-tb__icon" label="Close details" hide-label data-autofocus @click=${() => this.closeDetails()}
+        <tc-button variant="ghost" size="sm" class="ui-tb__icon" label="Close details" hide-label data-autofocus @click=${() => this.closeDetails()}
           >${slotIcon("m4 4 8 8M12 4l-8 8")}</tc-button
         >
       </div>
@@ -441,12 +439,11 @@ export class TcTaskBoard extends TcElement {
       </dl>
       <div class="ui-tb__panel-foot">
         <span>Created ${task.created}</span>
-        <tc-button look=${look} variant="destructive" size="sm" label="Delete task" @click=${() => this.deleteOpen(task)}></tc-button>
+        <tc-button variant="destructive" size="sm" label="Delete task" @click=${() => this.deleteOpen(task)}></tc-button>
       </div>`;
   }
 
   override render() {
-    const look = this.resolvedLook;
     const visible = this.visible;
     const total = this.tasks.length;
     const open = this.tasks.find((t) => t.id === this.openId) ?? null;
@@ -462,7 +459,6 @@ export class TcTaskBoard extends TcElement {
               html`<span class="ui-tb__crumb" aria-current=${ifDefined(i === this.path.length - 1 ? "page" : undefined)}>${i > 0 ? icon("m6 4 4 4-4 4", 12) : nothing}${p}</span>`,
           )}
           <tc-button
-            look=${look}
             variant="ghost"
             size="sm"
             class="ui-tb__icon"
@@ -486,7 +482,6 @@ export class TcTaskBoard extends TcElement {
           </label>
           <div class="ui-tb__menu-wrap">
             <tc-button
-              look=${look}
               variant="ghost"
               size="sm"
               class="ui-tb__icon ui-tb__filter"
@@ -538,7 +533,6 @@ export class TcTaskBoard extends TcElement {
               : nothing}
           </div>
           <tc-button
-            look=${look}
             variant="ghost"
             size="sm"
             class="ui-tb__icon ui-tb__compact"
@@ -577,7 +571,6 @@ export class TcTaskBoard extends TcElement {
                 <span class="ui-tb__col-title">${status.label}</span>
                 <span class="ui-tb__col-count">${cards.length}</span>
                 <tc-button
-                  look=${look}
                   variant="ghost"
                   size="sm"
                   class="ui-tb__icon ui-tb__add"
@@ -656,9 +649,7 @@ export class TcTaskBoard extends TcElement {
   color: var(--tc-text-primary);
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a hairline border; Clean: the card's shadow */
-[data-ui="tb"][data-look="standard"] { border: var(--tc-hairline) solid var(--tc-border-default); }
-[data-ui="tb"][data-look="clean"] { border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
+[data-ui="tb"][data-ui] { border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
 [data-ui="tb"] *, [data-ui="tb"] *::before, [data-ui="tb"] *::after { box-sizing: border-box; }
 [data-ui="tb"] :where(button:not([class*="ui-button"])) { margin: 0; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="tb"] button:focus-visible, [data-ui="tb"] [tabindex]:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -903,9 +894,9 @@ export class TcTaskBoard extends TcElement {
 [data-ui="tb"] .ui-tb__choice[aria-pressed="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-selected); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-tb__panel-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: var(--tc-space-4); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 
-/* Clean: quieter lanes and hairline cards */
-[data-look="clean"] .ui-tb__column { border-radius: var(--tc-radius-xl); }
-[data-look="clean"] .ui-tb__card { border-radius: var(--tc-radius-lg); }
+/* Quieter lanes and hairline cards */
+[data-ui] .ui-tb__column { border-radius: var(--tc-radius-xl); }
+[data-ui] .ui-tb__card { border-radius: var(--tc-radius-lg); }
 
 @keyframes ui-tb-in { from { opacity: 0; transform: translateY(3px); } }
 @keyframes ui-tb-drop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }

@@ -35,13 +35,12 @@ into view and glide when the data changes. Ported from ztd-charts (MIT).
 5. **Axis** `.tc-chart__grid` – the grid lines and their values; the step names under the bars, totals in bold
 6. **Tooltip** `.tc-chart__tip` – the step's change and the running level after it
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Rises and falls use the status inks through component
-tokens on the element – `--tc-wfl-up`, `--tc-wfl-down` and `--tc-wfl-total` – and the emphasised step
-`--tc-plot-accent`. Values are written in the text inks beside the bars, never on them. `still` (or the system's
-reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. `bare` drops the card, for a chart inside another component. Rises
+and falls use the status inks through component tokens on the element – `--tc-wfl-up`, `--tc-wfl-down` and
+`--tc-wfl-total` – and the emphasised step `--tc-plot-accent`. Values are written in the text inks beside the bars,
+never on them. `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

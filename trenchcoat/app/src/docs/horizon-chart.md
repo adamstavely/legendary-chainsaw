@@ -53,7 +53,7 @@ together, matched by time.
 
 ## Looks
 
-There is one look: a white card with the header as its first row. `bare` drops the card and the header, for a chart
+A white card with the header as its first row. `bare` drops the card and the header, for a chart
 inside another component. The layers above the baseline are `--tc-hzn-above` (by default `--tc-plot-accent`) and the
 layers below are `--tc-hzn-below` (by default `--tc-plot-line-rest`). Both are mixed into `--tc-plot-bg`, lightest
 nearest the baseline. `--tc-hzn-cross` colours the crosshair. Set any of them on the element; the canvas reads the

@@ -2,7 +2,7 @@
  * <tc-assignee-picker> in real browsers: the chip and its name, opening the search, the groups and their order (Assign
  * to me, People with over-capacity last, Teams with round-robin, Unassign), load, Away and Over capacity in words,
  * the keyboard (↑ ↓ Enter Escape, typing to filter), picking and announcing, cancelable changes, disabled, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -33,8 +33,8 @@ const input = (el: Element) => el.querySelector<HTMLInputElement>(".ui-asg__sear
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
 const names = (el: Element) => options(el).map((o) => text(o.querySelector(".ui-asg__name")));
 const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (value: AssigneeValue | null = { type: "person", id: "tomas" }, look = "standard") =>
-  fixture<TcAssigneePicker>(html`<tc-assignee-picker look=${look} me="noor" .people=${PEOPLE} .teams=${TEAMS} .value=${value}></tc-assignee-picker>`);
+const make = (value: AssigneeValue | null = { type: "person", id: "tomas" }) =>
+  fixture<TcAssigneePicker>(html`<tc-assignee-picker me="noor" .people=${PEOPLE} .teams=${TEAMS} .value=${value}></tc-assignee-picker>`);
 const open = async (el: TcAssigneePicker) => {
   chip(el).click();
   await settle();
@@ -46,18 +46,16 @@ const active = (el: Element) => {
 };
 
 describe("tc-assignee-picker", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`renders in ${look}: a chip named by the label and the assignee`, async () => {
-      const el = await make(undefined, look);
-      expect(el.dataset.ui).toBe("asg");
-      expect(el.dataset.look).toBe(look);
-      expect(text(chip(el))).toBe("TL Assignee: Tomas Lind");
-      expect(chip(el).getAttribute("aria-haspopup")).toBe("dialog");
-      expect(chip(el).getAttribute("aria-expanded")).toBe("false");
-      expect(el.querySelector(".ui-asg__avatar")!.getAttribute("aria-hidden")).toBe("true");
-      expect(el.querySelectorAll("button")).toHaveLength(1);
-    });
-  }
+  test(`renders in: a chip named by the label and the assignee`, async () => {
+    const el = await make(undefined);
+    expect(el.dataset.ui).toBe("asg");
+    expect(el.dataset.tc).toBe("");
+    expect(text(chip(el))).toBe("TL Assignee: Tomas Lind");
+    expect(chip(el).getAttribute("aria-haspopup")).toBe("dialog");
+    expect(chip(el).getAttribute("aria-expanded")).toBe("false");
+    expect(el.querySelector(".ui-asg__avatar")!.getAttribute("aria-hidden")).toBe("true");
+    expect(el.querySelectorAll("button")).toHaveLength(1);
+  });
 
   test("initials; a team, a round-robin and nobody read in the chip; the label is renameable", async () => {
     expect(assigneeInitials("Noor Haddad")).toBe("NH");
@@ -247,24 +245,22 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}, closed and open`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`height: 520px; color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-            <tc-assignee-picker look=${look} me="noor" .people=${PEOPLE} .teams=${TEAMS} .value=${{ type: "person", id: "tomas" }}></tc-assignee-picker>
-            <tc-assignee-picker look=${look} .people=${PEOPLE} .teams=${TEAMS}></tc-assignee-picker>
-          </div>`,
-        );
-        const el = wrap.querySelector<TcAssigneePicker>("tc-assignee-picker")!;
-        await finish(wrap);
-        let { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-        await open(el);
-        await finish(wrap);
-        ({ violations } = await axe.run(wrap));
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}, closed and open`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-tc style=${`height: 520px; color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-assignee-picker me="noor" .people=${PEOPLE} .teams=${TEAMS} .value=${{ type: "person", id: "tomas" }}></tc-assignee-picker>
+          <tc-assignee-picker .people=${PEOPLE} .teams=${TEAMS}></tc-assignee-picker>
+        </div>`,
+      );
+      const el = wrap.querySelector<TcAssigneePicker>("tc-assignee-picker")!;
+      await finish(wrap);
+      let { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+      await open(el);
+      await finish(wrap);
+      ({ violations } = await axe.run(wrap));
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

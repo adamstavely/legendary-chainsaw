@@ -35,11 +35,11 @@ before it is studied.
 5. **Chart** `.ui-qtr__plot` – a line and a band per criterion, the score scale and the dates
 6. **Change pins** `.ui-qtr__pins` – a mark per change on its date, with a tooltip
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-Criteria take `--tc-chart-1…6` in order, or their own `color`, and each is drawn solid, dashed, dotted or dash-dot too.
-The band's strength is `--tc-quality-trend-band` (0.14); the pin's size `--tc-quality-trend-pin`.
+One white card with the header as its first row. Criteria take `--tc-chart-1…6` in order, or their own `color`, and
+each is drawn solid, dashed, dotted or dash-dot too. The band's strength is `--tc-quality-trend-band` (0.14); the
+pin's size `--tc-quality-trend-pin`.
 
 ## Keyboard
 

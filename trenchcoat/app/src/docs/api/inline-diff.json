@@ -42,7 +42,7 @@
      "attribute": "label",
      "type": "string",
      "default": "\"\"",
-     "description": "Small line above the card (Clean: at the top of the card), e.g. \"Suggested by AI · Make it shorter\"",
+     "description": "Small line above the card (at the top of the card), e.g. \"Suggested by AI · Make it shorter\"",
      "readonly": false
     },
     {
@@ -51,14 +51,6 @@
      "type": "boolean",
      "default": "false",
      "description": "Grow to the container's height: the card fills the rest below the label, the toolbar staying in place",
-     "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -131,55 +123,23 @@
    "cssProperties": [
     {
      "name": "--tc-inline-diff-ins-bg-active",
-     "value": "light-dark(rgba(26, 154, 82, 0.16), rgba(62, 194, 122, 0.22))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(26, 154, 82, 0.16), rgba(62, 194, 122, 0.22))"
     },
     {
      "name": "--tc-inline-diff-del-bg-active",
-     "value": "light-dark(rgba(229, 72, 77, 0.14), rgba(240, 90, 90, 0.22))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(229, 72, 77, 0.14), rgba(240, 90, 90, 0.22))"
     },
     {
      "name": "--tc-inline-diff-strike",
-     "value": "light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-inline-diff-popover-fill",
-     "value": "light-dark(rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.08))",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-inline-diff-popover-kbd-text",
-     "value": "light-dark(rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.5))",
-     "looks": [
-      "standard"
-     ]
+     "value": "light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))"
     },
     {
      "name": "--tc-inline-diff-primary-kbd-bg",
-     "value": "var(--tc-kbd-on-inverse-bg)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-kbd-on-inverse-bg)"
     },
     {
      "name": "--tc-inline-diff-primary-kbd-text",
-     "value": "light-dark(rgba(255, 255, 255, 0.66), rgba(28, 28, 30, 0.6))",
-     "looks": [
-      "clean"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.66), rgba(28, 28, 30, 0.6))"
     }
    ],
    "tokens": [
@@ -201,7 +161,6 @@
     "--tc-control-font-size",
     "--tc-control-font-weight",
     "--tc-control-h-md",
-    "--tc-control-h-sm",
     "--tc-control-px-sm",
     "--tc-control-radius-md",
     "--tc-control-radius-sm",
@@ -218,7 +177,6 @@
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
@@ -231,7 +189,6 @@
     "--tc-kbd-on-inverse-bg",
     "--tc-kbd-px",
     "--tc-kbd-radius",
-    "--tc-line-height-loose",
     "--tc-line-height-none",
     "--tc-line-height-normal",
     "--tc-line-height-relaxed",
@@ -251,20 +208,13 @@
     "--tc-space-4",
     "--tc-space-4-5",
     "--tc-status-danger-bg",
-    "--tc-status-danger-fg",
     "--tc-status-success-bg",
-    "--tc-status-success-fg",
     "--tc-status-success-solid",
-    "--tc-surface-inverse",
     "--tc-surface-on-tray",
     "--tc-surface-overlay",
-    "--tc-surface-tray",
     "--tc-text-muted",
-    "--tc-text-on-inverse",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -614,7 +564,7 @@
   "windowed": false
  },
  "size": {
-  "min": 54208,
-  "gzip": 13587
+  "min": 39770,
+  "gzip": 12120
  }
 }

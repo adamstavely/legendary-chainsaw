@@ -9,7 +9,7 @@ import { TcElement } from "./internal/base";
  *   · a `listbox` named by `label`, one tab stop: ↑ / ↓ (← / → in a row) move, Home / End go to the ends, Enter or
  *     Space chooses; typing a year's digits jumps to it
  *   · focus moves without choosing, so a page that loads a year on change loads only the one chosen
- * Both looks are the bare list; the chosen year is a filled pill in Standard and a tinted row in Clean.
+ * The bare list; the chosen year is a tinted row.
  *
  *   <tc-year-list label="Contribution year" from="2013" to="2026" selected="2026"></tc-year-list>
  */
@@ -200,8 +200,7 @@ export class TcYearList extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="yl"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="yl"] {
+[data-ui="yl"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -216,7 +215,7 @@ export class TcYearList extends TcElement {
 }
 /* A year's width in a column, and the chosen year's fill and text – override them on the element */
 [data-ui="yl"] { --tc-yl-width: 136px; --tc-yl-chosen-bg: var(--tc-accent-solid); --tc-yl-chosen-fg: var(--tc-text-on-accent); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="yl"] { --tc-yl-chosen-bg: var(--tc-fill-selected); --tc-yl-chosen-fg: var(--tc-text-primary); }
+[data-ui="yl"] { --tc-yl-chosen-bg: var(--tc-fill-selected); --tc-yl-chosen-fg: var(--tc-text-primary); }
 [data-ui="yl"] *, [data-ui="yl"] *::before, [data-ui="yl"] *::after { box-sizing: border-box; }
 [data-ui="yl"] p { margin: 0; }
 .ui-yl__list { display: grid; gap: var(--tc-space-1); width: var(--tc-yl-width); max-width: 100%; outline: none; }

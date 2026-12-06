@@ -27,7 +27,6 @@ export default defineConfig({
             .filter((f) => f.endsWith(".ts") && !/ \d+\.ts$/.test(f))
             .map((f) => [f.slice(0, -3), here(`src/elements/${f}`)]),
         ),
-        "look-provider": here("src/elements/internal/look.ts"),
         // What an app needs to let a model place components: the catalogue, schemas, tools and checks
         generative: here("src/generative/index.ts"),
         // Charts as data: specs, checks, suggestions and SVG without a browser

@@ -9,7 +9,7 @@
 Rows of an import, checked before they land – cell problems in words (missing, not an email, not a date, not a number, or the page's own), duplicates by a key with Keep this and Merge, All / With problems / Duplicates tabs with counts, cells edited in place, skip and restore, and Import held with the reason until nothing's left to fix or problem rows are skipped
 
 - **Element:** `<tc-import-review>`
-- **Size:** 12.1 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.5 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,10 +59,9 @@ left to fix – or until “Skip rows with problems” is ticked.
 6. **Skip rows with problems** `.ui-imr__check` – lets Import go ahead, leaving those rows and extra duplicates out
 7. **Import** `.ui-imr__import` – with how many rows are ready; held, with the reason, while rows need fixing
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card and the summary and Import on the tray below. Clean is one
-white card with the summary as its last row. `--tc-import-review-height` sets how tall the grid grows before it
+One white card with the summary as its last row. `--tc-import-review-height` sets how tall the grid grows before it
 scrolls (420px), and `--tc-import-review-cell-w` the widest a column gets (170px).
 
 ## Usage
@@ -185,7 +184,6 @@ export class ImportReviewExample {
 | `skipProblems` | `skip-problems` | `boolean` | `false` | Import leaves out rows with problems and extra duplicates instead of waiting for them. Changed by its checkbox unless a tc-skip-problems-change listener calls preventDefault() |
 | `pageSize` | `page-size` | `number` | `50` | Rows shown at first, and added by Show more rows |
 | `labels` | – | `Partial<ImportReviewLabels>` | `{}` | Words the page can rename, merged over defaultImportReviewLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -201,14 +199,14 @@ export class ImportReviewExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-import-review-height` | `420px` | standard, clean |
-| `--tc-import-review-cell-w` | `170px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-import-review-height` | `420px` |
+| `--tc-import-review-cell-w` | `170px` |
 
-#### Design tokens it reads (62)
+#### Design tokens it reads (57)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-imr-cols`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-strong`, `--tc-card-radius`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-imr-cols`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -419,7 +417,7 @@ described by why (“To import, fix 3 rows and resolve 1 duplicate, or skip rows
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -463,17 +461,16 @@ described by why (“To import, fix 3 rows and resolve 1 duplicate, or skip rows
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 29.3 KB | 9.5 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.7 KB | 9.3 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.6 KB** | **12.2 KB** |
-| With Lit – the first component on a page | 61.6 KB | 19.8 KB |
+| **Added to a page that already has Lit** | **35.5 KB** | **11.5 KB** |
+| With Lit – the first component on a page | 55.0 KB | 18.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -481,13 +478,13 @@ described by why (“To import, fix 3 rows and resolve 1 duplicate, or skip rows
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 283 DOM nodes – to layout, median of 7 |
+| First render | **2.2 ms** | the gallery demo's data, 283 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of rows replaced |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.0 ms | rows: first render, 1,365 nodes; update 1.2 ms |
-| 1,000 items | 8.8 ms | rows: first render, 1,365 nodes; update 1.7 ms |
+| 100 items | 8.1 ms | rows: first render, 1,365 nodes; update 1.2 ms |
+| 1,000 items | 8.7 ms | rows: first render, 1,365 nodes; update 1.8 ms |
 
-1,000 items of rows: 8.8 ms, 1,365 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of rows: 8.7 ms, 1,365 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

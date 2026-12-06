@@ -15,7 +15,7 @@ import { formatDate, initials } from "./internal/util";
  *   · rows are buttons with one tab stop: ↑ / ↓ / Home / End move, Enter, Space or a click opens a row's shared
  *     events by source (or closes it), Escape closes it; opening fires a cancelable tc-selected-change
  *   · the sort – score, share or most recent – is a radio group (← / →); changing it fires a cancelable tc-sort-change
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-co-occurrence events="17" .sources=${[{ id: "pay", label: "Payments" }]} .entities=${[{ id: "a", name: "Dana Okafor", score: 92, together: 14, bySource: { pay: 9 } }]}></tc-co-occurrence>
  */
@@ -333,25 +333,8 @@ export class TcCoOccurrence extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="coc"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="coc"] {
+/* One quiet white card */
+[data-ui="coc"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -377,11 +360,10 @@ export class TcCoOccurrence extends TcElement {
 [data-ui="coc"] ul, [data-ui="coc"] dl, [data-ui="coc"] dd { margin: 0; padding: 0; list-style: none; }
 [data-ui="coc"] p, [data-ui="coc"] h4 { margin: 0; }
 .ui-coc__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-coc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-coc__window { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 /* ----- Stats, sources and sort ----- */
 .ui-coc__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tc-space-3); padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-2) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-coc__stats { padding-top: var(--tc-space-1) !important; }
+.ui-coc__stats { padding-top: var(--tc-space-1) !important; }
 .ui-coc__stat { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-coc__stat dt { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-coc__stat dd { font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
@@ -395,7 +377,6 @@ export class TcCoOccurrence extends TcElement {
 .ui-coc__sort { display: inline-flex; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-coc__sort > button { height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-coc__sort > button[aria-checked="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-coc__sort > button[aria-checked="true"] { font-weight: var(--tc-font-weight-strong); }
 /* ----- Rows ----- */
 .ui-coc__list { padding: var(--tc-space-1-5) !important; }
 .ui-coc__item + .ui-coc__item { border-top: var(--tc-hairline) solid var(--tc-divider); }
@@ -419,7 +400,7 @@ export class TcCoOccurrence extends TcElement {
 .ui-coc__id + .ui-coc__seen::before { content: "·"; margin-right: var(--tc-space-1-5); }
 /* Strength: the words and up to three bars – never colour alone */
 .ui-coc__strength { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; }
-/* Status fills sit on the card surface: Clean's are see-through and would take on a row's tint */
+/* Status fills sit on the card surface: they are see-through and would take on a row's tint */
 .ui-coc__strength[data-strength="always"] { background: linear-gradient(var(--tc-status-danger-bg) 0 0), var(--tc-surface-raised); box-shadow: none; color: var(--tc-status-danger-fg); }
 .ui-coc__strength[data-strength="frequent"] { background: linear-gradient(var(--tc-status-warning-bg) 0 0), var(--tc-surface-raised); box-shadow: none; color: var(--tc-status-warning-fg); }
 .ui-coc__bars { display: inline-flex; align-items: flex-end; gap: var(--tc-space-0-5); height: 10px; }

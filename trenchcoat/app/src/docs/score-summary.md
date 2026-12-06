@@ -40,12 +40,11 @@ be 1 away from the difference of the rounded bands.
 6. **Distribution** `.ui-ssm__dist` – a bar per score, each one a button
 7. **Picked** `.ui-ssm__picked` – the picked score's count, share and band
 
-## Looks
+## Appearance
 
-Standard puts the heading and the response count on a gray tray and the results on a white card. Clean is one white
-card with the heading as its first row. Narrow (under 480 px), the meter goes under the score and the counts over the
-bars hide. The band colours are component tokens: `--tc-ssm-detractor`, `--tc-ssm-passive`, `--tc-ssm-promoter` and
-`--tc-ssm-csat-1` to `--tc-ssm-csat-5`; `--tc-ssm-dist-h` sets the bars' height.
+One white card with the heading as its first row. Narrow (under 480 px), the meter goes under the score and the counts
+over the bars hide. The band colours are component tokens: `--tc-ssm-detractor`, `--tc-ssm-passive`,
+`--tc-ssm-promoter` and `--tc-ssm-csat-1` to `--tc-ssm-csat-5`; `--tc-ssm-dist-h` sets the bars' height.
 
 ## Keyboard
 

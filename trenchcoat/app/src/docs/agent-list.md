@@ -26,9 +26,10 @@ Every agent in a workspace on one list, with the ones that are failing lifted in
 3. **Row** `.ui-agl__row` – `.ui-agl__name`, `.ui-agl__desc` and `.ui-agl__why`, `.ui-agl__status` with its `.ui-agl__mark`, `.ui-agl__meta`, `.ui-agl__run` and `.ui-agl__figures`
 4. **Empty** `.ui-agl__none` – no agents yet, or none matching, with Clear filters
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-agl-mark`, the status mark's size. Below 640px each row stacks its figures under the name.
+One white card with the header as its first row. A page can set `--tc-agl-mark`, the status mark's size. Below 640px
+each row stacks its figures under the name.
 
 ## Keyboard
 

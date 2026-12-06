@@ -15,7 +15,7 @@ const SECTIONS: [string, string][] = [
   ["example", "Example"],
   ["overview", "Overview"],
   ["anatomy", "Anatomy"],
-  ["looks", "Looks"],
+  ["appearance", "Appearance"],
   ["theme", "Theme"],
   ["usage", "Usage"],
   ["api", "API"],
@@ -154,9 +154,9 @@ export function DocsPage({ entry, section, example }: { entry: Entry; section: s
           </Section>
         )}
 
-        {guide?.sections.Looks && (
-          <Section id="looks" title="Looks" anchorOf={entry.id}>
-            <div className="docs-md" dangerouslySetInnerHTML={md(guide.sections.Looks)} />
+        {guide?.sections.Appearance && (
+          <Section id="appearance" title="Appearance" anchorOf={entry.id}>
+            <div className="docs-md" dangerouslySetInnerHTML={md(guide.sections.Appearance)} />
           </Section>
         )}
 
@@ -175,7 +175,7 @@ export function DocsPage({ entry, section, example }: { entry: Entry; section: s
         {api && (
           <Section id="api" title="API" anchorOf={entry.id}>
             {api.elements.map((el) => (
-              <ElementApi key={el.tag} el={el} several={api.elements.length > 1} singleLook={entry.library !== "components"} />
+              <ElementApi key={el.tag} el={el} several={api.elements.length > 1} />
             ))}
             {api.functions && api.functions.length > 0 && (
               <div className="docs-api">
@@ -244,7 +244,7 @@ export function DocsPage({ entry, section, example }: { entry: Entry; section: s
             )}
             <h3 className="docs-sub">{entry.library === "components" ? "Every component" : "Every piece"}</h3>
             <ul className="docs-guarantees">
-              <li>Passes axe (WCAG 2.2 A and AA){entry.library === "components" ? " in both looks," : ""} light and dark, in Chromium, Firefox and WebKit.</li>
+              <li>Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.</li>
               <li>Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.</li>
               <li>Reduced motion: animations stop or shorten under <code>prefers-reduced-motion</code>.</li>
               <li>Not yet tested with a screen reader by a person (VoiceOver, NVDA).</li>
@@ -337,8 +337,8 @@ function has(id: string, guide: Guidance | undefined, api: ApiPage | null) {
       return !!s.Overview;
     case "anatomy":
       return !!guide?.anatomy.length;
-    case "looks":
-      return !!s.Looks;
+    case "appearance":
+      return !!s.Appearance;
     case "theme":
       return !!s.Theme;
     case "usage":
@@ -386,7 +386,7 @@ function Section({ id, title, anchorOf, children }: { id: string; title: string;
   );
 }
 
-function ElementApi({ el, several, singleLook }: { el: ApiElement; several: boolean; singleLook: boolean }) {
+function ElementApi({ el, several }: { el: ApiElement; several: boolean }) {
   const [showTokens, setShowTokens] = useState(false);
   return (
     <div className="docs-api">
@@ -399,7 +399,7 @@ function ElementApi({ el, several, singleLook }: { el: ApiElement; several: bool
       <h4>Properties and attributes</h4>
       <Table
         label={`${el.tag} properties`} head={["Property", "Attribute", "Type", "Default", "Description"]}
-        rows={el.properties.filter((p) => !(singleLook && p.name === "look")).map((p) => [
+        rows={el.properties.map((p) => [
           <code key="n">{p.name}</code>,
           p.attribute ? <code key="a">{p.attribute}</code> : dash,
           <code key="t" className="docs-type">{p.type}</code>,
@@ -436,11 +436,13 @@ function ElementApi({ el, several, singleLook }: { el: ApiElement; several: bool
           <h4>Component tokens</h4>
           <p className="docs-hint muted">Custom properties on the element – set them on the element or an ancestor to adjust it.</p>
           <Table
-            label={`${el.tag} component tokens`} head={["Custom property", "Value", "Look"]}
+            label={`${el.tag} component tokens`} head={["Custom property", "Value"]}
             rows={el.cssProperties.map((c) => [
               <code key="n">{c.name}</code>,
-              <code key="v" className="docs-type">{c.value}</code>,
-              c.fallback ? <span key="l" className="muted">not set – this fallback applies</span> : c.looks.join(", "),
+              <span key="v">
+                <code className="docs-type">{c.value}</code>
+                {c.fallback && <span className="muted"> – not set; this fallback applies</span>}
+              </span>,
             ])}
           />
         </>
@@ -471,7 +473,7 @@ function Usage({ slug, el, guide, api }: { slug: string; el: ApiElement; guide?:
       <FrameworkTabs id={`usage-${slug}`}>
         {(fw) => (
           <>
-            <CodeBlock key={fw} code={code[fw]} language={FRAMEWORKS.find(([f]) => f === fw)![3]} look="clean" lineNumbers={false} wrap />
+            <CodeBlock key={fw} code={code[fw]} language={FRAMEWORKS.find(([f]) => f === fw)![3]} lineNumbers={false} wrap />
             {((fw === "html" && !guide?.examples.html) || (fw === "react" && !guide?.examples.tsx) || fw === "vue" || fw === "angular" || fw === "svelte") && (
               <p className="docs-hint muted">
                 Generated from the element's API and compiled in <code>examples/{fw}</code> by <code>npm run check:snippets</code>. The Frameworks section below covers events,
@@ -524,7 +526,7 @@ function LiveExample({ entry, anatomy, children }: { entry: Entry; anatomy: Anat
       const origin = box.getBoundingClientRect();
       setPins(
         anatomy.flatMap((p) => {
-          // The first stage where the part is on screen – a part only one look draws is pinned in that look
+          // The first stage where the part is on screen
           for (const stage of stages) {
             const el = [...stage.querySelectorAll(p.selector)].find((x) => {
               const r = x.getBoundingClientRect();

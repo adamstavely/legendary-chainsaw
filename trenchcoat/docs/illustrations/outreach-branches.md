@@ -9,7 +9,7 @@
 Lines branching out to Gmail, Slack and Notion with colored pulses flowing down
 
 - **Element:** `<tc-outreach-branches>`
-- **Size:** 9.2 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -130,17 +130,17 @@ export class OutreachBranchesExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-outreach-branches-line` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` | both |
-| `--tc-outreach-branches-tile` | `light-dark(#ffffff, #232326)` | both |
-| `--tc-outreach-branches-tile-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))` | both |
-| `--tc-outreach-branches-drop` | `light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))` | both |
-| `--tc-outreach-branches-sliver` | `light-dark(#eaecef, #1a1a1c)` | both |
-| `--tc-outreach-branches-gray` | `light-dark(#e4e7ec, #3a3a3f)` | both |
-| `--tc-outreach-branches-notion-page` | `light-dark(#ffffff, #191919)` | both |
-| `--tc-outreach-branches-mark` | `light-dark(#171717, #ededed)` | both |
-| `--tc-outreach-branches-pulse` | `4.2s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-outreach-branches-line` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` |
+| `--tc-outreach-branches-tile` | `light-dark(#ffffff, #232326)` |
+| `--tc-outreach-branches-tile-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))` |
+| `--tc-outreach-branches-drop` | `light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))` |
+| `--tc-outreach-branches-sliver` | `light-dark(#eaecef, #1a1a1c)` |
+| `--tc-outreach-branches-gray` | `light-dark(#e4e7ec, #3a3a3f)` |
+| `--tc-outreach-branches-notion-page` | `light-dark(#ffffff, #191919)` |
+| `--tc-outreach-branches-mark` | `light-dark(#171717, #ededed)` |
+| `--tc-outreach-branches-pulse` | `4.2s` |
 
 ## Frameworks
 
@@ -197,7 +197,7 @@ name. Reduced motion leaves the pulses out and shows the still scene.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -243,15 +243,14 @@ name. Reduced motion leaves the pulses out and shows the still scene.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 18.0 KB | 6.4 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **26.8 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 47.4 KB | 16.2 KB |
+| **Added to a page that already has Lit** | **25.3 KB** | **8.9 KB** |
+| With Lit – the first component on a page | 42.5 KB | 14.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -261,9 +260,9 @@ name. Reduced motion leaves the pulses out and shows the still scene.
 | --- | --- | --- |
 | First render | **1.5 ms** | the gallery demo's data, 116 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

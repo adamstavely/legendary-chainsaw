@@ -1,6 +1,6 @@
 /*
  * <tc-schema-fields> in real browsers: fields from a JSON Schema (types, enums, defaults, limits, $refs), nesting and
- * Expand all, the filter, Copy link, the keyboard, the React wrapper and axe in both looks and both themes.
+ * Expand all, the filter, Copy link, the keyboard, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -33,8 +33,8 @@ const SCHEMA: JsonSchema = {
   },
 };
 
-const make = (look: "standard" | "clean" = "standard", extra: Partial<TcSchemaFields> = {}) =>
-  fixture<TcSchemaFields>(html`<tc-schema-fields look=${look} heading="Record" .schema=${SCHEMA} .expanded=${extra.expanded ?? []} search-threshold=${extra.searchThreshold ?? 8}></tc-schema-fields>`);
+const make = (extra: Partial<TcSchemaFields> = {}) =>
+  fixture<TcSchemaFields>(html`<tc-schema-fields heading="Record" .schema=${SCHEMA} .expanded=${extra.expanded ?? []} search-threshold=${extra.searchThreshold ?? 8}></tc-schema-fields>`);
 const paths = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-scf__row")].map((r) => r.dataset.path);
 const row = (el: Element, path: string) => el.querySelector<HTMLElement>(`.ui-scf__row[data-path="${path}"]`)!;
 
@@ -60,23 +60,21 @@ describe("tc-schema-fields", () => {
     expect(schemaConstraints({ minimum: 0, maximum: 9, minItems: 2, maxItems: 2, uniqueItems: true })).toEqual(["Exactly 2 items", "Minimum 0", "Maximum 9", "No repeats"]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a list of fields with types and words, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("scf");
-      expect(el.dataset.look).toBe(look);
-      expect(paths(el)).toEqual(["id", "title", "classification", "owner", "tags", "archived", "link"]);
-      expect(el.querySelector(".ui-scf__total")!.textContent).toBe("10 fields");
-      expect(row(el, "id").querySelector(".ui-scf__req")!.textContent).toBe("Required");
-      expect(row(el, "title").querySelector(".ui-scf__req")!.textContent).toBe("Optional");
-      expect(row(el, "archived").querySelector(".ui-scf__req")!.textContent).toBe("Deprecated");
-      expect(row(el, "tags").querySelector(".ui-scf__type")!.textContent).toBe("array of Tag");
-      expect([...row(el, "classification").querySelectorAll(".ui-scf__chip")].map((c) => c.textContent)).toEqual(["public", "internal", "restricted"]);
-      expect(row(el, "classification").querySelector(".ui-scf__meta")!.textContent).toContain("Default: internal");
-      expect(el.querySelectorAll('.ui-scf__list [data-at][tabindex="0"]')).toHaveLength(1);
-      expect(el.querySelector(".ui-scf__list")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-    });
-  }
+  test(`a list of fields with types and words, one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("scf");
+    expect(el.dataset.tc).toBe("");
+    expect(paths(el)).toEqual(["id", "title", "classification", "owner", "tags", "archived", "link"]);
+    expect(el.querySelector(".ui-scf__total")!.textContent).toBe("10 fields");
+    expect(row(el, "id").querySelector(".ui-scf__req")!.textContent).toBe("Required");
+    expect(row(el, "title").querySelector(".ui-scf__req")!.textContent).toBe("Optional");
+    expect(row(el, "archived").querySelector(".ui-scf__req")!.textContent).toBe("Deprecated");
+    expect(row(el, "tags").querySelector(".ui-scf__type")!.textContent).toBe("array of Tag");
+    expect([...row(el, "classification").querySelectorAll(".ui-scf__chip")].map((c) => c.textContent)).toEqual(["public", "internal", "restricted"]);
+    expect(row(el, "classification").querySelector(".ui-scf__meta")!.textContent).toContain("Default: internal");
+    expect(el.querySelectorAll('.ui-scf__list [data-at][tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelector(".ui-scf__list")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+  });
 
   test("descriptions draw code, bold and safe links only", async () => {
     const el = await make();
@@ -115,7 +113,7 @@ describe("tc-schema-fields", () => {
   });
 
   test("the filter keeps matches and the fields above them, opened, and says how many match", async () => {
-    const el = await make("standard", { searchThreshold: 0 });
+    const el = await make({ searchThreshold: 0 });
     const input = el.querySelector<HTMLInputElement>(".ui-scf__input")!;
     input.value = "email";
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -131,7 +129,7 @@ describe("tc-schema-fields", () => {
   });
 
   test("the filter box appears at the threshold", async () => {
-    const el = await make("standard", { searchThreshold: 11 });
+    const el = await make({ searchThreshold: 11 });
     expect(el.querySelector(".ui-scf__search")).toBeNull();
     el.searchThreshold = 10;
     await settle();
@@ -221,10 +219,10 @@ describe("tc-schema-fields", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-schema-fields look="standard" search-threshold="0"></tc-schema-fields><tc-schema-fields look="clean" id-prefix="b"></tc-schema-fields>`;
+      wrap.innerHTML = `<tc-schema-fields search-threshold="0"></tc-schema-fields><tc-schema-fields id-prefix="b"></tc-schema-fields>`;
       wrap.querySelectorAll<TcSchemaFields>("tc-schema-fields").forEach((el) => {
         el.schema = SCHEMA;
         el.expanded = ["owner", "tags"];

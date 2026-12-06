@@ -9,7 +9,7 @@
 Every agent in a workspace, with the failing ones lifted into Needs attention and why in words – search, status chips, sort by name, last run, failures or cost, and a row that opens the agent
 
 - **Element:** `<tc-agent-list>`
-- **Size:** 9.3 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,9 +49,10 @@ Every agent in a workspace on one list, with the ones that are failing lifted in
 3. **Row** `.ui-agl__row` – `.ui-agl__name`, `.ui-agl__desc` and `.ui-agl__why`, `.ui-agl__status` with its `.ui-agl__mark`, `.ui-agl__meta`, `.ui-agl__run` and `.ui-agl__figures`
 4. **Empty** `.ui-agl__none` – no agents yet, or none matching, with Clear filters
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-agl-mark`, the status mark's size. Below 640px each row stacks its figures under the name.
+One white card with the header as its first row. A page can set `--tc-agl-mark`, the status mark's size. Below 640px
+each row stacks its figures under the name.
 
 ## Usage
 
@@ -170,7 +171,6 @@ export class AgentListExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates, numbers and money |
 | `labels` | – | `Partial<AgentListLabels>` | `{}` | Rename any of the words |
 | `visible` | – | `{ attention: AgentListItem[]; others: AgentListItem[] }` | – | The agents the search and filter let through, in order: Needs attention first, then the rest |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -186,13 +186,13 @@ export class AgentListExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agl-mark` | `var(--tc-space-2)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agl-mark` | `var(--tc-space-2)` |
 
-#### Design tokens it reads (49)
+#### Design tokens it reads (45)
 
-`--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-solid`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-solid`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -390,7 +390,7 @@ The groups are sections named by their headings, and each row is a button whose 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -435,16 +435,15 @@ The groups are sections named by their headings, and each row is a button whose 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.3 KB | 6.2 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 18.6 KB | 6.1 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **29.5 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 50.2 KB | 16.0 KB |
+| **Added to a page that already has Lit** | **27.3 KB** | **8.8 KB** |
+| With Lit – the first component on a page | 44.5 KB | 14.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -452,13 +451,13 @@ The groups are sections named by their headings, and each row is a button whose 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of agents replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.9 ms | agents: first render, 1,822 nodes; update 2.8 ms |
-| 1,000 items | 118 ms | agents: first render, 17,842 nodes; update 26 ms |
+| First render | **1.5 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of agents replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | agents: first render, 1,822 nodes; update 3.0 ms |
+| 1,000 items | 107 ms | agents: first render, 17,842 nodes; update 26 ms |
 
-1,000 items of agents: 118 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
+1,000 items of agents: 107 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

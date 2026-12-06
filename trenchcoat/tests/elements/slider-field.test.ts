@@ -178,11 +178,10 @@ describe("tc-slider-field: ticks and snap", () => {
     host.remove();
   });
 
-  for (const look of ["standard", "clean"])
-    for (const theme of ["light", "dark"])
-      test(`axe: labelled ticks, ${look}, ${theme}`, async () => {
+  for (const theme of ["light", "dark"])
+      test(`axe: labelled ticks, ${theme}`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: var(--tc-surface-base); padding: 8px">
-          <tc-slider-field look=${look} label="Creativity" min="0" max="2" step="1" snap .value=${1} .ticks=${[{ value: 0, label: "Precise" }, { value: 1, label: "Balanced" }, { value: 2, label: "Creative" }]}></tc-slider-field>
+          <tc-slider-field label="Creativity" min="0" max="2" step="1" snap .value=${1} .ticks=${[{ value: 0, label: "Precise" }, { value: 1, label: "Balanced" }, { value: 2, label: "Creative" }]}></tc-slider-field>
         </div>`);
         await finish(wrap);
         const { violations } = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] } });

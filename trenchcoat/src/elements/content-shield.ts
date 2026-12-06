@@ -9,7 +9,7 @@ import "./content-hidden";
  * listener that fills the container it's given. Hide removes it again. Without `revealable` there's no way to reveal, for
  * people who may not see the content. This is a courtesy to the reader, not access control: send restricted content only
  * to people your server allows.
- * Standard: a gray tray holding a white card. Clean: one white card.
+ * One white card.
  *
  *   <tc-content-shield reason="Flagged as graphic"><template><img src="…" alt="…" /></template></tc-content-shield>
  */
@@ -113,12 +113,7 @@ export class TcContentShield extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="csh"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="csh"] {
+[data-ui="csh"] {
   position: relative; display: block; box-sizing: border-box; width: 100%; overflow: hidden;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -128,7 +123,6 @@ export class TcContentShield extends TcElement {
 [data-ui="csh"] *, [data-ui="csh"] *::before, [data-ui="csh"] *::after { box-sizing: border-box; }
 [data-ui="csh"] :where(p) { margin: 0; }
 [data-ui="csh"] > template { display: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="csh"] .ui-csh__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-csh__shield { display: grid; justify-items: center; gap: var(--tc-space-2); padding: var(--tc-space-4); text-align: center; }
 .ui-csh__picture { width: 100%; max-width: var(--tc-csh-picture); }
 .ui-csh__reason, .ui-csh__unavailable { color: var(--tc-text-secondary); overflow-wrap: anywhere; }

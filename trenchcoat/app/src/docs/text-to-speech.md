@@ -39,11 +39,11 @@ available.
 7. **Settings** `.ui-tts__settings` – the voice, the speed and the pitch
 8. **Unsupported** `.ui-tts__unsupported` – shown instead of reading where the browser can't speak
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. Below about 480 px the voice takes its own row above the speed and pitch; below about 320 px each
-setting gets its own row. The passage's height is `--tc-tts-passage-h` (260 px by default).
+One white card, with the header as its first row. Below about 480 px the voice takes its own row above the speed and
+pitch; below about 320 px each setting gets its own row. The passage's height is `--tc-tts-passage-h` (260 px by
+default).
 
 ## Keyboard
 

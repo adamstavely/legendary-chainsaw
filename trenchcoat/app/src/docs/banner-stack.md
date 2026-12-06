@@ -26,9 +26,12 @@ Notices that pile up instead of pushing the page down. The newest sits on top an
 3. **Dismiss** `[data-dismiss]` – any button inside a banner that dismisses it
 4. **Status** `.ui-bst__status` – the polite message that reads out a banner that arrives
 
-## Looks
+## Appearance
 
-No look of its own. The banners keep theirs; give them a background and a radius so the pile reads as cards. A page can override `--tc-bst-peek` and `--tc-bst-gap` (both `--tc-space-2`), `--tc-bst-shrink` (0.05 per step back) and `--tc-bst-dim`, the tray-coloured veil over the ones behind. It follows `--tc-duration-slow` and `--tc-ease-move`. With reduced motion everything changes at once.
+The banners keep their own appearance; give them a background and a radius so the pile reads as cards. A page can
+override `--tc-bst-peek` and `--tc-bst-gap` (both `--tc-space-2`), `--tc-bst-shrink` (0.05 per step back) and
+`--tc-bst-dim`, the tray-coloured veil over the ones behind. It follows `--tc-duration-slow` and `--tc-ease-move`.
+With reduced motion everything changes at once.
 
 ## Keyboard
 

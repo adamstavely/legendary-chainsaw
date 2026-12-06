@@ -30,9 +30,10 @@ The secrets agents run on – API keys, tokens and passwords – by name and sco
 7. **Question** `.ui-sec__confirm` – names the agents that will stop working, with `.ui-sec__keep` and `.ui-sec__confirm-delete`
 8. **New secret** `.ui-sec__new` – opened by `.ui-sec__add` with `creatable`: `.ui-sec__new-name`, `.ui-sec__new-scope` and a value
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. Set value on a missing secret, Save and Add are primary buttons. `--tc-sec-ring` sets the width of the hollow and half-filled status marks.
+One white card with the header as its first row. Set value on a missing secret, Save and Add are primary buttons.
+`--tc-sec-ring` sets the width of the hollow and half-filled status marks.
 
 ## Keyboard
 

@@ -118,14 +118,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -161,9 +153,6 @@
     {
      "name": "--tc-sml-cols",
      "value": "2",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -183,14 +172,9 @@
     "--tc-space-2",
     "--tc-space-4",
     "--tc-space-5",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
-    "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -439,9 +423,7 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
-     "internal/chart/element",
      "tokens.css"
     ]
    },
@@ -539,7 +521,7 @@
   "windowed": false
  },
  "size": {
-  "min": 644175,
-  "gzip": 206206
+  "min": 640070,
+  "gzip": 206082
  }
 }

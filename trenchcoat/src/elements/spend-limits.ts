@@ -11,7 +11,7 @@ import { cardHead } from "./internal/card-head";
  * saves, Escape cancels), the action is a select, Remove takes a row away, and Add limit picks a kind and a member,
  * team or key from the page's list.
  *   · each row's controls are native, in reading order; changes fire a cancelable tc-limits-change with every limit
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-spend-limits currency="USD" .limits=${[{ id: "l1", kind: "team", name: "Audit", limit: 2000, spent: 1640, period: "month", action: "warn" }]}></tc-spend-limits>
  */
@@ -353,13 +353,7 @@ export class TcSpendLimits extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="spl"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="spl"] {
+[data-ui="spl"] {
   position: relative; display: block; box-sizing: border-box; width: 100%; overflow: hidden;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
@@ -369,11 +363,10 @@ export class TcSpendLimits extends TcElement {
 :where([data-ui="spl"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="spl"] button:focus-visible, [data-ui="spl"] select:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="spl"] ul, [data-ui="spl"] p { margin: 0; padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-spl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-spl__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-spl__count[data-over="true"] { color: var(--tc-status-danger-fg); font-weight: var(--tc-font-weight-medium); }
 .ui-spl__default { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); background: var(--tc-fill-subtle); font-size: var(--tc-font-size-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-spl__default { margin-top: var(--tc-space-1); }
+.ui-spl__default { margin-top: var(--tc-space-1); }
 .ui-spl__default-label { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-spl__default-text { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1); }
 .ui-spl__list { padding: var(--tc-space-1-5) !important; }

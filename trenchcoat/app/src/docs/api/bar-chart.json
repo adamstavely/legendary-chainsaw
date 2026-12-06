@@ -310,14 +310,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -395,10 +387,7 @@
    "cssProperties": [
     {
      "name": "--tc-brc-stem",
-     "value": "2.2",
-     "looks": [
-      "both"
-     ]
+     "value": "2.2"
     }
    ],
    "tokens": [
@@ -848,7 +837,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "internal/chart/element",
      "internal/base",
      "internal/chart/annotations",
      "tokens.css"
@@ -1005,7 +993,7 @@
   "windowed": false
  },
  "size": {
-  "min": 103510,
-  "gzip": 35465
+  "min": 102517,
+  "gzip": 35492
  }
 }

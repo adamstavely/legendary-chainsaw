@@ -9,7 +9,7 @@
 “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 
 - **Element:** `<tc-trigger-builder>`
-- **Size:** 43.6 KB gzip · 184.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 38.4 KB gzip · 142.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,11 +61,10 @@ the last request went.
 6. **Next runs** `.ui-tgb__runs` – the upcoming run times, the first one marked
 7. **Foot** `.ui-tgb__foot` – the time zone, “Runs each time the event happens” or “Runs each time a request arrives”
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the time zone on the tray under the card. Clean is one white card with
-hairline shadows and the time zone in its last row under a hairline. Both use the same segmented controls, combobox
-and date-range picker in the matching look; in a narrow container the labels sit above their controls.
+One white card with hairline shadows and the time zone in its last row under a hairline. It uses segmented controls, a
+combobox and a date-range picker; in a narrow container the labels sit above their controls.
 
 ## Usage
 
@@ -204,7 +203,6 @@ export class TriggerBuilderExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the definition out of the form; a disabled fieldset does the same |
 | `nextRuns` | – | `number[]` | – | The upcoming runs of a schedule (empty for an event trigger) |
 | `summary` | – | `string` | – | The trigger in one sentence |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -215,9 +213,9 @@ export class TriggerBuilderExample {
 | `tc-webhook-test` | – | Yes | Send test request was pressed ({ url, method, secretHeader, payload }: TriggerWebhookTest); cancelable – prevented, the button doesn't wait for `webhookLast` |
 | `tc-copy` | – | Yes | Copy was pressed on the webhook address ({ text: string }); cancelable – prevented, nothing is written to the clipboard |
 
-#### Design tokens it reads (73)
+#### Design tokens it reads (67)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 #### Functions
 
@@ -488,7 +486,7 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -542,23 +540,22 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 42.1 KB | 12.3 KB |
-| Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 40.6 KB | 12.0 KB |
+| Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [date-range-picker](date-range-picker.md) · Element it renders | 55.4 KB | – |
-| [combobox](combobox.md) · Element it renders | 41.5 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
+| [combobox](combobox.md) · Element it renders | 35.8 KB | – |
+| [date-range-picker](date-range-picker.md) · Element it renders | 33.1 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **184.0 KB** | **43.7 KB** |
-| With Lit – the first component on a page | 206.5 KB | 51.1 KB |
+| **Added to a page that already has Lit** | **142.4 KB** | **38.4 KB** |
+| With Lit – the first component on a page | 161.4 KB | 44.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -568,9 +565,9 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 | --- | --- | --- |
 | First render | **1.9 ms** | the gallery demo's data, 124 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of events replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | events: first render, 124 nodes; update 0.2 ms |
-| 1,000 items | 1.4 ms | events: first render, 124 nodes; update 0.3 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | events: first render, 124 nodes; update 0.2 ms |
+| 1,000 items | 1.7 ms | events: first render, 124 nodes; update 0.2 ms |
 
 What it renders doesn't grow with events (tested to 1,000 items).
 

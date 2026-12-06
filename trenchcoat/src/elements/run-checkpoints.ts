@@ -644,7 +644,6 @@ export class TcRunCheckpoints extends TcElement {
   protected override render() {
     const list = this.path;
     const n = list.length;
-    const clean = this.resolvedLook === "clean";
     const attempts = this.attempts;
     const branched = attempts.length > 1;
     const range = Math.max(1, this.elapsed ?? 0, ...attempts.flatMap((a) => a.own.map((c) => c.at)));
@@ -657,7 +656,7 @@ export class TcRunCheckpoints extends TcElement {
       list[0]?.id;
     const foot = this.renderFoot();
     const live = this.status === "running";
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: flagIcon,
       title: this.heading || "Run checkpoints",
@@ -666,9 +665,8 @@ export class TcRunCheckpoints extends TcElement {
       aside: html`<span class="ui-rcp__pill" data-status=${this.status}>${live ? html`<span class="ui-rcp__pulse" aria-hidden="true"></span>` : nothing}${STATUS_TEXT[this.status]}<span class="ui-rcp__sr"> run</span></span>`,
     });
     return html`
-      ${clean ? nothing : head}
       <div class="ui-rcp__card">
-        ${clean ? head : nothing}
+        ${head}
         ${n ? this.renderStrip(range) : nothing}
         ${branched ? this.renderAttempts(range) : nothing}
         ${earlier ? html`<p class="ui-rcp__earlier">Earlier attempt – the steps the run left behind. You can still go back to one of them.</p>` : nothing}
@@ -682,43 +680,14 @@ export class TcRunCheckpoints extends TcElement {
             </ol>`
           : html`<p class="ui-rcp__empty">No checkpoints yet</p>`}
         ${this.renderPanel()}
-        ${clean ? foot : nothing}
+        ${foot}
       </div>
-      ${clean ? nothing : foot}
       <p class="ui-rcp__sr" role="status" aria-live="polite">${this.message}</p>
     `;
   }
 
   static override css = /* css */ `
-/* Colours and sizes as variables – override them on [data-ui="rcp"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rcp"] {
-  /* The picked marker and the kept part of the strip */
-  --tc-run-checkpoints-accent: var(--tc-meter-fill);
-  --tc-run-checkpoints-on-accent: var(--tc-text-on-accent);
-  /* What going back discards: a hatch on the strip */
-  --tc-run-checkpoints-drop: light-dark(rgba(196, 50, 50, 0.32), rgba(255, 110, 110, 0.36));
-  --tc-run-checkpoints-inset: var(--tc-space-3-5);
-  --tc-run-checkpoints-marker: 20px;
-  /* Attempts: a lane's height, and the faded line of an attempt the run left */
-  --tc-run-checkpoints-lane: 36px;
-  --tc-run-checkpoints-earlier: var(--tc-border-strong);
-  box-sizing: border-box;
-  container-type: inline-size;
-  position: relative;
-  display: grid;
-  width: 100%;
-  max-width: 480px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  color: var(--tc-text-muted);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rcp"] {
+[data-ui="rcp"] {
   --tc-run-checkpoints-accent: var(--tc-accent-solid);
   --tc-run-checkpoints-on-accent: var(--tc-text-on-accent);
   --tc-run-checkpoints-drop: light-dark(rgba(196, 50, 50, 0.26), rgba(255, 110, 110, 0.3));
@@ -746,15 +715,13 @@ export class TcRunCheckpoints extends TcElement {
 :where([data-ui="rcp"]) :is(h3, h4, p, ol, ul, section) { margin: 0; padding: 0; }
 :where([data-ui="rcp"]) :is(ol, ul) { list-style: none; }
 .ui-rcp__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* The white card: Standard sits on the gray tray, Clean is the whole component */
+/* The white card is the whole component */
 .ui-rcp__card { position: relative; min-width: 0; background: var(--tc-surface-raised); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__card { padding-top: var(--tc-space-2); border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__card { border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
+.ui-rcp__card { border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
 .ui-rcp__count { font-variant-numeric: tabular-nums; }
 /* The run's pill – trace-waterfall's live pill */
 .ui-rcp__pill { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__pill { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__pill { color: var(--tc-text-secondary); }
+.ui-rcp__pill { color: var(--tc-text-secondary); }
 .ui-rcp__pill[data-status="running"] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-rcp__pill[data-status="done"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-rcp__pill[data-status="failed"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
@@ -801,10 +768,8 @@ export class TcRunCheckpoints extends TcElement {
   cursor: pointer;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__row { column-gap: var(--tc-space-3); border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__row { column-gap: var(--tc-space-2-5); border-radius: var(--tc-radius-sm); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__row:hover { background: var(--tc-fill-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__row:hover { background: var(--tc-fill-subtle); }
+.ui-rcp__row { column-gap: var(--tc-space-2-5); border-radius: var(--tc-radius-sm); }
+.ui-rcp__row:hover { background: var(--tc-fill-subtle); }
 .ui-rcp__row[aria-disabled="true"] { cursor: default; }
 .ui-rcp__row[aria-disabled="true"]:hover { background: none; }
 /* Picked: the selected fill plus a bar on the left edge, so it doesn't rest on colour alone */
@@ -829,8 +794,7 @@ export class TcRunCheckpoints extends TcElement {
   font-variant-numeric: tabular-nums;
   transition: background-color var(--tc-duration-slow) var(--tc-ease-standard), color var(--tc-duration-slow) var(--tc-ease-standard), box-shadow var(--tc-duration-slow) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__marker { box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__marker { box-shadow: var(--tc-shadow-raised); }
+.ui-rcp__marker { box-shadow: var(--tc-shadow-raised); }
 .ui-rcp__row[data-step="active"] .ui-rcp__marker { box-shadow: none; color: var(--tc-accent-text); }
 .ui-rcp__row[data-step="failed"] .ui-rcp__marker { background: var(--tc-status-danger-bg); box-shadow: none; color: var(--tc-status-danger-fg); }
 .ui-rcp__row[aria-selected="true"] .ui-rcp__marker { background: var(--tc-run-checkpoints-accent); box-shadow: none; color: var(--tc-run-checkpoints-on-accent); }
@@ -839,12 +803,10 @@ export class TcRunCheckpoints extends TcElement {
 .ui-rcp__num { animation: none !important; }
 .ui-rcp__marker .ui-rcp__spinner { width: 14px; height: 14px; }
 .ui-rcp__spinner line { stroke: currentColor; stroke-linecap: round; opacity: 0.18; animation: ui-rcp-ray var(--tc-duration-reveal) linear infinite; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__spinner line { stroke-width: 1.7; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__spinner line { stroke-width: 1.4; }
+.ui-rcp__spinner line { stroke-width: 1.4; }
 [data-ui="rcp"][data-offscreen] .ui-rcp__spinner line { animation-play-state: paused; }
 .ui-rcp__mark { width: 12px !important; height: 12px !important; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__mark { stroke-width: 1.9; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__mark { stroke-width: 1.6; }
+.ui-rcp__mark { stroke-width: 1.6; }
 /* The rail between markers – dashed where going back discards */
 .ui-rcp__rail { position: absolute; top: calc(var(--tc-space-2) + 22px); bottom: -6px; left: calc(var(--tc-run-checkpoints-inset) + 9.5px); width: 1px; background: var(--tc-border-default); pointer-events: none; }
 .ui-rcp__row[aria-selected="true"] .ui-rcp__rail,
@@ -853,12 +815,10 @@ export class TcRunCheckpoints extends TcElement {
 .ui-rcp__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-rcp__name { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); overflow-wrap: anywhere; transition: color var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-rcp__sub { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); min-width: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__sub { line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__sub { line-height: var(--tc-line-height-tight); }
+.ui-rcp__sub { line-height: var(--tc-line-height-tight); }
 .ui-rcp__detail { min-width: 0; overflow-wrap: anywhere; }
 .ui-rcp__tool { padding: 0 var(--tc-space-1-5); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-relaxed); letter-spacing: 0; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__tool { border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__tool { border-radius: var(--tc-radius-badge); }
+.ui-rcp__tool { border-radius: var(--tc-radius-badge); }
 /* Discarded by going back: the rows step back, their text stays readable */
 .ui-rcp__row[data-discard] .ui-rcp__name { color: var(--tc-text-muted); }
 .ui-rcp__row[data-discard] .ui-rcp__marker { opacity: 0.55; }
@@ -886,14 +846,12 @@ export class TcRunCheckpoints extends TcElement {
 .ui-rcp__note:hover { box-shadow: var(--tc-field-shadow-hover); }
 .ui-rcp__note:focus-within { box-shadow: var(--tc-field-shadow-focus); }
 .ui-rcp__note-icon { flex: none; width: 14px; height: 14px; color: var(--tc-icon-muted); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__note-icon { stroke-width: 1.5; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__note-icon { width: 16px; height: 16px; stroke-width: 1.1; }
+.ui-rcp__note-icon { width: 16px; height: 16px; stroke-width: 1.1; }
 .ui-rcp__note input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--tc-text-primary); font: inherit; font-size: var(--tc-field-font-size); letter-spacing: inherit; outline: none; }
 .ui-rcp__note input::placeholder { color: var(--tc-text-placeholder); opacity: 1; }
-/* ----- Foot: Standard on the tray below the card, Clean the card's last row ----- */
+/* ----- Foot: the card's last row ----- */
 .ui-rcp__foot { display: flex; align-items: center; gap: var(--tc-space-3); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__foot { min-height: 46px; padding: 0 var(--tc-space-1-5) 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__foot { min-height: 48px; padding: 0 var(--tc-space-2-5) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
+.ui-rcp__foot { min-height: 48px; padding: 0 var(--tc-space-2-5) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
 .ui-rcp__hint { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; animation: ui-rcp-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-rcp__hint--error { color: var(--tc-status-danger-fg); }
 .ui-rcp__sep { margin: 0 var(--tc-space-1-5); color: var(--tc-text-disabled); }
@@ -905,15 +863,13 @@ export class TcRunCheckpoints extends TcElement {
 .ui-rcp__btn--primary:active:not(:disabled) { background: var(--tc-action-primary-bg-active); transform: scale(0.97); }
 .ui-rcp__btn:disabled { opacity: 0.5; cursor: default; }
 .ui-rcp__btn svg { flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__btn svg { width: 13px; height: 13px; stroke-width: 1.6; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__btn svg { width: 16px; height: 16px; stroke-width: 1.2; }
+.ui-rcp__btn svg { width: 16px; height: 16px; stroke-width: 1.2; }
 .ui-rcp__btn:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* ----- Attempts: the run's branches, one lane each, the ones it left faded ----- */
 .ui-rcp__attempts-scroll { overflow-x: auto; padding: var(--tc-space-1) var(--tc-space-1-5) var(--tc-space-1); }
 .ui-rcp__attempts { display: grid; min-width: 360px; }
 .ui-rcp__attempt { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: var(--tc-space-3); width: 100%; height: var(--tc-run-checkpoints-lane); padding: 0 var(--tc-space-3) 0 var(--tc-run-checkpoints-inset); text-align: left; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rcp__attempt { border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcp__attempt { border-radius: var(--tc-radius-sm); }
+.ui-rcp__attempt { border-radius: var(--tc-radius-sm); }
 .ui-rcp__attempt:hover { background: var(--tc-fill-hover); }
 .ui-rcp__attempt[aria-checked="true"], .ui-rcp__attempt[aria-checked="true"]:hover { background: var(--tc-fill-selected); box-shadow: inset var(--tc-focus-ring-width) 0 0 var(--tc-border-selected); }
 .ui-rcp__attempt:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
@@ -951,8 +907,7 @@ export class TcRunCheckpoints extends TcElement {
   .ui-rcp__strip { padding-inline: var(--tc-space-4); }
   .ui-rcp__list { padding-inline: var(--tc-space-1); }
   .ui-rcp__panel[data-open] .ui-rcp__panel-inner { padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3-5); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-rcp__foot { padding-left: var(--tc-space-2-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rcp__foot { padding-left: var(--tc-space-3-5); }
+  .ui-rcp__foot { padding-left: var(--tc-space-3-5); }
 }
 @container (max-width: 340px) {
   .ui-rcp__foot .ui-rcp__hint { display: none; }

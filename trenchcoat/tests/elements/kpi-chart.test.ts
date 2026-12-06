@@ -28,18 +28,16 @@ const key = async (target: Element, k: string) => {
 };
 
 describe("tc-kpi-chart", () => {
-  test("the host is the root: a tray in Standard, the card in Clean", async () => {
-    for (const look of ["standard", "clean"] as const) {
-      const el = await fixture<TcKpiChart>(html`<tc-kpi-chart look=${look} heading="Revenue" value="$9k" .labels=${labels} .series=${one} footer="Last 3 days"></tc-kpi-chart>`);
-      expect(el.dataset.ui).toBe("kpi");
-      expect(el.dataset.look).toBe(look);
-      // The header comes first: on the tray above the card in Standard, the card's first row in Clean
-      expect(el.querySelector(":scope > .tc-head:first-child h3.tc-head__title")!.textContent).toBe("Revenue");
-      expect(!!el.querySelector(":scope > .ui-kpi__body")).toBe(look === "clean");
-      expect(!!el.querySelector(":scope > .ui-kpi__card > .ui-kpi__footer")).toBe(look === "standard");
-      expect(el.querySelector(".ui-kpi__footer")!.textContent).toBe("Last 3 days");
-      cleanup();
-    }
+  test("the host is the root: the card", async () => {
+    const el = await fixture<TcKpiChart>(html`<tc-kpi-chart heading="Revenue" value="$9k" .labels=${labels} .series=${one} footer="Last 3 days"></tc-kpi-chart>`);
+    expect(el.dataset.ui).toBe("kpi");
+    expect(el.dataset.tc).toBe("");
+    // The header comes first: the card's first row
+    expect(el.querySelector(":scope > .tc-head:first-child h3.tc-head__title")!.textContent).toBe("Revenue");
+    expect(!!el.querySelector(":scope > .ui-kpi__body")).toBe(true);
+    expect(!!el.querySelector(":scope > .ui-kpi__card > .ui-kpi__footer")).toBe(false);
+    expect(el.querySelector(".ui-kpi__footer")!.textContent).toBe("Last 3 days");
+    cleanup();
   });
 
   test("niceRange always includes 0 and halves cleanly", () => {
@@ -84,7 +82,7 @@ describe("tc-kpi-chart", () => {
     await settle();
     expect(d().getAttribute("data-trend")).toBe("down");
     expect(d().getAttribute("data-tone")).toBe("good");
-    // Green in both looks: the tone, not the sign, picks the colour
+    // Green: the tone, not the sign, picks the colour
     const good = getComputedStyle(d()).color;
     el.delta = 12;
     await settle();
@@ -248,27 +246,25 @@ describe("tc-kpi-chart", () => {
   });
 
   test("fill: off by default; on, the card drops its max-width and the plot row grows", async () => {
-    for (const look of ["standard", "clean"] as const) {
-      const wrap = await fixture(html`<div style="display: grid; grid-template-rows: 500px; width: 800px">
-        <tc-kpi-chart look=${look} heading="Revenue" value="$9k" .labels=${labels} .series=${one}></tc-kpi-chart>
-      </div>`);
-      const el = wrap.querySelector<TcKpiChart>("tc-kpi-chart")!;
-      expect(el.hasAttribute("data-fill")).toBe(false);
-      expect(getComputedStyle(el).maxWidth).toBe("460px");
-      const plotBefore = plotOf(el).getBoundingClientRect().height;
-      el.fill = true;
-      await settle();
-      expect(el.hasAttribute("data-fill")).toBe(true);
-      expect(getComputedStyle(el).maxWidth).toBe("none");
-      expect(plotOf(el).getBoundingClientRect().height).toBeGreaterThan(plotBefore + 100);
-      cleanup();
-    }
+    const wrap = await fixture(html`<div style="display: grid; grid-template-rows: 500px; width: 800px">
+      <tc-kpi-chart heading="Revenue" value="$9k" .labels=${labels} .series=${one}></tc-kpi-chart>
+    </div>`);
+    const el = wrap.querySelector<TcKpiChart>("tc-kpi-chart")!;
+    expect(el.hasAttribute("data-fill")).toBe(false);
+    expect(getComputedStyle(el).maxWidth).toBe("460px");
+    const plotBefore = plotOf(el).getBoundingClientRect().height;
+    el.fill = true;
+    await settle();
+    expect(el.hasAttribute("data-fill")).toBe(true);
+    expect(getComputedStyle(el).maxWidth).toBe("none");
+    expect(plotOf(el).getBoundingClientRect().height).toBeGreaterThan(plotBefore + 100);
+    cleanup();
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-kpi-chart heading="Visits" value="6" delta="2" footer="Last 3 days" .labels=${["a", "b", "c"]} .series=${two} default-index="1"></tc-kpi-chart>
-      <tc-kpi-chart look="clean" heading="Clean" value="6" delta="-2" footer="Last 3 days" .labels=${["a", "b", "c"]} .series=${two} default-index="1"></tc-kpi-chart>
+      <tc-kpi-chart heading="Clean" value="6" delta="-2" footer="Last 3 days" .labels=${["a", "b", "c"]} .series=${two} default-index="1"></tc-kpi-chart>
     </div>`);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

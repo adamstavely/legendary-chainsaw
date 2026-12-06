@@ -1,7 +1,7 @@
 /*
  * <tc-quality-trend> in real browsers: the band and the shift, the summary in words, the range switch (APG radio
  * group), the criterion toggles, the change pins (toolbar) and their tooltip, the table view, the wrapper, axe in both
- * looks and themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -66,32 +66,30 @@ describe("tc-quality-trend", () => {
     expect(qualityShift([], "a", 0)).toEqual({ before: null, after: null, beforeN: 0, afterN: 0 });
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the summary says what moved since the latest change; a line per criterion; pins in range only`, async () => {
-      const wrap = await mount(html`<tc-quality-trend look=${look} locale="en-GB" range="7d" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend>`);
-      const el = wrap.querySelector("tc-quality-trend")!;
-      expect(el.dataset.ui).toBe("qtr");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Quality on live chats");
-      expect(text(el.querySelector(".ui-qtr__summary"))).toBe("Correctness 4.4 → 3.8 since v14 on 6 Nov");
-      expect(el.querySelectorAll(".ui-qtr__series")).toHaveLength(2);
-      // Seven days: a line each (polyline) and a band each
-      expect(el.querySelectorAll(".ui-qtr__line")).toHaveLength(2);
-      expect(el.querySelectorAll(".ui-qtr__band")).toHaveLength(2);
-      // Two changes in the last 7 days; the old one is out of range
-      const pins = [...el.querySelectorAll<HTMLButtonElement>(".ui-qtr__pin")];
-      expect(pins.map((p) => text(p.querySelector(".ui-qtr__sr")))).toEqual(["Model: Atlas 2 → Atlas 3, 5 Nov", "Prompt v13 → v14, 6 Nov. Shorter instructions"]);
-      expect(pins.map((p) => p.tabIndex)).toEqual([0, -1]);
-      expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Changes");
-      // The range: a radio group, one tab stop
-      const radios = [...el.querySelectorAll<HTMLElement>('[role="radio"]')];
-      expect(radios.map((r) => r.getAttribute("aria-checked"))).toEqual(["true", "false", "false"]);
-      expect(radios.map((r) => r.tabIndex)).toEqual([0, -1, -1]);
-      expect(el.querySelector('[role="figure"]')!.getAttribute("aria-describedby")).toBe(el.querySelector(".ui-qtr__summary")!.id);
-      // The legend: a toggle each, pressed while drawn
-      expect([...el.querySelectorAll(".ui-qtr__crit")].map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "true"]);
-    });
-  }
+  test(`the summary says what moved since the latest change; a line per criterion; pins in range only`, async () => {
+    const wrap = await mount(html`<tc-quality-trend locale="en-GB" range="7d" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend>`);
+    const el = wrap.querySelector("tc-quality-trend")!;
+    expect(el.dataset.ui).toBe("qtr");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Quality on live chats");
+    expect(text(el.querySelector(".ui-qtr__summary"))).toBe("Correctness 4.4 → 3.8 since v14 on 6 Nov");
+    expect(el.querySelectorAll(".ui-qtr__series")).toHaveLength(2);
+    // Seven days: a line each (polyline) and a band each
+    expect(el.querySelectorAll(".ui-qtr__line")).toHaveLength(2);
+    expect(el.querySelectorAll(".ui-qtr__band")).toHaveLength(2);
+    // Two changes in the last 7 days; the old one is out of range
+    const pins = [...el.querySelectorAll<HTMLButtonElement>(".ui-qtr__pin")];
+    expect(pins.map((p) => text(p.querySelector(".ui-qtr__sr")))).toEqual(["Model: Atlas 2 → Atlas 3, 5 Nov", "Prompt v13 → v14, 6 Nov. Shorter instructions"]);
+    expect(pins.map((p) => p.tabIndex)).toEqual([0, -1]);
+    expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Changes");
+    // The range: a radio group, one tab stop
+    const radios = [...el.querySelectorAll<HTMLElement>('[role="radio"]')];
+    expect(radios.map((r) => r.getAttribute("aria-checked"))).toEqual(["true", "false", "false"]);
+    expect(radios.map((r) => r.tabIndex)).toEqual([0, -1, -1]);
+    expect(el.querySelector('[role="figure"]')!.getAttribute("aria-describedby")).toBe(el.querySelector(".ui-qtr__summary")!.id);
+    // The legend: a toggle each, pressed while drawn
+    expect([...el.querySelectorAll(".ui-qtr__crit")].map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "true"]);
+  });
 
   test("no change in range: the average; nothing moved: says so; no days: No scores yet", async () => {
     const wrap = await mount(html`
@@ -269,12 +267,12 @@ describe("tc-quality-trend", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – chart with a pin open, table, narrow, empty", async () => {
+  test("axe: no violations or theme – chart with a pin open, table, narrow, empty", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 720px"><tc-quality-trend range="7d" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
-        <div style="width: 720px"><tc-quality-trend look="clean" view="table" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
-        <div style="width: 320px"><tc-quality-trend look="clean" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
+        <div style="width: 720px"><tc-quality-trend view="table" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
+        <div style="width: 320px"><tc-quality-trend .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
         <div style="width: 320px"><tc-quality-trend .criteria=${CRITERIA} .days=${[]}></tc-quality-trend></div>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".ui-qtr__pin")!.focus();

@@ -76,14 +76,6 @@
      "default": null,
      "description": "Pieces in the air now",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -107,24 +99,15 @@
    "cssProperties": [
     {
      "name": "--tc-confetti-tint",
-     "value": "var(--tc-status-success-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-bg)"
     },
     {
      "name": "--tc-confetti-ring",
-     "value": "var(--tc-status-success-fg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-fg)"
     },
     {
      "name": "--tc-confetti-radius",
-     "value": "var(--tc-control-radius-md)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-radius-md)"
     }
    ],
    "tokens": [
@@ -388,7 +371,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17771,
-  "gzip": 6837
+  "min": 16269,
+  "gzip": 6416
  }
 }

@@ -30,11 +30,11 @@ act on, with its review, checks and merge button, use [Pull Request](#/pull-requ
 2. **Card** `.ui-prk__card` – the state pill `.ui-prk__pill`, repository, number and time, then the title
 3. **Foot** `.ui-prk__foot` – the author, lines added and removed, and files changed
 
-## Looks
+## Appearance
 
-One look. The link takes the size of the text around it; a long title is cut with an ellipsis at `--tc-prk-title-max`
-(32ch) and shown whole in the card. The card uses the shared popover surface, `--tc-prk-card-w` wide. The mark and
-pill are green for open, gray for a draft, violet for merged and red for closed.
+The link takes the size of the text around it; a long title is cut with an ellipsis at `--tc-prk-title-max` (32ch) and
+shown whole in the card. The card uses the shared popover surface, `--tc-prk-card-w` wide. The mark and pill are green
+for open, gray for a draft, violet for merged and red for closed.
 
 ## Keyboard
 

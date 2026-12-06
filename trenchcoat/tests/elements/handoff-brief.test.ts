@@ -1,5 +1,5 @@
 /*
- * <tc-handoff-brief> in real browsers: the host and both looks, the three sections, acknowledging each one (toggle,
+ * <tc-handoff-brief> in real browsers: the host, the three sections, acknowledging each one (toggle,
  * progress, cancelable tc-acknowledged-change), the access block and Request access (no resolver, resolver success,
  * failure and retry, prevented), Accept only when ready (cancelable tc-accept), focus after accepting, empty sections,
  * the React wrapper and axe. An in-flight run: the sender's view, choosing a receiver and the pause, Hand off and Cancel
@@ -26,38 +26,36 @@ const OPEN: HandoffBriefItem[] = [
 ];
 const PROMISED: HandoffBriefItem[] = [{ id: "c1", text: "Send the summary", meta: "Fri" }];
 const MISSING: HandoffBriefAccess[] = [{ id: "m1", label: "Supplier contract", where: "Unresolved item 2" }];
-const make = (look = "standard", missing: HandoffBriefAccess[] = []) =>
+const make = (missing: HandoffBriefAccess[] = []) =>
   fixture<TcHandoffBrief>(
-    html`<tc-handoff-brief look=${look} .from=${{ name: "Ana" }} .to=${{ name: "Sam" }} at="Today" summary="Two-thirds done." .unresolved=${OPEN} .commitments=${PROMISED} .missing=${missing}></tc-handoff-brief>`,
+    html`<tc-handoff-brief .from=${{ name: "Ana" }} .to=${{ name: "Sam" }} at="Today" summary="Two-thirds done." .unresolved=${OPEN} .commitments=${PROMISED} .missing=${missing}></tc-handoff-brief>`,
   );
 const acks = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-hob__ack")];
 const acceptBtn = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-hob__btn--primary");
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
 
 describe("tc-handoff-brief", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a group named by its heading; from, to and when; progress first; three sections`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("hob");
-      expect(el.dataset.look).toBe(look);
-      expect(el.dataset.state).toBe("open");
-      expect(el.getAttribute("role")).toBe("group");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Handoff");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("From Ana to Sam · Today");
-      expect(plain(el.querySelector(".tc-head__aside")!.textContent)).toBe("0/3 acknowledged");
-      expect(el.querySelector(".ui-hob__body")!.firstElementChild!.classList.contains("ui-hob__state")).toBe(true);
-      const bar = el.querySelector('[role="progressbar"]')!;
-      expect([bar.getAttribute("aria-valuenow"), bar.getAttribute("aria-valuemax"), bar.getAttribute("aria-valuetext")]).toEqual(["0", "3", "0 of 3"]);
-      const groups = el.querySelectorAll<HTMLElement>('.ui-hob__section[role="group"]');
-      expect([...groups].map((g) => plain(document.getElementById(g.getAttribute("aria-labelledby")!)!.textContent))).toEqual([
-        "1Summary",
-        "2Unresolved items2",
-        "3Commitments made1",
-      ]);
-      expect(plain(groups[1].querySelector(".ui-hob__item")!.textContent)).toBe("Confirm capacityPromised Thursday Due Thu");
-      expect(!!el.querySelector(".ui-hob__card .ui-hob__foot")).toBe(look === "clean");
-    });
-  }
+  test(`a group named by its heading; from, to and when; progress first; three sections`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("hob");
+    expect(el.dataset.tc).toBe("");
+    expect(el.dataset.state).toBe("open");
+    expect(el.getAttribute("role")).toBe("group");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Handoff");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("From Ana to Sam · Today");
+    expect(plain(el.querySelector(".tc-head__aside")!.textContent)).toBe("0/3 acknowledged");
+    expect(el.querySelector(".ui-hob__body")!.firstElementChild!.classList.contains("ui-hob__state")).toBe(true);
+    const bar = el.querySelector('[role="progressbar"]')!;
+    expect([bar.getAttribute("aria-valuenow"), bar.getAttribute("aria-valuemax"), bar.getAttribute("aria-valuetext")]).toEqual(["0", "3", "0 of 3"]);
+    const groups = el.querySelectorAll<HTMLElement>('.ui-hob__section[role="group"]');
+    expect([...groups].map((g) => plain(document.getElementById(g.getAttribute("aria-labelledby")!)!.textContent))).toEqual([
+      "1Summary",
+      "2Unresolved items2",
+      "3Commitments made1",
+    ]);
+    expect(plain(groups[1].querySelector(".ui-hob__item")!.textContent)).toBe("Confirm capacityPromised Thursday Due Thu");
+    expect(!!el.querySelector(".ui-hob__card .ui-hob__foot")).toBe(true);
+  });
 
   test("each section is acknowledged separately; Accept waits for all three", async () => {
     const el = await make();
@@ -122,7 +120,7 @@ describe("tc-handoff-brief", () => {
   });
 
   test("missing access blocks the handoff, lists what's missing, and Request access marks it requested", async () => {
-    const el = await make("standard", MISSING);
+    const el = await make(MISSING);
     expect(el.dataset.state).toBe("blocked");
     expect(plain(el.querySelector(".tc-head__aside")!.textContent)).toBe("Blocked");
     expect(plain(el.querySelector(".ui-hob__state-text")!.textContent)).toMatch(/^Blocked\. You can't open 1 item this work refers to\./);
@@ -148,7 +146,7 @@ describe("tc-handoff-brief", () => {
   });
 
   test("with a resolver: Requesting…, a failure with Retry, then requested; prevented, the app owns it", async () => {
-    const el = await make("standard", MISSING);
+    const el = await make(MISSING);
     let fail = true;
     let release!: () => void;
     el.requestAccess = () => new Promise((res, rej) => (release = () => (fail ? rej(new Error("x")) : res(undefined))));
@@ -167,7 +165,7 @@ describe("tc-handoff-brief", () => {
     await wait(10);
     await settle();
     expect(el.accessRequest).toBe("requested");
-    const other = await make("standard", MISSING);
+    const other = await make(MISSING);
     other.addEventListener("tc-access-request", (e) => e.preventDefault());
     other.querySelector<HTMLButtonElement>(".ui-hob__access button")!.click();
     await settle();
@@ -234,9 +232,9 @@ describe("tc-handoff-brief", () => {
       { id: "sam", name: "Sam Patel", role: "Analyst" },
       { id: "priya", name: "Priya Shah" },
     ];
-    const makeRun = (look = "standard") =>
+    const makeRun = () =>
       fixture<TcHandoffBrief>(
-        html`<tc-handoff-brief look=${look} locale="en-GB" .from=${{ name: "Ana" }} summary="Two-thirds done." .unresolved=${OPEN} .run=${RUN} .people=${PEOPLE}></tc-handoff-brief>`,
+        html`<tc-handoff-brief locale="en-GB" .from=${{ name: "Ana" }} summary="Two-thirds done." .unresolved=${OPEN} .run=${RUN} .people=${PEOPLE}></tc-handoff-brief>`,
       );
     const select = (el: Element) => el.querySelector<HTMLSelectElement>(".ui-hob__select")!;
     const choose = async (el: Element, value: string) => {
@@ -246,31 +244,29 @@ describe("tc-handoff-brief", () => {
     };
     const handOff = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-hob__handoff")!;
 
-    for (const look of ["standard", "clean"] as const) {
-      test(`${look}: the sender's view – the run first, what goes with it, the sections without Acknowledge`, async () => {
-        const el = await makeRun(look);
-        expect(el.dataset.state).toBe("sending");
-        const run = el.querySelector(".ui-hob__run")!;
-        expect(el.querySelector(".ui-hob__body")!.firstElementChild).toBe(run);
-        expect(document.getElementById(run.getAttribute("aria-labelledby")!)!.textContent).toBe("In-flight run");
-        expect(plain(el.querySelector(".ui-hob__run-title")!.textContent)).toBe("Running Reconcile the Q3 ledger");
-        expect(plain(el.querySelector(".ui-hob__run-step")!.textContent)).toBe("Now: Matching invoices");
-        expect(el.querySelector(".ui-hob__run-meta")!.textContent).toMatch(/^Started by Ana at \d{1,2}:02/);
-        expect([...el.querySelectorAll(".ui-hob__takes .ui-hob__item")].map((li) => plain(li.textContent))).toEqual([
-          "Its pending approvals",
-          "Its notifications",
-          "Stopping or pausing it",
-        ]);
-        expect(plain(el.querySelector(".tc-head__aside")!.textContent)).toBe("Running");
-        expect(acks(el)).toHaveLength(0);
-        expect(el.querySelectorAll(".ui-hob__section")).toHaveLength(2);
-        expect(el.querySelector('[role="progressbar"]')).toBe(null);
-        expect([...select(el).options].map((o) => o.textContent)).toEqual(["Choose a person", "Sam Patel – Analyst", "Priya Shah"]);
-        expect(handOff(el).disabled).toBe(true);
-        expect(el.querySelector(".ui-hob__hint")!.textContent).toBe("Choose who takes the run over.");
-        expect(!!el.querySelector(".ui-hob__card .ui-hob__foot")).toBe(look === "clean");
-      });
-    }
+    test(`the sender's view – the run first, what goes with it, the sections without Acknowledge`, async () => {
+      const el = await makeRun();
+      expect(el.dataset.state).toBe("sending");
+      const run = el.querySelector(".ui-hob__run")!;
+      expect(el.querySelector(".ui-hob__body")!.firstElementChild).toBe(run);
+      expect(document.getElementById(run.getAttribute("aria-labelledby")!)!.textContent).toBe("In-flight run");
+      expect(plain(el.querySelector(".ui-hob__run-title")!.textContent)).toBe("Running Reconcile the Q3 ledger");
+      expect(plain(el.querySelector(".ui-hob__run-step")!.textContent)).toBe("Now: Matching invoices");
+      expect(el.querySelector(".ui-hob__run-meta")!.textContent).toMatch(/^Started by Ana at \d{1,2}:02/);
+      expect([...el.querySelectorAll(".ui-hob__takes .ui-hob__item")].map((li) => plain(li.textContent))).toEqual([
+        "Its pending approvals",
+        "Its notifications",
+        "Stopping or pausing it",
+      ]);
+      expect(plain(el.querySelector(".tc-head__aside")!.textContent)).toBe("Running");
+      expect(acks(el)).toHaveLength(0);
+      expect(el.querySelectorAll(".ui-hob__section")).toHaveLength(2);
+      expect(el.querySelector('[role="progressbar"]')).toBe(null);
+      expect([...select(el).options].map((o) => o.textContent)).toEqual(["Choose a person", "Sam Patel – Analyst", "Priya Shah"]);
+      expect(handOff(el).disabled).toBe(true);
+      expect(el.querySelector(".ui-hob__hint")!.textContent).toBe("Choose who takes the run over.");
+      expect(!!el.querySelector(".ui-hob__card .ui-hob__foot")).toBe(true);
+    });
 
     test("choosing a receiver and the pause; Hand off sends it and the card waits; Cancel handoff takes it back", async () => {
       const el = await makeRun();
@@ -417,13 +413,13 @@ describe("tc-handoff-brief", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-handoff-brief .from=${{ name: "Ana" }} summary="S" .unresolved=${OPEN} .commitments=${PROMISED} .acknowledged=${["summary"]}></tc-handoff-brief>
-        <tc-handoff-brief look="clean" heading="Blocked" summary="S" .missing=${MISSING} access-request="failed"></tc-handoff-brief>
-        <tc-handoff-brief look="clean" heading="Accepted" summary="S" accepted .acknowledged=${["summary"]}></tc-handoff-brief>
+        <tc-handoff-brief heading="Blocked" summary="S" .missing=${MISSING} access-request="failed"></tc-handoff-brief>
+        <tc-handoff-brief heading="Accepted" summary="S" accepted .acknowledged=${["summary"]}></tc-handoff-brief>
         <tc-handoff-brief heading="Run" summary="S" .run=${{ id: "r", title: "Reconcile", status: "running", step: "Matching", owner: "Ana" }} .people=${[{ id: "p", name: "Priya" }]} handoff-to="p"></tc-handoff-brief>
-        <tc-handoff-brief look="clean" heading="Run waiting" summary="S" .run=${{ id: "r", title: "Reconcile", status: "waiting" }} .people=${[{ id: "p", name: "Priya" }]} handoff-to="p" handoff-state="sent"></tc-handoff-brief>
+        <tc-handoff-brief heading="Run waiting" summary="S" .run=${{ id: "r", title: "Reconcile", status: "waiting" }} .people=${[{ id: "p", name: "Priya" }]} handoff-to="p" handoff-state="sent"></tc-handoff-brief>
       </div>`);
       await wait(400);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

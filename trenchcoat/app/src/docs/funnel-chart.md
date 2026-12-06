@@ -41,13 +41,12 @@ Ported from ztd-charts (MIT).
 6. **Rate heading** `.tc-chart__tick` – what the rates are measured against
 7. **Tooltip** `.tc-chart__tip` – the step's count, rate and drop-off from the step before
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised step, `--tc-plot-rest` for the others and the
-necks. Names, counts and rates are written beside the bars, never on them. `still` (or the system's reduced-motion
-setting) draws everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Inks come from
+the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised step,
+`--tc-plot-rest` for the others and the necks. Names, counts and rates are written beside the bars, never on them.
+`still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

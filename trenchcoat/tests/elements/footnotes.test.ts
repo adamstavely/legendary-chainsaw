@@ -20,11 +20,10 @@ const click = (el: Element, init: MouseEventInit = {}) => el.dispatchEvent(new M
 const text = (el: Element | null) => el?.textContent?.replace(/\s+/g, " ").trim();
 
 describe("tc-footnotes", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: a region named by the heading, the notes numbered in order, each link with its words`, async () => {
-      const el = await fixture<TcFootnotes>(html`<tc-footnotes look=${look} description="About the charts" .notes=${NOTES}></tc-footnotes>`);
+  test(`a region named by the heading, the notes numbered in order, each link with its words`, async () => {
+      const el = await fixture<TcFootnotes>(html`<tc-footnotes description="About the charts" .notes=${NOTES}></tc-footnotes>`);
       expect(el.dataset.ui).toBe("fnt");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.tc).toBe("");
       expect(el.getAttribute("role")).toBe("region");
       expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Notes");
       expect(text(el.querySelector(".tc-head__sub"))).toBe("About the charts");
@@ -77,10 +76,10 @@ describe("tc-footnotes", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-footnotes description="About the charts" .notes=${NOTES}></tc-footnotes>
-        <tc-footnotes look="clean" numbered="false" .notes=${NOTES}></tc-footnotes>
+        <tc-footnotes numbered="false" .notes=${NOTES}></tc-footnotes>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

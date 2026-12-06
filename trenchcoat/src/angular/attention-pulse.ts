@@ -19,8 +19,4 @@ export class AttentionPulse {
   @Input() set pulseKey(v: TcAttentionPulse["pulseKey"]) {
     this.#el.pulseKey = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcAttentionPulse["look"]) {
-    this.#el.look = v;
-  }
 }

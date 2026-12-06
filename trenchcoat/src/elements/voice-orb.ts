@@ -62,7 +62,7 @@ type Live = { state: VoiceOrbState; level?: number; interactive: boolean; varian
  */
 export class TcVoiceOrb extends TcElement {
   static override ui = "vo";
-  static override looks = false;
+  static override scoped = false;
 
   /** idle · listening · thinking · speaking */
   @property() accessor state: VoiceOrbState = "idle";

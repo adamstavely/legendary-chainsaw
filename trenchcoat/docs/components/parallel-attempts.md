@@ -9,7 +9,7 @@
 An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model, approach and live bar, then gets a score; the best is marked and picked, and you can switch to another
 
 - **Element:** `<tc-parallel-attempts>`
-- **Size:** 9.9 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ together.
 4. **Lane** `.ui-pa__lane` – the bar that fills as the attempt runs
 5. **Result** `.ui-pa__end` – the percentage, then the score or “Failed”; “Use this one” once all are through
 
-## Looks
+## Appearance
 
-Standard stacks a white card per attempt on the gray tray, with the header on the tray above them. Clean drops the
-tray: the header sits above the list and every attempt is a quiet card with hairline shadows. Both race the same bars, fade
-the attempts not in use, and mark the best one green.
+The header sits above the list and every attempt is a quiet card with hairline shadows. The attempts race bars, fade
+those not in use, and mark the best one green.
 
 ## Usage
 
@@ -194,7 +193,6 @@ export class ParallelAttemptsExample {
 | `heading` | `heading` | `string \| undefined` | `undefined` | The heading; unset shows "Best of &lt;n>" |
 | `picked` | – | `string \| null` | `null` | The id of the attempt in use; null or an unknown id falls back to the best finished attempt once all are through |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.31" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -207,18 +205,17 @@ export class ParallelAttemptsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-parallel-attempts-picked-bg` | `light-dark(#f3fbf6, #1c2b22)` | standard |
-| `--tc-parallel-attempts-best-bg` | `light-dark(rgba(0, 164, 51, 0.24), rgba(40, 200, 110, 0.32))` | standard, clean |
-| `--tc-parallel-attempts-best-edge` | `light-dark(rgba(0, 140, 50, 0.48), rgba(60, 220, 130, 0.6))` | standard, clean |
-| `--tc-parallel-attempts-sweep` | `1500ms` | standard, clean |
-| `--tc-parallel-attempts-glow` | `1100ms` | standard, clean |
-| `--tc-parallel-attempts-picked-wash` | `light-dark(rgba(0, 164, 51, 0.035), rgba(40, 200, 110, 0.06))` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-parallel-attempts-best-bg` | `light-dark(rgba(0, 164, 51, 0.24), rgba(40, 200, 110, 0.32))` |
+| `--tc-parallel-attempts-best-edge` | `light-dark(rgba(0, 140, 50, 0.48), rgba(60, 220, 130, 0.6))` |
+| `--tc-parallel-attempts-picked-wash` | `light-dark(rgba(0, 164, 51, 0.035), rgba(40, 200, 110, 0.06))` |
+| `--tc-parallel-attempts-sweep` | `1500ms` |
+| `--tc-parallel-attempts-glow` | `1100ms` |
 
-#### Design tokens it reads (63)
+#### Design tokens it reads (50)
 
-`--tc-avatar-radius-agent`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-parallel-attempts-status-bg`, `--tc-parallel-attempts-status-edge`, `--tc-parallel-attempts-status-ink`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-border`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-border`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-avatar-radius-agent`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-parallel-attempts-status-bg`, `--tc-parallel-attempts-status-edge`, `--tc-parallel-attempts-status-ink`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-border`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-border`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -403,7 +400,7 @@ of 4 done, best: Attempt A. Using Attempt A.”
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -448,17 +445,16 @@ of 4 done, best: Attempt A. Using Attempt A.”
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 29.4 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.5 KB | 6.3 KB |
+| Lit · the library every element is built on, the parts it uses | 16.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **39.3 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 60.3 KB | 16.9 KB |
+| **Added to a page that already has Lit** | **27.9 KB** | **8.8 KB** |
+| With Lit – the first component on a page | 45.3 KB | 14.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -466,15 +462,15 @@ of 4 done, best: Attempt A. Using Attempt A.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of attempts replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | attempts: first render, 1,618 nodes; update 2.3 ms |
-| 1,000 items | 194 ms | attempts: first render, 16,018 nodes; update 23 ms |
+| First render | **3.1 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of attempts replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 32 ms | attempts: first render, 1,618 nodes; update 3.1 ms |
+| 1,000 items | 190 ms | attempts: first render, 16,018 nodes; update 21 ms |
 
-1,000 items of attempts: 194 ms. It renders every item, so a first render passes 50 ms (a long task) at about 260 items – page or filter longer lists.
+1,000 items of attempts: 190 ms. It renders every item, so a first render passes 50 ms (a long task) at about 260 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 11 React commits (clean), 11 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -41,10 +41,10 @@ may give a certification its own image.
 8. **Question** `.ui-tcn__faq-q` – opens or closes its answer
 9. **Answer** `.ui-tcn__faq-a` – the answer, shown when open
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. Certifications are tinted tiles in both; Review and sign is the one primary button.
+One white card, with the header as its first row. Certifications are tinted tiles; Review and sign is the one primary
+button.
 
 ## Keyboard
 

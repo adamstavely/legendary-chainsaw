@@ -12,7 +12,7 @@ import { formatDate } from "./internal/util";
  * the idle and unassigned seats cost. Under it, the same split per plan or team as a table, and the idle members with
  * when each was last active: tick some, or use a row's own Reclaim seat, and confirm – tc-reclaim, which the page acts on.
  *   · the idle list is native checkboxes and buttons; the confirmation takes focus on Cancel, and Escape cancels it
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-seat-usage paid="150" seat-price="30" .groups=${[…]} .idle=${[{ id: "u1", name: "Ines Lindqvist", lastActive: … }]}></tc-seat-usage>
  */
@@ -328,25 +328,8 @@ export class TcSeatUsage extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="seat"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="seat"] {
+/* One quiet white card */
+[data-ui="seat"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -369,10 +352,9 @@ export class TcSeatUsage extends TcElement {
 [data-ui="seat"] ul, [data-ui="seat"] h4 { margin: 0; padding: 0; list-style: none; }
 [data-ui="seat"] p { margin: 0; }
 .ui-seat__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seat__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- Summary: headline, bar, legend, cost ----- */
 .ui-seat__summary { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seat__summary { padding-top: var(--tc-space-1); }
+.ui-seat__summary { padding-top: var(--tc-space-1); }
 .ui-seat__headline { color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-seat__used { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); }
 .ui-seat__bar { display: flex; height: var(--tc-meter-h-hero); overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }

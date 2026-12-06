@@ -15,7 +15,7 @@ import "./breakdown-chart";
  *     reading of what to do – led by the kind that weighs most, and the part that carries the most
  *   · the library's Breakdown Chart: the same mix per part of the answer (or per claim), with its linked table –
  *     hiding a kind in the chart's legend hides it from the reading too (tc-hidden-change, with the kinds' keys)
- * Standard: the card's header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-uncertainty-mix subtitle="Will the new checkout lift conversion?" .sources=${[…]}></tc-uncertainty-mix>
  */
@@ -197,7 +197,6 @@ export class TcUncertaintyMix extends TcElement {
       </section>
       <tc-breakdown-chart
         class="ui-umix__chart"
-        look=${this.resolvedLook}
         fill
         heading=${this.chartTitle}
         .records=${records}
@@ -228,11 +227,11 @@ export class TcUncertaintyMix extends TcElement {
 .ui-umix__layout { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); align-items: start; gap: var(--tc-space-4); }
 @container (max-width: 720px) { .ui-umix__layout { grid-template-columns: minmax(0, 1fr); } }
 
-/* Standard: the header on the gray tray above a white card. Clean: one white card, the header its first row */
+/* One white card, the header its first row */
 .ui-umix__card { min-width: 0; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 .ui-umix__body { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-[data-ui="umix"][data-look="clean"] .ui-umix__card { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-[data-ui="umix"][data-look="clean"] .ui-umix__body { padding: 0 var(--tc-space-4) var(--tc-space-4); border-radius: 0; background: none; box-shadow: none; }
+[data-ui="umix"][data-ui] .ui-umix__card { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="umix"][data-ui] .ui-umix__body { padding: 0 var(--tc-space-4) var(--tc-space-4); border-radius: 0; background: none; box-shadow: none; }
 
 /* The whole answer's mix: one bar, a gap between kinds */
 .ui-umix__bar { display: flex; gap: var(--tc-space-0-5); height: var(--tc-space-3); }
@@ -244,7 +243,7 @@ export class TcUncertaintyMix extends TcElement {
 .ui-umix__kind { display: grid; grid-template-columns: auto 3.25em minmax(0, 1fr); align-items: baseline; gap: var(--tc-space-2); }
 .ui-umix__swatch { width: var(--tc-space-2-5); height: var(--tc-space-2-5); border-radius: var(--tc-radius-2xs); transform: translateY(1px); }
 .ui-umix__share { font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); font-variant-numeric: tabular-nums; color: var(--tc-text-strong); line-height: var(--tc-line-height-normal); }
-[data-ui="umix"][data-look="clean"] .ui-umix__share { font-weight: var(--tc-font-weight-medium); }
+[data-ui="umix"][data-ui] .ui-umix__share { font-weight: var(--tc-font-weight-medium); }
 .ui-umix__kind-text { display: grid; }
 .ui-umix__kind-label { font-weight: var(--tc-font-weight-medium); }
 .ui-umix__kind-meaning { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }

@@ -17,7 +17,7 @@ export type { ChannelDef, ChartGroup, ChartLevel, ChartSpec, ChartTypeDef, Field
 export { profileData, suggestCharts } from "../elements/internal/chart/suggest";
 export type { ColumnKind, ColumnProfile, DataProfile, Suggestion } from "../elements/internal/chart/suggest";
 export { installDomShim, templateToString, tokenValues } from "../elements/internal/chart/render";
-export type { RenderLook, RenderOptions, RenderTheme } from "../elements/internal/chart/render";
+export type { RenderOptions, RenderTheme } from "../elements/internal/chart/render";
 
 /** A spec as a standalone SVG string – checked first; throws with its problems when it isn't valid */
 export function renderChartToSVG(spec: ChartSpec, options: RenderOptions = {}) {

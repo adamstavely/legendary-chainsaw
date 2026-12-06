@@ -33,7 +33,7 @@ const PROVINCE = [
 
 const make = (o: { data?: unknown[]; theme?: string; still?: boolean } = {}) =>
   fixture<HTMLElement>(
-    html`<div data-tc-theme=${o.theme ?? "light"} style="width: 640px; padding: 8px; background: var(--tc-surface-base)"><tc-tile-grid-map look="clean" ?still=${o.still ?? true} heading="Partner labs" .data=${o.data ?? DATA}></tc-tile-grid-map></div>`,
+    html`<div data-tc-theme=${o.theme ?? "light"} style="width: 640px; padding: 8px; background: var(--tc-surface-base)"><tc-tile-grid-map ?still=${o.still ?? true} heading="Partner labs" .data=${o.data ?? DATA}></tc-tile-grid-map></div>`,
   ).then((w) => drawn(w.querySelector<TcTileGridMap>("tc-tile-grid-map")!));
 const tiles = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-tgm__tile")];
 const tile = (el: Element, id: string) => tiles(el).find((t) => t.parentElement!.querySelector(".ui-tgm__code")?.textContent === id)!;
@@ -44,7 +44,7 @@ describe("tc-tile-grid-map", () => {
   test("clean: the US layout's 51 tiles with their codes, the data matched by id or name, the rest hatched", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("tgm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(tiles(el)).toHaveLength(51);
     expect(el.querySelectorAll(".ui-tgm__code")).toHaveLength(51);
     expect(tiles(el).filter((t) => t.hasAttribute("data-none"))).toHaveLength(46);

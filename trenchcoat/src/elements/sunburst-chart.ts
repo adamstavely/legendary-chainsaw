@@ -17,7 +17,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * rings sweep round from twelve o'clock one after another when the chart comes on screen and glide when the data
  * changes.
  *   · one tab stop: arrows move arc to arc, inner ring first, each read with its parent, value and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-sunburst-chart heading="Grant spend" .data=${[{ group: "Genomics", label: "Reagents", value: 42 }, …]}></tc-sunburst-chart>
  */

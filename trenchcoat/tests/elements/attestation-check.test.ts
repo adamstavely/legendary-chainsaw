@@ -1,5 +1,5 @@
 /*
- * <tc-attestation-check> in real browsers: the host and both looks, a hash checked (validation, events, the result
+ * <tc-attestation-check> in real browsers: the host, a hash checked (validation, events, the result
  * card), a file picked or dropped (handed to verify as a File, nothing else), a verify that throws, controlled use,
  * focus, Check another, the React wrapper and axe.
  */
@@ -33,11 +33,10 @@ const INVALID: AttestationResult = {
   chain: { ok: false, detail: "Link 17 doesn't match" },
   reasons: ["A record changed after signing."],
 };
-const looks = ["standard", "clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
-const make = (verify?: (input: string | File) => AttestationResult | Promise<AttestationResult>, look = "standard") =>
-  fixture<TcAttestationCheck>(html`<tc-attestation-check look=${look} .verify=${verify}></tc-attestation-check>`);
+const make = (verify?: (input: string | File) => AttestationResult | Promise<AttestationResult>) =>
+  fixture<TcAttestationCheck>(html`<tc-attestation-check .verify=${verify}></tc-attestation-check>`);
 const typeHash = async (el: Element, value: string) => {
   const input = el.querySelector<HTMLInputElement>(".ui-atc__field input")!;
   input.value = value;
@@ -49,19 +48,17 @@ const typeHash = async (el: Element, value: string) => {
 const status = (el: Element) => plain(el.querySelector('[role="status"]')!.textContent);
 
 describe("tc-attestation-check", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading; the idle form`, async () => {
-      const el = await make(() => VALID, look);
-      expect(el.dataset.ui).toBe("atc");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Verify an evidence package");
-      const area = el.querySelector<HTMLButtonElement>(".ui-atc__area")!;
-      expect(document.getElementById(area.getAttribute("aria-describedby")!)!.textContent).toBe("Checked in this browser – the file isn't uploaded");
-      const field = el.querySelector<HTMLInputElement>(".ui-atc__field input")!;
-      expect((field.labels?.[0]?.textContent ?? "").trim()).toBe("Package hash");
-    });
-  }
+  test(`the host is the root and a region named by its heading; the idle form`, async () => {
+    const el = await make(() => VALID);
+    expect(el.dataset.ui).toBe("atc");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Verify an evidence package");
+    const area = el.querySelector<HTMLButtonElement>(".ui-atc__area")!;
+    expect(document.getElementById(area.getAttribute("aria-describedby")!)!.textContent).toBe("Checked in this browser – the file isn't uploaded");
+    const field = el.querySelector<HTMLInputElement>(".ui-atc__field input")!;
+    expect((field.labels?.[0]?.textContent ?? "").trim()).toBe("Package hash");
+  });
 
   test("without verify the form is disabled", async () => {
     const el = await make();
@@ -250,12 +247,12 @@ describe("tc-attestation-check", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-attestation-check heading="Idle" .verify=${() => VALID}></tc-attestation-check>
-        <tc-attestation-check look="clean" heading="Clean idle" .verify=${() => VALID}></tc-attestation-check>
+        <tc-attestation-check heading="Clean idle" .verify=${() => VALID}></tc-attestation-check>
         <tc-attestation-check heading="Valid" .verify=${() => VALID} .result=${VALID}></tc-attestation-check>
-        <tc-attestation-check look="clean" heading="Invalid" .verify=${() => VALID} .result=${INVALID}></tc-attestation-check>
+        <tc-attestation-check heading="Invalid" .verify=${() => VALID} .result=${INVALID}></tc-attestation-check>
       </div>`);
       await typeHash(wrap.querySelector("tc-attestation-check")!, "nope");
       await wait(600);

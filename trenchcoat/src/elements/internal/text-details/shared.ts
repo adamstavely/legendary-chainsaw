@@ -115,10 +115,10 @@ export const text = (v: unknown) => typeof v === "string" && v.trim() !== "";
 /** The card's shared parts */
 export const sharedCss = (p: string) => /* css */ `
 .ui-${p}__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-${p}__glyph { stroke-width: 1.4; }
+.ui-${p}__glyph { stroke-width: 1.4; }
 .ui-${p}__head { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--tc-space-3); align-items: center; }
 .ui-${p}__badge { position: relative; display: grid; place-items: center; width: 40px; aspect-ratio: 1; overflow: hidden; border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-${p}__badge { background: var(--tc-fill-subtle); color: var(--tc-icon-muted); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-${p}__badge { background: var(--tc-fill-subtle); color: var(--tc-icon-muted); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-${p}__img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 .ui-${p}__img[hidden] { display: none; }
 .ui-${p}__icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }

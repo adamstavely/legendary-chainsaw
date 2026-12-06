@@ -1,7 +1,7 @@
 /*
  * <tc-thread-header> in real browsers: the title as a heading and renaming it in place, the chips, the panel toggles
  * and their cancelable event, Share and the menu, folding into the menu when narrow, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -20,29 +20,27 @@ const TOGGLES: ThreadHeaderToggle[] = [
   { id: "sources", label: "Sources" },
   { id: "report", label: "Report draft" },
 ];
-const make = (look: "standard" | "clean" = "standard", width = 720) =>
+const make = (width = 720) =>
   fixture<HTMLElement>(
-    html`<div style="width: ${width}px"><tc-thread-header look=${look} heading="Q3 reconciliation" model="Analyst model" project="Annual audit" .toggles=${TOGGLES} .panels=${["sources"]}></tc-thread-header></div>`,
+    html`<div style="width: ${width}px"><tc-thread-header heading="Q3 reconciliation" model="Analyst model" project="Annual audit" .toggles=${TOGGLES} .panels=${["sources"]}></tc-thread-header></div>`,
   ).then((w) => w.querySelector<TcThreadHeader>("tc-thread-header")!);
 const key = (k: string) => document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const visible = (el: Element | null) => !!el && (el as HTMLElement).offsetParent !== null;
 
 describe("tc-thread-header", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the title is a heading, with the chips, Share, toggles and More`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("thd");
-      expect(el.dataset.look).toBe(look);
-      const heading = el.querySelector('[role="heading"]')!;
-      expect(heading.getAttribute("aria-level")).toBe("2");
-      expect(heading.textContent!.replace(/\s+/g, " ").trim()).toBe("Q3 reconciliation, Rename");
-      expect([...el.querySelectorAll(".ui-thd__chip")].map((c) => c.textContent!.trim())).toEqual(["Model: Analyst model", "Project: Annual audit"]);
-      expect(visible(el.querySelector(".ui-thd__share"))).toBe(true);
-      const toggles = [...el.querySelectorAll<HTMLElement>(".ui-thd__toggle")];
-      expect(toggles.map((t) => t.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
-      expect(el.querySelector(".ui-thd__more")!.getAttribute("aria-haspopup")).toBe("menu");
-    });
-  }
+  test(`the title is a heading, with the chips, Share, toggles and More`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("thd");
+    expect(el.dataset.tc).toBe("");
+    const heading = el.querySelector('[role="heading"]')!;
+    expect(heading.getAttribute("aria-level")).toBe("2");
+    expect(heading.textContent!.replace(/\s+/g, " ").trim()).toBe("Q3 reconciliation, Rename");
+    expect([...el.querySelectorAll(".ui-thd__chip")].map((c) => c.textContent!.trim())).toEqual(["Model: Analyst model", "Project: Annual audit"]);
+    expect(visible(el.querySelector(".ui-thd__share"))).toBe(true);
+    const toggles = [...el.querySelectorAll<HTMLElement>(".ui-thd__toggle")];
+    expect(toggles.map((t) => t.getAttribute("aria-pressed"))).toEqual(["true", "false"]);
+    expect(el.querySelector(".ui-thd__more")!.getAttribute("aria-haspopup")).toBe("menu");
+  });
 
   test("renaming: Enter saves and announces, Escape cancels, an empty name is ignored", async () => {
     const el = await make();
@@ -152,7 +150,7 @@ describe("tc-thread-header", () => {
   });
 
   test("narrow: the chips hide and Share and the toggles fold into the menu", async () => {
-    const el = await make("standard", 320);
+    const el = await make(320);
     expect(visible(el.querySelector(".ui-thd__chips"))).toBe(false);
     expect(visible(el.querySelector(".ui-thd__share"))).toBe(false);
     expect(visible(el.querySelector(".ui-thd__toggles"))).toBe(false);
@@ -209,11 +207,11 @@ describe("tc-thread-header", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, wide and narrow, menu open`, async () => {
+    test(`axe (${theme}): no violations, wide and narrow, menu open`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; width: 720px; display: grid; gap: 8px`;
-      wrap.innerHTML = `<tc-thread-header look="standard" heading="Q3 reconciliation" model="Analyst model" project="Annual audit"></tc-thread-header>
-        <div style="width: 320px"><tc-thread-header look="clean" heading="Vendor risk summary" model="Analyst model"></tc-thread-header></div>`;
+      wrap.innerHTML = `<tc-thread-header heading="Q3 reconciliation" model="Analyst model" project="Annual audit"></tc-thread-header>
+        <div style="width: 320px"><tc-thread-header heading="Vendor risk summary" model="Analyst model"></tc-thread-header></div>`;
       for (const el of wrap.querySelectorAll<TcThreadHeader>("tc-thread-header")) Object.assign(el, { toggles: TOGGLES, panels: ["sources"] });
       await settle(wrap);
       for (const more of wrap.querySelectorAll<HTMLElement>(".ui-thd__more")) more.click();

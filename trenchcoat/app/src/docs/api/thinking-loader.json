@@ -156,14 +156,6 @@
      "default": null,
      "description": "How the work stands, from `state` or the older `done`",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -180,72 +172,39 @@
    "cssProperties": [
     {
      "name": "--tc-thinking-loader-shimmer",
-     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)"
     },
     {
      "name": "--tc-thinking-loader-h",
-     "value": "32px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "32px"
     },
     {
      "name": "--tc-thinking-loader-font",
-     "value": "var(--tc-font-size-md)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-font-size-md)"
     },
     {
      "name": "--tc-thinking-loader-lh",
-     "value": "var(--tc-line-height-normal)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-line-height-normal)"
     },
     {
      "name": "--tc-thinking-loader-icon",
-     "value": "16px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "16px"
     },
     {
      "name": "--tc-thinking-loader-pixel-ink",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-accent)"
     },
     {
      "name": "--tc-thinking-loader-pixel-dot",
-     "value": "2px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "2px"
     },
     {
      "name": "--tc-thinking-loader-pixel-gap",
-     "value": "1.5px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "1.5px"
     }
    ],
    "tokens": [
     "--tc-accent",
-    "--tc-border-default",
     "--tc-duration-moderate",
     "--tc-duration-quick",
     "--tc-duration-reveal",
@@ -255,27 +214,20 @@
     "--tc-ease-move",
     "--tc-ease-standard",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-line-height-none",
     "--tc-line-height-normal",
-    "--tc-line-height-snug",
     "--tc-line-height-tight",
-    "--tc-radius-full",
     "--tc-radius-md",
     "--tc-radius-sm",
-    "--tc-shadow-control",
     "--tc-shadow-raised",
     "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
     "--tc-space-2",
     "--tc-space-2-5",
-    "--tc-space-3",
-    "--tc-space-4",
     "--tc-status-danger-solid",
     "--tc-surface-raised",
     "--tc-text-muted",
@@ -616,7 +568,7 @@
    "setInterval, cleared"
   ],
   "frames": [],
-  "animations": 3,
+  "animations": 2,
   "observers": [
    "ResizeObserver",
    "MutationObserver (internal/base › TcElement)",
@@ -642,7 +594,7 @@
   "windowed": false
  },
  "size": {
-  "min": 32279,
-  "gzip": 9942
+  "min": 28292,
+  "gzip": 9330
  }
 }

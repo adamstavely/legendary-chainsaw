@@ -1,6 +1,6 @@
 /*
  * <tc-tool-permissions> in real browsers: the matrix as a WAI-ARIA grid, the per-cell choice, presets, the summary,
- * Reset and Save, controlled use, the React wrapper and axe in both looks and both themes.
+ * Reset and Save, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -40,8 +40,8 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target
 const preset = (el: Element, name: string) => [...el.querySelectorAll<HTMLButtonElement>(".ui-tperm__preset")].find((b) => b.textContent!.trim() === name)!;
 const save = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-tperm__btn--primary")!;
 const reset = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-tperm__btn:not(.ui-tperm__btn--primary)")!;
-const make = (look: "standard" | "clean" = "standard", value: ToolPermissionMatrix = START) =>
-  fixture<TcToolPermissions>(html`<tc-tool-permissions look=${look} description="What each agent may do." .agents=${agents} .tools=${tools} .value=${value}></tc-tool-permissions>`);
+const make = (value: ToolPermissionMatrix = START) =>
+  fixture<TcToolPermissions>(html`<tc-tool-permissions description="What each agent may do." .agents=${agents} .tools=${tools} .value=${value}></tc-tool-permissions>`);
 const finish = async (root: Element) => {
   for (const a of root.getAnimations?.({ subtree: true }) ?? []) a.finish();
   await settle();
@@ -51,7 +51,7 @@ describe("tc-tool-permissions", () => {
   test("the host and the grid: rows grouped by tool, agents as column headers, one tab stop", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("tperm");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Tool permissions");
     const headers = [...grid.querySelectorAll('[role="columnheader"]')];
@@ -67,22 +67,20 @@ describe("tc-tool-permissions", () => {
     expect(cell(el, 1, 0).closest("tr")!.querySelector('[role="rowheader"]')!.textContent).toContain("GitHub · Open pull requests");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: cells show the value, the default level and each scope's offered levels`, async () => {
-      const el = await make(look);
-      expect(el.dataset.look).toBe(look);
-      expect(level(el, 0, 0)).toBe("allow");
-      expect(level(el, 1, 0)).toBe("ask");
-      // Missing: the default level
-      expect(level(el, 1, 1)).toBe("ask");
-      // Destructive scopes never offer Allow
-      expect(cell(el, 2, 0).querySelector('[data-level="allow"]')!.hasAttribute("data-off")).toBe(true);
-      expect(cell(el, 0, 0).querySelector(".ui-tperm__sr")!.textContent).toBe("Allow");
-      el.defaultLevel = "deny";
-      await settle();
-      expect(level(el, 1, 1)).toBe("deny");
-    });
-  }
+  test(`cells show the value, the default level and each scope's offered levels`, async () => {
+    const el = await make();
+    expect(el.dataset.tc).toBe("");
+    expect(level(el, 0, 0)).toBe("allow");
+    expect(level(el, 1, 0)).toBe("ask");
+    // Missing: the default level
+    expect(level(el, 1, 1)).toBe("ask");
+    // Destructive scopes never offer Allow
+    expect(cell(el, 2, 0).querySelector('[data-level="allow"]')!.hasAttribute("data-off")).toBe(true);
+    expect(cell(el, 0, 0).querySelector(".ui-tperm__sr")!.textContent).toBe("Allow");
+    el.defaultLevel = "deny";
+    await settle();
+    expect(level(el, 1, 1)).toBe("deny");
+  });
 
   test("clicking a choice sets the cell; tc-value-change carries the value, the changes and the cause", async () => {
     const el = await make();
@@ -244,7 +242,7 @@ describe("tc-tool-permissions", () => {
     await settle();
     expect(level(el, 1, 0)).toBe("ask");
     expect(el.value).toEqual(START);
-    const el2 = await make("clean", { ...START, ops: { "github/read": "allow" } });
+    const el2 = await make({ ...START, ops: { "github/read": "allow" } });
     el2.saved = START;
     await settle();
     el2.addEventListener("tc-save", (e) => e.preventDefault());
@@ -362,10 +360,10 @@ describe("tc-tool-permissions", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-tool-permissions description="What each agent may do." .agents=${agents} .tools=${tools} .value=${START} .usage=${{ coder: { "github/read": { calls: 6, last: Date.UTC(2026, 10, 3) } } }}></tc-tool-permissions>
-        <tc-tool-permissions look="clean" .agents=${agents} .tools=${tools} .value=${START} .usage=${{ ops: { "slack/post": { calls: 2 } } }}></tc-tool-permissions>
+        <tc-tool-permissions .agents=${agents} .tools=${tools} .value=${START} .usage=${{ ops: { "slack/post": { calls: 2 } } }}></tc-tool-permissions>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcToolPermissions>("tc-tool-permissions");
       // One with changes listed, one without

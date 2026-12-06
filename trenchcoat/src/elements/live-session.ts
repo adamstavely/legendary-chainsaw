@@ -17,7 +17,7 @@ import "./segmented-control";
  * each step with the agent it belongs to; under the plan, how full the shared context is, in the library's Meter Row.
  * Pick an agent at the top and its steps stand out in the plan while the others go quiet, and the stream shows that
  * agent's messages – picking an agent's tab in the stream picks it here too. Narrow, the plan goes under the stream.
- * A page section, not a card: the stream, the plan and the meter carry the look.
+ * A page section, not a card: the stream, the plan and the meter are cards.
  *
  *   <tc-live-session .participants=${team} .messages=${messages} .steps=${plan} .context=${0.62}></tc-live-session>
  *
@@ -208,7 +208,6 @@ export class TcLiveSession extends TcElement {
         <h2 class="ui-lses__headline">${this.heading}</h2>
         ${agents.length
           ? html`<tc-segmented-control
-              look=${this.resolvedLook}
               size="sm"
               aria-label=${l.pick}
               .options=${options}
@@ -225,7 +224,6 @@ export class TcLiveSession extends TcElement {
       <div class="ui-lses__body">
         <tc-collaboration-stream
           class="ui-lses__stream"
-          look=${this.resolvedLook}
           heading=${l.team}
           .participants=${this.participants ?? []}
           .messages=${this.messages ?? []}
@@ -240,7 +238,7 @@ export class TcLiveSession extends TcElement {
         <div class="ui-lses__side">
           ${this.renderPlan()}
           ${context !== undefined
-            ? html`<tc-meter-row look=${this.resolvedLook} class="ui-lses__context" label=${l.context} .value=${context} value-text=${this.contextText}></tc-meter-row>`
+            ? html`<tc-meter-row class="ui-lses__context" label=${l.context} .value=${context} value-text=${this.contextText}></tc-meter-row>`
             : nothing}
         </div>
       </div>`;
@@ -264,16 +262,14 @@ export class TcLiveSession extends TcElement {
 [data-ui="lses"] *, [data-ui="lses"] *::before, [data-ui="lses"] *::after { box-sizing: border-box; }
 .ui-lses__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-width: 0; }
 .ui-lses__headline { margin: 0; color: var(--tc-text-strong); font-size: var(--tc-font-size-2xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-display-sm); letter-spacing: var(--tc-tracking-tight); }
-[data-ui="lses"][data-look="clean"] .ui-lses__headline { font-weight: var(--tc-font-weight-medium); }
+[data-ui="lses"][data-ui] .ui-lses__headline { font-weight: var(--tc-font-weight-medium); }
 .ui-lses__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); align-items: start; gap: var(--tc-space-4); }
 .ui-lses__stream, .ui-lses__side { min-width: 0; }
 .ui-lses__side { display: grid; gap: var(--tc-space-3); }
 
-/* The plan: Standard a gray tray with the steps on a white card; Clean one white card */
+/* The plan: one white card */
 .ui-lses__plan { min-width: 0; border-radius: var(--tc-tray-radius); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-lses__plan { padding: var(--tc-tray-inset); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-lses__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-lses__plan { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-lses__plan { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-lses__card { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-3); }
 .ui-lses__progress { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-lses__focus { margin: 0 0 var(--tc-space-1); color: var(--tc-accent-text); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); }

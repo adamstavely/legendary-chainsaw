@@ -39,8 +39,7 @@ import { plural } from "./internal/util";
  * followed by Clear and "Reply with N quotes". Screen readers hear "Quoted:" before each quoted passage, "removed:" /
  * "added:" inside a diff, and every action in a polite status region.
  *
- * Neither look adds a card: the text sits on whatever surface holds it. Standard sets the text a step larger, with
- * raised quote chips and a filled Reply button; Clean keeps the text at body size, with hairline chips and thinner icons.
+ * It adds no card: the text sits on whatever surface holds it, at body size, with hairline chips and thinner icons.
  */
 
 /** A passage collected for a reply – UTF-16 offsets into `text`, and the passage itself */
@@ -607,12 +606,11 @@ export class TcResponseSelection extends TcElement {
 [data-ui="rsel"] :is(button, [tabindex], input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-rsel__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; -webkit-user-select: none; }
 .ui-rsel__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rsel__glyph { stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rsel__glyph { stroke-width: 1.4; }
+.ui-rsel__glyph { stroke-width: 1.4; }
 /* ----- The answer ----- */
 .ui-rsel__doc { position: relative; min-width: 0; }
 .ui-rsel__text { color: var(--tc-text-primary); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-loose); white-space: pre-wrap; overflow-wrap: break-word; cursor: text; border-radius: var(--tc-radius-xs); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rsel__text { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-relaxed); }
+.ui-rsel__text { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-relaxed); }
 .ui-rsel__text:focus-visible { outline-offset: var(--tc-space-1); }
 .ui-rsel__text::selection, .ui-rsel__text ::selection { background: var(--tc-accent-highlight); }
 .ui-rsel__caret { position: absolute; top: 0; left: -1px; width: 2px; border-radius: var(--tc-radius-2xs); background: var(--tc-accent); pointer-events: none; animation: ui-rsel-blink var(--tc-duration-shimmer) steps(1) infinite; }
@@ -629,8 +627,8 @@ export class TcResponseSelection extends TcElement {
 .ui-rsel__del, .ui-rsel__ins { padding: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-xs); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .ui-rsel__del { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); text-decoration: line-through; text-decoration-thickness: 1px; }
 .ui-rsel__ins { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; user-select: none; -webkit-user-select: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rsel__del { color: var(--tc-text-muted); text-decoration-color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rsel__ins { color: var(--tc-text-primary); text-decoration: none; }
+.ui-rsel__del { color: var(--tc-text-muted); text-decoration-color: var(--tc-status-danger-fg); }
+.ui-rsel__ins { color: var(--tc-text-primary); text-decoration: none; }
 .ui-rsel__del + .ui-rsel__ins { margin-left: var(--tc-space-1); }
 /* What sits after a passage in the text: Rewriting… / Cancel, Accept / Reject, Retry / Dismiss */
 .ui-rsel__aside { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); margin-left: var(--tc-space-1-5); vertical-align: baseline; white-space: nowrap; user-select: none; -webkit-user-select: none; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
@@ -644,14 +642,12 @@ export class TcResponseSelection extends TcElement {
 .ui-rsel__mini .ui-rsel__glyph { width: 12px; height: 12px; }
 .ui-rsel__mini[data-kind="accept"] { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
 .ui-rsel__mini[data-kind="accept"]:hover { background: var(--tc-action-primary-bg-hover); color: var(--tc-action-primary-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rsel__mini[data-kind="reject"] { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
 /* ----- The quotes ----- */
 .ui-rsel__tray { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); min-width: 0; padding-top: var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); animation: ui-rsel-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-rsel__tray-label { color: var(--tc-text-muted); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); }
 .ui-rsel__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-rsel__chip { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); max-width: 100%; min-width: 0; height: var(--tc-pill-h-lg); padding: 0 var(--tc-space-0-5) 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-highlight-blue-bg); color: var(--tc-highlight-blue-fg); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rsel__chip { box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rsel__chip { background: none; box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-text-secondary); }
+.ui-rsel__chip { background: none; box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-text-secondary); }
 .ui-rsel__chip-text { overflow: hidden; min-width: 0; quotes: "“" "”"; white-space: nowrap; text-overflow: ellipsis; }
 .ui-rsel__chip-x { display: grid; flex: none; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: inherit; opacity: 0.75; }
 .ui-rsel__chip-x:hover { background: var(--tc-fill-hover); opacity: 1; }

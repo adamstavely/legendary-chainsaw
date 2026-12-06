@@ -35,12 +35,11 @@ first one.
 5. **Suggestion** `.ui-ghc__ghost` – the dimmed text after what's typed
 6. **Hint** `.ui-ghc__hint` – "Tab to accept", shown until the first suggestion is taken or dismissed
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray and the field in a white card below it. Clean is one white card with the
-header as its first row. In both the field uses the library's field tokens, and the suggestion is drawn in
-`--tc-ghc-ghost` (default `--tc-text-muted`, a colour that passes contrast, never opacity). Under reduced motion the
-suggestion appears without a fade; in forced colours it's drawn in `GrayText`.
+One white card with the header as its first row. The field uses the library's field tokens, and the suggestion is
+drawn in `--tc-ghc-ghost` (default `--tc-text-muted`, a colour that passes contrast, never opacity). Under reduced
+motion the suggestion appears without a fade; in forced colours it's drawn in `GrayText`.
 
 ## Keyboard
 

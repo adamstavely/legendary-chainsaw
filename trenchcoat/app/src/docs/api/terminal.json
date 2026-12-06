@@ -110,14 +110,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -171,32 +163,19 @@
    "cssProperties": [
     {
      "name": "--tc-terminal-bg",
-     "value": "light-dark(#fafafa, #212123)",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "light-dark(#fafafa, #212123)"
     },
     {
      "name": "--tc-terminal-cyan",
-     "value": "var(--tc-tone-teal-fg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-teal-fg)"
     },
     {
      "name": "--tc-terminal-cyan-bg",
-     "value": "var(--tc-tone-teal-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-teal-bg)"
     },
     {
      "name": "--tc-terminal-pulse",
-     "value": "1200ms",
-     "looks": [
-      "both"
-     ]
+     "value": "1200ms"
     }
    ],
    "tokens": [
@@ -238,18 +217,14 @@
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-strong",
     "--tc-tone-teal-bg",
     "--tc-tone-teal-fg",
     "--tc-tone-violet-bg",
-    "--tc-tone-violet-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-violet-fg"
    ]
   }
  ],
@@ -607,7 +582,7 @@
   "windowed": true
  },
  "size": {
-  "min": 30319,
-  "gzip": 10502
+  "min": 28291,
+  "gzip": 10040
  }
 }

@@ -19,7 +19,7 @@ import type { Accessor, ChartEvent, Row, TooltipData, TooltipRow } from "./inter
  * ▲ and ▼ beside their names. `metric="count"` shades and writes the number still active instead of the share.
  *   · one tab stop, a grid: ← → along the cohort, ↑ ↓ the same period in the cohort above or below, Home / End to the
  *     cohort's first and last period, ⌘/Ctrl+Home / End to the first and last cell
- * One look: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-cohort-chart heading="Participant retention" .data=${[{ cohort: "2026-01", period: 0, value: 500, size: 500 }, …]}></tc-cohort-chart>
  */

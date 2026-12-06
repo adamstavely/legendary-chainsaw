@@ -1,7 +1,7 @@
 /*
  * <tc-evidence-gallery> in real browsers: the filter and its counts, the summary, the grid's tiles and the table's rows,
  * tc-filter-change and tc-alt-change (and preventDefault), one grid column when narrow, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,8 +26,8 @@ const ITEMS: EvidenceItem[] = [
   { id: "door", title: "Dock door", kind: "Photo", src: img("#222"), alt: "", attestation: "failed", claims: 0, source: "Unknown upload" },
 ];
 
-const make = (look: "standard" | "clean" = "standard", width = 1200) =>
-  fixture<TcEvidenceGallery>(html`<tc-evidence-gallery look=${look} style=${`width: ${width}px`} heading="Evidence" subtitle="Claim 2291" .items=${ITEMS}></tc-evidence-gallery>`);
+const make = (width = 1200) =>
+  fixture<TcEvidenceGallery>(html`<tc-evidence-gallery style=${`width: ${width}px`} heading="Evidence" subtitle="Claim 2291" .items=${ITEMS}></tc-evidence-gallery>`);
 const grid = (el: Element) => el.querySelector<TcImageGrid>("tc-image-grid")!;
 const seg = (el: Element) => el.querySelector<TcSegmentedControl>("tc-segmented-control")!;
 const summary = (el: Element) => el.querySelector(".ui-evg__summary")!.textContent!.replace(/\s+/g, " ").trim();
@@ -37,27 +37,25 @@ const pick = (el: Element, value: string) =>
   seg(el).dispatchEvent(new CustomEvent("tc-value-change", { detail: { value }, bubbles: true, composed: true, cancelable: true }));
 
 describe("tc-evidence-gallery", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the filter with counts, the summary, the grid's tiles and the table's rows; the pieces share the look`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("evg");
-      expect(el.dataset.look).toBe(look);
-      for (const child of el.querySelectorAll("tc-segmented-control, tc-image-grid, tc-data-table")) expect((child as HTMLElement).dataset.look).toBe(look);
-      expect(seg(el).options.map((o) => `${o.label} ${o.badge}`)).toEqual(["All 4", "Attested 2", "Unverified 1", "Failed 1"]);
-      expect(seg(el).getAttribute("aria-label") ?? seg(el).querySelector("[aria-label]")?.getAttribute("aria-label")).toBe("Show");
-      expect(summary(el)).toBe("4 items · 2 attested · 6 linked claims");
-      const tiles = grid(el).tiles;
-      expect(tiles.map((t) => t.id)).toEqual(["dock", "note", "box", "door"]);
-      expect(tiles[0]).toMatchObject({ label: "Loading bay", badge: "Attested", badgeTone: "success", meta: "3 claims" });
-      expect(tiles[1].meta).toBe("1 claim");
-      expect(tiles[2].badgeTone).toBe("warning");
-      expect(tiles[3].badgeTone).toBe("danger");
-      expect(grid(el).heading).toBe("Evidence");
-      expect(grid(el).prompt).toBe("Claim 2291");
-      expect(rowIds(el)).toEqual(["dock", "note", "box", "door"]);
-      expect(el.querySelector("tc-data-table")!.hasAttribute("readonly")).toBe(true);
-    });
-  }
+  test(`the filter with counts, the summary, the grid's tiles and the table's rows`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("evg");
+    expect(el.dataset.tc).toBe("");
+    for (const child of el.querySelectorAll("tc-segmented-control, tc-image-grid, tc-data-table")) expect((child as HTMLElement).dataset.tc).toBe("");
+    expect(seg(el).options.map((o) => `${o.label} ${o.badge}`)).toEqual(["All 4", "Attested 2", "Unverified 1", "Failed 1"]);
+    expect(seg(el).getAttribute("aria-label") ?? seg(el).querySelector("[aria-label]")?.getAttribute("aria-label")).toBe("Show");
+    expect(summary(el)).toBe("4 items · 2 attested · 6 linked claims");
+    const tiles = grid(el).tiles;
+    expect(tiles.map((t) => t.id)).toEqual(["dock", "note", "box", "door"]);
+    expect(tiles[0]).toMatchObject({ label: "Loading bay", badge: "Attested", badgeTone: "success", meta: "3 claims" });
+    expect(tiles[1].meta).toBe("1 claim");
+    expect(tiles[2].badgeTone).toBe("warning");
+    expect(tiles[3].badgeTone).toBe("danger");
+    expect(grid(el).heading).toBe("Evidence");
+    expect(grid(el).prompt).toBe("Claim 2291");
+    expect(rowIds(el)).toEqual(["dock", "note", "box", "door"]);
+    expect(el.querySelector("tc-data-table")!.hasAttribute("readonly")).toBe(true);
+  });
 
   test("picking a filter: tc-filter-change, then only those items in the grid, the table and the summary", async () => {
     const el = await make();
@@ -125,7 +123,7 @@ describe("tc-evidence-gallery", () => {
   });
 
   test("narrow: the grid shows one column, and the table goes under the grid", async () => {
-    const el = await make("standard", 400);
+    const el = await make(400);
     await expect.poll(() => grid(el).columns).toBe(1);
     const [g, t] = [grid(el).getBoundingClientRect(), el.querySelector("tc-data-table")!.getBoundingClientRect()];
     expect(t.top).toBeGreaterThanOrEqual(g.bottom - 1);
@@ -188,10 +186,10 @@ describe("tc-evidence-gallery", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1200px; background: var(--tc-surface-base)">
         <tc-evidence-gallery heading="Evidence" .items=${ITEMS}></tc-evidence-gallery>
-        <tc-evidence-gallery look="clean" heading="Evidence, clean" .items=${ITEMS.slice(0, 2)}></tc-evidence-gallery>
+        <tc-evidence-gallery heading="Evidence, clean" .items=${ITEMS.slice(0, 2)}></tc-evidence-gallery>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

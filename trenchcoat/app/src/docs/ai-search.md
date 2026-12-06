@@ -37,12 +37,11 @@ Every submit says what to search for, in which mode, whether to look inside file
 5. **Examples** `.ui-aisr__examples` – prompts to start from, inside the card in AI mode
 6. **Switches** `.ui-aisr__opts` – AI mode and Search within file contents, with the keys that send on the right
 
-## Looks
+## Appearance
 
-Standard is a white search card on a gray tray, with the switches on the tray below it; its suggestions are a menu card
-on a tray too. Clean is one white card with the switches as its last row, below a divider, and one menu for the
-suggestions. Focus rings the whole card rather than the input. The keys hint on the right of the switches and the ⌘K
-chips go when the search is narrower than about 460 px.
+One white card with the switches as its last row, below a divider, and one menu for the suggestions. Focus rings the
+whole card rather than the input. The keys hint on the right of the switches and the ⌘K chips go when the search is
+narrower than about 460 px.
 
 ## Keyboard
 

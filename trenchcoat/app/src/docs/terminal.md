@@ -29,10 +29,9 @@ end of the output until the reader scrolls up, and stays fast with long output.
 5. **Stop** `.ui-trm__stop` – shown while a command runs
 6. **Tools** `.ui-trm__tools` – Copy and Clear
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A
-page can set `--tc-terminal-bg`, the background of the output.
+One white card, with the header as its first row. A page can set `--tc-terminal-bg`, the background of the output.
 
 ## Keyboard
 

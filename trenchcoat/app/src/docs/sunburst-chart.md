@@ -35,14 +35,14 @@ data changes. Ported from ztd-charts (MIT).
 4. **Chip** `.ui-sbr__chip` – an inner arc's name, on the card's colour, where the arc has room
 5. **Tooltip** `.tc-chart__tip` – the parent and item, the value and its share of the total
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised leaf, `--tc-plot-rest` for the other leaves,
-`--tc-sbr-path` for the arcs leading to the emphasised leaf and `--tc-sbr-branch` for the other inner arcs. The chips
-are `--tc-plot-bg`, the card's own colour, so names are never text on an arc's ink. `hole` sets the centre's size.
-`still` (or the system's reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised
+leaf, `--tc-plot-rest` for the other leaves, `--tc-sbr-path` for the arcs leading to the emphasised leaf and
+`--tc-sbr-branch` for the other inner arcs. The chips are `--tc-plot-bg`, the card's own colour, so names are never
+text on an arc's ink. `hole` sets the centre's size. `still` (or the system's reduced-motion setting) draws everything
+at once.
 
 ## Keyboard
 

@@ -52,14 +52,6 @@
      "default": "false",
      "description": "Hide the focus card's action – nothing opens it",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -419,7 +411,6 @@
      "button",
      "internal/base",
      "data-table",
-     "kpi-chart",
      "segmented-control",
      "tokens.css"
     ]
@@ -633,7 +624,7 @@
   "windowed": false
  },
  "size": {
-  "min": 150946,
-  "gzip": 35921
+  "min": 114745,
+  "gzip": 32065
  }
 }

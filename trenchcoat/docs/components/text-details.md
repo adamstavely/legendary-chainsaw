@@ -9,7 +9,7 @@
 Contact details, identifiers, coordinates, ISBNs and times in a passage, found, checked and marked: hover, focus or right-click one for its card – what it is, Copy, links, a map, the time in your zone, and what the app knows
 
 - **Element:** `<tc-text-details>`
-- **Size:** 33.7 KB gzip · 105.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 33.2 KB gzip · 101.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -64,11 +64,10 @@ without a zone.
 2. **Marks** `.ui-txd__mark` – something found in the text, focusable; `data-kind` says which kind
 3. **Card** `.ui-txd__pop` – opened by hover, focus or right-click; `data-kind` and `data-family` say what it's for,
 
-## Looks
+## Appearance
 
-Standard tints each mark with a soft accent fill and a solid underline, and gives the kind a tinted icon. Clean marks
-with a dotted underline only and frames the icon with a hairline. Identifiers are set in the monospace face; times
-get a dotted underline in both looks. The card is the shared floating surface. A page can set `--tc-txd-map-h` for
+Each mark has a dotted underline, and the kind's icon is framed with a hairline. Identifiers are set in the monospace
+face. The card is the shared floating surface. A page can set `--tc-txd-map-h` for
 the map's height.
 
 ## Usage
@@ -205,7 +204,6 @@ export class TextDetailsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Times: the language for times and dates, e.g. "en-GB"; by default the browser's |
 | `timeLabels` | – | `Partial<TimeDetailsLabels>` | `{}` | Times: the words the tooltip uses, merged over the defaults |
 | `detected` | – | `TextDetailsMatch[]` | – | What was found in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -228,13 +226,13 @@ export class TextDetailsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-txd-map-h` | `160px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-txd-map-h` | `160px` |
 
-#### Design tokens it reads (17)
+#### Design tokens it reads (16)
 
-`--tc-accent-highlight`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-3`, `--tc-text-primary`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-3`, `--tc-text-primary`
 
 #### Functions
 
@@ -345,7 +343,7 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -374,7 +372,7 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/inline-details | – |
 | aspect-ratio | 88 | 89 | 15 | 15 | internal/text-details/isbn, internal/text-details/shared | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover, internal/text-details/shared | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/text-details/coordinate, geo-location, internal/base, internal/text-details/time, internal/text-details/isbn, internal/text-details/shared, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/text-details/coordinate, internal/base, internal/text-details/time, internal/text-details/isbn, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover | – |
 
@@ -396,30 +394,29 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.9 KB | 6.4 KB |
-| Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
+| **This component alone** | 16.5 KB | 6.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.3 KB | – |
 | `internal/text-details/identifier` · Shared Trenchcoat code | 11.0 KB | – |
-| `internal/text-details/coordinate` · Shared Trenchcoat code | 9.4 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/text-details/coordinate` · Shared Trenchcoat code | 9.3 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/text-details/entity` · Shared Trenchcoat code | 8.4 KB | – |
-| `internal/text-details/shared` · Shared Trenchcoat code | 6.6 KB | – |
-| `internal/text-details/time` · Shared Trenchcoat code | 6.3 KB | – |
-| `internal/text-details/isbn` · Shared Trenchcoat code | 5.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/text-details/shared` · Shared Trenchcoat code | 6.5 KB | – |
+| `internal/text-details/time` · Shared Trenchcoat code | 5.9 KB | – |
+| `internal/text-details/isbn` · Shared Trenchcoat code | 5.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/inline-details` · Shared Trenchcoat code | 2.7 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [geo-location](geo-location.md) · Element it renders | 18.7 KB | – |
-| **Added to a page that already has Lit** | **105.0 KB** | **33.9 KB** |
-| With Lit – the first component on a page | 125.9 KB | 40.8 KB |
+| [geo-location](geo-location.md) · Element it renders | 17.7 KB | – |
+| **Added to a page that already has Lit** | **101.4 KB** | **33.2 KB** |
+| With Lit – the first component on a page | 118.9 KB | 39.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -427,10 +424,10 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of kinds replaced |
-| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | kinds: first render, 27 nodes; update 0.2 ms |
+| First render | **1.3 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of kinds replaced |
+| First on the page | 2.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | kinds: first render, 27 nodes; update 0.3 ms |
 | 1,000 items | 0.9 ms | kinds: first render, 27 nodes; update 0.3 ms |
 
 What it renders doesn't grow with kinds (tested to 1,000 items).

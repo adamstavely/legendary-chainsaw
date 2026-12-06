@@ -43,13 +43,13 @@ ztd-charts (MIT).
 8. **Axis** `.tc-chart__grid` – the grid lines and their values; the group names under the boxes
 9. **Tooltip** `.tc-chart__tip` – the whiskers, quartiles, median and sample size
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Boxes take `--tc-plot-accent` and `--tc-plot-rest`;
-whiskers and outliers `--tc-plot-line-rest`. The median's ink is a component token, `--tc-bxp-median`
-(`--tc-bxp-median-on-accent` across the accent box). No text sits on a box; values are in the tooltip and the table.
-`still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Boxes take `--tc-plot-accent` and `--tc-plot-rest`; whiskers and outliers `--tc-plot-line-rest`. The
+median's ink is a component token, `--tc-bxp-median` (`--tc-bxp-median-on-accent` across the accent box). No text sits
+on a box; values are in the tooltip and the table. `still` (or the system's reduced-motion setting) draws everything
+at once.
 
 ## Keyboard
 

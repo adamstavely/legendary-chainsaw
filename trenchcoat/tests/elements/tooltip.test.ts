@@ -1,7 +1,7 @@
 /*
  * <tc-tooltip> in real browsers: hover waits its open delay and leaving cancels it, the close delay, focus and touch
  * opening at once, Escape, the shared warm-up of a group (instant while one is open or just closed, one at a time,
- * cooling down after skipDelay), groups kept apart, the React wrapper and axe in both looks and both themes.
+ * cooling down after skipDelay), groups kept apart, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -149,13 +149,12 @@ describe("tc-tooltip", () => {
     host.remove();
   });
 
-  for (const look of ["standard", "clean"])
-    for (const theme of ["light", "dark"])
-      test(`axe: open, ${look}, ${theme}`, async () => {
+  for (const theme of ["light", "dark"])
+      test(`axe: open, ${theme}`, async () => {
         // axe schedules its own work with setTimeout
         vi.useRealTimers();
         const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: var(--tc-surface-base); padding: 64px 8px 8px">
-          <tc-tooltip look=${look} label="About sampling" text="Temperature changes sampling variability." group=${`x${group}`}></tc-tooltip>
+          <tc-tooltip label="About sampling" text="Temperature changes sampling variability." group=${`x${group}`}></tc-tooltip>
         </div>`);
         const el = wrap.querySelector("tc-tooltip")!;
         el.querySelector("button")!.focus();

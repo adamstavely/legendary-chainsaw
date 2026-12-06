@@ -65,37 +65,6 @@ const minCss = (body) => {
   try { return protect(body, (p) => esbuild.transformSync(p, { loader: "css", minify: true, logLevel: "silent" }).code.trim()).replace(/`/g, "\\`"); }
   catch { return body; }
 };
-// Drop rules whose selectors only target the other look
-function dropLook(body, other) {
-  const tag = `data-look="${other}"`;
-  const walk = (css) => {
-    let out = "", i = 0;
-    while (i < css.length) {
-      const open = css.indexOf("{", i);
-      if (open < 0) { out += css.slice(i); break; }
-      // find matching close
-      let d = 0, j = open;
-      for (; j < css.length; j++) { if (css[j] === "{") d++; else if (css[j] === "}") { d--; if (d === 0) break; } }
-      const prelude = css.slice(i, open);
-      const inner = css.slice(open + 1, j);
-      const sel = prelude.replace(/\/\*[\s\S]*?\*\//g, "").trim();
-      if (sel.startsWith("@media") || sel.startsWith("@supports") || sel.startsWith("@container")) {
-        const w = walk(inner);
-        if (w.trim()) out += prelude + "{" + w + "}";
-      } else if (sel.startsWith("@")) {
-        out += prelude + "{" + inner + "}";
-      } else {
-        const parts = sel.split(/,(?![^(]*\))/).map((s) => s.trim());
-        const keep = parts.filter((s) => !s.includes(tag));
-        if (keep.length) out += "\n" + keep.join(",\n") + " {" + inner + "}";
-      }
-      i = j + 1;
-    }
-    return out;
-  };
-  return protect(body, walk);
-}
-
 const uiDeps = new Set();
 async function bundle(code, file) {
   const r = await esbuild.build({
@@ -120,11 +89,8 @@ for (const lib of LIBS) {
     const ext = externaliseInternals(src);
     const noInt = ext ? await bundle(ext, f) : full;
     const cssMin = await bundle(mapCss(src, minCss), f);
-    const look = f.endsWith("-clean.tsx") ? "clean" : "standard";
-    const other = look === "clean" ? "standard" : "clean";
-    const oneLook = await bundle(mapCss(src, (b) => dropLook(b, other)), f);
-    // everything: tokens.css shipped (no fallbacks) + minified + one look
-    const lean = await bundle(mapCss(stripFallbacks(src), (b) => minCss(dropLook(b, other))), f);
+    // everything: tokens.css shipped (no fallbacks) + minified
+    const lean = await bundle(mapCss(stripFallbacks(src), minCss), f);
     const deps = [...src.matchAll(/from "@\/components\/ui\/([^"]+)"/g)].map((m) => m[1]);
     const lucide = [...src.matchAll(/import\s*\{([^}]*)\}\s*from "lucide-react"/g)].flatMap((m) => m[1].split(",").map((s) => s.trim()).filter((s) => s && !s.startsWith("type ")));
     const cssRaw = cssRanges(src).reduce((n, [a, b]) => n + (b - a), 0);
@@ -137,7 +103,6 @@ for (const lib of LIBS) {
       css: { min: full.min - noCss.min, gz: full.gz - noCss.gz, br: full.br - noCss.br },
       internals: { min: full.min - noInt.min, gz: full.gz - noInt.gz, br: full.br - noInt.br },
       cssMinSave: { min: full.min - cssMin.min, gz: full.gz - cssMin.gz, br: full.br - cssMin.br },
-      oneLookSave: { min: full.min - oneLook.min, gz: full.gz - oneLook.gz, br: full.br - oneLook.br },
       lean: { min: lean.min, gz: lean.gz, br: lean.br },
       deps, lucide, devWarn,
     });

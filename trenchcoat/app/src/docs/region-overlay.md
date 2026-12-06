@@ -35,10 +35,9 @@ its full read text in the list.
 5. **Region** `.ui-rgo__option` – the number, label, confidence in a word and a percentage, the kind and a line of read text
 6. **Read text** `.ui-rgo__text` – the selected region's full text, or “No text read”
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card with the tools, the image in a gray well and the list.
-Clean is one white card with hairline dividers, a lighter label weight and the selected region tinted with the accent.
+One white card with hairline dividers, a lighter label weight and the selected region tinted with the accent.
 `--tc-region-overlay-side` sets the list's width and `--tc-region-overlay-image-max` the widest the image grows.
 
 ## Keyboard

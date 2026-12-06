@@ -350,7 +350,6 @@ export const coordinateCss = (p: string) => /* css */ `
 .ui-${p}__place { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--tc-space-3); align-items: start; }
 .ui-${p}__place:has(.ui-${p}__badge[data-image]) { grid-template-columns: 56px minmax(0, 1fr); }
 .ui-${p}__place .ui-${p}__badge[data-image] { width: 56px; background: var(--tc-fill-subtle); color: var(--tc-icon-muted); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-${p}__place .ui-${p}__badge[data-image] { box-shadow: var(--tc-shadow-raised); }
 .ui-${p}__pop:is([data-status="empty"], [data-status="error"]) .ui-${p}__place .ui-${p}__badge { background: var(--tc-fill-subtle); color: var(--tc-icon-muted); }
 .ui-${p}__badge[data-loading] { background: var(--tc-fill-default); animation: ui-${p}-pulse var(--tc-duration-shimmer) var(--tc-ease-standard) infinite; }
 .ui-${p}__info { display: grid; gap: var(--tc-space-1); align-content: start; min-width: 0; min-height: 40px; }

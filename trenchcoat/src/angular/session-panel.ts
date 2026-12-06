@@ -83,10 +83,6 @@ export class SessionPanel {
   @Input() set labels(v: TcSessionPanel["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcSessionPanel["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A section folded open or shut ({ sections, section, expanded }: SessionPanelSectionsChange); cancelable – prevented, `sections` stays as it was
    * Types $event; the element dispatches the event itself.

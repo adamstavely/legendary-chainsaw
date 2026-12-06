@@ -84,14 +84,6 @@
      "default": "false",
      "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -121,10 +113,7 @@
    "cssProperties": [
     {
      "name": "--tc-checkbox-tick",
-     "value": "12px",
-     "looks": [
-      "both"
-     ]
+     "value": "12px"
     }
    ],
    "tokens": [
@@ -484,7 +473,7 @@
   "windowed": false
  },
  "size": {
-  "min": 31436,
-  "gzip": 8311
+  "min": 29872,
+  "gzip": 7898
  }
 }

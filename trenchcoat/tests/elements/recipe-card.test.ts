@@ -1,6 +1,6 @@
 /*
  * <tc-recipe-card> in real browsers: scaling and formatting quantities, metric and imperial, ticking ingredients,
- * the current step, timers, controlled use, the React wrapper and axe in both looks and both themes.
+ * the current step, timers, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -23,9 +23,9 @@ const INGREDIENTS: RecipeIngredient[] = [
   { id: "salt", name: "salt" },
 ];
 const STEPS: RecipeStep[] = ["Roast the squash at 200°C for 25 minutes.", "Soften the onion.", "Simmer for 2 seconds.", { text: "Rest the curry.", timer: 3 }];
-const make = (look = "standard") =>
+const make = () =>
   fixture<TcRecipeCard>(
-    html`<tc-recipe-card look=${look} heading="Curry" description="For four" prep-minutes="15" cook-minutes="40" base-servings="4" .ingredients=${INGREDIENTS} .steps=${STEPS}></tc-recipe-card>`,
+    html`<tc-recipe-card heading="Curry" description="For four" prep-minutes="15" cook-minutes="40" base-servings="4" .ingredients=${INGREDIENTS} .steps=${STEPS}></tc-recipe-card>`,
   );
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 /** Each ingredient's quantity as shown (the visible, aria-hidden part) */
@@ -60,23 +60,21 @@ describe("formatting and converting", () => {
 });
 
 describe("tc-recipe-card", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the heading, times, servings, units, ingredients and steps`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rcpe");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Curry");
-      expect(text(el.querySelector(".ui-rcpe__times"))).toBe("Prep 15 min · Cook 40 min");
-      expect(text(el.querySelector(".ui-rcpe__count"))).toBe("4");
-      expect(shown(el)).toEqual(["500 g", "400 ml", "2 tbsp", "1", "to taste"]);
-      expect(el.querySelectorAll(".ui-rcpe__step")).toHaveLength(4);
-      expect(el.querySelector(".ui-rcpe__step")!.getAttribute("aria-current")).toBe("step");
-      // Steps that name a time get a timer; one with an explicit timer too
-      expect([...el.querySelectorAll(".ui-rcpe__step")].map((s) => !!s.querySelector(".ui-rcpe__timer"))).toEqual([true, false, true, true]);
-      expect(el.querySelector(".ui-rcpe__servings")!.getAttribute("role")).toBe("group");
-      expect(el.querySelectorAll<HTMLInputElement>('.ui-rcpe__units input[type="radio"]')[0].checked).toBe(true);
-    });
-  }
+  test(`the heading, times, servings, units, ingredients and steps`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rcpe");
+    expect(el.dataset.tc).toBe("");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Curry");
+    expect(text(el.querySelector(".ui-rcpe__times"))).toBe("Prep 15 min · Cook 40 min");
+    expect(text(el.querySelector(".ui-rcpe__count"))).toBe("4");
+    expect(shown(el)).toEqual(["500 g", "400 ml", "2 tbsp", "1", "to taste"]);
+    expect(el.querySelectorAll(".ui-rcpe__step")).toHaveLength(4);
+    expect(el.querySelector(".ui-rcpe__step")!.getAttribute("aria-current")).toBe("step");
+    // Steps that name a time get a timer; one with an explicit timer too
+    expect([...el.querySelectorAll(".ui-rcpe__step")].map((s) => !!s.querySelector(".ui-rcpe__timer"))).toEqual([true, false, true, true]);
+    expect(el.querySelector(".ui-rcpe__servings")!.getAttribute("role")).toBe("group");
+    expect(el.querySelectorAll<HTMLInputElement>('.ui-rcpe__units input[type="radio"]')[0].checked).toBe(true);
+  });
 
   test("servings scale every quantity, within the limits; the event is cancelable", async () => {
     const el = await make();
@@ -258,10 +256,10 @@ describe("tc-recipe-card", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-recipe-card heading="Curry" description="For four" prep-minutes="15" cook-minutes="40" .ingredients=${INGREDIENTS} .steps=${STEPS} .checked=${["milk"]}></tc-recipe-card>
-        <tc-recipe-card look="clean" heading="Curry" units="imperial" step="2" .ingredients=${INGREDIENTS} .steps=${STEPS}></tc-recipe-card>
+        <tc-recipe-card heading="Curry" units="imperial" step="2" .ingredients=${INGREDIENTS} .steps=${STEPS}></tc-recipe-card>
       </div>`);
       wrap.querySelectorAll<HTMLElement>("tc-recipe-card")[1].querySelector<HTMLButtonElement>(".ui-rcpe__timer-btn")!.click();
       await finish(wrap);

@@ -15,7 +15,7 @@ import { meterTone } from "./internal/meter";
  *     with `action` is a button too
  * It sits beside tc-session-context-bar (the session's declared terms) and tc-context-window (what
  * fills the context): this one says where the work stands.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-session-state goal="Ship the onboarding flow" .loops=${["copy", "empty state"]} pressure="0.68"></tc-session-state>
  */
@@ -217,24 +217,8 @@ export class TcSessionState extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sst"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sst"] {
+/* One quiet white card */
+[data-ui="sst"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -257,15 +241,14 @@ export class TcSessionState extends TcElement {
 [data-ui="sst"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="sst"] svg { display: block; flex: none; }
 .ui-sst__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sst__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The health pill: a tint, a mark and a word ----- */
 .ui-sst__health { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
 /* ----- The tiles ----- */
 .ui-sst__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sst__tiles { padding-top: var(--tc-space-2); }
+.ui-sst__tiles { padding-top: var(--tc-space-2); }
 .ui-sst__item { display: grid; min-width: 0; }
 .ui-sst__tile { display: grid; align-content: start; gap: var(--tc-space-1); min-width: 0; padding: var(--tc-space-3) var(--tc-space-3-5); border-radius: var(--tc-radius-lg); background: var(--tc-surface-sunken); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sst__tile { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-sst__tile { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 button.ui-sst__tile { transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 button.ui-sst__tile:hover { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); }
 .ui-sst__value { font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }

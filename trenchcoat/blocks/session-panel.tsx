@@ -42,6 +42,5 @@ export {
  * outputs, the subagents it started (a SubagentList) and its background tasks, and the changes it has made. The block is the <tc-session-panel> element through
  * `@adamstavely/trenchcoat/react`, with the views its tool buttons can open: ChatHistory (grouped by status), Terminal, DiffViewer, PreviewFrame,
  * FileTree, SearchResults, ProblemList, ProcessList, PullRequest and BranchSwitcher, plus a ConsolePanel under the
- * preview. The look follows the nearest
- * <LookProvider>, or the `look` prop.
+ * preview.
  */

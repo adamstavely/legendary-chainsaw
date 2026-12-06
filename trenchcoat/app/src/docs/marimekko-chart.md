@@ -34,14 +34,13 @@ changes. Ported from ztd-charts (MIT).
 4. **Column label** `.tc-chart__tick` – each column's name and its share of the whole, under it
 5. **Tooltip** `.tc-chart__tip` – the block's share in its column, its value and the column's share
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised series, `--tc-plot-ink-2` … `-6` for the others
-(`--tc-plot-rest` when there's only one), and blocks are parted by lines of `--tc-plot-bg`. Shares are left to the
-tooltip and the table rather than written on the blocks, so they stay legible whatever the inks are. `still` (or the
-system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Inks come from
+the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised series,
+`--tc-plot-ink-2` … `-6` for the others (`--tc-plot-rest` when there's only one), and blocks are parted by lines of
+`--tc-plot-bg`. Shares are left to the tooltip and the table rather than written on the blocks, so they stay legible
+whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

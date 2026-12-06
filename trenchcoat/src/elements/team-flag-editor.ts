@@ -14,7 +14,7 @@ import { flagGlyph, flagGlyphCss, type TeamFlag } from "./internal/team-flag";
  * through them) or a custom colour. Names commit when the field loses focus or on Enter; an empty name or one already
  * taken is refused with a reason. With `usage`, removing a flag that's on files asks first and says how many.
  * `readonly` shows the flags and their meanings to people who can't change them.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-team-flag-editor .flags=${flags} .usage=${{ review: 12 }}></tc-team-flag-editor>
  */
@@ -394,23 +394,7 @@ export class TcTeamFlagEditor extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tfe"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tfe"] {
+[data-ui="tfe"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -430,7 +414,6 @@ export class TcTeamFlagEditor extends TcElement {
 [data-ui="tfe"] { --tc-tfe-swatch-size: 24px; }
 [data-ui="tfe"] *, [data-ui="tfe"] *::before, [data-ui="tfe"] *::after { box-sizing: border-box; }
 [data-ui="tfe"] p { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tfe"] .ui-tfe__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-tfe__count { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-tfe__list { display: grid; margin: 0; padding: 0; list-style: none; }
 .ui-tfe__row { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); box-shadow: inset 0 calc(-1 * var(--tc-hairline)) var(--tc-border-subtle); }

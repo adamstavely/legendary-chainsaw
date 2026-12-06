@@ -17,8 +17,8 @@ import { cardHead } from "./internal/card-head";
  *   <tc-file-import></tc-file-import>   el.file = new File([csv], "vendors.csv")   el.addEventListener("tc-parsed", …)
  *
  * `file` is the value: choosing or dropping one fires a cancelable tc-file-change ({ file }), and setting it reads it.
- * "First row is headers" is `headerRow`, with tc-header-row-change. Standard: the header on a gray tray above a white
- * card. Clean: one white card, the header its first row.
+ * "First row is headers" is `headerRow`, with tc-header-row-change. One white
+ * card, the header its first row.
  */
 
 /** A spreadsheet with a grid: what's imported (Lucide sheet, ISC) */
@@ -234,7 +234,7 @@ export function formatFileSize(bytes: number): string {
 const isExcel = (f: File) => /\.(xlsx|xlsm|xls)$/i.test(f.name) || /spreadsheetml|ms-excel/.test(f.type);
 const isTsv = (f: File) => /\.tsv$/i.test(f.name) || f.type === "text/tab-separated-values";
 
-/* ---------- Icons: 24px line glyphs (Lucide, ISC) – thinner in Clean ---------- */
+/* ---------- Icons: 24px line glyphs (Lucide, ISC) ---------- */
 
 const glyph = (d: string) => html`<svg viewBox="0 0 24 24" class="ui-fim__glyph" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 const icons = {
@@ -547,7 +547,6 @@ export class TcFileImport extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const r = this.parsed;
     const head = cardHead({ icon: sheetIcon, title: this.heading, subtitle: this.description || undefined, id: `${this.uid}-title` });
     const body = html`<div class="ui-fim__body">${this.renderBody()}</div>`;
@@ -560,33 +559,14 @@ export class TcFileImport extends TcElement {
         </div>`
       : nothing;
     return html`
-      ${clean ? html`<div class="ui-fim__card">${head}${body}${foot}</div>` : html`${head}<div class="ui-fim__card">${body}</div>${foot}`}
+      ${html`<div class="ui-fim__card">${head}${body}${foot}</div>`}
       <span class="tc-sr-only" role="status">${this.said}</span>
     `;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the summary and Continue sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fim"] {
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 760px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card, its last row the summary */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fim"] {
+/* One white card, its last row the summary */
+[data-ui="fim"] {
   box-sizing: border-box;
   container-type: inline-size;
   display: grid;
@@ -606,11 +586,9 @@ export class TcFileImport extends TcElement {
 :where([data-ui="fim"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="fim"]) svg { display: block; flex: none; }
 [data-ui="fim"] button:focus-visible, .ui-fim__scroll:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fim__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fim__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fim__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fim__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fim__card > .tc-head + .ui-fim__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-fim__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-fim__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-fim__card > .tc-head + .ui-fim__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-fim__body { display: grid; gap: var(--tc-space-3); min-width: 0; padding: var(--tc-space-4); }
 .ui-fim__input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 /* The drop area: a well with a dashed edge */
@@ -656,9 +634,9 @@ export class TcFileImport extends TcElement {
 .ui-fim__table tr[data-ragged] .ui-fim__rownum { color: var(--tc-status-warning-fg); }
 .ui-fim__table td[data-missing] { background: var(--tc-fill-subtle); }
 .ui-fim__table tbody tr:last-child > * { border-bottom: 0; }
-/* The tray below the card (Standard) / the card's last row (Clean) */
+/* The card's last row */
 .ui-fim__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 44px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-3); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fim__foot { min-height: 48px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-fim__foot { min-height: 48px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-fim__continue { flex: none; height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-primary-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-fim__continue:hover { background: var(--tc-action-primary-bg-hover); }
 .ui-fim__continue[aria-disabled="true"] { background: var(--tc-fill-strong); box-shadow: none; color: var(--tc-text-muted); cursor: default; }

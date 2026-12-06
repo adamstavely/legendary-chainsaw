@@ -23,10 +23,6 @@ export class ReactionBar {
   @Input() set actions(v: TcReactionBar["actions"]) {
     this.#el.actions = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcReactionBar["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An action was toggled; detail `{ key: ReactionKey, state: { count, active } }: ReactionChange`. Cancelable: preventDefault() keeps the tap from applying.
    * Types $event; the element dispatches the event itself.

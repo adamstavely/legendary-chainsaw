@@ -4,8 +4,7 @@
 
 Trenchcoat is a library of web components for AI-native products – agent views, chat and answer UIs, charts,
 inputs and feedback – built with Lit 3. Every component is a custom element (`<tc-…>`) that works in any framework
-or none, ships in two looks, follows the page's light or dark theme, and has a React wrapper with the same API as a
-React component.
+or none, follows the page's light or dark theme, and has a React wrapper with the same API as a React component.
 
 ## Install
 
@@ -83,7 +82,6 @@ The repository's `examples/` folder has a working app for each, built and tested
 
 ## Next
 
-- [Looks](looks.md) – Standard and Clean, and how to pick one.
 - [Themes](themes.md) – light, dark and following the system.
 - [Patterns](patterns.md) – values, events, forms and React.
-- [Tokens](tokens.md) – every token, in both looks and both themes.
+- [Tokens](tokens.md) – every token, in both themes.

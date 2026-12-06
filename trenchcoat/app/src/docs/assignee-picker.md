@@ -29,9 +29,11 @@ Assign to me comes first when the page gives `me`. People follow, each with thei
 3. **Groups** `.ui-asg__group` – Assign to me, People and Teams under `.ui-asg__group-title`, and Unassign
 4. **Option** `.ui-asg__option` – `.ui-asg__avatar`, `.ui-asg__name` and `.ui-asg__meta`, then `.ui-asg__load` and `.ui-asg__flag` (Away, Over capacity), and `.ui-asg__check` on the current assignee
 
-## Looks
+## Appearance
 
-The chip is a pill: on the gray tray in Standard, white with a hairline in Clean. The list opens on the menu surface in both, in the top layer under the chip – flipped above it when there's no room below – so a table cell or a scrolling card never clips it. `--tc-asg-pop-w` sets the list's width and `--tc-asg-load-w` the load bar's.
+The chip is a pill, white with a hairline. The list opens on the menu surface, in the top layer under the chip –
+flipped above it when there's no room below – so a table cell or a scrolling card never clips it. `--tc-asg-pop-w`
+sets the list's width and `--tc-asg-load-w` the load bar's.
 
 ## Keyboard
 

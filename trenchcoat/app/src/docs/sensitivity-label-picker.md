@@ -26,10 +26,10 @@ Raising it happens at once, and lowering it first asks why, because it may let m
 3. **Option** `.ui-slp__option` – `.ui-slp__name` and `.ui-slp__about`
 4. **Reason** `.ui-slp__ask` – asked before lowering, with a required `.ui-slp__reason`
 
-## Looks
+## Appearance
 
-The same control in Standard and Clean, drawn from the shared button and menu tokens. A page can set
-`--tc-slp-list-width` and `--tc-slp-mark`. A label's `color` overrides the mark's colour.
+Drawn from the shared button and menu tokens. A page can set `--tc-slp-list-width` and `--tc-slp-mark`. A label's
+`color` overrides the mark's colour.
 
 ## Keyboard
 

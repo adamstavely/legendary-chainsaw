@@ -49,7 +49,7 @@ const text = (t) => t?.text?.replace(/\s+/g, " ").trim();
 /** The element's public API from its manifest declaration */
 function api(decl) {
   const fields = (decl.members ?? []).filter(
-    (m) => m.kind === "field" && !m.static && !m.privacy && (!m.inheritedFrom || m.name === "look" || m.name === "hideIcon" || INHERITED.has(m.inheritedFrom.name)) && !/^_/.test(m.name),
+    (m) => m.kind === "field" && !m.static && !m.privacy && (!m.inheritedFrom || m.name === "hideIcon" || INHERITED.has(m.inheritedFrom.name)) && !/^_/.test(m.name),
   );
   const attrOf = new Map((decl.attributes ?? []).filter((a) => a.fieldName).map((a) => [a.fieldName, a.name]));
   return {
@@ -95,19 +95,17 @@ function cssOf(source, ui) {
   const root = `[data-ui="${ui}"]`;
   const defined = new Map();
   for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    // Root rules only: the selector ends at the root (optionally behind a look's :where(…))
+    // Root rules only: the selector ends at the root
     if (!selector.split(",").some((s) => s.trim().endsWith(root))) continue;
-    const look = /data-look="clean"/.test(selector) ? "clean" : /data-look="standard"/.test(selector) ? "standard" : "both";
     for (const [, name, value] of body.matchAll(/(--tc-[\w-]+)\s*:\s*([^;]+);/g)) {
-      const prev = defined.get(name);
-      defined.set(name, { name, value: value.trim(), looks: prev ? [...new Set([...prev.looks, look])] : [look] });
+      defined.set(name, { name, value: value.trim() });
     }
   }
   // Component tokens read only through a fallback (`var(--tc-story-ring, conic-gradient(…))`), never declared on the
   // host: not design tokens (tokens.css doesn't declare them), so they're the component's own, defaulting to the fallback
   for (const [name, fallback] of fallbacks(css)) {
     if (defined.has(name) || DESIGN_TOKENS.has(name)) continue;
-    defined.set(name, { name, value: fallback, looks: ["both"], fallback: true });
+    defined.set(name, { name, value: fallback, fallback: true });
   }
   const reads = [...new Set([...css.matchAll(/var\((--tc-[\w-]+)/g)].map((m) => m[1]))].filter((n) => !defined.has(n)).sort();
   return { cssProperties: [...defined.values()], tokens: reads };
@@ -196,8 +194,7 @@ function reactOf(file) {
 
 const pieces = {};
 for (const mod of manifest.modules) {
-  // The look provider lives in internal/ and gets a page of its own
-  const slug = mod.path === "src/elements/internal/look.ts" ? "look-provider" : mod.path.match(/^src\/elements\/([^/]+)\.ts$/)?.[1];
+  const slug = mod.path.match(/^src\/elements\/([^/]+)\.ts$/)?.[1];
   if (!slug) continue;
   const decls = (mod.declarations ?? []).filter((d) => d.tagName);
   if (!decls.length) continue;

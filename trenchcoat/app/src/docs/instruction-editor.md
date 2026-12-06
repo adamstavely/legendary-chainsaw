@@ -33,12 +33,11 @@ optional note. The token count is the app's, never estimated here.
 4. **Variables** `.ui-ied__vars` – each variable, how often it's used, and whether it's missing or unused
 5. **Version rail** `.ui-ied__rail` – the working copy with Save, then the saved versions to compare with
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the code surface is a gray well, variables are violet chips, the diff is in
-filled red and green, and the active tab has an ink underline. Clean is one white card: the surface is white inside a
-hairline frame, variables are accent-tinted, removed words are struck through in gray, added ones underlined, and the
-active tab's underline is the accent. Below 640 px of container width the version rail moves under the editor.
+One white card: the surface is white inside a hairline frame, variables are accent-tinted, removed words are struck
+through in gray, added ones underlined, and the active tab's underline is the accent. Below 640 px of container width
+the version rail moves under the editor.
 
 ## Keyboard
 

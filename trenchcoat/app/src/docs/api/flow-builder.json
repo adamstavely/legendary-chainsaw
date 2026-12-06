@@ -86,14 +86,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -141,95 +133,55 @@
    "cssProperties": [
     {
      "name": "--tc-flb-trigger",
-     "value": "var(--tc-tone-amber-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-amber-solid)"
     },
     {
      "name": "--tc-flb-llm",
-     "value": "var(--tc-tone-violet-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-violet-solid)"
     },
     {
      "name": "--tc-flb-tool",
-     "value": "var(--tc-chart-1)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-1)"
     },
     {
      "name": "--tc-flb-condition",
-     "value": "var(--tc-tone-teal-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-teal-solid)"
     },
     {
      "name": "--tc-flb-approval",
-     "value": "var(--tc-tone-pink-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-pink-solid)"
     },
     {
      "name": "--tc-flb-output",
-     "value": "var(--tc-status-success-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-solid)"
     },
     {
      "name": "--tc-flb-wait",
-     "value": "var(--tc-chart-2)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-2)"
     },
     {
      "name": "--tc-flb-line",
-     "value": "1.5px",
-     "looks": [
-      "both"
-     ]
+     "value": "1.5px"
     },
     {
      "name": "--tc-flb-step-w",
-     "value": "260px",
-     "looks": [
-      "both"
-     ]
+     "value": "260px"
     },
     {
      "name": "--tc-flb-link-h",
-     "value": "36px",
-     "looks": [
-      "both"
-     ]
+     "value": "36px"
     },
     {
      "name": "--tc-flb-add",
-     "value": "22px",
-     "looks": [
-      "both"
-     ]
+     "value": "22px"
     },
     {
      "name": "--tc-flb-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     },
     {
      "name": "--tc-flb-kind",
      "value": "var(--tc-icon-muted)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -296,10 +248,8 @@
     "--tc-status-info-fg",
     "--tc-status-success-fg",
     "--tc-status-success-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-surface-sunken",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-on-accent",
@@ -309,9 +259,7 @@
     "--tc-tone-pink-solid",
     "--tc-tone-teal-solid",
     "--tc-tone-violet-solid",
-    "--tc-tracking-caps",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-caps"
    ]
   }
  ],
@@ -628,7 +576,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
-     "step-picker",
      "internal/base",
      "workflow-canvas",
      "tokens.css"
@@ -756,7 +703,7 @@
   "windowed": false
  },
  "size": {
-  "min": 107635,
-  "gzip": 29616
+  "min": 103743,
+  "gzip": 29191
  }
 }

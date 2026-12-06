@@ -87,10 +87,6 @@ export class Sparkline {
   @Input() set showValue(v: TcSparkline["showValue"] | "" | "true" | "false") {
     this.#el.showValue = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcSparkline["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A point was stepped to or pointed at, in interactive mode ({ index, value, label }: SparklinePointFocus)
    * Types $event; the element dispatches the event itself.

@@ -1,8 +1,8 @@
 /*
- * <tc-engagement-quality> in real browsers: the host and both looks, the index (given, or the weighted mean of the
+ * <tc-engagement-quality> in real browsers: the host, the index (given, or the weighted mean of the
  * signals) and its bands, the sentence that names the weakest signals, the trend, the signals with their built-in or
  * own labels, readings and explanations, the example disclosures and their keyboard, tc-signal-open, the shared note,
- * the React wrapper and axe in both looks and themes.
+ * the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -17,7 +17,6 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const SIGNALS: EngagementSignal[] = [
@@ -31,27 +30,25 @@ const TREND: EngagementWindow[] = [
   { label: "Session 2", index: 0.63 },
   { label: "Session 3", index: 0.7 },
 ];
-const card = (o: { look?: string; signals?: EngagementSignal[]; extra?: Partial<TcEngagementQuality> } = {}) =>
+const card = (o: { signals?: EngagementSignal[]; extra?: Partial<TcEngagementQuality> } = {}) =>
   fixture<TcEngagementQuality>(
-    html`<tc-engagement-quality look=${o.look ?? "standard"} scope="Last 3 sessions" .trend=${TREND} .signals=${o.signals ?? SIGNALS}></tc-engagement-quality>`,
+    html`<tc-engagement-quality scope="Last 3 sessions" .trend=${TREND} .signals=${o.signals ?? SIGNALS}></tc-engagement-quality>`,
   );
 
 describe("tc-engagement-quality", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading`, async () => {
-      const el = await card({ look });
-      expect(el.dataset.ui).toBe("egq");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Engagement quality");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Last 3 sessions");
-      // Standard: the header on the tray, before the card · Clean: inside it
-      expect(!!el.querySelector(".ui-egq__card .tc-head")).toBe(look === "clean");
-      expect(el.querySelector(".ui-egq__index")!.textContent).toBe("0.70");
-      expect(el.querySelector(".ui-egq__pill")!.textContent).toBe("Mixed");
-      expect(el.dataset.band).toBe("mixed");
-    });
-  }
+  test(`the host is the root and a region named by its heading`, async () => {
+    const el = await card();
+    expect(el.dataset.ui).toBe("egq");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Engagement quality");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Last 3 sessions");
+    // The header sits inside the card
+    expect(!!el.querySelector(".ui-egq__card .tc-head")).toBe(true);
+    expect(el.querySelector(".ui-egq__index")!.textContent).toBe("0.70");
+    expect(el.querySelector(".ui-egq__pill")!.textContent).toBe("Mixed");
+    expect(el.dataset.band).toBe("mixed");
+  });
 
   test("the index: the weighted mean of the signals, or a given value; bands follow the thresholds", async () => {
     expect(engagementIndex(SIGNALS)).toBeCloseTo((0.82 + 0.41 + 0.66 + 0.9) / 4, 6);
@@ -202,15 +199,14 @@ describe("tc-engagement-quality", () => {
     expect(ids).toEqual(["commit"]);
   });
 
-  test("the shared note: who else sees it, or the app's own words; placed by the look", async () => {
+  test("the shared note: who else sees it, or the app's own words; inside the card", async () => {
     const el = await card();
     expect(el.querySelector(".ui-egq__note")).toBeNull();
     el.sharedWith = "your team lead";
     await settle();
     expect(el.querySelector(".ui-egq__note")!.textContent).toBe("Shared with your team lead. It shows how far the review record can be relied on – it isn't a performance rating.");
-    expect(el.querySelector(".ui-egq__card .ui-egq__note")).toBeNull();
+    expect(el.querySelector(".ui-egq__card .ui-egq__note")).not.toBeNull();
     el.sharedNote = "Your reviewer sees this too.";
-    el.look = "clean";
     await settle();
     expect(el.querySelector(".ui-egq__card .ui-egq__note")!.textContent).toBe("Your reviewer sees this too.");
   });
@@ -253,12 +249,12 @@ describe("tc-engagement-quality", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-engagement-quality scope="Mixed" shared-with="your lead" .trend=${TREND} .signals=${SIGNALS}></tc-engagement-quality>
         <tc-engagement-quality heading="Strong" browsable index="0.9" .signals=${[SIGNALS[0], SIGNALS[3]]}></tc-engagement-quality>
-        <tc-engagement-quality look="clean" heading="Low" browsable shared-with="your lead" index="0.3" .trend=${TREND} .signals=${SIGNALS}></tc-engagement-quality>
-        <tc-engagement-quality look="clean" heading="Empty"></tc-engagement-quality>
+        <tc-engagement-quality heading="Low" browsable shared-with="your lead" index="0.3" .trend=${TREND} .signals=${SIGNALS}></tc-engagement-quality>
+        <tc-engagement-quality heading="Empty"></tc-engagement-quality>
       </div>`);
       for (const t of wrap.querySelectorAll<HTMLButtonElement>(".ui-egq__toggle")) t.click();
       await settle();

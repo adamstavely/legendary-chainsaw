@@ -8,8 +8,7 @@ import { cardHead } from "./internal/card-head";
 
 /*
  * <tc-kpi-chart> – the Lit port of the former React kpi-chart component: a metric card with a multi-line chart and a hover
- * tooltip. Standard puts the header on the gray tray above the white card that holds the value, chart and footer;
- * Clean is one white card with hairline shadows: the header is its first row, the value and chart sit in its body and
+ * tooltip. One white card with hairline shadows: the header is its first row, the value and chart sit in its body and
  * the footer in the card's last row.
  *
  *   <tc-kpi-chart heading="Revenue" value="$96.4k" .labels=${["Mar 3", "Mar 4"]} .series=${series}></tc-kpi-chart>
@@ -236,7 +235,6 @@ export class TcKpiChart extends TcElement {
 
   protected override render() {
     const { labels, series, format } = this;
-    const clean = this.resolvedLook === "clean";
     const count = labels.length;
     const x = (i: number) => (count > 1 ? (i / (count - 1)) * 100 : 50);
     // The domain takes in each forecast's band as well as the values
@@ -351,30 +349,15 @@ export class TcKpiChart extends TcElement {
       <span class="ui-kpi__sr" role="status">${this.spoken}</span>
     `;
 
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({ icon: svg`<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/>`, title: this.heading });
     const footer = this.footer ? html`<p class="ui-kpi__footer">${this.footer}</p>` : nothing;
-    return clean
-      ? html`${head}<div class="ui-kpi__body">${body}</div>${footer}`
-      : html`${head}<div class="ui-kpi__card">${body}${footer}</div>`;
+    return html`${head}<div class="ui-kpi__body">${body}</div>${footer}`;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="kpi"] {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 460px;
-  /* A gray tray: the header on it, the white card below */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-  font-variant-numeric: tabular-nums;
-}
 /* Colors and motion as variables – override them on [data-ui="kpi"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="kpi"] {
+[data-ui="kpi"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   box-sizing: border-box;
   container-type: inline-size;
@@ -393,52 +376,9 @@ export class TcKpiChart extends TcElement {
   font-variant-numeric: tabular-nums;
 }
 [data-ui="kpi"] *, [data-ui="kpi"] *::before, [data-ui="kpi"] *::after { box-sizing: border-box; }
-/* The card pattern – its ring is the shadow, no border */
-.ui-kpi__card {
-  padding: var(--tc-space-5) var(--tc-space-5) var(--tc-space-4-5);
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__value {
-  display: flex;
-  align-items: baseline;
-  gap: var(--tc-space-2-5);
-  margin: 0;
-  font-size: var(--tc-font-size-4xl);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-display);
-  letter-spacing: var(--tc-tracking-tight);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__delta {
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-medium);
-  letter-spacing: 0;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__delta[data-tone="good"] { color: var(--tc-status-success-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__delta[data-tone="bad"] { color: var(--tc-status-danger-fg); }
-/* Chart: y labels on the left, plot on the right, x labels below */
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__chart {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: 116px 20px;
-  column-gap: var(--tc-space-3);
-  row-gap: var(--tc-space-2);
-  margin-top: var(--tc-space-6);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__yaxis {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  margin: -9px 0;
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-snug);
-  text-align: right;
-  color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__body { padding: 0 var(--tc-space-4) var(--tc-space-3); }
+.ui-kpi__body { padding: 0 var(--tc-space-4) var(--tc-space-3); }
 /* The big number and the change as a tinted badge */
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__value {
+.ui-kpi__value {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -449,7 +389,7 @@ export class TcKpiChart extends TcElement {
   letter-spacing: var(--tc-tracking-tight);
   color: var(--tc-text-strong);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__delta {
+.ui-kpi__delta {
   display: inline-flex;
   align-items: center;
   height: var(--tc-pill-h-lg);
@@ -460,10 +400,10 @@ export class TcKpiChart extends TcElement {
   line-height: var(--tc-line-height-tight);
   letter-spacing: 0;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__delta[data-tone="good"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__delta[data-tone="bad"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
+.ui-kpi__delta[data-tone="good"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
+.ui-kpi__delta[data-tone="bad"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 /* Chart: y labels on the left, plot on the right, x labels below */
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__chart {
+.ui-kpi__chart {
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: 124px 16px;
@@ -471,7 +411,7 @@ export class TcKpiChart extends TcElement {
   row-gap: var(--tc-space-2);
   margin-top: var(--tc-space-5);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__yaxis {
+.ui-kpi__yaxis {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -493,14 +433,7 @@ export class TcKpiChart extends TcElement {
   outline: var(--tc-focus-outline);
   outline-offset: 4px;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__grid {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--tc-border-subtle);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__grid {
+.ui-kpi__grid {
   position: absolute;
   left: 0;
   right: 0;
@@ -515,12 +448,6 @@ export class TcKpiChart extends TcElement {
   overflow: visible;
   animation: ui-kpi-draw var(--tc-duration-reveal-slow) var(--tc-ease-move) both;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__lines polyline {
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 /* Hover marker: thin guide and one dot per line */
 .ui-kpi__marker {
   position: absolute;
@@ -529,7 +456,7 @@ export class TcKpiChart extends TcElement {
   opacity: 0;
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__lines polyline {
+.ui-kpi__lines polyline {
   fill: none;
   stroke-width: 1.5;
   stroke-linecap: round;
@@ -537,56 +464,19 @@ export class TcKpiChart extends TcElement {
 }
 /* Hover marker: a hairline guide and one dot per line – short, crisp moves between points */
 .ui-kpi__marker[data-open] { opacity: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__guide,
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__dot {
-  position: absolute;
-  transition: left var(--tc-duration-base) var(--tc-ease-move), top var(--tc-duration-base) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__guide {
-  top: -4px;
-  bottom: 0;
-  width: 1px;
-  margin-left: -0.5px;
-  background: var(--tc-border-strong);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__dot {
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--tc-surface-raised);
-}
-/* Tooltip: sits beside the guide, flips to the left on the right half */
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__tooltip {
-  position: absolute;
-  top: -12px;
-  z-index: 2;
-  min-width: 176px;
-  padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3);
-  /* A popover: the menu surface */
-  background: var(--tc-menu-bg);
-  border-radius: var(--tc-menu-radius);
-  box-shadow: var(--tc-menu-shadow);
-  opacity: 0;
-  transform: translateX(var(--tc-kpi-chart-shift)) scale(0.97);
-  transition:
-    left var(--tc-duration-base) var(--tc-ease-move),
-    opacity var(--tc-duration-fast) var(--tc-ease-standard),
-    transform var(--tc-duration-base) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__guide,
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__dot {
+.ui-kpi__guide,
+.ui-kpi__dot {
   position: absolute;
   transition: left var(--tc-duration-instant) var(--tc-ease-decelerate), top var(--tc-duration-instant) var(--tc-ease-decelerate);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__guide {
+.ui-kpi__guide {
   top: -4px;
   bottom: 0;
   width: 0;
   border-left: 1px solid var(--tc-border-strong);
   margin-left: -0.5px;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__dot {
+.ui-kpi__dot {
   width: 8px;
   height: 8px;
   margin: -4px 0 0 -4px;
@@ -594,7 +484,7 @@ export class TcKpiChart extends TcElement {
   box-shadow: 0 0 0 2px var(--tc-surface-raised);
 }
 /* Tooltip: a small white popover beside the guide, flips to the left on the right half */
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__tooltip {
+.ui-kpi__tooltip {
   position: absolute;
   top: -8px;
   z-index: 2;
@@ -619,51 +509,7 @@ export class TcKpiChart extends TcElement {
   transform: translateX(var(--tc-kpi-chart-shift));
   cursor: default;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__date {
-  margin: 0 0 var(--tc-space-1-5);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-muted);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__tooltip ul {
-  display: grid;
-  gap: var(--tc-space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__tooltip li {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__swatch {
-  flex: none;
-  width: 14px;
-  height: 4px;
-  overflow: visible;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__label {
-  flex: 1;
-  white-space: nowrap;
-  color: var(--tc-text-secondary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__num {
-  padding-left: var(--tc-space-4);
-  font-weight: var(--tc-font-weight-medium);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__xaxis {
-  position: relative;
-  grid-column: 2;
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__date {
+.ui-kpi__date {
   margin: 0;
   font-size: var(--tc-font-size-md);
   line-height: var(--tc-line-height-normal);
@@ -671,7 +517,7 @@ export class TcKpiChart extends TcElement {
   color: var(--tc-text-strong);
   white-space: nowrap;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__tooltip ul {
+.ui-kpi__tooltip ul {
   display: grid;
   gap: 0;
   margin: var(--tc-space-1) 0 0;
@@ -679,7 +525,7 @@ export class TcKpiChart extends TcElement {
   border-top: var(--tc-hairline) solid var(--tc-divider);
   list-style: none;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__tooltip li {
+.ui-kpi__tooltip li {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -687,7 +533,7 @@ export class TcKpiChart extends TcElement {
   line-height: var(--tc-line-height-normal);
   color: var(--tc-text-secondary);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__swatch {
+.ui-kpi__swatch {
   flex: none;
   width: 14px;
   height: 4px;
@@ -695,15 +541,15 @@ export class TcKpiChart extends TcElement {
   stroke-width: 1.5;
   stroke-linecap: round;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__label {
+.ui-kpi__label {
   flex: 1;
   white-space: nowrap;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__num {
+.ui-kpi__num {
   padding-left: var(--tc-space-4);
   color: var(--tc-text-primary);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__xaxis {
+.ui-kpi__xaxis {
   position: relative;
   grid-column: 2;
   font-size: var(--tc-font-size-xs);
@@ -718,14 +564,8 @@ export class TcKpiChart extends TcElement {
 }
 .ui-kpi__xaxis span[data-edge="start"] { transform: none; }
 .ui-kpi__xaxis span[data-edge="end"] { transform: translateX(-100%); }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpi__footer {
-  margin: var(--tc-space-4) 0 0;
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-muted);
-}
 /* The last row of the card */
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__footer {
+.ui-kpi__footer {
   margin: 0;
   padding: var(--tc-space-2-5) var(--tc-space-4);
   border-top: var(--tc-hairline) solid var(--tc-divider);
@@ -760,22 +600,21 @@ export class TcKpiChart extends TcElement {
   align-self: stretch;
   max-width: none;
 }
-[data-ui="kpi"][data-fill] > :is(.ui-kpi__body, .ui-kpi__card) { display: flex; flex: 1 0 auto; flex-direction: column; }
+[data-ui="kpi"][data-fill] > .ui-kpi__body { display: flex; flex: 1 0 auto; flex-direction: column; }
 [data-ui="kpi"][data-fill] .ui-kpi__chart { flex: 1 0 auto; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="kpi"][data-fill] .ui-kpi__chart { grid-template-rows: minmax(116px, 1fr) 20px; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="kpi"][data-fill] .ui-kpi__chart { grid-template-rows: minmax(124px, 1fr) 16px; }
+[data-ui="kpi"][data-fill] .ui-kpi__chart { grid-template-rows: minmax(124px, 1fr) 16px; }
 @keyframes ui-kpi-draw {
   from { clip-path: inset(-10% 100% -10% 0); }
   to { clip-path: inset(-10% -2% -10% 0); }
 }
 /* Narrow (phones): tighter padding, a slightly shorter plot */
 @container (max-width: 360px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__body { padding: 0 var(--tc-space-3) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__chart { grid-template-rows: 112px 16px; column-gap: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="kpi"][data-fill] .ui-kpi__chart { grid-template-rows: minmax(112px, 1fr) 16px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__footer { padding: var(--tc-space-2-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__tooltip { min-width: 144px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpi__num { padding-left: var(--tc-space-3); }
+.ui-kpi__body { padding: 0 var(--tc-space-3) var(--tc-space-2-5); }
+.ui-kpi__chart { grid-template-rows: 112px 16px; column-gap: var(--tc-space-2); }
+[data-ui="kpi"][data-fill] .ui-kpi__chart { grid-template-rows: minmax(112px, 1fr) 16px; }
+.ui-kpi__footer { padding: var(--tc-space-2-5) var(--tc-space-3); }
+.ui-kpi__tooltip { min-width: 144px; }
+.ui-kpi__num { padding-left: var(--tc-space-3); }
 }
 @media (forced-colors: active) {
   .ui-kpi__forecast-rule { border-left-color: CanvasText; }

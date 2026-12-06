@@ -18,7 +18,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * cells pop in one after another when the chart comes on screen and the figure counts up; when the data changes the
  * cells change ink and the figure glides.
  *   · one tab stop: arrows move category to category, each read with its value and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-waffle-chart heading="Compute by lab" .data=${[{ label: "Genomics", value: 42 }, …]}></tc-waffle-chart>
  */

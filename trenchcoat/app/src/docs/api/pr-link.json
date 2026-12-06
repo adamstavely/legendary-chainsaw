@@ -148,14 +148,6 @@
      "default": null,
      "description": "The link (or the text, without `href`) the card belongs to",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -185,17 +177,11 @@
    "cssProperties": [
     {
      "name": "--tc-prk-title-max",
-     "value": "32ch",
-     "looks": [
-      "both"
-     ]
+     "value": "32ch"
     },
     {
      "name": "--tc-prk-card-w",
-     "value": "340px",
-     "looks": [
-      "both"
-     ]
+     "value": "340px"
     }
    ],
    "tokens": [
@@ -578,7 +564,7 @@
   "windowed": false
  },
  "size": {
-  "min": 32903,
-  "gzip": 11042
+  "min": 31562,
+  "gzip": 10693
  }
 }

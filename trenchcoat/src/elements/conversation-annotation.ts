@@ -32,8 +32,8 @@ import { plural } from "./internal/util";
  * End to the start or end of the message, Ctrl/⌘ + A selects the message; 1–9 apply that label, R redacts, Esc clears.
  * In the list, Delete removes an annotation. The value is one object – every change fires a cancelable
  * tc-value-change ({ value }); preventDefault() keeps control. With `name` it's a form control (the value as JSON).
- * Standard is a gray tray with the transcript on a white card, user turns on a soft fill; Clean is one white card with
- * hairline dividers between turns, caption-style role labels and thinner icons.
+ * One white card with
+ * hairline dividers between turns, caption-style role labels and thin icons.
  */
 
 export type AnnotationMessage = {
@@ -779,8 +779,8 @@ export class TcConversationAnnotation extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-cva / inline-size;
 }
-/* Clean: no tray – one white card with hairline dividers */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cva"] {
+/* One white card with hairline dividers */
+[data-ui="cva"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -795,22 +795,22 @@ export class TcConversationAnnotation extends TcElement {
 [data-ui="cva"] button:disabled { cursor: default; opacity: 0.5; }
 .ui-cva__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-cva__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-cva__glyph { stroke-width: 1.6; }
+.ui-cva__glyph { stroke-width: 1.6; }
 
-/* ----- The header (cardHead): on the tray in Standard, the card's first row in Clean ----- */
+/* ----- The header (cardHead): the card's first row ----- */
 
 /* ----- The card ----- */
 /* clip, not hidden: the side list can stick to the page as it scrolls */
 .ui-cva__card { overflow: clip; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-cva__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 
 /* ----- The legend: a key per label with its count, then Redact ----- */
 .ui-cva__legend { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-cva__keys { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
 .ui-cva__key { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2) 0 var(--tc-space-1); border-radius: var(--tc-control-radius-sm); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__key { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-cva__key { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 [data-ui="cva"] .ui-cva__key[aria-disabled="false"]:hover { background: var(--tc-fill-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__key[aria-disabled="false"]:hover { background: var(--tc-fill-subtle); }
+.ui-cva__key[aria-disabled="false"]:hover { background: var(--tc-fill-subtle); }
 .ui-cva__key[aria-disabled="true"] { cursor: default; }
 .ui-cva__key[aria-disabled="true"] .ui-cva__key-label { color: var(--tc-text-secondary); }
 .ui-cva__kbd { display: inline-grid; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-bg); box-shadow: var(--tc-kbd-shadow); font-family: inherit; font-size: var(--tc-kbd-font-size); font-weight: var(--tc-kbd-font-weight); line-height: var(--tc-line-height-none); color: var(--tc-kbd-fg); }
@@ -831,15 +831,14 @@ export class TcConversationAnnotation extends TcElement {
 
 /* ----- The transcript ----- */
 .ui-cva__feed { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__feed { gap: 0; padding: 0; }
+.ui-cva__feed { gap: 0; padding: 0; }
 .ui-cva__turn { display: grid; gap: var(--tc-space-1-5); min-width: 0; padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); outline: none; }
 .ui-cva__turn:focus-visible { box-shadow: 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cva__turn[data-role="user"] { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__turn { padding: var(--tc-space-3) var(--tc-space-4); border-radius: 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__turn:focus-visible { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
+.ui-cva__turn { padding: var(--tc-space-3) var(--tc-space-4); border-radius: 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cva__turn:focus-visible { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
 .ui-cva__turn-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-1) var(--tc-space-3); min-height: var(--tc-control-h-sm); }
 .ui-cva__role { min-width: 0; color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__role { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-cva__role { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-cva__author { color: var(--tc-text-muted); font-weight: var(--tc-font-weight-regular); text-transform: none; letter-spacing: normal; }
 .ui-cva__text { color: var(--tc-text-primary); line-height: var(--tc-line-height-relaxed); white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
 /* Marks: the label's tint with an underline in its solid colour; overlapping labels get a double line */
@@ -853,7 +852,7 @@ export class TcConversationAnnotation extends TcElement {
 .ui-cva__redacted { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-space-2); border-radius: var(--tc-radius-xs); background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); font-size: var(--tc-pill-font-size); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; vertical-align: 1px; user-select: none; }
 /* The selection and the keyboard caret */
 .ui-cva__sel { border-radius: var(--tc-radius-2xs); background: var(--tc-accent-highlight); box-shadow: 0 0 0 1px var(--tc-border-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__sel { background: var(--tc-accent-subtle); box-shadow: none; }
+.ui-cva__sel { background: var(--tc-accent-subtle); box-shadow: none; }
 .ui-cva__caret { display: inline-block; width: 0; height: 1.15em; vertical-align: text-bottom; box-shadow: 0 0 0 1px var(--tc-accent); }
 .ui-cva__turn:not(:focus) .ui-cva__caret { box-shadow: none; }
 
@@ -883,7 +882,7 @@ export class TcConversationAnnotation extends TcElement {
 .ui-cva__fixed-title { display: inline-flex; align-items: center; gap: var(--tc-space-1); margin-right: auto; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-status-success-fg); }
 .ui-cva__fixed-count { margin-right: var(--tc-space-1); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-cva__diff { color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-relaxed); white-space: pre-wrap; overflow-wrap: anywhere; }
-/* Status fills sit on the card surface: Clean's are see-through and would take on a row's tint */
+/* Status fills sit on the card surface: they are see-through and would take on a row's tint */
 .ui-cva__del { border-radius: var(--tc-radius-2xs); background: linear-gradient(var(--tc-status-danger-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-danger-fg); text-decoration: line-through; }
 .ui-cva__ins { border-radius: var(--tc-radius-2xs); background: linear-gradient(var(--tc-status-success-bg) 0 0), var(--tc-surface-raised); color: var(--tc-status-success-fg); text-decoration: underline; text-underline-offset: 2px; }
 
@@ -891,10 +890,10 @@ export class TcConversationAnnotation extends TcElement {
 /* Transcript and list: stacked when narrow, side by side from 760 px */
 .ui-cva__body { display: grid; grid-template-columns: minmax(0, 1fr); }
 .ui-cva__list { display: grid; align-content: start; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__list { border-top: 0; }
+.ui-cva__list { border-top: 0; }
 .ui-cva__item[data-hot] .ui-cva__jump { background: var(--tc-fill-hover); }
 .ui-cva__list-title { display: flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cva__list-title { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-cva__list-title { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-cva__items { display: grid; }
 .ui-cva__item { display: flex; align-items: center; gap: var(--tc-space-1); min-width: 0; border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
 .ui-cva__item:first-child { border-top: 0; }
@@ -923,7 +922,7 @@ export class TcConversationAnnotation extends TcElement {
 @container ui-cva (min-width: 760px) {
   .ui-cva__body { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); }
   .ui-cva__list { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; border-top: 0; border-left: var(--tc-hairline) solid var(--tc-divider); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-cva__list { border-top: 0; }
+  .ui-cva__list { border-top: 0; }
   .ui-cva__where { flex-basis: 100%; }
 }
 /* Narrow: the rating goes under the role */
@@ -931,7 +930,7 @@ export class TcConversationAnnotation extends TcElement {
   .ui-cva__legend, .ui-cva__list, .ui-cva__foot { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
   .ui-cva__feed { padding: var(--tc-space-3); }
   .ui-cva__turn { padding: var(--tc-space-2) var(--tc-space-2-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-cva__turn { padding: var(--tc-space-3); }
+  .ui-cva__turn { padding: var(--tc-space-3); }
   .ui-cva__where { flex-basis: 100%; }
   .ui-cva__fixed-count { display: none; }
 }

@@ -264,13 +264,10 @@ export class TcProvenanceSummary extends TcElement {
     const rows = this.rows;
     const total = rows[0];
     const kind = this.active?.kind;
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({ icon: headIcon, title: this.heading, subtitle: this.scope || undefined, id: `${this.uid}-title` });
     return html`
-      ${clean ? nothing : head}
       <div class="ui-pvs__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-pvs__inner">
           <ul class="ui-pvs__legend" aria-label="In total" ?data-active=${!!kind}>
             ${KINDS.map(
@@ -318,28 +315,7 @@ export class TcProvenanceSummary extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pvs"] {
-  /* The three kinds – override them on [data-ui="pvs"] */
-  --tc-provenance-summary-sourced: var(--tc-source-grounded-fg);
-  --tc-provenance-summary-synthesis: var(--tc-source-model-fg);
-  --tc-provenance-summary-original: var(--tc-text-muted);
-  box-sizing: border-box;
-  container-type: inline-size;
-  position: relative;
-  display: grid;
-  width: 100%;
-  max-width: 480px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pvs"] {
+[data-ui="pvs"] {
   --tc-provenance-summary-sourced: var(--tc-source-grounded-fg);
   --tc-provenance-summary-synthesis: var(--tc-source-model-fg);
   --tc-provenance-summary-original: var(--tc-text-muted);
@@ -366,10 +342,7 @@ export class TcProvenanceSummary extends TcElement {
 :where([data-ui="pvs"]) :is(h3, p, ul) { margin: 0; padding: 0; }
 :where([data-ui="pvs"]) ul { list-style: none; }
 [data-ui="pvs"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-/* The white card (Clean: the one card) */
-:where([data-look="standard"], [data-look="standard"] *).ui-pvs__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-pvs__inner { padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pvs__inner { padding: 0 var(--tc-space-4) var(--tc-space-4); }
+.ui-pvs__inner { padding: 0 var(--tc-space-4) var(--tc-space-4); }
 /* The legend: each kind's share of the whole document */
 .ui-pvs__legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tc-space-3); }
 .ui-pvs__key { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
@@ -378,10 +351,9 @@ export class TcProvenanceSummary extends TcElement {
 .ui-pvs__legend[data-active] .ui-pvs__key:not([data-active]) .ui-pvs__swatch { opacity: 0.35; }
 .ui-pvs__legend[data-active] .ui-pvs__key:not([data-active]) .ui-pvs__key-share { color: var(--tc-text-muted); }
 .ui-pvs__key-head { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pvs__key-head { line-height: var(--tc-line-height-tight); }
+.ui-pvs__key-head { line-height: var(--tc-line-height-tight); }
 .ui-pvs__key-share { font-weight: var(--tc-font-weight-strong); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pvs__key-share { font-size: var(--tc-font-size-2xl); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pvs__key-share { font-size: var(--tc-font-size-xl); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-strong); }
+.ui-pvs__key-share { font-size: var(--tc-font-size-xl); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-strong); }
 .ui-pvs__swatch { flex: none; width: 8px; height: 8px; border-radius: var(--tc-radius-2xs); }
 [data-kind="sourced"] > * > .ui-pvs__swatch, .ui-pvs__cell[data-kind="sourced"] { background: var(--tc-provenance-summary-sourced); }
 [data-kind="synthesis"] > * > .ui-pvs__swatch, .ui-pvs__cell[data-kind="synthesis"] { background: var(--tc-provenance-summary-synthesis); }
@@ -412,19 +384,16 @@ export class TcProvenanceSummary extends TcElement {
 /* Focus: a ring around the bar the segment sits in – the lit kind says which segment */
 .ui-pvs__bar:has(.ui-pvs__seg:focus-visible) { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-pvs__seg:focus-visible { outline: none; }
-/* Standard: the tray below the card · Clean: the last row of the card, under a hairline */
+/* The last row of the card, under a hairline */
 .ui-pvs__foot { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; min-height: 40px; margin: 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pvs__foot { padding: var(--tc-space-1) var(--tc-space-3) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pvs__foot { min-height: 44px; padding: 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
+.ui-pvs__foot { min-height: 44px; padding: 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
 .ui-pvs__foot-label { flex: none; }
 .ui-pvs__foot-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ui-pvs__foot-share { flex: none; font-variant-numeric: tabular-nums; }
 .ui-pvs__empty { margin-top: var(--tc-space-4); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 @keyframes ui-pvs-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
 @container (max-width: 400px) {
-  :where([data-look="standard"], [data-look="standard"] *).ui-pvs__inner { padding: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-pvs__inner { padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-pvs__key-share { font-size: var(--tc-font-size-xl); }
+  .ui-pvs__inner { padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
   .ui-pvs__legend { gap: var(--tc-space-2); }
   /* Long names wrap rather than clip; the shares stay on one line */
   .ui-pvs__key { align-content: space-between; }

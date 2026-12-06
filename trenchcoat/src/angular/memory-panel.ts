@@ -36,7 +36,7 @@ export class MemoryPanel {
     this.#el.maxHeight = typeof v === "string" ? Number(v) : v;
   }
   /**
-   * How long Undo stays on the tray (Clean: in the card's last row), in ms. It waits while the pointer or focus is on
+   * How long Undo stays in the card's last row, in ms. It waits while the pointer or focus is on
    * the tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1)
    */
   @Input() set undoFor(v: TcMemoryPanel["undoFor"] | `${number}`) {
@@ -105,10 +105,6 @@ export class MemoryPanel {
   /** The scope the list shows; null shows every memory */
   @Input() set scopeFilter(v: TcMemoryPanel["scopeFilter"]) {
     this.#el.scopeFilter = v;
-  }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcMemoryPanel["look"]) {
-    this.#el.look = v;
   }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcMemoryPanel["hideIcon"] | "" | "true" | "false") {

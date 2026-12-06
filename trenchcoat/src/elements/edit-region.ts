@@ -18,7 +18,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  *     resizes and can be stored or sent as data
  *   · mouse, pen and touch all draw through pointer events; the stroke being drawn paints straight to the canvas
  *   · `busy` holds everything while the page generates
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-edit-region src="report-page.png" alt="Page 4 of the annual report"></tc-edit-region>
  */
@@ -635,25 +635,8 @@ export class TcEditRegion extends TcElement {
 [data-ui="edr"] {
   --tc-edr-tint-opacity: 0.45;
 }
-/* Standard: the header on a gray tray, above a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="edr"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card, the header its first row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="edr"] {
+/* One white card, the header its first row */
+[data-ui="edr"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -674,8 +657,7 @@ export class TcEditRegion extends TcElement {
 [data-ui="edr"] *, [data-ui="edr"] *::before, [data-ui="edr"] *::after { box-sizing: border-box; }
 [data-ui="edr"] p { margin: 0; }
 .ui-edr__card { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-edr__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-edr__card { padding-top: 0; }
+.ui-edr__card { padding-top: 0; }
 .ui-edr__ico { width: var(--tc-space-4); height: var(--tc-space-4); flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* ----- Tools ----- */
 .ui-edr__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); }

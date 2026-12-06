@@ -40,14 +40,14 @@ or try again. Accepting fires `tc-rewrite-accept`; the editor puts the text in p
    chips (`.ui-stb__rw-chip`), then the diff (`.ui-stb__rw-diff`, with `.ui-stb__rw-del` and `.ui-stb__rw-ins`) and
    Accept, Reject and Try again
 
-## Looks
+## Appearance
 
-Both looks use the shared menu surface. Standard adds a hairline round the bar and shows a pressed toggle in gray with an
-edge; Clean has a rounder bar and shows a pressed toggle in the accent. A page can set `--tc-stb-size`, a control's size,
-`--tc-stb-glyph`, its icon's, `--tc-stb-swatch`, a colour swatch's, and `--tc-stb-menu`, a menu's least width.
+It uses the shared menu surface, with a rounder bar, and shows a pressed toggle in the accent. A page can set
+`--tc-stb-size`, a control's size, `--tc-stb-glyph`, its icon's, `--tc-stb-swatch`, a colour swatch's, and
+`--tc-stb-menu`, a menu's least width.
 
-The rewrite panel opens as a row under the tools, inside the bar, in both looks. Removed words are struck through on a
-red tint and added ones underlined on a green tint, so the change reads without colour too.
+The rewrite panel opens as a row under the tools, inside the bar. Removed words are struck through on a red tint and
+added ones underlined on a green tint, so the change reads without colour too.
 
 ## Keyboard
 

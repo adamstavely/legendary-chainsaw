@@ -31,11 +31,10 @@ focused; the receipt and time always show, and a failed message keeps its Retry 
 4. **Dot** `.ui-mst__dot` – between the time and the controls
 5. **Controls** `.ui-mst__bar` – the toolbar of `.ui-mst__btn` icon buttons, each with a tooltip `.ui-mst__tip`
 
-## Looks
+## Appearance
 
-Standard draws the icons at a heavier stroke on small buttons with the dark tooltip. Clean uses a thinner stroke,
-bigger hit targets and the white popover tooltip. A page can set `--tc-mst-btn`, the buttons' size. Read uses
-`--tc-accent-text`, failed `--tc-status-danger-fg`.
+Icons are drawn with a thin stroke, with big hit targets and the white popover tooltip. A page can set `--tc-mst-btn`,
+the buttons' size. Read uses `--tc-accent-text`, failed `--tc-status-danger-fg`.
 
 ## Keyboard
 

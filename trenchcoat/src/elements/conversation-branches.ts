@@ -4,7 +4,6 @@ import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { FocusRescueController, OffScreenController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import "./message-actions";
 import type { MessageActionKey } from "./message-actions";
 import { plural } from "./internal/util";
@@ -23,8 +22,7 @@ import { plural } from "./internal/util";
  *
  *   <tc-conversation-branches .messages=${messages}></tc-conversation-branches>
  *
- * Standard: the thread on a white card in the gray tray, with a caption line on the tray. Clean: one white card,
- * the caption as its last row. Changes fire cancelable `tc-messages-change` ({ messages }) and `tc-selected-change`
+ * One white card, the caption as its last row. Changes fire cancelable `tc-messages-change` ({ messages }) and `tc-selected-change`
  * ({ selected, messageId, index, count }): prevent them to own `messages` or `selected`.
  */
 
@@ -71,23 +69,15 @@ const grow = (el: HTMLTextAreaElement | null) => {
   el.style.height = `${el.scrollHeight}px`;
 };
 
-/* ---------- Icons: message-actions' sets – Standard 24-unit outlines at 16px, Clean thin or solid 16px glyphs ---------- */
+/* ---------- Icons: message-actions' set – thin or solid 16px glyphs ---------- */
 
 type IconName = "edit" | "prev" | "next";
-const outline = (d: string) => html`<svg viewBox="0 0 24 24" class="ui-cvb__glyph" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 const clean = (d: string, solid = false) => html`<svg viewBox="0 0 16 16" class="ui-cvb__glyph" ?data-solid=${solid} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-const ICONS: Record<Look, Record<IconName, TemplateResult>> = {
-  standard: {
-    edit: outline("M14.5 6.5l3 3M5 19l.8-3.6 9.9-9.9a1.8 1.8 0 0 1 2.6 0l.2.2a1.8 1.8 0 0 1 0 2.6l-9.9 9.9L5 19Z"),
-    prev: outline("m14.5 7-5 5 5 5"),
-    next: outline("m9.5 7 5 5-5 5"),
-  },
-  clean: {
-    edit: clean("M9.8 3.7l2.5 2.5M3 13l.6-3 6.9-6.9a1.4 1.4 0 0 1 2 0l.4.4a1.4 1.4 0 0 1 0 2L6 12.4 3 13Z"),
-    // The previous arrow is the next one, mirrored by the CSS
-    prev: clean("M10.85 7.65a.5.5 0 0 1 0 .7L7.2 12a.5.5 0 0 1-.7-.7L9.79 8 6.5 4.7a.5.5 0 1 1 .7-.7l3.65 3.65Z", true),
-    next: clean("M10.85 7.65a.5.5 0 0 1 0 .7L7.2 12a.5.5 0 0 1-.7-.7L9.79 8 6.5 4.7a.5.5 0 1 1 .7-.7l3.65 3.65Z", true),
-  },
+const ICONS: Record<IconName, TemplateResult> = {
+  edit: clean("M9.8 3.7l2.5 2.5M3 13l.6-3 6.9-6.9a1.4 1.4 0 0 1 2 0l.4.4a1.4 1.4 0 0 1 0 2L6 12.4 3 13Z"),
+  // The previous arrow is the next one, mirrored by the CSS
+  prev: clean("M10.85 7.65a.5.5 0 0 1 0 .7L7.2 12a.5.5 0 0 1-.7-.7L9.79 8 6.5 4.7a.5.5 0 1 1 .7-.7l3.65 3.65Z", true),
+  next: clean("M10.85 7.65a.5.5 0 0 1 0 .7L7.2 12a.5.5 0 0 1-.7-.7L9.79 8 6.5 4.7a.5.5 0 1 1 .7-.7l3.65 3.65Z", true),
 };
 
 type Step = { message: BranchMessage; parent: string; siblings: BranchMessage[]; index: number };
@@ -119,7 +109,7 @@ export class TcConversationBranches extends TcElement {
   @property({ attribute: "user-name" }) accessor userName = "You";
   /** Who answers, for screen readers */
   @property({ attribute: "assistant-name" }) accessor assistantName = "Assistant";
-  /** The caption line (Standard: on the tray, Clean: the card's last row); unset, it sums up the branches */
+  /** The caption line (the card's last row); unset, it sums up the branches */
   @property() accessor caption: string | undefined = undefined;
 
   /** @internal The message being edited */
@@ -371,8 +361,8 @@ export class TcConversationBranches extends TcElement {
     </div>`;
   }
 
-  private row(step: Step, depth: number, look: Look, below: number) {
-    const icons = ICONS[look];
+  private row(step: Step, depth: number, below: number) {
+    const icons = ICONS;
     const m = step.message;
     const user = m.role === "user";
     const editing = this.editing === m.id;
@@ -399,7 +389,7 @@ export class TcConversationBranches extends TcElement {
             ${this.replyActions.length
               ? keyed(
                   m.id,
-                  html`<tc-message-actions class="ui-cvb__actions" data-message-id=${m.id} .look=${look} .text=${m.text} .actions=${this.replyActions} label="Reply actions"></tc-message-actions>`,
+                  html`<tc-message-actions class="ui-cvb__actions" data-message-id=${m.id} .text=${m.text} .actions=${this.replyActions} label="Reply actions"></tc-message-actions>`,
                 )
               : nothing}
           </div>`
@@ -429,38 +419,21 @@ export class TcConversationBranches extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const path = this.path;
     const thread = html`<div class="ui-cvb__thread">
-      ${repeat(path, (_, depth) => depth, (step, depth) => this.row(step, depth, look, path.length - 1 - depth))}
+      ${repeat(path, (_, depth) => depth, (step, depth) => this.row(step, depth, path.length - 1 - depth))}
       ${this.pendingRow(path)}
       ${path.length ? nothing : html`<p class="ui-cvb__empty">No messages yet</p>`}
     </div>`;
     const caption = html`<div class="ui-cvb__caption">${keyed(this.summary, html`<span class="ui-cvb__caption-text">${this.summary}</span>`)}</div>`;
     return html`
-      ${look === "clean" ? html`${thread}${caption}` : html`<div class="ui-cvb__card">${thread}</div>${caption}`}
+      ${html`${thread}${caption}`}
       <span class="ui-cvb__sr" aria-live="polite">${this.status}</span>
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cvb"] {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 560px;
-  min-width: 0;
-  container-type: inline-size;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cvb"] {
+[data-ui="cvb"] {
   /* One white card – the edge is a shadow, not a border */
   box-sizing: border-box;
   width: 100%;
@@ -485,44 +458,30 @@ export class TcConversationBranches extends TcElement {
 [data-ui="cvb"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="cvb"] svg { display: block; flex: none; }
 .ui-cvb__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* ----- The thread ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__thread { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__thread { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-2); }
+.ui-cvb__thread { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-2); }
 .ui-cvb__row { display: grid; gap: var(--tc-space-1); min-width: 0; }
 .ui-cvb__row--user { justify-items: end; }
 .ui-cvb__row--user[data-editing] { justify-items: stretch; }
-/* Your messages: the chat bubble */
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__bubble { max-width: 82%; padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-radius-2xl); background: var(--tc-fill-default); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); overflow-wrap: anywhere; animation: ui-cvb-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__bubble { max-width: 82%; padding: var(--tc-space-1-5) var(--tc-space-3); border-radius: var(--tc-radius-xl); background: var(--tc-fill-default); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); overflow-wrap: anywhere; animation: ui-cvb-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
+.ui-cvb__bubble { max-width: 82%; padding: var(--tc-space-1-5) var(--tc-space-3); border-radius: var(--tc-radius-xl); background: var(--tc-fill-default); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); overflow-wrap: anywhere; animation: ui-cvb-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
 .ui-cvb__bubble > p + p, .ui-cvb__text > p + p { margin-top: var(--tc-space-2); }
-/* Replies: plain text on the card */
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__text { font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-primary); overflow-wrap: anywhere; animation: ui-cvb-in var(--tc-duration-slower) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__text { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); overflow-wrap: anywhere; animation: ui-cvb-in var(--tc-duration-slower) var(--tc-ease-standard) both; }
+.ui-cvb__text { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); overflow-wrap: anywhere; animation: ui-cvb-in var(--tc-duration-slower) var(--tc-ease-standard) both; }
 /* The row under a message: Edit and the switcher under yours, the switcher and the actions under a reply */
 .ui-cvb__foot { display: flex; align-items: center; gap: var(--tc-space-0-5); min-height: 28px; }
 .ui-cvb__row--reply .ui-cvb__foot { margin-left: calc(-1 * var(--tc-space-1-5)); }
 .ui-cvb__row--user .ui-cvb__foot { margin-right: calc(-1 * var(--tc-space-1)); }
 [data-ui="cvb"] .ui-cvb__actions { flex: 1 1 0; min-width: 0; }
-/* Edit: quiet until the message is hovered or something in it is focused, like the message-actions bar */
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__edit { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__edit:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__edit { display: grid; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__edit:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-cvb__edit { display: grid; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
+.ui-cvb__edit:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 @media (hover: hover) {
   .ui-cvb__row--user:not(:hover, :focus-within) .ui-cvb__edit { opacity: 0; }
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__glyph[data-solid] { fill: currentColor; stroke: none; }
+.ui-cvb__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-cvb__glyph[data-solid] { fill: currentColor; stroke: none; }
 /* ----- The switcher: message-actions' version switcher ----- */
 .ui-cvb__versions { display: inline-flex; flex: none; align-items: center; animation: ui-cvb-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__step { display: grid; flex: none; place-items: center; width: 24px; height: 30px; border-radius: var(--tc-control-radius-sm); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__step .ui-cvb__glyph { width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__step:hover:not(:disabled) { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__step { display: grid; flex: none; place-items: center; width: 24px; height: 28px; border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__step[data-dir="prev"] .ui-cvb__glyph { transform: scaleX(-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__step:hover:not(:disabled) { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-cvb__step { display: grid; flex: none; place-items: center; width: 24px; height: 28px; border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-cvb__step[data-dir="prev"] .ui-cvb__glyph { transform: scaleX(-1); }
+.ui-cvb__step:hover:not(:disabled) { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 .ui-cvb__step:disabled { cursor: default; color: var(--tc-text-disabled); }
 .ui-cvb__count { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); padding: 0 var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-cvb__count-now { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); animation: ui-cvb-roll var(--tc-duration-slow) var(--tc-ease-move) both; }
@@ -530,7 +489,7 @@ export class TcConversationBranches extends TcElement {
 .ui-cvb__editor { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-2); border-radius: var(--tc-radius-xl); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); animation: ui-cvb-in var(--tc-duration-base) var(--tc-ease-standard) both; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-cvb__editor:focus-within { box-shadow: var(--tc-field-shadow-focus); }
 .ui-cvb__input { display: block; width: 100%; min-height: 20px; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); caret-color: var(--tc-accent); resize: none; overflow: hidden; outline: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__input { font-size: var(--tc-font-size-md); color: var(--tc-text-strong); }
+.ui-cvb__input { font-size: var(--tc-font-size-md); color: var(--tc-text-strong); }
 .ui-cvb__editor-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-1-5); }
 .ui-cvb__note { flex: 1 1 180px; min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 /* Cancel: Button's ghost, small; Save: the primary */
@@ -548,9 +507,7 @@ export class TcConversationBranches extends TcElement {
 .ui-cvb__dots i:nth-child(3) { animation-delay: var(--tc-duration-slow); }
 [data-ui="cvb"][data-offscreen] .ui-cvb__dots i { animation-play-state: paused; }
 .ui-cvb__empty { padding: var(--tc-space-6) 0; font-size: var(--tc-font-size-md); text-align: center; color: var(--tc-text-muted); }
-/* ----- The caption: on the tray (Standard), the card's last row (Clean) ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-cvb__caption { display: flex; align-items: center; min-height: 34px; padding: var(--tc-space-1) var(--tc-space-3) 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cvb__caption { display: flex; align-items: center; min-height: 40px; padding: 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
+.ui-cvb__caption { display: flex; align-items: center; min-height: 40px; padding: 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-cvb__caption-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; animation: ui-cvb-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
 @keyframes ui-cvb-in { from { opacity: 0; filter: blur(2px); } }
 @keyframes ui-cvb-roll { from { opacity: 0; transform: translateY(40%); } }
@@ -558,8 +515,7 @@ export class TcConversationBranches extends TcElement {
 /* Narrow: bubbles take more of the width */
 @container (max-width: 360px) {
   .ui-cvb__bubble { max-width: 92%; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-cvb__thread,
-  :where([data-look="clean"], [data-look="clean"] *).ui-cvb__thread { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
+  .ui-cvb__thread { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
 }
 @media (pointer: coarse) {
   .ui-cvb__edit { width: 36px; height: 36px; }

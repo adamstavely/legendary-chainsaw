@@ -146,14 +146,12 @@ export function elementsOf(manifest, { anywhere = false } = {}) {
   const index = anywhere ? typeIndex() : new Map();
   const elements = [];
   for (const mod of manifest.modules) {
-    // The look provider is the one public element that lives in internal/; it's published as trenchcoat/look-provider
-    const provider = mod.path === "src/elements/internal/look.ts";
     // iCloud copies ("generated-ui 2.ts") aren't elements of their own
     if (/ \d+\.ts$/.test(mod.path)) continue;
-    if (!mod.path.startsWith("src/elements/") || (mod.path.includes("/internal/") && !provider) || mod.path.includes("/react/")) continue;
+    if (!mod.path.startsWith("src/elements/") || mod.path.includes("/internal/") || mod.path.includes("/react/")) continue;
     for (const decl of mod.declarations ?? []) {
       if (!decl.tagName || !decl.customElement) continue;
-      const slug = provider ? "look-provider" : mod.path.slice("src/elements/".length, -3);
+      const slug = mod.path.slice("src/elements/".length, -3);
       const cls = decl.name;
       const own = exportedTypes(mod.path);
       const types = own;

@@ -1,7 +1,7 @@
 /*
  * <tc-role-editor> in real browsers: the grid of permissions against roles, dependent permissions, the locked Owner,
  * custom roles (add, rename, delete), the summary with Discard and Save, controlled use, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,34 +27,32 @@ const cell = (el: Element, r: number, c: number) => el.querySelector<HTMLElement
 const on = (el: Element, r: number, c: number) => cell(el, r, c).hasAttribute("data-on");
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const btn = (el: Element, text: string) => [...el.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent!.trim().startsWith(text))!;
-const make = (look: "standard" | "clean" = "standard", roles: Role[] = ROLES) => fixture<TcRoleEditor>(html`<tc-role-editor look=${look} description="What each role can do." .roles=${roles}></tc-role-editor>`);
+const make = (roles: Role[] = ROLES) => fixture<TcRoleEditor>(html`<tc-role-editor description="What each role can do." .roles=${roles}></tc-role-editor>`);
 
 describe("tc-role-editor", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid of permissions by role, grouped, with member counts, the locked Owner and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rle");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Roles");
-      const heads = [...grid.querySelectorAll(".ui-rle__role")];
-      expect(heads.map((h) => h.querySelector(".ui-rle__role-name")!.textContent!.trim())).toEqual(["Locked: Owner", "Builder", "Member", "Auditors"]);
-      expect(heads.map((h) => h.querySelector(".ui-rle__members")!.textContent)).toEqual(["1 member", "6 members", "1 member", "2 members"]);
-      expect([...grid.querySelectorAll(".ui-rle__group")].map((g) => g.textContent!.trim())).toEqual(["Agents", "Data", "Billing", "Admin"]);
-      expect(grid.querySelectorAll('[role="gridcell"]')).toHaveLength(40);
-      expect(grid.querySelectorAll('[role="gridcell"][tabindex="0"]')).toHaveLength(1);
-      expect(grid.getAttribute("aria-rowcount")).toBe("15");
-      expect([...grid.querySelectorAll('[role="row"]')].map((r) => r.getAttribute("aria-rowindex"))).toEqual(Array.from({ length: 15 }, (_, i) => String(i + 1)));
-      expect(cell(el, 0, 0).getAttribute("aria-readonly")).toBe("true");
-      expect(cell(el, 0, 1).querySelector(".ui-rle__sr")!.textContent).toBe("Allowed");
-      expect(cell(el, 2, 1).querySelector(".ui-rle__sr")!.textContent).toBe("Not allowed");
-      expect(cell(el, 2, 1).closest("tr")!.querySelector('[role="rowheader"]')!.textContent).toContain("Agents · Deploy agents");
-      // Only custom roles can be renamed and deleted
-      expect(el.querySelectorAll("[data-rename]")).toHaveLength(1);
-      expect(el.querySelector("[data-rename]")!.textContent).toBe("Rename Auditors");
-      expect(el.querySelector(".ui-rle__label")!.textContent).toBe("No unsaved changes");
-    });
-  }
+  test(`a grid of permissions by role, grouped, with member counts, the locked Owner and one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rle");
+    expect(el.dataset.tc).toBe("");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Roles");
+    const heads = [...grid.querySelectorAll(".ui-rle__role")];
+    expect(heads.map((h) => h.querySelector(".ui-rle__role-name")!.textContent!.trim())).toEqual(["Locked: Owner", "Builder", "Member", "Auditors"]);
+    expect(heads.map((h) => h.querySelector(".ui-rle__members")!.textContent)).toEqual(["1 member", "6 members", "1 member", "2 members"]);
+    expect([...grid.querySelectorAll(".ui-rle__group")].map((g) => g.textContent!.trim())).toEqual(["Agents", "Data", "Billing", "Admin"]);
+    expect(grid.querySelectorAll('[role="gridcell"]')).toHaveLength(40);
+    expect(grid.querySelectorAll('[role="gridcell"][tabindex="0"]')).toHaveLength(1);
+    expect(grid.getAttribute("aria-rowcount")).toBe("15");
+    expect([...grid.querySelectorAll('[role="row"]')].map((r) => r.getAttribute("aria-rowindex"))).toEqual(Array.from({ length: 15 }, (_, i) => String(i + 1)));
+    expect(cell(el, 0, 0).getAttribute("aria-readonly")).toBe("true");
+    expect(cell(el, 0, 1).querySelector(".ui-rle__sr")!.textContent).toBe("Allowed");
+    expect(cell(el, 2, 1).querySelector(".ui-rle__sr")!.textContent).toBe("Not allowed");
+    expect(cell(el, 2, 1).closest("tr")!.querySelector('[role="rowheader"]')!.textContent).toContain("Agents · Deploy agents");
+    // Only custom roles can be renamed and deleted
+    expect(el.querySelectorAll("[data-rename]")).toHaveLength(1);
+    expect(el.querySelector("[data-rename]")!.textContent).toBe("Rename Auditors");
+    expect(el.querySelector(".ui-rle__label")!.textContent).toBe("No unsaved changes");
+  });
 
   test("turning a permission on turns on what it needs, with a note; turning one off turns off what needs it", async () => {
     const el = await make();
@@ -254,10 +252,10 @@ describe("tc-role-editor", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-role-editor description="What each role can do." .roles=${ROLES}></tc-role-editor>
-        <tc-role-editor look="clean" .roles=${ROLES}></tc-role-editor>
+        <tc-role-editor .roles=${ROLES}></tc-role-editor>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcRoleEditor>("tc-role-editor");
       // One with a note and changes, one asking to delete

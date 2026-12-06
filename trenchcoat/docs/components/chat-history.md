@@ -9,7 +9,7 @@
 Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 
 - **Element:** `<tc-chat-history>`
-- **Size:** 20.9 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.8 KB gzip · 66.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -79,11 +79,10 @@ chat's menu and hover actions: a cancelable `tc-archive`, after which the chat l
 8. **In context** `.ui-chh__ctx` – the summary items loaded from earlier chats, each with Remove
 9. **Footer** `.ui-chh__foot` – the keyboard hints, or Undo after a delete
 
-## Looks
+## Appearance
 
-Standard puts the heading and the keyboard hints on the gray tray, and the search and list on a white card. Clean is
-one white card with the header, list and footer inside it, thinner icons and hints written out (“to move”, “to
-rename”). Both use the same rows, menu and keys, and the same In context section under the list: each chat's items on a quiet fill with an accent rule.
+One white card with the header, list and footer inside it, thinner icons and hints written out (“to move”, “to
+rename”). Under the list, an In context section shows each chat's items on a quiet fill with an accent rule.
 
 ## Usage
 
@@ -245,7 +244,6 @@ export class ChatHistoryExample {
 | `tags` | – | `string[] \| undefined` | `undefined` | Tags the filter lists first, in order (others the chats use follow by name); set, the menu offers tags even before any chat has one |
 | `tagFilter` | `tag-filter` | `string \| null` | `null` | The tag the list is filtered to; null shows every chat |
 | `messageHits` | – | `ChatMessageHit[] \| undefined` | `undefined` | Messages that match the search, found by the page (after preventing tc-search); unset searches `messages` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -270,13 +268,13 @@ export class ChatHistoryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-chat-history-max` | `420px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-chat-history-max` | `420px` – not set; this fallback applies |
 
-#### Design tokens it reads (65)
+#### Design tokens it reads (57)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-radius-md`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-selected-fg`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-control-h-md`, `--tc-control-radius-md`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-selected-fg`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`
 
 ## Frameworks
 
@@ -581,7 +579,7 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -630,20 +628,19 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 40.4 KB | 11.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/chat-history-parts` · Shared Trenchcoat code | 12.7 KB | – |
-| `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 36.9 KB | 11.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/chat-history-parts` · Shared Trenchcoat code | 12.0 KB | – |
+| `internal/chat-rows` · Shared Trenchcoat code | 5.9 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **73.4 KB** | **20.9 KB** |
-| With Lit – the first component on a page | 95.9 KB | 28.3 KB |
+| **Added to a page that already has Lit** | **66.9 KB** | **19.8 KB** |
+| With Lit – the first component on a page | 85.9 KB | 26.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -651,12 +648,12 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 409 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of conversations replaced |
+| First render | **4.1 ms** | the gallery demo's data, 403 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of conversations replaced |
 | First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 8.3 ms | conversations: first render, 798 nodes; update 5.0 ms |
+| 10,000 items | 9.6 ms | conversations: first render, 798 nodes; update 4.8 ms |
 
-Windowed: 10,000 items of conversations render 798 nodes in 8.3 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of conversations render 798 nodes in 9.6 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

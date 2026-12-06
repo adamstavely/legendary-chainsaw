@@ -24,10 +24,9 @@ describe("@adamstavely/trenchcoat/generative", () => {
   test("the catalogue and schemas: every catalogued tag has a schema; app-controlled elements aren't in it", async () => {
     expect(catalog.length).toBeGreaterThan(150);
     expect(isGeneratable("tc-status-tracker")).toBe(true);
-    for (const tag of ["tc-dialog", "tc-chat-composer", "tc-look-provider", "tc-generated-ui"]) expect(isGeneratable(tag)).toBe(false);
+    for (const tag of ["tc-dialog", "tc-chat-composer", "tc-generated-ui"]) expect(isGeneratable(tag)).toBe(false);
     const schema = await loadSchema("tc-status-tracker");
     expect(schema?.properties?.steps).toBeTruthy();
-    expect(schema?.properties).not.toHaveProperty("look");
     expect(await loadSchema("tc-dialog")).toBeNull();
   });
 

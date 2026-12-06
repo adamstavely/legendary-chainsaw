@@ -20,7 +20,7 @@ import { measureRows, playRows, rowsOf, type RowBoxes } from "./internal/list-mo
  */
 export class TcListMotion extends TcElement {
   static override ui = "lsm";
-  static override looks = false;
+  static override scoped = false;
 
   /** Length of the move in ms; by default the --tc-duration-slow token */
   @property({ type: Number }) accessor duration: number | undefined = undefined;

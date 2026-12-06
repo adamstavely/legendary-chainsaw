@@ -28,7 +28,7 @@ const FALLBACK_DURATION = 320;
  */
 export class TcDragLift extends TcElement {
   static override ui = "dlf";
-  static override looks = false;
+  static override scoped = false;
 
   /** Turn dragging off */
   @property({ type: Boolean, reflect: true }) accessor disabled = false;

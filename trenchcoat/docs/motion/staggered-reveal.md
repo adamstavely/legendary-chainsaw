@@ -9,7 +9,7 @@
 Children arrive one after another, once, the first time they're seen, with capped waits and nothing hidden without motion
 
 - **Element:** `<tc-staggered-reveal>`
-- **Size:** 4.7 KB gzip · 12.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.3 KB gzip · 10.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -45,9 +45,9 @@ Children arrive one after another, once, the first time they're seen. The waits 
 
 1. **Host** `[data-ui="srv"]` – each direct child arrives in turn
 
-## Looks
+## Appearance
 
-No look of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Lay out its children by styling the element as you would the list.
+It has no surface of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Lay out its children by styling the element as you would the list.
 
 ## Usage
 
@@ -190,7 +190,7 @@ It adds no role, and children are in the page throughout, so they're read in ord
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -234,16 +234,15 @@ It adds no role, and children are in the page throughout, so they're read in ord
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 3.9 KB | 2.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **12.3 KB** | **4.7 KB** |
-| With Lit – the first component on a page | 32.0 KB | 11.1 KB |
+| **Added to a page that already has Lit** | **10.8 KB** | **4.3 KB** |
+| With Lit – the first component on a page | 27.1 KB | 9.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -252,8 +251,8 @@ It adds no role, and children are in the page throughout, so they're read in ord
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.1 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.0 ms** | re-render with the same data |
-| First on the page | 1.1 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 0.9 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

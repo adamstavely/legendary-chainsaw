@@ -78,14 +78,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -126,39 +118,23 @@
    "cssProperties": [
     {
      "name": "--tc-rrg-cell",
-     "value": "38px",
-     "looks": [
-      "clean",
-      "both"
-     ]
+     "value": "38px"
     },
     {
      "name": "--tc-rrg-low",
-     "value": "var(--tc-status-success-bg)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-status-success-bg)"
     },
     {
      "name": "--tc-rrg-medium",
-     "value": "var(--tc-tone-amber-bg)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-tone-amber-bg)"
     },
     {
      "name": "--tc-rrg-high",
-     "value": "var(--tc-status-warning-bg)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-status-warning-bg)"
     },
     {
      "name": "--tc-rrg-critical",
-     "value": "var(--tc-status-danger-bg)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-status-danger-bg)"
     }
    ],
    "tokens": [
@@ -224,16 +200,12 @@
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-tone-amber-bg",
-    "--tc-tone-amber-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-amber-fg"
    ]
   }
  ],
@@ -654,7 +626,7 @@
   "windowed": false
  },
  "size": {
-  "min": 42095,
-  "gzip": 12296
+  "min": 39995,
+  "gzip": 11771
  }
 }

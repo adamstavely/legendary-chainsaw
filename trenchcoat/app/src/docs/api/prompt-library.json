@@ -54,14 +54,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -95,34 +87,18 @@
    "ui": "pli",
    "cssProperties": [
     {
-     "name": "--tc-prompt-library-well",
-     "value": "var(--tc-surface-well)",
-     "looks": [
-      "standard"
-     ]
+     "name": "--tc-prompt-library-pulse",
+     "value": "light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.25))"
     },
     {
      "name": "--tc-prompt-library-flash",
-     "value": "light-dark(rgba(0, 96, 226, 0.16), rgba(77, 141, 255, 0.3))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-prompt-library-pulse",
-     "value": "light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.25))",
-     "looks": [
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 96, 226, 0.16), rgba(77, 141, 255, 0.3))"
     }
    ],
    "tokens": [
     "--tc-accent",
     "--tc-accent-subtle",
     "--tc-accent-text",
-    "--tc-action-ghost-bg-hover",
-    "--tc-action-ghost-fg",
     "--tc-action-primary-bg",
     "--tc-action-primary-bg-active",
     "--tc-action-primary-bg-hover",
@@ -141,16 +117,11 @@
     "--tc-caption-line-height",
     "--tc-caption-tracking",
     "--tc-caption-transform",
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-control-font-size",
     "--tc-control-font-weight",
     "--tc-control-h-md",
-    "--tc-control-h-sm",
     "--tc-control-px-md",
-    "--tc-control-px-sm",
     "--tc-control-radius-md",
-    "--tc-control-radius-sm",
     "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-instant",
@@ -175,7 +146,6 @@
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-font-weight-semibold",
     "--tc-icon-muted",
     "--tc-line-height-display",
     "--tc-line-height-display-sm",
@@ -187,7 +157,6 @@
     "--tc-pill-h",
     "--tc-pill-px",
     "--tc-pill-radius",
-    "--tc-radius-2xs",
     "--tc-radius-badge",
     "--tc-radius-lg",
     "--tc-radius-md",
@@ -208,19 +177,14 @@
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
-    "--tc-surface-well",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
     "--tc-tone-violet-bg",
-    "--tc-tone-violet-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-violet-fg"
    ]
   }
  ],
@@ -603,7 +567,7 @@
   "windowed": false
  },
  "size": {
-  "min": 60876,
-  "gzip": 14273
+  "min": 43540,
+  "gzip": 12623
  }
 }

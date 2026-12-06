@@ -15,7 +15,7 @@ import { copyText } from "./internal/util";
  * view when the output is long. Ctrl+C fires tc-interrupt and Ctrl+L fires tc-clear.
  * It's a line-based terminal, not an emulator: colours, carriage returns and progress bars work, but cursor movement
  * doesn't, so full-screen programs such as vim won't draw.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-terminal prompt="~/project $" .output=${text}></tc-terminal>
  *
@@ -282,18 +282,8 @@ export class TcTerminal extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="trm"] *, [data-ui="trm"] *::before, [data-ui="trm"] *::after { box-sizing: border-box; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="trm"] { --tc-terminal-bg: light-dark(#fafafa, #212123); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="trm"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="trm"] .ui-trm__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="trm"] {
+[data-ui="trm"] { --tc-terminal-bg: light-dark(#fafafa, #212123); }
+[data-ui="trm"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

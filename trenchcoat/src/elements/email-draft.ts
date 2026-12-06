@@ -11,11 +11,10 @@ import { safeUrl } from "./internal/safe-url";
 
 /*
  * <tc-email-draft> – the Lit port of src/components/email-draft.tsx: an agent-written email waiting for review.
- * The record it's about sits on the gray tray (reference, status, amount); the white card holds the email: a
+ * The record it's about (reference, status, amount) heads the white card; the card holds the email: a
  * recipient you can switch, an attachment you can remove, tone variants, inline editing, Discard and Send. Sending or
  * discarding folds the card into a one-line receipt – with Undo when it can be honoured; heights glide throughout.
- * Clean has no tray – one white card: the record heads the card, then the email, and the last row holds who wrote
- * it, its state, Discard and Send.
+ * The last row holds who wrote it, its state, Discard and Send.
  *
  *   <tc-email-draft reference="INV-4471" .contacts=${contacts} .tones=${tones} .onSend=${(email) => api.send(email)}>
  *   </tc-email-draft>
@@ -357,11 +356,11 @@ export class TcEmailDraft extends TcElement {
   };
 
   /** @internal "to" and the contact it goes to – a listbox popup switches it */
-  private renderRecipient(to: DraftContact, clean: boolean) {
+  private renderRecipient(to: DraftContact) {
     const { uid, contacts, menu } = this;
     const optionId = (i: number) => `${uid}-o${i}`;
     return html`<div class="ui-ed__to">
-      <span class="ui-ed__label" id=${`${uid}-label`}>${clean ? "To" : "to"}</span>
+      <span class="ui-ed__label" id=${`${uid}-label`}>To</span>
       <button
         type="button"
         class="ui-ed__recipient"
@@ -376,9 +375,7 @@ export class TcEmailDraft extends TcElement {
             this.openMenu(e.key === "ArrowUp" ? "last" : undefined);
           }
         }}
-      >${clean
-        ? html`<span class="ui-ed__name">${to.name}</span><span class="ui-ed__email">${to.email}</span>`
-        : html`${to.name} ${to.email ? html`<span class="ui-ed__email">(${to.email})</span>` : nothing}`}<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d=${clean ? "m8 10 4 4 4-4" : "m7 10 5 5 5-5"}></path>`}</svg></button>
+      ><span class="ui-ed__name">${to.name}</span><span class="ui-ed__email">${to.email}</span><svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="m8 10 4 4 4-4"></path>`}</svg></button>
       ${menu
         ? html`<ul
             class="ui-ed__menu"
@@ -410,17 +407,13 @@ export class TcEmailDraft extends TcElement {
   }
 
   /** @internal The attached file with its remove button – or, once removed, a button that attaches it again */
-  private renderAttachment(clean: boolean) {
+  private renderAttachment() {
     const file = this.file;
     if (file)
-      return html`<span class="ui-ed__file">${icon(svg`<path d="m15.5 7.5-6.4 6.4a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7a3.5 3.5 0 0 0-5-5l-6.9 6.9a5.2 5.2 0 0 0 7.4 7.4l6-6"></path>`)}${clean
-        ? html`<span class="ui-ed__file-name">${file}</span>`
-        : file}<button type="button" aria-label=${`Remove ${file}`} @click=${() => (this.removed = this.attachment)}>${icon(svg`<path d="M7 7l10 10M17 7 7 17"></path>`)}</button></span>`;
+      return html`<span class="ui-ed__file">${icon(svg`<path d="m15.5 7.5-6.4 6.4a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7a3.5 3.5 0 0 0-5-5l-6.9 6.9a5.2 5.2 0 0 0 7.4 7.4l6-6"></path>`)}<span class="ui-ed__file-name">${file}</span><button type="button" aria-label=${`Remove ${file}`} @click=${() => (this.removed = this.attachment)}>${icon(svg`<path d="M7 7l10 10M17 7 7 17"></path>`)}</button></span>`;
     const attachment = this.attachment;
     return attachment
-      ? html`<button type="button" class="ui-ed__attach" @click=${() => (this.removed = null)}>${icon(svg`<path d="M12 6v12M6 12h12"></path>`)}${clean
-          ? html`<span class="ui-ed__file-name">Attach ${attachment}</span>`
-          : html`Attach ${attachment}`}</button>`
+      ? html`<button type="button" class="ui-ed__attach" @click=${() => (this.removed = null)}>${icon(svg`<path d="M12 6v12M6 12h12"></path>`)}<span class="ui-ed__file-name">Attach ${attachment}</span></button>`
       : nothing;
   }
 
@@ -487,12 +480,11 @@ export class TcEmailDraft extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const phase = this.phase;
     const to = this.to;
     const open = phase === "draft" || phase === "sending";
     const badge = phase === "sent" ? { text: "Sent", tone: "ok" } : phase === "discarded" ? { text: "Discarded", tone: "muted" } : { text: "Ready for review", tone: "ok" };
-    // Discard and Send – Standard: in the card, next to the tones; Clean: in the card's last row. While sending, the
+    // Discard and Send – in the card's last row. While sending, the
     // buttons stay focusable (aria-disabled), so focus stays on Send as it turns into "Sending"
     const sending = phase === "sending";
     const buttons = html`<div class="ui-ed__buttons">
@@ -514,11 +506,11 @@ export class TcEmailDraft extends TcElement {
       <div class="ui-ed__outer" ?data-menu=${this.menu}>
         <div>
           ${open
-            ? html`<div class=${clean ? "ui-ed__draft" : "ui-ed__card"} ?data-sending=${sending}>
-                <div class="ui-ed__meta">${this.renderRecipient(to, clean)}${this.renderAttachment(clean)}</div>
+            ? html`<div class="ui-ed__draft" ?data-sending=${sending}>
+                <div class="ui-ed__meta">${this.renderRecipient(to)}${this.renderAttachment()}</div>
                 ${this.renderBody()}
                 ${this.error ? html`<p class="ui-ed__error" role="alert">${this.error}</p>` : nothing}
-                <div class=${clean ? "ui-ed__tune" : "ui-ed__actions"}>${this.renderTones()}${clean ? hint : buttons}</div>
+                <div class="ui-ed__tune">${this.renderTones()}${hint}</div>
               </div>`
             : this.renderReceipt(to)}
         </div>
@@ -527,7 +519,7 @@ export class TcEmailDraft extends TcElement {
       <div class="ui-ed__foot">
         <span class="ui-ed__agent">${this.agent}</span>
         ${keyed(badge.text, html`<span class="ui-ed__badge" data-tone=${badge.tone}>${badge.text}</span>`)}
-        ${open ? (clean ? buttons : hint) : nothing}
+        ${open ? (buttons) : nothing}
       </div>
       <span class="ui-ed__sr" role="status">${this.announce}</span>
     `;
@@ -539,23 +531,8 @@ export class TcEmailDraft extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ed"] {
-  /* The record and footer sit on a tray (tray pattern); the email card sits on it */
-  box-sizing: border-box;
-  container-type: inline-size;
-  width: 100%;
-  max-width: 520px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="ed"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ed"] {
+[data-ui="ed"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   position: relative;
   box-sizing: border-box;
@@ -575,13 +552,11 @@ export class TcEmailDraft extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="ed"] *, [data-ui="ed"] *::before, [data-ui="ed"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="ed"]) button { font: inherit; color: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="ed"] button:focus-visible,
 [data-ui="ed"] a:focus-visible,
 .ui-ed__receipt:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ed"] svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-/* ---------- The record it's about: the header (cardHead) – on the tray in Standard, heading the card in Clean ---------- */
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="ed"]) button {
+/* ---------- The record it's about: the header (cardHead) – heading the card ---------- */
+:where([data-ui="ed"]) button {
   appearance: none;
   margin: 0;
   padding: 0;
@@ -592,7 +567,7 @@ export class TcEmailDraft extends TcElement {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="ed"]) svg {
+:where([data-ui="ed"]) svg {
   display: block;
   width: 16px;
   height: 16px;
@@ -603,8 +578,8 @@ export class TcEmailDraft extends TcElement {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* Clean: a hairline between the record and the email */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__outer { border-top: var(--tc-hairline) solid var(--tc-divider); }
+/* A hairline between the record and the email */
+.ui-ed__outer { border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* Status and badge: the pill pattern */
 .ui-ed__status,
 .ui-ed__badge {
@@ -624,55 +599,14 @@ export class TcEmailDraft extends TcElement {
 }
 .ui-ed__status { flex: 0 1 auto; min-width: 0; background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-ed__amount { flex: none; font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); color: var(--tc-title-color); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__outer { position: relative; }
 /* ---------- The email: only this part changes height ---------- */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__outer { position: relative; overflow: hidden; overflow: clip; }
+.ui-ed__outer { position: relative; overflow: hidden; overflow: clip; }
 /* The recipient menu may reach out of the card while it's open – the height doesn't move then */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__outer[data-menu] { overflow: visible; z-index: 2; }
+.ui-ed__outer[data-menu] { overflow: visible; z-index: 2; }
 .ui-ed__outer[data-smooth] { transition: height var(--tc-duration-slow) var(--tc-ease-move); }
-/* ---------- Email card ---------- */
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-  animation: ui-ed-in var(--tc-duration-slow) var(--tc-ease-move) both;
-  transition: opacity var(--tc-duration-base) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__card[data-sending] { opacity: 0.7; pointer-events: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__meta {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  margin: 0 var(--tc-space-3-5);
-  padding: var(--tc-space-3) 0 var(--tc-space-3);
-  border-bottom: var(--tc-hairline) solid var(--tc-divider);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__to { position: relative; display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__label { font-size: var(--tc-font-size-md); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__recipient {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1);
-  min-width: 0;
-  height: 26px;
-  padding: 0 var(--tc-space-1-5) 0 var(--tc-space-2);
-  border: 0;
-  border-radius: var(--tc-radius-md);
-  background: var(--tc-fill-default);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default);
-  font-size: var(--tc-font-size-md);
-  white-space: nowrap;
-  overflow: hidden;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__recipient:hover { background: color-mix(in srgb, var(--tc-fill-default) 80%, var(--tc-text-primary) 6%); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__email { overflow: hidden; text-overflow: ellipsis; color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__recipient svg { width: 14px; height: 14px; color: var(--tc-text-muted); transition: transform var(--tc-duration-base) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__draft { animation: ui-ed-in-clean var(--tc-duration-slow) var(--tc-ease-move) both; transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__draft[data-sending] { opacity: 0.6; pointer-events: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__meta {
+.ui-ed__draft { animation: ui-ed-in-clean var(--tc-duration-slow) var(--tc-ease-move) both; transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
+.ui-ed__draft[data-sending] { opacity: 0.6; pointer-events: none; }
+.ui-ed__meta {
   display: flex;
   min-width: 0;
   align-items: center;
@@ -681,10 +615,10 @@ export class TcEmailDraft extends TcElement {
   padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-4);
   border-bottom: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__to { position: relative; display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__label { flex: none; font-size: var(--tc-font-size-md); color: var(--tc-text-muted); }
+.ui-ed__to { position: relative; display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
+.ui-ed__label { flex: none; font-size: var(--tc-font-size-md); color: var(--tc-text-muted); }
 /* Recipient: the button-switch look – a hairline, the address in gray */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__recipient {
+.ui-ed__recipient {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -699,11 +633,11 @@ export class TcEmailDraft extends TcElement {
   color: var(--tc-text-primary);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__recipient:hover,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__recipient[aria-expanded="true"] { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__name { flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__email { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__recipient svg { color: var(--tc-icon-muted); transition: transform var(--tc-duration-base) var(--tc-ease-move); }
+.ui-ed__recipient:hover,
+.ui-ed__recipient[aria-expanded="true"] { background: var(--tc-fill-subtle); }
+.ui-ed__name { flex: none; }
+.ui-ed__email { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
+.ui-ed__recipient svg { color: var(--tc-icon-muted); transition: transform var(--tc-duration-base) var(--tc-ease-move); }
 .ui-ed__recipient[aria-expanded="true"] svg { transform: rotate(180deg); }
 /* Recipient listbox: the menu pattern */
 .ui-ed__menu {
@@ -724,7 +658,7 @@ export class TcEmailDraft extends TcElement {
   animation: ui-ed-menu var(--tc-duration-base) var(--tc-ease-move) both;
   transform-origin: top left;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__menu { left: 26px; }
+.ui-ed__menu { left: 26px; }
 /* Focus is on the list; the active option carries the ring */
 .ui-ed__menu[aria-activedescendant]:focus-visible { outline: none; }
 .ui-ed__menu:focus-visible [data-active] { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
@@ -741,21 +675,8 @@ export class TcEmailDraft extends TcElement {
   cursor: pointer;
 }
 .ui-ed__menu [data-active] { background: var(--tc-menu-item-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__avatar {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--tc-fill-default);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default);
-  font-size: var(--tc-font-size-2xs);
-  font-weight: var(--tc-font-weight-semibold);
-  color: var(--tc-text-secondary);
-}
 /* Recipient menu: a white popover */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__avatar {
+.ui-ed__avatar {
   display: grid;
   place-items: center;
   width: 28px;
@@ -769,58 +690,11 @@ export class TcEmailDraft extends TcElement {
   color: var(--tc-text-secondary);
 }
 .ui-ed__menu-text { display: grid; flex: 1; min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__menu-text small { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); overflow: hidden; text-overflow: ellipsis; }
 .ui-ed__tick { color: var(--tc-menu-item-selected-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__file {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1);
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: var(--tc-font-size-md);
-  color: var(--tc-text-muted);
-  white-space: nowrap;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__file button,
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__attach {
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: none;
-  color: var(--tc-text-muted) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__file button { width: 20px; height: 20px; padding: 0; border-radius: var(--tc-radius-sm); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__file button svg { width: 13px; height: 13px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__file button:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__attach { display: inline-flex; gap: var(--tc-space-1); padding: var(--tc-space-1) var(--tc-space-1-5); border-radius: var(--tc-radius-md); font-size: var(--tc-font-size-md); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__attach:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary) !important; }
-/* Body */
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__body { padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__text {
-  margin: -4px -6px;
-  padding: var(--tc-space-1) var(--tc-space-1-5);
-  border-radius: var(--tc-radius-md);
-  font-size: var(--tc-font-size-lg-plus);
-  line-height: var(--tc-line-height-loose);
-  color: var(--tc-text-secondary);
-  cursor: text;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-  animation: ui-ed-fade var(--tc-duration-moderate) var(--tc-ease-standard) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__text:hover { background: var(--tc-fill-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__text a {
-  color: var(--tc-text-secondary);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--tc-text-secondary) 35%, transparent);
-  text-decoration-thickness: var(--tc-hairline);
-  text-underline-offset: 4px;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__menu-text small { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); white-space: nowrap; text-overflow: ellipsis; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tick { stroke-width: 1.8; }
+.ui-ed__menu-text small { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); white-space: nowrap; text-overflow: ellipsis; color: var(--tc-text-muted); }
+.ui-ed__tick { stroke-width: 1.8; }
 /* Attachment */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__file {
+.ui-ed__file {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -829,9 +703,9 @@ export class TcEmailDraft extends TcElement {
   white-space: nowrap;
   color: var(--tc-text-secondary);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__file > svg { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__file-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__file button {
+.ui-ed__file > svg { color: var(--tc-icon-muted); }
+.ui-ed__file-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ui-ed__file button {
   display: grid;
   place-items: center;
   flex: none;
@@ -842,9 +716,9 @@ export class TcEmailDraft extends TcElement {
   color: var(--tc-icon-muted);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__file button svg { width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__file button:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__attach {
+.ui-ed__file button svg { width: 14px; height: 14px; }
+.ui-ed__file button:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ed__attach {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -858,12 +732,12 @@ export class TcEmailDraft extends TcElement {
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
   animation: ui-ed-fade var(--tc-duration-base) var(--tc-ease-standard) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__attach svg { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__attach:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ed__attach svg { color: var(--tc-icon-muted); }
+.ui-ed__attach:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 /* Body */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__body { padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__error { margin: var(--tc-space-2) var(--tc-space-4) 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__text {
+.ui-ed__body { padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-0-5); }
+.ui-ed__error { margin: var(--tc-space-2) var(--tc-space-4) 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-status-danger-fg); }
+.ui-ed__text {
   margin: -4px -6px;
   padding: var(--tc-space-1) var(--tc-space-1-5);
   border-radius: var(--tc-radius-sm);
@@ -874,8 +748,8 @@ export class TcEmailDraft extends TcElement {
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
   animation: ui-ed-fade var(--tc-duration-moderate) var(--tc-ease-standard) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__text:hover { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__text a {
+.ui-ed__text:hover { background: var(--tc-fill-subtle); }
+.ui-ed__text a {
   color: var(--tc-text-strong);
   font-weight: var(--tc-font-weight-medium);
   text-decoration: underline;
@@ -903,34 +777,8 @@ export class TcEmailDraft extends TcElement {
   transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
 .ui-ed__edit:focus { outline: none; box-shadow: var(--tc-field-shadow-focus); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__edit { border-radius: var(--tc-radius-md); font-size: var(--tc-font-size-lg-plus); line-height: var(--tc-line-height-loose); }
-/* Actions */
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__error { margin: var(--tc-space-2) var(--tc-space-3-5) 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-status-danger-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-2-5);
-  flex-wrap: wrap;
-  padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-3-5);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__tones { display: flex; align-items: center; gap: var(--tc-space-0-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__tones button {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 var(--tc-space-2);
-  border: 0;
-  border-radius: var(--tc-radius-md);
-  background: none;
-  font-size: var(--tc-font-size-sm);
-  color: var(--tc-text-muted) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__tones button:hover { color: var(--tc-text-primary) !important; }
 /* Pressed tone: fill plus a ≥3:1 ring, not the fill alone */
 .ui-ed__tones button[aria-pressed="true"] { background: var(--tc-fill-selected); color: var(--tc-text-primary) !important; box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__tones .ui-ed__edit-btn { width: 28px; padding: 0; justify-content: center; margin-left: var(--tc-space-1); }
 .ui-ed__buttons { display: flex; flex: none; gap: var(--tc-space-2); margin-left: auto; }
 /* Discard and Send look exactly like Button secondary / primary (control + action pattern tokens) */
 .ui-ed__secondary,
@@ -967,42 +815,17 @@ export class TcEmailDraft extends TcElement {
   border-radius: 50%;
   animation: ui-ed-spin var(--tc-duration-reveal) linear infinite;
 }
-/* ---------- Receipt after send / discard ---------- */
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__receipt {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2-5);
-  padding: var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3);
-  border: 1px solid var(--tc-border-default);
-  border-radius: var(--tc-radius-2xl);
-  background: var(--tc-surface-raised);
-  box-shadow: var(--tc-shadow-control);
-  font-size: var(--tc-font-size-lg);
-  color: var(--tc-text-secondary);
-  animation: ui-ed-in var(--tc-duration-slow) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__receipt b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__receipt-icon {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--tc-fill-default);
-  color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__edit { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); }
+.ui-ed__edit { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); }
 /* Tones and the pencil */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tune {
+.ui-ed__tune {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--tc-space-3);
   padding: var(--tc-space-3-5) var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-4);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones { display: flex; align-items: center; gap: var(--tc-space-1); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones button {
+.ui-ed__tones { display: flex; align-items: center; gap: var(--tc-space-1); min-width: 0; }
+.ui-ed__tones button {
   display: inline-flex;
   align-items: center;
   height: 28px;
@@ -1016,9 +839,9 @@ export class TcEmailDraft extends TcElement {
   color: var(--tc-text-secondary);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones button:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ed__tones button:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 /* Edit: a ghost icon button */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones .ui-ed__edit-btn {
+.ui-ed__tones .ui-ed__edit-btn {
   justify-content: center;
   width: 28px;
   margin-left: var(--tc-space-1);
@@ -1026,10 +849,10 @@ export class TcEmailDraft extends TcElement {
   box-shadow: none;
   color: var(--tc-icon-muted);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones .ui-ed__edit-btn:hover { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__hint { flex: none; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); white-space: nowrap; color: var(--tc-text-muted); }
+.ui-ed__tones .ui-ed__edit-btn:hover { color: var(--tc-text-primary); }
+.ui-ed__hint { flex: none; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); white-space: nowrap; color: var(--tc-text-muted); }
 /* ---------- Receipt after send / discard ---------- */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__receipt {
+.ui-ed__receipt {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2-5);
@@ -1038,8 +861,8 @@ export class TcEmailDraft extends TcElement {
   color: var(--tc-text-secondary);
   animation: ui-ed-in-clean var(--tc-duration-slow) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__receipt b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__receipt-icon {
+.ui-ed__receipt b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-ed__receipt-icon {
   display: grid;
   place-items: center;
   width: 24px;
@@ -1050,8 +873,7 @@ export class TcEmailDraft extends TcElement {
   color: var(--tc-icon-muted);
 }
 .ui-ed__receipt-icon[data-tone="ok"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__receipt-icon svg { width: 14px; height: 14px; stroke-width: 2.2; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__receipt-icon svg { width: 14px; height: 14px; stroke-width: 2; }
+.ui-ed__receipt-icon svg { width: 14px; height: 14px; stroke-width: 2; }
 .ui-ed__receipt-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Undo: a ghost action */
 .ui-ed__undo {
@@ -1067,12 +889,9 @@ export class TcEmailDraft extends TcElement {
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 .ui-ed__undo:hover { background: var(--tc-action-ghost-bg-hover); }
-/* ---------- Footer on the tray ---------- */
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__foot { display: flex; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__agent { font-size: var(--tc-font-size-lg); color: var(--tc-text-primary); }
 .ui-ed__badge { animation: ui-ed-fade var(--tc-duration-moderate) var(--tc-ease-standard) both; }
 /* ---------- The last row ---------- */
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__foot {
+.ui-ed__foot {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -1080,67 +899,51 @@ export class TcEmailDraft extends TcElement {
   padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-4);
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__agent { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-md); white-space: nowrap; text-overflow: ellipsis; color: var(--tc-text-primary); }
+.ui-ed__agent { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-md); white-space: nowrap; text-overflow: ellipsis; color: var(--tc-text-primary); }
 .ui-ed__badge[data-tone="ok"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__hint { margin-left: auto; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 @keyframes ui-ed-in { from { opacity: 0; transform: translateY(4px) scale(0.99); } }
 .ui-ed__badge[data-tone="muted"] { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
 @keyframes ui-ed-in-clean { from { opacity: 0; transform: translateY(4px); } }
 @keyframes ui-ed-fade { from { opacity: 0; } }
 @keyframes ui-ed-menu { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
 @keyframes ui-ed-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__outer[data-smooth] { transition: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__card,
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__receipt,
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__text,
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__badge,
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__menu { animation: none; }
-}
 /* Narrow containers (phones): the address, hint and author step back */
 @container (max-width: 440px) {
 .ui-ed__email,
 .ui-ed__hint { display: none; }
 }
-/* Standard below 380 px: the tones and the buttons wrap onto two rows instead of overflowing */
 @container (max-width: 380px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__meta { margin: 0 var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__body { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__actions { padding-left: var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ed__tones button { padding: 0 var(--tc-space-2); }
-}
-@container (max-width: 380px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__meta,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tune,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__receipt,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__foot { padding-left: var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__body { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ed"][data-phase="draft"] .ui-ed__agent,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ed"][data-phase="sending"] .ui-ed__agent { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones { gap: var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones button { padding: var(--tc-space-1) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones .ui-ed__edit-btn { margin-left: var(--tc-space-0-5); }
+.ui-ed__meta,
+.ui-ed__tune,
+.ui-ed__receipt,
+.ui-ed__foot { padding-left: var(--tc-space-3-5); }
+.ui-ed__body { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-3-5); }
+[data-ui="ed"][data-phase="draft"] .ui-ed__agent,
+[data-ui="ed"][data-phase="sending"] .ui-ed__agent { display: none; }
+.ui-ed__tones { gap: var(--tc-space-0-5); }
+.ui-ed__tones button { padding: var(--tc-space-1) var(--tc-space-2); }
+.ui-ed__tones .ui-ed__edit-btn { margin-left: var(--tc-space-0-5); }
 }
 /* Touch screens: taller hit targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__recipient,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones button,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__secondary,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__primary,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__undo,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__attach { height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__tones .ui-ed__edit-btn { width: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__file button { width: 30px; height: 30px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__menu [role="option"] { padding-top: var(--tc-space-2); padding-bottom: var(--tc-space-2); }
+.ui-ed__recipient,
+.ui-ed__tones button,
+.ui-ed__secondary,
+.ui-ed__primary,
+.ui-ed__undo,
+.ui-ed__attach { height: 34px; }
+.ui-ed__tones .ui-ed__edit-btn { width: 34px; }
+.ui-ed__file button { width: 30px; height: 30px; }
+.ui-ed__menu [role="option"] { padding-top: var(--tc-space-2); padding-bottom: var(--tc-space-2); }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__outer[data-smooth] { transition: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__draft,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__receipt,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__text,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__badge,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__menu,
-:where([data-look="clean"], [data-look="clean"] *).ui-ed__attach { animation: none; }
+.ui-ed__outer[data-smooth] { transition: none; }
+.ui-ed__draft,
+.ui-ed__receipt,
+.ui-ed__text,
+.ui-ed__badge,
+.ui-ed__menu,
+.ui-ed__attach { animation: none; }
 }
 /* "Restore my edits": a quiet text action under the email */
 .ui-ed__restore {

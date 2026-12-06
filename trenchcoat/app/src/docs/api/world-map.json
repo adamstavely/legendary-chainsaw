@@ -28,14 +28,6 @@
      "default": "undefined",
      "description": "Accessible description of the map; a function receives the current continent",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -52,52 +44,31 @@
    "cssProperties": [
     {
      "name": "--tc-world-map-travel",
-     "value": "14s",
-     "looks": [
-      "both"
-     ]
+     "value": "14s"
     },
     {
      "name": "--tc-world-map-loops",
-     "value": "2",
-     "looks": [
-      "both"
-     ]
+     "value": "2"
     },
     {
      "name": "--tc-world-map-drop",
-     "value": "light-dark(rgba(31, 33, 40, 0.1), rgba(0, 0, 0, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(31, 33, 40, 0.1), rgba(0, 0, 0, 0.45))"
     },
     {
      "name": "--tc-world-map-land",
-     "value": "light-dark(#e8e8e8, #2a2a2d)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e8e8e8, #2a2a2d)"
     },
     {
      "name": "--tc-world-map-focus",
-     "value": "light-dark(#ffffff, #46464c)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #46464c)"
     },
     {
      "name": "--tc-world-map-focus-edge",
-     "value": "light-dark(#e2e2e2, rgba(255, 255, 255, 0.12))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e2e2e2, rgba(255, 255, 255, 0.12))"
     },
     {
      "name": "--tc-world-map-s",
      "value": "1",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -337,7 +308,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
-     "select",
      "internal/base",
      "tokens.css"
     ]
@@ -484,7 +454,7 @@
   "windowed": false
  },
  "size": {
-  "min": 66720,
-  "gzip": 22111
+  "min": 64695,
+  "gzip": 21705
  }
 }

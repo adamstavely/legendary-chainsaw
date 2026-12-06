@@ -35,7 +35,7 @@ import "./line-chart";
  *   · an action with `status` moves the card to it; so does Mark as expected ("expected"). Off "open" the card folds to
  *     one line with Undo. `status` changes on its own unless a tc-status-change listener calls preventDefault()
  *   · the chart is a tab stop of its own; it's summed up in a sentence, and "Show as table" swaps in a real table
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-anomaly-card metric="Spend" .format=${{ style: "currency", currency: "USD" }} .series=${[…]} .causes=${[…]}></tc-anomaly-card>
  */
@@ -366,23 +366,20 @@ export class TcAnomalyCard extends TcElement {
 
   static override css = /* css */ `
 [data-ui="anc"] { position: relative; display: block; box-sizing: border-box; width: 100%; container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); text-align: left; -webkit-font-smoothing: antialiased; }
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="anc"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); color: var(--tc-text-muted); }
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="anc"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-secondary); }
+/* One quiet white card */
+[data-ui="anc"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-secondary); }
 [data-ui="anc"] *, [data-ui="anc"] *::before, [data-ui="anc"] *::after { box-sizing: border-box; }
 :where([data-ui="anc"]) .ui-anc__toggle, :where([data-ui="anc"]) .ui-anc__ev { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="anc"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-anc__causes, .ui-anc__evidence, .ui-anc__chips, .ui-anc__sub, .ui-anc__figure { margin: 0; padding: 0; list-style: none; }
 .ui-anc__card p { margin: 0; }
 .ui-anc__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-anc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-anc__status { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-subtle); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }
 .ui-anc__status[data-status="open"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-anc__dot { width: var(--tc-space-1-5); height: var(--tc-space-1-5); border-radius: var(--tc-radius-full); background: currentColor; }
 /* ----- Headline ----- */
 .ui-anc__head { display: grid; gap: var(--tc-space-0-5); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-anc__head { padding-top: var(--tc-space-1); }
+.ui-anc__head { padding-top: var(--tc-space-1); }
 .ui-anc__headline { color: var(--tc-text-secondary); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-snug); }
 .ui-anc__headline strong { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-strong); font-variant-numeric: tabular-nums; }
 .ui-anc__subline { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }

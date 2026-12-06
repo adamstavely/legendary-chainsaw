@@ -209,7 +209,6 @@ export class TcCorrectionPropagation extends TcElement {
     const artifacts = list.filter((c) => c.kind !== "package");
     const titleId = `${this.uid}-title`;
     const share = (n: number) => `${total ? (n / total) * 100 : 0}%`;
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: reachIcon,
       title: this.heading,
@@ -219,11 +218,10 @@ export class TcCorrectionPropagation extends TcElement {
         ${packages.length ? html`<span><b>${packages.length}</b> released</span>` : nothing}
       </span>`,
     });
-    // Standard: the header on the tray above the card; Clean: the card's first row
+    // The header is the card's first row
     return html`
-      ${clean ? nothing : head}
       <div class="ui-cpr__card">
-        ${clean ? head : nothing}
+        ${head}
         ${this.claim || this.correction
           ? html`<div class="ui-cpr__fix">
               <h4 class="ui-cpr__caption">Corrected claim</h4>
@@ -250,28 +248,7 @@ export class TcCorrectionPropagation extends TcElement {
   }
 
   static override css = /* css */ `
-/* Colours and sizes as variables – override them on [data-ui="cpr"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cpr"] {
-  --tc-correction-propagation-tray-bg: var(--tc-surface-tray);
-  --tc-correction-propagation-panel-bg: var(--tc-surface-on-tray);
-  --tc-correction-propagation-tile-bg: var(--tc-surface-control);
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-correction-propagation-tray-bg);
-  container: ui-cpr / inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-regular);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cpr"] {
+[data-ui="cpr"] {
   --tc-correction-propagation-panel-bg: var(--tc-surface-raised);
   --tc-correction-propagation-tile-bg: var(--tc-surface-control);
   position: relative;
@@ -295,28 +272,24 @@ export class TcCorrectionPropagation extends TcElement {
 [data-ui="cpr"] svg { display: block; flex: none; }
 .ui-cpr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-cpr__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpr__glyph { stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpr__glyph { stroke-width: 1.4; }
+.ui-cpr__glyph { stroke-width: 1.4; }
 /* ----- The header (cardHead): how many cite the claim at its right ----- */
 .ui-cpr__sum { display: flex; align-items: center; gap: var(--tc-space-3-5); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpr__sum { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpr__sum { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-cpr__sum { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-cpr__sum b { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpr__sum b { font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpr__sum b { font-weight: var(--tc-font-weight-medium); }
+.ui-cpr__sum b { font-weight: var(--tc-font-weight-medium); }
 /* ----- The white card ----- */
 .ui-cpr__card { display: grid; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-correction-propagation-panel-bg); box-shadow: var(--tc-card-shadow); }
 .ui-cpr__caption { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 /* The correction: the old wording struck through, the new one, why */
 .ui-cpr__fix { display: grid; gap: var(--tc-space-1); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3-5); }
 .ui-cpr__fix .ui-cpr__caption { margin-bottom: var(--tc-space-0-5); }
-/* Clean: right under the header row */
-:where([data-look="clean"], [data-look="clean"] *).ui-cpr__card > .tc-head + .ui-cpr__fix { padding-top: var(--tc-space-1); }
+/* Right under the header row */
+.ui-cpr__card > .tc-head + .ui-cpr__fix { padding-top: var(--tc-space-1); }
 .ui-cpr__before { color: var(--tc-text-muted); overflow-wrap: anywhere; }
 .ui-cpr__before del { text-decoration-color: var(--tc-status-danger-solid); text-decoration-thickness: 1px; }
 .ui-cpr__after { color: var(--tc-text-strong); overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpr__after { font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpr__after { font-weight: var(--tc-font-weight-medium); }
+.ui-cpr__after { font-weight: var(--tc-font-weight-medium); }
 .ui-cpr__after::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: var(--tc-space-2); border-radius: 50%; background: var(--tc-status-success-solid); vertical-align: 2px; }
 .ui-cpr__why { margin-top: var(--tc-space-1); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-cpr__dot { margin: 0 var(--tc-space-1-5); color: var(--tc-text-disabled); }
@@ -338,20 +311,17 @@ export class TcCorrectionPropagation extends TcElement {
 .ui-cpr__group > .ui-cpr__caption { padding: 0 var(--tc-space-2-5); }
 .ui-cpr__list { display: grid; }
 .ui-cpr__row { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto auto; grid-template-areas: "icon main end dismiss"; align-items: center; column-gap: var(--tc-space-3); padding: var(--tc-space-2-5); transition: background-color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpr__row { border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpr__row { grid-template-columns: 28px minmax(0, 1fr) auto auto; border-radius: var(--tc-radius-sm); }
+.ui-cpr__row { grid-template-columns: 28px minmax(0, 1fr) auto auto; border-radius: var(--tc-radius-sm); }
 .ui-cpr__row:hover { background: var(--tc-fill-subtle); }
 .ui-cpr__row + .ui-cpr__row::before { content: ""; position: absolute; top: 0; right: var(--tc-space-3); left: var(--tc-space-14); height: var(--tc-hairline); background: var(--tc-divider); }
 .ui-cpr__icon { grid-area: icon; display: grid; align-self: start; place-items: center; background: var(--tc-correction-propagation-tile-bg); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-muted); transition: opacity var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpr__icon { width: 32px; height: 32px; border-radius: var(--tc-radius-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpr__icon { width: 28px; height: 28px; border-radius: var(--tc-radius-sm); }
+.ui-cpr__icon { width: 28px; height: 28px; border-radius: var(--tc-radius-sm); }
 .ui-cpr__icon > svg { width: 16px; height: 16px; }
 .ui-cpr__row[data-kind="package"] .ui-cpr__icon { color: var(--tc-tone-violet-fg); }
 .ui-cpr__main { grid-area: main; display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-cpr__name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); min-width: 0; }
 .ui-cpr__item-title { min-width: 0; color: var(--tc-text-primary); overflow-wrap: anywhere; transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpr__item-title { font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpr__item-title { font-weight: var(--tc-font-weight-medium); }
+.ui-cpr__item-title { font-weight: var(--tc-font-weight-medium); }
 .ui-cpr__tag { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-tone-violet-bg); color: var(--tc-tone-violet-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
 .ui-cpr__detail { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); overflow-wrap: anywhere; }
 .ui-cpr__quote { display: -webkit-box; margin-top: var(--tc-space-1); padding-left: var(--tc-space-2-5); overflow: hidden; border-left: 2px solid var(--tc-border-strong); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
@@ -360,7 +330,7 @@ export class TcCorrectionPropagation extends TcElement {
 .ui-cpr__row:not([data-state="pending"]) .ui-cpr__icon { opacity: 0.6; }
 .ui-cpr__row[data-state="superseded"] .ui-cpr__item-title { text-decoration: line-through; text-decoration-color: var(--tc-text-disabled); }
 .ui-cpr__end { grid-area: end; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-1-5); }
-/* Actions: Button's secondary recipe, small (Standard); ghost (Clean) */
+/* Actions: Button's ghost recipe */
 .ui-cpr__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); animation: ui-cpr-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-cpr__btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-cpr__btn[data-kind="dismiss"] { grid-area: dismiss; width: var(--tc-control-h-sm); margin-left: var(--tc-space-1-5); padding: 0; color: var(--tc-icon-muted); }
@@ -391,10 +361,9 @@ export class TcCorrectionPropagation extends TcElement {
 /* Narrow: the actions move under the text */
 @container ui-cpr (max-width: 520px) {
   .ui-cpr__row { grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: "icon main dismiss" ". end end"; row-gap: var(--tc-space-2); column-gap: var(--tc-space-2-5); padding: var(--tc-space-2-5) var(--tc-space-2); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-cpr__row { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .ui-cpr__row { grid-template-columns: 28px minmax(0, 1fr) auto; }
   .ui-cpr__end { justify-content: flex-start; }
   .ui-cpr__btn[data-kind="dismiss"] { align-self: start; margin-left: 0; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-cpr__icon { width: 28px; height: 28px; }
   .ui-cpr__row + .ui-cpr__row::before { left: var(--tc-space-12); }
   .ui-cpr__fix, .ui-cpr__progress, .ui-cpr__note { padding-inline: var(--tc-space-3-5); }
   .ui-cpr__sum { flex-basis: 100%; margin-left: 0; }

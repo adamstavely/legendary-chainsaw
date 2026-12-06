@@ -20,14 +20,6 @@
      "default": "false",
      "description": "Show the open state (the hover look: pocket tipped forward, documents shifted) without a pointer over it",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -37,101 +29,59 @@
    "cssProperties": [
     {
      "name": "--tc-glass-folder-back",
-     "value": "light-dark(#5bb7ea, #3d8fc6)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#5bb7ea, #3d8fc6)"
     },
     {
      "name": "--tc-glass-folder-paper-top",
-     "value": "light-dark(#ffffff, #34363c)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #34363c)"
     },
     {
      "name": "--tc-glass-folder-paper-bottom",
-     "value": "light-dark(#eaf2f8, #26292f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#eaf2f8, #26292f)"
     },
     {
      "name": "--tc-glass-folder-ink",
-     "value": "light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-glass-folder-line",
-     "value": "light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16))"
     },
     {
      "name": "--tc-glass-folder-shadow-1",
-     "value": "light-dark(rgba(60, 130, 180, 0.28), rgba(0, 0, 0, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(60, 130, 180, 0.28), rgba(0, 0, 0, 0.45))"
     },
     {
      "name": "--tc-glass-folder-shadow-2",
-     "value": "light-dark(rgba(60, 130, 180, 0.16), rgba(0, 0, 0, 0.3))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(60, 130, 180, 0.16), rgba(0, 0, 0, 0.3))"
     },
     {
      "name": "--tc-glass-folder-shadow-3",
-     "value": "light-dark(rgba(60, 130, 180, 0.1), transparent)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(60, 130, 180, 0.1), transparent)"
     },
     {
      "name": "--tc-glass-folder-doc-shadow",
-     "value": "light-dark(rgba(0, 30, 60, 0.18), rgba(0, 0, 0, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 30, 60, 0.18), rgba(0, 0, 0, 0.45))"
     },
     {
      "name": "--tc-glass-folder-pocket-shade",
-     "value": "light-dark(rgba(0, 40, 75, 0.28), rgba(0, 20, 40, 0.4))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 40, 75, 0.28), rgba(0, 20, 40, 0.4))"
     },
     {
      "name": "--tc-glass-folder-pocket-top",
-     "value": "light-dark(rgba(132, 214, 248, 0.45), rgba(100, 190, 235, 0.42))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(132, 214, 248, 0.45), rgba(100, 190, 235, 0.42))"
     },
     {
      "name": "--tc-glass-folder-pocket-bottom",
-     "value": "light-dark(rgba(69, 170, 220, 0.45), rgba(45, 130, 190, 0.5))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(69, 170, 220, 0.45), rgba(45, 130, 190, 0.5))"
     },
     {
      "name": "--tc-glass-folder-pocket-rim",
-     "value": "light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.14))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.14))"
     },
     {
      "name": "--tc-glass-folder-pocket-lip",
-     "value": "light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3))"
     }
    ],
    "tokens": [
@@ -416,7 +366,7 @@
   "windowed": false
  },
  "size": {
-  "min": 18894,
-  "gzip": 6551
+  "min": 17398,
+  "gzip": 6155
  }
 }

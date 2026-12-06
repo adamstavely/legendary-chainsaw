@@ -28,7 +28,7 @@ import type { Accessor, ChartEvent, Row, TooltipData } from "./internal/chart/ty
  *     rest settle round it; double-click it to let it go
  *   · nodes grow in when the graph comes on screen; when the graph changes they glide from where they were. Above
  *     `canvas-threshold` nodes the links are painted on a canvas under the SVG
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-network-graph heading="Co-authors" .data=${[{ source: "Ines Ko", target: "Ravi Mehta", value: 3 }]}></tc-network-graph>
  */
@@ -540,7 +540,7 @@ export class TcNetworkGraph<T = Row> extends TcChartElement<Node, T> {
 [data-ui="nwg"] {
   --tc-nwg-link: var(--tc-plot-line-rest);
 }
-/* Nodes are parted by a ring of the card's colour, on a backing of it so a translucent ink (Clean) hides the links
+/* Nodes are parted by a ring of the card's colour, on a backing of it so a translucent ink hides the links
    under it; a quiet one fades back while another's neighbourhood is lit */
 .ui-nwg__back { fill: var(--tc-plot-bg); }
 .ui-nwg__node { stroke: var(--tc-plot-bg); stroke-width: 1.2; }

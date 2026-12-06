@@ -24,8 +24,7 @@ import type { SegmentOption, SegmentValueChange } from "./segmented-control";
  *     Home and End; the remove dialog starts on Cancel, keeps Tab inside and closes on Escape, and focus goes back to
  *     Remove (or, once the server is gone, to the next row); in the add form, Enter in the address tests and Escape
  *     closes it
- * Standard is a white card on a gray tray, Add server on the tray below it; Clean is one white card, the button in its
- * last row, with quieter status and thinner icons.
+ * One white card, the button in its last row, with quieter status and thinner icons.
  *
  *   <tc-mcp-connection-manager .value=${servers} .connections=${state}></tc-mcp-connection-manager>
  *
@@ -477,7 +476,7 @@ export class TcMcpConnectionManager extends TcElement {
     return html`<button type="button" class="ui-mcs__btn ui-mcs__btn--primary" data-focus-key=${key} aria-label=${`Connect ${server.name}`} ?disabled=${off} @click=${() => this.start(server, "tc-connect")}>Connect</button>`;
   }
 
-  private renderPanel(server: McpServer, c: McpConnection | undefined, look: "standard" | "clean") {
+  private renderPanel(server: McpServer, c: McpConnection | undefined) {
     const id = `${this.uid}-${server.id}`;
     const tab = this.tabs.get(server.id) ?? "tools";
     const has = !!c && !!(c.tools || c.resources || c.prompts);
@@ -486,7 +485,6 @@ export class TcMcpConnectionManager extends TcElement {
     return html`<div class="ui-mcs__panel" id=${`${id}-panel`}>
       ${has
         ? html`<tc-segmented-control
-              look=${look}
               class="ui-mcs__tabs"
               kind="tabs"
               size="sm"
@@ -540,7 +538,7 @@ export class TcMcpConnectionManager extends TcElement {
     </span>`;
   }
 
-  private renderServer(server: McpServer, look: "standard" | "clean") {
+  private renderServer(server: McpServer) {
     const c = this.connections[server.id];
     const status = this.statusOf(server.id);
     const open = this.expanded.has(server.id);
@@ -571,11 +569,11 @@ export class TcMcpConnectionManager extends TcElement {
           >${chevronIcon()}</button>
         </div>
       </div>
-      ${open ? this.renderPanel(server, c, look) : html`<div id=${`${id}-panel`} hidden></div>`}
+      ${open ? this.renderPanel(server, c) : html`<div id=${`${id}-panel`} hidden></div>`}
     </li>`;
   }
 
-  private renderDraft(look: "standard" | "clean") {
+  private renderDraft() {
     const d = this.draft!;
     const id = `${this.uid}-draft`;
     const errors = this.draftTried ? this.draftErrors(d) : {};
@@ -601,7 +599,6 @@ export class TcMcpConnectionManager extends TcElement {
       <div class="ui-mcs__field">
         <span class="ui-mcs__label" id=${`${id}-transport`}>Transport</span>
         <tc-segmented-control
-          look=${look}
           size="sm"
           aria-labelledby=${`${id}-transport`}
           aria-describedby=${ifDefined(t?.description ? `${id}-transport-d` : undefined)}
@@ -704,11 +701,10 @@ export class TcMcpConnectionManager extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const connected = this.value.filter((s) => this.statusOf(s.id) === "connected").length;
     const failed = this.value.filter((s) => this.statusOf(s.id) === "failed").length;
     const id = this.uid;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     return html`
       <span class="ui-mcs__sr" role="status">${this.announcement}</span>
       ${cardHead({
@@ -726,11 +722,11 @@ export class TcMcpConnectionManager extends TcElement {
               ${repeat(
                 this.value,
                 (s) => s.id,
-                (s) => this.renderServer(s, look),
+                (s) => this.renderServer(s),
               )}
             </ul>`
           : html`<p class="ui-mcs__empty">No servers yet. Add one to give agents its tools.</p>`}
-        ${this.draft ? this.renderDraft(look) : nothing}
+        ${this.draft ? this.renderDraft() : nothing}
       </div>
       <div class="ui-mcs__foot">
         ${this.note ? html`<p class="ui-mcs__foot-note">${this.note}</p>` : nothing}
@@ -761,14 +757,9 @@ export class TcMcpConnectionManager extends TcElement {
 :where([data-ui="mcs"]) :is(p, ul, h3, h4) { margin: 0; padding: 0; }
 :where([data-ui="mcs"]) ul { list-style: none; }
 [data-ui="mcs"] svg { display: block; flex: none; }
-/* Standard: a gray tray around a white card; Add server sits on the tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mcs"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mcs__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* The card's first part needs no divider above it (Clean keeps the one under the header) */
-:where([data-look="standard"], [data-look="standard"] *).ui-mcs__card > :first-child { border-top: 0; }
-/* Clean: one white card; the button is its last row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mcs"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mcs"] svg[stroke-width] { stroke-width: 1.5; }
+/* One white card; the button is its last row */
+[data-ui="mcs"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="mcs"] svg[stroke-width] { stroke-width: 1.5; }
 .ui-mcs__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- The header's pill: how many are connected ---------- */
@@ -776,7 +767,7 @@ export class TcMcpConnectionManager extends TcElement {
 .ui-mcs__pill[data-tone="neutral"] { background: var(--tc-fill-default); color: var(--tc-text-muted); }
 .ui-mcs__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-mcs__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcs__pill { padding: 0; background: none !important; }
+.ui-mcs__pill { padding: 0; background: none !important; }
 
 /* ---------- Servers ---------- */
 .ui-mcs__list { display: grid; border-top: var(--tc-hairline) solid var(--tc-divider); }
@@ -789,7 +780,6 @@ export class TcMcpConnectionManager extends TcElement {
 .ui-mcs__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-mcs__name-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--tc-space-2); }
 .ui-mcs__name { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mcs__name { font-weight: var(--tc-font-weight-medium); }
 .ui-mcs__status { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 [data-status="connected"] .ui-mcs__status { color: var(--tc-status-success-fg); }
 [data-status="failed"] .ui-mcs__status { color: var(--tc-status-danger-fg); }
@@ -802,7 +792,7 @@ export class TcMcpConnectionManager extends TcElement {
 .ui-mcs__glance { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1); margin-top: var(--tc-space-1); }
 .ui-mcs__badge { display: inline-flex; align-items: baseline; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); white-space: nowrap; }
 .ui-mcs__badge-n { color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcs__badge { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-mcs__badge { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-mcs__preview { display: contents; }
 .ui-mcs__tool { display: inline-flex; align-items: center; max-width: 12rem; height: var(--tc-pill-h); padding: 0 var(--tc-space-1-5); overflow: hidden; border-radius: var(--tc-radius-sm); color: var(--tc-text-muted); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
 .ui-mcs__badge + .ui-mcs__preview .ui-mcs__tool:first-of-type { margin-left: var(--tc-space-1); }
@@ -819,8 +809,7 @@ export class TcMcpConnectionManager extends TcElement {
 .ui-mcs__panel { display: grid; gap: var(--tc-space-2); margin: 0 var(--tc-space-4) var(--tc-space-3) calc(var(--tc-space-4) + var(--tc-space-3) + var(--tc-space-3)); animation: ui-mcs-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-mcs__tabs { max-width: 100%; justify-self: start; }
 .ui-mcs__tabpanel { border-radius: var(--tc-radius-lg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mcs__tabpanel { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcs__tabpanel { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); border-radius: var(--tc-radius-md); }
+.ui-mcs__tabpanel { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); border-radius: var(--tc-radius-md); }
 .ui-mcs__tabpanel:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-mcs__caps { display: grid; max-height: 16rem; overflow: auto; padding: var(--tc-space-1) var(--tc-space-3) !important; }
 .ui-mcs__cap { display: grid; gap: var(--tc-space-0-5); padding: var(--tc-space-2) 0; }
@@ -835,13 +824,12 @@ export class TcMcpConnectionManager extends TcElement {
 
 /* ---------- Adding a server ---------- */
 .ui-mcs__draft { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); animation: ui-mcs-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mcs__draft { background: var(--tc-fill-subtle); }
 .ui-mcs__draft-title { color: var(--tc-text-primary); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); font-weight: var(--tc-font-weight-medium); }
 .ui-mcs__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; align-content: start; justify-items: start; }
 .ui-mcs__field > .ui-mcs__input, .ui-mcs__field > .ui-mcs__select { justify-self: stretch; }
 .ui-mcs__field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tc-space-3); }
 .ui-mcs__label { color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcs__label { color: var(--tc-text-muted); }
+.ui-mcs__label { color: var(--tc-text-muted); }
 .ui-mcs__input { width: 100%; min-width: 0; height: var(--tc-field-h); margin: 0; padding: 0 var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); outline: 0; background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); color: var(--tc-text-primary); font: inherit; font-size: var(--tc-field-font-size); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-mcs__input:hover { box-shadow: var(--tc-field-shadow-hover); }
 .ui-mcs__input:focus-visible { box-shadow: var(--tc-field-shadow-focus); }
@@ -878,14 +866,13 @@ export class TcMcpConnectionManager extends TcElement {
 .ui-mcs__btn--danger:hover { background: var(--tc-action-danger-bg-hover); }
 .ui-mcs__btn--icon { width: var(--tc-control-h-sm); padding: 0; color: var(--tc-icon-muted); }
 .ui-mcs__btn--icon:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcs__btn--primary { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcs__btn--primary:hover:not(:disabled) { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcs__draft-add { background: var(--tc-action-primary-bg) !important; box-shadow: var(--tc-action-primary-shadow) !important; color: var(--tc-action-primary-fg) !important; }
+.ui-mcs__btn--primary { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
+.ui-mcs__btn--primary:hover:not(:disabled) { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
+.ui-mcs__draft-add { background: var(--tc-action-primary-bg) !important; box-shadow: var(--tc-action-primary-shadow) !important; color: var(--tc-action-primary-fg) !important; }
 
 /* ---------- Footer: Add server ---------- */
 .ui-mcs__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2) var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mcs__foot { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcs__foot { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-mcs__foot { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-mcs__foot-note { flex: 1 1 14rem; min-width: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 
 /* ---------- The remove confirmation ---------- */

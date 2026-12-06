@@ -238,14 +238,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -323,24 +315,15 @@
    "cssProperties": [
     {
      "name": "--tc-bxp-median",
-     "value": "var(--tc-text-primary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-primary)"
     },
     {
      "name": "--tc-bxp-median-on-accent",
-     "value": "var(--tc-plot-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-plot-bg)"
     },
     {
      "name": "--tc-bxp-inner",
-     "value": "var(--tc-text-primary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-primary)"
     }
    ],
    "tokens": [
@@ -774,7 +757,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "internal/base",
-     "internal/chart/element",
      "tokens.css"
     ]
    },
@@ -925,7 +907,7 @@
   "windowed": false
  },
  "size": {
-  "min": 87153,
-  "gzip": 29374
+  "min": 86143,
+  "gzip": 29408
  }
 }

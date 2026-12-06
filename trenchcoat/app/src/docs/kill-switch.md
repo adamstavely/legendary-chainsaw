@@ -34,11 +34,9 @@ the app, which does.
 5. **Stop** `.ui-ks__stop` – halts one item, after confirming
 6. **Stop everything** `.ui-ks__stop-all` – halts everything still running, after confirming
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card, with the note and Stop everything on the tray below it.
-Clean is one white card with the header as its first row and Stop everything in its last row, quieter text and thinner icons. The confirmation dialog is the same in
-both.
+One white card with the header as its first row and Stop everything in its last row, quieter text and thinner icons.
 
 ## Keyboard
 

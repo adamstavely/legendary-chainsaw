@@ -60,11 +60,9 @@ element with different rows and options. The demo shows each as a preset.
 14. **Open** `.ui-rcl__open` – opens the record
 15. **View all** `.ui-rcl__all` – asks the page for the full list
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight titles. Clean is one
-white card with the header as its first row. The pills, masking and buttons are the same in both. Below 520px of
-width the amount and the status move under the title.
+One white card with the header as its first row. Below 520px of width the amount and the status move under the title.
 
 ## Keyboard
 

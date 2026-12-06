@@ -29,8 +29,8 @@ const VALUE: InstructionEditorValue = { role: "system", text: "Help customers of
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- event details differ per test
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (value = VALUE, look: "standard" | "clean" = "standard") =>
-  fixture<TcInstructionEditor>(html`<tc-instruction-editor look=${look} .value=${value} .variables=${VARS} .versions=${[V1, V2]}></tc-instruction-editor>`);
+const mount = (value = VALUE) =>
+  fixture<TcInstructionEditor>(html`<tc-instruction-editor .value=${value} .variables=${VARS} .versions=${[V1, V2]}></tc-instruction-editor>`);
 const field = (el: Element) => el.querySelector<HTMLTextAreaElement>(".ui-ied__input")!;
 const type = (el: Element, text: string) => {
   const f = field(el);
@@ -52,20 +52,16 @@ describe("instructionVariables", () => {
 });
 
 describe("tc-instruction-editor", () => {
-  test("the host is a group named by the heading; both looks; the textarea is named by it too", async () => {
+  test("the host is a group named by the heading; the textarea is named by it too", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("ied");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Instructions");
     expect(document.getElementById(field(el).getAttribute("aria-labelledby")!)!.textContent).toBe("Instructions");
-    // Standard: the header on the tray, above the card
-    expect(el.querySelector(':scope > .tc-head + .ui-ied__card')).toBeTruthy();
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Edited since v2");
-    el.look = "clean";
-    await settle();
     expect(el.querySelector(".ui-ied__card")).toBeNull();
     expect(el.querySelector(":scope > .tc-head + .ui-ied__body")).toBeTruthy();
-    expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.look).toBe("clean");
+    expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.tc).toBe("");
   });
 
   test("the code surface: one numbered line per line, variables as chips, unknown ones as missing", async () => {
@@ -296,11 +292,11 @@ describe("tc-instruction-editor", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-instruction-editor .value=${VALUE} .variables=${VARS} .versions=${[V1, V2]} token-count="412" token-limit="400"></tc-instruction-editor>
-        <tc-instruction-editor look="clean" heading="Clean" .value=${VALUE} .variables=${VARS} .versions=${[V1, V2]} token-count="120"></tc-instruction-editor>
-        <tc-instruction-editor look="clean" heading="Empty" readonly></tc-instruction-editor>
+        <tc-instruction-editor heading="Clean" .value=${VALUE} .variables=${VARS} .versions=${[V1, V2]} token-count="120"></tc-instruction-editor>
+        <tc-instruction-editor heading="Empty" readonly></tc-instruction-editor>
       </div>`);
       await settle();
       for (const a of document.getAnimations()) if (a.effect?.getTiming().iterations !== Infinity) a.finish();

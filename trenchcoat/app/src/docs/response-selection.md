@@ -33,11 +33,10 @@ shows the passage working, the answer, or an error with Retry.
 3. **Suggested edit** `.ui-rsel__edit` – the rewrite as a word diff, with Accept and Reject after it
 4. **Quotes** `.ui-rsel__tray` – the collected quotes as chips, Clear, and Reply with N quotes
 
-## Looks
+## Appearance
 
-Neither look draws a card: the answer sits on the surface that holds it, such as a chat bubble. Standard sets the
-answer a step larger (14 px), gives the quote chips a raised fill and Reject a secondary button. Clean keeps the
-answer at body size, draws the chips as hairline outlines and greys the removed words, with thinner icons.
+No card is drawn: the answer sits on the surface that holds it, such as a chat bubble. The answer is at body size, the
+quote chips are hairline outlines and the removed words are greyed, with thin icons.
 
 ## Keyboard
 

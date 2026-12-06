@@ -41,10 +41,9 @@ open what they count.
 7. **Sub-line** `.ui-opo__sub` – one quiet line of context
 8. **Sparkline** `.ui-opo__spark` – recent values
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The tiles, badges and sparklines are the same in both. In a narrow container the tiles go two across.
+One white card with the header as its first row. In a narrow container the tiles go two across.
 
 ## Keyboard
 

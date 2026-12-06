@@ -28,11 +28,11 @@ row with the words on the left. The thumb stretches a little while it's pressed.
 3. **Label** `.ui-switch__label` – names the switch.
 4. **Second line** `.ui-switch__description` – describes it.
 
-## Looks
+## Appearance
 
-Standard and Clean draw the same track and thumb from the switch tokens (`--tc-switch-w`, `--tc-switch-h`,
-`--tc-switch-knob`, `--tc-switch-on`, `--tc-switch-off`). `--tc-switch-stretch` sets how far the thumb stretches while
-pressed; under reduced motion it doesn't.
+The track and thumb are drawn from the switch tokens (`--tc-switch-w`, `--tc-switch-h`, `--tc-switch-knob`,
+`--tc-switch-on`, `--tc-switch-off`). `--tc-switch-stretch` sets how far the thumb stretches while pressed; under
+reduced motion it doesn't.
 
 ## Keyboard
 

@@ -34,12 +34,10 @@ card warns with an amber dot and “Running low”; at 100% it says “Limit rea
 6. **Limits** `.ui-um__limits` – thin meters for seats, storage, projects
 7. **Button** `.ui-um__action` – “Upgrade”, or “Add credits” near and at the limit
 
-## Looks
+## Appearance
 
-Standard sets a white card on the gray tray, with what's left and the button on the tray below it; the categories
-are shades of blue, then grays. Clean is one white card with hairline shadows: what's left and the button sit in its
-last row, and the categories are tints of the accent blue. Both have the same parts and keys; `layout="wide"` uses the
-full width and two columns from 640 px.
+One white card with hairline shadows: what's left and the button sit in its last row, and the categories are tints of
+the accent blue. `layout="wide"` uses the full width and two columns from 640 px.
 
 ## Keyboard
 

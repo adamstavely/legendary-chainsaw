@@ -20,7 +20,7 @@ import { ModalController } from "./internal/modal";
  *     keep it cleared
  *   · `open` is the page's to own (tc-open-change, cancelable – a page with its own player prevents it)
  *   · Escape, Close or a click outside shuts it, and focus goes back to the icon
- * The icon looks the same in Standard and Clean; the player is a card in both.
+ * The player is a card.
  *
  *   <h2>Alert queue <tc-help-video heading="Triage the alert queue" duration="125" src="/help/queue.mp4"></tc-help-video></h2>
  */

@@ -33,11 +33,10 @@ without rewriting it from scratch.
 5. **Tones** `.ui-ed__tones` – the text variants and the Edit button
 6. **Send and Discard** `.ui-ed__buttons` – send the email or throw the draft away
 
-## Looks
+## Appearance
 
-Standard puts the record on a gray tray above a white card with the email, and Discard and Send sit in the card next
-to the tones; the footer names the agent. Clean has no tray: one white card, the record at its head, then the email,
-and a last row with the agent, its state, Discard and Send. Both fold to the same receipt.
+No tray: one white card, the record at its head, then the email, and a last row with the agent, its state, Discard and
+Send. It folds to a receipt.
 
 ## Keyboard
 

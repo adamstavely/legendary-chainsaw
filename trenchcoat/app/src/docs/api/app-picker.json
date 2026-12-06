@@ -150,14 +150,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -199,25 +191,16 @@
     {
      "name": "--tc-hn-trigger-size",
      "value": "var(--tc-control-h-md)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-hn-icon-size",
      "value": "18px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-app-picker-tile-w",
      "value": "92px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -297,10 +280,8 @@
     "--tc-status-danger-fg",
     "--tc-status-success-bg",
     "--tc-status-success-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-surface-well",
     "--tc-text-muted",
     "--tc-text-on-accent",
@@ -323,8 +304,6 @@
     "--tc-tooltip-py",
     "--tc-tooltip-radius",
     "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -826,7 +805,7 @@
   "windowed": false
  },
  "size": {
-  "min": 57259,
-  "gzip": 17412
+  "min": 54844,
+  "gzip": 16892
  }
 }

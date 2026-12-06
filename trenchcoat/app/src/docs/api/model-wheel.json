@@ -36,14 +36,6 @@
      "default": "\"\"",
      "description": "Describes the scene to assistive tech (role=\"img\"); without it the illustration is decorative and hidden from them",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -54,9 +46,6 @@
     {
      "name": "--tc-model-wheel-fill-w",
      "value": "140px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -359,7 +348,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27570,
-  "gzip": 11610
+  "min": 26067,
+  "gzip": 11310
  }
 }

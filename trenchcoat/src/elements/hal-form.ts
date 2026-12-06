@@ -22,7 +22,7 @@ import { settingsCss } from "./internal/settings";
  *     otherwise JSON (the default) or form encoding. A single choice is one value and several are an array or repeated
  *     names; numbers and a lone checkbox go as JSON numbers and booleans. tc-submit is cancelable, for an app that sends
  *     the request itself; `fetcher` replaces fetch, for one that only needs to add its auth
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-hal-form src="/rels/create-task"></tc-hal-form>
  */
@@ -801,25 +801,8 @@ export class TcHalForm extends TcElement {
   static override css =
     settingsCss +
     /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="hal"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="hal"] {
+/* One quiet white card */
+[data-ui="hal"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -839,7 +822,6 @@ export class TcHalForm extends TcElement {
 /* A colour swatch's width – override it on the element */
 [data-ui="hal"] { --tc-hal-swatch: 64px; }
 [data-ui="hal"] *, [data-ui="hal"] *::before, [data-ui="hal"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hal__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-hal__fields.ui-hal__fields { padding: var(--tc-space-4); gap: var(--tc-space-4); }
 .ui-hal__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-hal__group.ui-hal__group { display: grid; gap: var(--tc-space-1-5); min-width: 0; }

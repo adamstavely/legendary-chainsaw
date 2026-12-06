@@ -14,7 +14,7 @@ import type { PromptStarterPick } from "./prompt-starters";
  * (tc-prompt-starters), with the library's message box (tc-chat-composer) at the bottom: pick a suggestion, type, or
  * dictate – the heard words show in the field while you speak, and nothing is sent until you send it. Replies stream
  * in word by word. Dictation uses the browser's speech recognition where available; with `demo` (or
- * `speech="simulate"`) a short simulated take stands in. Clean is one white card with the gradient kept as a small
+ * `speech="simulate"`) a short simulated take stands in. One white card with the gradient kept as a small
  * accent. The composer is set up for a small card: one model, no attachments, apps, project or approval.
  *
  *   <tc-writing-assistant .respond=${(message) => fetchReply(message)}></tc-writing-assistant>
@@ -374,20 +374,20 @@ export class TcWritingAssistant extends TcElement {
 
   /* ---------- Render ---------- */
 
-  /** The header (.tc-head): on the tray in Standard, the card's first row in Clean; New chat at the right */
-  private header(clean: boolean, chatting: boolean) {
+  /** The header (.tc-head): the card's first row; New chat at the right */
+  private header(chatting: boolean) {
     return cardHead({
       icon: headIcon,
       title: this.name,
       subtitle: this.tagline || undefined,
       aside: html`<button type="button" class="ui-wa__new" aria-label="New chat" @click=${() => this.reset()} tabindex=${chatting ? 0 : -1}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">${clean ? svg`<path d="M12 5v14M5 12h14"></path>` : svg`<path d="M12 5.5v13M5.5 12h13"></path>`}</svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M12 5v14M5 12h14"></path>`}</svg>
       </button>`,
     });
   }
 
   /** The messages – the reply streaming in shows the words so far – or the welcome with the suggestions */
-  private conversation(clean: boolean) {
+  private conversation() {
     const messages = this.messages;
     const streamed = this.streamed;
     const typing = this.busy && !streamed && messages[messages.length - 1]?.role === "user";
@@ -397,15 +397,12 @@ export class TcWritingAssistant extends TcElement {
       ? html`<div class="ui-wa__messages">
           ${repeat(messages, (m) => m.id, (m) => html`<p class=${`ui-wa__msg ui-wa__msg--${m.role}`} data-msg=${m.id}>${shownText(m)}</p>`)}
           ${typing
-            ? html`<p class="ui-wa__msg ui-wa__msg--assistant ui-wa__typing" aria-hidden="true">${clean
-                ? html`<span class="ui-wa__shimmer" data-text="Writing…" aria-hidden="true">Writing…</span>`
-                : html`<i></i><i></i><i></i>`}</p>`
+            ? html`<p class="ui-wa__msg ui-wa__msg--assistant ui-wa__typing" aria-hidden="true"><span class="ui-wa__shimmer" data-text="Writing…" aria-hidden="true">Writing…</span></p>`
             : nothing}
         </div>`
       : html`<div class="ui-wa__welcome">
           <p class="ui-wa__greeting">${this.greeting}</p>
           <tc-prompt-starters
-            look=${this.resolvedLook}
             heading="Try"
             .hints=${false}
             .items=${this.suggestions.map((text, i) => ({ id: `s${i}`, text }))}
@@ -428,7 +425,6 @@ export class TcWritingAssistant extends TcElement {
   private composer() {
     return html`<tc-chat-composer
       class="ui-wa__composer"
-      look=${this.resolvedLook}
       placeholder=${this.placeholder}
       .value=${this.draft}
       .models=${NO_MODELS}
@@ -452,7 +448,6 @@ export class TcWritingAssistant extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const chatting = this.messages.length > 0;
     const glow = html`<div class="ui-wa__glow" aria-hidden="true">
       <span class="ui-wa__blob ui-wa__blob--pink"></span>
@@ -462,31 +457,14 @@ export class TcWritingAssistant extends TcElement {
     const errorLine = this.error ? html`<p class="ui-wa__error" role="alert">${this.error}</p>` : nothing;
     return html`
       <span class="ui-wa__sr" role="status">${this.said}</span>
-      ${this.header(clean, chatting)}
-      ${clean
-        ? html`<div class="ui-wa__body">${glow}<div class="ui-wa__content">${this.conversation(clean)}</div>${errorLine}${this.composer()}</div>`
-        : html`<div class="ui-wa__panel">${glow}<div class="ui-wa__body">${this.conversation(clean)}${errorLine}${this.composer()}</div></div>`}
+      ${this.header(chatting)}
+      ${html`<div class="ui-wa__body">${glow}<div class="ui-wa__content">${this.conversation()}</div>${errorLine}${this.composer()}</div>`}
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wa"] {
-  --tc-writing-assistant-bubble-bg: light-dark(rgba(255, 255, 255, 0.85), rgba(42, 42, 45, 0.85));
-  /* The library's gradient: Pro pink, violet and accent blue */
-  --tc-writing-assistant-glow: 0.28;
-  width: 100%;
-  max-width: 380px;
-  /* The gray tray: the header on it, the panel (the white card) under it */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="wa"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wa"] {
+[data-ui="wa"] {
   /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
   --tc-writing-assistant-shimmer: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
   /* The classic gradient: Pro pink, violet and accent blue – only a small accent here */
@@ -512,26 +490,9 @@ export class TcWritingAssistant extends TcElement {
   -webkit-tap-highlight-color: transparent;
 }
 [data-ui="wa"] *, [data-ui="wa"] *::before, [data-ui="wa"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="wa"]) .ui-wa__new { font: inherit; color: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="wa"] .ui-wa__new:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-wa__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* ---------- New chat, at the header's right ---------- */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__new {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--tc-fill-default);
-  color: var(--tc-text-secondary) !important;
-  opacity: 0;
-  transform: scale(0.8);
-  pointer-events: none;
-  transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="wa"]) .ui-wa__new {
+:where([data-ui="wa"]) .ui-wa__new {
   appearance: none;
   margin: 0;
   padding: 0;
@@ -542,9 +503,9 @@ export class TcWritingAssistant extends TcElement {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="wa"]) svg { display: block; flex: none; }
+:where([data-ui="wa"]) svg { display: block; flex: none; }
 /* New chat: a ghost icon button that shows up once there's a conversation */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__new {
+.ui-wa__new {
   display: grid;
   place-items: center;
   flex: none;
@@ -558,54 +519,11 @@ export class TcWritingAssistant extends TcElement {
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 [data-ui="wa"][data-chat] .ui-wa__new { opacity: 1; transform: none; pointer-events: auto; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__new:hover { background: var(--tc-fill-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__new svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-/* ---------- Panel with the glow ---------- */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__panel {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__glow { position: absolute; inset: 0; pointer-events: none; }
-/* The glow sits in the lower part and keeps moving – clearly visible, never still */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(34px);
-  opacity: var(--tc-writing-assistant-glow);
-  animation: ui-wa-drift-a 6s ease-in-out 4 alternate;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__blob--pink { left: -18%; top: 46%; width: 60%; height: 42%; background: var(--tc-tone-pink-solid); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__blob--violet { right: -16%; top: 36%; width: 56%; height: 44%; background: var(--tc-tone-violet-solid); animation-name: ui-wa-drift-b; animation-duration: 7s; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__blob--blue { left: 22%; bottom: -16%; width: 64%; height: 42%; background: var(--tc-accent); animation-name: ui-wa-drift-c; animation-duration: 5.5s; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wa"][data-chat] .ui-wa__blob { opacity: calc(var(--tc-writing-assistant-glow) * 0.6); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--tc-space-4-5);
-  height: max(440px, 27.5rem);
-  padding: var(--tc-space-4-5) var(--tc-space-3-5) var(--tc-space-3-5);
-}
-/* Welcome */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__welcome { display: grid; gap: var(--tc-space-3-5); padding: 0 var(--tc-space-1); animation: ui-wa-in var(--tc-duration-slower) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__greeting {
-  margin: 0;
-  /* Display-sized on purpose: the welcome greeting is the panel's hero line, not its title */
-  font-size: var(--tc-font-size-3xl);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-display-sm);
-  letter-spacing: var(--tc-tracking-tight);
-  color: var(--tc-text-primary);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__new:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__new svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.ui-wa__new:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-wa__new svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 /* ---------- Body: content above, the prompt as the last row ---------- */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__body { position: relative; display: flex; flex-direction: column; height: max(440px, 27.5rem); overflow: hidden; border-top: 0.5px solid var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__content {
+.ui-wa__body { position: relative; display: flex; flex-direction: column; height: max(440px, 27.5rem); overflow: hidden; border-top: 0.5px solid var(--tc-border-default); }
+.ui-wa__content {
   position: relative;
   flex: 1;
   min-height: 0;
@@ -615,67 +533,23 @@ export class TcWritingAssistant extends TcElement {
   overflow: hidden;
 }
 /* A faint glow in the lower part – it keeps drifting, and quiets down once you chat */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__glow { position: absolute; inset: 0; pointer-events: none; opacity: 1; transition: opacity var(--tc-duration-slowest) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wa"][data-chat] .ui-wa__glow { opacity: 0.4; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__blob {
+.ui-wa__glow { position: absolute; inset: 0; pointer-events: none; opacity: 1; transition: opacity var(--tc-duration-slowest) var(--tc-ease-standard); }
+[data-ui="wa"][data-chat] .ui-wa__glow { opacity: 0.4; }
+.ui-wa__blob {
   position: absolute;
   border-radius: 50%;
   filter: blur(36px);
   opacity: var(--tc-writing-assistant-glow);
   animation: ui-wa-drift-a 6s ease-in-out 4 alternate;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__blob--pink { left: -18%; top: 54%; width: 58%; height: 40%; background: var(--tc-tone-pink-solid); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__blob--violet { right: -16%; top: 46%; width: 54%; height: 42%; background: var(--tc-tone-violet-solid); animation-name: ui-wa-drift-b; animation-duration: 7s; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__blob--blue { left: 22%; bottom: -22%; width: 62%; height: 40%; background: var(--tc-accent); animation-name: ui-wa-drift-c; animation-duration: 5.5s; }
+.ui-wa__blob--pink { left: -18%; top: 54%; width: 58%; height: 40%; background: var(--tc-tone-pink-solid); }
+.ui-wa__blob--violet { right: -16%; top: 46%; width: 54%; height: 42%; background: var(--tc-tone-violet-solid); animation-name: ui-wa-drift-b; animation-duration: 7s; }
+.ui-wa__blob--blue { left: 22%; bottom: -22%; width: 62%; height: 40%; background: var(--tc-accent); animation-name: ui-wa-drift-c; animation-duration: 5.5s; }
 /* Welcome */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__welcome { position: relative; display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); animation: ui-wa-in var(--tc-duration-slower) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__greeting { margin: 0; font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-loose); color: var(--tc-text-strong); }
+.ui-wa__welcome { position: relative; display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); animation: ui-wa-in var(--tc-duration-slower) var(--tc-ease-move) both; }
+.ui-wa__greeting { margin: 0; font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-loose); color: var(--tc-text-strong); }
 /* Chat */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__messages {
-  display: flex;
-  flex-direction: column;
-  gap: var(--tc-space-2);
-  min-height: 0;
-  margin: -4px -4px 0;
-  padding: var(--tc-space-1);
-  overflow-y: auto;
-  scrollbar-width: none;
-  /* Soft edges at the top and towards the prompt, so nothing ends in a hard cut */
-  -webkit-mask-image: linear-gradient(transparent, #000 18px, #000 calc(100% - 16px), transparent);
-  mask-image: linear-gradient(transparent, #000 18px, #000 calc(100% - 16px), transparent);
-  padding-bottom: var(--tc-space-3-5);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__msg {
-  max-width: 86%;
-  margin: 0;
-  padding: var(--tc-space-2) var(--tc-space-3);
-  font-size: var(--tc-font-size-md);
-  line-height: 1.45;
-  white-space: pre-wrap;
-  animation: ui-wa-in var(--tc-duration-slow) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__msg--user { align-self: flex-end; border-radius: 18px 18px var(--tc-radius-sm) 18px; background: var(--tc-fill-default); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__msg--assistant {
-  align-self: flex-start;
-  border-radius: 18px 18px 18px var(--tc-radius-sm);
-  background: var(--tc-writing-assistant-bubble-bg);
-  box-shadow: 0 0 0 1px var(--tc-border-default);
-  backdrop-filter: blur(10px);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__typing { display: inline-flex; gap: var(--tc-space-1); padding: var(--tc-space-3) var(--tc-space-3-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__typing i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--tc-text-muted);
-  animation: ui-wa-dot 1s ease-in-out infinite;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__typing i:nth-child(2) { animation-delay: var(--tc-duration-fast); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__typing i:nth-child(3) { animation-delay: var(--tc-duration-slow); }
-/* A failed reply or dictation, said plainly above the prompt */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__error { position: relative; margin: -10px var(--tc-space-1-5) 0; font-size: var(--tc-font-size-sm); line-height: 1.4; color: var(--tc-status-danger-fg); }
-/* Chat */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__messages {
+.ui-wa__messages {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -688,8 +562,8 @@ export class TcWritingAssistant extends TcElement {
   -webkit-mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 12px), transparent);
   mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 12px), transparent);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__messages::-webkit-scrollbar { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__msg {
+.ui-wa__messages::-webkit-scrollbar { display: none; }
+.ui-wa__msg {
   max-width: 86%;
   margin: 0;
   font-size: var(--tc-font-size-md);
@@ -699,12 +573,12 @@ export class TcWritingAssistant extends TcElement {
   color: var(--tc-text-primary);
   animation: ui-wa-in var(--tc-duration-slow) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__msg--user { align-self: flex-end; padding: var(--tc-space-1-5) var(--tc-space-2-5); border-radius: var(--tc-radius-lg); background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__msg--assistant { align-self: flex-start; max-width: 94%; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__typing { color: var(--tc-text-muted); }
+.ui-wa__msg--user { align-self: flex-end; padding: var(--tc-space-1-5) var(--tc-space-2-5); border-radius: var(--tc-radius-lg); background: var(--tc-fill-default); }
+.ui-wa__msg--assistant { align-self: flex-start; max-width: 94%; }
+.ui-wa__typing { color: var(--tc-text-muted); }
 /* "Writing…": a dark band sweeps across a copy of the label */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__shimmer { position: relative; display: inline-block; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__shimmer::after {
+.ui-wa__shimmer { position: relative; display: inline-block; }
+.ui-wa__shimmer::after {
   content: attr(data-text);
   content: attr(data-text) / "";
   position: absolute;
@@ -718,10 +592,9 @@ export class TcWritingAssistant extends TcElement {
   pointer-events: none;
 }
 /* A failed reply or dictation, said plainly above the prompt */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__error { position: relative; flex: none; margin: 0; padding: var(--tc-space-1) var(--tc-space-4) 0; font-size: var(--tc-font-size-md); line-height: 1.4; color: var(--tc-status-danger-fg); }
+.ui-wa__error { position: relative; flex: none; margin: 0; padding: var(--tc-space-1) var(--tc-space-4) 0; font-size: var(--tc-font-size-md); line-height: 1.4; color: var(--tc-status-danger-fg); }
 @keyframes ui-wa-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes ui-wa-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
-@keyframes ui-wa-dot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
 @keyframes ui-wa-drift-a {
   0% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(55%, -22%) scale(1.25); }
@@ -737,33 +610,23 @@ export class TcWritingAssistant extends TcElement {
   50% { transform: translate(-45%, -26%) scale(1.2); }
   100% { transform: translate(30%, -10%) scale(0.88); }
 }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__blob,
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__welcome,
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__msg,
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__typing i { animation: none; }
-}
 /* Narrow containers: a little less padding */
 @container (max-width: 330px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__welcome,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__messages { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
+.ui-wa__welcome,
+.ui-wa__messages { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
 }
 /* Touch screens: taller hit targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__new { width: 34px; height: 34px; }
+.ui-wa__new { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__blob,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__welcome,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__msg,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__shimmer::after { animation: none; }
+.ui-wa__blob,
+.ui-wa__welcome,
+.ui-wa__msg,
+.ui-wa__shimmer::after { animation: none; }
 }
 /* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html> */
-:where(.dark, [data-theme="dark"]) :where([data-look="standard"], [data-look="standard"] *)[data-ui="wa"] {
-  --tc-writing-assistant-glow: 0.26; /* an opacity, not a colour */
-}
-/* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html> */
-:where(.dark, [data-theme="dark"]) :where([data-look="clean"], [data-look="clean"] *)[data-ui="wa"] {
+:where(.dark, [data-theme="dark"]) [data-ui="wa"] {
   --tc-writing-assistant-glow: 0.14; /* an opacity, not a colour */
 }
 

@@ -9,7 +9,7 @@
 A like or save toggle whose icon fills with a spring and a small ring and particle burst when it's pressed on, with a count that rolls by one
 
 - **Element:** `<tc-like-burst>`
-- **Size:** 6.2 KB gzip · 18.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 17.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,9 +50,10 @@ A toggle for liking, saving or starring. Pressing it on fills the icon with a sp
 4. **Burst** `.ui-lkb__burst` – the `.ui-lkb__ring` and eight `.ui-lkb__particle`s
 5. **Count** `.ui-lkb__count` – the number, rolling between `.ui-lkb__out` and `.ui-lkb__in`
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-like-burst-color` (the filled icon and ring), `--tc-like-burst-idle` (the empty icon), `--tc-like-burst-size` and `--tc-like-burst-reach` (how far the particles fly).
+A page can set `--tc-like-burst-color` (the filled icon and ring), `--tc-like-burst-idle` (the empty icon),
+`--tc-like-burst-size` and `--tc-like-burst-reach` (how far the particles fly).
 
 ## Usage
 
@@ -168,12 +169,12 @@ export class LikeBurstExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-like-burst-color` | `var(--tc-status-danger-solid)` | both |
-| `--tc-like-burst-idle` | `var(--tc-text-secondary)` | both |
-| `--tc-like-burst-size` | `20px` | both |
-| `--tc-like-burst-reach` | `18px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-like-burst-color` | `var(--tc-status-danger-solid)` |
+| `--tc-like-burst-idle` | `var(--tc-text-secondary)` |
+| `--tc-like-burst-size` | `20px` |
+| `--tc-like-burst-reach` | `18px` |
 
 #### Design tokens it reads (25)
 
@@ -362,7 +363,7 @@ A toggle button: its name is `label` plus the count ("Save finding 3"), and scre
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -408,15 +409,14 @@ A toggle button: its name is `label` plus the count ("Save finding 3"), and scre
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 10.3 KB | 3.7 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **18.6 KB** | **6.2 KB** |
-| With Lit – the first component on a page | 38.4 KB | 12.7 KB |
+| **Added to a page that already has Lit** | **17.2 KB** | **5.8 KB** |
+| With Lit – the first component on a page | 33.5 KB | 11.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -424,9 +424,9 @@ A toggle button: its name is `label` plus the count ("Save finding 3"), and scre
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 17 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 4.8 ms | default properties; includes adding its CSS to the document |
+| First render | **0.9 ms** | the gallery demo's data, 17 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

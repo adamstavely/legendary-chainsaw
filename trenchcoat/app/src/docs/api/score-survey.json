@@ -110,14 +110,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -158,31 +150,19 @@
    "cssProperties": [
     {
      "name": "--tc-ssv-opt-h",
-     "value": "var(--tc-control-h-lg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-h-lg)"
     },
     {
      "name": "--tc-ssv-band-detractor",
-     "value": "var(--tc-status-danger-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-solid)"
     },
     {
      "name": "--tc-ssv-band-passive",
-     "value": "var(--tc-chart-neutral)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-neutral)"
     },
     {
      "name": "--tc-ssv-band-promoter",
-     "value": "var(--tc-status-success-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-solid)"
     }
    ],
    "tokens": [
@@ -638,7 +618,7 @@
   "windowed": false
  },
  "size": {
-  "min": 31381,
-  "gzip": 9784
+  "min": 29690,
+  "gzip": 9383
  }
 }

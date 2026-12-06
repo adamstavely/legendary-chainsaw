@@ -36,10 +36,9 @@ later, a note on who approves, and the publish action follow; the action stays o
 7. **Later** `.ui-prd__later` – checks that run during approval
 8. **Note** `.ui-prd__note` – who approves and what happens next
 
-## Looks
+## Appearance
 
-Standard puts the summary's header on a gray tray above a white card. Clean is one white card with the header as its
-first row. The dialog, its tracker and its buttons follow the same look.
+One white card with the header as its first row. The dialog, its tracker and its buttons match.
 
 ## Keyboard
 

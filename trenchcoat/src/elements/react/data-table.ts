@@ -1,6 +1,5 @@
 import * as React from "react";
 import { type DataColumn as ElementColumn, type DataRow as ElementRow, type DataSort } from "../data-table";
-import type { Look } from "../internal/look";
 import { h, isNode, useControlled, useStaged } from "./internal";
 import { RawDataTable } from "./raw/data-table";
 
@@ -80,13 +79,12 @@ export function DataTable({ title, icon, renderCell, columns, rows, defaultRows 
   }));
 }
 
-/* ---------- Column icons as React components (Standard 15px · Clean 14px) ---------- */
+/* ---------- Column icons as React components (14px) ---------- */
 
 const columnIcon = (d: string) =>
-  function ColumnIcon({ look = "standard" }: { look?: Look }) {
-    const clean = look === "clean";
-    const size = clean ? 14 : 15;
-    return h("svg", { viewBox: "0 0 16 16", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: clean ? 1.1 : 1.3, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, h("path", { d }));
+  function ColumnIcon() {
+    const size = 14;
+    return h("svg", { viewBox: "0 0 16 16", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.1, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, h("path", { d }));
   };
 export const TextColumnIcon = columnIcon("M3 4h10M3 7h10M3 10h10M3 13h6");
 export const TagColumnIcon = columnIcon("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z");

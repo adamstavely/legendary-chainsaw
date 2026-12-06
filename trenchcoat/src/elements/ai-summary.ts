@@ -30,9 +30,9 @@ import { alertIcon, CopiedFlash, lucide, refreshIcon, summaryActions, summaryCar
  *   · `disclaimer` – one quiet line under the ask box, above the footer, "AI can make mistakes…", which also describes the ask box
  *   · given a height shorter than its content, the summary and the conversation scroll between the header and the ask
  *     box; at its natural height nothing scrolls
- *   · the ask box is a white field in either look; its send button is the primary action, or `--tc-aism-send-bg` (with
+ *   · the ask box is a white field; its send button is the primary action, or `--tc-aism-send-bg` (with
  *     `-hover`, `-active` and `--tc-aism-send-fg`) set on the element or a parent
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-ai-summary status="done" .sources=${sources} tldr="Launch moves to the 14th." .summary=${text}
  *     .points=${points}></tc-ai-summary>
@@ -692,24 +692,8 @@ export class TcAiSummary extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="aism"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aism"] {
+/* One quiet white card */
+[data-ui="aism"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -737,8 +721,7 @@ export class TcAiSummary extends TcElement {
 [data-ui="aism"] :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
 [data-ui="aism"] h4, [data-ui="aism"] p { margin: 0; }
 [data-ui="aism"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aism"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-aism__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="aism"] svg[stroke-width] { stroke-width: 1.6; }
 /* ----- The header: what was summarised, that it's AI-generated, and Short / Detailed ----- */
 [data-ui="aism"] .tc-head__icon { color: var(--tc-tone-violet-fg); }
 /* An app's own icon is drawn the sparkle's size */
@@ -750,7 +733,6 @@ export class TcAiSummary extends TcElement {
 .ui-aism__len { display: flex; flex: none; gap: var(--tc-space-0-5); padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-aism__len-opt { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--tc-space-2-5) !important; border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-aism__len-opt[aria-checked="true"] { background: var(--tc-seg-thumb-bg); color: var(--tc-text-primary); box-shadow: var(--tc-seg-thumb-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-aism__len-opt[aria-checked="true"] { font-weight: var(--tc-font-weight-strong); }
 /* ----- Idle: what a summary gives, and Summarise ----- */
 .ui-aism__idle { display: grid; justify-items: start; gap: var(--tc-space-3); padding: var(--tc-space-4); }
 .ui-aism__idle-text { color: var(--tc-text-secondary); line-height: var(--tc-line-height-snug); }
@@ -763,12 +745,12 @@ export class TcAiSummary extends TcElement {
 .ui-aism__stale-text { flex: 1 1 12rem; min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }
 /* ----- The summary: the TL;DR, then paragraphs that stream in, or a shimmer before the first words ----- */
 .ui-aism__body { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aism__body { padding-top: var(--tc-space-2); }
+.ui-aism__body { padding-top: var(--tc-space-2); }
 .ui-aism__summary { display: grid; gap: var(--tc-space-2); }
 .ui-aism__tldr { padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-snug); }
 .ui-aism__tldr-tag { margin-right: var(--tc-space-1) !important; font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); color: var(--tc-tone-violet-fg); }
 .ui-aism__p { color: var(--tc-text-primary); line-height: var(--tc-line-height-relaxed); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aism__p { line-height: var(--tc-line-height-loose); }
+.ui-aism__p { line-height: var(--tc-line-height-loose); }
 .ui-aism__caret { display: inline-block; width: 2px; height: 1em; margin-left: var(--tc-space-0-5); vertical-align: text-bottom; background: var(--tc-accent); animation: ui-aism-blink var(--tc-duration-shimmer) steps(2, start) infinite; }
 .ui-aism__skeleton { display: grid; gap: var(--tc-space-2); }
 .ui-aism__skeleton > span { position: relative; display: block; height: 12px; overflow: hidden; border-radius: var(--tc-radius-2xs); background: var(--tc-fill-default); }

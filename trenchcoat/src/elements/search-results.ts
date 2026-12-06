@@ -16,7 +16,7 @@ import { RowWindowController } from "./internal/controllers";
  *     Enter opens a match (tc-open) or folds a file
  *   · a long line is cut around its first match, so the match is always in view
  *   · many results render only the rows near the view
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-search-results query="freezer" .results=${[{ path: "src/a.ts", matches: [{ line: 4, text: "const freezer = 1" }] }]}>
  *   </tc-search-results>
@@ -542,17 +542,7 @@ export class TcSearchResults extends TcElement {
   --tc-srh-toggle: 24px;
 }
 [data-ui="srh"] *, [data-ui="srh"] *::before, [data-ui="srh"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="srh"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="srh"] .ui-srh__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="srh"] {
+[data-ui="srh"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

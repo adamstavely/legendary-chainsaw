@@ -1,38 +1,20 @@
 [
   {
-    "id": "standard-light",
-    "name": "Standard · Light",
+    "id": "light",
+    "name": "Light",
     "group": "Trenchcoat",
     "selectedTokenSets": {
       "primitives": "source",
-      "standard-light": "enabled"
+      "light": "enabled"
     }
   },
   {
-    "id": "standard-dark",
-    "name": "Standard · Dark",
+    "id": "dark",
+    "name": "Dark",
     "group": "Trenchcoat",
     "selectedTokenSets": {
       "primitives": "source",
-      "standard-dark": "enabled"
-    }
-  },
-  {
-    "id": "clean-light",
-    "name": "Clean · Light",
-    "group": "Trenchcoat",
-    "selectedTokenSets": {
-      "primitives": "source",
-      "clean-light": "enabled"
-    }
-  },
-  {
-    "id": "clean-dark",
-    "name": "Clean · Dark",
-    "group": "Trenchcoat",
-    "selectedTokenSets": {
-      "primitives": "source",
-      "clean-dark": "enabled"
+      "dark": "enabled"
     }
   }
 ]

@@ -9,7 +9,7 @@
 the current branch with ahead/behind counts and a filterable list of worktrees, local and remote branches to switch to or create from.
 
 - **Element:** `<tc-branch-switcher>`
-- **Size:** 12.8 KB gzip · 39.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 37.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ Typing a name that isn't there offers to create it from the base. Sync beside th
 7. **Dirty dot** `.ui-brsw__dirty` – uncommitted changes
 8. **Create** `.ui-brsw__create` – the row that makes a new branch from the base
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. A page can set `--tc-brsw-list-h`, the list's height before it scrolls, and
-`--tc-brsw-pop-w`, the popup's width.
+One white card with the header as its first row. `bare` drops the card. A page can set `--tc-brsw-list-h`, the list's
+height before it scrolls, and `--tc-brsw-pop-w`, the popup's width.
 
 ## Usage
 
@@ -185,7 +184,6 @@ export class BranchSwitcherExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms; by default the element's own clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times, e.g. "en-GB"; by default the browser's |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -202,15 +200,15 @@ export class BranchSwitcherExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-brsw-list-h` | `18rem` | both |
-| `--tc-brsw-pop-w` | `20rem` | both |
-| `--tc-brsw-dot` | `6px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-brsw-list-h` | `18rem` |
+| `--tc-brsw-pop-w` | `20rem` |
+| `--tc-brsw-dot` | `6px` |
 
-#### Design tokens it reads (42)
+#### Design tokens it reads (38)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-field-bg`, `--tc-field-h`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-field-bg`, `--tc-field-h`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -425,7 +423,7 @@ grouped by section, and the current branch is the selected option. Picking or cr
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -473,19 +471,18 @@ grouped by section, and the current branch is the selected option. Picking or cr
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.3 KB | 6.9 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.5 KB | 6.8 KB |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.1 KB** | **12.9 KB** |
-| With Lit – the first component on a page | 59.7 KB | 19.5 KB |
+| **Added to a page that already has Lit** | **37.0 KB** | **12.4 KB** |
+| With Lit – the first component on a page | 54.1 KB | 18.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -493,11 +490,11 @@ grouped by section, and the current branch is the selected option. Picking or cr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of branches replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | branches: first render, 22 nodes; update 0.1 ms |
-| 1,000 items | 1.0 ms | branches: first render, 22 nodes; update 0.5 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | branches: first render, 22 nodes; update 0.0 ms |
+| 1,000 items | 0.8 ms | branches: first render, 22 nodes; update 0.2 ms |
 
 What it renders doesn't grow with branches (tested to 1,000 items).
 

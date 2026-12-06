@@ -199,7 +199,6 @@ export class ApprovalStack implements ReactiveController {
         class=${`${p}__top`}
         tabindex="-1"
         ?data-rise=${this.rising === r.id}
-        .look=${host.look}
         .hideIcon=${host.hideIcon}
         .heading=${r.heading}
         .description=${r.description}
@@ -295,7 +294,6 @@ export class ApprovalStack implements ReactiveController {
     const w = this.words;
     const open = this.open;
     const decided = this.decided;
-    const clean = host.resolvedLook === "clean";
     const any = !!host.requests?.length;
     const head = cardHead({
       icon: host.icon ? (host.icon.cloneNode(true) as Element) : layersIcon,
@@ -304,9 +302,9 @@ export class ApprovalStack implements ReactiveController {
       subtitle: host.description ? html`<span id=${`${this.uid}-desc`}>${typeof host.description === "string" ? host.description : host.description.cloneNode(true)}</span>` : nothing,
       aside: any ? html`<span class="ui-ap__pill" data-tone=${open.length ? "waiting" : "done"}><span class="ui-ap__dot" aria-hidden="true"></span>${open.length ? w.waiting : w.allDecided}</span>` : nothing,
     });
-    return html`${clean ? nothing : head}
+    return html`
       <div class="ui-ap__card">
-        ${clean ? head : nothing}
+        ${head}
         ${any ? this.renderStats(open, decided.length) : nothing}
         <div class="ui-ap__stack-body">${this.renderStack(open)}${this.renderDecided(decided)}</div>
       </div>`;
@@ -319,8 +317,8 @@ export const approvalStackCss = /* css */ `
   /* How far each card behind the top one peeks out */
   --tc-approval-card-peek: 6px;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ap"][data-stack] { padding: 0; border-radius: var(--tc-card-radius); background: transparent; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ap"][data-stack] > .ui-ap__card { background: var(--tc-surface-raised); }
+[data-ui="ap"][data-stack] { padding: 0; border-radius: var(--tc-card-radius); background: transparent; }
+[data-ui="ap"][data-stack] > .ui-ap__card { background: var(--tc-surface-raised); }
 .ui-ap__pill {
   display: inline-flex;
   align-items: center;
@@ -338,7 +336,7 @@ export const approvalStackCss = /* css */ `
 .ui-ap__dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 /* The strip in words: waiting, decided, the run */
 .ui-ap__stats { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--tc-space-1) var(--tc-space-6); margin: 0; padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__stats { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-ap__stats { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-ap__tally { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-ap__tally dt,
 .ui-ap__eyebrow { color: var(--tc-eyebrow-color); font-size: var(--tc-eyebrow-font-size); font-weight: var(--tc-eyebrow-font-weight); line-height: var(--tc-eyebrow-line-height); letter-spacing: var(--tc-eyebrow-tracking); text-transform: var(--tc-eyebrow-transform); }

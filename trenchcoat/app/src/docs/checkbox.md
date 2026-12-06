@@ -39,11 +39,10 @@ The check draws itself when it's ticked.
 5. **Second line** `.ui-checkbox__description` – describes it.
 6. **Error** `.ui-checkbox__error` – what's wrong, under the row.
 
-## Looks
+## Appearance
 
-Standard fills a ticked box with the inverse surface; Clean fills it with the accent. Both draw the card row the same
-way: a hairline edge that turns into the selected border and an accent tint once checked. `--tc-checkbox-tick` sets the
-size of the check and the dash.
+A ticked box fills with the accent. The card row has a hairline edge that turns into the selected border and an accent
+tint once checked. `--tc-checkbox-tick` sets the size of the check and the dash.
 
 ## Keyboard
 

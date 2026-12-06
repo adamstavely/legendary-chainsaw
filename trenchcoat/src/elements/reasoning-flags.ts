@@ -27,8 +27,7 @@ import { plural } from "./internal/util";
  * marker). The pointer can move from the span or marker into the card without it closing. Without the button the card
  * is a tooltip that describes its marker.
  *
- * It's inline, not a card: no header or tray in either look. Standard gives each marker a small filled badge and the
- * chip a tinted fill; Clean draws the marker as a thin outlined flag and the chip with a hairline.
+ * It's inline, not a card: no header or tray. The marker is a thin outlined flag and the chip has a hairline.
  */
 
 /** One flagged span: UTF-16 offsets into `text` (`end` exclusive), the kind (a key of `kinds`) and a plain-language explanation */
@@ -333,21 +332,19 @@ export class TcReasoningFlags extends TcElement {
 [data-ui="rfl"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-rfl__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-rfl__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rfl__glyph { stroke-width: 1.4; }
+.ui-rfl__glyph { stroke-width: 1.4; }
 /* ----- The summary chip ----- */
 .ui-rfl__summary { margin-bottom: var(--tc-space-2); }
 .ui-rfl__chip { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); color: var(--rfl-ink); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-rfl__chip .ui-rfl__glyph { width: 12px; height: 12px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rfl__chip { background: var(--tc-status-warning-bg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rfl__chip:hover { box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rfl__chip { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rfl__chip .ui-rfl__glyph { color: var(--rfl-ink); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rfl__chip:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
+.ui-rfl__chip { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-text-secondary); }
+.ui-rfl__chip .ui-rfl__glyph { color: var(--rfl-ink); }
+.ui-rfl__chip:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 /* ----- The text: flagged spans and their markers ----- */
 .ui-rfl__text { white-space: pre-wrap; overflow-wrap: break-word; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rfl__text { color: var(--tc-text-secondary); }
+.ui-rfl__text { color: var(--tc-text-secondary); }
 .ui-rfl__span { text-decoration: underline dotted var(--rfl-line); text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-skip-ink: none; border-radius: var(--tc-radius-2xs); box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rfl__span { text-decoration-thickness: 1.5px; }
+.ui-rfl__span { text-decoration-thickness: 1.5px; }
 .ui-rfl__span[data-multi] { text-decoration-style: solid; }
 .ui-rfl__span[data-hot] { background: var(--tc-status-warning-bg); text-decoration-color: var(--tc-status-warning-solid); color: var(--tc-text-primary); }
 .ui-rfl__marker { display: inline-grid; place-items: center; width: 18px; height: 18px; margin: 0 var(--tc-space-0-5); border-radius: 50%; color: var(--rfl-ink); vertical-align: -3px; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -355,10 +352,8 @@ export class TcReasoningFlags extends TcElement {
 .ui-rfl__marker { position: relative; }
 .ui-rfl__marker::after { content: ""; position: absolute; inset: -3px; }
 .ui-rfl__flag { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rfl__marker { background: var(--tc-status-warning-bg); box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rfl__marker:is(:hover, [data-open]) { background: var(--tc-status-warning-solid); color: var(--tc-text-on-accent); box-shadow: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rfl__flag { stroke-width: 1.8; width: 12px; height: 12px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rfl__marker:is(:hover, [data-open]) { background: var(--tc-status-warning-bg); }
+.ui-rfl__flag { stroke-width: 1.8; width: 12px; height: 12px; }
+.ui-rfl__marker:is(:hover, [data-open]) { background: var(--tc-status-warning-bg); }
 /* ----- The card (internal/popover.ts places it) ----- */
 .tc-pop.ui-rfl__pop { display: grid; gap: var(--tc-space-1-5); width: 300px; padding: var(--tc-space-3); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); text-align: left; -webkit-font-smoothing: antialiased; }
 .ui-rfl__pop p { margin: 0; padding: 0; }

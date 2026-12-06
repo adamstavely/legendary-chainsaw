@@ -24,7 +24,7 @@ const ARROW = { up: svg`<path d="M12 19V5M6 11l6-6 6 6"></path>`, down: svg`<pat
  */
 export class TcNumberChange extends TcElement {
   static override ui = "nch";
-  static override looks = false;
+  static override scoped = false;
 
   /** The number */
   @property({ type: Number }) accessor value: number | undefined = undefined;

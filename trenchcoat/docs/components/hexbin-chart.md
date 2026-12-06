@@ -9,7 +9,7 @@
 Thousands of points by x and y gathered into hexagons shaded by count, or the sum or mean of a value, with a ramp legend and the densest ringed.
 
 - **Element:** `<tc-hexbin-chart>`
-- **Size:** 27.2 KB gzip · 80.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.2 KB gzip · 79.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,13 +58,12 @@ to right when the chart scrolls into view and change shade smoothly when the dat
 5. **Axis** `.tc-chart__grid` – the y grid lines and their values, the x values below, and the axes' names
 6. **Tooltip** `.tc-chart__tip` – the hexagon's x and y range, its count and aggregate
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both. Shades mix `--tc-hxb-ink` (the accent) into `--tc-hxb-track` (the grid ink), from 18% for the
-lowest value to full ink for the highest; hexagons are parted by a hairline of `--tc-plot-bg` and the densest is ringed
-in `--tc-hxb-peak`. No text sits on a hexagon. `still` (or the system's reduced-motion setting) draws everything at
-once.
+One white card with the header as its first row; `bare` drops it. Shades mix `--tc-hxb-ink` (the accent) into
+`--tc-hxb-track` (the grid ink), from 18% for the lowest value to full ink for the highest; hexagons are parted by a
+hairline of `--tc-plot-bg` and the densest is ringed in `--tc-hxb-peak`. No text sits on a hexagon. `still` (or the
+system's reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -201,7 +200,6 @@ export class HexbinChartExample {
 | `periodOptions` | – | `readonly ChartPeriod[]` | `[]` | Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change |
 | `currentPeriod` | `current-period` | `string \| undefined` | `undefined` | The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() |
 | `pngScale` | `png-scale` | `number` | `2` | Device pixels per CSS pixel in Download as PNG and toPng() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -228,11 +226,11 @@ export class HexbinChartExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-hxb-ink` | `var(--tc-plot-accent)` | both |
-| `--tc-hxb-track` | `var(--tc-plot-grid)` | both |
-| `--tc-hxb-peak` | `var(--tc-text-primary)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-hxb-ink` | `var(--tc-plot-accent)` |
+| `--tc-hxb-track` | `var(--tc-plot-grid)` |
+| `--tc-hxb-peak` | `var(--tc-text-primary)` |
 
 #### Design tokens it reads (9)
 
@@ -440,7 +438,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -470,7 +468,7 @@ No slots: everything it shows comes from its properties.
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | internal/chart/element, internal/chart/png-export | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -494,15 +492,16 @@ No slots: everything it shows comes from its properties.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 10.6 KB | 4.8 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 29.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 27.9 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/chart/period` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -512,13 +511,12 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/text` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **80.7 KB** | **27.3 KB** |
-| With Lit – the first component on a page | 100.2 KB | 33.5 KB |
+| **Added to a page that already has Lit** | **79.7 KB** | **27.3 KB** |
+| With Lit – the first component on a page | 95.8 KB | 32.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -526,13 +524,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
-| Typical update | **2.8 ms** | one item of data replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | data: first render, 112 nodes; update 0.2 ms |
-| 1,000 items | 1.3 ms | data: first render, 151 nodes; update 0.3 ms |
+| First render | **3.2 ms** | the gallery demo's data, 188 DOM nodes – to layout, median of 7 |
+| Typical update | **2.5 ms** | one item of data replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.3 ms | data: first render, 116 nodes; update 0.2 ms |
+| 1,000 items | 1.4 ms | data: first render, 155 nodes; update 0.4 ms |
 
-1,000 items of data: 1.3 ms, 151 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 1.4 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

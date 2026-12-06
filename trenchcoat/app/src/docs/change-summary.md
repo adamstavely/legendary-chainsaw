@@ -32,13 +32,11 @@ chart. The direction of the arrow and the tone are separate, so a rise can be ba
 5. **Trend** `.ui-cs__trend` – green arrow, red outlined arrow or gray dash
 6. **Change** `.ui-cs__text` – what happened, in words
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray and the rows on a white card inside it, with larger
-text and a little more height per row. Clean is one white card with hairline shadows: the header is its first
-row, the strokes are thinner and the trend marks are smaller tinted squares. In both, the rows fade
-in one after another, and below 400px wide each metric stacks above its change so the text wraps instead of being
-cut off.
+One white card with hairline shadows: the header is its first row, the strokes are thin and the trend marks are small
+tinted squares. The rows fade in one after another, and below 400px wide each metric stacks above its change so the
+text wraps instead of being cut off.
 
 ## Keyboard
 

@@ -28,7 +28,7 @@ const ROWS = Object.entries(VALUES).map(([region, value]) => ({ region, value })
 
 const make = (o: { width?: number; still?: boolean; theme?: "light" | "dark" } = {}) =>
   fixture<HTMLElement>(
-    html`<div data-tc-theme=${o.theme ?? "light"} style=${`width: ${o.width ?? 720}px`}><tc-choropleth-map look="clean" ?still=${o.still ?? true} heading="Broadband by district" unit="%" .regions=${SALTMERE} .data=${ROWS}></tc-choropleth-map></div>`,
+    html`<div data-tc-theme=${o.theme ?? "light"} style=${`width: ${o.width ?? 720}px`}><tc-choropleth-map ?still=${o.still ?? true} heading="Broadband by district" unit="%" .regions=${SALTMERE} .data=${ROWS}></tc-choropleth-map></div>`,
   ).then((w) => drawn(w.querySelector<TcChoroplethMap>("tc-choropleth-map")!));
 const regions = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-cho__region")];
 const legend = (el: Element) => [...el.querySelectorAll(".ui-cho__key")].map((k) => k.textContent!.trim());
@@ -39,7 +39,7 @@ describe("tc-choropleth-map", () => {
   test("Clean: the card, a plot named by the heading and described in words, one tab stop", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("cho");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const p = plot(el);
     expect(p.getAttribute("role")).toBe("group");
     expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe("Broadband by district");
@@ -167,7 +167,7 @@ describe("tc-choropleth-map", () => {
     const head = [...el.querySelectorAll(".tc-chart__table thead th")].map((t) => t.textContent);
     expect(head).toEqual(["Region", "Step", "Value"]);
     const eastwick = [...el.querySelectorAll(".tc-chart__table tbody tr")][10];
-    expect(eastwick.textContent!.replace(/\s+/g, " ").trim()).toBe("Eastwick No data No data");
+    expect([...eastwick.children].map((c) => c.textContent!.trim()).join(" ")).toBe("Eastwick No data No data");
     await chartMenu(el, '[data-format="csv"]');
     expect(csv.split(/\r?\n/).slice(0, 2)).toEqual(["Region,Value,Step", "Northmoor,42,37.6%–51.2%"]);
   });

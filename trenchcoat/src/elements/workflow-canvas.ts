@@ -20,7 +20,7 @@ import { clamp } from "./internal/util";
  *     to connect them
  *   · the same graph as a list of steps and where each leads ("Condition → Manager approval, Post to ledger") – the
  *     List button, or every step's own description, for screen readers and narrow screens
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-workflow-canvas .nodes=${[{ id: "a", kind: "trigger", title: "Invoice received", x: 0, y: 80 }, …]}
  *     .edges=${[{ from: "a", to: "b" }]} @tc-add-request=${(e) => openPicker(e.detail.after)}></tc-workflow-canvas>
@@ -856,24 +856,8 @@ export class TcWorkflowCanvas extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wfc"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wfc"] {
+/* One quiet white card */
+[data-ui="wfc"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -902,8 +886,7 @@ export class TcWorkflowCanvas extends TcElement {
   --tc-wfc-wait: var(--tc-chart-2);
   --tc-wfc-dot: 10px;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wfc"] { --tc-wfc-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wfc"] { --tc-wfc-bg: var(--tc-surface-raised); }
+[data-ui="wfc"] { --tc-wfc-bg: var(--tc-surface-raised); }
 [data-ui="wfc"] *, [data-ui="wfc"] *::before, [data-ui="wfc"] *::after { box-sizing: border-box; }
 :where([data-ui="wfc"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="wfc"] button:focus-visible, .ui-wfc__viewport:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -911,7 +894,6 @@ export class TcWorkflowCanvas extends TcElement {
 [data-ui="wfc"] p { margin: 0; }
 [data-ui="wfc"] svg { display: block; flex: none; }
 .ui-wfc__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wfc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-wfc__card { position: relative; }
 .ui-wfc__count { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-wfc__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }

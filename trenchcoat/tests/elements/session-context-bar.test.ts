@@ -58,7 +58,7 @@ describe("tc-session-context-bar", () => {
   test("the host is the root, a region named by its label; it sticks by default", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("scxb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Session terms");
     expect(el.hasAttribute("data-sticky")).toBe(true);
@@ -313,9 +313,9 @@ describe("tc-session-context-bar", () => {
   });
 
   test("clean: plain text between hairlines", async () => {
-    const wrap = await fixture<HTMLElement>(html`<div style="width: 1800px"><tc-session-context-bar look="clean" .terms=${TERMS}></tc-session-context-bar></div>`);
+    const wrap = await fixture<HTMLElement>(html`<div style="width: 1800px"><tc-session-context-bar .terms=${TERMS}></tc-session-context-bar></div>`);
     const el = wrap.firstElementChild as TcSessionContextBar;
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(getComputedStyle(el.querySelector(".ui-scxb__label")!).textTransform).toBe("none");
   });
 
@@ -351,11 +351,11 @@ describe("tc-session-context-bar", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px; width: 900px; display: grid; gap: 8px">
         <tc-session-context-bar .terms=${TERMS} label="Standard terms"></tc-session-context-bar>
-        <tc-session-context-bar look="clean" editable label="Clean terms" .terms=${TERMS}></tc-session-context-bar>
-        <tc-session-context-bar look="clean" locked label="Locked terms" .terms=${TERMS.slice(0, 2)}></tc-session-context-bar>
+        <tc-session-context-bar editable label="Clean terms" .terms=${TERMS}></tc-session-context-bar>
+        <tc-session-context-bar locked label="Locked terms" .terms=${TERMS.slice(0, 2)}></tc-session-context-bar>
       </div>`);
       await frames();
       const [first] = [...wrap.querySelectorAll<TcSessionContextBar>("tc-session-context-bar")];
