@@ -547,10 +547,10 @@ stays, marked unavailable. Pictures take their `alt`; sparklines are hidden.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of entries replaced |
-| First on the page | 7.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | entries: first render, 44 nodes; update 0.0 ms |
-| 1,000 items | 0.3 ms | entries: first render, 44 nodes; update 0.1 ms |
+| Typical update | **0.2 ms** | one item of entries replaced |
+| First on the page | 6.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | entries: first render, 44 nodes; update 0.0 ms |
+| 1,000 items | 0.5 ms | entries: first render, 44 nodes; update 0.2 ms |
 
 What it renders doesn't grow with entries (tested to 1,000 items).
 

@@ -371,11 +371,11 @@ visible word. Below 220px the time steps out of sight but is still read.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of actions replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | actions: first render, 34 nodes; update 0.3 ms |
-| 1,000 items | 1.8 ms | actions: first render, 34 nodes; update 0.3 ms |
+| First render | **1.3 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of actions replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.5 ms | actions: first render, 34 nodes; update 0.3 ms |
+| 1,000 items | 2.1 ms | actions: first render, 34 nodes; update 0.5 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).
 

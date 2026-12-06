@@ -433,13 +433,13 @@ The steps are an ordered list named by the heading, and the current one has `ari
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 54 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of steps replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | steps: first render, 990 nodes; update 4.2 ms |
-| 1,000 items | 86 ms | steps: first render, 9,765 nodes; update 27 ms |
+| First render | **0.8 ms** | the gallery demo's data, 54 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.1 ms | steps: first render, 990 nodes; update 2.1 ms |
+| 1,000 items | 62 ms | steps: first render, 9,765 nodes; update 28 ms |
 
-1,000 items of steps: 86 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
+1,000 items of steps: 62 ms. It renders every item, so a first render passes 50 ms (a long task) at about 810 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

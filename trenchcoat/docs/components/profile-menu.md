@@ -372,11 +372,11 @@ adds something the name doesn't.
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | items: first render, 668 nodes; update 2.2 ms |
-| 1,000 items | 28 ms | items: first render, 6,518 nodes; update 15 ms |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.1 ms | items: first render, 668 nodes; update 1.5 ms |
+| 1,000 items | 22 ms | items: first render, 6,518 nodes; update 13 ms |
 
-1,000 items of items: 28 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 22 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

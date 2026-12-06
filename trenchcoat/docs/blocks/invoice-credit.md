@@ -487,9 +487,9 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | default properties, 181 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | re-render with the same data |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| First render | **3.8 ms** | default properties, 181 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | re-render with the same data |
+| First on the page | 31 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

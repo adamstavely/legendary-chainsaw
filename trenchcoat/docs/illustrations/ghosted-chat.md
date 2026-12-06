@@ -302,7 +302,7 @@ clearing `label` makes it decorative again.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 15 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | re-render with the same data |
+| Typical update | **1.2 ms** | re-render with the same data |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*

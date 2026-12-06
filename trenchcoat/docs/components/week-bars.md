@@ -468,11 +468,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 79 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of weeks replaced |
-| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | weeks: first render, 79 nodes; update 0.5 ms |
-| 1,000 items | 3.2 ms | weeks: first render, 79 nodes; update 0.9 ms |
+| First render | **0.8 ms** | the gallery demo's data, 79 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of weeks replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | weeks: first render, 79 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | weeks: first render, 79 nodes; update 0.3 ms |
 
 What it renders doesn't grow with weeks (tested to 1,000 items).
 

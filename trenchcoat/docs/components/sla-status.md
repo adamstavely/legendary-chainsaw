@@ -460,13 +460,13 @@ period chooser is a radio group labelled “Period”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of rows replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | rows: first render, 740 nodes; update 8.2 ms |
-| 1,000 items | 96 ms | rows: first render, 6,815 nodes; update 53 ms |
+| First render | **2.2 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of rows replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | rows: first render, 740 nodes; update 8.3 ms |
+| 1,000 items | 92 ms | rows: first render, 6,815 nodes; update 54 ms |
 
-1,000 items of rows: 96 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
+1,000 items of rows: 92 ms. It renders every item, so a first render passes 50 ms (a long task) at about 550 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

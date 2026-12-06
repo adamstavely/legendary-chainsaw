@@ -47,7 +47,7 @@ winning answer as `winnerId` – its `id`, or its model's name.
 ### When not to use
 
 - Comparing two whole runs – steps, cost and time, not only the final text – use [Run Compare](run-compare.md).
-- A single answer with its sources – use [Cited Answer](cited-answer.md).
+- A single answer with its sources – use [AI Answer](ai-answer.md).
 - Letting people choose which model to use from now on – use [Model Picker](model-picker.md).
 
 ## Anatomy
@@ -539,11 +539,11 @@ the winner, “(writing)” while one streams – each controlling its answer's 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of reasons replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | reasons: first render, 38 nodes; update 0.0 ms |
-| 1,000 items | 0.8 ms | reasons: first render, 38 nodes; update 0.0 ms |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| 1,000 items | 0.6 ms | reasons: first render, 38 nodes; update 0.1 ms |
 
 What it renders doesn't grow with reasons (tested to 1,000 items).
 
@@ -587,7 +587,7 @@ What it renders doesn't grow with reasons (tested to 1,000 items).
 ## Related
 
 - [Run Compare](run-compare.md) – Two runs or two prompt versions side by side – outputs, steps, cost and time, with every difference highlighted
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Model Picker](model-picker.md) – The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, while the tray rolls the first-token time and price
 
 ## Changelog

@@ -296,9 +296,9 @@ hidden, so the “Calendar”, “EMPTY” and “Join meeting” text in it is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

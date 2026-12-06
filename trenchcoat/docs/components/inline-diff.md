@@ -486,11 +486,11 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| First render | **1.0 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -533,4 +533,5 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 ## Changelog
 
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
 - inline-diff: `diffWords` uses Myers' O(ND) diff instead of a capped LCS table. Long texts stay word by word (a 3,000-word text with 150 edits gives 150 changes, where anything over ~1,500 words used to become one replacement), and the work grows with the edits, not the length squared. Its third argument is now a work budget (tokens × edits); past it the middle is still one replacement.

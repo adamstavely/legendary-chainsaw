@@ -343,13 +343,13 @@ summary, not "5/11". Pressing Re-run is announced through `role="status"`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| First render | **2.1 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of checks replaced |
 | First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | checks: first render, 948 nodes; update 1.1 ms |
-| 1,000 items | 49 ms | checks: first render, 9,348 nodes; update 8.2 ms |
+| 100 items | 10 ms | checks: first render, 948 nodes; update 1.0 ms |
+| 1,000 items | 48 ms | checks: first render, 9,348 nodes; update 8.3 ms |
 
-1,000 items of checks: 49 ms, 9,348 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of checks: 48 ms, 9,348 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

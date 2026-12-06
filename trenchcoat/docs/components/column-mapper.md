@@ -464,13 +464,13 @@ each change (“Ctry goes to Country”, “3 suggestions accepted”). Continue
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 199 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of columns replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | columns: first render, 2,152 nodes; update 1.5 ms |
-| 1,000 items | 131 ms | columns: first render, 21,052 nodes; update 11 ms |
+| First render | **2.8 ms** | the gallery demo's data, 199 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of columns replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 25 ms | columns: first render, 2,152 nodes; update 1.8 ms |
+| 1,000 items | 136 ms | columns: first render, 21,052 nodes; update 11 ms |
 
-1,000 items of columns: 131 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
+1,000 items of columns: 136 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

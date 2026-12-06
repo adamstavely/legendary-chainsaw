@@ -478,11 +478,11 @@ Rolling back, dismissing and reopening are said in a status region.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 89 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of series replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | series: first render, 89 nodes; update 0.7 ms |
-| 1,000 items | 3.7 ms | series: first render, 89 nodes; update 0.8 ms |
+| First render | **3.3 ms** | the gallery demo's data, 89 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of series replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.9 ms | series: first render, 89 nodes; update 0.8 ms |
+| 1,000 items | 3.2 ms | series: first render, 89 nodes; update 0.9 ms |
 
 What it renders doesn't grow with series (tested to 1,000 items).
 

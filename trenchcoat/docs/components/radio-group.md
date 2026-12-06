@@ -450,13 +450,13 @@ Visible labels name native controls. Form panels group their controls under a he
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of options replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.5 ms | options: first render, 204 nodes; update 0.6 ms |
-| 1,000 items | 49 ms | options: first render, 2,004 nodes; update 1.7 ms |
+| First render | **0.4 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of options replaced |
+| First on the page | 6.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | options: first render, 204 nodes; update 0.3 ms |
+| 1,000 items | 36 ms | options: first render, 2,004 nodes; update 1.5 ms |
 
-1,000 items of options: 49 ms, 2,004 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of options: 36 ms, 2,004 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

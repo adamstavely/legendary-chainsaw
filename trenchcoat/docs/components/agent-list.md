@@ -452,13 +452,13 @@ The groups are sections named by their headings, and each row is a button whose 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of agents replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | agents: first render, 1,822 nodes; update 3.0 ms |
-| 1,000 items | 120 ms | agents: first render, 17,842 nodes; update 27 ms |
+| First render | **1.5 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of agents replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | agents: first render, 1,822 nodes; update 2.7 ms |
+| 1,000 items | 93 ms | agents: first render, 17,842 nodes; update 26 ms |
 
-1,000 items of agents: 120 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
+1,000 items of agents: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

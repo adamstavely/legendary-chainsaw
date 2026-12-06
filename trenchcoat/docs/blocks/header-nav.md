@@ -521,7 +521,7 @@ the person's name).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | default properties, 3 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | default properties, 3 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 16 ms | default properties; includes adding its CSS to the document |
 

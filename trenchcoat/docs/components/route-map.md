@@ -449,11 +449,11 @@ route is announced through a polite status.
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of routes replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | routes: first render, 2,543 nodes; update 3.1 ms |
-| 1,000 items | 110 ms | routes: first render, 25,043 nodes; update 27 ms |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | routes: first render, 2,543 nodes; update 3.2 ms |
+| 1,000 items | 113 ms | routes: first render, 25,043 nodes; update 26 ms |
 
-1,000 items of routes: 110 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
+1,000 items of routes: 113 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

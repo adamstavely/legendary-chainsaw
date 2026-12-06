@@ -485,13 +485,13 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 225 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of agents replaced |
-| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | agents: first render, 2,169 nodes; update 1.0 ms |
-| 1,000 items | 129 ms | agents: first render, 20,394 nodes; update 10 ms |
+| First render | **3.1 ms** | the gallery demo's data, 225 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of agents replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | agents: first render, 2,169 nodes; update 1.2 ms |
+| 1,000 items | 136 ms | agents: first render, 20,394 nodes; update 11 ms |
 
-1,000 items of agents: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
+1,000 items of agents: 136 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

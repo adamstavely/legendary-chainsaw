@@ -538,8 +538,8 @@ In the short version the form's name includes “Short version”, the one field
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of claims replaced |
-| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | claims: first render, 40 nodes; update 0.1 ms |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | claims: first render, 40 nodes; update 0.0 ms |
 | 1,000 items | 0.7 ms | claims: first render, 40 nodes; update 0.1 ms |
 
 What it renders doesn't grow with claims (tested to 1,000 items).

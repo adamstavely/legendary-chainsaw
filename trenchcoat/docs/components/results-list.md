@@ -456,10 +456,10 @@ No slots: everything it shows comes from its properties.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.3 ms** | the gallery demo's data, 107 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of results replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | results: first render, 107 nodes; update 0.1 ms |
-| 1,000 items | 1.1 ms | results: first render, 107 nodes; update 0.2 ms |
+| Typical update | **0.4 ms** | one item of results replaced |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.3 ms | results: first render, 107 nodes; update 0.2 ms |
+| 1,000 items | 1.2 ms | results: first render, 107 nodes; update 0.2 ms |
 
 What it renders doesn't grow with results (tested to 1,000 items).
 

@@ -476,13 +476,13 @@ polite status message with the new peak.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
-| Typical update | **1.5 ms** | one item of runs replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | runs: first render, 736 nodes; update 12 ms |
-| 1,000 items | 175 ms | runs: first render, 6,856 nodes; update 138 ms |
+| First render | **2.1 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of runs replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | runs: first render, 736 nodes; update 11 ms |
+| 1,000 items | 176 ms | runs: first render, 6,856 nodes; update 140 ms |
 
-1,000 items of runs: 175 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
+1,000 items of runs: 176 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

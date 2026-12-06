@@ -2,20 +2,12 @@ import { html, nothing, svg } from "lit";
 
 /*
  * What <tc-context-window> draws outside its own module, to keep it under its size budget
- * (audit/shared-internals-adr.md): the number formats, its icons, and the line under the parts that adds up the last
+ * (audit/shared-internals-adr.md): its icons, and the line under the parts that adds up the last
  * compaction – what was kept, folded into a summary or dropped – with that line's CSS. Element-specific: the classes are
  * the element's own ("ui-cw__…").
  */
 
-/** 18.4K, 1.2M, 900 */
-export const tokens = (n: number) => {
-  const v = Math.max(0, n);
-  if (v >= 999_950) return `${(v / 1_000_000).toFixed(1)}M`;
-  if (v >= 1000) return `${(v / 1000).toFixed(1)}K`;
-  return `${Math.round(v)}`;
-};
-/** For numbers that stand still: 200K instead of 200.0K */
-export const plain = (n: number) => tokens(n).replace(/\.0(?=[KM]$)/, "");
+import { tokenCountPlain as plain } from "./format";
 
 /* ---------- Icons: Standard draws 12px icons with 1.4px strokes, Clean 16px ones with 1.1px strokes ---------- */
 

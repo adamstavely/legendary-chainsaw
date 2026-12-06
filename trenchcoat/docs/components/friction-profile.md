@@ -465,13 +465,13 @@ message each (“Say why deadline mode is needed.”) and focus moves to the fir
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of safeguards replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | safeguards: first render, 534 nodes; update 0.8 ms |
-| 1,000 items | 47 ms | safeguards: first render, 5,034 nodes; update 6.7 ms |
+| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of safeguards replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.1 ms | safeguards: first render, 534 nodes; update 0.3 ms |
+| 1,000 items | 31 ms | safeguards: first render, 5,034 nodes; update 2.6 ms |
 
-1,000 items of safeguards: 47 ms, 5,034 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of safeguards: 31 ms, 5,034 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

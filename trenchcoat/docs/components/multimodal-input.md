@@ -527,11 +527,11 @@ the budget”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of accept replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | accept: first render, 13 nodes; update 0.1 ms |
-| 1,000 items | 1.0 ms | accept: first render, 13 nodes; update 0.1 ms |
+| First render | **0.5 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of accept replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | accept: first render, 13 nodes; update 0.1 ms |
+| 1,000 items | 0.3 ms | accept: first render, 13 nodes; update 0.1 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 

@@ -541,10 +541,10 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.9 ms** | the gallery demo's data, 270 DOM nodes – to layout, median of 7 |
+| First render | **4.0 ms** | the gallery demo's data, 270 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of swatches replaced |
-| First on the page | 34 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | swatches: first render, 270 nodes; update 0.2 ms |
+| First on the page | 32 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | swatches: first render, 270 nodes; update 0.3 ms |
 | 1,000 items | 3.4 ms | swatches: first render, 270 nodes; update 0.2 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).

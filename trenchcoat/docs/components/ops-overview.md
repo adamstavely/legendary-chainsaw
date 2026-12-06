@@ -354,13 +354,13 @@ degraded”. Actionable tiles are buttons with the same name.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of tiles replaced |
+| First render | **1.1 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of tiles replaced |
 | First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | tiles: first render, 1,195 nodes; update 4.0 ms |
-| 1,000 items | 91 ms | tiles: first render, 11,815 nodes; update 19 ms |
+| 100 items | 7.0 ms | tiles: first render, 1,195 nodes; update 1.9 ms |
+| 1,000 items | 83 ms | tiles: first render, 11,815 nodes; update 19 ms |
 
-1,000 items of tiles: 91 ms. It renders every item, so a first render passes 50 ms (a long task) at about 550 items – page or filter longer lists.
+1,000 items of tiles: 83 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

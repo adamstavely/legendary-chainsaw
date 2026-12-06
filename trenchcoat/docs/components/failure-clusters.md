@@ -487,13 +487,13 @@ polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of clusters replaced |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | clusters: first render, 2,007 nodes; update 6.4 ms |
-| 1,000 items | 109 ms | clusters: first render, 19,647 nodes; update 45 ms |
+| First render | **1.6 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of clusters replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | clusters: first render, 2,007 nodes; update 4.5 ms |
+| 1,000 items | 113 ms | clusters: first render, 19,647 nodes; update 42 ms |
 
-1,000 items of clusters: 109 ms. It renders every item, so a first render passes 50 ms (a long task) at about 460 items – page or filter longer lists.
+1,000 items of clusters: 113 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -484,13 +484,13 @@ Pinning and archiving are announced through `role="status"`. The spinner is deco
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of sessions replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.7 ms | sessions: first render, 2,530 nodes; update 1.7 ms |
-| 1,000 items | 117 ms | sessions: first render, 25,030 nodes; update 14 ms |
+| First render | **1.8 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of sessions replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | sessions: first render, 2,530 nodes; update 2.1 ms |
+| 1,000 items | 119 ms | sessions: first render, 25,030 nodes; update 14 ms |
 
-1,000 items of sessions: 117 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
+1,000 items of sessions: 119 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

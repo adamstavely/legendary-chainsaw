@@ -467,12 +467,12 @@ through `role="status"`. While running, Re-run failed is `aria-disabled`.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 133 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tests replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.1 ms | tests: first render, 1,599 nodes; update 0.9 ms |
-| 1,000 items | 29 ms | tests: first render, 15,399 nodes; update 7.4 ms |
+| Typical update | **0.2 ms** | one item of tests replaced |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.9 ms | tests: first render, 1,599 nodes; update 0.9 ms |
+| 1,000 items | 31 ms | tests: first render, 15,399 nodes; update 7.4 ms |
 
-1,000 items of tests: 29 ms, 15,399 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tests: 31 ms, 15,399 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

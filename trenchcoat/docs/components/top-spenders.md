@@ -448,10 +448,10 @@ group labelled “Show” of toggle buttons (`aria-pressed`), and a change is co
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.5 ms** | the gallery demo's data, 140 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of spenders replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.7 ms | spenders: first render, 140 nodes; update 0.7 ms |
-| 1,000 items | 2.4 ms | spenders: first render, 140 nodes; update 1.3 ms |
+| Typical update | **0.6 ms** | one item of spenders replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | spenders: first render, 140 nodes; update 0.6 ms |
+| 1,000 items | 2.1 ms | spenders: first render, 140 nodes; update 1.0 ms |
 
 What it renders doesn't grow with spenders (tested to 1,000 items).
 

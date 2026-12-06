@@ -467,13 +467,13 @@ status region.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 142 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of criteria replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | criteria: first render, 2,422 nodes; update 6.0 ms |
-| 1,000 items | 134 ms | criteria: first render, 23,797 nodes; update 39 ms |
+| First render | **1.7 ms** | the gallery demo's data, 142 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of criteria replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | criteria: first render, 2,422 nodes; update 4.8 ms |
+| 1,000 items | 139 ms | criteria: first render, 23,797 nodes; update 41 ms |
 
-1,000 items of criteria: 134 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
+1,000 items of criteria: 139 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

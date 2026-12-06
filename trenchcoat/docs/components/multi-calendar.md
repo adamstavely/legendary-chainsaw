@@ -562,13 +562,13 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **8.7 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
-| Typical update | **1.5 ms** | one item of events replaced |
-| First on the page | 29 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | events: first render, 2,008 nodes; update 2.0 ms |
-| 1,000 items | 85 ms | events: first render, 9,208 nodes; update 8.8 ms |
+| First render | **8.5 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
+| Typical update | **1.4 ms** | one item of events replaced |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | events: first render, 2,008 nodes; update 1.7 ms |
+| 1,000 items | 84 ms | events: first render, 9,208 nodes; update 8.5 ms |
 
-1,000 items of events: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
+1,000 items of events: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

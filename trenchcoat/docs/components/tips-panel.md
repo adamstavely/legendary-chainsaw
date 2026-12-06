@@ -487,13 +487,13 @@ each action is a button with the action's text. A status region announces each a
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of tips replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | tips: first render, 498 nodes; update 2.5 ms |
-| 1,000 items | 65 ms | tips: first render, 4,848 nodes; update 12 ms |
+| First render | **1.2 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of tips replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.4 ms | tips: first render, 498 nodes; update 2.0 ms |
+| 1,000 items | 62 ms | tips: first render, 4,848 nodes; update 12 ms |
 
-1,000 items of tips: 65 ms. It renders every item, so a first render passes 50 ms (a long task) at about 770 items – page or filter longer lists.
+1,000 items of tips: 62 ms. It renders every item, so a first render passes 50 ms (a long task) at about 810 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

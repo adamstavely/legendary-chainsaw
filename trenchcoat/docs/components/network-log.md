@@ -467,13 +467,13 @@ are hidden from screen readers, since the time column says the same. A `role="st
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 176 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 176 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of requests replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.1 ms | requests: first render, 1,188 nodes; update 3.0 ms |
-| 1,000 items | 59 ms | requests: first render, 11,088 nodes; update 19 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.5 ms | requests: first render, 1,188 nodes; update 2.6 ms |
+| 1,000 items | 57 ms | requests: first render, 11,088 nodes; update 19 ms |
 
-1,000 items of requests: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 850 items – page or filter longer lists.
+1,000 items of requests: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

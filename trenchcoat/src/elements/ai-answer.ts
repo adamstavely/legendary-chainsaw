@@ -3,21 +3,37 @@ import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { keyed } from "lit/directives/keyed.js";
 import { styleMap } from "lit/directives/style-map.js";
+import { answerPassageCss, passageIcon, passagePreview, SourceViewer, type DocumentLoader, type PassageSource } from "./internal/answer-passage";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
 import type { Look } from "./internal/look";
 import { safeUrl } from "./internal/safe-url";
+import { cloudMark, sparkleMark } from "./internal/answer-mark";
+import { blockStarts, edgeOf, firstIndex, keyOf, paintWords, parse, plain, segmentsText, type Block, type Seg, type Token } from "./internal/answer-text";
+import { adoptStyles } from "./internal/styles";
+import "./message-actions";
+import type { MessageActionKey, MessageFeedbackDetail } from "./message-actions";
 import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-ai-answer> – the Lit port of src/components/ai-answer.tsx: an assistant's answer with its sources. The sources
- * pop in first, then the answer streams in word by word with citation chips. Hovering a chip previews its source and
- * lights up the matching card above (and the other way round). When it's done: copy, regenerate, thumbs up / down
- * with a reason, and follow-up questions. The answer is plain text: blank lines make paragraphs, "- " makes a list,
- * **bold**, [1] or [1,3] cite sources. Clean has no tray – one white card that also holds the last row.
+ * pop in first, then the answer streams in word by word with citation chips. Hovering a chip previews its source,
+ * lights up the matching card above and the sentence it ends; hovering a card lights up its chips and every sentence
+ * that cites it. When it's done, tc-message-actions gives copy, regenerate and thumbs up / down with a reason, and
+ * follow-up questions follow. The answer is plain text: blank lines make paragraphs, "- " makes a list, **bold**,
+ * [1] or [1,3] cite sources – or `segments`, sentences that name the ids of the sources they rely on. Clean has no
+ * tray – one white card that also holds the last row.
  *
  *   <tc-ai-answer question="Can I work from abroad?" .sources=${sources} answer="Yes [1]."></tc-ai-answer>
+ *
+ * Passage mode (it was tc-cited-answer): a source with a `quote` – or whose document the page gives in `documents` /
+ * `loadDocument` – turns its chips into disclosures. A click unfolds the quoted passage in place (`preview`, with a
+ * cancelable tc-preview-change) with the words that back the answer marked, Open source (tc-open-source; with
+ * `open-handled` the link doesn't navigate), View in document and Copy quote. View in document (a cancelable
+ * tc-source-open) opens a side sheet with the document scrolled to the passage and Previous / Next through every
+ * passage cited from it. Those parts – .ui-ans__pv, .ui-ans__pv-quote, .ui-ans__pv-view, the viewer .ui-ans__viewer with
+ * .ui-ans__vw-step, .ui-ans__vw-doc and .ui-ans__passage – are drawn by internal/answer-passage.ts.
  *
  * The typing is written straight to the DOM (data-on on each word): the element re-renders only when a new paragraph
  * or list item begins.
@@ -32,6 +48,8 @@ import { prefersReducedMotion as reducedMotion } from "./internal/util";
 const answerIcon = svg`<path d="M20 12.5a7.5 7.5 0 0 1-11.1 6.6L4 20l.9-4.4A7.5 7.5 0 1 1 20 12.5Z"></path><path d="M12.5 8.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"></path>`;
 
 export type AnswerSource = {
+  /** Names the source for `segments`, `preview`, `documents` and the events – defaults to its number ("1" for the first) */
+  id?: string;
   /** Headline of the page, message or document */
   title: string;
   /** Short name shown on the citation chip, e.g. "Notion" */
@@ -40,9 +58,35 @@ export type AnswerSource = {
   href?: string;
   /** A favicon or logo element, ideally square (cloned) */
   icon?: Element;
-  /** The passage the answer relies on – shown in the preview */
+  /** A line about the source – shown in the hover preview */
   snippet?: string;
+  /** Ready-to-show date, e.g. "Sep 12, 2026" – shown with the passage */
+  date?: string;
+  /** The passage the answer relies on: its chips then unfold it in place, with the words that back the answer marked */
+  quote?: string;
+  /** Words or phrases of the quote to mark. Without it, words the quote shares with the citing sentences are marked */
+  highlight?: string[];
+  /** Id of the full document the quote comes from, for View in document – sources that share one are its passages. Defaults to the source's id */
+  document?: string;
 };
+
+/** A sentence (or part of one) of the answer, naming the sources it relies on – the alternative to [1] in `answer` */
+export type AnswerSegment = {
+  /** The text. Spaces at the start or end are kept outside the highlight */
+  text: string;
+  /** Ids of the sources this text relies on (a source's `id`, else its number) – one chip after the text */
+  cite?: string[];
+  /** Starts a new paragraph */
+  paragraph?: boolean;
+};
+/** Loads a document's full text for View in document; the signal aborts when the viewer closes or moves on */
+export type AnswerDocumentLoader = DocumentLoader;
+/** tc-preview-change: the source whose passage is unfolded (null: closed) */
+export type AnswerPreviewChange = { preview: string | null };
+/** tc-open-source: Open source was pressed (or a source card clicked) */
+export type AnswerOpenSource = { source: AnswerSource };
+/** tc-source-open: the source whose document the viewer is about to show */
+export type AnswerSourceOpen = { sourceId: string };
 
 /** The reader's verdict: a thumb, and for a thumbs down the reason picked */
 export type AnswerFeedback = { value: "up" | "down"; reason?: string };
@@ -72,66 +116,10 @@ export type AnswerRetry = { model?: string; from: "interrupted" | "unavailable" 
 /** tc-continue: the reason the answer had stopped */
 export type AnswerContinue = { reason: AnswerInterruptReason };
 
-type Token = { i: number; kind: "word"; text: string; bold?: boolean } | { i: number; kind: "cite"; ids: number[] };
-type Block = { kind: "p"; tokens: Token[] } | { kind: "ul"; items: Token[][] };
 type Phase = "reading" | "writing" | "done" | "stopped" | "unavailable";
-type Pop = { ids: number[]; left: number; top: number; width: number };
-
-/* ---------- Parsing: paragraphs, lists, **bold** and [1] citations ---------- */
-
-function parse(text: string, sourceCount: number) {
-  let i = 0;
-  const line = (s: string) => {
-    const tokens: Token[] = [];
-    for (const part of s.split(/(\*\*[^*]+\*\*|\[\d+(?:\s*,\s*\d+)*\])/)) {
-      if (!part) continue;
-      const cite = part.match(/^\[([\d,\s]+)\]$/);
-      if (cite) {
-        const ids = cite[1]
-          .split(",")
-          .map((n) => Number(n) - 1)
-          .filter((n) => n >= 0 && n < sourceCount);
-        if (!ids.length) continue;
-        const last = tokens[tokens.length - 1];
-        // [1][3] right after each other become one chip
-        if (last?.kind === "cite") last.ids = [...new Set([...last.ids, ...ids])];
-        else tokens.push({ i: i++, kind: "cite", ids });
-        continue;
-      }
-      const bold = part.startsWith("**");
-      for (const word of (bold ? part.slice(2, -2) : part).match(/\S+\s*|\s+/g) ?? []) {
-        // Spaces before a word stick to the word in front, so only words count as steps
-        const last = tokens[tokens.length - 1];
-        if (!word.trim()) {
-          if (last?.kind === "word") last.text += word;
-          continue;
-        }
-        tokens.push({ i: i++, kind: "word", text: word, bold });
-      }
-    }
-    return tokens;
-  };
-  const blocks: Block[] = [];
-  for (const chunk of text.split(/\n\s*\n/)) {
-    const lines = chunk.split("\n").filter((l) => l.trim());
-    if (!lines.length) continue;
-    if (lines.every((l) => /^\s*[-*]\s/.test(l))) blocks.push({ kind: "ul", items: lines.map((l) => line(l.replace(/^\s*[-*]\s/, ""))) });
-    else blocks.push({ kind: "p", tokens: line(lines.join(" ")) });
-  }
-  return { blocks, total: i };
-}
+type Pop = { ids: number[]; seg: number; left: number; top: number; width: number };
 
 const messageOf = (e: unknown) => (e instanceof Error && e.message ? e.message : typeof e === "string" && e ? e : "something went wrong");
-
-/** The answer as plain text with a numbered source list, for the clipboard */
-function plain(text: string, sources: AnswerSource[]) {
-  const body = text
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\s*\[(\d+(?:\s*,\s*\d+)*)\]/g, (_, ids: string) => ` [${ids.replace(/\s/g, "")}]`)
-    .trim();
-  if (!sources.length) return body;
-  return `${body}\n\nSources:\n${sources.map((s, i) => `[${i + 1}] ${s.title}${s.href ? ` – ${s.href}` : ""}`).join("\n")}`;
-}
 
 /** The one monotonic clock: how long reading and writing took */
 const elapsed = () => performance.now();
@@ -157,139 +145,38 @@ const clockIcon = svg`<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4
 
 /* ---------- Icons ---------- */
 
-/** Standard: 24px outlined icons. Clean: 16px, thin 1px lines and solid shapes */
-const glyph = (d: string, look: Look, solid = false, extra?: string) =>
-  html`<svg viewBox=${look === "clean" ? "0 0 16 16" : "0 0 24 24"} class=${extra ? `ui-ans__glyph ${extra}` : "ui-ans__glyph"} ?data-solid=${look === "clean" && solid} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-const standardIcons = {
-  copy: "M9 9.5A1.5 1.5 0 0 1 10.5 8h8A1.5 1.5 0 0 1 20 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 9 18.5zM15 8V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H9",
-  check: "M5 12.5l4.5 4.5L19 7.5",
-  redo: "M20 12a8 8 0 1 1-2.34-5.66L20 8.5M20 4v4.5h-4.5",
-  thumb: "M7 10v10M7 10l3.6-6.3a1.9 1.9 0 0 1 3.5 1.3L13.3 9H18a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 16.6 20H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z",
-  arrow: "M5 12h14M13 6l6 6-6 6",
+/** Standard: 24px outlined icons. Clean: 16px solid shapes */
+const glyph = (d: string, look: Look, solid = false) =>
+  html`<svg viewBox=${look === "clean" ? "0 0 16 16" : "0 0 24 24"} class="ui-ans__glyph" ?data-solid=${look === "clean" && solid} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
+/** The follow-up questions' trailing arrow */
+const arrowIcon: Record<Look, string> = {
+  standard: "M5 12h14M13 6l6 6-6 6",
+  clean: "M10.85 7.65a.5.5 0 0 1 0 .7L7.2 12a.5.5 0 0 1-.7-.7L9.79 8 6.5 4.7a.5.5 0 1 1 .7-.7l3.65 3.65Z",
 };
-const cleanIcons = {
-  copy: "M5.5 2A1.5 1.5 0 0 0 4 3.5V4h5A3 3 0 0 1 12 7v5h.5a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 12.5 2h-7ZM3.5 5A1.5 1.5 0 0 0 2 6.5v6A1.5 1.5 0 0 0 3.5 14H9a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 9 5H3.5Z",
-  check: "M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Zm8.9-1.2a.5.5 0 0 0-.8-.6L7.44 9.23 6.35 8.15a.5.5 0 1 0-.7.7l1.5 1.5a.5.5 0 0 0 .76-.06l2.5-3.5Z",
-  redo: "M13 8a5 5 0 1 1-1.46-3.54M13 2.5v2.5h-2.5",
-  thumb: "M4.5 7v6.5H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1.5Zm1 6.5h5.95a1.5 1.5 0 0 0 1.47-1.2l.86-4.3A1.5 1.5 0 0 0 12.31 6.2H9.5l.42-2.08A1.4 1.4 0 0 0 7.3 3.1L5.5 6.8v6.7Z",
-  /** The follow-up questions' trailing glyph (Standard uses its arrow) */
-  arrow: "M10.85 7.65a.5.5 0 0 1 0 .7L7.2 12a.5.5 0 0 1-.7-.7L9.79 8 6.5 4.7a.5.5 0 1 1 .7-.7l3.65 3.65Z",
-};
-
-/** The cloud of the Frost Cloud illustration: puffs that melt into one shape through a soft "goo" filter */
-const PUFFS = [
-  { cx: 115, cy: 93, r: 43 },
-  { cx: 163, cy: 111, r: 39 },
-  { cx: 156, cy: 155, r: 31 },
-  { cx: 107, cy: 155, r: 35 },
-  { cx: 72, cy: 126, r: 34 },
-];
-const CORE = { x: 80, y: 100, width: 80, height: 65 };
-
-/**
- * Standard's assistant: a small blue cloud with a soft white glow along the inside of its edge, a thin light blue
- * outline and two white eyes. The eyes scan the sources while reading, follow the text while writing, and look around
- * once done.
- */
-function cloudMark(id: string) {
-  const ref = (name: string) => `${id}-${name}`;
-  const eye = (x: number, right = false) =>
-    svg`<g class=${right ? "ui-ans__eye ui-ans__eye-r" : "ui-ans__eye"}><rect x=${x} y="106" width="18" height="31" rx="9" fill=${`url(#${ref("eye")})`}></rect><rect x=${x} y="108.5" width="18" height="31" rx="9" fill="none" class="ui-ans__mark-eye-shade" stroke-width="5" filter=${`url(#${ref("blur-s")})`} clip-path=${`url(#${ref(right ? "clip-r" : "clip-l")})`}></rect></g>`;
-  return html`<svg viewBox="30 40 180 160" class="ui-ans__mark" aria-hidden="true">${svg`
-    <defs>
-      <filter id=${ref("goo")} x="0" y="0" width="240" height="240" filterUnits="userSpaceOnUse">
-        <feGaussianBlur stdDeviation="3.5"></feGaussianBlur>
-        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12"></feColorMatrix>
-      </filter>
-      <filter id=${ref("inner")} x="0" y="0" width="240" height="240" filterUnits="userSpaceOnUse">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="soft"></feGaussianBlur>
-        <feComposite in="SourceAlpha" in2="soft" operator="out" result="rim"></feComposite>
-        <feFlood style="flood-color: var(--tc-ai-answer-mark-glow)"></feFlood>
-        <feComposite in2="rim" operator="in"></feComposite>
-      </filter>
-      <filter id=${ref("blur-s")} x="0" y="0" width="240" height="240" filterUnits="userSpaceOnUse">
-        <feGaussianBlur stdDeviation="2"></feGaussianBlur>
-      </filter>
-      <filter id=${ref("outline")} x="0" y="0" width="240" height="240" filterUnits="userSpaceOnUse">
-        <feMorphology operator="dilate" radius="6"></feMorphology>
-        <feGaussianBlur stdDeviation="0.8"></feGaussianBlur>
-      </filter>
-      <g id=${ref("shape")} filter=${`url(#${ref("goo")})`}>
-        ${PUFFS.map((p) => svg`<circle cx=${p.cx} cy=${p.cy} r=${p.r}></circle>`)}
-        <rect x=${CORE.x} y=${CORE.y} width=${CORE.width} height=${CORE.height}></rect>
-      </g>
-      <mask id=${ref("mask")} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
-        <use href=${`#${ref("shape")}`} fill="#fff"></use>
-      </mask>
-      <linearGradient id=${ref("body")} x1="0" y1="50" x2="0" y2="192" gradientUnits="userSpaceOnUse">
-        <stop offset="0" style="stop-color: var(--tc-ai-answer-mark-top)"></stop>
-        <stop offset="1" style="stop-color: var(--tc-ai-answer-mark-bottom)"></stop>
-      </linearGradient>
-      <linearGradient id=${ref("eye")} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" style="stop-color: var(--tc-ai-answer-mark-eye-top)"></stop>
-        <stop offset="1" style="stop-color: var(--tc-ai-answer-mark-eye-bottom)"></stop>
-      </linearGradient>
-      <clipPath id=${ref("clip-l")}><rect x="96.5" y="106" width="18" height="31" rx="9"></rect></clipPath>
-      <clipPath id=${ref("clip-r")}><rect x="127.5" y="106" width="18" height="31" rx="9"></rect></clipPath>
-    </defs>
-    <use href=${`#${ref("shape")}`} class="ui-ans__mark-edge" filter=${`url(#${ref("outline")})`}></use>
-    <g mask=${`url(#${ref("mask")})`}>
-      <rect x="0" y="0" width="240" height="240" fill=${`url(#${ref("body")})`}></rect>
-      <use href=${`#${ref("shape")}`} filter=${`url(#${ref("inner")})`}></use>
-    </g>
-    <g class="ui-ans__eyes">${eye(96.5)}${eye(127.5, true)}</g>
-  `}</svg>`;
-}
-
-/** Clean's assistant: a solid blue sparkle with a small one beside it */
-const sparkleMark = html`<svg viewBox="0 0 16 16" class="ui-ans__mark" aria-hidden="true">${svg`<path class="ui-ans__mark-big" d="M6.5 2.2c.2 0 .36.14.4.33.53 2.6 1.4 3.48 4 4.02a.4.4 0 0 1 0 .79c-2.6.53-3.47 1.4-4 4a.4.4 0 0 1-.8 0c-.53-2.6-1.4-3.47-4-4a.4.4 0 0 1 0-.79c2.6-.54 3.47-1.42 4-4.02a.4.4 0 0 1 .4-.33Z"></path><path class="ui-ans__mark-small" d="M12 9.6c.12 0 .22.08.25.2.28 1.3.72 1.75 2.03 2.03a.25.25 0 0 1 0 .49c-1.31.28-1.75.72-2.03 2.03a.25.25 0 0 1-.5 0c-.28-1.31-.72-1.75-2.03-2.03a.25.25 0 0 1 0-.49c1.31-.28 1.75-.73 2.03-2.03a.25.25 0 0 1 .25-.2Z"></path>`}</svg>`;
+/** The finished answer's actions, as tc-message-actions draws them */
+const ACTIONS: MessageActionKey[] = ["copy", "regenerate", "feedback"];
 
 const READ_MS = 700;
 const CARD_MS = 90;
 /** New words are shown in batches at most this often */
 const REVEAL_MS = 50;
 
-/** Where each paragraph and list item starts, in order */
-function blockStarts(blocks: Block[]) {
-  const starts: number[] = [];
-  for (const b of blocks) {
-    if (b.kind === "p") {
-      if (b.tokens[0]) starts.push(b.tokens[0].i);
-    } else for (const item of b.items) if (item[0]) starts.push(item[0].i);
-  }
-  return starts.sort((a, b) => a - b);
-}
-/** One past the start of the last paragraph or item that has begun once `shown` words are out (0: none yet) */
-function edgeOf(starts: number[], shown: number) {
-  let edge = 0;
-  for (const s of starts) {
-    if (s >= shown) break;
-    edge = s + 1;
-  }
-  return edge;
-}
-/** Shows the first `shown` words (data-on) and puts the caret after the last of them (data-caret) */
-function paintWords(box: HTMLElement | null, shown: number) {
-  box?.querySelectorAll<HTMLElement>("[data-i]").forEach((el) => {
-    const i = Number(el.dataset.i);
-    if (i < shown !== el.hasAttribute("data-on")) el.toggleAttribute("data-on", i < shown);
-    if ((i === shown - 1) !== el.hasAttribute("data-caret")) el.toggleAttribute("data-caret", i === shown - 1);
-  });
-}
-const firstIndex = (b: Block) => (b.kind === "p" ? b.tokens[0]?.i : b.items[0]?.[0]?.i) ?? Infinity;
-
 let uidSeq = 0;
 
 /**
- * An assistant's answer with its sources, citation chips, actions, feedback and follow-up questions.
+ * An assistant's answer with its sources, citation chips, the quoted passages behind them, actions, feedback and follow-up questions.
  * @tag tc-ai-answer
  * @fires tc-feedback-change - The verdict changes (a thumb, a reason, clearing it, a new answer starting over); detail `{ feedback: AnswerFeedback | null }`. Cancelable: preventDefault() keeps `feedback` as it is (controlled use)
- * @fires tc-feedback - A thumb up, or a thumbs down once its reason is picked; detail `{ value: "up" | "down", reason?: string }`
+ * @fires tc-feedback - A thumb up, or a thumbs down once its reason is sent; detail `{ value: "up" | "down", reason?: string }`
  * @fires tc-follow-up - A follow-up question was picked; detail `{ question: string }`
  * @fires tc-stop - Stop was pressed while writing; detail: null
  * @fires tc-copy - The answer is on the clipboard; detail `{ text: string }`
  * @fires tc-continue - Continue on an interrupted answer; detail `{ reason }` (AnswerContinue). Cancelable – prevented, `interrupted` stays; otherwise it clears and the element waits for more text
  * @fires tc-retry - Retry on an interrupted answer, or Try now / Use <fallback> while unavailable; detail `{ model?, from }` (AnswerRetry). Cancelable – prevented, the state stays; otherwise it clears and the answer starts over
+ * @fires tc-preview-change - The unfolded passage changes; detail `{ preview: string | null }` (AnswerPreviewChange, null: closed). Cancelable: preventDefault() keeps `preview` as it is
+ * @fires tc-open-source - Open source was pressed in a passage or the viewer, or a source card was clicked; detail `{ source: AnswerSource }`
+ * @fires tc-source-open - View in document was pressed; detail `{ sourceId }` (AnswerSourceOpen). Cancelable – prevented, the viewer doesn't open (the page shows the document its own way)
+ * @fires tc-action - The button named by `actionLabel` was pressed; detail: null
  */
 export class TcAiAnswer extends TcElement {
   static override ui = "ans";
@@ -300,6 +187,8 @@ export class TcAiAnswer extends TcElement {
   @property({ attribute: false }) accessor sources: AnswerSource[] = [];
   /** The answer text – may grow while `streaming` is set */
   @property() accessor answer = "";
+  /** The answer as sentences that name the sources they rely on (by `id`) – used instead of `answer` when given */
+  @property({ attribute: false }) accessor segments: AnswerSegment[] = [];
   /** More text is still coming from your model, keep the cursor going */
   @property({ type: Boolean }) accessor streaming = false;
   /** Stream the text in; false shows it at once */
@@ -323,6 +212,18 @@ export class TcAiAnswer extends TcElement {
   @property({ attribute: false }) accessor unavailable: AnswerUnavailable | null = null;
   /** The time for the retry countdown, epoch ms – the element keeps its own clock when unset */
   @property({ type: Number }) accessor now: number | undefined = undefined;
+  /** Pages the model read while searching – shown beside the source count once the answer is done */
+  @property({ type: Number, attribute: "pages-read" }) accessor pagesRead: number | undefined = undefined;
+  /** The source whose passage is unfolded (its `id`, else its number; null: closed) */
+  @property({ attribute: false }) accessor preview: string | null = null;
+  /** The app opens sources itself (it listens to tc-open-source): links don't navigate, and passages without a link get Open source too */
+  @property({ type: Boolean, attribute: "open-handled" }) accessor openHandled = false;
+  /** A button at the end of the last row that fires tc-action, e.g. "Follow up" */
+  @property({ attribute: "action-label" }) accessor actionLabel = "";
+  /** Full text of the sources' documents, by document id (a source's `document`, else its id) – turns on View in document */
+  @property({ attribute: false }) accessor documents: Record<string, string> = {};
+  /** Loads a document's full text when `documents` doesn't have it – turns on View in document for every source */
+  @property({ attribute: false }) accessor loadDocument: AnswerDocumentLoader | undefined = undefined;
 
   /** @internal */
   @state() accessor run = 0;
@@ -342,10 +243,14 @@ export class TcAiAnswer extends TcElement {
   @state() accessor visible = 0;
   /** @internal The element's own clock for the retry countdown */
   @state() accessor clock = 0;
+  /** @internal While the passage folds away it keeps showing the last source */
+  @state() accessor lastOpen: string | null = null;
+  /** @internal The last Copy quote; `ok` is false when the clipboard refused it */
+  @state() accessor quoteCopied: { id: number; key: string; ok: boolean } | null = null;
 
   private uid = `tc-ans-${++uidSeq}`;
   private screen = new OnScreenController(this);
-  private parsed: { blocks: Block[]; total: number } = { blocks: [], total: 0 };
+  private parsed: { blocks: Block[]; total: number; segs: Seg[] } = { blocks: [], total: 0, segs: [] };
   private starts: number[] = [];
   private shown = 0;
   private progress = 0;
@@ -359,22 +264,36 @@ export class TcAiAnswer extends TcElement {
   private frame = 0;
   private loopKey = "";
   private clockTimer = 0;
+  private quoteCopies = 0;
+  private opener: HTMLElement | null = null;
   private cardRo?: { ro: ResizeObserver; card: HTMLElement; inner: HTMLElement };
+  private readonly viewer = new SourceViewer(this, {
+    uid: this.uid,
+    sources: () => this.passageSources(),
+    documents: () => this.documents,
+    load: () => this.loadDocument,
+    openHandled: () => this.openHandled,
+    answerFor: (key) => this.citingText(this.indexOf(key)),
+    onOpenSource: (e, key) => this.openSource(e, this.sources[this.indexOf(key)]),
+  });
 
   constructor() {
     super();
-    // Focus never drops to <body>: Stop gives way to the actions (Copy), the folded reasons send it back to Bad
-    // answer, a new run sends it to Stop
+    // Focus never drops to <body>: a folded passage gives it back to the chip that opened it, Stop gives way to the
+    // actions (Copy), a new run sends it to Stop
     new FocusRescueController(this, (key) => {
-      const first = this.querySelector<HTMLElement>(".ui-ans__action");
-      return (key === "stop" ? first : null) ?? this.querySelector<HTMLElement>(".ui-ans__down") ?? first ?? this.querySelector<HTMLElement>(".ui-ans__stop");
+      if (key === "preview" && this.lastOpen !== null) return this.returnTo(this.lastOpen);
+      return this.querySelector<HTMLElement>(".ui-ma__btn") ?? this.querySelector<HTMLElement>(".ui-ans__stop");
     });
     this.addEventListener("mouseleave", () => (this.hoverSource = null));
   }
 
   override connectedCallback() {
+    adoptStyles("ui-ans-passage", answerPassageCss, this.ownerDocument);
     super.connectedCallback();
-    document.addEventListener("keydown", this.onDocKey);
+    // Capture: the actions bar keeps its own Escape (it hides its tooltips) from bubbling
+    document.addEventListener("keydown", this.onDocKey, true);
+    this.addEventListener("keydown", this.onKeyDown);
     if (this.hasUpdated) {
       this.loopKey = "";
       this.requestUpdate();
@@ -383,7 +302,8 @@ export class TcAiAnswer extends TcElement {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
-    document.removeEventListener("keydown", this.onDocKey);
+    document.removeEventListener("keydown", this.onDocKey, true);
+    this.removeEventListener("keydown", this.onKeyDown);
     clearTimeout(this.readTimer);
     clearTimeout(this.copiedTimer);
     clearTimeout(this.closeTimer);
@@ -393,6 +313,41 @@ export class TcAiAnswer extends TcElement {
     this.loopKey = "";
     this.cardRo?.ro.disconnect();
     this.cardRo = undefined;
+  }
+
+  /** The answer text in use: `segments` when given, else `answer` */
+  private get text() {
+    return this.segments.length ? segmentsText(this.segments, this.sources) : this.answer;
+  }
+
+  /** The source's index for its key (-1: none) */
+  private indexOf(key: string | null | undefined) {
+    return key == null ? -1 : this.sources.findIndex((s, i) => keyOf(s, i) === key);
+  }
+
+  /** @internal The unfolded passage: `preview` when it names a source with one */
+  get openKey() {
+    const i = this.indexOf(this.preview);
+    return i >= 0 && this.hasPassage(i) ? this.preview : null;
+  }
+
+  private passageSource(s: AnswerSource, i: number): PassageSource {
+    return { key: keyOf(s, i), title: s.title, site: s.name, url: s.href, date: s.date, quote: s.quote, highlight: s.highlight, icon: s.icon, document: s.document };
+  }
+  private passageSources() {
+    return this.sources.map((s, i) => this.passageSource(s, i));
+  }
+  /** A source's chips unfold its passage when it has a quote, or its document can be shown */
+  private hasPassage(i: number) {
+    const s = this.sources[i];
+    return !!s && (!!s.quote || this.viewer.canView(this.passageSource(s, i)));
+  }
+  /** The words of the sentences that cite a source */
+  private citingText(i: number) {
+    return this.parsed.segs
+      .filter((seg) => seg.cites.has(i))
+      .map((seg) => seg.text)
+      .join(" ");
   }
 
   private get instant() {
@@ -415,21 +370,33 @@ export class TcAiAnswer extends TcElement {
   }
 
   private onDocKey = (e: KeyboardEvent) => {
-    // Esc closes the preview wherever focus is, without moving it (WCAG 1.4.13)
+    // Esc closes the hover preview wherever focus is, without moving it (WCAG 1.4.13)
     if (e.key === "Escape" && this.pop) this.pop = null;
+  };
+
+  /** Esc closes the unfolded passage and returns focus to what opened it (the viewer keeps its own Esc) */
+  private onKeyDown = (e: KeyboardEvent) => {
+    if (e.defaultPrevented || this.viewer.viewing !== null) return;
+    if (e.key === "Escape" && this.openKey !== null) {
+      e.stopPropagation();
+      this.closePreview();
+    }
   };
 
   /* ---------- Lifecycle ---------- */
 
   protected override willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
-    if (changed.has("answer") || changed.has("sources") || !this.hasUpdated) {
-      this.parsed = parse(this.answer, this.sources.length);
+    const text = this.text;
+    if (changed.has("answer") || changed.has("segments") || changed.has("sources") || !this.hasUpdated) {
+      this.parsed = parse(text, this.sources.length);
       this.starts = blockStarts(this.parsed.blocks);
     }
+    const open = this.openKey;
+    if (open !== null && open !== this.lastOpen) this.lastOpen = open;
     // A new answer (not just more of the same one) starts over; more of the same one after it finished is written on
-    if (this.prevAnswer !== null && this.answer !== this.prevAnswer) {
-      if (!this.answer.startsWith(this.prevAnswer)) {
+    if (this.prevAnswer !== null && text !== this.prevAnswer) {
+      if (!text.startsWith(this.prevAnswer)) {
         this.run++;
         this.failed = null;
       } else if (this.phase === "done" && this.progress < this.parsed.total) {
@@ -437,7 +404,7 @@ export class TcAiAnswer extends TcElement {
         this.phase = "writing";
       }
     }
-    this.prevAnswer = this.answer;
+    this.prevAnswer = text;
     // Each run: read the sources, then write
     if (this.run !== this.lastRun) this.willUpdateRun();
     this.applyTrouble(changed);
@@ -556,38 +523,53 @@ export class TcAiAnswer extends TcElement {
 
   /* ---------- Actions ---------- */
 
-  private openPop(ids: number[], el: HTMLElement) {
+  private openPop(ids: number[], el: HTMLElement, seg: number) {
     clearTimeout(this.closeTimer);
     const box = this.getBoundingClientRect();
     const r = el.getBoundingClientRect();
     const width = Math.min(300, box.width - 16);
     const left = Math.max(8, Math.min(box.width - width - 8, r.left - box.left + r.width / 2 - width / 2));
-    this.pop = { ids, left, top: r.bottom - box.top + 6, width };
+    this.pop = { ids, seg, left, top: r.bottom - box.top + 6, width };
   }
   private closePop = () => {
     clearTimeout(this.closeTimer);
     this.closeTimer = window.setTimeout(() => (this.pop = null), 140);
   };
 
-  private copy() {
-    const text = plain(this.answer, this.sources);
-    // "Copied" only once the text is on the clipboard – not when there's no clipboard or the browser refuses
-    if (!navigator.clipboard?.writeText) return;
-    navigator.clipboard.writeText(text).then(
-      () => {
-        if (!this.isConnected) return;
-        this.copied = true;
-        clearTimeout(this.copiedTimer);
-        this.copiedTimer = window.setTimeout(() => (this.copied = false), 1800);
-        this.emit("tc-copy", { text });
-      },
-      () => {},
-    );
-  }
+  /** The actions bar copied the answer: say so, and tell the page */
+  private onBarCopy = (e: CustomEvent<{ text?: string }>) => {
+    e.stopPropagation();
+    this.copied = true;
+    clearTimeout(this.copiedTimer);
+    this.copiedTimer = window.setTimeout(() => (this.copied = false), 1800);
+    this.emit("tc-copy", { text: e.detail.text ?? "" });
+  };
+  /** The actions bar's thumbs and reasons, as this element's verdict */
+  private onBarFeedback = (e: CustomEvent<MessageFeedbackDetail>) => {
+    e.stopPropagation();
+    const { feedback: value, reason } = e.detail;
+    if (!value) {
+      this.setFeedback(null);
+      return;
+    }
+    const next: AnswerFeedback = reason === undefined ? { value } : { value, reason };
+    this.setFeedback(next);
+    // A thumbs down is a verdict once its reason is sent
+    if (value === "up" || reason !== undefined) this.emit("tc-feedback", next);
+  };
   private stop() {
+    const hadFocus = this.querySelector(".ui-ans__stop")?.contains(document.activeElement) ?? false;
     this.seconds = Math.max(0.1, Math.round((elapsed() - this.started) / 100) / 10);
     this.phase = "stopped";
     this.emit("tc-stop", null);
+    // Stop gives way to the actions: focus goes to Copy once the bar has drawn its buttons
+    if (hadFocus)
+      void this.updateComplete.then(async () => {
+        const bar = this.querySelector("tc-message-actions");
+        await bar?.updateComplete;
+        const active = document.activeElement;
+        if (!active || active === document.body || active === this) bar?.querySelector<HTMLElement>(".ui-ma__btn")?.focus({ preventScroll: true });
+      });
   }
   private regenerate() {
     this.run++;
@@ -616,40 +598,104 @@ export class TcAiAnswer extends TcElement {
       this.regenerate();
     } else this.unavailable = null;
   }
-  private voteFor(value: "up" | "down") {
-    const next = this.feedback?.value === value ? null : value;
-    this.setFeedback(next ? { value: next } : null);
-    if (next === "up") this.emit("tc-feedback", { value: "up" });
+
+  /* ---------- Passages ---------- */
+
+  private setPreview(next: string | null) {
+    if (this.emit("tc-preview-change", { preview: next } satisfies AnswerPreviewChange, { cancelable: true })) this.preview = next;
   }
-  private pickReason(r: string) {
-    // The reasons fold away: focus goes back to Bad answer first
-    rescueFocus(this.querySelector(".ui-ans__reasons"), [this.querySelector(".ui-ans__down")]);
-    this.setFeedback({ value: "down", reason: r });
-    this.emit("tc-feedback", { value: "down", reason: r });
+  private togglePreview(key: string, from: HTMLElement) {
+    this.opener = from;
+    this.pop = null;
+    this.setPreview(this.openKey === key ? null : key);
+  }
+  /** Where focus goes when the passage of `key` folds: what opened it, else its first chip */
+  private returnTo(key: string) {
+    const back = this.opener;
+    if (back?.isConnected && back.getAttribute("data-source") === key) return back;
+    return this.querySelector<HTMLElement>(`.ui-ans__cite[data-source="${CSS.escape(key)}"]`);
+  }
+  private closePreview() {
+    const was = this.openKey;
+    if (was === null) return;
+    this.setPreview(null);
+    rescueFocus(this, [this.returnTo(was)]);
+  }
+  private openSource(e: Event, s: AnswerSource | undefined) {
+    if (!s) return;
+    if (this.openHandled) e.preventDefault();
+    this.emit("tc-open-source", { source: s } satisfies AnswerOpenSource);
+  }
+  private viewSource(i: number) {
+    const s = this.passageSource(this.sources[i], i);
+    if (this.emit("tc-source-open", { sourceId: s.key } satisfies AnswerSourceOpen, { cancelable: true })) this.viewer.open(s);
+  }
+  private async copyQuote(i: number) {
+    const s = this.sources[i];
+    const text = `“${s.quote ?? s.title}” – ${s.title}, ${s.name}${s.href ? ` (${s.href})` : ""}`;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Denied, or no clipboard at all (insecure page): no check, the status says so
+      ok = false;
+    }
+    if (!this.isConnected) return;
+    this.quoteCopied = { id: ++this.quoteCopies, key: keyOf(s, i), ok };
+    clearTimeout(this.copiedTimer);
+    this.copiedTimer = window.setTimeout(() => (this.quoteCopied = null), 1800);
   }
 
   /* ---------- Render ---------- */
 
-  private renderTokens(tokens: Token[], lit: Set<number>) {
+  /** Whether a sentence lights up or steps back: the chip pointed at lights its sentence; a source card lights every
+   *  sentence that cites it and the rest step back; an unfolded passage lights the sentences that cite it */
+  private segState() {
+    const { pop, hoverSource: hover } = this;
+    const segs = this.parsed.segs;
+    const open = this.indexOf(this.openKey);
+    return (seg: number): "hl" | "dim" | undefined => {
+      if (pop) return pop.seg === seg ? "hl" : undefined;
+      if (hover !== null) return segs[seg]?.cites.has(hover) ? "hl" : "dim";
+      return open >= 0 && segs[seg]?.cites.has(open) ? "hl" : undefined;
+    };
+  }
+
+  private renderTokens(tokens: Token[], lit: Set<number>, state: (seg: number) => "hl" | "dim" | undefined) {
     const sources = this.sources;
     const pop = this.pop;
+    const open = this.openKey;
     return tokens.map((t) => {
-      if (t.kind === "word") return html`<span class="ui-ans__w" data-i=${t.i} ?data-bold=${!!t.bold}>${t.text}</span>`;
+      if (t.kind === "word") {
+        const st = state(t.seg);
+        return html`<span class="ui-ans__w" data-i=${t.i} ?data-bold=${!!t.bold} ?data-hl=${st === "hl"} ?data-dim=${st === "dim"}>${t.text}</span>`;
+      }
       const first = sources[t.ids[0]];
+      // A chip whose source has a passage unfolds it
+      const at = t.ids.find((id) => this.hasPassage(id));
+      const key = at === undefined ? undefined : keyOf(sources[at], at);
       return html`<span class="ui-ans__w" data-i=${t.i}
         ><button
           type="button"
           class="ui-ans__cite"
+          data-source=${ifDefined(key)}
           ?data-lit=${t.ids.some((id) => lit.has(id))}
+          aria-expanded=${ifDefined(key === undefined ? undefined : open === key ? "true" : "false")}
+          aria-controls=${ifDefined(key === undefined ? undefined : `${this.uid}-preview`)}
           aria-describedby=${ifDefined(pop && pop.ids === t.ids ? `${this.uid}-pop` : undefined)}
-          @mouseenter=${(e: Event) => this.openPop(t.ids, e.currentTarget as HTMLElement)}
+          @mouseenter=${(e: Event) => this.openPop(t.ids, e.currentTarget as HTMLElement, t.seg)}
           @mouseleave=${this.closePop}
-          @focus=${(e: Event) => this.openPop(t.ids, e.currentTarget as HTMLElement)}
+          @focus=${(e: Event) => this.openPop(t.ids, e.currentTarget as HTMLElement, t.seg)}
           @blur=${this.closePop}
-          @click=${(e: Event) => (this.pop?.ids === t.ids ? (this.pop = null) : this.openPop(t.ids, e.currentTarget as HTMLElement))}
+          @click=${(e: Event) => {
+            const el = e.currentTarget as HTMLElement;
+            if (key !== undefined) this.togglePreview(key, el);
+            else if (this.pop?.ids === t.ids) this.pop = null;
+            else this.openPop(t.ids, el, t.seg);
+          }}
           @keydown=${(e: KeyboardEvent) => e.key === "Escape" && (this.pop = null)}
         >${first.name}${t.ids.length > 1 ? html`<span class="ui-ans__more">+${t.ids.length - 1}</span>` : nothing}<span class="ui-ans__sr">${` – ${t.ids.map((id) => sources[id].title).join("; ")}`}</span></button
-      ></span>`;
+      >${t.space ? " " : nothing}</span>`;
     });
   }
 
@@ -659,13 +705,15 @@ export class TcAiAnswer extends TcElement {
     const instant = this.instant;
     return keyed(
       `s${this.run}`,
-      html`<div class="ui-ans__sources" aria-label="Sources" role="list">
+      // With no link among the cards, the row itself takes focus so it can be scrolled from the keyboard
+      html`<div class="ui-ans__sources" aria-label="Sources" role="list" tabindex=${ifDefined(sources.some((s) => safeUrl(s.href)) ? undefined : "0")}>
         ${sources.map((s, i) => {
           const inner = html`<span class="ui-ans__site">${s.icon ? html`<span class="ui-ans__favicon">${s.icon.cloneNode(true)}</span>` : nothing}<span class="ui-ans__site-name">${s.name}</span><span class="ui-ans__num">${i + 1}</span></span><span class="ui-ans__title">${s.title}</span>`;
           const style = styleMap({ animationDelay: instant ? "0ms" : `${120 + i * CARD_MS}ms` });
+          const link = safeUrl(s.href);
           return html`<div role="listitem" class="ui-ans__source-wrap">
-            ${safeUrl(s.href)
-              ? html`<a class="ui-ans__source" ?data-lit=${lit.has(i)} style=${style} href=${ifDefined(safeUrl(s.href))} target="_blank" rel="noreferrer" @mouseenter=${() => (this.hoverSource = i)} @mouseleave=${() => (this.hoverSource = null)}>${inner}</a>`
+            ${link
+              ? html`<a class="ui-ans__source" ?data-lit=${lit.has(i)} style=${style} href=${link} target="_blank" rel="noreferrer" @click=${(e: Event) => this.openSource(e, s)} @focus=${() => (this.hoverSource = i)} @blur=${() => (this.hoverSource = null)} @mouseenter=${() => (this.hoverSource = i)} @mouseleave=${() => (this.hoverSource = null)}>${inner}</a>`
               : html`<div class="ui-ans__source" ?data-lit=${lit.has(i)} style=${style} @mouseenter=${() => (this.hoverSource = i)} @mouseleave=${() => (this.hoverSource = null)}>${inner}</div>`}
           </div>`;
         })}
@@ -676,6 +724,7 @@ export class TcAiAnswer extends TcElement {
   private renderAnswer(lit: Set<number>) {
     const { phase, visible, run } = this;
     const finished = phase === "done" || phase === "stopped";
+    const state = this.segState();
     return html`<div class="ui-ans__answer" aria-busy=${finished ? "false" : "true"}>
       ${phase === "writing" && visible === 0 ? html`<p><span class="ui-ans__caret" aria-hidden="true"></span></p>` : nothing}
       ${phase === "stopped" && visible === 0 ? html`<p class="ui-ans__empty">Stopped before answering.</p>` : nothing}
@@ -685,10 +734,41 @@ export class TcAiAnswer extends TcElement {
           firstIndex(b) >= visible
             ? nothing
             : b.kind === "p"
-              ? html`<p>${this.renderTokens(b.tokens, lit)}</p>`
-              : html`<ul>${b.items.map((item) => (item[0] && item[0].i < visible ? html`<li>${this.renderTokens(item, lit)}</li>` : nothing))}</ul>`,
+              ? html`<p>${this.renderTokens(b.tokens, lit, state)}</p>`
+              : html`<ul>${b.items.map((item) => (item[0] && item[0].i < visible ? html`<li>${this.renderTokens(item, lit, state)}</li>` : nothing))}</ul>`,
         )}`,
       )}
+    </div>`;
+  }
+
+  /** The passage that unfolds under the answer – there only when a source has one */
+  private renderPassage() {
+    if (!this.sources.some((_, i) => this.hasPassage(i))) return nothing;
+    const open = this.openKey;
+    const i = this.indexOf(open ?? this.lastOpen);
+    const s = i >= 0 && this.hasPassage(i) ? this.passageSource(this.sources[i], i) : null;
+    const copied = !!s && this.quoteCopied?.ok === true && this.quoteCopied.key === s.key;
+    return html`<div id=${`${this.uid}-preview`} class="ui-ans__pv-fold" ?data-open=${open !== null} .inert=${open === null} role="region" aria-label=${s ? `Source ${i + 1}: ${s.site}` : "Source"}>
+      <div class="ui-ans__pv-clip">
+        ${s
+          ? keyed(
+              s.key,
+              passagePreview({
+                source: s,
+                look: this.resolvedLook,
+                number: i + 1,
+                answer: this.citingText(i),
+                copied,
+                openHandled: this.openHandled,
+                canView: this.viewer.canView(s),
+                onClose: () => this.closePreview(),
+                onOpen: (e) => this.openSource(e, this.sources[i]),
+                onView: () => this.viewSource(i),
+                onCopy: () => void this.copyQuote(i),
+              }),
+            )
+          : nothing}
+      </div>
     </div>`;
   }
 
@@ -734,40 +814,40 @@ export class TcAiAnswer extends TcElement {
   }
 
   private renderFooter(status: string) {
-    const look = this.resolvedLook;
-    const icons = look === "clean" ? cleanIcons : standardIcons;
-    const finished = this.phase === "done" || this.phase === "stopped";
-    const vote = this.feedback?.value ?? null;
-    const reason = this.feedback?.reason ?? null;
-    const copied = this.copied;
-    const reasonsOpen = vote === "down" && !reason;
     if (this.phase === "unavailable") return nothing;
-    if (finished && this.hideActions) return nothing;
-    return html`
-      <div class="ui-ans__foot">
-        ${finished
-          ? html`<div class="ui-ans__actions">
-              <button type="button" class="ui-ans__action" aria-label=${copied ? "Copied" : "Copy answer"} @click=${() => this.copy()}>${glyph(copied ? icons.check : icons.copy, look, true, copied ? "ui-ans__ok" : undefined)}</button>
-              <button type="button" class="ui-ans__action ui-ans__redo" aria-label="Regenerate" @click=${() => this.regenerate()}>${glyph(icons.redo, look)}</button>
-              <button type="button" class="ui-ans__action" aria-label="Good answer" aria-pressed=${vote === "up" ? "true" : "false"} @click=${() => this.voteFor("up")}>${glyph(icons.thumb, look, true)}</button>
-              <button type="button" class="ui-ans__action ui-ans__down" aria-label="Bad answer" aria-pressed=${vote === "down" ? "true" : "false"} @click=${() => this.voteFor("down")}>${glyph(icons.thumb, look, true)}</button>
-            </div>`
-          : html`<button type="button" class="ui-ans__stop" data-focus-key="stop" @click=${() => this.stop()}><span class="ui-ans__stop-icon" aria-hidden="true"></span>Stop</button>`}
-        ${finished
-          ? keyed(
-              status,
-              html`<span class="ui-ans__status" aria-hidden="true">${status.startsWith("Answered in ")
-                ? html`<span class="ui-ans__status-lead">Answered in </span>${status.slice("Answered in ".length)}`
-                : status}</span>`,
-            )
-          : nothing}
-      </div>
-      ${this.hideActions
-        ? nothing
-        : html`<div class="ui-ans__reasons" data-open=${reasonsOpen ? "true" : "false"} .inert=${!reasonsOpen}>
-            <div>${this.feedbackReasons.map((r) => html`<button type="button" @click=${() => this.pickReason(r)}>${r}</button>`)}</div>
-          </div>`}
-    `;
+    const look = this.resolvedLook;
+    const finished = this.phase === "done" || this.phase === "stopped";
+    const actions = finished && !this.hideActions;
+    const cta = finished && this.actionLabel;
+    if (finished && !actions && !cta) return nothing;
+    return html`<div class="ui-ans__foot">
+      ${!finished
+        ? html`<button type="button" class="ui-ans__stop" data-focus-key="stop" @click=${() => this.stop()}><span class="ui-ans__stop-icon" aria-hidden="true"></span>Stop</button>`
+        : actions
+          ? html`<tc-message-actions
+              class="ui-ans__actions"
+              .look=${look}
+              label="Answer actions"
+              .quiet=${false}
+              .text=${plain(this.text, this.sources)}
+              .actions=${ACTIONS}
+              .feedback=${this.feedback?.value ?? null}
+              .reasons=${this.feedbackReasons}
+              .onRegenerate=${() => this.regenerate()}
+              @tc-copy=${this.onBarCopy}
+              @tc-feedback=${this.onBarFeedback}
+            ></tc-message-actions>`
+          : html`<span class="ui-ans__actions"></span>`}
+      ${actions
+        ? keyed(
+            status,
+            html`<span class="ui-ans__status" aria-hidden="true">${status.startsWith("Answered in ")
+              ? html`<span class="ui-ans__status-lead">Answered in </span>${status.slice("Answered in ".length)}`
+              : status}</span>`,
+          )
+        : nothing}
+      ${cta ? html`<button type="button" class="ui-ans__cta" @click=${() => this.emit("tc-action", null)}>${this.actionLabel}${passageIcon("arrow", look)}</button>` : nothing}
+    </div>`;
   }
 
   private renderPop() {
@@ -800,19 +880,21 @@ export class TcAiAnswer extends TcElement {
     const vote = this.feedback?.value ?? null;
     const reason = this.feedback?.reason ?? null;
     const lit = new Set(this.pop ? this.pop.ids : this.hoverSource !== null ? [this.hoverSource] : []);
-    const status = this.copied
-      ? "Copied"
-      : failed
-        ? `Couldn't regenerate: ${failed}`
-        : vote === "up" || reason
-          ? "Thanks for the feedback"
-          : vote === "down"
-            ? "What went wrong?"
-            : phase === "stopped"
-              ? this.interrupted
-                ? (INTERRUPTED[this.interrupted.reason] ?? INTERRUPTED.stopped).status
-                : "Stopped"
-              : `Answered in ${this.seconds}s`;
+    const quote = this.quoteCopied ? (this.quoteCopied.ok ? "Quote copied" : "Couldn't copy the quote") : "";
+    const interrupted = this.interrupted ? (INTERRUPTED[this.interrupted.reason] ?? INTERRUPTED.stopped) : null;
+    // How the answer ended – what the status region says (the actions bar announces its own copy and feedback)
+    const result = phase === "stopped" ? (interrupted ? interrupted.status : "Stopped") : `Answered in ${this.seconds}s`;
+    const status =
+      quote ||
+      (this.copied
+        ? "Copied"
+        : failed
+          ? `Couldn't regenerate: ${failed}`
+          : vote === "up" || reason
+            ? "Thanks for the feedback"
+            : vote === "down"
+              ? "What went wrong?"
+              : result);
     const unavailable = this.unavailable;
     const label =
       phase === "unavailable"
@@ -822,24 +904,29 @@ export class TcAiAnswer extends TcElement {
           : phase === "writing"
             ? "Writing"
             : "Answer";
-    // Said once per change: the trouble in words, else the finished status
-    const spoken = unavailable ? this.unavailableSaid(unavailable) : finished && !failed ? (this.interrupted ? (this.interrupted.message ?? (INTERRUPTED[this.interrupted.reason] ?? INTERRUPTED.stopped).said) : status) : "";
-    const icons = clean ? cleanIcons : standardIcons;
+    const count = this.sources.length;
+    const meta = finished && this.pagesRead !== undefined ? `${count} ${count === 1 ? "source" : "sources"} · ${this.pagesRead} ${this.pagesRead === 1 ? "page" : "pages"} read` : "";
+    // Said once per change: a copied quote, the trouble in words, else how the answer ended
+    const spoken =
+      quote ||
+      (unavailable ? this.unavailableSaid(unavailable) : finished && !failed ? (this.interrupted ? (this.interrupted.message ?? interrupted!.said) : result) : "");
 
     const content = html`<div class="ui-ans__inner">
       ${unavailable ? nothing : this.renderSources(lit)}
       <div class="ui-ans__label">
         ${clean ? sparkleMark : cloudMark(this.uid)}
         ${keyed(label, html`<span class="ui-ans__label-text">${label}${!finished && !unavailable ? html`<span class="ui-ans__shine" aria-hidden="true"><span>${label}</span></span>` : nothing}</span>`)}
+        ${meta ? html`<span class="ui-ans__meta">${meta}</span>` : nothing}
       </div>
       ${unavailable ? nothing : this.renderAnswer(lit)}
+      ${unavailable ? nothing : this.renderPassage()}
       ${this.renderNotice()}
       ${phase === "done" && this.followUps.length
         ? html`<div class="ui-ans__follow">
             <span class="ui-ans__follow-label">Related</span>
             ${this.followUps.map(
               (q, i) => html`<button type="button" class="ui-ans__follow-item" style=${styleMap({ animationDelay: `${this.instant ? 0 : 80 + i * 60}ms` })} @click=${() => this.emit("tc-follow-up", { question: q })}>
-                <span>${q}</span>${glyph(icons.arrow, look, true)}
+                <span>${q}</span>${glyph(arrowIcon[look], look, true)}
               </button>`,
             )}
           </div>`
@@ -852,8 +939,9 @@ export class TcAiAnswer extends TcElement {
     return html`
       ${clean ? html`<div class="ui-ans__card">${head}<div class="ui-ans__body">${content}</div>${footer}</div>` : html`${head}<div class="ui-ans__card">${content}</div>${footer}`}
       <span class="ui-ans__sr" role="status">${spoken}</span>
-      <span class="ui-ans__sr" role="alert">${finished && failed ? status : ""}</span>
+      <span class="ui-ans__sr" role="alert">${finished && failed ? `Couldn't regenerate: ${failed}` : ""}</span>
       ${this.renderPop()}
+      ${this.viewer.rendered ? this.viewer.render(look) : nothing}
     `;
   }
 
@@ -903,6 +991,7 @@ export class TcAiAnswer extends TcElement {
 [data-ui="ans"] a:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* Source cards sit in a scroller that would clip an outside ring */
 [data-ui="ans"] .ui-ans__source:focus-visible { outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
+.ui-ans__sources:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
 .ui-ans__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The white card */
 :where([data-look="standard"], [data-look="standard"] *).ui-ans__card {
@@ -1204,6 +1293,12 @@ a:where([data-look="clean"], [data-look="clean"] *).ui-ans__source:hover { backg
 }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__cite:hover,
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__cite[data-lit] { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
+/* The open passage's chip: the selected fill with a ≥ 3:1 ring */
+.ui-ans__cite[aria-expanded="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
+/* The sentence a chip ends lights up; pointing at a source card, sentences that don't cite it step back – muted, still readable */
+.ui-ans__w { border-radius: var(--tc-radius-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard); }
+.ui-ans__w[data-hl] { background: var(--tc-accent-highlight); color: var(--tc-text-primary); }
+.ui-ans__w[data-dim] { color: var(--tc-text-muted); }
 /* "+2" in the chip's own colour – opacity took it below 4.5:1 */
 .ui-ans__more { font-variant-numeric: tabular-nums; }
 /* Preview of the cited source */
@@ -1296,57 +1391,22 @@ a:where([data-look="clean"], [data-look="clean"] *).ui-ans__source:hover { backg
 }
 .ui-ans__follow-item .ui-ans__glyph { color: var(--tc-icon-muted); transition: transform var(--tc-duration-base) var(--tc-ease-move), color var(--tc-duration-fast) var(--tc-ease-standard); }
 :where([data-look="standard"], [data-look="standard"] *).ui-ans__follow-item:hover .ui-ans__glyph { color: var(--tc-text-primary); transform: translateX(3px); }
-/* The tray below the card */
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); height: 42px; padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5); }
+/* The tray below the card: the actions bar (its feedback row unfolds under it), the status and the action */
+.ui-ans__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: start; column-gap: var(--tc-space-3); }
+:where([data-look="standard"], [data-look="standard"] *).ui-ans__foot { min-height: 42px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-1-5); }
+.ui-ans__foot > :not(.ui-ans__actions) { align-self: start; display: inline-flex; align-items: center; min-height: var(--tc-control-h-sm); }
+:where([data-look="clean"], [data-look="clean"] *).ui-ans__foot > :not(.ui-ans__actions) { min-height: var(--tc-control-h-md); }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__follow-item:hover .ui-ans__glyph { color: var(--tc-text-primary); transform: translateX(2px); }
 /* The last row inside the card */
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  height: 44px;
-  padding: 0 var(--tc-space-3) 0 var(--tc-space-2);
+  min-height: 44px;
+  padding: var(--tc-space-1-5) var(--tc-space-3) var(--tc-space-1-5) var(--tc-space-2);
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
-.ui-ans__actions { display: flex; gap: var(--tc-space-0-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__action {
-  display: grid;
-  place-items: center;
-  width: var(--tc-control-h-md);
-  height: var(--tc-control-h-md);
-  border-radius: var(--tc-control-radius-md);
-  color: var(--tc-text-muted);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-  animation: ui-ans-fade var(--tc-duration-slow) var(--tc-ease-move) both;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__action {
-  display: grid;
-  place-items: center;
-  width: var(--tc-control-h-md);
-  height: var(--tc-control-h-md);
-  border-radius: var(--tc-control-radius-md);
-  color: var(--tc-icon-muted);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
-  animation: ui-ans-fade var(--tc-duration-slow) var(--tc-ease-move) both;
-}
-.ui-ans__action:nth-child(2) { animation-delay: 40ms; }
-.ui-ans__action:nth-child(3) { animation-delay: var(--tc-duration-instant); }
-.ui-ans__action:nth-child(4) { animation-delay: var(--tc-duration-quick); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__action:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-/* Pressed: the selected fill with a ≥ 3:1 ring, the accent, and (Standard) a filled glyph */
-.ui-ans__action[aria-pressed="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__action[aria-pressed="true"] .ui-ans__glyph { fill: currentColor; fill-opacity: 0.16; }
 :where([data-look="standard"], [data-look="standard"] *).ui-ans__glyph { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__action:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__glyph[data-solid] { fill: currentColor; stroke: none; }
-.ui-ans__down .ui-ans__glyph { transform: scaleY(-1); }
-.ui-ans__redo:active .ui-ans__glyph { transform: rotate(120deg); transition: transform var(--tc-duration-slow) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__ok { stroke: var(--tc-status-success-solid) !important; stroke-width: 2.2 !important; animation: ui-ans-chip var(--tc-duration-moderate) var(--tc-ease-move) both; }
 :where([data-look="standard"], [data-look="standard"] *).ui-ans__status { font-size: var(--tc-font-size-sm); white-space: nowrap; color: var(--tc-text-muted); animation: ui-ans-fade var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__ok { color: var(--tc-status-success-fg); animation: ui-ans-chip var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__action:has(.ui-ans__ok) { color: var(--tc-status-success-fg); }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__status { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); white-space: nowrap; color: var(--tc-text-muted); animation: ui-ans-fade var(--tc-duration-moderate) var(--tc-ease-move) both; }
 @container (max-width: 330px) {
   .ui-ans__status-lead { display: none; }
@@ -1384,28 +1444,6 @@ a:where([data-look="clean"], [data-look="clean"] *).ui-ans__source:hover { backg
 }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__stop:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__stop-icon { width: 8px; height: 8px; margin: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-2xs); background: var(--tc-text-primary); }
-/* Reasons after a thumbs down fold out below */
-.ui-ans__reasons { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-.ui-ans__reasons[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
-/* 4px of room above (taken back with the margin) so the outline and focus ring of the chips aren't cut off */
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__reasons > div { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); min-height: 0; overflow: hidden; margin-top: -4px; padding: var(--tc-space-1) var(--tc-space-1-5) 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__reasons[data-open="true"] > div { padding-bottom: var(--tc-space-2); }
-/* Reasons: Button's secondary (small in Standard, the default size in Clean) */
-.ui-ans__reasons button {
-  height: var(--tc-control-h-sm);
-  padding: 0 var(--tc-control-px-sm);
-  border-radius: var(--tc-control-radius-sm);
-  background: var(--tc-action-secondary-bg);
-  box-shadow: var(--tc-action-secondary-shadow);
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  color: var(--tc-action-secondary-fg);
-  transition: color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
-}
-.ui-ans__reasons button:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__reasons > div { display: flex; flex-wrap: wrap; gap: var(--tc-space-2); min-height: 0; overflow: hidden; margin-top: -4px; padding: var(--tc-space-1) var(--tc-space-3) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__reasons[data-open="true"] > div { padding-bottom: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__reasons button { height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); }
 /* Shine over the working label: a soft band (a mask) moves across by transform while the light copy of the text
    inside it moves back, so the letters stay put – composited, no repaint per frame */
 .ui-ans__shine {
@@ -1440,10 +1478,7 @@ a:where([data-look="clean"], [data-look="clean"] *).ui-ans__source:hover { backg
 }
 /* Touch screens: bigger tap targets – the citation chips keep their size but get a larger invisible hit area */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__action { width: 40px; height: 40px; border-radius: var(--tc-radius-lg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__foot { height: 48px; }
 :where([data-look="standard"], [data-look="standard"] *).ui-ans__stop { height: 36px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__reasons button { height: 36px; padding: 0 var(--tc-space-3); }
 :where([data-look="standard"], [data-look="standard"] *).ui-ans__follow-item { min-height: 46px; }
 .ui-ans__cite { position: relative; }
 .ui-ans__cite::after { content: ""; position: absolute; inset: -10px -4px; }
@@ -1456,10 +1491,7 @@ a:where([data-look="clean"], [data-look="clean"] *).ui-ans__source:hover { backg
 }
 /* Touch screens: bigger tap targets – the citation chips keep their size but get a larger invisible hit area */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__action { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__foot { height: 52px; }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__stop { height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__reasons button { height: 34px; padding: 0 var(--tc-space-3); }
 :where([data-look="clean"], [data-look="clean"] *).ui-ans__follow-item { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {

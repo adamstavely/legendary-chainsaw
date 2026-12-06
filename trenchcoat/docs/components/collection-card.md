@@ -354,11 +354,11 @@ use their `alt`; give `alt=""` when the words say the same. Live previews are in
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 51 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 4.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.8 ms | items: first render, 215 nodes; update 1.1 ms |
-| 1,000 items | 10 ms | items: first render, 2,015 nodes; update 2.8 ms |
+| First render | **2.3 ms** | the gallery demo's data, 51 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of items replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.1 ms | items: first render, 215 nodes; update 1.0 ms |
+| 1,000 items | 10 ms | items: first render, 2,015 nodes; update 2.7 ms |
 
 1,000 items of items: 10 ms, 2,015 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

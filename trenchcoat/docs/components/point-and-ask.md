@@ -42,7 +42,7 @@ works without a pointer.
 ### When not to use
 
 - Changing part of an image – use [Edit Region](edit-region.md).
-- Asking about text with citations to sources – use [Cited Answer](cited-answer.md).
+- Asking about text with citations to sources – use [AI Answer](ai-answer.md).
 - Leaving notes on a design for people, not a model – use [Comment Thread](comment-thread.md).
 
 ## Anatomy
@@ -509,11 +509,11 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of marks replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | marks: first render, 2,255 nodes; update 1.6 ms |
-| 1,000 items | 85 ms | marks: first render, 22,055 nodes; update 7.5 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | marks: first render, 2,255 nodes; update 1.4 ms |
+| 1,000 items | 85 ms | marks: first render, 22,055 nodes; update 8.2 ms |
 
 1,000 items of marks: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 
@@ -554,5 +554,5 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 - [Edit Region](edit-region.md) – Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 - [Image Grid](image-grid.md) – Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Comment Thread](comment-thread.md) – One comment with replies – an assistant reports what it did, folds open details and answers @mentions

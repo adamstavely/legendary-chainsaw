@@ -513,9 +513,9 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | First render | **0.9 ms** | the gallery demo's data, 72 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of data replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | data: first render, 72 nodes; update 0.2 ms |
-| 1,000 items | 0.8 ms | data: first render, 72 nodes; update 0.2 ms |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | data: first render, 72 nodes; update 0.2 ms |
+| 1,000 items | 1.3 ms | data: first render, 72 nodes; update 0.3 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

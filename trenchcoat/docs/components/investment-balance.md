@@ -441,11 +441,11 @@ cleared”. The column names and bars repeat what the options say, so they're hi
 | --- | --- | --- |
 | First render | **3.4 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
 | Typical update | **1.6 ms** | one item of tiers replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 36 ms | tiers: first render, 2,429 nodes; update 16 ms |
-| 1,000 items | 347 ms | tiers: first render, 24,029 nodes; update 272 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 37 ms | tiers: first render, 2,429 nodes; update 17 ms |
+| 1,000 items | 345 ms | tiers: first render, 24,029 nodes; update 278 ms |
 
-1,000 items of tiers: 347 ms. It renders every item, so a first render passes 50 ms (a long task) at about 140 items – page or filter longer lists.
+1,000 items of tiers: 345 ms. It renders every item, so a first render passes 50 ms (a long task) at about 140 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -485,9 +485,9 @@ integration tile has its name as text.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | default properties, 430 DOM nodes – to layout, median of 7 |
+| First render | **4.2 ms** | default properties, 430 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 30 ms | default properties; includes adding its CSS to the document |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -477,11 +477,11 @@ every number, with a caption. Switching the dimension and picking a slice are co
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of entries replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | entries: first render, 66 nodes; update 0.5 ms |
-| 1,000 items | 2.6 ms | entries: first render, 66 nodes; update 1.0 ms |
+| First render | **1.0 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of entries replaced |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.3 ms | entries: first render, 66 nodes; update 0.2 ms |
+| 1,000 items | 0.9 ms | entries: first render, 66 nodes; update 0.3 ms |
 
 What it renders doesn't grow with entries (tested to 1,000 items).
 

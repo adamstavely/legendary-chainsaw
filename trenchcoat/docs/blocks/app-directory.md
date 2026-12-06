@@ -480,9 +480,9 @@ alert. One status region, there from the start, announces each change: "Slack co
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | default properties, 256 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| First render | **2.4 ms** | default properties, 256 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

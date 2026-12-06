@@ -465,11 +465,11 @@ clipboard.”, “Changes saved.”, “Changes discarded.” – and failures a
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 46 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | the gallery demo's data, 46 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of timeZones replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | timeZones: first render, 46 nodes; update 0.5 ms |
-| 1,000 items | 2.1 ms | timeZones: first render, 46 nodes; update 0.5 ms |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | timeZones: first render, 46 nodes; update 0.5 ms |
+| 1,000 items | 2.4 ms | timeZones: first render, 46 nodes; update 0.5 ms |
 
 What it renders doesn't grow with timeZones (tested to 1,000 items).
 

@@ -512,13 +512,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 208 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 208 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of facets replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 25 ms | facets: first render, 3,305 nodes; update 5.2 ms |
-| 1,000 items | 159 ms | facets: first render, 32,645 nodes; update 35 ms |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | facets: first render, 3,305 nodes; update 4.5 ms |
+| 1,000 items | 155 ms | facets: first render, 32,645 nodes; update 35 ms |
 
-1,000 items of facets: 159 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
+1,000 items of facets: 155 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -481,13 +481,13 @@ a tick, a cross, a dash or a dot.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of runs replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| First render | **1.8 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of runs replaced |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
 | 100 items | 2.0 ms | runs: first render, 157 nodes; update 0.7 ms |
-| 1,000 items | 1.8 ms | runs: first render, 157 nodes; update 0.8 ms |
+| 1,000 items | 1.7 ms | runs: first render, 157 nodes; update 0.7 ms |
 
-1,000 items of runs: 1.8 ms, 157 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of runs: 1.7 ms, 157 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

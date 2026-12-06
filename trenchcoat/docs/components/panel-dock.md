@@ -501,13 +501,13 @@ closes the focused tab. Closing an item is announced.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 53 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | items: first render, 1,120 nodes; update 1.6 ms |
-| 1,000 items | 65 ms | items: first render, 11,020 nodes; update 6.3 ms |
+| First render | **0.7 ms** | the gallery demo's data, 53 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of items replaced |
+| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.0 ms | items: first render, 1,120 nodes; update 1.2 ms |
+| 1,000 items | 59 ms | items: first render, 11,020 nodes; update 6.2 ms |
 
-1,000 items of items: 65 ms. It renders every item, so a first render passes 50 ms (a long task) at about 770 items – page or filter longer lists.
+1,000 items of items: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 840 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

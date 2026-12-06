@@ -551,10 +551,10 @@ changed makes the control invalid.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.3 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of messages replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | messages: first render, 1,051 nodes; update 1.8 ms |
-| 1,000 items | 72 ms | messages: first render, 9,601 nodes; update 9.3 ms |
+| Typical update | **0.4 ms** | one item of messages replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | messages: first render, 1,051 nodes; update 1.6 ms |
+| 1,000 items | 72 ms | messages: first render, 9,601 nodes; update 9.1 ms |
 
 1,000 items of messages: 72 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
 

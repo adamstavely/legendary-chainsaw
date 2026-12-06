@@ -487,13 +487,13 @@ The keys are a list labelled by the heading. Each hidden value is read as "Key h
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of keys replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | keys: first render, 2,419 nodes; update 5.8 ms |
-| 1,000 items | 124 ms | keys: first render, 24,019 nodes; update 39 ms |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | keys: first render, 2,419 nodes; update 4.6 ms |
+| 1,000 items | 117 ms | keys: first render, 24,019 nodes; update 39 ms |
 
-1,000 items of keys: 124 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of keys: 117 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

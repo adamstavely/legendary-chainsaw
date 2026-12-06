@@ -4,7 +4,7 @@
 
 # JSON Viewer
 
-**AI & chat** · New
+**Workspace & sessions** · New
 
 A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog
 
@@ -514,13 +514,13 @@ Follows the WAI-ARIA [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.4 ms** | the gallery demo's data, 461 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of flags replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.8 ms | flags: first render, 560 nodes; update 1.4 ms |
-| 1,000 items | 18 ms | flags: first render, 1,460 nodes; update 4.1 ms |
+| First render | **5.5 ms** | the gallery demo's data, 461 DOM nodes – to layout, median of 7 |
+| Typical update | **1.4 ms** | one item of flags replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.0 ms | flags: first render, 560 nodes; update 1.4 ms |
+| 1,000 items | 12 ms | flags: first render, 1,460 nodes; update 3.1 ms |
 
-1,000 items of flags: 18 ms, 1,460 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of flags: 12 ms, 1,460 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

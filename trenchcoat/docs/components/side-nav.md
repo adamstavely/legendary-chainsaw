@@ -500,13 +500,13 @@ collapse button says whether the bar is open (`aria-expanded`), and folding anno
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of items replaced |
-| First on the page | 4.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.8 ms | items: first render, 957 nodes; update 3.1 ms |
-| 1,000 items | 44 ms | items: first render, 9,446 nodes; update 21 ms |
+| First render | **1.6 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of items replaced |
+| First on the page | 5.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.4 ms | items: first render, 957 nodes; update 3.2 ms |
+| 1,000 items | 40 ms | items: first render, 9,446 nodes; update 16 ms |
 
-1,000 items of items: 44 ms, 9,446 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 40 ms, 9,446 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

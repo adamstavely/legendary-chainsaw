@@ -532,19 +532,19 @@ tokens”), and the chosen one is `aria-selected`. Extended thinking and Web sea
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of models replaced |
-| First on the page | 29 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | models: first render, 2,235 nodes; update 2.8 ms |
-| 1,000 items | 108 ms | models: first render, 21,810 nodes; update 15 ms |
+| First render | **2.9 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of models replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | models: first render, 2,235 nodes; update 2.2 ms |
+| 1,000 items | 112 ms | models: first render, 21,810 nodes; update 16 ms |
 
-1,000 items of models: 108 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
+1,000 items of models: 112 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
-- At rest with the demo's data: **22 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
+- At rest with the demo's data: **21 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame`, `requestAnimationFrame, cancelled` (internal/controllers – RollingController).
 - Timers: `setTimeout`.
 - Stops or pauses under reduced motion.

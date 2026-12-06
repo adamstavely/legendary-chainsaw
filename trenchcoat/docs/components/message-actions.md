@@ -587,13 +587,13 @@ this”; Undo announces “Report withdrawn”. Undo stays while focus is on it,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 150 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of refinements replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | refinements: first render, 244 nodes; update 0.1 ms |
-| 1,000 items | 6.5 ms | refinements: first render, 1,144 nodes; update 0.9 ms |
+| First render | **3.5 ms** | the gallery demo's data, 150 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of refinements replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.7 ms | refinements: first render, 244 nodes; update 0.6 ms |
+| 1,000 items | 11 ms | refinements: first render, 1,144 nodes; update 1.3 ms |
 
-1,000 items of refinements: 6.5 ms, 1,144 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of refinements: 11 ms, 1,144 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

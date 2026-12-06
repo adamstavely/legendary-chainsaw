@@ -59,7 +59,7 @@ empty string hides it.
 ### When not to use
 
 - One file – use [File Summary](file-summary.md), which knows pages, timestamps and file types.
-- An answer to a question someone asked – use [AI Answer](ai-answer.md) or [Cited Answer](cited-answer.md).
+- An answer to a question someone asked – use [AI Answer](ai-answer.md).
 - Conclusions a person wrote themselves, kept apart from the model's – use [Synthesis Notes](synthesis-notes.md).
 
 ## Anatomy
@@ -565,11 +565,11 @@ its placeholder.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of sources replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | sources: first render, 114 nodes; update 0.2 ms |
-| 1,000 items | 1.4 ms | sources: first render, 114 nodes; update 0.3 ms |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | sources: first render, 114 nodes; update 0.2 ms |
+| 1,000 items | 1.3 ms | sources: first render, 114 nodes; update 0.2 ms |
 
 What it renders doesn't grow with sources (tested to 1,000 items).
 
@@ -615,7 +615,6 @@ What it renders doesn't grow with sources (tested to 1,000 items).
 
 - [File Summary](file-summary.md) – What's in a file without opening it – an AI summary that streams in, key points citing their pages or times, the people, organisations, dates and amounts it mentions, and Copy, Regenerate and Open file
 - [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
 - [Synthesis Notes](synthesis-notes.md) – Your own conclusions, assumptions and open questions, kept apart from the model's output and exported with where they came from
 
 ## Changelog

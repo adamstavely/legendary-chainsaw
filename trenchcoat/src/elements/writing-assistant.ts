@@ -1,21 +1,25 @@
 import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
-import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
+import "./chat-composer";
+import type { ChatDictationSession } from "./chat-composer";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { OffScreenController } from "./internal/controllers";
+import "./prompt-starters";
+import type { PromptStarterPick } from "./prompt-starters";
 
 /*
- * <tc-writing-assistant> – the Lit port of src/components/writing-assistant.tsx: a compact AI chat card. A soft
- * pink-violet-blue glow behind a welcome line, suggestion chips, a prompt field and a mic button. Pick a suggestion,
- * type, or dictate: the words appear live in the field, and once you stop speaking the finished text waits there for
- * you to send. Replies stream in word by word. Dictation uses the browser's speech recognition where available; with
- * `demo` a short simulated take stands in. Clean is one white card with the gradient kept as a small accent.
+ * <tc-writing-assistant> – a compact AI chat card. A soft pink-violet-blue glow behind a welcome line and suggestions
+ * (tc-prompt-starters), with the library's message box (tc-chat-composer) at the bottom: pick a suggestion, type, or
+ * dictate – the heard words show in the field while you speak, and nothing is sent until you send it. Replies stream
+ * in word by word. Dictation uses the browser's speech recognition where available; with `demo` (or
+ * `speech="simulate"`) a short simulated take stands in. Clean is one white card with the gradient kept as a small
+ * accent. The composer is set up for a small card: one model, no attachments, apps, project or approval.
  *
  *   <tc-writing-assistant .respond=${(message) => fetchReply(message)}></tc-writing-assistant>
  *
- * The conversation is `messages` and the field's text is `draft`; every change fires a cancelable
+ * The conversation is `messages` and the composer's text is `draft`; every change fires a cancelable
  * `tc-messages-change` ({ messages }) or `tc-draft-change` ({ draft }) – call preventDefault() to keep control of the
  * value yourself.
  */
@@ -27,6 +31,8 @@ export type ChatDraftChange = { draft: string };
 export type WritingAssistantRespond = (message: string, context: { signal: AbortSignal; history: ChatMessage[] }) => string | Promise<string>;
 
 const NO_MESSAGES: ChatMessage[] = [];
+/** The composer's models: none, so it has no model switch to show */
+const NO_MODELS: [] = [];
 /* The header's icon: a sparkle with a small one beside it */
 const headIcon = svg`<path d="M10 3.5c.5 3.6 2 5.1 5.6 5.6-3.6.5-5.1 2-5.6 5.6-.5-3.6-2-5.1-5.6-5.6 3.6-.5 5.1-2 5.6-5.6Z"></path><path d="M18 14v6M15 17h6"></path>`;
 
@@ -55,16 +61,6 @@ const warnSampleReplies = () => {
   );
 };
 
-// What a recognition error means for the user; errors without a message (no speech, aborted) just stop listening
-const dictationError = (error: string) =>
-  error === "not-allowed" || error === "service-not-allowed"
-    ? "Microphone access was blocked."
-    : error === "network"
-      ? "Dictation needs a network connection."
-      : error === "audio-capture"
-        ? "No microphone was found."
-        : "";
-
 // Minimal typing for the Web Speech API, which isn't in the DOM lib yet
 type Recognition = {
   lang: string;
@@ -77,17 +73,56 @@ type Recognition = {
   onend: (() => void) | null;
   onerror: ((e: { error: string }) => void) | null;
 };
+type RecognitionCtor = new () => Recognition;
+/** The browser's speech recognition, where it has one */
+const speechRecognition = () => {
+  if (typeof window === "undefined") return undefined;
+  const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition;
+};
 
-/** One line of the prompt and the field's padding: it grows up to four lines, then scrolls */
-const FIELD = { standard: { line: 21, pad: 19 }, clean: { line: 20, pad: 8 } };
+/** The composer's live dictation, on the browser's speech recognition: it listens until the composer's signal aborts
+ *  (Use recording, Discard, removal); a blocked or missing microphone rejects, which the composer reports */
+const browserDictation =
+  (Ctor: RecognitionCtor) =>
+  ({ onTranscript, onLevel, signal }: ChatDictationSession) =>
+    new Promise<void>((resolve, reject) => {
+      const rec = new Ctor();
+      rec.lang = navigator.language || "en-US";
+      rec.interimResults = true;
+      rec.continuous = true;
+      let final = "";
+      rec.onresult = (e) => {
+        let heard = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const r = e.results[i];
+          if (r.isFinal) final += r[0].transcript;
+          else heard += r[0].transcript;
+        }
+        onTranscript(`${final}${heard}`);
+        // No input level from the speech API: each result moves the trace
+        onLevel(heard ? 0.8 : 0.4);
+      };
+      // No speech or a stop of our own just ends the take; anything else (no mic access, no service) is an error
+      rec.onerror = (e) => (e.error === "no-speech" || e.error === "aborted" ? resolve() : reject(new Error(e.error)));
+      rec.onend = () => resolve();
+      signal.addEventListener("abort", () => rec.abort(), { once: true });
+      try {
+        rec.start();
+      } catch (error) {
+        reject(error instanceof Error ? error : new Error(String(error)));
+      }
+    });
+/** Where the browser has no speech recognition (and the card isn't a demo): the composer says dictation didn't work */
+const noDictation = () => Promise.reject(new Error("Speech recognition isn't supported in this browser."));
 
 let instances = 0;
 
 /**
- * A compact AI chat card with suggestions, a growing prompt field and dictation.
+ * A compact AI chat card with suggestions, the chat composer and dictation.
  * @tag tc-writing-assistant
  * @fires tc-messages-change - A message was added or the chat was reset ({ messages }: ChatMessagesChange, the whole conversation); cancelable
- * @fires tc-draft-change - The text in the prompt field changed ({ draft }: ChatDraftChange); cancelable
+ * @fires tc-draft-change - The text in the composer changed ({ draft }: ChatDraftChange); cancelable
  */
 export class TcWritingAssistant extends TcElement {
   static override ui = "wa";
@@ -98,9 +133,9 @@ export class TcWritingAssistant extends TcElement {
   @property() accessor tagline = "Your writing companion.";
   /** Big line on the welcome screen */
   @property() accessor greeting = "What should we write?";
-  /** Chips on the welcome screen; picking one sends it as a message */
+  /** Suggestions on the welcome screen (tc-prompt-starters); choosing one sends it, → puts it in the composer to edit first */
   @property({ attribute: false }) accessor suggestions: string[] = ["Polish my email", "Make it shorter", "Fix the tone", "Draft a reply"];
-  /** Text in the empty prompt field */
+  /** Text in the empty composer */
   @property() accessor placeholder = "Ask anything…";
   /**
    * Your answer for a message – return text or a promise of text. A rejected promise shows an error and lets the
@@ -110,7 +145,7 @@ export class TcWritingAssistant extends TcElement {
   @property({ attribute: false }) accessor respond: WritingAssistantRespond | undefined = undefined;
   /** The conversation. Changed by the element unless a tc-messages-change listener calls preventDefault() */
   @property({ attribute: false }) accessor messages: ChatMessage[] = NO_MESSAGES;
-  /** Text in the prompt field. Changed by the element unless a tc-draft-change listener calls preventDefault() */
+  /** Text in the composer. Changed by the element unless a tc-draft-change listener calls preventDefault() */
   @property() accessor draft = "";
   /** "auto" uses real speech recognition when the browser has it and shows an error otherwise (or plays the sample
    *  take with `demo`); "simulate" always plays a sample take */
@@ -121,8 +156,6 @@ export class TcWritingAssistant extends TcElement {
   /** Sample sentence for simulated dictation */
   @property() accessor dictation = "Write a friendly reminder that the report is due on Friday";
 
-  @state() private accessor interim = "";
-  @state() private accessor listening = false;
   @state() private accessor busy = false;
   @state() private accessor error = "";
   /** What screen readers hear: "Writing…" while waiting, then the whole reply once it's in – never word by word */
@@ -130,37 +163,41 @@ export class TcWritingAssistant extends TcElement {
   /** The reply streaming in, and how many of its words show */
   @state() private accessor streamed: { id: string; words: number } | null = null;
 
-  private readonly gradientId = `ui-wa-tc${++instances}`;
+  private readonly idBase = `ui-wa-tc${++instances}`;
   private nextId = 1;
-  private rec: Recognition | null = null;
-  private final = "";
   private timers: number[] = [];
   /** Bumped by reset and removal, so a reply that arrives afterwards is dropped */
   private run = 0;
   /** Aborts the reply on its way when the chat is reset or the element is removed */
   private pending: AbortController | null = null;
+  /** Messages sent while a reply is on its way: the composer holds each (pending) until it goes */
+  private queued: { go: () => void; drop: () => void }[] = [];
   private ro?: ResizeObserver;
   private observedList: HTMLElement | null = null;
-  private sized = false;
 
   constructor() {
     super();
-    // The typing dots and the listening pulse loop – paused while the card is scrolled away
-    new OffScreenController(this, () => this.busy || this.listening);
+    // The typing dots loop – paused while the card is scrolled away
+    new OffScreenController(this, () => this.busy);
   }
 
   private get list() {
     return this.querySelector<HTMLElement>(".ui-wa__messages");
   }
-  private get input() {
-    return this.querySelector<HTMLTextAreaElement>(".ui-wa__field textarea");
-  }
 
   private makeId() {
-    return `${this.gradientId}-${this.nextId++}`;
+    return `${this.idBase}-${this.nextId++}`;
   }
   private later(fn: () => void, ms: number) {
     this.timers.push(window.setTimeout(fn, ms));
+  }
+  private focusComposer() {
+    this.querySelector<HTMLTextAreaElement>("tc-chat-composer textarea")?.focus({ preventScroll: true });
+  }
+  private dropQueued() {
+    const queued = this.queued;
+    this.queued = [];
+    queued.forEach((q) => q.drop());
   }
 
   override disconnectedCallback() {
@@ -168,17 +205,14 @@ export class TcWritingAssistant extends TcElement {
     this.run++;
     this.timers.forEach((t) => clearTimeout(t));
     this.timers = [];
-    this.rec?.abort();
-    this.rec = null;
     this.pending?.abort();
     this.pending = null;
+    this.dropQueued();
     this.ro?.disconnect();
     this.ro = undefined;
     this.observedList = null;
-    if (this.busy || this.listening || this.streamed) {
+    if (this.busy || this.streamed) {
       this.busy = false;
-      this.listening = false;
-      this.interim = "";
       this.streamed = null;
       this.said = "";
     }
@@ -194,28 +228,25 @@ export class TcWritingAssistant extends TcElement {
   private setMessages(next: ChatMessage[]) {
     if (this.emit<ChatMessagesChange>("tc-messages-change", { messages: next }, { cancelable: true })) this.messages = next;
   }
-  private setDraft(next: string) {
+
+  /** The composer's text changed: it becomes `draft` unless a tc-draft-change listener prevents it – then the
+   *  composer puts its text back too */
+  private onDraft = (e: CustomEvent<{ value: string }>) => {
+    e.stopPropagation();
+    const next = e.detail.value;
     if (next === this.draft) return;
     if (this.emit<ChatDraftChange>("tc-draft-change", { draft: next }, { cancelable: true })) this.draft = next;
-    // A prevented change puts the field back to `draft`
-    else this.requestUpdate();
-  }
+    else e.preventDefault();
+  };
 
   /* ---------- Layout after each render ---------- */
 
   protected override updated(changed: PropertyValues) {
-    // The field grows with its text up to four lines, then scrolls – and keeps the newest words in view
-    const el = this.input;
-    if (el && (changed.has("draft") || changed.has("interim") || changed.has("listening") || changed.has("look") || changed.has("contextLook") || !this.sized)) {
-      this.sized = true;
-      el.style.height = "auto";
-      const { line, pad } = FIELD[this.resolvedLook];
-      el.style.height = `${Math.min(el.scrollHeight, 4 * line + pad)}px`;
-      if (this.listening || document.activeElement !== el) el.scrollTop = el.scrollHeight;
-    }
     // Keep the newest message in view
     if (changed.has("messages") || changed.has("streamed")) this.follow();
-    // When the prompt grows and the chat gets shorter, the messages move up with it instead of being cut off
+    // A message sent while the last reply was on its way goes once the reply is in
+    if (changed.has("busy") && !this.busy) this.queued.shift()?.go();
+    // When the composer grows and the chat gets shorter, the messages move up with it instead of being cut off
     const list = this.list;
     if (list !== this.observedList) {
       this.ro?.disconnect();
@@ -238,11 +269,23 @@ export class TcWritingAssistant extends TcElement {
 
   /* ---------- Sending ---------- */
 
+  /** The composer's onSend: while a reply is on its way the message waits in the composer (pending) and goes next */
+  private onSend = (message: string): void | Promise<void> => {
+    if (!this.busy) return void this.send(message);
+    return new Promise<void>((resolve, reject) =>
+      this.queued.push({
+        go: () => {
+          resolve();
+          void this.send(message);
+        },
+        drop: () => reject(new Error("The chat was reset")),
+      }),
+    );
+  };
+
   private async send(raw: string) {
     const text = raw.trim();
     if (!text || this.busy) return;
-    this.setDraft("");
-    this.interim = "";
     this.error = "";
     const userMsg: ChatMessage = { id: this.makeId(), role: "user", text };
     const history = [...this.messages, userMsg];
@@ -263,7 +306,7 @@ export class TcWritingAssistant extends TcElement {
       [reply] = await Promise.all([answer(), new Promise((r) => this.later(() => r(null), 700))]);
     } catch {
       if (this.pending === controller) this.pending = null;
-      // The typing dots go and the field is free again, so the message can be sent once more
+      // The typing dots go and the composer is free again, so the message can be sent once more
       if (this.run === current) {
         this.busy = false;
         this.said = "";
@@ -302,98 +345,31 @@ export class TcWritingAssistant extends TcElement {
     this.later(next, 38);
   }
 
-  /* ---------- Dictation ---------- */
-
-  private finishDictation(text: string) {
-    this.listening = false;
-    this.interim = "";
-    if (text.trim()) {
-      // The words go into the field – you read them and send them yourself (nothing is sent on its own)
-      this.setDraft(text.trim());
-      this.input?.focus({ preventScroll: true });
-    }
-  }
-
-  private simulate() {
-    this.listening = true;
-    this.setDraft("");
-    const words = this.dictation.split(/\s+/);
-    const take = this.dictation;
-    words.forEach((_, i) => this.later(() => (this.interim = words.slice(0, i + 1).join(" ")), 260 + i * 170));
-    this.later(() => this.finishDictation(take), 260 + words.length * 170 + 500);
-  }
-
-  private startListening() {
-    if (this.busy) return;
-    this.error = "";
-    const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
-    const Ctor = this.speech === "auto" ? (w.SpeechRecognition ?? w.webkitSpeechRecognition) : undefined;
-    if (!Ctor) {
-      if (this.speech === "simulate" || this.demo) return this.simulate();
-      this.error = "Dictation isn't supported in this browser.";
-      return;
-    }
-    const rec = new Ctor();
-    rec.lang = navigator.language || "en-US";
-    rec.interimResults = true;
-    rec.continuous = false;
-    this.final = "";
-    rec.onresult = (e) => {
-      let liveText = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const r = e.results[i];
-        if (r.isFinal) this.final += r[0].transcript;
-        else liveText += r[0].transcript;
-      }
-      this.interim = `${this.final}${liveText}`;
-    };
-    rec.onerror = (e) => {
-      // No mic access or no speech service: say so – never stand in a sample take, which would be sent as yours
-      this.rec = null;
-      this.listening = false;
-      this.interim = "";
-      this.error = dictationError(e.error);
-    };
-    rec.onend = () => {
-      if (this.rec !== rec) return;
-      this.rec = null;
-      this.finishDictation(this.final);
-    };
-    this.rec = rec;
-    this.setDraft("");
-    this.interim = "";
-    this.listening = true;
-    try {
-      rec.start();
-    } catch {
-      this.rec = null;
-      this.listening = false;
-      this.error = "Dictation couldn't start.";
-    }
-  }
-
-  private stopListening() {
-    this.rec?.stop();
+  /** The composer's dictation: the browser's speech recognition, or the composer's sample take (simulate, demo).
+   *  Looked up when recording starts, so the composer isn't handed a new function on every render */
+  private onDictate = (session: ChatDictationSession) => {
+    const Ctor = speechRecognition();
+    return Ctor ? browserDictation(Ctor)(session) : noDictation();
+  };
+  /** Whether the composer plays its sample take instead of calling onDictate */
+  private get simulated() {
+    return this.speech === "simulate" || (this.demo && !speechRecognition());
   }
 
   private reset() {
     this.run++;
     this.timers.forEach((t) => clearTimeout(t));
     this.timers = [];
-    this.rec?.abort();
-    this.rec = null;
     this.pending?.abort();
     this.pending = null;
+    this.dropQueued();
     this.setMessages(NO_MESSAGES);
-    this.setDraft("");
-    this.interim = "";
-    this.listening = false;
     this.busy = false;
     this.error = "";
     this.said = "";
     this.streamed = null;
-    // New chat hides itself – focus goes to the field, where the next chat starts
-    this.input?.focus({ preventScroll: true });
+    // New chat hides itself – focus goes to the composer, where the next chat starts
+    this.focusComposer();
   }
 
   /* ---------- Render ---------- */
@@ -410,7 +386,7 @@ export class TcWritingAssistant extends TcElement {
     });
   }
 
-  /** The messages – the reply streaming in shows the words so far – or the welcome with suggestions */
+  /** The messages – the reply streaming in shows the words so far – or the welcome with the suggestions */
   private conversation(clean: boolean) {
     const messages = this.messages;
     const streamed = this.streamed;
@@ -428,73 +404,46 @@ export class TcWritingAssistant extends TcElement {
         </div>`
       : html`<div class="ui-wa__welcome">
           <p class="ui-wa__greeting">${this.greeting}</p>
-          <div class="ui-wa__chips">
-            ${this.suggestions.map(
-              (s) => html`<button
-                type="button"
-                class="ui-wa__chip"
-                @click=${() => {
-                  // The chip goes with the welcome – focus moves to the field first
-                  this.input?.focus({ preventScroll: true });
-                  void this.send(s);
-                }}
-              >${s}</button>`,
-            )}
-          </div>
+          <tc-prompt-starters
+            look=${this.resolvedLook}
+            heading="Try"
+            .hints=${false}
+            .items=${this.suggestions.map((text, i) => ({ id: `s${i}`, text }))}
+            @tc-send=${(e: CustomEvent<PromptStarterPick>) => {
+              e.stopPropagation();
+              // The suggestions go with the welcome – focus moves to the composer first
+              this.focusComposer();
+              void this.send(e.detail.text);
+            }}
+            @tc-fill=${(e: CustomEvent<PromptStarterPick>) => {
+              e.stopPropagation();
+              this.onDraft(new CustomEvent("tc-value-change", { detail: { value: e.detail.text }, cancelable: true }));
+              this.focusComposer();
+            }}
+          ></tc-prompt-starters>
         </div>`;
   }
 
-  /** The prompt: a field that grows up to four lines, the mic, and Send (Standard: inside the field, Clean: last) */
-  private prompt(clean: boolean) {
-    const listening = this.listening;
-    const value = listening ? this.interim : this.draft;
-    const sendButton =
-      !!value && !listening
-        ? html`<button type="submit" class="ui-wa__send" aria-label="Send" ?disabled=${this.busy}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">${clean ? svg`<path d="M12 19V5.5M6 11c0 0 4.4-6 6-6s6 6 6 6"></path>` : svg`<path d="M12 18.5v-13M6.5 11 12 5.5l5.5 5.5"></path>`}</svg>
-          </button>`
-        : nothing;
-    return html`<form
-      class="ui-wa__row"
-      @submit=${(e: SubmitEvent) => {
-        e.preventDefault();
-        void this.send(this.draft);
-      }}
-    >
-      <div class="ui-wa__field" ?data-listening=${listening}>
-        <textarea
-          rows="1"
-          .value=${live(value)}
-          ?readonly=${listening}
-          @input=${(e: InputEvent) => this.setDraft((e.target as HTMLTextAreaElement).value)}
-          @keydown=${(e: KeyboardEvent) => {
-            // Enter sends, Shift + Enter starts a new line
-            if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
-              e.preventDefault();
-              void this.send(this.draft);
-            }
-          }}
-          placeholder=${listening ? "Listening…" : this.placeholder}
-          aria-label="Message"
-        ></textarea>
-        ${clean ? nothing : sendButton}
-      </div>
-      <button
-        type="button"
-        class="ui-wa__mic"
-        ?data-listening=${listening}
-        aria-pressed=${listening ? "true" : "false"}
-        aria-label=${listening ? "Stop dictation" : "Dictate"}
-        @click=${() => (listening ? this.stopListening() : this.startListening())}
-        ?disabled=${this.busy && !listening}
-      >
-        <span class="ui-wa__pulse" aria-hidden="true"></span>
-        ${listening
-          ? html`<span class="ui-wa__wave" aria-hidden="true"><i></i><i></i><i></i></span>`
-          : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM6 11.5a6 6 0 0 0 12 0M12 17.5v3"></path>`}</svg>`}
-      </button>
-      ${clean ? sendButton : nothing}
-    </form>`;
+  /** The prompt: the library's chat composer, set up for a small card – one model, no files, apps or approval */
+  private composer() {
+    return html`<tc-chat-composer
+      class="ui-wa__composer"
+      look=${this.resolvedLook}
+      placeholder=${this.placeholder}
+      .value=${this.draft}
+      .models=${NO_MODELS}
+      model-switcher="none"
+      hide-attach
+      hide-connect-apps
+      hide-project
+      hide-approval
+      dictation=${this.dictation}
+      .onDictate=${this.simulated ? undefined : this.onDictate}
+      .onSend=${this.onSend}
+      ?demo=${this.demo || this.speech === "simulate"}
+      @tc-value-change=${this.onDraft}
+      @tc-send=${(e: Event) => e.stopPropagation()}
+    ></tc-chat-composer>`;
   }
 
   protected override willUpdate(changed: PropertyValues) {
@@ -515,15 +464,13 @@ export class TcWritingAssistant extends TcElement {
       <span class="ui-wa__sr" role="status">${this.said}</span>
       ${this.header(clean, chatting)}
       ${clean
-        ? html`<div class="ui-wa__body">${glow}<div class="ui-wa__content">${this.conversation(clean)}</div>${errorLine}${this.prompt(clean)}</div>`
-        : html`<div class="ui-wa__panel">${glow}<div class="ui-wa__body">${this.conversation(clean)}${errorLine}${this.prompt(clean)}</div></div>`}
+        ? html`<div class="ui-wa__body">${glow}<div class="ui-wa__content">${this.conversation(clean)}</div>${errorLine}${this.composer()}</div>`
+        : html`<div class="ui-wa__panel">${glow}<div class="ui-wa__body">${this.conversation(clean)}${errorLine}${this.composer()}</div></div>`}
     `;
   }
 
   static override css = /* css */ `
 :where([data-look="standard"], [data-look="standard"] *)[data-ui="wa"] {
-  /* the composer field and mic sit a step above the dark panel */
-  --tc-writing-assistant-field-bg: light-dark(#ffffff, #2a2a2d);
   --tc-writing-assistant-bubble-bg: light-dark(rgba(255, 255, 255, 0.85), rgba(42, 42, 45, 0.85));
   /* The library's gradient: Pro pink, violet and accent blue */
   --tc-writing-assistant-glow: 0.28;
@@ -542,7 +489,6 @@ export class TcWritingAssistant extends TcElement {
 :where([data-look="clean"], [data-look="clean"] *)[data-ui="wa"] {
   /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
   --tc-writing-assistant-shimmer: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
-  --tc-writing-assistant-pulse: light-dark(rgba(0, 96, 226, 0.22), rgba(77, 141, 255, 0.3));
   /* The classic gradient: Pro pink, violet and accent blue – only a small accent here */
   --tc-writing-assistant-glow: 0.13;
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
@@ -566,8 +512,8 @@ export class TcWritingAssistant extends TcElement {
   -webkit-tap-highlight-color: transparent;
 }
 [data-ui="wa"] *, [data-ui="wa"] *::before, [data-ui="wa"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="wa"]) button { font: inherit; color: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-[data-ui="wa"] :focus-visible:not(textarea) { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+:where([data-look="standard"], [data-look="standard"] *):where([data-ui="wa"]) .ui-wa__new { font: inherit; color: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[data-ui="wa"] .ui-wa__new:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-wa__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* ---------- New chat, at the header's right ---------- */
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__new {
@@ -585,7 +531,7 @@ export class TcWritingAssistant extends TcElement {
   pointer-events: none;
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="wa"]) button {
+:where([data-look="clean"], [data-look="clean"] *):where([data-ui="wa"]) .ui-wa__new {
   appearance: none;
   margin: 0;
   padding: 0;
@@ -641,7 +587,7 @@ export class TcWritingAssistant extends TcElement {
   flex-direction: column;
   justify-content: flex-end;
   gap: var(--tc-space-4-5);
-  height: max(340px, 21.25rem);
+  height: max(440px, 27.5rem);
   padding: var(--tc-space-4-5) var(--tc-space-3-5) var(--tc-space-3-5);
 }
 /* Welcome */
@@ -658,7 +604,7 @@ export class TcWritingAssistant extends TcElement {
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__new:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__new svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 /* ---------- Body: content above, the prompt as the last row ---------- */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__body { position: relative; display: flex; flex-direction: column; height: max(340px, 21.25rem); overflow: hidden; border-top: 0.5px solid var(--tc-border-default); }
+:where([data-look="clean"], [data-look="clean"] *).ui-wa__body { position: relative; display: flex; flex-direction: column; height: max(440px, 27.5rem); overflow: hidden; border-top: 0.5px solid var(--tc-border-default); }
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__content {
   position: relative;
   flex: 1;
@@ -684,35 +630,6 @@ export class TcWritingAssistant extends TcElement {
 /* Welcome */
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__welcome { position: relative; display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); animation: ui-wa-in var(--tc-duration-slower) var(--tc-ease-move) both; }
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__greeting { margin: 0; font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-loose); color: var(--tc-text-strong); }
-.ui-wa__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__chip {
-  height: var(--tc-control-h-md);
-  padding: 0 var(--tc-control-px-md);
-  border: 0;
-  border-radius: var(--tc-radius-full);
-  background: var(--tc-fill-default);
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  color: var(--tc-text-secondary) !important;
-  backdrop-filter: blur(8px);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__chip:hover { background: var(--tc-fill-hover); }
-/* Suggestion chips: the button-switch look – a hairline, gray text */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__chip {
-  padding: var(--tc-space-1) var(--tc-space-2-5);
-  border-radius: var(--tc-radius-sm);
-  background: color-mix(in srgb, var(--tc-surface-raised) 70%, transparent);
-  box-shadow: inset 0 0 0 0.5px var(--tc-border-default);
-  font-size: var(--tc-font-size-md);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-normal);
-  white-space: nowrap;
-  color: var(--tc-text-secondary);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__chip:hover { background: linear-gradient(var(--tc-fill-subtle), var(--tc-fill-subtle)), color-mix(in srgb, var(--tc-surface-raised) 70%, transparent); color: var(--tc-text-primary); }
-.ui-wa__chip:active { transform: scale(0.97); }
 /* Chat */
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__messages {
   display: flex;
@@ -755,49 +672,8 @@ export class TcWritingAssistant extends TcElement {
 }
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__typing i:nth-child(2) { animation-delay: var(--tc-duration-fast); }
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__typing i:nth-child(3) { animation-delay: var(--tc-duration-slow); }
-/* ---------- Prompt row ---------- */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__row { display: flex; align-items: flex-end; gap: var(--tc-space-2); }
 /* A failed reply or dictation, said plainly above the prompt */
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__error { position: relative; margin: -10px var(--tc-space-1-5) 0; font-size: var(--tc-font-size-sm); line-height: 1.4; color: var(--tc-status-danger-fg); }
-/* Text wraps; the field grows up to four lines and the buttons stay at the bottom */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__field {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: flex-end;
-  gap: var(--tc-space-2);
-  min-height: 54px;
-  padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-5);
-  border-radius: 27px;
-  background: var(--tc-writing-assistant-field-bg);
-  box-shadow: 0 0 0 1px var(--tc-border-default), 0 6px 18px rgba(0, 0, 0, 0.06), inset 0 -2px 6px rgba(0, 0, 0, 0.02);
-  transition: box-shadow var(--tc-duration-base) var(--tc-ease-standard);
-}
-/* Focused: a slightly stronger gray stroke */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__field:focus-within { box-shadow: var(--tc-field-shadow-focus); }
-/* Clean: the prompt row is the field – it shows the field focus ring while you type */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__row:has(textarea:focus) { box-shadow: var(--tc-field-shadow-focus); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__field textarea {
-  flex: 1;
-  min-width: 0;
-  height: 40px;
-  margin: 0;
-  padding: 9.5px 0;
-  border: 0;
-  background: none;
-  outline: none;
-  resize: none;
-  font: inherit;
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  overflow-y: auto;
-  scrollbar-width: none;
-  /* Lines scrolled up fade out at the top edge instead of being cut */
-  -webkit-mask-image: linear-gradient(transparent, #000 9px);
-  mask-image: linear-gradient(transparent, #000 9px);
-}
 /* Chat */
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__messages {
   position: relative;
@@ -841,159 +717,10 @@ export class TcWritingAssistant extends TcElement {
   animation: ui-wa-sweep 1.3s linear 3;
   pointer-events: none;
 }
-/* ---------- Prompt row: lies right in the card – no own fill, no line above ---------- */
 /* A failed reply or dictation, said plainly above the prompt */
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__error { position: relative; flex: none; margin: 0; padding: var(--tc-space-1) var(--tc-space-4) 0; font-size: var(--tc-font-size-md); line-height: 1.4; color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__row {
-  position: relative;
-  flex: none;
-  display: flex;
-  align-items: flex-end;
-  gap: var(--tc-space-1);
-  margin: 0;
-  padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-4);
-}
-/* Text wraps; the field grows up to four lines and the buttons stay at the bottom */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__field { flex: 1; min-width: 0; display: flex; margin-right: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__field textarea {
-  display: block;
-  flex: 1;
-  min-width: 0;
-  height: 28px;
-  margin: 0;
-  padding: var(--tc-space-1) 0;
-  border: 0;
-  background: none;
-  outline: none;
-  resize: none;
-  font: inherit;
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-strong);
-  caret-color: var(--tc-accent-text);
-  overflow-y: auto;
-  scrollbar-width: none;
-  /* Lines scrolled up fade out at the top edge instead of being cut */
-  -webkit-mask-image: linear-gradient(transparent, #000 4px);
-  mask-image: linear-gradient(transparent, #000 4px);
-}
-.ui-wa__field textarea::-webkit-scrollbar { display: none; }
-.ui-wa__field textarea::placeholder { color: var(--tc-text-placeholder); opacity: 1; }
-.ui-wa__field[data-listening] textarea { color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__send {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--tc-surface-inverse);
-  color: var(--tc-text-on-inverse) !important;
-  animation: ui-wa-pop var(--tc-duration-moderate) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__send:disabled { opacity: 0.5; cursor: default; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__send svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__mic {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 54px;
-  height: 54px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--tc-writing-assistant-field-bg);
-  box-shadow: 0 0 0 1px var(--tc-border-default), 0 6px 18px rgba(0, 0, 0, 0.06);
-  transition: transform var(--tc-duration-base) var(--tc-ease-move), background-color var(--tc-duration-base) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__mic:active { transform: scale(0.95); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__mic:disabled { opacity: 0.6; cursor: default; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__mic svg {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: var(--tc-text-primary);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* Listening: the button turns dark, three calm bars move inside and a soft ring breathes outwards */
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__mic[data-listening] { background: var(--tc-text-primary); box-shadow: 0 0 0 1px var(--tc-text-primary), 0 6px 18px rgba(0, 0, 0, 0.12); }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__pulse {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--tc-text-primary) 18%, transparent);
-  opacity: 0;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__mic[data-listening] .ui-wa__pulse { opacity: 1; animation: ui-wa-ring var(--tc-duration-shimmer) var(--tc-ease-decelerate) infinite; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__wave { position: relative; display: flex; align-items: center; gap: var(--tc-space-1); height: 16px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__wave i {
-  width: 3px;
-  height: 100%;
-  border-radius: var(--tc-radius-2xs);
-  background: var(--tc-surface-raised);
-  transform: scaleY(0.35);
-  animation: ui-wa-wave 1.1s ease-in-out infinite;
-}
-/* Send: the dark chip */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__send {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--tc-radius-sm);
-  background: var(--tc-surface-inverse) !important;
-  color: var(--tc-text-on-inverse);
-  transition: transform var(--tc-duration-fast) var(--tc-ease-move), opacity var(--tc-duration-fast) var(--tc-ease-standard);
-  animation: ui-wa-pop var(--tc-duration-moderate) var(--tc-ease-move) both;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__send:disabled { opacity: 0.4; cursor: default; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__send:not(:disabled):active { transform: scale(0.94); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__send svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* Mic: a ghost icon button */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--tc-radius-sm);
-  color: var(--tc-icon-muted);
-  transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic:not(:disabled):hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic:not(:disabled):active { transform: scale(0.94); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic:disabled { opacity: 0.5; cursor: default; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic svg { position: relative; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-/* Listening: a light accent tile, three calm bars inside and a soft ring breathing outwards */
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic[data-listening],
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic[data-listening]:hover { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__pulse { position: absolute; inset: 0; border-radius: var(--tc-radius-sm); opacity: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic[data-listening] .ui-wa__pulse { opacity: 1; animation: ui-wa-ring-clean var(--tc-duration-shimmer) var(--tc-ease-decelerate) infinite; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__wave { position: relative; display: flex; align-items: center; gap: var(--tc-space-0-5); height: 12px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__wave i {
-  width: 2px;
-  height: 100%;
-  border-radius: 1px;
-  background: currentColor;
-  transform: scaleY(0.35);
-  animation: ui-wa-wave 1.1s ease-in-out infinite;
-}
-.ui-wa__wave i:nth-child(2) { animation-delay: -0.35s; }
-.ui-wa__wave i:nth-child(3) { animation-delay: -0.7s; }
 @keyframes ui-wa-in { from { opacity: 0; transform: translateY(6px); } }
-@keyframes ui-wa-pop { from { opacity: 0; transform: scale(0.6); } }
-@keyframes ui-wa-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tc-text-primary) 16%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
 @keyframes ui-wa-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
-@keyframes ui-wa-ring-clean { 0% { box-shadow: 0 0 0 0 var(--tc-writing-assistant-pulse); } 100% { box-shadow: 0 0 0 7px transparent; } }
-@keyframes ui-wa-wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
 @keyframes ui-wa-dot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
 @keyframes ui-wa-drift-a {
   0% { transform: translate(0, 0) scale(1); }
@@ -1014,40 +741,23 @@ export class TcWritingAssistant extends TcElement {
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__blob,
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__welcome,
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__msg,
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__send,
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__mic[data-listening] .ui-wa__pulse,
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__wave i,
 :where([data-look="standard"], [data-look="standard"] *).ui-wa__typing i { animation: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wa__wave i { transform: scaleY(0.7); }
 }
 /* Narrow containers: a little less padding */
 @container (max-width: 330px) {
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__welcome,
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__messages { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__row { padding-left: var(--tc-space-3); }
 }
 /* Touch screens: taller hit targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__new,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__send { width: 34px; height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__chip { padding: var(--tc-space-2) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__field textarea { padding: var(--tc-space-2) 0; }
+:where([data-look="clean"], [data-look="clean"] *).ui-wa__new { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__blob,
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__welcome,
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__msg,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__send,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__mic[data-listening] .ui-wa__pulse,
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__wave i,
 :where([data-look="clean"], [data-look="clean"] *).ui-wa__shimmer::after { animation: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wa__wave i { transform: scaleY(0.7); }
 }
-/* Text fields: no focus box while typing – also against global :focus-visible rules of the host page */
-[data-ui="wa"] input:not([type="checkbox"]):not([type="radio"]):focus-visible,
-[data-ui="wa"] textarea:focus-visible,
-[data-ui="wa"] [contenteditable]:focus-visible { outline: none; }
 /* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html> */
 :where(.dark, [data-theme="dark"]) :where([data-look="standard"], [data-look="standard"] *)[data-ui="wa"] {
   --tc-writing-assistant-glow: 0.26; /* an opacity, not a colour */
@@ -1057,7 +767,7 @@ export class TcWritingAssistant extends TcElement {
   --tc-writing-assistant-glow: 0.14; /* an opacity, not a colour */
 }
 
-/* Lit port: the looping animations (typing dots, the listening pulse) pause while the card is scrolled away */
+/* Lit port: the looping animations (typing dots, the glow) pause while the card is scrolled away */
 [data-ui="wa"][data-offscreen] * { animation-play-state: paused !important; }
 `;
 }

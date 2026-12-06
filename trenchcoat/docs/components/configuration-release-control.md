@@ -417,13 +417,13 @@ open.” Gate suites and Open findings are sections named by their headings; eac
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 154 DOM nodes – to layout, median of 7 |
+| First render | **3.4 ms** | the gallery demo's data, 154 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of changes replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | changes: first render, 610 nodes; update 0.6 ms |
-| 1,000 items | 44 ms | changes: first render, 4,885 nodes; update 2.4 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.6 ms | changes: first render, 610 nodes; update 0.5 ms |
+| 1,000 items | 43 ms | changes: first render, 4,885 nodes; update 2.4 ms |
 
-1,000 items of changes: 44 ms, 4,885 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of changes: 43 ms, 4,885 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

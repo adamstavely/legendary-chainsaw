@@ -481,11 +481,11 @@ change is confirmed in a polite status message. The level and the expiry are sai
 | --- | --- | --- |
 | First render | **1.7 ms** | the gallery demo's data, 158 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of grants replaced |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | grants: first render, 1,739 nodes; update 4.9 ms |
-| 1,000 items | 102 ms | grants: first render, 16,889 nodes; update 46 ms |
+| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | grants: first render, 1,739 nodes; update 5.0 ms |
+| 1,000 items | 113 ms | grants: first render, 16,889 nodes; update 51 ms |
 
-1,000 items of grants: 102 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
+1,000 items of grants: 113 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

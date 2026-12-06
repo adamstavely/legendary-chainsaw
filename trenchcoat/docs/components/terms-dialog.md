@@ -549,10 +549,10 @@ While saving, the dialog is `aria-busy`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 155 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of sections replaced |
-| First on the page | 4.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | sections: first render, 1,146 nodes; update 0.5 ms |
+| First render | **0.6 ms** | the gallery demo's data, 155 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of sections replaced |
+| First on the page | 3.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | sections: first render, 1,146 nodes; update 0.6 ms |
 | 1,000 items | 13 ms | sections: first render, 10,819 nodes; update 4.8 ms |
 
 1,000 items of sections: 13 ms, 10,819 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

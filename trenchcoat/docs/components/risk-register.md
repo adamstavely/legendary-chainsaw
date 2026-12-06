@@ -482,11 +482,11 @@ Follows the WAI-ARIA [Grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/gri
 | --- | --- | --- |
 | First render | **2.3 ms** | the gallery demo's data, 298 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of risks replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.8 ms | risks: first render, 1,745 nodes; update 0.7 ms |
-| 1,000 items | 66 ms | risks: first render, 16,045 nodes; update 5.6 ms |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.5 ms | risks: first render, 1,745 nodes; update 0.8 ms |
+| 1,000 items | 64 ms | risks: first render, 16,045 nodes; update 5.4 ms |
 
-1,000 items of risks: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 760 items – page or filter longer lists.
+1,000 items of risks: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 790 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

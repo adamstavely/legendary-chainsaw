@@ -502,11 +502,11 @@ The icon is a button named "Watch video:" with the title, its length and whether
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 21 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of chapters replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | chapters: first render, 21 nodes; update 0.2 ms |
-| 1,000 items | 1.1 ms | chapters: first render, 21 nodes; update 0.0 ms |
+| First render | **1.4 ms** | the gallery demo's data, 21 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of chapters replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.3 ms | chapters: first render, 21 nodes; update 0.1 ms |
+| 1,000 items | 1.3 ms | chapters: first render, 21 nodes; update 0.0 ms |
 
 What it renders doesn't grow with chapters (tested to 1,000 items).
 

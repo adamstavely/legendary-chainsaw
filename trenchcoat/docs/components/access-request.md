@@ -505,11 +505,11 @@ problem. Sending, cancelling and the status line are announced politely: "Reques
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of fields replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | fields: first render, 363 nodes; update 0.2 ms |
-| 1,000 items | 9.9 ms | fields: first render, 3,063 nodes; update 1.4 ms |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | fields: first render, 363 nodes; update 0.3 ms |
+| 1,000 items | 11 ms | fields: first render, 3,063 nodes; update 1.4 ms |
 
-1,000 items of fields: 9.9 ms, 3,063 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of fields: 11 ms, 3,063 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

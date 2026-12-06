@@ -486,11 +486,11 @@ Item 3 of 6: Off-topic", "All 6 decided", "Undone: kept. Item 1 is waiting again
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of items replaced |
+| First render | **1.4 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
 | First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.8 ms | items: first render, 62 nodes; update 0.4 ms |
-| 1,000 items | 3.1 ms | items: first render, 62 nodes; update 0.7 ms |
+| 100 items | 1.3 ms | items: first render, 62 nodes; update 0.2 ms |
+| 1,000 items | 1.1 ms | items: first render, 62 nodes; update 0.3 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

@@ -9,7 +9,7 @@
 Work with a team of agents while they work – their conversation with a composer in the middle, the team's plan ticking off beside it, the shared context under it; picking an agent points at its steps and its messages (uses `collaboration-stream`, `meter-row`, `segmented-control`)
 
 - **Element:** `<tc-live-session>`
-- **Size:** 36.2 KB gzip · 139.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 36.2 KB gzip · 139.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -496,8 +496,8 @@ words. Marks are hidden. The stream announces its own messages.
 | [collaboration-stream](../components/collaboration-stream.md) · Element it renders | 34.1 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [meter-row](../components/meter-row.md) · Element it renders | 6.1 KB | – |
-| **Added to a page that already has Lit** | **139.8 KB** | **36.3 KB** |
-| With Lit – the first component on a page | 161.6 KB | 43.5 KB |
+| **Added to a page that already has Lit** | **139.9 KB** | **36.3 KB** |
+| With Lit – the first component on a page | 161.7 KB | 43.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,9 +505,9 @@ words. Marks are hidden. The stream announces its own messages.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | default properties, 66 DOM nodes – to layout, median of 7 |
+| First render | **1.7 ms** | default properties, 66 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

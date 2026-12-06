@@ -488,11 +488,11 @@ read as "Prompt v13 → v14, 3 Nov" with its detail. Changing the range or a tog
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 84 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of days replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | days: first render, 84 nodes; update 0.5 ms |
-| 1,000 items | 1.7 ms | days: first render, 84 nodes; update 0.9 ms |
+| First render | **2.5 ms** | the gallery demo's data, 84 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of days replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.9 ms | days: first render, 84 nodes; update 1.1 ms |
+| 1,000 items | 4.7 ms | days: first render, 84 nodes; update 1.9 ms |
 
 What it renders doesn't grow with days (tested to 1,000 items).
 

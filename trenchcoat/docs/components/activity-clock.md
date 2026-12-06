@@ -459,13 +459,13 @@ say, so they're hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.4 ms** | the gallery demo's data, 285 DOM nodes – to layout, median of 7 |
+| First render | **4.3 ms** | the gallery demo's data, 285 DOM nodes – to layout, median of 7 |
 | Typical update | **2.6 ms** | one item of days replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 89 ms | days: first render, 3,633 nodes; update 77 ms |
-| 1,000 items | 4891 ms | days: first render, 36,033 nodes; update 4698 ms |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 87 ms | days: first render, 3,633 nodes; update 71 ms |
+| 1,000 items | 5031 ms | days: first render, 36,033 nodes; update 4978 ms |
 
-1,000 items of days: 4891 ms. It renders every item, so a first render passes 50 ms (a long task) at about 10 items – page or filter longer lists.
+1,000 items of days: 5031 ms. It renders every item, so a first render passes 50 ms (a long task) at about 10 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

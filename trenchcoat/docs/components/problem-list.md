@@ -476,13 +476,13 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 201 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of problems replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.3 ms | problems: first render, 1,857 nodes; update 1.5 ms |
-| 1,000 items | 81 ms | problems: first render, 17,607 nodes; update 7.8 ms |
+| First render | **2.0 ms** | the gallery demo's data, 201 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of problems replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | problems: first render, 1,857 nodes; update 2.0 ms |
+| 1,000 items | 66 ms | problems: first render, 17,607 nodes; update 9.2 ms |
 
-1,000 items of problems: 81 ms. It renders every item, so a first render passes 50 ms (a long task) at about 620 items – page or filter longer lists.
+1,000 items of problems: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

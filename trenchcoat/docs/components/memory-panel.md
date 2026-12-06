@@ -555,13 +555,13 @@ waiting memory's Keep, or to New memory.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 306 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of memories replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | memories: first render, 1,872 nodes; update 1.6 ms |
-| 1,000 items | 91 ms | memories: first render, 17,532 nodes; update 9.3 ms |
+| First render | **4.6 ms** | the gallery demo's data, 306 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of memories replaced |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | memories: first render, 1,872 nodes; update 1.8 ms |
+| 1,000 items | 94 ms | memories: first render, 17,532 nodes; update 9.5 ms |
 
-1,000 items of memories: 91 ms. It renders every item, so a first render passes 50 ms (a long task) at about 550 items – page or filter longer lists.
+1,000 items of memories: 94 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

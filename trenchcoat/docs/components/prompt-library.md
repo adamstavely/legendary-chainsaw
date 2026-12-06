@@ -538,13 +538,13 @@ prompt”. A status region announces “All variables filled”, “Prompt copie
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of templates replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.0 ms | templates: first render, 375 nodes; update 0.5 ms |
-| 1,000 items | 24 ms | templates: first render, 3,075 nodes; update 6.1 ms |
+| First render | **1.3 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of templates replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.7 ms | templates: first render, 375 nodes; update 0.3 ms |
+| 1,000 items | 19 ms | templates: first render, 3,075 nodes; update 5.2 ms |
 
-1,000 items of templates: 24 ms, 3,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of templates: 19 ms, 3,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

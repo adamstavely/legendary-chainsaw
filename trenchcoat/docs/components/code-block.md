@@ -4,7 +4,7 @@
 
 # Code Block
 
-**AI & chat** · New
+**Workspace & sessions** · New
 
 Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
 
@@ -500,9 +500,9 @@ status says “Copied”, or “Couldn't copy” if the clipboard refused.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 50 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 50 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

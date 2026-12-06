@@ -456,13 +456,13 @@ are confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of alerts replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 36 ms | alerts: first render, 1,736 nodes; update 15 ms |
-| 1,000 items | 233 ms | alerts: first render, 17,036 nodes; update 127 ms |
+| First render | **1.7 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of alerts replaced |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | alerts: first render, 1,736 nodes; update 11 ms |
+| 1,000 items | 198 ms | alerts: first render, 17,036 nodes; update 119 ms |
 
-1,000 items of alerts: 233 ms. It renders every item, so a first render passes 50 ms (a long task) at about 210 items – page or filter longer lists.
+1,000 items of alerts: 198 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

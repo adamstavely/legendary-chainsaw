@@ -488,11 +488,11 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
+| First render | **2.1 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of columns replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.1 ms | columns: first render, 83 nodes; update 0.5 ms |
-| 1,000 items | 3.4 ms | columns: first render, 83 nodes; update 0.4 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | columns: first render, 83 nodes; update 0.3 ms |
+| 1,000 items | 2.5 ms | columns: first render, 83 nodes; update 0.4 ms |
 
 What it renders doesn't grow with columns (tested to 1,000 items).
 

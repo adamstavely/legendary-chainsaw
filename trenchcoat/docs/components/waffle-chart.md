@@ -519,10 +519,10 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
 | Typical update | **1.5 ms** | one item of data replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | data: first render, 417 nodes; update 0.4 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | data: first render, 417 nodes; update 0.4 ms |
 | 1,000 items | 10 ms | data: first render, 2,217 nodes; update 1.8 ms |
 
 1,000 items of data: 10 ms, 2,217 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

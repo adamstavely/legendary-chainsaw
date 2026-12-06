@@ -372,11 +372,11 @@ read. Copy's name is "Copy run ID", and a `role="status"` says "Run ID copied." 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of steps replaced |
 | First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | steps: first render, 115 nodes; update 0.4 ms |
-| 1,000 items | 0.9 ms | steps: first render, 115 nodes; update 0.3 ms |
+| 100 items | 1.2 ms | steps: first render, 115 nodes; update 0.3 ms |
+| 1,000 items | 1.2 ms | steps: first render, 115 nodes; update 0.4 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 

@@ -468,11 +468,11 @@ It's a `grid` named by the heading, with one tab stop and its keys in a hidden d
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
+| First render | **2.8 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of agents replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | agents: first render, 1,292 nodes; update 1.5 ms |
-| 1,000 items | 74 ms | agents: first render, 12,092 nodes; update 5.2 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | agents: first render, 1,292 nodes; update 1.5 ms |
+| 1,000 items | 74 ms | agents: first render, 12,092 nodes; update 5.3 ms |
 
 1,000 items of agents: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
 

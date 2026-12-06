@@ -359,11 +359,11 @@ screen readers – the summary already ends on it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of values replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | values: first render, 7 nodes; update 0.4 ms |
-| 1,000 items | 1.7 ms | values: first render, 7 nodes; update 0.9 ms |
+| First render | **0.4 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of values replaced |
+| First on the page | 5.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | values: first render, 7 nodes; update 0.2 ms |
+| 1,000 items | 0.6 ms | values: first render, 7 nodes; update 0.3 ms |
 
 What it renders doesn't grow with values (tested to 1,000 items).
 

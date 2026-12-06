@@ -484,13 +484,13 @@ dialog is modal, named by its title, and its text is a focusable region you can 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of assistants replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.8 ms | assistants: first render, 558 nodes; update 0.4 ms |
-| 1,000 items | 18 ms | assistants: first render, 5,058 nodes; update 2.8 ms |
+| First render | **2.7 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of assistants replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.1 ms | assistants: first render, 558 nodes; update 1.0 ms |
+| 1,000 items | 34 ms | assistants: first render, 5,058 nodes; update 5.0 ms |
 
-1,000 items of assistants: 18 ms, 5,058 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of assistants: 34 ms, 5,058 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

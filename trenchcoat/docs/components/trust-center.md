@@ -482,13 +482,13 @@ headings, controlling their answers. Requesting access is confirmed in a polite 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 203 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 203 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of certifications replaced |
-| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | certifications: first render, 1,475 nodes; update 1.2 ms |
-| 1,000 items | 57 ms | certifications: first render, 13,400 nodes; update 5.0 ms |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | certifications: first render, 1,475 nodes; update 0.6 ms |
+| 1,000 items | 46 ms | certifications: first render, 13,400 nodes; update 4.8 ms |
 
-1,000 items of certifications: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
+1,000 items of certifications: 46 ms, 13,400 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -457,13 +457,13 @@ confirmation is a group named by its own sentence, and a reclaim is confirmed po
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 119 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of idle replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.1 ms | idle: first render, 974 nodes; update 1.3 ms |
-| 1,000 items | 42 ms | idle: first render, 9,074 nodes; update 10 ms |
+| First render | **1.2 ms** | the gallery demo's data, 119 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of idle replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.8 ms | idle: first render, 974 nodes; update 1.3 ms |
+| 1,000 items | 40 ms | idle: first render, 9,074 nodes; update 9.5 ms |
 
-1,000 items of idle: 42 ms, 9,074 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of idle: 40 ms, 9,074 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

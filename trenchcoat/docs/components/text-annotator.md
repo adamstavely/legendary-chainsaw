@@ -526,11 +526,11 @@ A polite status region says what happened:
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of colors replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | colors: first render, 359 nodes; update 0.3 ms |
-| 1,000 items | 10 ms | colors: first render, 2,519 nodes; update 1.3 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | colors: first render, 359 nodes; update 0.3 ms |
+| 1,000 items | 10 ms | colors: first render, 2,519 nodes; update 1.5 ms |
 
 1,000 items of colors: 10 ms, 2,519 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

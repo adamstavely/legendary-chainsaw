@@ -465,13 +465,13 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tabs replaced |
-| First on the page | 2.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.5 ms | tabs: first render, 190 nodes; update 0.5 ms |
-| 1,000 items | 19 ms | tabs: first render, 1,540 nodes; update 2.2 ms |
+| First render | **1.1 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of tabs replaced |
+| First on the page | 2.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | tabs: first render, 190 nodes; update 0.4 ms |
+| 1,000 items | 13 ms | tabs: first render, 1,540 nodes; update 1.9 ms |
 
-1,000 items of tabs: 19 ms, 1,540 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tabs: 13 ms, 1,540 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

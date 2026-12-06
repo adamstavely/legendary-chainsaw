@@ -517,11 +517,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of data replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | data: first render, 55 nodes; update 0.5 ms |
-| 1,000 items | 2.9 ms | data: first render, 55 nodes; update 1.3 ms |
+| First render | **2.0 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of data replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | data: first render, 55 nodes; update 0.6 ms |
+| 1,000 items | 3.5 ms | data: first render, 55 nodes; update 1.5 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

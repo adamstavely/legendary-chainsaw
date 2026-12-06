@@ -455,12 +455,12 @@ Follows the WAI-ARIA [Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/b
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.4 ms** | the gallery demo's data, 146 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.0 ms | items: first render, 876 nodes; update 0.7 ms |
-| 1,000 items | 58 ms | items: first render, 8,076 nodes; update 5.7 ms |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.6 ms | items: first render, 876 nodes; update 0.5 ms |
+| 1,000 items | 40 ms | items: first render, 8,076 nodes; update 5.4 ms |
 
-1,000 items of items: 58 ms. It renders every item, so a first render passes 50 ms (a long task) at about 860 items – page or filter longer lists.
+1,000 items of items: 40 ms, 8,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

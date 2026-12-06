@@ -350,13 +350,13 @@ in words (“99% confidence, high”), the source and grade, and each flag's wor
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.2 ms** | the gallery demo's data, 256 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of legs replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 35 ms | legs: first render, 4,389 nodes; update 13 ms |
-| 1,000 items | 206 ms | legs: first render, 43,989 nodes; update 77 ms |
+| First render | **2.0 ms** | the gallery demo's data, 256 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of legs replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | legs: first render, 4,389 nodes; update 8.6 ms |
+| 1,000 items | 212 ms | legs: first render, 43,989 nodes; update 76 ms |
 
-1,000 items of legs: 206 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
+1,000 items of legs: 212 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

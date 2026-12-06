@@ -51,8 +51,8 @@ the header.
 ### When not to use
 
 - A short wait with nothing to report – use [Thinking Loader](thinking-loader.md).
-- The answer itself, with its sources and follow-ups – use [AI Answer](ai-answer.md), or [Cited Answer](cited-answer.md) when each sentence links
-  to its source.
+- The answer itself, with its sources and follow-ups – use [AI Answer](ai-answer.md) (its passages link each sentence to its
+  source).
 - A plan people should review or edit before the agent runs it – use [Agent Plan](agent-plan.md).
 
 ## Anatomy
@@ -495,15 +495,15 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of steps replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| First render | **0.9 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of steps replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
 | 100 items | 0.9 ms | steps: first render, 26 nodes; update 0.1 ms |
-| 1,000 items | 1.2 ms | steps: first render, 26 nodes; update 0.0 ms |
+| 1,000 items | 1.5 ms | steps: first render, 26 nodes; update 0.1 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 4 React commits (clean), 5 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -550,9 +550,9 @@ What it renders doesn't grow with steps (tested to 1,000 items).
 
 - [Thinking Loader](thinking-loader.md) – A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 - [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
 - [Agent Plan](agent-plan.md) – An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 ## Changelog
 
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
 - thinking-state no longer reports `onOpenChange(true)` on mount when `open` is held false; date-range-picker doesn't flash its "Last 30 days" stand-in before reading today; memory-panel with `undoFor={Infinity}` keeps a failure message instead of clearing it at once; dropzone keeps focus on a row while another row folds away (the React version lost it in real browsers).

@@ -474,7 +474,7 @@ The strip is a `region` named by `label`. Only the first set is read and reachab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | default properties, 10 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | default properties, 10 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | re-render with the same data |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
 

@@ -313,13 +313,13 @@ in a `title`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 50 DOM nodes – to layout, median of 7 |
+| First render | **2.5 ms** | the gallery demo's data, 50 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of changes replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.4 ms | changes: first render, 791 nodes; update 0.7 ms |
-| 1,000 items | 53 ms | changes: first render, 7,811 nodes; update 3.8 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | changes: first render, 791 nodes; update 0.6 ms |
+| 1,000 items | 40 ms | changes: first render, 7,811 nodes; update 3.6 ms |
 
-1,000 items of changes: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 940 items – page or filter longer lists.
+1,000 items of changes: 40 ms, 7,811 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

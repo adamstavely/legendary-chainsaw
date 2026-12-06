@@ -478,11 +478,11 @@ The metrics are a description list.
 | --- | --- | --- |
 | First render | **1.0 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of subscores replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.1 ms | subscores: first render, 833 nodes; update 3.2 ms |
-| 1,000 items | 74 ms | subscores: first render, 8,033 nodes; update 41 ms |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.3 ms | subscores: first render, 833 nodes; update 3.1 ms |
+| 1,000 items | 75 ms | subscores: first render, 8,033 nodes; update 41 ms |
 
-1,000 items of subscores: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 670 items – page or filter longer lists.
+1,000 items of subscores: 75 ms. It renders every item, so a first render passes 50 ms (a long task) at about 670 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

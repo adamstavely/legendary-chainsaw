@@ -474,11 +474,11 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of reads replaced |
-| First on the page | 3.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | reads: first render, 173 nodes; update 0.5 ms |
-| 1,000 items | 4.0 ms | reads: first render, 173 nodes; update 0.8 ms |
+| First render | **2.5 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of reads replaced |
+| First on the page | 6.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | reads: first render, 173 nodes; update 0.5 ms |
+| 1,000 items | 2.6 ms | reads: first render, 173 nodes; update 0.5 ms |
 
 What it renders doesn't grow with reads (tested to 1,000 items).
 

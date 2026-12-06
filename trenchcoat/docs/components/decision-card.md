@@ -578,13 +578,13 @@ receipt, a `group` named by it. Previous and next in the queue are named "Previo
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 61 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of options replaced |
-| First on the page | 27 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.1 ms | options: first render, 806 nodes; update 0.3 ms |
-| 1,000 items | 30 ms | options: first render, 7,706 nodes; update 2.9 ms |
+| First render | **3.6 ms** | the gallery demo's data, 61 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of options replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | options: first render, 806 nodes; update 0.7 ms |
+| 1,000 items | 52 ms | options: first render, 7,706 nodes; update 2.9 ms |
 
-1,000 items of options: 30 ms, 7,706 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of options: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 970 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

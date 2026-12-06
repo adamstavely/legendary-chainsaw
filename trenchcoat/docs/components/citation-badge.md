@@ -43,7 +43,7 @@ logo on top; there is no brand line otherwise. The whole badge is one control: a
 
 - Where in citing papers a work is cited – use [Citation Sections](citation-sections.md).
 - A paper's whole impact – use [Publication Impact](publication-impact.md).
-- The sources behind an AI answer – use [Cited Answer](cited-answer.md).
+- The sources behind an AI answer – use [AI Answer](ai-answer.md).
 
 ## Anatomy
 
@@ -332,13 +332,13 @@ or `openable` it's an image, focusable so the description can be read. The marks
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of rows replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.8 ms | rows: first render, 1,605 nodes; update 3.4 ms |
-| 1,000 items | 53 ms | rows: first render, 16,005 nodes; update 19 ms |
+| First render | **2.2 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of rows replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | rows: first render, 1,605 nodes; update 4.2 ms |
+| 1,000 items | 73 ms | rows: first render, 16,005 nodes; update 19 ms |
 
-1,000 items of rows: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 940 items – page or filter longer lists.
+1,000 items of rows: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -375,7 +375,7 @@ or `openable` it's an image, focusable so the description can be read. The marks
 
 - [Citation Sections](citation-sections.md) – Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
 - [Publication Impact](publication-impact.md) – One paper's impact on one card – venue, topic, grade and authors, downloads, views, citations and attention with a reads sparkline, mentions, who is reading, and peer, reader and sponsor feedback with a sentiment each
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 ## Changelog
 

@@ -474,13 +474,13 @@ rule. Adding, removing and switching rules are confirmed in a polite status mess
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 207 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of metrics replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.8 ms | metrics: first render, 495 nodes; update 0.5 ms |
-| 1,000 items | 21 ms | metrics: first render, 3,195 nodes; update 3.9 ms |
+| First render | **4.7 ms** | the gallery demo's data, 207 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of metrics replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.1 ms | metrics: first render, 495 nodes; update 1.2 ms |
+| 1,000 items | 31 ms | metrics: first render, 3,195 nodes; update 4.6 ms |
 
-1,000 items of metrics: 21 ms, 3,195 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of metrics: 31 ms, 3,195 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

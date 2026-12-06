@@ -453,11 +453,11 @@ for Field reports.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of sources replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | sources: first render, 1,129 nodes; update 0.6 ms |
-| 1,000 items | 47 ms | sources: first render, 11,029 nodes; update 4.4 ms |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.1 ms | sources: first render, 1,129 nodes; update 0.5 ms |
+| 1,000 items | 47 ms | sources: first render, 11,029 nodes; update 4.2 ms |
 
 1,000 items of sources: 47 ms, 11,029 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

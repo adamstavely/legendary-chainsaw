@@ -495,13 +495,13 @@ Mark ready, Update branch or Resolve, `role="status"` says what's under way, unl
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| First render | **3.3 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of mergeMethods replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.3 ms | mergeMethods: first render, 165 nodes; update 1.5 ms |
-| 1,000 items | 34 ms | mergeMethods: first render, 1,065 nodes; update 15 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.6 ms | mergeMethods: first render, 165 nodes; update 1.5 ms |
+| 1,000 items | 33 ms | mergeMethods: first render, 1,065 nodes; update 15 ms |
 
-1,000 items of mergeMethods: 34 ms, 1,065 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of mergeMethods: 33 ms, 1,065 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

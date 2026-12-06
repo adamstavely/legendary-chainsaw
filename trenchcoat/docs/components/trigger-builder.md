@@ -566,11 +566,11 @@ status is in words and a mark (a dot when accepted, a square when not), not colo
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 124 DOM nodes – to layout, median of 7 |
+| First render | **2.2 ms** | the gallery demo's data, 124 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of events replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | events: first render, 124 nodes; update 0.2 ms |
-| 1,000 items | 2.3 ms | events: first render, 124 nodes; update 0.3 ms |
+| 100 items | 2.0 ms | events: first render, 124 nodes; update 0.3 ms |
+| 1,000 items | 1.9 ms | events: first render, 124 nodes; update 0.2 ms |
 
 What it renders doesn't grow with events (tested to 1,000 items).
 

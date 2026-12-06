@@ -570,13 +570,13 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.0 ms** | the gallery demo's data, 418 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of stepTypes replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.9 ms | stepTypes: first render, 470 nodes; update 0.5 ms |
-| 1,000 items | 15 ms | stepTypes: first render, 985 nodes; update 4.1 ms |
+| First render | **4.1 ms** | the gallery demo's data, 418 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of stepTypes replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | stepTypes: first render, 470 nodes; update 0.3 ms |
+| 1,000 items | 10 ms | stepTypes: first render, 985 nodes; update 3.0 ms |
 
-1,000 items of stepTypes: 15 ms, 985 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of stepTypes: 10 ms, 985 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

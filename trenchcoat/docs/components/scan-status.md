@@ -315,7 +315,7 @@ file, and progress is a `progressbar`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| First render | **0.3 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
 

@@ -336,13 +336,13 @@ notes there's no region to land on.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of notes replaced |
-| First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.5 ms | notes: first render, 262 nodes; update 0.5 ms |
-| 1,000 items | 30 ms | notes: first render, 2,512 nodes; update 2.1 ms |
+| First render | **0.6 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of notes replaced |
+| First on the page | 4.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | notes: first render, 262 nodes; update 0.2 ms |
+| 1,000 items | 17 ms | notes: first render, 2,512 nodes; update 1.5 ms |
 
-1,000 items of notes: 30 ms, 2,512 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of notes: 17 ms, 2,512 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

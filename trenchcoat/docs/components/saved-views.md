@@ -484,13 +484,13 @@ The views are a tablist named "Saved views"; each tab is named by its view, then
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of views replaced |
 | First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.7 ms | views: first render, 1,222 nodes; update 1.4 ms |
-| 1,000 items | 51 ms | views: first render, 12,022 nodes; update 12 ms |
+| 100 items | 5.5 ms | views: first render, 1,222 nodes; update 1.4 ms |
+| 1,000 items | 49 ms | views: first render, 12,022 nodes; update 11 ms |
 
-1,000 items of views: 51 ms. It renders every item, so a first render passes 50 ms (a long task) at about 990 items – page or filter longer lists.
+1,000 items of views: 49 ms, 12,022 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

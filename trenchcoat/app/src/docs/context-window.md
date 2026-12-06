@@ -23,7 +23,8 @@ window was and is now, and how much was kept, folded into a summary or dropped.
 
 ## When not to use
 
-- Showing each attachment as a chip in the composer, with its weight – use `context-tray`.
+- Use `context-tray` instead when what matters is the attachments to the conversation, as chips in the composer
+  with their weights, to pin or remove. This one shows the whole window, part by part, with compaction.
 - Going through what a compaction kept and dropped item by item – use `compact-breakdown`; `compaction` here is one line.
 - Usage against a plan or a billing limit – use `usage-meter`.
 - Spend and token caps that stop a run – use `budget-guard`.

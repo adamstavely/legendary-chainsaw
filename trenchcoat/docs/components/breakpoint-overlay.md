@@ -452,13 +452,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of breakpoints replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | breakpoints: first render, 989 nodes; update 1.1 ms |
-| 1,000 items | 76 ms | breakpoints: first render, 9,689 nodes; update 9.4 ms |
+| First render | **0.6 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of breakpoints replaced |
+| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.3 ms | breakpoints: first render, 989 nodes; update 0.6 ms |
+| 1,000 items | 46 ms | breakpoints: first render, 9,689 nodes; update 9.7 ms |
 
-1,000 items of breakpoints: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of breakpoints: 46 ms, 9,689 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

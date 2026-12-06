@@ -455,13 +455,13 @@ a polite status message, “Passport number shown”. The counts are a list labe
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of documents replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 24 ms | documents: first render, 3,246 nodes; update 4.2 ms |
-| 1,000 items | 127 ms | documents: first render, 32,226 nodes; update 24 ms |
+| First render | **3.5 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of documents replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 26 ms | documents: first render, 3,246 nodes; update 4.7 ms |
+| 1,000 items | 139 ms | documents: first render, 32,226 nodes; update 24 ms |
 
-1,000 items of documents: 127 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
+1,000 items of documents: 139 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

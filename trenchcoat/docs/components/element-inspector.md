@@ -448,11 +448,11 @@ box-model drawing is hidden from screen readers; a sentence under it reads the c
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of expanded replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | expanded: first render, 230 nodes; update 0.4 ms |
-| 1,000 items | 2.7 ms | expanded: first render, 230 nodes; update 0.4 ms |
+| First render | **2.0 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of expanded replaced |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | expanded: first render, 230 nodes; update 0.3 ms |
+| 1,000 items | 1.6 ms | expanded: first render, 230 nodes; update 0.3 ms |
 
 What it renders doesn't grow with expanded (tested to 1,000 items).
 

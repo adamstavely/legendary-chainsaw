@@ -512,13 +512,13 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.0 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
-| Typical update | **2.0 ms** | one item of columns replaced |
+| First render | **4.7 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
+| Typical update | **2.1 ms** | one item of columns replaced |
 | First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | columns: first render, 1,659 nodes; update 3.6 ms |
-| 1,000 items | 4.6 ms | columns: first render, 155 nodes; update 0.6 ms |
+| 100 items | 11 ms | columns: first render, 1,659 nodes; update 2.5 ms |
+| 1,000 items | 2.6 ms | columns: first render, 155 nodes; update 0.5 ms |
 
-1,000 items of columns: 4.6 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 2.6 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

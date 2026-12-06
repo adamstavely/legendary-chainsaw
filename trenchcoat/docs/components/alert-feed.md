@@ -466,11 +466,11 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.1 ms | items: first render, 1,824 nodes; update 1.1 ms |
-| 1,000 items | 99 ms | items: first render, 18,024 nodes; update 8.1 ms |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.6 ms | items: first render, 1,824 nodes; update 1.0 ms |
+| 1,000 items | 70 ms | items: first render, 18,024 nodes; update 7.5 ms |
 
-1,000 items of items: 99 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of items: 70 ms. It renders every item, so a first render passes 50 ms (a long task) at about 720 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

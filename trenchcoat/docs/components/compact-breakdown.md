@@ -472,13 +472,13 @@ A period change isn't announced on its own – the newly checked radio is.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.7 ms | items: first render, 628 nodes; update 2.0 ms |
-| 1,000 items | 63 ms | items: first render, 6,028 nodes; update 9.7 ms |
+| First render | **3.8 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | items: first render, 628 nodes; update 2.4 ms |
+| 1,000 items | 45 ms | items: first render, 6,028 nodes; update 9.7 ms |
 
-1,000 items of items: 63 ms. It renders every item, so a first render passes 50 ms (a long task) at about 800 items – page or filter longer lists.
+1,000 items of items: 45 ms, 6,028 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 5 React commits (clean), 5 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

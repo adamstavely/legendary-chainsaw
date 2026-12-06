@@ -476,13 +476,13 @@ The table has row and column headers, and when it is wider than the card it beco
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 206 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of records replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.5 ms | records: first render, 205 nodes; update 1.1 ms |
-| 1,000 items | 3.8 ms | records: first render, 206 nodes; update 1.1 ms |
+| First render | **1.6 ms** | the gallery demo's data, 206 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of records replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | records: first render, 205 nodes; update 0.3 ms |
+| 1,000 items | 1.8 ms | records: first render, 206 nodes; update 0.6 ms |
 
-1,000 items of records: 3.8 ms, 206 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of records: 1.8 ms, 206 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -502,13 +502,13 @@ momentum, “Down 8%”. The marks, arrows and bars are hidden; their meaning is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of stats replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.6 ms | stats: first render, 605 nodes; update 0.6 ms |
-| 1,000 items | 37 ms | stats: first render, 4,655 nodes; update 2.9 ms |
+| First render | **4.0 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of stats replaced |
+| First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.4 ms | stats: first render, 605 nodes; update 0.7 ms |
+| 1,000 items | 38 ms | stats: first render, 4,655 nodes; update 3.2 ms |
 
-1,000 items of stats: 37 ms, 4,655 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of stats: 38 ms, 4,655 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

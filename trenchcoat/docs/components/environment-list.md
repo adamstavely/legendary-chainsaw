@@ -426,13 +426,13 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | items: first render, 705 nodes; update 0.8 ms |
-| 1,000 items | 66 ms | items: first render, 7,005 nodes; update 2.8 ms |
+| First render | **0.7 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of items replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.4 ms | items: first render, 705 nodes; update 0.3 ms |
+| 1,000 items | 35 ms | items: first render, 7,005 nodes; update 2.7 ms |
 
-1,000 items of items: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
+1,000 items of items: 35 ms, 7,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -459,10 +459,10 @@ will stop that agent".
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.9 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of models replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | models: first render, 2,339 nodes; update 1.8 ms |
-| 1,000 items | 114 ms | models: first render, 23,039 nodes; update 8.4 ms |
+| Typical update | **0.5 ms** | one item of models replaced |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | models: first render, 2,339 nodes; update 1.8 ms |
+| 1,000 items | 114 ms | models: first render, 23,039 nodes; update 8.1 ms |
 
 1,000 items of models: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 

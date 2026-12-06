@@ -471,13 +471,13 @@ headroom has a mark (a tick, a warning sign or a no-entry sign) and a word.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | the gallery demo's data, 121 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of rows replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 40 ms | rows: first render, 3,419 nodes; update 12 ms |
-| 1,000 items | 206 ms | rows: first render, 34,019 nodes; update 72 ms |
+| First render | **1.4 ms** | the gallery demo's data, 121 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of rows replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | rows: first render, 3,419 nodes; update 8.7 ms |
+| 1,000 items | 204 ms | rows: first render, 34,019 nodes; update 69 ms |
 
-1,000 items of rows: 206 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
+1,000 items of rows: 204 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

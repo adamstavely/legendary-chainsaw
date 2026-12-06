@@ -455,13 +455,13 @@ count, “Critical 2”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.6 ms | items: first render, 1,326 nodes; update 0.6 ms |
-| 1,000 items | 40 ms | items: first render, 13,026 nodes; update 4.7 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.6 ms | items: first render, 1,326 nodes; update 0.5 ms |
+| 1,000 items | 41 ms | items: first render, 13,026 nodes; update 5.2 ms |
 
-1,000 items of items: 40 ms, 13,026 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 41 ms, 13,026 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

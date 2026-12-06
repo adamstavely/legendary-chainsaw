@@ -463,11 +463,11 @@ coloured, with an icon.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 53 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 53 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of directory replaced |
 | First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | directory: first render, 53 nodes; update 0.2 ms |
-| 1,000 items | 1.8 ms | directory: first render, 53 nodes; update 0.1 ms |
+| 100 items | 1.3 ms | directory: first render, 53 nodes; update 0.1 ms |
+| 1,000 items | 1.1 ms | directory: first render, 53 nodes; update 0.0 ms |
 
 What it renders doesn't grow with directory (tested to 1,000 items).
 

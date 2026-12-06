@@ -526,12 +526,12 @@ is described by the gate's message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of claims replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 5.8 ms | claims: first render, 687 nodes; update 1.8 ms |
+| First render | **3.8 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of claims replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 9.8 ms | claims: first render, 687 nodes; update 2.9 ms |
 
-Windowed: 10,000 items of claims render 687 nodes in 5.8 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of claims render 687 nodes in 9.8 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

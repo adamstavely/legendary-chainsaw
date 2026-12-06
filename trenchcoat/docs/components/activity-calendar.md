@@ -469,13 +469,13 @@ readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **15 ms** | the gallery demo's data, 964 DOM nodes – to layout, median of 7 |
-| Typical update | **12 ms** | one item of days replaced |
-| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | days: first render, 962 nodes; update 12 ms |
-| 1,000 items | 21 ms | days: first render, 964 nodes; update 12 ms |
+| First render | **17 ms** | the gallery demo's data, 964 DOM nodes – to layout, median of 7 |
+| Typical update | **13 ms** | one item of days replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | days: first render, 962 nodes; update 13 ms |
+| 1,000 items | 16 ms | days: first render, 964 nodes; update 14 ms |
 
-1,000 items of days: 21 ms, 964 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of days: 16 ms, 964 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

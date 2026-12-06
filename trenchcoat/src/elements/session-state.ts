@@ -2,6 +2,7 @@ import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { meterTone } from "./internal/meter";
 
 /*
  * <tc-session-state> – "where are we?" for a long LLM session, in one compact header. A health pill sits beside the
@@ -121,14 +122,14 @@ export class TcSessionState extends TcElement {
     }
     return out;
   }
-  private meterTone(t: SessionTile): SessionTone {
+  private toneOf(t: SessionTile): SessionTone {
     if (t.tone) return t.tone;
-    const m = t.meter ?? 0;
-    return m >= this.dangerAt ? "danger" : m >= this.warnAt ? "warning" : "info";
+    const tone = meterTone(t.meter ?? 0, this.warnAt, this.dangerAt);
+    return tone === "normal" ? "info" : tone;
   }
   /** The meter's level in words, for screen readers and the title */
   private level(t: SessionTile) {
-    const tone = this.meterTone(t);
+    const tone = this.toneOf(t);
     return tone === "danger" ? "critical" : tone === "warning" ? "high" : "comfortable";
   }
   private healthLabel(h: SessionHealth) {
@@ -162,7 +163,7 @@ export class TcSessionState extends TcElement {
 
   private renderTile(t: SessionTile, i: number) {
     const hasMeter = t.meter !== undefined;
-    const tone = this.meterTone(t);
+    const tone = this.toneOf(t);
     const body = html`<span class="ui-sst__value">${t.value}</span>
       <span class="ui-sst__label">${t.label}</span>
       ${t.detail ? html`<span class="ui-sst__detail">${t.detail}</span>` : nothing}

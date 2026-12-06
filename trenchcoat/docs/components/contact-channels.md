@@ -468,13 +468,13 @@ confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 158 DOM nodes – to layout, median of 7 |
+| First render | **3.3 ms** | the gallery demo's data, 158 DOM nodes – to layout, median of 7 |
 | Typical update | **0.9 ms** | one item of channels replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | channels: first render, 1,943 nodes; update 3.9 ms |
-| 1,000 items | 106 ms | channels: first render, 19,043 nodes; update 21 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | channels: first render, 1,943 nodes; update 4.3 ms |
+| 1,000 items | 107 ms | channels: first render, 19,043 nodes; update 22 ms |
 
-1,000 items of channels: 106 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
+1,000 items of channels: 107 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

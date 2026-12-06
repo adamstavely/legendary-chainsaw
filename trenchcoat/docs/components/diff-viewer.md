@@ -465,13 +465,13 @@ who ask for reduced motion – the edits stay a step away with the buttons, the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 233 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of files replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | files: first render, 5,345 nodes; update 2.1 ms |
-| 1,000 items | 237 ms | files: first render, 53,270 nodes; update 21 ms |
+| First render | **3.2 ms** | the gallery demo's data, 233 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of files replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 27 ms | files: first render, 5,345 nodes; update 2.4 ms |
+| 1,000 items | 223 ms | files: first render, 53,270 nodes; update 20 ms |
 
-1,000 items of files: 237 ms. It renders every item, so a first render passes 50 ms (a long task) at about 210 items – page or filter longer lists.
+1,000 items of files: 223 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -511,11 +511,11 @@ announced politely: "Contract reviewer is on.", "Contract reviewer removed."
 | --- | --- | --- |
 | First render | **2.2 ms** | the gallery demo's data, 182 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of tools replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.2 ms | tools: first render, 662 nodes; update 0.4 ms |
-| 1,000 items | 21 ms | tools: first render, 5,162 nodes; update 1.7 ms |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | tools: first render, 662 nodes; update 0.3 ms |
+| 1,000 items | 15 ms | tools: first render, 5,162 nodes; update 1.4 ms |
 
-1,000 items of tools: 21 ms, 5,162 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tools: 15 ms, 5,162 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -498,13 +498,13 @@ pending; a failure is an alert: “Couldn't connect Linear – try again”. Wit
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| First render | **4.4 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of integrations replaced |
-| First on the page | 27 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.0 ms | integrations: first render, 777 nodes; update 0.9 ms |
-| 1,000 items | 55 ms | integrations: first render, 7,077 nodes; update 3.4 ms |
+| First on the page | 32 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.4 ms | integrations: first render, 777 nodes; update 0.9 ms |
+| 1,000 items | 56 ms | integrations: first render, 7,077 nodes; update 3.4 ms |
 
-1,000 items of integrations: 55 ms. It renders every item, so a first render passes 50 ms (a long task) at about 910 items – page or filter longer lists.
+1,000 items of integrations: 56 ms. It renders every item, so a first render passes 50 ms (a long task) at about 900 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

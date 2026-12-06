@@ -374,11 +374,11 @@ copy, a status region says “Brief copied as text”, or “Couldn't copy the b
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 98 DOM nodes – to layout, median of 7 |
+| First render | **2.7 ms** | the gallery demo's data, 98 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of uncertainty replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
 | 100 items | 8.6 ms | uncertainty: first render, 686 nodes; update 0.7 ms |
-| 1,000 items | 35 ms | uncertainty: first render, 6,086 nodes; update 3.1 ms |
+| 1,000 items | 35 ms | uncertainty: first render, 6,086 nodes; update 3.0 ms |
 
 1,000 items of uncertainty: 35 ms, 6,086 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

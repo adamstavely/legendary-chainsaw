@@ -522,12 +522,12 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of tasks replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 6.5 ms | tasks: first render, 10 nodes; update 3.1 ms |
+| First render | **0.4 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of tasks replaced |
+| First on the page | 5.0 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 4.7 ms | tasks: first render, 10 nodes; update 2.3 ms |
 
-Windowed: 10,000 items of tasks render 10 nodes in 6.5 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of tasks render 10 nodes in 4.7 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

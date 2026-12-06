@@ -708,7 +708,7 @@ embargo forward a week. Next: Run the station ID migration.”
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -736,15 +736,15 @@ embargo forward a week. Next: Run the station ID migration.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of details replaced |
-| First on the page | 27 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.2 ms | details: first render, 350 nodes; update 0.9 ms |
-| 1,000 items | 20 ms | details: first render, 3,050 nodes; update 1.6 ms |
+| First render | **1.0 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of details replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | details: first render, 350 nodes; update 0.3 ms |
+| 1,000 items | 13 ms | details: first render, 3,050 nodes; update 1.4 ms |
 
-1,000 items of details: 20 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of details: 13 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -812,4 +812,5 @@ embargo forward a week. Next: Run the station ID migration.”
 
 ## Changelog
 
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
 - `tc-approval-card` gains decision detail: why you're seeing it, what each choice does, editable arguments and evidence chips.

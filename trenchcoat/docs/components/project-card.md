@@ -490,13 +490,13 @@ repeats what's on screen. While closed, everything but the head is inert.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 102 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tasks replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | tasks: first render, 948 nodes; update 1.3 ms |
-| 1,000 items | 48 ms | tasks: first render, 9,048 nodes; update 5.6 ms |
+| First render | **2.7 ms** | the gallery demo's data, 102 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of tasks replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | tasks: first render, 948 nodes; update 1.4 ms |
+| 1,000 items | 64 ms | tasks: first render, 9,048 nodes; update 5.3 ms |
 
-1,000 items of tasks: 48 ms, 9,048 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tasks: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 780 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

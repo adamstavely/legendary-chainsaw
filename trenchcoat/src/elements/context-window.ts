@@ -7,7 +7,9 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
-import { arrowIcon, chevronIcon, closeIcon, compactIcon, chevronCss, compactionCss, compactionLine, compactionWords, doneIcon, plain, tokens } from "./internal/context-window-kit";
+import { arrowIcon, chevronIcon, closeIcon, compactIcon, chevronCss, compactionCss, compactionLine, compactionWords, doneIcon } from "./internal/context-window-kit";
+import { tokenCount as tokens, tokenCountPlain as plain } from "./internal/format";
+import { meterTone } from "./internal/meter";
 import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
@@ -346,7 +348,7 @@ export class TcContextWindow extends TcElement {
     const share = this.limit > 0 ? used / this.limit : 0;
     // A new compaction is announced once, in words
     if (changed.has("compaction") && this.hasUpdated && this.compaction) this.note(compactionWords(this.compaction, used));
-    this.dataset.level = share >= 0.95 ? "full" : share >= this.warnAt ? "warn" : "ok";
+    this.dataset.level = { normal: "ok", warning: "warn", danger: "full" }[meterTone(share, this.warnAt, 0.95)];
   }
 
   protected override updated() {

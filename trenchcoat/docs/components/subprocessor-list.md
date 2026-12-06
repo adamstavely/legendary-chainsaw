@@ -469,13 +469,13 @@ announced, marked `aria-invalid` and described by the error; subscribing is conf
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of subprocessors replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.1 ms | subprocessors: first render, 2,018 nodes; update 3.5 ms |
-| 1,000 items | 83 ms | subprocessors: first render, 19,568 nodes; update 31 ms |
+| First render | **1.6 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of subprocessors replaced |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.8 ms | subprocessors: first render, 2,018 nodes; update 3.9 ms |
+| 1,000 items | 89 ms | subprocessors: first render, 19,568 nodes; update 32 ms |
 
-1,000 items of subprocessors: 83 ms. It renders every item, so a first render passes 50 ms (a long task) at about 610 items – page or filter longer lists.
+1,000 items of subprocessors: 89 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

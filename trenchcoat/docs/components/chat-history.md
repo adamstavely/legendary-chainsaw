@@ -588,12 +588,12 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 371 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of conversations replaced |
-| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 8.4 ms | conversations: first render, 610 nodes; update 5.1 ms |
+| First render | **3.0 ms** | the gallery demo's data, 371 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of conversations replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 14 ms | conversations: first render, 610 nodes; update 8.1 ms |
 
-Windowed: 10,000 items of conversations render 610 nodes in 8.4 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of conversations render 610 nodes in 14 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

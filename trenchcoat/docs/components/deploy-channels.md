@@ -466,12 +466,12 @@ announced ("API paused") in a polite status region.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of channels replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.3 ms** | one item of channels replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 | 100 items | 7.6 ms | channels: first render, 1,673 nodes; update 0.9 ms |
-| 1,000 items | 96 ms | channels: first render, 16,523 nodes; update 6.8 ms |
+| 1,000 items | 72 ms | channels: first render, 16,523 nodes; update 6.2 ms |
 
-1,000 items of channels: 96 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
+1,000 items of channels: 72 ms. It renders every item, so a first render passes 50 ms (a long task) at about 700 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -546,11 +546,11 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **7.1 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **4.3 ms** | one item of links replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.3 ms | links: first render, 161 nodes; update 3.4 ms |
-| 1,000 items | 6.8 ms | links: first render, 161 nodes; update 3.5 ms |
+| First render | **6.6 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **4.1 ms** | one item of links replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.6 ms | links: first render, 161 nodes; update 3.3 ms |
+| 1,000 items | 6.4 ms | links: first render, 161 nodes; update 3.3 ms |
 
 What it renders doesn't grow with links (tested to 1,000 items).
 

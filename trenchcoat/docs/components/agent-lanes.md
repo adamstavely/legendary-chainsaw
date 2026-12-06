@@ -493,13 +493,13 @@ moves.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of agents replaced |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.8 ms | agents: first render, 1,140 nodes; update 1.0 ms |
-| 1,000 items | 46 ms | agents: first render, 10,740 nodes; update 5.4 ms |
+| 100 items | 6.0 ms | agents: first render, 1,140 nodes; update 1.2 ms |
+| 1,000 items | 47 ms | agents: first render, 10,740 nodes; update 5.5 ms |
 
-1,000 items of agents: 46 ms, 10,740 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of agents: 47 ms, 10,740 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 5 React commits (clean), 5 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

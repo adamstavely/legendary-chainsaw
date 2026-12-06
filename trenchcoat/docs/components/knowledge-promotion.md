@@ -368,12 +368,12 @@ live region says “Promoted to team knowledge.” and “Dispute raised.”; an
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.7 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of conditions replaced |
+| Typical update | **0.5 ms** | one item of conditions replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | conditions: first render, 773 nodes; update 0.9 ms |
-| 1,000 items | 59 ms | conditions: first render, 7,373 nodes; update 3.1 ms |
+| 100 items | 4.7 ms | conditions: first render, 773 nodes; update 0.4 ms |
+| 1,000 items | 33 ms | conditions: first render, 7,373 nodes; update 3.2 ms |
 
-1,000 items of conditions: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 850 items – page or filter longer lists.
+1,000 items of conditions: 33 ms, 7,373 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -565,7 +565,7 @@ export class TcRetrievalInspector extends TcElement {
 .ui-rti__cut { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: var(--tc-radius-2xs); background: var(--tc-retrieval-inspector-cut); translate: -50% 0; }
 .ui-rti__meta { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--tc-space-2); min-height: 18px; }
 .ui-rti__used { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-accent-subtle); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); color: var(--tc-accent-text); white-space: nowrap; }
-/* The answer's citation marker: cited-answer's small numbered tab */
+/* The answer's citation marker: a small numbered tab, as ai-answer's passages number their sources */
 .ui-rti__cite { display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-rti__empty { padding: var(--tc-space-5) var(--tc-space-4); color: var(--tc-text-muted); text-align: center; }
 /* ----- The open chunk ----- */

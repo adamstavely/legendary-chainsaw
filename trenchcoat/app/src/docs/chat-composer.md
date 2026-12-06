@@ -35,6 +35,8 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
 - When the agent needs app connections, a project or an approval before it can do its best work.
 - An assistant docked beside a page, where people choose whether it can see the page – turn on `pageContext` and the
   toolbar, and leave out what the pane doesn't offer with `hide-connect-apps`, `hide-project` and `hide-approval`.
+- A compact assistant that talks to one model and takes no files – add `model-switcher="none"` and `hide-attach`, as
+  `writing-assistant` does.
 - An agent with skills or slash commands – set `skills` (and `searchSkills` when the catalogue lives on a server), so
   people can find one by name or by what it does, without knowing the list by heart.
 - When the model can do more on request – search the web, research, think longer, make an image – and people should

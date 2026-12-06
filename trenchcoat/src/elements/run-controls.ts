@@ -1,9 +1,9 @@
 import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
-import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { queuedNotes } from "./internal/queued-notes";
 
 /*
  * <tc-run-controls> – every control a running agent needs, in one composer. While it answers: Stop, and a field that
@@ -120,6 +120,7 @@ const icons = {
 };
 /* Lucide "sliders-horizontal" (ISC – lucide.dev) */
 const headIcon = svg`<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"></path>`;
+const closeIcon = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${svg`<path d="M18 6 6 18M6 6l12 12"></path>`}</svg>`;
 const icon = (paths: unknown) => html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
 let instances = 0;
@@ -424,23 +425,21 @@ export class TcRunControls extends TcElement {
     return html`${this.heading ? cardHead({ icon: headIcon, title: this.heading }) : nothing}
       <div class="ui-runc__box">
         ${this.renderStatus()}
-        ${this.queue.length
-          ? html`<ol class="ui-runc__queue" aria-label=${this.word("queued", { count: String(this.queue.length) })}>
-              ${repeat(
-                this.queue,
-                (q, i) => `${i}:${q}`,
-                (q, i) => html`<li class="ui-runc__chip">
-                  <span class="ui-runc__chip-n" aria-hidden="true">${i + 1}</span><span class="ui-runc__chip-text">${q}</span>
-                  <button
-                    type="button"
-                    class="ui-runc__chip-x"
-                    ?disabled=${this.disabled}
-                    @click=${() => this.setQueue(this.queue.filter((_, j) => j !== i))}
-                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${svg`<path d="M18 6 6 18M6 6l12 12"></path>`}</svg><span class="tc-sr-only">${this.word("remove", { text: q })}</span></button>
-                </li>`,
-              )}
-            </ol>`
-          : nothing}
+        ${queuedNotes({
+          ui: "runc",
+          listClass: "ui-runc__queue",
+          label: this.word("queued", { count: String(this.queue.length) }),
+          notes: this.queue,
+          text: (q) => q,
+          numbered: true,
+          remove: {
+            label: (q) => this.word("remove", { text: q }),
+            icon: closeIcon,
+            disabled: this.disabled,
+            fallback: () => [this.querySelector(".ui-runc__field")],
+            onRemove: (_, i) => this.setQueue(this.queue.filter((_, j) => j !== i)),
+          },
+        })}
         <label class="tc-sr-only" for=${fieldId}>${this.word("message")}</label>
         <textarea
           id=${fieldId}

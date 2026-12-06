@@ -457,11 +457,11 @@ have no panels: the change is visual only, so put anything people must read in t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 72 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
+| First render | **1.8 ms** | the gallery demo's data, 72 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of items replaced |
 | First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | items: first render, 72 nodes; update 0.2 ms |
-| 1,000 items | 1.8 ms | items: first render, 72 nodes; update 0.2 ms |
+| 100 items | 2.1 ms | items: first render, 72 nodes; update 0.2 ms |
+| 1,000 items | 2.7 ms | items: first render, 72 nodes; update 0.1 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

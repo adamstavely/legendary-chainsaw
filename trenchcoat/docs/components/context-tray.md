@@ -40,7 +40,8 @@ what's no longer needed – and undo a removal from the tray or with ⌘Z. The t
 
 ### When not to use
 
-- Only the total against the window, without the individual items – use [Context Window](context-window.md).
+- Use [Context Window](context-window.md) instead when the whole window should show – system prompt, tools, files, the conversation –
+  part by part, with compaction. This one is the composer's strip of attachments, each a chip with its weight.
 - Adding files, people or sources while typing – use [Mention Picker](mention-picker.md), then show the result here.
 - Long-term facts the assistant remembers across conversations – use [Memory Panel](memory-panel.md).
 
@@ -437,7 +438,7 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 27.7 KB | 8.5 KB |
+| **This component alone** | 27.6 KB | 8.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.1 KB | – |
@@ -445,6 +446,7 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | **Added to a page that already has Lit** | **38.9 KB** | **11.8 KB** |
 | With Lit – the first component on a page | 61.5 KB | 19.2 KB |
@@ -455,13 +457,13 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | items: first render, 1,423 nodes; update 2.4 ms |
-| 1,000 items | 105 ms | items: first render, 14,023 nodes; update 13 ms |
+| First render | **2.5 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of items replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | items: first render, 1,423 nodes; update 2.4 ms |
+| 1,000 items | 106 ms | items: first render, 14,023 nodes; update 12 ms |
 
-1,000 items of items: 105 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
+1,000 items of items: 106 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

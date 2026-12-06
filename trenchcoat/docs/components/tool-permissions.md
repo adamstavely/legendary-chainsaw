@@ -529,7 +529,7 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -554,13 +554,13 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.8 ms** | the gallery demo's data, 539 DOM nodes – to layout, median of 7 |
-| Typical update | **1.8 ms** | one item of presets replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.4 ms | presets: first render, 635 nodes; update 2.0 ms |
-| 1,000 items | 15 ms | presets: first render, 1,535 nodes; update 6.4 ms |
+| First render | **3.9 ms** | the gallery demo's data, 539 DOM nodes – to layout, median of 7 |
+| Typical update | **1.6 ms** | one item of presets replaced |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.8 ms | presets: first render, 635 nodes; update 1.6 ms |
+| 1,000 items | 12 ms | presets: first render, 1,535 nodes; update 5.6 ms |
 
-1,000 items of presets: 15 ms, 1,535 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of presets: 12 ms, 1,535 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

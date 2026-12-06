@@ -289,7 +289,7 @@ label; take the label away and it is decorative again.
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 3.9 ms | default properties; includes adding its CSS to the document |
+| First on the page | 3.2 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

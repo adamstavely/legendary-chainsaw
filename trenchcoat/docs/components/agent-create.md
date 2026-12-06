@@ -463,13 +463,13 @@ Every field has a visible label; the tools are switches (`role="switch"`) with t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of examples replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | examples: first render, 175 nodes; update 0.1 ms |
-| 1,000 items | 8.0 ms | examples: first render, 1,075 nodes; update 0.7 ms |
+| First render | **1.2 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of examples replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | examples: first render, 175 nodes; update 0.2 ms |
+| 1,000 items | 7.8 ms | examples: first render, 1,075 nodes; update 0.9 ms |
 
-1,000 items of examples: 8.0 ms, 1,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of examples: 7.8 ms, 1,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

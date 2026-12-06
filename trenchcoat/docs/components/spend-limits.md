@@ -450,11 +450,11 @@ in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of targets replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.7 ms | targets: first render, 100 nodes; update 0.5 ms |
-| 1,000 items | 1.5 ms | targets: first render, 100 nodes; update 0.5 ms |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | targets: first render, 100 nodes; update 0.4 ms |
+| 1,000 items | 1.4 ms | targets: first render, 100 nodes; update 0.3 ms |
 
 What it renders doesn't grow with targets (tested to 1,000 items).
 

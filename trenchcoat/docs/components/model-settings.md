@@ -526,11 +526,11 @@ step.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of parameters replaced |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | parameters: first render, 92 nodes; update 0.4 ms |
-| 1,000 items | 6.8 ms | parameters: first render, 92 nodes; update 0.8 ms |
+| First render | **2.3 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of parameters replaced |
+| First on the page | 27 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | parameters: first render, 92 nodes; update 0.4 ms |
+| 1,000 items | 4.2 ms | parameters: first render, 92 nodes; update 0.4 ms |
 
 What it renders doesn't grow with parameters (tested to 1,000 items).
 

@@ -379,13 +379,13 @@ shows an alert with `errorLabel`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of ruleClasses replaced |
+| First render | **1.6 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of ruleClasses replaced |
 | First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.0 ms | ruleClasses: first render, 227 nodes; update 0.4 ms |
-| 1,000 items | 13 ms | ruleClasses: first render, 1,127 nodes; update 1.3 ms |
+| 100 items | 2.2 ms | ruleClasses: first render, 227 nodes; update 0.1 ms |
+| 1,000 items | 7.6 ms | ruleClasses: first render, 1,127 nodes; update 0.9 ms |
 
-1,000 items of ruleClasses: 13 ms, 1,127 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of ruleClasses: 7.6 ms, 1,127 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

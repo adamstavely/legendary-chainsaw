@@ -464,11 +464,11 @@ The stats are a description list: each value with its label.
 | --- | --- | --- |
 | First render | **1.4 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of accounts replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | accounts: first render, 3,233 nodes; update 2.8 ms |
-| 1,000 items | 129 ms | accounts: first render, 32,033 nodes; update 29 ms |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | accounts: first render, 3,233 nodes; update 2.5 ms |
+| 1,000 items | 136 ms | accounts: first render, 32,033 nodes; update 17 ms |
 
-1,000 items of accounts: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
+1,000 items of accounts: 136 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

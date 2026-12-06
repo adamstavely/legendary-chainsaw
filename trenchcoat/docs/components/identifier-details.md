@@ -393,11 +393,11 @@ status the app returned, "Nothing more known.", "Couldn't load the details." and
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 14 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 14 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of kinds replaced |
-| First on the page | 5.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | kinds: first render, 14 nodes; update 0.2 ms |
-| 1,000 items | 2.5 ms | kinds: first render, 14 nodes; update 0.5 ms |
+| First on the page | 5.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.3 ms | kinds: first render, 14 nodes; update 0.2 ms |
+| 1,000 items | 1.9 ms | kinds: first render, 14 nodes; update 0.2 ms |
 
 What it renders doesn't grow with kinds (tested to 1,000 items).
 

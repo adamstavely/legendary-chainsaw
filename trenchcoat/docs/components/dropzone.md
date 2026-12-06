@@ -525,11 +525,11 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of accept replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.0 ms | accept: first render, 31 nodes; update 0.3 ms |
-| 1,000 items | 2.7 ms | accept: first render, 31 nodes; update 0.3 ms |
+| First render | **0.9 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of accept replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | accept: first render, 31 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | accept: first render, 31 nodes; update 0.1 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 

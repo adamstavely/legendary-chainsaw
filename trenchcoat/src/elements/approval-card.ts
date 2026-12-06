@@ -14,7 +14,7 @@ export { renderApprovalArgs, renderApprovalDiff } from "./internal/approval-part
 export { defaultApprovalStackLabels } from "./internal/approval-stack";
 
 /*
- * <tc-approval-card> – the Lit port of src/components/approval-card.tsx: an AI agent asks before it does something
+ * <tc-approval-card> – the Lit port of the former React approval-card component: an AI agent asks before it does something
  * consequential. A header with the action, a risk badge and a preview (recipients, key-value details), then "Always
  * allow this action" in a white card; Approve / Deny (⌘↵ / Esc) sit on the gray tray below it. An optional countdown
  * ("Expires in 0:42") sits quietly in the tray and pauses while you hover or focus the card (or the tab is hidden);

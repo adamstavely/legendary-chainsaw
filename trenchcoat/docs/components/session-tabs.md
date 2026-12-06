@@ -487,13 +487,13 @@ many tabs it holds and opens a `menu`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
+| First render | **3.7 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of tabs replaced |
 | First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | tabs: first render, 1,005 nodes; update 1.5 ms |
-| 1,000 items | 70 ms | tabs: first render, 9,855 nodes; update 5.9 ms |
+| 100 items | 15 ms | tabs: first render, 1,005 nodes; update 1.5 ms |
+| 1,000 items | 75 ms | tabs: first render, 9,855 nodes; update 6.5 ms |
 
-1,000 items of tabs: 70 ms. It renders every item, so a first render passes 50 ms (a long task) at about 710 items – page or filter longer lists.
+1,000 items of tabs: 75 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

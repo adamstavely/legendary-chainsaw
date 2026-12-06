@@ -503,12 +503,12 @@ A status region says how many rows are checked and, for a range, its summary: �
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 247 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of rows replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 6.6 ms | rows: first render, 809 nodes; update 2.0 ms |
+| First render | **3.6 ms** | the gallery demo's data, 247 DOM nodes – to layout, median of 7 |
+| Typical update | **1.4 ms** | one item of rows replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 6.5 ms | rows: first render, 809 nodes; update 1.7 ms |
 
-Windowed: 10,000 items of rows render 809 nodes in 6.6 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of rows render 809 nodes in 6.5 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

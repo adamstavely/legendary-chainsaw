@@ -456,13 +456,13 @@ confirmed in a polite status message, “2 events, Payment”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 179 DOM nodes – to layout, median of 7 |
+| First render | **2.3 ms** | the gallery demo's data, 179 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of events replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
 | 100 items | 15 ms | events: first render, 2,140 nodes; update 5.4 ms |
-| 1,000 items | 119 ms | events: first render, 20,890 nodes; update 48 ms |
+| 1,000 items | 121 ms | events: first render, 20,890 nodes; update 49 ms |
 
-1,000 items of events: 119 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
+1,000 items of events: 121 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

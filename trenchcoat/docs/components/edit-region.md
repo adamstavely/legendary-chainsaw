@@ -513,11 +513,11 @@ region says “Box added to the mask”, “Undone”, “Mask cleared”, and w
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of mask replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | mask: first render, 76 nodes; update 2.0 ms |
-| 1,000 items | 12 ms | mask: first render, 76 nodes; update 9.9 ms |
+| First render | **1.4 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of mask replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.8 ms | mask: first render, 76 nodes; update 1.4 ms |
+| 1,000 items | 11 ms | mask: first render, 76 nodes; update 8.9 ms |
 
 What it renders doesn't grow with mask (tested to 1,000 items).
 

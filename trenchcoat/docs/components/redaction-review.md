@@ -426,9 +426,9 @@ Each span is a button named "Redacted", its reason and its status, and the picke
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of redactions replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
 | 100 items | 3.0 ms | redactions: first render, 532 nodes; update 0.4 ms |
-| 1,000 items | 20 ms | redactions: first render, 5,032 nodes; update 3.1 ms |
+| 1,000 items | 20 ms | redactions: first render, 5,032 nodes; update 3.0 ms |
 
 1,000 items of redactions: 20 ms, 5,032 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

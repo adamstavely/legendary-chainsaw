@@ -473,12 +473,12 @@ alert: “Couldn't undo – try again”.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.9 ms** | the gallery demo's data, 60 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of entries replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | entries: first render, 2,167 nodes; update 3.1 ms |
-| 1,000 items | 124 ms | entries: first render, 21,517 nodes; update 32 ms |
+| Typical update | **0.5 ms** | one item of entries replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.9 ms | entries: first render, 2,167 nodes; update 2.9 ms |
+| 1,000 items | 101 ms | entries: first render, 21,517 nodes; update 31 ms |
 
-1,000 items of entries: 124 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of entries: 101 ms. It renders every item, so a first render passes 50 ms (a long task) at about 500 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 7 React commits (clean), 7 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -547,13 +547,13 @@ show (“September 2026 – October 2026”) and the pick: “Start Oct 1, 2026 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of presets replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | presets: first render, 321 nodes; update 0.5 ms |
-| 1,000 items | 9.3 ms | presets: first render, 1,221 nodes; update 1.8 ms |
+| First render | **4.5 ms** | the gallery demo's data, 230 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of presets replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.2 ms | presets: first render, 321 nodes; update 0.8 ms |
+| 1,000 items | 15 ms | presets: first render, 1,221 nodes; update 2.3 ms |
 
-1,000 items of presets: 9.3 ms, 1,221 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of presets: 15 ms, 1,221 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

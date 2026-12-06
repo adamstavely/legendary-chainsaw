@@ -455,13 +455,13 @@ confirmed in a polite status message. The legend and readout repeat the cells, s
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of people replaced |
-| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 29 ms | people: first render, 2,172 nodes; update 11 ms |
-| 1,000 items | 259 ms | people: first render, 21,522 nodes; update 167 ms |
+| First render | **1.6 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of people replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | people: first render, 2,172 nodes; update 8.8 ms |
+| 1,000 items | 273 ms | people: first render, 21,522 nodes; update 174 ms |
 
-1,000 items of people: 259 ms. It renders every item, so a first render passes 50 ms (a long task) at about 190 items – page or filter longer lists.
+1,000 items of people: 273 ms. It renders every item, so a first render passes 50 ms (a long task) at about 180 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

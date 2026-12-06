@@ -434,13 +434,13 @@ releasing.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 67 DOM nodes – to layout, median of 7 |
+| First render | **2.6 ms** | the gallery demo's data, 67 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of holds replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.8 ms | holds: first render, 682 nodes; update 1.1 ms |
-| 1,000 items | 41 ms | holds: first render, 6,382 nodes; update 4.6 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.8 ms | holds: first render, 682 nodes; update 0.9 ms |
+| 1,000 items | 29 ms | holds: first render, 6,382 nodes; update 3.2 ms |
 
-1,000 items of holds: 41 ms, 6,382 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of holds: 29 ms, 6,382 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

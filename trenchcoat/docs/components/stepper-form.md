@@ -713,13 +713,13 @@ group named by `label`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 50 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of steps replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | steps: first render, 722 nodes; update 1.0 ms |
-| 1,000 items | 79 ms | steps: first render, 7,022 nodes; update 3.4 ms |
+| First render | **1.0 ms** | the gallery demo's data, 50 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.7 ms | steps: first render, 722 nodes; update 0.5 ms |
+| 1,000 items | 50 ms | steps: first render, 7,022 nodes; update 3.4 ms |
 
-1,000 items of steps: 79 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
+1,000 items of steps: 50 ms, 7,022 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

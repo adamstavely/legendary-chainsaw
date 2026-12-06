@@ -105,7 +105,6 @@ export * from "./react/checkbox";
 export * from "./react/chord-chart";
 export * from "./react/citation-badge";
 export * from "./react/citation-sections";
-export * from "./react/cited-answer";
 export * from "./react/claim-answer";
 export * from "./react/clarifying-questions";
 export * from "./react/client-context";

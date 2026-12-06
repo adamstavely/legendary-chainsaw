@@ -457,13 +457,13 @@ readers – “Set a limit on Invoice matcher”. A status change is confirmed p
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 97 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of days replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | days: first render, 183 nodes; update 0.6 ms |
-| 1,000 items | 8.0 ms | days: first render, 1,083 nodes; update 1.7 ms |
+| First render | **2.4 ms** | the gallery demo's data, 97 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of days replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.8 ms | days: first render, 183 nodes; update 1.2 ms |
+| 1,000 items | 13 ms | days: first render, 1,083 nodes; update 2.5 ms |
 
-1,000 items of days: 8.0 ms, 1,083 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of days: 13 ms, 1,083 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

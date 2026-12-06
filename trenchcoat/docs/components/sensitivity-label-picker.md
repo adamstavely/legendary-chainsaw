@@ -477,13 +477,13 @@ the label's word, so colour is never the only cue. The reason is `aria-required`
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of options replaced |
+| First render | **0.9 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of options replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | options: first render, 105 nodes; update 0.2 ms |
-| 1,000 items | 5.3 ms | options: first render, 1,005 nodes; update 0.7 ms |
+| 100 items | 2.8 ms | options: first render, 105 nodes; update 0.4 ms |
+| 1,000 items | 14 ms | options: first render, 1,005 nodes; update 1.7 ms |
 
-1,000 items of options: 5.3 ms, 1,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of options: 14 ms, 1,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

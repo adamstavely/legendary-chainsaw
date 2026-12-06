@@ -504,13 +504,13 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.8 ms** | the gallery demo's data, 363 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of items replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 24 ms | items: first render, 3,730 nodes; update 6.6 ms |
-| 1,000 items | 179 ms | items: first render, 37,030 nodes; update 54 ms |
+| First render | **3.4 ms** | the gallery demo's data, 363 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of items replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 28 ms | items: first render, 3,730 nodes; update 7.2 ms |
+| 1,000 items | 193 ms | items: first render, 37,030 nodes; update 53 ms |
 
-1,000 items of items: 179 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
+1,000 items of items: 193 ms. It renders every item, so a first render passes 50 ms (a long task) at about 260 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

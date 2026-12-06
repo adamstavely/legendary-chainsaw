@@ -463,11 +463,11 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of secrets replaced |
-| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.2 ms | secrets: first render, 1,441 nodes; update 2.7 ms |
-| 1,000 items | 92 ms | secrets: first render, 14,221 nodes; update 25 ms |
+| First render | **0.9 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of secrets replaced |
+| First on the page | 7.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.9 ms | secrets: first render, 1,441 nodes; update 2.6 ms |
+| 1,000 items | 92 ms | secrets: first render, 14,221 nodes; update 26 ms |
 
 1,000 items of secrets: 92 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 

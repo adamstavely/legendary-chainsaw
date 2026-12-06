@@ -477,9 +477,9 @@ summary is a section headed "Unsaved changes"; Discard and Save are `aria-disabl
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.1 ms** | the gallery demo's data, 368 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of roles replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | roles: first render, 4,742 nodes; update 2.7 ms |
+| Typical update | **0.5 ms** | one item of roles replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 19 ms | roles: first render, 4,742 nodes; update 2.5 ms |
 | 1,000 items | 185 ms | roles: first render, 46,442 nodes; update 20 ms |
 
 1,000 items of roles: 185 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.

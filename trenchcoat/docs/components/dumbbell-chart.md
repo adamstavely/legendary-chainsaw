@@ -513,13 +513,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 60 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of data replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.1 ms | data: first render, 221 nodes; update 0.8 ms |
-| 1,000 items | 9.6 ms | data: first render, 221 nodes; update 3.7 ms |
+| First render | **0.8 ms** | the gallery demo's data, 60 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of data replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | data: first render, 221 nodes; update 0.4 ms |
+| 1,000 items | 4.6 ms | data: first render, 221 nodes; update 1.8 ms |
 
-1,000 items of data: 9.6 ms, 221 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 4.6 ms, 221 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

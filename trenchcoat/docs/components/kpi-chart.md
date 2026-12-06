@@ -480,15 +480,15 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of labels replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.9 ms | labels: first render, 63 nodes; update 0.4 ms |
-| 1,000 items | 3.0 ms | labels: first render, 63 nodes; update 0.7 ms |
+| First render | **2.7 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of labels replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.2 ms | labels: first render, 63 nodes; update 0.8 ms |
+| 1,000 items | 3.6 ms | labels: first render, 63 nodes; update 0.8 ms |
 
 What it renders doesn't grow with labels (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 4 React commits (clean), 4 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -543,5 +543,6 @@ What it renders doesn't grow with labels (tested to 1,000 items).
 
 ## Changelog
 
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
 - kpi-chart, progress-tracker, setup-guide and writing-assistant now sit on the Standard tray.
 - kpi-chart `fill`, inline-diff `fill`, usage-meter `layout="wide"` – what screens used to force by overriding internals.

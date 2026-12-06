@@ -485,13 +485,13 @@ status message, and clearing with “Selection cleared”. The table has a capti
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **1.2 ms** | one item of nodes replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | nodes: first render, 1,238 nodes; update 2.1 ms |
-| 1,000 items | 80 ms | nodes: first render, 11,588 nodes; update 20 ms |
+| First render | **2.9 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of nodes replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.8 ms | nodes: first render, 1,238 nodes; update 1.5 ms |
+| 1,000 items | 83 ms | nodes: first render, 11,588 nodes; update 20 ms |
 
-1,000 items of nodes: 80 ms. It renders every item, so a first render passes 50 ms (a long task) at about 620 items – page or filter longer lists.
+1,000 items of nodes: 83 ms. It renders every item, so a first render passes 50 ms (a long task) at about 610 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

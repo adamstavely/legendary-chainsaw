@@ -515,11 +515,11 @@ fieldset of two radios named "Assistant answers"; the field is described by the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of items replaced |
+| First render | **2.4 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of items replaced |
 | First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | items: first render, 749 nodes; update 3.2 ms |
-| 1,000 items | 104 ms | items: first render, 6,920 nodes; update 20 ms |
+| 100 items | 9.8 ms | items: first render, 749 nodes; update 2.4 ms |
+| 1,000 items | 104 ms | items: first render, 6,920 nodes; update 21 ms |
 
 1,000 items of items: 104 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
 
