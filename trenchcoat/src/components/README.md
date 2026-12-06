@@ -34,6 +34,7 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Approval Chain** (`approval-chain.tsx`) – Several people signing off in order – who's next and who's overdue in words, with Approve, Decline with a note, and Delegate for the person it's waiting on
 - **Artifact Panel** (`artifact-panel.tsx`) – Everything a run produced in one place – files, code, documents and images with a preview for each, versions you can diff, and download
 - **Assignee Picker** (`assignee-picker.tsx`) – Assign a case or task to a person, a team or a team's round-robin – a chip that opens a search with Assign to me, each person's open items and a load bar against their capacity, Away and Over capacity in words, and Unassign
+- **Assistant Setup** (`assistant-setup.tsx`) – first-run setup for an assistant: a goal, a role, then a review of the persona, templates and tools it sets up, each of which can be switched off before Start
 - **Attestation Check** (`attestation-check.tsx`) – Verify a signed evidence package by its hash or file – signature, chain integrity and what it covers, checked locally
 - **Audience Mix** (`audience-mix.tsx`) – Who is reading – a sector mix as bars, an internal-versus-external split and the top places, each with its share, and the row under the pointer or focus named in full
 - **Autonomy Dial** (`autonomy-dial.tsx`) – How much an agent may do on its own – a three-stop dial, and its real actions gliding between “Runs on its own” and “Asks you first”, with a lock for what always asks
@@ -70,7 +71,9 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Chart** (`chart.tsx`) – Any of the library's charts from a JSON spec – checked first, then drawn with the chart the spec names; what's wrong shown instead of a chart; the same specs draw as SVG on a server
 - **Chat Composer** (`chat-composer.tsx`) – Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
 - **Chat History** (`chat-history.tsx`) – Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
+- **Chat Message** (`chat-message.tsx`) – one chat message: author and a live time, the text or rich children as bubbles, file chips, Sending…/Not sent with Retry, a streaming caret and a slot for message actions
 - **Chat Minimap** (`chat-minimap.tsx`) – A rail of ticks beside a long chat, one per message you sent, longer for longer ones – the one in view lit, the message on hover or with the arrow keys, a click to jump back to it – following the chat as it scrolls
+- **Chat Thread** (`chat-thread.tsx`) – the scrolling conversation: follows new and streaming messages while you're at the bottom, keeps your place and offers "Jump to latest · N new" when you're not, with date lines, grouping, an unread line and Load earlier
 - **Check Status** (`check-status.tsx`) – The automated checks on a change – a summary in words and a row for each, failing first, with Re-run, or just a mark and "5/11" for a list row.
 - **Checkbox** (`checkbox.tsx`) – A form-associated boolean choice
 - **Chord Chart** (`chord-chart.tsx`) – What a handful of groups exchange with each other – an arc per group sized by what it sends and receives, a ribbon per pair showing both directions, the largest group and its ribbons in the accent, and a table view
@@ -89,6 +92,7 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Command Menu** (`command-menu.tsx`) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 - **Comment Thread** (`comment-thread.tsx`) – One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 - **Comments Panel** (`comments-panel.tsx`) – Comment feed with filters, runnable /edit commands, resolve and a composer
+- **Commit History** (`commit-history.tsx`) – the commits on a branch by day, with checks, refs and copyable hashes, merges that fold their commits, picking two to compare, and Load more
 - **Confidence Brief** (`confidence-brief.tsx`) – An answer explained for someone who wasn't there – what we conclude, the kind of uncertainty, what would change it, assumptions, signs to watch and the track record
 - **Configuration release control** (`configuration-release-control.tsx`) – A configuration version moving through environments: the pipeline, a gate on evidence and approvals, confirmed promote and rollback
 - **Conflict Radar** (`conflict-radar.tsx`) – Which parallel agents touch the same files and where they collide – a grid of files by agents, conflicts first, status in words, and who changed which lines
@@ -116,6 +120,7 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Digest** (`digest.tsx`) – A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 - **Disagreement Banner** (`disagreement-banner.tsx`) – When today's answer contradicts an earlier one on the same question – both side by side, the difference marked
 - **Dropzone** (`dropzone.tsx`) – Drag files in and watch them upload – fanning documents, colored type badges, progress with time left, errors with retry
+- **Dry Run** (`dry-run.tsx`) – what an action would do before it runs: simulated effects grouped by kind with diffs, field changes and receipts, warnings, totals, then Run for real
 - **Dumbbell Chart** (`dumbbell-chart.tsx`) – Two values per item, before and after or target and actual, as a hollow and a solid dot joined by a bar, ordered by the second, the biggest move emphasised, bars that stretch in, and a table view
 - **Edit Region** (`edit-region.tsx`) – Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 - **Email Draft** (`email-draft.tsx`) – Agent-written email for review – switch recipient and tone, edit inline, remove the attachment, send or discard with undo
@@ -189,6 +194,7 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Loupe** (`loupe.tsx`) – A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
 - **Map Itinerary** (`map-itinerary.tsx`) – A trip planned day by day – the days as tabs, each day's stops in order with times, kinds and travel between them, and the stops on a map drawn from their coordinates, the chosen day's route standing out and tiles loading only on request
 - **Marimekko Chart** (`marimekko-chart.tsx`) – Two shares in one picture – columns as wide as their share of the whole, each stacked to 100% by series – one series emphasised and named in a legend, blocks that rise and glide when the data changes, and a table view
+- **Markdown** (`markdown.tsx`) – Markdown an assistant writes, rendered as prose while it streams: settled blocks are kept and only the last one re-parsed, nothing half-typed flashes, raw HTML stays text, links are checked and code is drawn by Code Block
 - **MCP connection manager** (`mcp-connection-manager.tsx`) – MCP servers at a glance – status and what each exposes; add one (transport, auth, test), inspect its tools, resources and prompts, connect, retry and remove
 - **Memory Panel** (`memory-panel.tsx`) – What the assistant remembers about you, grouped and editable – a master switch, category filters, and on every memory edit in place, pause or forget with Undo on the tray
 - **Mention Picker** (`mention-picker.tsx`) – The / and @ picker inside a composer – grouped results, arrow keys and Enter, and the pick lands as a chip
@@ -206,6 +212,7 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Multimodal input** (`multimodal-input.tsx`) – Attach mixed media with local previews, upload state, format limits, and token estimates.
 - **Multiplayer Thread** (`multiplayer-thread.tsx`) – One chat thread shared by several people and one model – grouped messages with names, joins and leaves, who's here and typing, @-mentions, a switch for whether the model answers every message or only when mentioned, and "Replying to" on its answers
 - **Network Graph** (`network-graph.tsx`) – Any nodes and links laid out by force, so clusters and bridges show for themselves, with groups in their own inks, the most-linked named, a node's neighbourhood lit on hover or focus, and nodes that can be dragged into place.
+- **NL Filter** (`nl-filter.tsx`) – filtering by description: words become editable filter chips, with the reading shown and Search as text instead
 - **Notification Stack** (`notification-stack.tsx`) – Notice cards stacked behind each other – dismiss the front one to reveal the next
 - **Notifications** (`notifications.tsx`) – The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 - **Number Field** (`number-field.tsx`) – A bounded numeric input with native validation
@@ -219,6 +226,7 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Parallel Attempts** (`parallel-attempts.tsx`) – An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model, approach and live bar, then gets a score; the best is marked and picked, and you can switch to another
 - **Parallel Chart** (`parallel-chart.tsx`) – Parallel coordinates: rows as lines across a vertical axis per measure, each on its own scale, axes that can run upside down, one row emphasised and named, gaps for missing values, a canvas for many rows, and a table view
 - **Pareto Chart** (`pareto-chart.tsx`) – Which few items make most of a whole – bars from the largest down, the running share as a line across them, a dashed 80% threshold, the bars that reach it emphasised and their share beside the line, with a table view
+- **PDF Viewer** (`pdf-viewer.tsx`) – a document with the passages an answer cites highlighted on its pages; page through, zoom, use the thumbnails and jump to each passage from the list
 - **Person Hovercard** (`person-hovercard.tsx`) – The profile card behind any name – picture, pronouns, title and team, status, local time and time difference, manager, Email, Message, View profile and links – on hover, focus or tap
 - **Person Links** (`person-links.tsx`) – The people linked to a person or an account – role, an ID or second line, and how strong each link is in words and bars, with a count, a "View network" action and "Show all"
 - **Pie Chart** (`pie-chart.tsx`) – A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
@@ -235,6 +243,7 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Profile Header** (`profile-header.tsx`) – The top of a person's or an account's page – picture or initials, name, status and tags, other names as chips, a line of key facts, the page's actions and a row of section tabs
 - **Profile Menu** (`profile-menu.tsx`) – Account card with the signed-in user, menu actions and profile setup progress
 - **Progress Tracker** (`progress-tracker.tsx`) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
+- **Prompt Enhancer** (`prompt-enhancer.tsx`) – a rough prompt made better: Enhance shows a rewrite against the draft with reasons; Use this, Edit or Keep mine, with Undo
 - **Prompt Library** (`prompt-library.tsx`) – Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled
 - **Prompt Starters** (`prompt-starters.tsx`) – Where to begin, and what to ask next – suggestions for an empty chat and follow-ups after an answer, from the conversation's context
 - **Provenance Summary** (`provenance-summary.tsx`) – What a document is made of – how much came from sources, from AI and from its authors, section by section
@@ -318,6 +327,7 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Sparkline** (`sparkline.tsx`) – A small trend chart that sits in text or a table cell – line, area, bars or win-loss, sized from the text – with markers, a reference line, a tone for which way it went and, when interactive, a tooltip per point
 - **Speed Reader** (`speed-reader.tsx`) – Speed reading one word at a time in a fixed frame – the recognition point on a guide mark, longer pauses at sentence ends, 100–1000 words a minute, 1–3 words at a time, a scrubber with the time left, and the sentence around the word when paused
 - **Spend Limits** (`spend-limits.tsx`) – Spend caps per member, team or API key – the workspace default on top, each row's spent of its cap in words and a meter, over-limit rows first, the cap edited in place, Block / Warn / Notify at the cap, Remove and Add limit
+- **Stack Trace** (`stack-trace.tsx`) – an error and its stack (V8, Firefox/Safari, Python, Java): the project's own frames with file:line buttons, library frames folded, source lines with the failing one marked, and the "Caused by" chain
 - **Status Tracker** (`status-tracker.tsx`) – Where work stands in a fixed sequence of steps – gates or stages on a line, each cleared, pending, blocked or not reached in words and marks, the line filling as they clear, the current step marked, a legend, and a step's evidence record on click
 - **Step Inspector** (`step-inspector.tsx`) – One workflow step's settings – its title and each input with where it comes from, typed in or mapped from an earlier step's output as a chip ("Extract fields › amount"), what's missing in words, Test with sample, and the last run's input and output as JSON
 - **Step Picker** (`step-picker.tsx`) – What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it

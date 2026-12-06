@@ -2392,7 +2392,7 @@
   },
   "ai-side-pane": {
    "measuredAt": "2026-12-06",
-   "hash": "09434e80a6802a0a",
+   "hash": "1fafc1e961995691",
    "bundle": {
     "own": {
      "min": 37023,
@@ -2408,6 +2408,11 @@
       "name": "internal/answer-passage",
       "kind": "internal",
       "min": 28509
+     },
+     {
+      "name": "internal/composer-queue",
+      "kind": "internal",
+      "min": 13555
      },
      {
       "name": "internal/popover",
@@ -2465,6 +2470,11 @@
       "min": 1348
      },
      {
+      "name": "internal/queued-notes",
+      "kind": "internal",
+      "min": 1045
+     },
+     {
       "name": "internal/source-line",
       "kind": "internal",
       "min": 492
@@ -2502,7 +2512,7 @@
      {
       "name": "chat-composer",
       "kind": "element",
-      "min": 151759
+      "min": 148119
      },
      {
       "name": "ai-answer",
@@ -2586,21 +2596,21 @@
      }
     ],
     "withoutLit": {
-     "min": 761455,
-     "gzip": 182371
+     "min": 772687,
+     "gzip": 185456
     },
     "withLit": {
-     "min": 780187,
-     "gzip": 188730
+     "min": 791147,
+     "gzip": 191491
     }
    },
    "render": {
     "tag": "tc-ai-side-pane",
     "source": "defaults",
     "runs": 7,
-    "cold": 23.8,
-    "first": 2.6,
-    "update": 0.3,
+    "cold": 37.2,
+    "first": 4,
+    "update": 0.4,
     "updateKind": "re-render with the same data",
     "nodes": 198,
     "scale": null,
@@ -2735,8 +2745,8 @@
    }
   },
   "ai-workspace": {
-   "measuredAt": "2026-12-05",
-   "hash": "1ee505ba63f78dc1",
+   "measuredAt": "2026-12-06",
+   "hash": "c022ff6392e8071f",
    "bundle": {
     "own": {
      "min": 51337,
@@ -2746,7 +2756,12 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 22788
+      "min": 22787
+     },
+     {
+      "name": "internal/composer-queue",
+      "kind": "internal",
+      "min": 13555
      },
      {
       "name": "internal/popover",
@@ -2777,6 +2792,11 @@
       "name": "internal/kit",
       "kind": "internal",
       "min": 1348
+     },
+     {
+      "name": "internal/queued-notes",
+      "kind": "internal",
+      "min": 1044
      },
      {
       "name": "internal/look",
@@ -2811,17 +2831,17 @@
      {
       "name": "chat-composer",
       "kind": "element",
-      "min": 151757
+      "min": 148117
      },
      {
       "name": "prompt-library",
       "kind": "element",
-      "min": 48823
+      "min": 48822
      },
      {
       "name": "mention-picker",
       "kind": "element",
-      "min": 40712
+      "min": 40709
      },
      {
       "name": "model-picker",
@@ -2831,17 +2851,17 @@
      {
       "name": "segmented-control",
       "kind": "element",
-      "min": 33077
+      "min": 33093
      },
      {
       "name": "model-settings",
       "kind": "element",
-      "min": 31477
+      "min": 31476
      },
      {
       "name": "context-tray",
       "kind": "element",
-      "min": 25607
+      "min": 25605
      },
      {
       "name": "button",
@@ -2860,21 +2880,21 @@
      }
     ],
     "withoutLit": {
-     "min": 461031,
-     "gzip": 108523
+     "min": 472263,
+     "gzip": 111805
     },
     "withLit": {
-     "min": 482218,
-     "gzip": 115674
+     "min": 493182,
+     "gzip": 118411
     }
    },
    "render": {
     "tag": "tc-ai-workspace",
     "source": "defaults",
     "runs": 7,
-    "cold": 20.1,
-    "first": 3.1,
-    "update": 0.3,
+    "cold": 34.3,
+    "first": 4,
+    "update": 0.4,
     "updateKind": "re-render with the same data",
     "nodes": 266,
     "scale": null,
@@ -4085,6 +4105,114 @@
        "first": 0.2,
        "update": 0.1,
        "nodes": 8
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
+  "assistant-setup": {
+   "measuredAt": "2026-12-06",
+   "hash": "88da6e76d197ad47",
+   "bundle": {
+    "own": {
+     "min": 16235,
+     "gzip": 5981
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19975
+     },
+     {
+      "name": "internal/assistant-setup-css",
+      "kind": "internal",
+      "min": 11304
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4628
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/icons",
+      "kind": "internal",
+      "min": 415
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     }
+    ],
+    "withoutLit": {
+     "min": 37390,
+     "gzip": 11190
+    },
+    "withLit": {
+     "min": 58444,
+     "gzip": 18082
+    }
+   },
+   "render": {
+    "tag": "tc-assistant-setup",
+    "source": "demo",
+    "runs": 7,
+    "cold": 12.5,
+    "first": 1.1,
+    "update": 0.2,
+    "updateKind": "one item of goals replaced",
+    "nodes": 88,
+    "scale": {
+     "property": "goals",
+     "demoItems": 4,
+     "points": [
+      {
+       "items": 100,
+       "first": 0.9,
+       "update": 0.1,
+       "nodes": 88
+      },
+      {
+       "items": 1000,
+       "first": 0.8,
+       "update": 0.1,
+       "nodes": 88
       }
      ]
     },
@@ -9344,22 +9472,27 @@
   },
   "chat-composer": {
    "measuredAt": "2026-12-06",
-   "hash": "a086c068ddb31cb7",
+   "hash": "9ee337cc037291cd",
    "bundle": {
     "own": {
-     "min": 154612,
-     "gzip": 35126
+     "min": 151054,
+     "gzip": 34915
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 22775
+      "min": 22774
+     },
+     {
+      "name": "internal/composer-queue",
+      "kind": "internal",
+      "min": 13555
      },
      {
       "name": "internal/popover",
       "kind": "internal",
-      "min": 9295
+      "min": 9307
      },
      {
       "name": "internal/card-head",
@@ -9385,6 +9518,11 @@
       "name": "internal/util",
       "kind": "internal",
       "min": 1245
+     },
+     {
+      "name": "internal/queued-notes",
+      "kind": "internal",
+      "min": 1044
      },
      {
       "name": "internal/look",
@@ -9419,12 +9557,12 @@
      {
       "name": "prompt-library",
       "kind": "element",
-      "min": 48823
+      "min": 48822
      },
      {
       "name": "mention-picker",
       "kind": "element",
-      "min": 40712
+      "min": 40709
      },
      {
       "name": "model-picker",
@@ -9434,17 +9572,17 @@
      {
       "name": "segmented-control",
       "kind": "element",
-      "min": 33077
+      "min": 33076
      },
      {
       "name": "model-settings",
       "kind": "element",
-      "min": 31460
+      "min": 31459
      },
      {
       "name": "context-tray",
       "kind": "element",
-      "min": 25607
+      "min": 25605
      },
      {
       "name": "src/internal/reduced-motion.ts",
@@ -9458,20 +9596,20 @@
      }
     ],
     "withoutLit": {
-     "min": 397894,
-     "gzip": 92929
+     "min": 409126,
+     "gzip": 96023
     },
     "withLit": {
-     "min": 419696,
-     "gzip": 100237
+     "min": 430660,
+     "gzip": 103068
     }
    },
    "render": {
     "tag": "tc-chat-composer",
     "source": "demo",
     "runs": 7,
-    "cold": 22.9,
-    "first": 5.9,
+    "cold": 17.8,
+    "first": 5.1,
     "update": 0.3,
     "updateKind": "one item of skills replaced",
     "nodes": 303,
@@ -9481,14 +9619,14 @@
      "points": [
       {
        "items": 100,
-       "first": 3.7,
+       "first": 4.6,
        "update": 0.2,
        "nodes": 303
       },
       {
        "items": 1000,
-       "first": 3.7,
-       "update": 0.1,
+       "first": 4.9,
+       "update": 0.2,
        "nodes": 303
       }
      ]
@@ -9617,6 +9755,102 @@
     "errors": []
    }
   },
+  "chat-message": {
+   "measuredAt": "2026-12-06",
+   "hash": "b630baf3cdd0fc4d",
+   "bundle": {
+    "own": {
+     "min": 15838,
+     "gzip": 5395
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19184
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 3658
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/chat-clock",
+      "kind": "internal",
+      "min": 1764
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 440
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/safe-url",
+      "kind": "internal",
+      "min": 329
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "internal/util",
+      "kind": "internal",
+      "min": 130
+     }
+    ],
+    "withoutLit": {
+     "min": 26417,
+     "gzip": 8705
+    },
+    "withLit": {
+     "min": 46623,
+     "gzip": 15257
+    }
+   },
+   "render": {
+    "tag": "tc-chat-message",
+    "source": "demo",
+    "runs": 7,
+    "cold": 9.7,
+    "first": 0.4,
+    "update": 0.1,
+    "updateKind": "re-render with the same data",
+    "nodes": 10,
+    "scale": null,
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "chat-minimap": {
    "measuredAt": "2026-12-06",
    "hash": "15ddf361e7a934d2",
@@ -9700,6 +9934,134 @@
        "first": 18.4,
        "update": 4.3,
        "nodes": 6001
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
+  "chat-thread": {
+   "measuredAt": "2026-12-06",
+   "hash": "a7d8a9e0dce42365",
+   "bundle": {
+    "own": {
+     "min": 15718,
+     "gzip": 5619
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 21125
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9278
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 3658
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/chat-clock",
+      "kind": "internal",
+      "min": 1943
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/safe-url",
+      "kind": "internal",
+      "min": 329
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "internal/util",
+      "kind": "internal",
+      "min": 130
+     },
+     {
+      "name": "chat-message",
+      "kind": "element",
+      "min": 13372
+     },
+     {
+      "name": "unread-divider",
+      "kind": "element",
+      "min": 9253
+     }
+    ],
+    "withoutLit": {
+     "min": 58774,
+     "gzip": 17585
+    },
+    "withLit": {
+     "min": 80765,
+     "gzip": 24825
+    }
+   },
+   "render": {
+    "tag": "tc-chat-thread",
+    "source": "demo",
+    "runs": 7,
+    "cold": 7.6,
+    "first": 2.7,
+    "update": 0.4,
+    "updateKind": "one item of messages replaced",
+    "nodes": 63,
+    "scale": {
+     "property": "messages",
+     "demoItems": 7,
+     "points": [
+      {
+       "items": 100,
+       "first": 24.1,
+       "update": 1.6,
+       "nodes": 860
+      },
+      {
+       "items": 1000,
+       "first": 419.3,
+       "update": 8.9,
+       "nodes": 8575
       }
      ]
     },
@@ -11834,6 +12196,119 @@
        "first": 73.2,
        "update": 6.7,
        "nodes": 11033
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
+  "commit-history": {
+   "measuredAt": "2026-12-06",
+   "hash": "f8437d16d5402a40",
+   "bundle": {
+    "own": {
+     "min": 15548,
+     "gzip": 5692
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19987
+     },
+     {
+      "name": "internal/commit-history-css",
+      "kind": "internal",
+      "min": 8168
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4632
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/util",
+      "kind": "internal",
+      "min": 631
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/icons",
+      "kind": "internal",
+      "min": 414
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     }
+    ],
+    "withoutLit": {
+     "min": 34121,
+     "gzip": 10693
+    },
+    "withLit": {
+     "min": 55245,
+     "gzip": 17559
+    }
+   },
+   "render": {
+    "tag": "tc-commit-history",
+    "source": "demo",
+    "runs": 7,
+    "cold": 8.7,
+    "first": 1.4,
+    "update": 0.3,
+    "updateKind": "one item of commits replaced",
+    "nodes": 136,
+    "scale": {
+     "property": "commits",
+     "demoItems": 4,
+     "points": [
+      {
+       "items": 100,
+       "first": 13.8,
+       "update": 2.3,
+       "nodes": 2944
+      },
+      {
+       "items": 1000,
+       "first": 130.7,
+       "update": 15,
+       "nodes": 29269
       }
      ]
     },
@@ -15191,6 +15666,119 @@
      "reducedMotion": {
       "frames": 0,
       "timers": 0.33
+     }
+    },
+    "errors": []
+   }
+  },
+  "dry-run": {
+   "measuredAt": "2026-12-06",
+   "hash": "f476114ffa3eaca9",
+   "bundle": {
+    "own": {
+     "min": 14073,
+     "gzip": 5541
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19183
+     },
+     {
+      "name": "internal/dry-run-css",
+      "kind": "internal",
+      "min": 12162
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4629
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/icons",
+      "kind": "internal",
+      "min": 414
+     },
+     {
+      "name": "internal/util",
+      "kind": "internal",
+      "min": 231
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     }
+    ],
+    "withoutLit": {
+     "min": 36285,
+     "gzip": 10932
+    },
+    "withLit": {
+     "min": 56440,
+     "gzip": 17488
+    }
+   },
+   "render": {
+    "tag": "tc-dry-run",
+    "source": "demo",
+    "runs": 7,
+    "cold": 12.1,
+    "first": 1.9,
+    "update": 0.5,
+    "updateKind": "one item of effects replaced",
+    "nodes": 149,
+    "scale": {
+     "property": "effects",
+     "demoItems": 7,
+     "points": [
+      {
+       "items": 100,
+       "first": 4.4,
+       "update": 1.1,
+       "nodes": 786
+      },
+      {
+       "items": 1000,
+       "first": 31,
+       "update": 9.3,
+       "nodes": 6956
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
      }
     },
     "errors": []
@@ -19614,17 +20202,17 @@
   },
   "generated-ui": {
    "measuredAt": "2026-12-06",
-   "hash": "f652579a7bd4e6f4",
+   "hash": "41349f871da612b7",
    "bundle": {
     "own": {
      "min": 34126,
-     "gzip": 10973
+     "gzip": 10892
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 25197
+      "min": 25194
      },
      {
       "name": "internal/answer-passage",
@@ -19682,14 +20270,34 @@
       "min": 14111
      },
      {
+      "name": "internal/composer-queue",
+      "kind": "internal",
+      "min": 13601
+     },
+     {
       "name": "internal/fan-out-report",
       "kind": "internal",
       "min": 13223
      },
      {
+      "name": "internal/pdf-viewer-parts",
+      "kind": "internal",
+      "min": 12926
+     },
+     {
+      "name": "internal/dry-run-css",
+      "kind": "internal",
+      "min": 12180
+     },
+     {
       "name": "internal/text-details/identifier",
       "kind": "internal",
       "min": 11417
+     },
+     {
+      "name": "internal/assistant-setup-css",
+      "kind": "internal",
+      "min": 11322
      },
      {
       "name": "internal/selection",
@@ -19727,6 +20335,11 @@
       "min": 9323
      },
      {
+      "name": "internal/nl-filter-css",
+      "kind": "internal",
+      "min": 9317
+     },
+     {
       "name": "internal/gauge-parts",
       "kind": "internal",
       "min": 9269
@@ -19747,6 +20360,11 @@
       "min": 8643
      },
      {
+      "name": "internal/commit-history-css",
+      "kind": "internal",
+      "min": 8186
+     },
+     {
       "name": "internal/heatmap-layouts",
       "kind": "internal",
       "min": 6983
@@ -19765,6 +20383,11 @@
       "name": "internal/chart/pie",
       "kind": "internal",
       "min": 6594
+     },
+     {
+      "name": "internal/markdown-parse",
+      "kind": "internal",
+      "min": 6573
      },
      {
       "name": "internal/text-details/time",
@@ -19795,6 +20418,11 @@
       "name": "internal/chart/force",
       "kind": "internal",
       "min": 4598
+     },
+     {
+      "name": "internal/stack-parse",
+      "kind": "internal",
+      "min": 4464
      },
      {
       "name": "internal/comment",
@@ -19899,7 +20527,7 @@
      {
       "name": "internal/chart/loaders",
       "kind": "internal",
-      "min": 2204
+      "min": 2206
      },
      {
       "name": "internal/chart/text",
@@ -19910,6 +20538,11 @@
       "name": "internal/chart/hierarchy",
       "kind": "internal",
       "min": 2163
+     },
+     {
+      "name": "internal/chat-clock",
+      "kind": "internal",
+      "min": 2029
      },
      {
       "name": "internal/masked-rows",
@@ -19979,7 +20612,7 @@
      {
       "name": "internal/text-diff",
       "kind": "internal",
-      "min": 1108
+      "min": 1107
      },
      {
       "name": "internal/chart/accessor",
@@ -19995,6 +20628,11 @@
       "name": "internal/queued-notes",
       "kind": "internal",
       "min": 1081
+     },
+     {
+      "name": "internal/word-diff",
+      "kind": "internal",
+      "min": 986
      },
      {
       "name": "internal/chart/hexbin",
@@ -20114,7 +20752,7 @@
      {
       "name": "chat-composer",
       "kind": "element",
-      "min": 152564
+      "min": 148959
      },
      {
       "name": "review-center",
@@ -20334,7 +20972,7 @@
      {
       "name": "inline-diff",
       "kind": "element",
-      "min": 42832
+      "min": 42831
      },
      {
       "name": "output-schema-builder",
@@ -20459,7 +21097,7 @@
      {
       "name": "code-block",
       "kind": "element",
-      "min": 33783
+      "min": 33781
      },
      {
       "name": "handoff",
@@ -20624,7 +21262,7 @@
      {
       "name": "cell-inspector",
       "kind": "element",
-      "min": 27935
+      "min": 27999
      },
      {
       "name": "import-review",
@@ -21222,6 +21860,11 @@
       "min": 18516
      },
      {
+      "name": "prompt-enhancer",
+      "kind": "element",
+      "min": 18502
+     },
+     {
       "name": "results-list",
       "kind": "element",
       "min": 18462
@@ -21239,7 +21882,7 @@
      {
       "name": "entity-timeline",
       "kind": "element",
-      "min": 18189
+      "min": 18230
      },
      {
       "name": "select",
@@ -21342,6 +21985,11 @@
       "min": 16829
      },
      {
+      "name": "capability-notice",
+      "kind": "element",
+      "min": 16809
+     },
+     {
       "name": "decision-inbox",
       "kind": "element",
       "min": 16767
@@ -21352,19 +22000,19 @@
       "min": 16765
      },
      {
-      "name": "capability-notice",
-      "kind": "element",
-      "min": 16753
-     },
-     {
       "name": "fact-sheet",
       "kind": "element",
-      "min": 16707
+      "min": 16762
      },
      {
       "name": "data-controls",
       "kind": "element",
       "min": 16629
+     },
+     {
+      "name": "stack-trace",
+      "kind": "element",
+      "min": 16515
      },
      {
       "name": "file-tree",
@@ -21384,7 +22032,7 @@
      {
       "name": "capacity-bars",
       "kind": "element",
-      "min": 16219
+      "min": 16255
      },
      {
       "name": "budget-burn",
@@ -21409,7 +22057,7 @@
      {
       "name": "candlestick-chart",
       "kind": "element",
-      "min": 16048
+      "min": 16063
      },
      {
       "name": "step-picker",
@@ -21477,6 +22125,11 @@
       "min": 15045
      },
      {
+      "name": "nl-filter",
+      "kind": "element",
+      "min": 14957
+     },
+     {
       "name": "lead-sourcing",
       "kind": "element",
       "min": 14895
@@ -21537,6 +22190,11 @@
       "min": 14379
      },
      {
+      "name": "assistant-setup",
+      "kind": "element",
+      "min": 14092
+     },
+     {
       "name": "inspect-frame",
       "kind": "element",
       "min": 13999
@@ -21552,14 +22210,14 @@
       "min": 13969
      },
      {
+      "name": "case-review",
+      "kind": "element",
+      "min": 13925
+     },
+     {
       "name": "text-details",
       "kind": "element",
       "min": 13878
-     },
-     {
-      "name": "case-review",
-      "kind": "element",
-      "min": 13852
      },
      {
       "name": "subagent-list",
@@ -21575,6 +22233,21 @@
       "name": "terminal",
       "kind": "element",
       "min": 13746
+     },
+     {
+      "name": "chat-message",
+      "kind": "element",
+      "min": 13704
+     },
+     {
+      "name": "chat-thread",
+      "kind": "element",
+      "min": 13647
+     },
+     {
+      "name": "commit-history",
+      "kind": "element",
+      "min": 13492
      },
      {
       "name": "endpoint-bar",
@@ -21642,6 +22315,11 @@
       "min": 12427
      },
      {
+      "name": "pdf-viewer",
+      "kind": "element",
+      "min": 12408
+     },
+     {
       "name": "pr-link",
       "kind": "element",
       "min": 12344
@@ -21665,6 +22343,16 @@
       "name": "bar-chart",
       "kind": "element",
       "min": 12298
+     },
+     {
+      "name": "markdown",
+      "kind": "element",
+      "min": 12061
+     },
+     {
+      "name": "dry-run",
+      "kind": "element",
+      "min": 12030
      },
      {
       "name": "ghosted-chat",
@@ -22164,7 +22852,7 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 70239
+      "min": 71942
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
@@ -22742,6 +23430,11 @@
       "min": 3601
      },
      {
+      "name": "src/generative/schemas/tc-nl-filter.json",
+      "kind": "other",
+      "min": 3586
+     },
+     {
       "name": "src/generative/schemas/tc-cell-inspector.json",
       "kind": "other",
       "min": 3548
@@ -22772,6 +23465,11 @@
       "min": 3470
      },
      {
+      "name": "src/generative/schemas/tc-dry-run.json",
+      "kind": "other",
+      "min": 3437
+     },
+     {
       "name": "src/generative/schemas/tc-co-occurrence.json",
       "kind": "other",
       "min": 3425
@@ -22785,6 +23483,11 @@
       "name": "src/generative/schemas/tc-query-builder.json",
       "kind": "other",
       "min": 3409
+     },
+     {
+      "name": "src/generative/schemas/tc-stack-trace.json",
+      "kind": "other",
+      "min": 3399
      },
      {
       "name": "src/generative/schemas/tc-multiplayer-thread.json",
@@ -22827,6 +23530,11 @@
       "min": 3300
      },
      {
+      "name": "src/generative/schemas/tc-commit-history.json",
+      "kind": "other",
+      "min": 3295
+     },
+     {
       "name": "src/generative/schemas/tc-travel-itinerary.json",
       "kind": "other",
       "min": 3290
@@ -22840,6 +23548,11 @@
       "name": "src/generative/schemas/tc-status-tracker.json",
       "kind": "other",
       "min": 3272
+     },
+     {
+      "name": "src/generative/schemas/tc-chat-thread.json",
+      "kind": "other",
+      "min": 3266
      },
      {
       "name": "src/generative/schemas/tc-conflict-radar.json",
@@ -23027,6 +23740,16 @@
       "min": 2986
      },
      {
+      "name": "src/generative/schemas/tc-assistant-setup.json",
+      "kind": "other",
+      "min": 2967
+     },
+     {
+      "name": "src/generative/schemas/tc-pdf-viewer.json",
+      "kind": "other",
+      "min": 2963
+     },
+     {
       "name": "src/generative/schemas/tc-seat-usage.json",
       "kind": "other",
       "min": 2963
@@ -23190,6 +23913,11 @@
       "name": "src/generative/schemas/tc-review-queue.json",
       "kind": "other",
       "min": 2778
+     },
+     {
+      "name": "src/generative/schemas/tc-chat-message.json",
+      "kind": "other",
+      "min": 2764
      },
      {
       "name": "src/generative/schemas/tc-judge-sampling.json",
@@ -23525,6 +24253,11 @@
       "name": "src/generative/schemas/tc-synthesis-notes.json",
       "kind": "other",
       "min": 2180
+     },
+     {
+      "name": "src/generative/schemas/tc-prompt-enhancer.json",
+      "kind": "other",
+      "min": 2160
      },
      {
       "name": "src/generative/schemas/tc-select.json",
@@ -23992,6 +24725,11 @@
       "min": 1169
      },
      {
+      "name": "src/generative/schemas/tc-markdown.json",
+      "kind": "other",
+      "min": 1166
+     },
+     {
       "name": "src/generative/schemas/tc-agent-team.json",
       "kind": "other",
       "min": 1154
@@ -24268,20 +25006,20 @@
      }
     ],
     "withoutLit": {
-     "min": 11143498,
-     "gzip": 2817677
+     "min": 11396760,
+     "gzip": 2851767
     },
     "withLit": {
-     "min": 11068745,
-     "gzip": 2789305
+     "min": 11319173,
+     "gzip": 2825570
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 2.2,
-    "first": 0.6,
+    "cold": 2.1,
+    "first": 0.5,
     "update": 0.1,
     "updateKind": "re-render with the same data",
     "nodes": 9,
@@ -30110,6 +30848,117 @@
     "errors": []
    }
   },
+  "markdown": {
+   "measuredAt": "2026-12-06",
+   "hash": "4830a6f5ebdb6cb1",
+   "bundle": {
+    "own": {
+     "min": 14429,
+     "gzip": 5221
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 22300
+     },
+     {
+      "name": "internal/markdown-parse",
+      "kind": "internal",
+      "min": 6482
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 3656
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/text-diff",
+      "kind": "internal",
+      "min": 822
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 582
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/safe-url",
+      "kind": "internal",
+      "min": 329
+     },
+     {
+      "name": "internal/safe-media",
+      "kind": "internal",
+      "min": 120
+     },
+     {
+      "name": "inline-diff",
+      "kind": "element",
+      "min": 42578
+     },
+     {
+      "name": "code-block",
+      "kind": "element",
+      "min": 33078
+     }
+    ],
+    "withoutLit": {
+     "min": 107077,
+     "gzip": 29836
+    },
+    "withLit": {
+     "min": 130040,
+     "gzip": 37470
+    }
+   },
+   "render": {
+    "tag": "tc-markdown",
+    "source": "demo",
+    "runs": 7,
+    "cold": 2.4,
+    "first": 1.9,
+    "update": 0.1,
+    "updateKind": "re-render with the same data",
+    "nodes": 85,
+    "scale": null,
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "mcp-connection-manager": {
    "measuredAt": "2026-12-05",
    "hash": "d5b05698129665d0",
@@ -32293,6 +33142,124 @@
     ]
    }
   },
+  "nl-filter": {
+   "measuredAt": "2026-12-06",
+   "hash": "dba1842093021b8f",
+   "bundle": {
+    "own": {
+     "min": 17111,
+     "gzip": 6149
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 22519
+     },
+     {
+      "name": "internal/nl-filter-css",
+      "kind": "internal",
+      "min": 9299
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4627
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/icons",
+      "kind": "internal",
+      "min": 413
+     },
+     {
+      "name": "internal/util",
+      "kind": "internal",
+      "min": 231
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "select",
+      "kind": "element",
+      "min": 17802
+     }
+    ],
+    "withoutLit": {
+     "min": 54483,
+     "gzip": 15471
+    },
+    "withLit": {
+     "min": 77852,
+     "gzip": 23266
+    }
+   },
+   "render": {
+    "tag": "tc-nl-filter",
+    "source": "demo",
+    "runs": 7,
+    "cold": 8.8,
+    "first": 1,
+    "update": 0.3,
+    "updateKind": "one item of fields replaced",
+    "nodes": 62,
+    "scale": {
+     "property": "fields",
+     "demoItems": 5,
+     "points": [
+      {
+       "items": 100,
+       "first": 0.9,
+       "update": 0.1,
+       "nodes": 62
+      },
+      {
+       "items": 1000,
+       "first": 0.6,
+       "update": 0.1,
+       "nodes": 62
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "notification-stack": {
    "measuredAt": "2026-12-06",
    "hash": "87c82760088346bf",
@@ -34373,6 +35340,124 @@
     "errors": []
    }
   },
+  "pdf-viewer": {
+   "measuredAt": "2026-12-06",
+   "hash": "4724ec50e0970aaa",
+   "bundle": {
+    "own": {
+     "min": 14742,
+     "gzip": 5662
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 22512
+     },
+     {
+      "name": "internal/pdf-viewer-parts",
+      "kind": "internal",
+      "min": 12903
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4627
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/safe-url",
+      "kind": "internal",
+      "min": 329
+     },
+     {
+      "name": "internal/util",
+      "kind": "internal",
+      "min": 133
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "internal/safe-media",
+      "kind": "internal",
+      "min": 120
+     }
+    ],
+    "withoutLit": {
+     "min": 37563,
+     "gzip": 11442
+    },
+    "withLit": {
+     "min": 61126,
+     "gzip": 19274
+    }
+   },
+   "render": {
+    "tag": "tc-pdf-viewer",
+    "source": "demo",
+    "runs": 7,
+    "cold": 13.7,
+    "first": 1.5,
+    "update": 0.3,
+    "updateKind": "one item of pages replaced",
+    "nodes": 92,
+    "scale": {
+     "property": "pages",
+     "demoItems": 4,
+     "points": [
+      {
+       "items": 100,
+       "first": 5.6,
+       "update": 0.6,
+       "nodes": 476
+      },
+      {
+       "items": 1000,
+       "first": 31.2,
+       "update": 2.8,
+       "nodes": 4076
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "person-hovercard": {
    "measuredAt": "2026-12-06",
    "hash": "57e8d9f207894feb",
@@ -36282,6 +37367,124 @@
     "updateKind": "re-render with the same data",
     "nodes": 213,
     "scale": null,
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
+  "prompt-enhancer": {
+   "measuredAt": "2026-12-06",
+   "hash": "0ddf23b899aefa03",
+   "bundle": {
+    "own": {
+     "min": 20685,
+     "gzip": 6709
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19976
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4628
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 1795
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/word-diff",
+      "kind": "internal",
+      "min": 953
+     },
+     {
+      "name": "internal/text-diff",
+      "kind": "internal",
+      "min": 822
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/icons",
+      "kind": "internal",
+      "min": 413
+     },
+     {
+      "name": "internal/util",
+      "kind": "internal",
+      "min": 113
+     }
+    ],
+    "withoutLit": {
+     "min": 33981,
+     "gzip": 11049
+    },
+    "withLit": {
+     "min": 55037,
+     "gzip": 17865
+    }
+   },
+   "render": {
+    "tag": "tc-prompt-enhancer",
+    "source": "demo",
+    "runs": 7,
+    "cold": 11.6,
+    "first": 1.7,
+    "update": 0.3,
+    "updateKind": "one item of reasons replaced",
+    "nodes": 62,
+    "scale": {
+     "property": "reasons",
+     "demoItems": 3,
+     "points": [
+      {
+       "items": 100,
+       "first": 5.5,
+       "update": 0.6,
+       "nodes": 450
+      },
+      {
+       "items": 1000,
+       "first": 25.9,
+       "update": 2.5,
+       "nodes": 4050
+      }
+     ]
+    },
     "idle": {
      "visible": {
       "frames": 0,
@@ -46700,6 +47903,97 @@
     "errors": []
    }
   },
+  "stack-trace": {
+   "measuredAt": "2026-12-06",
+   "hash": "01134306043f6edb",
+   "bundle": {
+    "own": {
+     "min": 18750,
+     "gzip": 6414
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 19183
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4633
+     },
+     {
+      "name": "internal/stack-parse",
+      "kind": "internal",
+      "min": 4401
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/icons",
+      "kind": "internal",
+      "min": 415
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     }
+    ],
+    "withoutLit": {
+     "min": 32810,
+     "gzip": 11054
+    },
+    "withLit": {
+     "min": 53024,
+     "gzip": 17559
+    }
+   },
+   "render": {
+    "tag": "tc-stack-trace",
+    "source": "demo",
+    "runs": 7,
+    "cold": 8.3,
+    "first": 1.3,
+    "update": 0.3,
+    "updateKind": "re-render with the same data",
+    "nodes": 74,
+    "scale": null,
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "staggered-reveal": {
    "measuredAt": "2026-12-06",
    "hash": "8c6517eb83f40b87",
@@ -53304,8 +54598,8 @@
    }
   },
   "writing-assistant": {
-   "measuredAt": "2026-12-05",
-   "hash": "152953aa8720c586",
+   "measuredAt": "2026-12-06",
+   "hash": "a747a8bd45d72f02",
    "bundle": {
     "own": {
      "min": 29159,
@@ -53316,6 +54610,11 @@
       "name": "Lit",
       "kind": "lit",
       "min": 22788
+     },
+     {
+      "name": "internal/composer-queue",
+      "kind": "internal",
+      "min": 13555
      },
      {
       "name": "internal/popover",
@@ -53346,6 +54645,11 @@
       "name": "internal/util",
       "kind": "internal",
       "min": 1245
+     },
+     {
+      "name": "internal/queued-notes",
+      "kind": "internal",
+      "min": 1045
      },
      {
       "name": "internal/look",
@@ -53380,7 +54684,7 @@
      {
       "name": "chat-composer",
       "kind": "element",
-      "min": 151757
+      "min": 148117
      },
      {
       "name": "prompt-library",
@@ -53429,21 +54733,21 @@
      }
     ],
     "withoutLit": {
-     "min": 441480,
-     "gzip": 104100
+     "min": 452712,
+     "gzip": 107138
     },
     "withLit": {
-     "min": 462812,
-     "gzip": 111221
+     "min": 473772,
+     "gzip": 114016
     }
    },
    "render": {
     "tag": "tc-writing-assistant",
     "source": "demo",
     "runs": 7,
-    "cold": 12.6,
-    "first": 1.8,
-    "update": 0.3,
+    "cold": 20.8,
+    "first": 2.5,
+    "update": 0.4,
     "updateKind": "one item of suggestions replaced",
     "nodes": 116,
     "scale": {
@@ -53452,14 +54756,14 @@
      "points": [
       {
        "items": 100,
-       "first": 8.2,
+       "first": 10.2,
        "update": 0.9,
        "nodes": 1280
       },
       {
        "items": 1000,
-       "first": 92.6,
-       "update": 6.4,
+       "first": 89,
+       "update": 5.6,
        "nodes": 12080
       }
      ]

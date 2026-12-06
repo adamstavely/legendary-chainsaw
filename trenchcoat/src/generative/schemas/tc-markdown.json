@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-markdown.json",
+  "title": "tc-markdown",
+  "description": "Markdown rendered as prose, safe to stream: only the last block is parsed again, nothing half-typed flashes, raw HTML is escaped and links are checked.",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "The Markdown to render; may grow every frame while it streams"
+    },
+    "streaming": {
+      "type": "boolean",
+      "description": "More is coming: a caret blinks at the end and an open fence's code streams"
+    },
+    "breaks": {
+      "type": "boolean",
+      "description": "A single newline is a line break, as in chat; off, it's a space (CommonMark)"
+    },
+    "headingOffset": {
+      "type": "number",
+      "description": "Added to every heading level: 1 makes `#` an h2, for Markdown inside a page that has its own h1"
+    },
+    "codeLineNumbers": {
+      "type": "boolean",
+      "description": "Line numbers in fenced code"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "newTab": {
+          "type": "string"
+        },
+        "table": {
+          "type": "string"
+        },
+        "done": {
+          "type": "string"
+        },
+        "notDone": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Words the element says itself, merged over defaultMarkdownLabels"
+    }
+  },
+  "additionalProperties": false
+}

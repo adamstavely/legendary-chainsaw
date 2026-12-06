@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-prompt-enhancer.json",
+  "title": "tc-prompt-enhancer",
+  "description": "A rough prompt made better: Enhance shows a rewrite against the draft, with reasons, and Use this / Edit / Keep mine.",
+  "type": "object",
+  "properties": {
+    "heading": {
+      "type": "string",
+      "description": "The heading"
+    },
+    "description": {
+      "type": "string",
+      "description": "One line under the heading"
+    },
+    "value": {
+      "type": "string",
+      "description": "The draft. Changed by the user unless tc-value-change is prevented"
+    },
+    "suggestion": {
+      "type": "string",
+      "description": "The rewritten prompt to offer; cleared by Use this, Edit and Keep mine"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Why the suggestion reads better, one short line each"
+    },
+    "pending": {
+      "type": "boolean",
+      "description": "Shows Enhancing… – set it while your own tc-enhance handler works"
+    },
+    "error": {
+      "type": "string",
+      "description": "An error to show under the field, with Try again; set \"\" to clear it"
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Turns the field and the buttons off"
+    },
+    "hotkey": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": false
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The shortcut for Enhance while focus is inside, e.g. \"mod+e\" (⌘E on a Mac, Ctrl E elsewhere); false turns it off"
+    },
+    "rows": {
+      "type": "number",
+      "description": "Rows the field shows before it scrolls"
+    },
+    "name": {
+      "type": "string",
+      "description": "The form field name; a hidden input holds the draft"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "draft": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "enhance": {
+          "type": "string"
+        },
+        "enhancing": {
+          "type": "string"
+        },
+        "stop": {
+          "type": "string"
+        },
+        "suggested": {
+          "type": "string"
+        },
+        "change": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "string"
+        },
+        "noChanges": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "use": {
+          "type": "string"
+        },
+        "edit": {
+          "type": "string"
+        },
+        "keep": {
+          "type": "string"
+        },
+        "used": {
+          "type": "string"
+        },
+        "undo": {
+          "type": "string"
+        },
+        "undone": {
+          "type": "string"
+        },
+        "ready": {
+          "type": "string"
+        },
+        "failed": {
+          "type": "string"
+        },
+        "retry": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Words to use instead of the defaults"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false
+}

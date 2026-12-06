@@ -1,0 +1,625 @@
+{
+ "elements": [
+  {
+   "tag": "tc-prompt-enhancer",
+   "className": "TcPromptEnhancer",
+   "description": "A rough prompt made better: Enhance shows a rewrite against the draft, with reasons, and Use this / Edit / Keep mine.",
+   "properties": [
+    {
+     "name": "heading",
+     "attribute": "heading",
+     "type": "string",
+     "default": "\"Prompt\"",
+     "description": "The heading",
+     "readonly": false
+    },
+    {
+     "name": "description",
+     "attribute": "description",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "One line under the heading",
+     "readonly": false
+    },
+    {
+     "name": "value",
+     "attribute": "value",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The draft. Changed by the user unless tc-value-change is prevented",
+     "readonly": false
+    },
+    {
+     "name": "suggestion",
+     "attribute": "suggestion",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The rewritten prompt to offer; cleared by Use this, Edit and Keep mine",
+     "readonly": false
+    },
+    {
+     "name": "reasons",
+     "attribute": null,
+     "type": "string[]",
+     "default": "[]",
+     "description": "Why the suggestion reads better, one short line each",
+     "readonly": false
+    },
+    {
+     "name": "enhancer",
+     "attribute": null,
+     "type": "EnhancerFn | undefined",
+     "default": "undefined",
+     "description": "Writes the suggestion: called with the draft and an AbortSignal; without it, answer tc-enhance yourself",
+     "readonly": false
+    },
+    {
+     "name": "pending",
+     "attribute": "pending",
+     "type": "boolean",
+     "default": "false",
+     "description": "Shows Enhancing… – set it while your own tc-enhance handler works",
+     "readonly": false
+    },
+    {
+     "name": "error",
+     "attribute": "error",
+     "type": "string",
+     "default": "\"\"",
+     "description": "An error to show under the field, with Try again; set \"\" to clear it",
+     "readonly": false
+    },
+    {
+     "name": "disabled",
+     "attribute": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "description": "Turns the field and the buttons off",
+     "readonly": false
+    },
+    {
+     "name": "hotkey",
+     "attribute": null,
+     "type": "string | false",
+     "default": "\"mod+e\"",
+     "description": "The shortcut for Enhance while focus is inside, e.g. \"mod+e\" (⌘E on a Mac, Ctrl E elsewhere); false turns it off",
+     "readonly": false
+    },
+    {
+     "name": "rows",
+     "attribute": "rows",
+     "type": "number",
+     "default": "3",
+     "description": "Rows the field shows before it scrolls",
+     "readonly": false
+    },
+    {
+     "name": "name",
+     "attribute": "name",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The form field name; a hidden input holds the draft",
+     "readonly": false
+    },
+    {
+     "name": "labels",
+     "attribute": null,
+     "type": "Partial<PromptEnhancerLabels>",
+     "default": "{}",
+     "description": "Words to use instead of the defaults",
+     "readonly": false
+    },
+    {
+     "name": "look",
+     "attribute": "look",
+     "type": "Look | undefined",
+     "default": "undefined",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
+     "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-value-change",
+     "detail": "",
+     "description": "The draft changed – typing, Use this, Edit or Undo ({ value, reason }: EnhancerValueChange); cancelable – prevented, `value` stays as it was",
+     "cancelable": true
+    },
+    {
+     "name": "tc-enhance",
+     "detail": "",
+     "description": "Enhance was asked for ({ value }: EnhancerRequest); cancelable – prevented, the page writes `suggestion` itself (set `pending` meanwhile)",
+     "cancelable": true
+    },
+    {
+     "name": "tc-use",
+     "detail": "",
+     "description": "The suggestion was taken with Use this ({ text }: EnhancerUse) – hand it to your composer",
+     "cancelable": false
+    },
+    {
+     "name": "tc-dismiss",
+     "detail": "",
+     "description": "Keep mine dropped the suggestion ({ suggestion }: EnhancerDismiss); cancelable – prevented, the suggestion stays",
+     "cancelable": true
+    }
+   ],
+   "slots": [],
+   "methods": [
+    {
+     "name": "enhance",
+     "params": "",
+     "returns": "void",
+     "description": "Asks for a suggestion for the draft – what Enhance does"
+    },
+    {
+     "name": "stop",
+     "params": "",
+     "returns": "void",
+     "description": "Stops a suggestion the enhancer is still writing"
+    }
+   ],
+   "ui": "pen",
+   "cssProperties": [
+    {
+     "name": "--tc-pen-spin",
+     "value": "var(--tc-duration-reveal-slow)",
+     "looks": [
+      "clean"
+     ]
+    },
+    {
+     "name": "--tc-pen-del-bg",
+     "value": "light-dark(rgba(220, 38, 38, 0.1), rgba(248, 113, 113, 0.16))",
+     "looks": [
+      "clean"
+     ]
+    },
+    {
+     "name": "--tc-pen-ins-bg",
+     "value": "light-dark(rgba(22, 163, 74, 0.12), rgba(74, 222, 128, 0.16))",
+     "looks": [
+      "clean"
+     ]
+    }
+   ],
+   "tokens": [
+    "--tc-accent-text",
+    "--tc-action-primary-bg",
+    "--tc-action-primary-bg-hover",
+    "--tc-action-primary-fg",
+    "--tc-action-primary-shadow",
+    "--tc-action-secondary-bg",
+    "--tc-action-secondary-fg",
+    "--tc-action-secondary-shadow",
+    "--tc-action-secondary-shadow-hover",
+    "--tc-caption-color",
+    "--tc-caption-font-size",
+    "--tc-caption-font-weight",
+    "--tc-caption-tracking",
+    "--tc-caption-transform",
+    "--tc-card-radius",
+    "--tc-card-shadow",
+    "--tc-control-font-size",
+    "--tc-control-font-weight",
+    "--tc-control-h-sm",
+    "--tc-control-px-sm",
+    "--tc-control-radius-sm",
+    "--tc-divider",
+    "--tc-duration-fast",
+    "--tc-duration-moderate",
+    "--tc-duration-reveal-slow",
+    "--tc-ease-move",
+    "--tc-ease-standard",
+    "--tc-field-bg",
+    "--tc-field-px",
+    "--tc-field-radius",
+    "--tc-field-shadow",
+    "--tc-field-shadow-focus",
+    "--tc-field-shadow-hover",
+    "--tc-fill-default",
+    "--tc-focus-outline",
+    "--tc-focus-ring-offset",
+    "--tc-font-sans",
+    "--tc-font-size-md",
+    "--tc-font-size-sm",
+    "--tc-font-weight-medium",
+    "--tc-font-weight-regular",
+    "--tc-font-weight-strong",
+    "--tc-hairline",
+    "--tc-kbd-bg",
+    "--tc-kbd-fg",
+    "--tc-kbd-font-size",
+    "--tc-kbd-font-weight",
+    "--tc-kbd-h",
+    "--tc-kbd-px",
+    "--tc-kbd-radius",
+    "--tc-kbd-shadow",
+    "--tc-line-height-normal",
+    "--tc-radius-2xs",
+    "--tc-radius-md",
+    "--tc-shadow-sunken",
+    "--tc-space-0-5",
+    "--tc-space-1",
+    "--tc-space-1-5",
+    "--tc-space-2",
+    "--tc-space-2-5",
+    "--tc-space-3",
+    "--tc-space-6",
+    "--tc-status-danger-bg",
+    "--tc-status-danger-fg",
+    "--tc-status-success-fg",
+    "--tc-surface-on-tray",
+    "--tc-surface-raised",
+    "--tc-surface-sunken",
+    "--tc-surface-tray",
+    "--tc-text-disabled",
+    "--tc-text-muted",
+    "--tc-text-placeholder",
+    "--tc-text-primary",
+    "--tc-text-secondary",
+    "--tc-tray-inset",
+    "--tc-tray-radius"
+   ]
+  }
+ ],
+ "functions": [],
+ "react": [
+  {
+   "component": "PromptEnhancer",
+   "exported": true,
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "optional": true,
+     "description": "The heading"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "optional": true,
+     "description": "The draft – controlled when given: every change reports the next text through onValueChange"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "optional": true,
+     "description": "The draft on mount when `value` isn't controlled"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string, reason: EnhancerValueChange[\"reason\"]) => void",
+     "optional": true,
+     "description": "The draft changed – typing, Use this, Edit or Undo"
+    },
+    {
+     "name": "suggestion",
+     "type": "string",
+     "optional": true,
+     "description": "A suggestion to offer. The element clears it on Use this, Edit and Keep mine – clear yours in those callbacks\ntoo. Left out (undefined), the element keeps the one `enhance` wrote"
+    },
+    {
+     "name": "reasons",
+     "type": "string[]",
+     "optional": true,
+     "description": "Why the suggestion reads better; like `suggestion`, left out when undefined"
+    },
+    {
+     "name": "enhance",
+     "type": "EnhancerFn",
+     "optional": true,
+     "description": "Writes the suggestion from the draft; Stop or a new draft aborts `signal`. Reject to show the error"
+    },
+    {
+     "name": "onEnhance",
+     "type": "(value: string) => boolean | void",
+     "optional": true,
+     "description": "Enhance was asked for; return false to write `suggestion` yourself (set `pending` meanwhile)"
+    },
+    {
+     "name": "onUse",
+     "type": "(text: string) => void",
+     "optional": true,
+     "description": "The suggestion was taken with Use this – hand it to your composer"
+    },
+    {
+     "name": "onDismiss",
+     "type": "(suggestion: string) => boolean | void",
+     "optional": true,
+     "description": "Keep mine dropped the suggestion; return false to keep it"
+    }
+   ],
+   "hides": [
+    "enhance",
+    "stop",
+    "heading",
+    "value",
+    "suggestion",
+    "reasons",
+    "enhancer",
+    "children"
+   ],
+   "events": {
+    "tc-value-change": "onValueChange",
+    "tc-enhance": "onEnhance",
+    "tc-use": "onUse",
+    "tc-dismiss": "onDismiss"
+   }
+  }
+ ],
+ "changelog": [],
+ "frameworks": [
+  {
+   "tag": "tc-prompt-enhancer",
+   "className": "TcPromptEnhancer",
+   "module": "@adamstavely/trenchcoat/prompt-enhancer",
+   "data": [
+    "reasons",
+    "enhancer",
+    "hotkey",
+    "labels"
+   ],
+   "attributes": [
+    {
+     "name": "heading",
+     "attribute": "heading"
+    },
+    {
+     "name": "description",
+     "attribute": "description"
+    },
+    {
+     "name": "value",
+     "attribute": "value"
+    },
+    {
+     "name": "suggestion",
+     "attribute": "suggestion"
+    },
+    {
+     "name": "pending",
+     "attribute": "pending"
+    },
+    {
+     "name": "error",
+     "attribute": "error"
+    },
+    {
+     "name": "disabled",
+     "attribute": "disabled"
+    },
+    {
+     "name": "rows",
+     "attribute": "rows"
+    },
+    {
+     "name": "name",
+     "attribute": "name"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-value-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-enhance",
+     "cancelable": true
+    },
+    {
+     "name": "tc-use",
+     "cancelable": false
+    },
+    {
+     "name": "tc-dismiss",
+     "cancelable": true
+    }
+   ],
+   "controlled": [
+    {
+     "property": "value",
+     "event": "tc-value-change"
+    }
+   ],
+   "form": {
+    "property": "value",
+    "event": "tc-value-change",
+    "formAssociated": false
+   },
+   "slots": []
+  }
+ ],
+ "browser": {
+  "floor": {
+   "chrome": "123",
+   "edge": "123",
+   "firefox": "120",
+   "safari": "17.5",
+   "safari_ios": "17.5"
+  },
+  "setBy": {
+   "chrome": [
+    "light-dark"
+   ],
+   "edge": [
+    "light-dark"
+   ],
+   "firefox": [
+    "light-dark"
+   ],
+   "safari": [
+    "light-dark"
+   ],
+   "safari_ios": [
+    "light-dark"
+   ]
+  },
+  "features": [
+   {
+    "id": "light-dark",
+    "name": "light-dark()",
+    "bcd": "css.types.color.light-dark",
+    "versions": {
+     "chrome": "123",
+     "edge": "123",
+     "firefox": "120",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": false,
+    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
+    "via": [
+     "itself",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "color-mix",
+    "name": "color-mix()",
+    "bcd": "css.types.color.color-mix",
+    "versions": {
+     "chrome": "111",
+     "edge": "111",
+     "firefox": "113",
+     "safari": "16.2",
+     "safari_ios": "16.2"
+    },
+    "progressive": false,
+    "why": "Tints and washes mixed from the tokens.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "container-size",
+    "name": "Container size queries",
+    "bcd": "css.at-rules.container",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "110",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": false,
+    "why": "Components adapt to the width they're given, not the window's.",
+    "via": [
+     "itself"
+    ]
+   },
+   {
+    "id": "focus-visible",
+    "name": ":focus-visible",
+    "bcd": "css.selectors.focus-visible",
+    "versions": {
+     "chrome": "86",
+     "edge": "86",
+     "firefox": "85",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Focus rings for keyboard users.",
+    "via": [
+     "itself",
+     "internal/kit"
+    ]
+   },
+   {
+    "id": "is-where",
+    "name": ":is() and :where()",
+    "bcd": "css.selectors.where",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "78",
+     "safari": "14",
+     "safari_ios": "14"
+    },
+    "progressive": false,
+    "why": "Every rule is keyed on :where() so the page can override it.",
+    "via": [
+     "itself",
+     "internal/base",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "adopted-stylesheets",
+    "name": "adoptedStyleSheets",
+    "bcd": "api.Document.adoptedStyleSheets",
+    "versions": {
+     "chrome": "73",
+     "edge": "79",
+     "firefox": "101",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": true,
+    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
+    "via": [
+     "internal/styles"
+    ]
+   },
+   {
+    "id": "forced-colors",
+    "name": "forced-colors media query",
+    "bcd": "css.at-rules.media.forced-colors",
+    "versions": {
+     "chrome": "89",
+     "edge": "79",
+     "firefox": "89",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
+    "via": [
+     "itself",
+     "internal/card-head",
+     "internal/kit",
+     "tokens.css"
+    ]
+   }
+  ]
+ },
+ "runtime": {
+  "timers": [],
+  "frames": [],
+  "animations": 1,
+  "observers": [
+   "MutationObserver (internal/base › TcElement)",
+   "MutationObserver (internal/controllers › AriaForwardController)"
+  ],
+  "clock": [],
+  "listeners": [
+   "window keydown (internal/controllers › HotkeyController)"
+  ],
+  "pauses": {
+   "offscreen": [],
+   "hidden": [],
+   "reducedMotion": [
+    "CSS",
+    "CSS (internal/kit › kitCss)"
+   ]
+  },
+  "windowed": false
+ },
+ "size": {
+  "min": 33981,
+  "gzip": 10941
+ }
+}

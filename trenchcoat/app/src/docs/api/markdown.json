@@ -1,0 +1,532 @@
+{
+ "elements": [
+  {
+   "tag": "tc-markdown",
+   "className": "TcMarkdown",
+   "description": "Markdown rendered as prose, safe to stream: only the last block is parsed again, nothing half-typed flashes, raw HTML is escaped and links are checked.",
+   "properties": [
+    {
+     "name": "content",
+     "attribute": "content",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The Markdown to render; may grow every frame while it streams",
+     "readonly": false
+    },
+    {
+     "name": "streaming",
+     "attribute": "streaming",
+     "type": "boolean",
+     "default": "false",
+     "description": "More is coming: a caret blinks at the end and an open fence's code streams",
+     "readonly": false
+    },
+    {
+     "name": "breaks",
+     "attribute": "breaks",
+     "type": "boolean",
+     "default": "false",
+     "description": "A single newline is a line break, as in chat; off, it's a space (CommonMark)",
+     "readonly": false
+    },
+    {
+     "name": "headingOffset",
+     "attribute": "heading-offset",
+     "type": "number",
+     "default": "0",
+     "description": "Added to every heading level: 1 makes `#` an h2, for Markdown inside a page that has its own h1",
+     "readonly": false
+    },
+    {
+     "name": "codeLineNumbers",
+     "attribute": "code-line-numbers",
+     "type": "boolean",
+     "default": "false",
+     "description": "Line numbers in fenced code",
+     "readonly": false
+    },
+    {
+     "name": "labels",
+     "attribute": null,
+     "type": "Partial<MarkdownLabels>",
+     "default": "{}",
+     "description": "Words the element says itself, merged over defaultMarkdownLabels",
+     "readonly": false
+    },
+    {
+     "name": "parsedLength",
+     "attribute": null,
+     "type": "",
+     "default": null,
+     "description": "How many characters the last update parsed – an append parses only the last block",
+     "readonly": true
+    },
+    {
+     "name": "look",
+     "attribute": "look",
+     "type": "Look | undefined",
+     "default": "undefined",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
+     "readonly": false
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-link-click",
+     "detail": "",
+     "description": "A link was clicked ({ href, text, external }: MarkdownLinkClick); cancelable – prevented, the browser doesn't follow it",
+     "cancelable": true
+    }
+   ],
+   "slots": [],
+   "methods": [],
+   "ui": "md",
+   "cssProperties": [
+    {
+     "name": "--tc-md-quote-bar",
+     "value": "3px",
+     "looks": [
+      "both"
+     ]
+    },
+    {
+     "name": "--tc-md-check",
+     "value": "14px",
+     "looks": [
+      "both"
+     ]
+    }
+   ],
+   "tokens": [
+    "--tc-accent",
+    "--tc-accent-text",
+    "--tc-border-default",
+    "--tc-divider",
+    "--tc-duration-shimmer",
+    "--tc-focus-outline",
+    "--tc-focus-ring-offset",
+    "--tc-font-mono",
+    "--tc-font-sans",
+    "--tc-font-size-2xl",
+    "--tc-font-size-lg",
+    "--tc-font-size-lg-plus",
+    "--tc-font-size-md",
+    "--tc-font-size-xl",
+    "--tc-font-weight-semibold",
+    "--tc-font-weight-strong",
+    "--tc-hairline",
+    "--tc-line-height-display-sm",
+    "--tc-line-height-loose",
+    "--tc-line-height-normal",
+    "--tc-line-height-relaxed",
+    "--tc-radius-2xs",
+    "--tc-radius-md",
+    "--tc-radius-xs",
+    "--tc-space-0-5",
+    "--tc-space-1",
+    "--tc-space-1-5",
+    "--tc-space-2",
+    "--tc-space-2-5",
+    "--tc-space-3",
+    "--tc-space-4",
+    "--tc-space-5",
+    "--tc-space-6",
+    "--tc-surface-sunken",
+    "--tc-text-muted",
+    "--tc-text-primary",
+    "--tc-text-secondary",
+    "--tc-text-strong"
+   ]
+  }
+ ],
+ "functions": [],
+ "react": [
+  {
+   "component": "MarkdownOwn",
+   "exported": false,
+   "props": [
+    {
+     "name": "content",
+     "type": "string",
+     "optional": true,
+     "description": "The Markdown to render; may grow every render while it streams"
+    },
+    {
+     "name": "onLinkClick",
+     "type": "(link: MarkdownLinkClick) => void | boolean",
+     "optional": true,
+     "description": "A link was clicked. Return false to stop the browser following it (and route it yourself)"
+    }
+   ],
+   "hides": [],
+   "events": {
+    "tc-link-click": "onTcLinkClick"
+   }
+  },
+  {
+   "component": "Markdown",
+   "exported": true,
+   "props": [
+    {
+     "name": "content",
+     "type": "string",
+     "optional": true,
+     "description": "The Markdown to render; may grow every render while it streams"
+    },
+    {
+     "name": "onLinkClick",
+     "type": "(link: MarkdownLinkClick) => void | boolean",
+     "optional": true,
+     "description": "A link was clicked. Return false to stop the browser following it (and route it yourself)"
+    }
+   ],
+   "hides": [
+    "children"
+   ],
+   "events": {
+    "tc-link-click": "onLinkClick"
+   }
+  }
+ ],
+ "changelog": [],
+ "frameworks": [
+  {
+   "tag": "tc-markdown",
+   "className": "TcMarkdown",
+   "module": "@adamstavely/trenchcoat/markdown",
+   "data": [
+    "labels"
+   ],
+   "attributes": [
+    {
+     "name": "content",
+     "attribute": "content"
+    },
+    {
+     "name": "streaming",
+     "attribute": "streaming"
+    },
+    {
+     "name": "breaks",
+     "attribute": "breaks"
+    },
+    {
+     "name": "headingOffset",
+     "attribute": "heading-offset"
+    },
+    {
+     "name": "codeLineNumbers",
+     "attribute": "code-line-numbers"
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-link-click",
+     "cancelable": true
+    }
+   ],
+   "controlled": [],
+   "form": null,
+   "slots": []
+  }
+ ],
+ "browser": {
+  "floor": {
+   "chrome": "123",
+   "edge": "123",
+   "firefox": "121",
+   "safari": "17.5",
+   "safari_ios": "17.5"
+  },
+  "setBy": {
+   "chrome": [
+    "light-dark"
+   ],
+   "edge": [
+    "light-dark"
+   ],
+   "firefox": [
+    "has"
+   ],
+   "safari": [
+    "light-dark"
+   ],
+   "safari_ios": [
+    "light-dark"
+   ]
+  },
+  "features": [
+   {
+    "id": "light-dark",
+    "name": "light-dark()",
+    "bcd": "css.types.color.light-dark",
+    "versions": {
+     "chrome": "123",
+     "edge": "123",
+     "firefox": "120",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": false,
+    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
+    "via": [
+     "inline-diff",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "color-mix",
+    "name": "color-mix()",
+    "bcd": "css.types.color.color-mix",
+    "versions": {
+     "chrome": "111",
+     "edge": "111",
+     "firefox": "113",
+     "safari": "16.2",
+     "safari_ios": "16.2"
+    },
+    "progressive": false,
+    "why": "Tints and washes mixed from the tokens.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "container-size",
+    "name": "Container size queries",
+    "bcd": "css.at-rules.container",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "110",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": false,
+    "why": "Components adapt to the width they're given, not the window's.",
+    "via": [
+     "itself",
+     "code-block",
+     "inline-diff"
+    ]
+   },
+   {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "inline-diff"
+    ]
+   },
+   {
+    "id": "focus-visible",
+    "name": ":focus-visible",
+    "bcd": "css.selectors.focus-visible",
+    "versions": {
+     "chrome": "86",
+     "edge": "86",
+     "firefox": "85",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Focus rings for keyboard users.",
+    "via": [
+     "itself",
+     "code-block",
+     "internal/kit",
+     "inline-diff"
+    ]
+   },
+   {
+    "id": "has",
+    "name": ":has()",
+    "bcd": "css.selectors.has",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "121",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
+    "via": [
+     "inline-diff"
+    ]
+   },
+   {
+    "id": "is-where",
+    "name": ":is() and :where()",
+    "bcd": "css.selectors.where",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "78",
+     "safari": "14",
+     "safari_ios": "14"
+    },
+    "progressive": false,
+    "why": "Every rule is keyed on :where() so the page can override it.",
+    "via": [
+     "itself",
+     "code-block",
+     "internal/base",
+     "inline-diff",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "clipboard",
+    "name": "Async Clipboard (writeText)",
+    "bcd": "api.Clipboard.writeText",
+    "versions": {
+     "chrome": "66",
+     "edge": "79",
+     "firefox": "63",
+     "safari": "13.1",
+     "safari_ios": "13.4"
+    },
+    "progressive": false,
+    "why": "Copy buttons.",
+    "via": [
+     "code-block"
+    ]
+   },
+   {
+    "id": "resize-observer",
+    "name": "ResizeObserver",
+    "bcd": "api.ResizeObserver",
+    "versions": {
+     "chrome": "64",
+     "edge": "79",
+     "firefox": "69",
+     "safari": "13.1",
+     "safari_ios": "13.4"
+    },
+    "progressive": false,
+    "via": [
+     "itself",
+     "inline-diff"
+    ]
+   },
+   {
+    "id": "intersection-observer",
+    "name": "IntersectionObserver",
+    "bcd": "api.IntersectionObserver",
+    "versions": {
+     "chrome": "51",
+     "edge": "15",
+     "firefox": "55",
+     "safari": "12.1",
+     "safari_ios": "12.2"
+    },
+    "progressive": false,
+    "via": [
+     "internal/controllers"
+    ]
+   },
+   {
+    "id": "adopted-stylesheets",
+    "name": "adoptedStyleSheets",
+    "bcd": "api.Document.adoptedStyleSheets",
+    "versions": {
+     "chrome": "73",
+     "edge": "79",
+     "firefox": "101",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": true,
+    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
+    "via": [
+     "internal/styles"
+    ]
+   },
+   {
+    "id": "forced-colors",
+    "name": "forced-colors media query",
+    "bcd": "css.at-rules.media.forced-colors",
+    "versions": {
+     "chrome": "89",
+     "edge": "79",
+     "firefox": "89",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
+    "via": [
+     "itself",
+     "internal/card-head",
+     "internal/kit",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "overscroll-contain",
+    "name": "overscroll-behavior: contain",
+    "bcd": "css.properties.overscroll-behavior.contain",
+    "versions": {
+     "chrome": "63",
+     "edge": "18",
+     "firefox": "59",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "Scrolling past the end of a list carries on scrolling the page.",
+    "via": [
+     "code-block"
+    ]
+   }
+  ]
+ },
+ "runtime": {
+  "timers": [
+   "setTimeout (code-block)",
+   "setTimeout (inline-diff)"
+  ],
+  "frames": [],
+  "animations": 3,
+  "observers": [
+   "ResizeObserver",
+   "MutationObserver (internal/base › TcElement)",
+   "MutationObserver (internal/controllers › AriaForwardController)",
+   "IntersectionObserver (internal/controllers › OffScreenController)",
+   "ResizeObserver (inline-diff)"
+  ],
+  "clock": [],
+  "listeners": [
+   "document keydown (inline-diff)",
+   "document pointerdown (inline-diff)"
+  ],
+  "pauses": {
+   "offscreen": [
+    "code-block",
+    "internal/controllers › OffScreenController"
+   ],
+   "hidden": [],
+   "reducedMotion": [
+    "CSS",
+    "CSS (code-block)",
+    "CSS (internal/kit › kitCss)",
+    "CSS (inline-diff)"
+   ]
+  },
+  "windowed": false
+ },
+ "size": {
+  "min": 107077,
+  "gzip": 29628
+ }
+}

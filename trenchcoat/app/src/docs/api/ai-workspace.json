@@ -495,7 +495,8 @@
      "context-tray",
      "model-picker",
      "model-settings",
-     "prompt-library"
+     "prompt-library",
+     "internal/composer-queue"
     ]
    },
    {
@@ -544,7 +545,8 @@
      "model-picker",
      "model-settings",
      "segmented-control",
-     "prompt-library"
+     "prompt-library",
+     "internal/composer-queue"
     ]
    },
    {
@@ -645,6 +647,7 @@
      "model-settings",
      "segmented-control",
      "prompt-library",
+     "internal/composer-queue",
      "tokens.css"
     ]
    },
@@ -813,6 +816,7 @@
      "internal/kit",
      "chat-composer",
      "mention-picker",
+     "internal/composer-queue",
      "internal/popover",
      "tokens.css"
     ]
@@ -902,13 +906,14 @@
     "CSS (model-settings)",
     "CSS (segmented-control)",
     "CSS (prompt-library)",
+    "CSS (internal/composer-queue › composerQueueCss)",
     "CSS (internal/popover › popoverCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 461031,
-  "gzip": 108021
+  "min": 472263,
+  "gzip": 111093
  }
 }

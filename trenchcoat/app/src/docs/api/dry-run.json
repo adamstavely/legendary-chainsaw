@@ -1,0 +1,541 @@
+{
+ "elements": [
+  {
+   "tag": "tc-dry-run",
+   "className": "TcDryRun",
+   "description": "A dry run: an action's simulated effects grouped by kind, with warnings, totals and Run for real.",
+   "properties": [
+    {
+     "name": "heading",
+     "attribute": "heading",
+     "type": "",
+     "default": null,
+     "description": "The action, as the heading",
+     "readonly": false
+    },
+    {
+     "name": "description",
+     "attribute": "description",
+     "type": "string",
+     "default": "\"\"",
+     "description": "A quiet line under the heading – who asked, or what for",
+     "readonly": false
+    },
+    {
+     "name": "status",
+     "attribute": "status",
+     "type": "DryRunStatus",
+     "default": "\"ready\"",
+     "description": "Where the dry run stands",
+     "readonly": false
+    },
+    {
+     "name": "effects",
+     "attribute": null,
+     "type": "DryRunEffect[]",
+     "default": "[]",
+     "description": "The simulated effects",
+     "readonly": false
+    },
+    {
+     "name": "warnings",
+     "attribute": null,
+     "type": "string[]",
+     "default": "[]",
+     "description": "Things to know before running it, one sentence each",
+     "readonly": false
+    },
+    {
+     "name": "simulatedAt",
+     "attribute": "simulated-at",
+     "type": "number | undefined",
+     "default": "undefined",
+     "description": "When it was simulated, epoch ms",
+     "readonly": false
+    },
+    {
+     "name": "error",
+     "attribute": "error",
+     "type": "string",
+     "default": "\"\"",
+     "description": "Why the simulation failed, shown with status \"failed\"",
+     "readonly": false
+    },
+    {
+     "name": "currency",
+     "attribute": "currency",
+     "type": "string",
+     "default": "\"USD\"",
+     "description": "The currency of charges (ISO 4217)",
+     "readonly": false
+    },
+    {
+     "name": "locale",
+     "attribute": "locale",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "Locale for numbers, amounts and times",
+     "readonly": false
+    },
+    {
+     "name": "expanded",
+     "attribute": null,
+     "type": "string[]",
+     "default": "[]",
+     "description": "The ids of the effects that are open",
+     "readonly": false
+    },
+    {
+     "name": "onRun",
+     "attribute": null,
+     "type": "DryRunRunner | undefined",
+     "default": "undefined",
+     "description": "Runs it for real; a promise shows \"Running…\" until it settles, a rejection an error Run can retry",
+     "readonly": false
+    },
+    {
+     "name": "noEdit",
+     "attribute": "no-edit",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides Edit",
+     "readonly": false
+    },
+    {
+     "name": "labels",
+     "attribute": null,
+     "type": "Partial<DryRunLabels>",
+     "default": "{}",
+     "description": "Any of the words, merged over the defaults",
+     "readonly": false
+    },
+    {
+     "name": "look",
+     "attribute": "look",
+     "type": "Look | undefined",
+     "default": "undefined",
+     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
+     "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-run",
+     "detail": "",
+     "description": "Run for real was pressed ({ effects }: DryRunRunDetail); cancelable – prevented, `onRun` doesn't run and the page runs it",
+     "cancelable": true
+    },
+    {
+     "name": "tc-status-change",
+     "detail": "",
+     "description": "The status changes – \"ran\" after a run, \"simulating\" on Re-run simulation ({ status }: DryRunStatusChange); cancelable – prevented, `status` stays",
+     "cancelable": true
+    },
+    {
+     "name": "tc-expanded-change",
+     "detail": "",
+     "description": "An effect opened or closed ({ expanded }: DryRunExpandedChange); cancelable – prevented, `expanded` stays",
+     "cancelable": true
+    },
+    {
+     "name": "tc-resimulate",
+     "detail": "",
+     "description": "Re-run simulation was pressed (detail: null); cancelable – prevented, the status stays as it is",
+     "cancelable": true
+    },
+    {
+     "name": "tc-edit",
+     "detail": "",
+     "description": "Edit was pressed (detail: null)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-cancel",
+     "detail": "",
+     "description": "Cancel was pressed (detail: null)",
+     "cancelable": false
+    }
+   ],
+   "slots": [],
+   "methods": [],
+   "ui": "dry",
+   "cssProperties": [],
+   "tokens": []
+  }
+ ],
+ "functions": [],
+ "react": [
+  {
+   "component": "DryRun",
+   "exported": true,
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "optional": true,
+     "description": "The action, as the heading"
+    },
+    {
+     "name": "status",
+     "type": "DryRunStatus",
+     "optional": true,
+     "description": "Where the dry run stands – controlled when given"
+    },
+    {
+     "name": "defaultStatus",
+     "type": "DryRunStatus",
+     "optional": true,
+     "description": "The status on mount when `status` isn't controlled"
+    },
+    {
+     "name": "onStatusChange",
+     "type": "(status: DryRunStatus) => void",
+     "optional": true,
+     "description": "The status changed – \"ran\" after a run, \"simulating\" on Re-run simulation"
+    },
+    {
+     "name": "expanded",
+     "type": "string[]",
+     "optional": true,
+     "description": "The ids of the open effects – controlled when given"
+    },
+    {
+     "name": "defaultExpanded",
+     "type": "string[]",
+     "optional": true,
+     "description": "The open effects on mount when `expanded` isn't controlled"
+    },
+    {
+     "name": "onExpandedChange",
+     "type": "(expanded: string[]) => void",
+     "optional": true,
+     "description": "An effect opened or closed"
+    },
+    {
+     "name": "onResimulate",
+     "type": "() => boolean | void",
+     "optional": true,
+     "description": "Re-run simulation was pressed; return false to keep the status as it is"
+    },
+    {
+     "name": "onEdit",
+     "type": "() => void",
+     "optional": true,
+     "description": "Edit was pressed"
+    },
+    {
+     "name": "onDismiss",
+     "type": "() => void",
+     "optional": true,
+     "description": "Cancel was pressed"
+    }
+   ],
+   "hides": [
+    "heading",
+    "status",
+    "expanded",
+    "children"
+   ],
+   "events": {
+    "tc-run": "onTcRun",
+    "tc-status-change": null,
+    "tc-expanded-change": null,
+    "tc-resimulate": "onResimulate",
+    "tc-edit": "onEdit",
+    "tc-cancel": "onDismiss"
+   }
+  }
+ ],
+ "changelog": [],
+ "frameworks": [
+  {
+   "tag": "tc-dry-run",
+   "className": "TcDryRun",
+   "module": "@adamstavely/trenchcoat/dry-run",
+   "data": [
+    "effects",
+    "warnings",
+    "expanded",
+    "onRun",
+    "labels"
+   ],
+   "attributes": [
+    {
+     "name": "heading",
+     "attribute": "heading"
+    },
+    {
+     "name": "description",
+     "attribute": "description"
+    },
+    {
+     "name": "status",
+     "attribute": "status"
+    },
+    {
+     "name": "simulatedAt",
+     "attribute": "simulated-at"
+    },
+    {
+     "name": "error",
+     "attribute": "error"
+    },
+    {
+     "name": "currency",
+     "attribute": "currency"
+    },
+    {
+     "name": "locale",
+     "attribute": "locale"
+    },
+    {
+     "name": "noEdit",
+     "attribute": "no-edit"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-run",
+     "cancelable": true
+    },
+    {
+     "name": "tc-status-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-expanded-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-resimulate",
+     "cancelable": true
+    },
+    {
+     "name": "tc-edit",
+     "cancelable": false
+    },
+    {
+     "name": "tc-cancel",
+     "cancelable": false
+    }
+   ],
+   "controlled": [
+    {
+     "property": "status",
+     "event": "tc-status-change"
+    },
+    {
+     "property": "expanded",
+     "event": "tc-expanded-change"
+    }
+   ],
+   "form": null,
+   "slots": []
+  }
+ ],
+ "browser": {
+  "floor": {
+   "chrome": "123",
+   "edge": "123",
+   "firefox": "120",
+   "safari": "17.5",
+   "safari_ios": "17.5"
+  },
+  "setBy": {
+   "chrome": [
+    "light-dark"
+   ],
+   "edge": [
+    "light-dark"
+   ],
+   "firefox": [
+    "light-dark"
+   ],
+   "safari": [
+    "light-dark"
+   ],
+   "safari_ios": [
+    "light-dark"
+   ]
+  },
+  "features": [
+   {
+    "id": "light-dark",
+    "name": "light-dark()",
+    "bcd": "css.types.color.light-dark",
+    "versions": {
+     "chrome": "123",
+     "edge": "123",
+     "firefox": "120",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": false,
+    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "color-mix",
+    "name": "color-mix()",
+    "bcd": "css.types.color.color-mix",
+    "versions": {
+     "chrome": "111",
+     "edge": "111",
+     "firefox": "113",
+     "safari": "16.2",
+     "safari_ios": "16.2"
+    },
+    "progressive": false,
+    "why": "Tints and washes mixed from the tokens.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "container-size",
+    "name": "Container size queries",
+    "bcd": "css.at-rules.container",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "110",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": false,
+    "why": "Components adapt to the width they're given, not the window's.",
+    "via": [
+     "internal/dry-run-css"
+    ]
+   },
+   {
+    "id": "focus-visible",
+    "name": ":focus-visible",
+    "bcd": "css.selectors.focus-visible",
+    "versions": {
+     "chrome": "86",
+     "edge": "86",
+     "firefox": "85",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Focus rings for keyboard users.",
+    "via": [
+     "internal/kit",
+     "internal/dry-run-css"
+    ]
+   },
+   {
+    "id": "inset",
+    "name": "inset",
+    "bcd": "css.properties.inset",
+    "versions": {
+     "chrome": "87",
+     "edge": "87",
+     "firefox": "66",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "internal/dry-run-css"
+    ]
+   },
+   {
+    "id": "is-where",
+    "name": ":is() and :where()",
+    "bcd": "css.selectors.where",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "78",
+     "safari": "14",
+     "safari_ios": "14"
+    },
+    "progressive": false,
+    "why": "Every rule is keyed on :where() so the page can override it.",
+    "via": [
+     "internal/base",
+     "internal/dry-run-css",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "adopted-stylesheets",
+    "name": "adoptedStyleSheets",
+    "bcd": "api.Document.adoptedStyleSheets",
+    "versions": {
+     "chrome": "73",
+     "edge": "79",
+     "firefox": "101",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": true,
+    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
+    "via": [
+     "internal/styles"
+    ]
+   },
+   {
+    "id": "forced-colors",
+    "name": "forced-colors media query",
+    "bcd": "css.at-rules.media.forced-colors",
+    "versions": {
+     "chrome": "89",
+     "edge": "79",
+     "firefox": "89",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
+    "via": [
+     "internal/card-head",
+     "internal/kit",
+     "internal/dry-run-css",
+     "tokens.css"
+    ]
+   }
+  ]
+ },
+ "runtime": {
+  "timers": [],
+  "frames": [],
+  "animations": 2,
+  "observers": [
+   "MutationObserver (internal/base › TcElement)",
+   "MutationObserver (internal/controllers › AriaForwardController)"
+  ],
+  "clock": [],
+  "listeners": [],
+  "pauses": {
+   "offscreen": [],
+   "hidden": [],
+   "reducedMotion": [
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/dry-run-css › dryRunCss)"
+   ]
+  },
+  "windowed": false
+ },
+ "size": {
+  "min": 36285,
+  "gzip": 10829
+ }
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-chat-thread.json",
+  "title": "tc-chat-thread",
+  "description": "A scrolling chat conversation that stays at the latest message while the reader is there, with a Jump to latest\npill, an unread line, Load earlier and date lines.",
+  "type": "object",
+  "properties": {
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ChatThreadMessage"
+      },
+      "description": "The messages, oldest first, drawn as chat messages; leave it empty to show the element's children instead"
+    },
+    "unreadFrom": {
+      "type": "string",
+      "description": "The id of the first unread message: an unread line goes before it"
+    },
+    "hasEarlier": {
+      "type": "boolean",
+      "description": "There are earlier messages to load: shows Load earlier messages at the top"
+    },
+    "loadingEarlier": {
+      "type": "boolean",
+      "description": "Earlier messages are loading"
+    },
+    "earlierFailed": {
+      "type": "boolean",
+      "description": "Loading earlier messages failed: says so, with Try again"
+    },
+    "now": {
+      "type": "number",
+      "description": "The current time in epoch ms; leave it out and the thread keeps its own clock"
+    },
+    "locale": {
+      "type": "string",
+      "description": "Formats times and dates"
+    },
+    "label": {
+      "type": "string",
+      "description": "The thread's name for screen readers; \"Conversation\" by default"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "justNow": {
+          "type": "string"
+        },
+        "yesterday": {
+          "type": "string"
+        },
+        "today": {
+          "type": "string"
+        },
+        "log": {
+          "type": "string"
+        },
+        "jump": {
+          "type": "string"
+        },
+        "newCount": {
+          "type": "string"
+        },
+        "loadEarlier": {
+          "type": "string"
+        },
+        "loadingEarlier": {
+          "type": "string"
+        },
+        "earlierFailed": {
+          "type": "string"
+        },
+        "tryAgain": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Rename the thread's words"
+    },
+    "messageLabels": {
+      "type": "object",
+      "properties": {
+        "justNow": {
+          "type": "string"
+        },
+        "yesterday": {
+          "type": "string"
+        },
+        "today": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        },
+        "assistant": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "sending": {
+          "type": "string"
+        },
+        "sent": {
+          "type": "string"
+        },
+        "failed": {
+          "type": "string"
+        },
+        "retry": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "string"
+        },
+        "writing": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Rename the messages' words"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "ChatThreadMessage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sender": {
+          "$ref": "#/definitions/ChatSender",
+          "description": "Who sent it; \"assistant\" when left out"
+        },
+        "author": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number",
+          "description": "When it was sent, in epoch ms"
+        },
+        "status": {
+          "$ref": "#/definitions/ChatMessageStatus"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChatAttachment"
+          }
+        },
+        "streaming": {
+          "type": "boolean"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "end",
+            "start"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "One message as data"
+    },
+    "ChatSender": {
+      "type": "string",
+      "enum": [
+        "assistant",
+        "system",
+        "tool",
+        "user"
+      ],
+      "description": "Who sent a message"
+    },
+    "ChatMessageStatus": {
+      "type": "string",
+      "enum": [
+        "failed",
+        "sending",
+        "sent"
+      ],
+      "description": "Where a message is in getting sent"
+    },
+    "ChatAttachment": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The file name"
+        },
+        "size": {
+          "type": "number",
+          "description": "Its size in bytes"
+        },
+        "type": {
+          "type": "string",
+          "description": "A short type shown after the size: \"PDF\", \"CSV\""
+        },
+        "href": {
+          "type": "string",
+          "description": "Where it opens; only http(s), mailto, relative and blob URLs are linked"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "A file sent with a message"
+    }
+  }
+}

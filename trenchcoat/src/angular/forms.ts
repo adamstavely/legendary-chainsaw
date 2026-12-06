@@ -40,6 +40,7 @@ import type { TcNumberField } from "@adamstavely/trenchcoat/number-field";
 import type { TcOtpInput } from "@adamstavely/trenchcoat/otp-input";
 import type { TcOutputSchemaBuilder } from "@adamstavely/trenchcoat/output-schema-builder";
 import type { TcPlaybookCanvas } from "@adamstavely/trenchcoat/playbook-canvas";
+import type { TcPromptEnhancer } from "@adamstavely/trenchcoat/prompt-enhancer";
 import type { TcPromptLibrary } from "@adamstavely/trenchcoat/prompt-library";
 import type { TcProviderConnection } from "@adamstavely/trenchcoat/provider-connection";
 import type { TcQueryBuilder } from "@adamstavely/trenchcoat/query-builder";
@@ -378,6 +379,14 @@ export class OutputSchemaBuilderValueAccessor extends ValueAccessor<TcOutputSche
 })
 export class PlaybookCanvasValueAccessor extends ValueAccessor<TcPlaybookCanvas> {}
 
+/** ngModel, formControl and formControlName on <tc-prompt-enhancer> */
+@Directive({
+  selector: "tc-prompt-enhancer[ngModel], tc-prompt-enhancer[formControl], tc-prompt-enhancer[formControlName]",
+  standalone: true,
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PromptEnhancerValueAccessor), multi: true }],
+})
+export class PromptEnhancerValueAccessor extends ValueAccessor<TcPromptEnhancer> {}
+
 /** ngModel, formControl and formControlName on <tc-prompt-library> */
 @Directive({
   selector: "tc-prompt-library[ngModel], tc-prompt-library[formControl], tc-prompt-library[formControlName]",
@@ -579,4 +588,4 @@ export class TreeSelectValueAccessor extends ValueAccessor<TcTreeSelect> {}
 export class TriggerBuilderValueAccessor extends ValueAccessor<TcTriggerBuilder> {}
 
 /** Every value accessor, for a standalone component's imports */
-export const TRENCHCOAT_FORMS = [AiColumnCreateValueAccessor, AnswerArenaValueAccessor, AssigneePickerValueAccessor, CellInspectorValueAccessor, ChannelSetupValueAccessor, ChatComposerValueAccessor, ChatHistoryValueAccessor, CheckboxValueAccessor, ClarifyingQuestionsValueAccessor, ColorPickerValueAccessor, ComboboxValueAccessor, ConversationAnnotationValueAccessor, DataControlsValueAccessor, DataHandlingPolicyValueAccessor, DateRangePickerValueAccessor, DecisionCardValueAccessor, DropzoneValueAccessor, EmbedConfiguratorValueAccessor, EvaluationDatasetEditorValueAccessor, FacetSidebarValueAccessor, FeedbackRubricValueAccessor, GateConfigValueAccessor, GaugeValueAccessor, GhostCompletionValueAccessor, InstructionEditorValueAccessor, JudgeSamplingValueAccessor, McpConnectionManagerValueAccessor, ModelPickerValueAccessor, ModelRoutingValueAccessor, ModelSettingsValueAccessor, MultimodalInputValueAccessor, NumberFieldValueAccessor, OtpInputValueAccessor, OutputSchemaBuilderValueAccessor, PlaybookCanvasValueAccessor, PromptLibraryValueAccessor, ProviderConnectionValueAccessor, QueryBuilderValueAccessor, RadioGroupValueAccessor, ReflectionGateValueAccessor, RetrievalSettingsValueAccessor, RoutineFormValueAccessor, SecretFieldValueAccessor, SegmentedControlValueAccessor, SelectValueAccessor, SensitivityLabelPickerValueAccessor, SignaturePadValueAccessor, SliderFieldValueAccessor, SmartRecommendationValueAccessor, StepperTagsValueAccessor, StepperChoicesValueAccessor, SwitchValueAccessor, TagInputValueAccessor, TeamFlagPickerValueAccessor, TerminalValueAccessor, TextAnnotatorValueAccessor, ToolConfigurationValueAccessor, ToolPermissionsValueAccessor, TreeSelectValueAccessor, TriggerBuilderValueAccessor] as const;
+export const TRENCHCOAT_FORMS = [AiColumnCreateValueAccessor, AnswerArenaValueAccessor, AssigneePickerValueAccessor, CellInspectorValueAccessor, ChannelSetupValueAccessor, ChatComposerValueAccessor, ChatHistoryValueAccessor, CheckboxValueAccessor, ClarifyingQuestionsValueAccessor, ColorPickerValueAccessor, ComboboxValueAccessor, ConversationAnnotationValueAccessor, DataControlsValueAccessor, DataHandlingPolicyValueAccessor, DateRangePickerValueAccessor, DecisionCardValueAccessor, DropzoneValueAccessor, EmbedConfiguratorValueAccessor, EvaluationDatasetEditorValueAccessor, FacetSidebarValueAccessor, FeedbackRubricValueAccessor, GateConfigValueAccessor, GaugeValueAccessor, GhostCompletionValueAccessor, InstructionEditorValueAccessor, JudgeSamplingValueAccessor, McpConnectionManagerValueAccessor, ModelPickerValueAccessor, ModelRoutingValueAccessor, ModelSettingsValueAccessor, MultimodalInputValueAccessor, NumberFieldValueAccessor, OtpInputValueAccessor, OutputSchemaBuilderValueAccessor, PlaybookCanvasValueAccessor, PromptEnhancerValueAccessor, PromptLibraryValueAccessor, ProviderConnectionValueAccessor, QueryBuilderValueAccessor, RadioGroupValueAccessor, ReflectionGateValueAccessor, RetrievalSettingsValueAccessor, RoutineFormValueAccessor, SecretFieldValueAccessor, SegmentedControlValueAccessor, SelectValueAccessor, SensitivityLabelPickerValueAccessor, SignaturePadValueAccessor, SliderFieldValueAccessor, SmartRecommendationValueAccessor, StepperTagsValueAccessor, StepperChoicesValueAccessor, SwitchValueAccessor, TagInputValueAccessor, TeamFlagPickerValueAccessor, TerminalValueAccessor, TextAnnotatorValueAccessor, ToolConfigurationValueAccessor, ToolPermissionsValueAccessor, TreeSelectValueAccessor, TriggerBuilderValueAccessor] as const;

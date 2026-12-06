@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased – Chat Message and Chat Thread, streaming Markdown, Stack Trace, Prompt Enhancer, NL Filter, Assistant Setup, Dry Run, Commit History, PDF Viewer; a message queue in Chat Composer
+
+- **New [Chat Message](#/chat-message) and [Chat Thread](#/chat-thread).** Chat Message is one message bubble per sender (user, assistant, system, tool), with author, a shared-clock time, attachments, Sending…/Not sent with a cancelable `tc-retry`, a streaming caret and `slot="actions"`; in React it's `ChatBubble`, because Writing Assistant's React module already exports a `ChatMessage` type. Chat Thread is a scrolling `log` that follows the latest message while you're at the bottom, keeps your place and shows "Jump to latest · N new" when you're not, with date lines, grouping, `unread-from` and a cancelable `tc-load-earlier` that keeps your place when earlier messages arrive.
+- **New [Markdown](#/markdown):** streaming-safe Markdown prose (headings, lists and task lists, tables, quotes, fenced code via Code Block) that re-parses only the last block and never injects HTML.
+- **New [Stack Trace](#/stack-trace):** an error and its stack from V8, Firefox/Safari, Python or Java, with own frames emphasised, library frames folded, source snippets, cause chains, `tc-open` and Copy.
+- **New [Prompt Enhancer](#/prompt-enhancer):** rewrite a prompt with a word diff and reasons; Use this / Edit / Keep mine, with Undo (⌘E).
+- **New [NL Filter](#/nl-filter):** natural-language filtering into editable chips, with the reading shown, Search as text instead and Clear all.
+- **New [Assistant Setup](#/assistant-setup):** first-run setup – a goal, a role, then a review of the recommended persona, templates and tools (`recommend` / `tc-recommend`, `tc-complete`).
+- **New [Dry Run](#/dry-run):** an action's simulated effects grouped by kind, with diffs, field tables, receipts, warnings and totals, then Run for real (`tc-run`) and Re-run simulation.
+- **New [Commit History](#/commit-history):** a branch's commits by day with checks, refs, copyable hashes, foldable merges, compare-two and Load more.
+- **New [PDF Viewer](#/pdf-viewer):** a document's pages (images or text), one at a time or as one scroll, with page navigation, zoom, thumbnails and the cited passages boxed, plus a list that jumps to each.
+- **[Chat Composer](#/chat-composer):** an opt-in message queue (`queue`, `busy`, `queued`, `tc-queued-change`). Messages sent while a reply is running are queued; they can be edited in place, removed, reordered, or sent at once with "Send now" (`tc-send` with `interrupt`). The first one sends when `busy` turns false, unless `auto-send-queued` is off.
+
 ## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider
 
 ### Clean is the default look

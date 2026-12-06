@@ -210,7 +210,7 @@
     "clock/environment read": 1,
     "literal border-radius": 6,
     "literal spacing": 4,
-    "KB over the 30 KB element budget": 168,
+    "KB over the 30 KB element budget": 166,
     "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": 4
   },
   "src/elements/chat-history.ts": {
@@ -261,6 +261,9 @@
     "literal spacing": 9,
     "KB over the 30 KB element budget": 18,
     "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": 1
+  },
+  "src/elements/commit-history.ts": {
+    "clock/environment read": 1
   },
   "src/elements/configuration-release-control.ts": {
     "KB over the 30 KB element budget": 44

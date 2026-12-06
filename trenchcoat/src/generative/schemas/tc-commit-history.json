@@ -1,0 +1,206 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-commit-history.json",
+  "title": "tc-commit-history",
+  "description": "The commits on a branch, newest first and grouped by day, with checks, refs, copyable hashes, merges that fold, picking two to compare, and Load more.",
+  "type": "object",
+  "properties": {
+    "heading": {
+      "type": "string",
+      "description": "The heading; empty draws no header"
+    },
+    "description": {
+      "type": "string",
+      "description": "One line under the heading; by default the branch"
+    },
+    "branch": {
+      "type": "string",
+      "description": "The branch the commits are on"
+    },
+    "commits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/CommitItem"
+      },
+      "description": "The commits, newest first"
+    },
+    "selected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The hashes picked for comparing, at most two. Changed by the checkboxes unless a tc-selected-change listener calls preventDefault()"
+    },
+    "expanded": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The merge commits whose commits are shown. Changed by their toggles unless a tc-expanded-change listener calls preventDefault()"
+    },
+    "hasMore": {
+      "type": "boolean",
+      "description": "Shows Load more at the end"
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "More commits are on the way; set by Load more unless prevented – clear it when they arrive"
+    },
+    "comparable": {
+      "type": "boolean",
+      "description": "Offers the checkboxes and Compare"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "failed": {
+          "type": "string"
+        },
+        "running": {
+          "type": "string"
+        },
+        "passed": {
+          "type": "string"
+        },
+        "today": {
+          "type": "string"
+        },
+        "yesterday": {
+          "type": "string"
+        },
+        "merged": {
+          "type": "string"
+        },
+        "compare": {
+          "type": "string"
+        },
+        "compareIdle": {
+          "type": "string"
+        },
+        "compareHint": {
+          "type": "string"
+        },
+        "copy": {
+          "type": "string"
+        },
+        "copied": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "select": {
+          "type": "string"
+        },
+        "loadMore": {
+          "type": "string"
+        },
+        "loading": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Rename any of the words, over the defaults"
+    },
+    "now": {
+      "type": "number",
+      "description": "The time now, epoch ms; by default the element's own clock"
+    },
+    "locale": {
+      "type": "string",
+      "description": "The language for times and dates, e.g. \"en-GB\"; by default the browser's"
+    },
+    "bare": {
+      "type": "boolean",
+      "description": "Drops the tray and card"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "CommitItem": {
+      "type": "object",
+      "properties": {
+        "sha": {
+          "type": "string",
+          "description": "The full hash"
+        },
+        "subject": {
+          "type": "string",
+          "description": "The first line of the message"
+        },
+        "body": {
+          "type": "string",
+          "description": "The rest of the message"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made it"
+        },
+        "time": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When it was made: epoch ms or an ISO string"
+        },
+        "checks": {
+          "$ref": "#/definitions/CommitChecks",
+          "description": "How its checks went"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tags and branches that point at it: \"v2.4.0\", \"origin/main\", \"HEAD\""
+        },
+        "merge": {
+          "type": "object",
+          "properties": {
+            "branch": {
+              "type": "string"
+            },
+            "commits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CommitItem"
+              }
+            }
+          },
+          "required": [
+            "branch",
+            "commits"
+          ],
+          "additionalProperties": false,
+          "description": "A merge commit: the branch it merged and the commits that came in with it"
+        }
+      },
+      "required": [
+        "sha",
+        "subject",
+        "author",
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "CommitChecks": {
+      "type": "string",
+      "enum": [
+        "failed",
+        "none",
+        "passed",
+        "running"
+      ]
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-chat-message.json",
+  "title": "tc-chat-message",
+  "description": "One chat message: author, time, the text or rendered content, file chips, a sending status with Retry, and a slot\nfor message actions.",
+  "type": "object",
+  "properties": {
+    "sender": {
+      "type": "string",
+      "enum": [
+        "assistant",
+        "system",
+        "tool",
+        "user"
+      ],
+      "description": "Who sent it: \"user\", \"assistant\" (default), \"system\" or \"tool\""
+    },
+    "author": {
+      "type": "string",
+      "description": "The author's name; leave it out and the sender's name is used (\"You\", \"Assistant\")"
+    },
+    "avatar": {
+      "type": "string",
+      "description": "The author's picture (an image URL); leave it out for their initials"
+    },
+    "hideAvatar": {
+      "type": "boolean",
+      "description": "No avatar beside the message"
+    },
+    "time": {
+      "type": "number",
+      "description": "When it was sent, in epoch ms"
+    },
+    "now": {
+      "type": "number",
+      "description": "The current time in epoch ms; leave it out and the message keeps its own clock"
+    },
+    "messageId": {
+      "type": "string",
+      "description": "The message's id, passed back with tc-retry"
+    },
+    "text": {
+      "type": "string",
+      "description": "The message as plain text; line breaks are kept. Leave it out to show the element's children instead"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ChatAttachment"
+      },
+      "description": "Files sent with it"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "failed",
+        "sending",
+        "sent"
+      ],
+      "description": "Where it is in getting sent: \"sending\", \"sent\" or \"failed\"; leave it out to show nothing"
+    },
+    "grouped": {
+      "type": "boolean",
+      "description": "Follows a message from the same author: no header and no avatar"
+    },
+    "align": {
+      "type": "string",
+      "enum": [
+        "end",
+        "start"
+      ],
+      "description": "Which side it sits on: \"start\" or \"end\"; leave it out for the sender's side (people at the end)"
+    },
+    "streaming": {
+      "type": "boolean",
+      "description": "Still arriving: a caret at the end, and busy for screen readers"
+    },
+    "locale": {
+      "type": "string",
+      "description": "Formats the time and file sizes"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "justNow": {
+          "type": "string"
+        },
+        "yesterday": {
+          "type": "string"
+        },
+        "today": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        },
+        "assistant": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "sending": {
+          "type": "string"
+        },
+        "sent": {
+          "type": "string"
+        },
+        "failed": {
+          "type": "string"
+        },
+        "retry": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "string"
+        },
+        "writing": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Rename the words"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "ChatAttachment": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The file name"
+        },
+        "size": {
+          "type": "number",
+          "description": "Its size in bytes"
+        },
+        "type": {
+          "type": "string",
+          "description": "A short type shown after the size: \"PDF\", \"CSV\""
+        },
+        "href": {
+          "type": "string",
+          "description": "Where it opens; only http(s), mailto, relative and blob URLs are linked",
+          "format": "uri-reference"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "A file sent with a message"
+    }
+  }
+}
