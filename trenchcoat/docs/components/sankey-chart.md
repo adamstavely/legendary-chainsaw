@@ -477,7 +477,7 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | **This component alone** | 9.0 KB | 4.1 KB |
 | Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 26.1 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.0 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
@@ -485,6 +485,7 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/sankey` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.1 KB | – |
@@ -498,8 +499,8 @@ No slots: everything it shows comes from its properties.
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **70.9 KB** | **24.7 KB** |
-| With Lit – the first component on a page | 87.0 KB | 30.1 KB |
+| **Added to a page that already has Lit** | **72.4 KB** | **25.3 KB** |
+| With Lit – the first component on a page | 88.6 KB | 30.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -507,13 +508,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of data replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | data: first render, 215 nodes; update 0.5 ms |
-| 1,000 items | 3.5 ms | data: first render, 215 nodes; update 2.3 ms |
+| First render | **2.9 ms** | the gallery demo's data, 118 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of data replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | data: first render, 219 nodes; update 1.2 ms |
+| 1,000 items | 8.1 ms | data: first render, 219 nodes; update 5.9 ms |
 
-1,000 items of data: 3.5 ms, 215 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 8.1 ms, 219 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

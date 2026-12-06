@@ -9,7 +9,7 @@
 a rough prompt made better: Enhance shows a rewrite against the draft with reasons; Use this, Edit or Keep mine, with Undo
 
 - **Element:** `<tc-prompt-enhancer>`
-- **Size:** 10.7 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 31.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -70,10 +70,9 @@ The page writes the suggestion in one of two ways:
 7. **Undo line** `.ui-pen__used` – after Use this or Edit: "Using the suggestion · Undo"
 8. **Error** `.ui-pen__error` – when the enhancer rejects, with Try again
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-The suggestion sits in a sunken well in both. Removed words are struck through on a soft red tint and new words
+One white card with the header as its first row. The suggestion sits in a sunken well. Removed words are struck through on a soft red tint and new words
 underlined on a soft green one, so the change reads without colour; the tints are `--tc-pen-del-bg` and
 `--tc-pen-ins-bg`. Narrow, the buttons fill the width.
 
@@ -194,7 +193,6 @@ export class PromptEnhancerExample {
 | `rows` | `rows` | `number` | `3` | Rows the field shows before it scrolls |
 | `name` | `name` | `string \| undefined` | `undefined` | The form field name; a hidden input holds the draft |
 | `labels` | – | `Partial<PromptEnhancerLabels>` | `{}` | Words to use instead of the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -217,15 +215,15 @@ export class PromptEnhancerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pen-spin` | `var(--tc-duration-reveal-slow)` | clean |
-| `--tc-pen-del-bg` | `light-dark(rgba(220, 38, 38, 0.1), rgba(248, 113, 113, 0.16))` | clean |
-| `--tc-pen-ins-bg` | `light-dark(rgba(22, 163, 74, 0.12), rgba(74, 222, 128, 0.16))` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pen-spin` | `var(--tc-duration-reveal-slow)` |
+| `--tc-pen-del-bg` | `light-dark(rgba(220, 38, 38, 0.1), rgba(248, 113, 113, 0.16))` |
+| `--tc-pen-ins-bg` | `light-dark(rgba(22, 163, 74, 0.12), rgba(74, 222, 128, 0.16))` |
 
-#### Design tokens it reads (76)
+#### Design tokens it reads (72)
 
-`--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-shadow-sunken`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-shadow-sunken`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -477,7 +475,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -520,20 +518,19 @@ No slots: everything it shows comes from its properties.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.2 KB | 6.6 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 19.6 KB | 6.5 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/word-diff` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.2 KB** | **10.8 KB** |
-| With Lit – the first component on a page | 53.7 KB | 17.4 KB |
+| **Added to a page that already has Lit** | **31.1 KB** | **10.3 KB** |
+| With Lit – the first component on a page | 48.2 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -541,13 +538,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of reasons replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | reasons: first render, 450 nodes; update 0.6 ms |
-| 1,000 items | 26 ms | reasons: first render, 4,050 nodes; update 2.5 ms |
+| First render | **3.4 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of reasons replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.4 ms | reasons: first render, 450 nodes; update 0.6 ms |
+| 1,000 items | 28 ms | reasons: first render, 4,050 nodes; update 2.8 ms |
 
-1,000 items of reasons: 26 ms, 4,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of reasons: 28 ms, 4,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

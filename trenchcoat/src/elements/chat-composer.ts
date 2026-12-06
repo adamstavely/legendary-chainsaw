@@ -2603,41 +2603,6 @@ export class TcChatComposer extends TcElement {
   .ui-chat-composer__chip, .ui-chat-composer__temp-btn[aria-pressed="true"] { outline: var(--tc-hairline) solid CanvasText; }
   .ui-chat-composer__tool-item[aria-checked="true"] .ui-chat-composer__tool-item-check { color: CanvasText; }
 }
-
-/* ---------- Tools: the menu's switches and the chosen tools' chips ---------- */
-.ui-chat-composer__chip { min-width: 0; max-width: 100%; border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-.ui-chat-composer__chip .ui-chat-composer__tool-icon { width: 14px; height: 14px; }
-.ui-chat-composer__chip-icon { display: inline-flex; flex: none; }
-.ui-chat-composer__chip-icon > * { width: 16px; height: 16px; }
-.ui-chat-composer__chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--tc-text-primary); }
-.ui-chat-composer__chip { background: var(--tc-surface-control); box-shadow: var(--tc-shadow-raised); }
-.ui-chat-composer__chip .ui-chat-composer__chip-icon { color: var(--tc-accent); }
-.ui-chat-composer__tool-item { height: auto; min-height: var(--tc-menu-item-h); padding-block: var(--tc-space-1-5); }
-.ui-chat-composer__pop[data-panel="tools"] { min-width: 240px; max-width: min(320px, calc(100vw - var(--tc-space-4))); }
-.ui-chat-composer__tool-item-icon { display: inline-flex; flex: none; color: var(--tc-icon-muted); }
-.ui-chat-composer__tool-item-icon > * { width: 16px; height: 16px; }
-.ui-chat-composer__tool-item-text { display: grid; flex: 1 1 auto; min-width: 0; }
-.ui-chat-composer__tool-item-name { color: var(--tc-text-primary); }
-.ui-chat-composer__tool-item-desc { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-normal); color: var(--tc-text-muted); }
-.ui-chat-composer__tool-item-check { display: inline-flex; flex: none; color: var(--tc-accent); visibility: hidden; }
-.ui-chat-composer__tool-item[aria-checked="true"] .ui-chat-composer__tool-item-check { visibility: visible; }
-
-/* ---------- Temporary chat: the toggle with its tooltip, the line above the composer and the dashed edge ---------- */
-.ui-chat-composer__temp-btn { position: relative; margin-left: auto; }
-.ui-chat-composer__page ~ .ui-chat-composer__temp-btn { margin-left: 0; }
-.ui-chat-composer__extras .ui-chat-composer__temp-btn { width: var(--tc-control-h-sm); padding: 0; justify-content: center; }
-.ui-chat-composer__temp-btn[aria-pressed="true"] { background: var(--tc-fill-selected); color: var(--tc-text-primary); }
-.ui-chat-composer__temp-btn[aria-pressed="true"] .ui-chat-composer__tool-icon { color: var(--tc-text-primary); }
-.ui-chat-composer__tip { position: absolute; right: 0; bottom: calc(100% + var(--tc-space-1)); z-index: var(--tc-z-dropdown); width: max-content; max-width: min(280px, 80vw); padding: var(--tc-tooltip-py) var(--tc-tooltip-px); border-radius: var(--tc-tooltip-radius); background: var(--tc-tooltip-bg); color: var(--tc-tooltip-fg); font-family: var(--tc-font-sans); font-size: var(--tc-tooltip-font-size); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); white-space: normal; text-align: left; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(2px); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move), visibility 0s linear var(--tc-duration-base); }
-.ui-chat-composer__temp-btn:focus-visible:not([data-hush]) .ui-chat-composer__tip { visibility: visible; opacity: 1; transform: none; transition-delay: 0ms; }
-@media (hover: hover) {
-  .ui-chat-composer__temp-btn:hover:not([data-hush]) .ui-chat-composer__tip { visibility: visible; opacity: 1; transform: none; transition-delay: var(--tc-duration-slower); }
-}
-.ui-chat-composer__temp { display: flex; align-items: center; gap: var(--tc-space-1-5); margin: 0 0 var(--tc-space-2); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
-.ui-chat-composer__temp .ui-chat-composer__tool-icon { color: var(--tc-icon-muted); }
-.ui-chat-composer__temp-name { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-.ui-chat-composer__body[data-temporary] { outline: max(1px, var(--tc-hairline)) dashed var(--tc-border-control-hover); outline-offset: -1px; }
-@media (prefers-reduced-motion: reduce) { .ui-chat-composer__tip { transition: none; } }
 `+ composerQueueCss;
 }
 

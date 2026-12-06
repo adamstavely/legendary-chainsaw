@@ -40,9 +40,9 @@ changed and Run can be pressed again, and success turns the status to `ran`.
 7. **Totals** `.ui-dry__totals` – changes, records and the total charged
 8. **Footer** `.ui-dry__foot` – when it was simulated, Re-run simulation, and Cancel, Edit and Run for real
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 Each kind has its own mark as well as a tone – a plus for creates, a pencil for updates, a bin for deletes – and the
 diff's lines start with − and +, so nothing relies on colour. Narrow, the buttons fill the row and an effect's records
 drop under its name.

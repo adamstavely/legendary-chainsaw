@@ -19,7 +19,7 @@ import { lucide } from "./internal/icons";
  *   · Start fires a cancelable tc-complete with the result and runs `onComplete` (a promise shows "Setting up…";
  *     a rejection says so and Start can be pressed again); "Skip for now" fires tc-skip
  *   · choices are radio groups – arrows pick, Enter continues; Continue says what's missing rather than doing nothing
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-assistant-setup .goals=${[{ id: "write", label: "Write grant proposals" }]} .roles=${[…]}></tc-assistant-setup>
  */

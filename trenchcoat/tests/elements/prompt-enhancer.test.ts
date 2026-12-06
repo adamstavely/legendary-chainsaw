@@ -19,7 +19,7 @@ afterEach(cleanup);
 
 const DRAFT = "summarise the grant applications";
 const REWRITE = "Summarise the coastal grant applications for the review panel as a table";
-const make = (look = "standard", value = DRAFT) => fixture<TcPromptEnhancer>(html`<tc-prompt-enhancer look=${look} value=${value}></tc-prompt-enhancer>`);
+const make = (value = DRAFT) => fixture<TcPromptEnhancer>(html`<tc-prompt-enhancer value=${value}></tc-prompt-enhancer>`);
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const field = (el: Element) => el.querySelector<HTMLTextAreaElement>(".ui-pen__draft")!;
 const enhanceBtn = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-pen__enhance")!;
@@ -59,18 +59,16 @@ describe("word diff", () => {
 });
 
 describe("tc-prompt-enhancer", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the draft, Enhance and the shortcut hint`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("pen");
-      expect(el.dataset.look).toBe(look);
-      expect(field(el).value).toBe(DRAFT);
-      expect(text(el.querySelector(`label[for="${field(el).id}"]`))).toBe("Your prompt");
-      expect(text(enhanceBtn(el))).toBe("Enhance");
-      expect(el.querySelectorAll(".ui-pen__keys kbd")).toHaveLength(2);
-      expect(el.querySelector(".ui-pen__suggestion")).toBeNull();
-    });
-  }
+  test(`the draft, Enhance and the shortcut hint`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("pen");
+    expect(el.dataset.tc).toBe("");
+    expect(field(el).value).toBe(DRAFT);
+    expect(text(el.querySelector(`label[for="${field(el).id}"]`))).toBe("Your prompt");
+    expect(text(enhanceBtn(el))).toBe("Enhance");
+    expect(el.querySelectorAll(".ui-pen__keys kbd")).toHaveLength(2);
+    expect(el.querySelector(".ui-pen__suggestion")).toBeNull();
+  });
 
   test("Enhance calls the enhancer, shows Enhancing… with Stop, then the suggestion against the draft", async () => {
     const el = await make();
@@ -294,11 +292,11 @@ describe("tc-prompt-enhancer", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-prompt-enhancer value=${DRAFT} suggestion=${REWRITE} .reasons=${["Named the audience", "Asked for a table"]}></tc-prompt-enhancer>
-        <tc-prompt-enhancer look="clean" value=${DRAFT} suggestion=${REWRITE}></tc-prompt-enhancer>
-        <tc-prompt-enhancer look="clean" value=${DRAFT} error="Couldn't improve the prompt." pending></tc-prompt-enhancer>
+        <tc-prompt-enhancer value=${DRAFT} suggestion=${REWRITE}></tc-prompt-enhancer>
+        <tc-prompt-enhancer value=${DRAFT} error="Couldn't improve the prompt." pending></tc-prompt-enhancer>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

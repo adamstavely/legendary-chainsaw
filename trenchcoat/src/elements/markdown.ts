@@ -26,7 +26,7 @@ export { parseMarkdown, MarkdownStream } from "./internal/markdown-parse";
  * plain text); links to other sites open in a new tab with rel="noopener noreferrer" and say so to screen readers, and
  * each click fires a cancelable tc-link-click. Images go through the media rule and always carry their alt text.
  * A wide table scrolls sideways inside its own box, which then takes focus so keyboard users can scroll it.
- * Frameless in both looks – prose inside the page's own card; the looks differ only in heading weight.
+ * Frameless – prose inside the page's own card.
  */
 
 /** Detail of tc-link-click: the link that was clicked */
@@ -303,7 +303,7 @@ export class TcMarkdown extends TcElement {
 .ui-md__p { margin: 0 0 var(--tc-space-3); }
 /* ----- Headings ----- */
 .ui-md__h { margin: var(--tc-space-5) 0 var(--tc-space-2); color: var(--tc-text-strong); font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-md__h { font-weight: var(--tc-font-weight-strong); }
+.ui-md__h { font-weight: var(--tc-font-weight-strong); }
 .ui-md__h[data-level="1"] { font-size: var(--tc-font-size-2xl); line-height: var(--tc-line-height-display-sm); }
 .ui-md__h[data-level="2"] { font-size: var(--tc-font-size-xl); line-height: var(--tc-line-height-loose); }
 .ui-md__h[data-level="3"] { font-size: var(--tc-font-size-lg-plus); line-height: var(--tc-line-height-relaxed); }

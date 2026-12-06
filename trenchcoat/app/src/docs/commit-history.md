@@ -41,10 +41,10 @@ clears `loading`.
 10. **Merge** `.ui-cmth__merge-toggle` – folds the merged commits
 11. **Load more** `.ui-cmth__load`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. Below 26rem the author's name and the short hash drop; the initials and the copy button
+One white card with the header as its first row.
+`bare` drops the card. Below 26rem the author's name and the short hash drop; the initials and the copy button
 stay. A page can set `--tc-cmth-check`, the checkbox's size.
 
 ## Keyboard

@@ -9,7 +9,7 @@
 the scrolling conversation: follows new and streaming messages while you're at the bottom, keeps your place and offers "Jump to latest · N new" when you're not, with date lines, grouping, an unread line and Load earlier
 
 - **Element:** `<tc-chat-thread>`
-- **Size:** 17.1 KB gzip · 57.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.6 KB gzip · 55.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,9 +57,9 @@ arrives above, the messages on screen stay put.
 6. **Jump to latest** `.ui-cthd__jump` – the pill, in its dock `.ui-cthd__dock`
 7. **Empty** `.ui-cthd__empty` – when there's nothing to show
 
-## Looks
+## Appearance
 
-Standard sets the messages on a gray tray, with people's bubbles white. Clean is one white card. Give the thread a
+The thread is one white card. Give the thread a
 height (or a `max-height`) – it scrolls inside it; `--tc-cthd-max-h` (32rem) caps it when you don't, and
 `--tc-cthd-pad` sets the space around the messages. Narrower than 420 px, bubbles may fill the line.
 
@@ -179,7 +179,6 @@ export class ChatThreadExample {
 | `labels` | – | `Partial<ChatThreadLabels>` | `{}` | Rename the thread's words |
 | `messageLabels` | – | `Partial<ChatMessageLabels>` | `{}` | Rename the messages' words |
 | `atLatest` | – | `` | – | At the latest message, following new ones |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -198,14 +197,14 @@ export class ChatThreadExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cthd-max-h` | `32rem` | both |
-| `--tc-cthd-pad` | `var(--tc-space-3) var(--tc-space-4)` | both, standard |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cthd-max-h` | `32rem` |
+| `--tc-cthd-pad` | `var(--tc-space-4)` |
 
-#### Design tokens it reads (46)
+#### Design tokens it reads (43)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-shadow-overlay`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-surface-inverse`, `--tc-surface-inverse-active`, `--tc-surface-inverse-hover`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-radius`
+`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-shadow-overlay`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-surface-inverse`, `--tc-surface-inverse-active`, `--tc-surface-inverse-hover`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -291,7 +290,7 @@ messages…".
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -318,7 +317,7 @@ messages…".
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, chat-message, internal/kit, unread-divider | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, chat-message, internal/base, unread-divider, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Intl.RelativeTimeFormat | 71 (Edge 79) | 65 | 14 | 14 | internal/chat-clock | – |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | unread-divider | – |
@@ -342,22 +341,21 @@ messages…".
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.3 KB | 5.5 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 15.0 KB | 5.4 KB |
+| Lit · the library every element is built on, the parts it uses | 17.3 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chat-clock` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-message](chat-message.md) · Element it renders | 13.1 KB | – |
-| [unread-divider](unread-divider.md) · Element it renders | 9.0 KB | – |
-| **Added to a page that already has Lit** | **57.4 KB** | **17.2 KB** |
-| With Lit – the first component on a page | 78.9 KB | 24.2 KB |
+| [chat-message](chat-message.md) · Element it renders | 13.0 KB | – |
+| [unread-divider](unread-divider.md) · Element it renders | 8.9 KB | – |
+| **Added to a page that already has Lit** | **55.5 KB** | **16.7 KB** |
+| With Lit – the first component on a page | 73.6 KB | 22.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -365,13 +363,13 @@ messages…".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 7.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 24 ms | messages: first render, 860 nodes; update 1.6 ms |
-| 1,000 items | 419 ms | messages: first render, 8,575 nodes; update 8.9 ms |
+| First render | **3.3 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of messages replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | messages: first render, 860 nodes; update 1.5 ms |
+| 1,000 items | 88 ms | messages: first render, 8,575 nodes; update 7.5 ms |
 
-1,000 items of messages: 419 ms. It renders every item, so a first render passes 50 ms (a long task) at about 120 items – page or filter longer lists.
+1,000 items of messages: 88 ms. It renders every item, so a first render passes 50 ms (a long task) at about 570 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

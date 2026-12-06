@@ -1,6 +1,6 @@
 /* The styles of <tc-assistant-setup> (assistant-setup.ts), kept apart so the element stays within its size budget */
 export const assistantSetupCss = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="asu"] {
+[data-ui="asu"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -13,10 +13,8 @@ export const assistantSetupCss = /* css */ `
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="asu"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-asu__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="asu"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-asu__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="asu"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-asu__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="asu"] *, [data-ui="asu"] *::before, [data-ui="asu"] *::after { box-sizing: border-box; }
 :where([data-ui="asu"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="asu"]) :is(p, h4, ol, ul, fieldset) { margin: 0; padding: 0; }

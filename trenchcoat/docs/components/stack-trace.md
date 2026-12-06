@@ -9,7 +9,7 @@
 an error and its stack (V8, Firefox/Safari, Python, Java): the project's own frames with file:line buttons, library frames folded, source lines with the failing one marked, and the "Caused by" chain
 
 - **Element:** `<tc-stack-trace>`
-- **Size:** 10.7 KB gzip · 32.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 29.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,10 +62,9 @@ chained exceptions and the source line under each frame) or Java ("Caused by:", 
 6. **Library run** `.ui-strc__fold` – "4 library frames", opening to `.ui-strc__frames--lib`
 7. **Caused by** `.ui-strc__cause` – the error that caused this one, with its own frames
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Narrower than 480 px, each frame's place goes under its function.
+One white card with the header as its first row. Narrower than 480 px, each frame's place goes under its function.
 
 ## Usage
 
@@ -177,7 +176,6 @@ export class StackTraceExample {
 | `showLibrary` | `show-library` | `boolean` | `false` | Shows every frame, with nothing folded |
 | `labels` | – | `Partial<StackTraceLabels>` | `{}` | Words the element says itself, merged over defaultStackTraceLabels |
 | `trace` | – | `StackTraceData` | – | The trace as shown: `stack` parsed, with `error`, `frames` and `cause` laid over it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -187,9 +185,9 @@ export class StackTraceExample {
 | `tc-open` | – | Yes | A frame's file:line was pressed ({ file, line, column, fn }: StackTraceOpen); cancelable |
 | `tc-copy` | – | Yes | Copy was pressed ({ text }: StackTraceCopy); cancelable – prevented, nothing is copied |
 
-#### Design tokens it reads (57)
+#### Design tokens it reads (53)
 
-`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 ## Frameworks
 
@@ -281,7 +279,7 @@ its type. "Copied" is announced through `role="status"`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -325,18 +323,17 @@ its type. "Copied" is announced through `role="status"`.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.3 KB | 6.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 17.4 KB | 6.1 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
 | `internal/stack-parse` · Shared Trenchcoat code | 4.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.0 KB** | **10.8 KB** |
-| With Lit – the first component on a page | 51.8 KB | 17.1 KB |
+| **Added to a page that already has Lit** | **29.6 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 45.9 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -344,9 +341,9 @@ its type. "Copied" is announced through `role="status"`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| First render | **2.8 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | re-render with the same data |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -22,9 +22,9 @@ const EFFECTS: DryRunEffect[] = [
   { id: "mail", kind: "send", target: "3 dataset owners", diff: { before: "Old subject", after: "New subject" }, count: 3 },
   { id: "cost", kind: "charge", target: "Cold storage", amount: 18.4 },
 ];
-const make = (look = "standard", effects = EFFECTS, status: DryRunStatus = "ready") =>
+const make = (effects = EFFECTS, status: DryRunStatus = "ready") =>
   fixture<TcDryRun>(
-    html`<tc-dry-run look=${look} heading="Archive the 2019 survey" status=${status} locale="en-US" .effects=${effects} .warnings=${["Archives take 12 hours to restore."]} .simulatedAt=${Date.UTC(2026, 10, 14, 14, 32)}></tc-dry-run>`,
+    html`<tc-dry-run heading="Archive the 2019 survey" status=${status} locale="en-US" .effects=${effects} .warnings=${["Archives take 12 hours to restore."]} .simulatedAt=${Date.UTC(2026, 10, 14, 14, 32)}></tc-dry-run>`,
   );
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const rows = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>("button.ui-dry__row")];
@@ -32,26 +32,24 @@ const button = (el: Element, label: string) => [...el.querySelectorAll<HTMLButto
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-dry-run", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the banner, warnings, groups in order with counts, totals and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dry");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Archive the 2019 survey");
-      expect(text(el.querySelector(".ui-dry__pill"))).toBe("Dry run");
-      expect(text(el.querySelector(".ui-dry__banner"))).toBe("Dry run – nothing has changed yet.");
-      expect(text(el.querySelector(".ui-dry__warning"))).toBe("Warning: Archives take 12 hours to restore.");
-      expect([...el.querySelectorAll(".ui-dry__group-head")].map((h) => text(h))).toEqual(["Creates 1", "Updates 1", "Deletes 1", "Sends 1", "Charges 1"]);
-      const del = el.querySelector('.ui-dry__group[data-kind="delete"]')!;
-      expect(del.getAttribute("aria-labelledby")).toBe(del.querySelector("h4")!.id);
-      expect(text(del.querySelector(".ui-dry__aside"))).toBe("4,120 records");
-      expect(text(el.querySelector(".ui-dry__totals"))).toBe("5 changes · 4,126 records · $18.40 charged");
-      // Only effects with more to show open; one of them is in the tab order
-      expect(rows(el).map((r) => r.dataset.id)).toEqual(["reg", "mail", "cost"]);
-      expect(rows(el).map((r) => r.tabIndex)).toEqual([0, -1, -1]);
-      expect(text(el.querySelector(".ui-dry__when"))).toContain("Re-run simulation");
-    });
-  }
+  test(`the banner, warnings, groups in order with counts, totals and one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("dry");
+    expect(el.dataset.tc).toBe("");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Archive the 2019 survey");
+    expect(text(el.querySelector(".ui-dry__pill"))).toBe("Dry run");
+    expect(text(el.querySelector(".ui-dry__banner"))).toBe("Dry run – nothing has changed yet.");
+    expect(text(el.querySelector(".ui-dry__warning"))).toBe("Warning: Archives take 12 hours to restore.");
+    expect([...el.querySelectorAll(".ui-dry__group-head")].map((h) => text(h))).toEqual(["Creates 1", "Updates 1", "Deletes 1", "Sends 1", "Charges 1"]);
+    const del = el.querySelector('.ui-dry__group[data-kind="delete"]')!;
+    expect(del.getAttribute("aria-labelledby")).toBe(del.querySelector("h4")!.id);
+    expect(text(del.querySelector(".ui-dry__aside"))).toBe("4,120 records");
+    expect(text(el.querySelector(".ui-dry__totals"))).toBe("5 changes · 4,126 records · $18.40 charged");
+    // Only effects with more to show open; one of them is in the tab order
+    expect(rows(el).map((r) => r.dataset.id)).toEqual(["reg", "mail", "cost"]);
+    expect(rows(el).map((r) => r.tabIndex)).toEqual([0, -1, -1]);
+    expect(text(el.querySelector(".ui-dry__when"))).toContain("Re-run simulation");
+  });
 
   test("opening an effect shows its fields, diff or receipt; cancelable", async () => {
     const el = await make();
@@ -122,7 +120,7 @@ describe("tc-dry-run", () => {
   });
 
   test("Run: a rejected onRun says nothing changed and can be retried; prevented, onRun doesn't run", async () => {
-    const el = await make("clean");
+    const el = await make();
     let calls = 0;
     el.onRun = () => {
       calls++;
@@ -174,7 +172,7 @@ describe("tc-dry-run", () => {
     await settle();
     expect(again).toHaveLength(1);
     expect(el.status).toBe("simulating");
-    const empty = await make("standard", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-dry__empty"))).toBe("This action wouldn't change anything.");
   });
 
@@ -213,12 +211,12 @@ describe("tc-dry-run", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-dry-run heading="Archive the survey" description="Requested by an agent" .effects=${EFFECTS} .warnings=${["Two owners are outside your organisation."]} .expanded=${["reg", "mail", "cost"]} .simulatedAt=${Date.UTC(2026, 10, 14, 14, 32)}></tc-dry-run>
-        <tc-dry-run look="clean" heading="Archive the survey" status="ran" .effects=${EFFECTS}></tc-dry-run>
-        <tc-dry-run look="clean" heading="Archive the survey" status="simulating"></tc-dry-run>
-        <tc-dry-run look="standard" heading="Archive the survey" status="failed" error="The register didn't answer."></tc-dry-run>
+        <tc-dry-run heading="Archive the survey" status="ran" .effects=${EFFECTS}></tc-dry-run>
+        <tc-dry-run heading="Archive the survey" status="simulating"></tc-dry-run>
+        <tc-dry-run heading="Archive the survey" status="failed" error="The register didn't answer."></tc-dry-run>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -9,7 +9,7 @@
 one chat message: author and a live time, the text or rich children as bubbles, file chips, Sending…/Not sent with Retry, a streaming caret and a slot for message actions
 
 - **Element:** `<tc-chat-message>`
-- **Size:** 8.4 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,12 +59,11 @@ says Not sent with Retry. While a reply streams in, a caret blinks at the end.
 5. **Files** `.ui-cmsg__files` – one chip `.ui-cmsg__file` per attachment
 6. **Status** `.ui-cmsg__foot` – Sending…, Sent, or Not sent with Retry `.ui-cmsg__retry`
 
-## Looks
+## Appearance
 
-Both looks draw the same message. Standard's bubble is rounder (`--tc-radius-xl`) than Clean's (`--tc-radius-lg`).
+The bubble has `--tc-radius-lg` corners.
 A page can set `--tc-cmsg-bubble-bg` (the bubble), `--tc-cmsg-bubble-radius`, `--tc-cmsg-max` (the widest a bubble
-grows, 85 % of the line), `--tc-cmsg-avatar` (the avatar's size) and `--tc-cmsg-gutter` (the space beside it). Inside
-a Standard chat thread the bubble is white on the gray tray.
+grows, 85 % of the line), `--tc-cmsg-avatar` (the avatar's size) and `--tc-cmsg-gutter` (the space beside it).
 
 ## Usage
 
@@ -195,7 +194,6 @@ export class ChatMessageExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Formats the time and file sizes |
 | `labels` | – | `Partial<ChatMessageLabels>` | `{}` | Rename the words |
 | `side` | – | `"start" \| "end" \| "center"` | – | The side it sits on: "start", "end" or "center" (system notes) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -213,14 +211,14 @@ export class ChatMessageExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cmsg-avatar` | `var(--tc-avatar-md)` | both |
-| `--tc-cmsg-gutter` | `var(--tc-space-2-5)` | both |
-| `--tc-cmsg-max` | `100%` | both |
-| `--tc-cmsg-bubble-bg` | `var(--tc-fill-default)` | both |
-| `--tc-cmsg-bubble-radius` | `var(--tc-radius-lg)` | both, clean |
-| `--tc-cmsg-blink` | `1.1s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cmsg-avatar` | `var(--tc-avatar-md)` |
+| `--tc-cmsg-gutter` | `var(--tc-space-2-5)` |
+| `--tc-cmsg-max` | `100%` |
+| `--tc-cmsg-bubble-bg` | `var(--tc-fill-default)` |
+| `--tc-cmsg-bubble-radius` | `var(--tc-radius-lg)` |
+| `--tc-cmsg-blink` | `1.1s` |
 
 #### Design tokens it reads (49)
 
@@ -305,7 +303,7 @@ attachments are a list named Attachments. The avatar and the caret are hidden.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -329,7 +327,7 @@ attachments are a list named Attachments. The avatar and the caret are hidden.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Intl.RelativeTimeFormat | 71 (Edge 79) | 65 | 14 | 14 | internal/chat-clock | – |
 
 ### Progressive
@@ -349,19 +347,18 @@ attachments are a list named Attachments. The avatar and the caret are hidden.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.5 KB | 5.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 15.4 KB | 5.2 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chat-clock` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **25.8 KB** | **8.5 KB** |
-| With Lit – the first component on a page | 45.5 KB | 14.9 KB |
+| **Added to a page that already has Lit** | **24.3 KB** | **8.0 KB** |
+| With Lit – the first component on a page | 40.5 KB | 13.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -369,9 +366,9 @@ attachments are a list named Attachments. The avatar and the caret are hidden.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| First render | **0.9 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

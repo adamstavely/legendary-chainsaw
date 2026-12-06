@@ -36,12 +36,11 @@ says Not sent with Retry. While a reply streams in, a caret blinks at the end.
 5. **Files** `.ui-cmsg__files` – one chip `.ui-cmsg__file` per attachment
 6. **Status** `.ui-cmsg__foot` – Sending…, Sent, or Not sent with Retry `.ui-cmsg__retry`
 
-## Looks
+## Appearance
 
-Both looks draw the same message. Standard's bubble is rounder (`--tc-radius-xl`) than Clean's (`--tc-radius-lg`).
+The bubble has `--tc-radius-lg` corners.
 A page can set `--tc-cmsg-bubble-bg` (the bubble), `--tc-cmsg-bubble-radius`, `--tc-cmsg-max` (the widest a bubble
-grows, 85 % of the line), `--tc-cmsg-avatar` (the avatar's size) and `--tc-cmsg-gutter` (the space beside it). Inside
-a Standard chat thread the bubble is white on the gray tray.
+grows, 85 % of the line), `--tc-cmsg-avatar` (the avatar's size) and `--tc-cmsg-gutter` (the space beside it).
 
 ## Keyboard
 

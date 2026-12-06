@@ -1631,21 +1631,19 @@ describe("tc-chat-composer: the message queue", () => {
     await act(async () => root2.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: the queue, one message being edited (${look}, ${theme})`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-chat-composer look=${look} queue busy hide-connect-apps hide-project hide-approval .queued=${QUEUED}></tc-chat-composer>
-          </div>`,
-        );
-        const el = wrap.querySelector<TcChatComposer>("tc-chat-composer")!;
-        button(el, `Edit: “${QUEUED[1].text}”`)!.click();
-        await settle();
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: the queue, one message being edited (clean, ${theme})`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-chat-composer queue busy hide-connect-apps hide-project hide-approval .queued=${QUEUED}></tc-chat-composer>
+        </div>`,
+      );
+      const el = wrap.querySelector<TcChatComposer>("tc-chat-composer")!;
+      button(el, `Edit: “${QUEUED[1].text}”`)!.click();
+      await settle();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

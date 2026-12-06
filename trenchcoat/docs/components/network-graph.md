@@ -521,6 +521,7 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.0 KB | – |
@@ -534,8 +535,8 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **78.4 KB** | **27.9 KB** |
-| With Lit – the first component on a page | 94.5 KB | 33.3 KB |
+| **Added to a page that already has Lit** | **79.9 KB** | **28.6 KB** |
+| With Lit – the first component on a page | 96.0 KB | 33.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -543,11 +544,11 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **7.0 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| First render | **7.1 ms** | the gallery demo's data, 206 DOM nodes – to layout, median of 7 |
 | Typical update | **4.2 ms** | one item of links replaced |
 | First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.1 ms | links: first render, 161 nodes; update 3.6 ms |
-| 1,000 items | 6.8 ms | links: first render, 161 nodes; update 3.4 ms |
+| 100 items | 7.5 ms | links: first render, 206 nodes; update 3.4 ms |
+| 1,000 items | 7.2 ms | links: first render, 206 nodes; update 3.6 ms |
 
 What it renders doesn't grow with links (tested to 1,000 items).
 

@@ -9,7 +9,7 @@
 the commits on a branch by day, with checks, refs and copyable hashes, merges that fold their commits, picking two to compare, and Load more
 
 - **Element:** `<tc-commit-history>`
-- **Size:** 10.4 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 31.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,10 +63,10 @@ clears `loading`.
 10. **Merge** `.ui-cmth__merge-toggle` – folds the merged commits
 11. **Load more** `.ui-cmth__load`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. Below 26rem the author's name and the short hash drop; the initials and the copy button
+One white card with the header as its first row.
+`bare` drops the card. Below 26rem the author's name and the short hash drop; the initials and the copy button
 stay. A page can set `--tc-cmth-check`, the checkbox's size.
 
 ## Usage
@@ -191,7 +191,6 @@ export class CommitHistoryExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms; by default the element's own clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times and dates, e.g. "en-GB"; by default the browser's |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -406,7 +405,7 @@ failed"). The message and merge toggles report `aria-expanded`. Copying, compari
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -453,18 +452,17 @@ failed"). The message and merge toggles report `aria-expanded`. Copying, compari
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 15.2 KB | 5.6 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/commit-history-css` · Shared Trenchcoat code | 8.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/commit-history-css` · Shared Trenchcoat code | 7.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.3 KB** | **10.4 KB** |
-| With Lit – the first component on a page | 54.0 KB | 17.1 KB |
+| **Added to a page that already has Lit** | **31.1 KB** | **9.9 KB** |
+| With Lit – the first component on a page | 48.2 KB | 15.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -472,13 +470,13 @@ failed"). The message and merge toggles report `aria-expanded`. Copying, compari
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 136 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of commits replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | commits: first render, 2,944 nodes; update 2.3 ms |
-| 1,000 items | 131 ms | commits: first render, 29,269 nodes; update 15 ms |
+| First render | **2.7 ms** | the gallery demo's data, 136 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of commits replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 27 ms | commits: first render, 2,944 nodes; update 3.2 ms |
+| 1,000 items | 141 ms | commits: first render, 29,269 nodes; update 15 ms |
 
-1,000 items of commits: 131 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
+1,000 items of commits: 141 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

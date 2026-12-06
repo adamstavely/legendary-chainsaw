@@ -9,7 +9,7 @@
 filtering by description: words become editable filter chips, with the reading shown and Search as text instead
 
 - **Element:** `<tc-nl-filter>`
-- **Size:** 15.0 KB gzip · 53.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 50.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -70,9 +70,9 @@ With neither, the words become one free-text chip.
 6. **Editor** `.ui-nlf__editor` – field, condition and value for one chip, with Apply, Remove and Cancel
 7. **Error** `.ui-nlf__error` – when the parser rejects, with Try again
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 Field chips use the accent tint; free-text chips are neutral, so people see which words became structure. The editor
 opens in a sunken well under the chips, its three controls in a row – stacked when narrow.
 
@@ -203,7 +203,6 @@ export class NlFilterExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `name` | `name` | `string \| undefined` | `undefined` | The form field name; a hidden input holds the filters as JSON |
 | `labels` | – | `Partial<NlFilterLabels>` | `{}` | Words to use instead of the defaults, the conditions' names included |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -430,7 +429,7 @@ Follows the WAI-ARIA [Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -456,7 +455,7 @@ Follows the WAI-ARIA [Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 | inert | 102 | 112 | 15.5 | 15.5 | select | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | select, internal/kit, internal/nl-filter-css | Focus rings for keyboard users. |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | select | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | select, internal/base, internal/nl-filter-css, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/nl-filter-css, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -478,19 +477,18 @@ Follows the WAI-ARIA [Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 16.7 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/nl-filter-css` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/nl-filter-css` · Shared Trenchcoat code | 8.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| [select](select.md) · Element it renders | 17.4 KB | – |
-| **Added to a page that already has Lit** | **53.2 KB** | **15.1 KB** |
-| With Lit – the first component on a page | 76.0 KB | 22.7 KB |
+| [select](select.md) · Element it renders | 16.9 KB | – |
+| **Added to a page that already has Lit** | **50.6 KB** | **14.5 KB** |
+| With Lit – the first component on a page | 70.0 KB | 21.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -498,11 +496,11 @@ Follows the WAI-ARIA [Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of fields replaced |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | fields: first render, 62 nodes; update 0.1 ms |
-| 1,000 items | 0.6 ms | fields: first render, 62 nodes; update 0.1 ms |
+| First render | **3.1 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of fields replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.8 ms | fields: first render, 62 nodes; update 0.4 ms |
+| 1,000 items | 2.4 ms | fields: first render, 62 nodes; update 0.4 ms |
 
 What it renders doesn't grow with fields (tested to 1,000 items).
 

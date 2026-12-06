@@ -1,7 +1,7 @@
 /*
  * <tc-pdf-viewer> in real browsers: pages as images or text, page nav and the jump field, zoom, the thumbnails, cited
  * passages boxed and marked with a list that jumps to each, cancelable page and passage changes, the keyboard, scroll
- * mode, the React wrapper and axe in both looks and both themes.
+ * mode, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -59,27 +59,25 @@ const thumbs = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-
 const field = (el: Element) => el.querySelector<HTMLInputElement>(".ui-pdfv__page")!;
 
 describe("tc-pdf-viewer", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`structure – ${look}: heading, toolbar, one page, thumbnails and the passages list`, async () => {
-      const el = await fixture<TcPdfViewer>(html`<tc-pdf-viewer look=${look} heading="Annual Report 2025" source="report.pdf" .pages=${PAGES} .highlights=${HIGHLIGHTS}></tc-pdf-viewer>`);
-      expect(el.dataset.ui).toBe("pdfv");
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Annual Report 2025");
-      expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Page and zoom");
-      expect(el.querySelector(".ui-pdfv__of")!.textContent).toBe("of 4");
-      expect(field(el).value).toBe("1");
-      expect(el.querySelectorAll(".ui-pdfv__sheet")).toHaveLength(1);
-      expect(el.querySelector<HTMLImageElement>(".ui-pdfv__img")!.alt).toBe("Cover");
-      expect(view(el).getAttribute("aria-label")).toBe("Annual Report 2025, page 1 of 4");
-      expect(thumbs(el)).toHaveLength(4);
-      expect(thumbs(el)[0].getAttribute("aria-current")).toBe("page");
-      expect(thumbs(el)[1].textContent!.replace(/\s+/g, " ").trim()).toBe("2, 1 cited");
-      expect(el.querySelector(".ui-pdfv__lt")!.textContent).toBe("3 cited passages");
-      // Listed in page order, whatever order they came in
-      expect(items(el).map((b) => b.querySelector(".ui-pdfv__il")!.textContent!.replace(/ · p\. \d+$/, ""))).toEqual(["Carbon storage", "Grant income", "Research spending"]);
-      expect(btn(el, "Previous page").getAttribute("aria-disabled")).toBe("true");
-      expect(btn(el, "Next page").hasAttribute("aria-disabled")).toBe(false);
-    });
-  }
+  test(`structure –: heading, toolbar, one page, thumbnails and the passages list`, async () => {
+    const el = await fixture<TcPdfViewer>(html`<tc-pdf-viewer heading="Annual Report 2025" source="report.pdf" .pages=${PAGES} .highlights=${HIGHLIGHTS}></tc-pdf-viewer>`);
+    expect(el.dataset.ui).toBe("pdfv");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Annual Report 2025");
+    expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Page and zoom");
+    expect(el.querySelector(".ui-pdfv__of")!.textContent).toBe("of 4");
+    expect(field(el).value).toBe("1");
+    expect(el.querySelectorAll(".ui-pdfv__sheet")).toHaveLength(1);
+    expect(el.querySelector<HTMLImageElement>(".ui-pdfv__img")!.alt).toBe("Cover");
+    expect(view(el).getAttribute("aria-label")).toBe("Annual Report 2025, page 1 of 4");
+    expect(thumbs(el)).toHaveLength(4);
+    expect(thumbs(el)[0].getAttribute("aria-current")).toBe("page");
+    expect(thumbs(el)[1].textContent!.replace(/\s+/g, " ").trim()).toBe("2, 1 cited");
+    expect(el.querySelector(".ui-pdfv__lt")!.textContent).toBe("3 cited passages");
+    // Listed in page order, whatever order they came in
+    expect(items(el).map((b) => b.querySelector(".ui-pdfv__il")!.textContent!.replace(/ · p\. \d+$/, ""))).toEqual(["Carbon storage", "Grant income", "Research spending"]);
+    expect(btn(el, "Previous page").getAttribute("aria-disabled")).toBe("true");
+    expect(btn(el, "Next page").hasAttribute("aria-disabled")).toBe(false);
+  });
 
   test("Previous, Next and the page field turn pages; tc-page-change carries the page and can be cancelled", async () => {
     const el = await viewer();
@@ -309,19 +307,17 @@ describe("tc-pdf-viewer", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-pdf-viewer look=${look} heading="Report" source="report.pdf" .pages=${PAGES} .highlights=${HIGHLIGHTS} .page=${2} active-highlight="carbon"></tc-pdf-viewer>
-            <div style="width: 360px"><tc-pdf-viewer look=${look} .pages=${PAGES} .highlights=${HIGHLIGHTS} mode="scroll"></tc-pdf-viewer></div>
-          </div>`,
-        );
-        await settle();
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-pdf-viewer heading="Report" source="report.pdf" .pages=${PAGES} .highlights=${HIGHLIGHTS} .page=${2} active-highlight="carbon"></tc-pdf-viewer>
+          <div style="width: 360px"><tc-pdf-viewer .pages=${PAGES} .highlights=${HIGHLIGHTS} mode="scroll"></tc-pdf-viewer></div>
+        </div>`,
+      );
+      await settle();
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

@@ -21,7 +21,7 @@ import "./select";
  *     tc-parse and set `filters` yourself. With neither, the words become one free-text chip
  *   · every change to the filters fires a cancelable tc-filters-change ({ filters, reason })
  *   · the chips are a toolbar: one tab stop, ← → Home End move, Enter opens the editor, Delete removes
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-nl-filter .fields=${fields} .parser=${(words, signal, current) => api.parse(words, { signal })}></tc-nl-filter>
  */

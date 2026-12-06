@@ -35,8 +35,8 @@ const REC: SetupRecommendation = {
   tools: [{ id: "sheets", label: "Spreadsheet reader" }],
 };
 
-const make = (look = "standard", extra: Partial<TcAssistantSetup> = {}) =>
-  fixture<TcAssistantSetup>(html`<tc-assistant-setup look=${look} .goals=${GOALS} .roles=${ROLES} .recommendation=${REC} .step=${extra.step ?? 0} .answers=${extra.answers ?? {}}></tc-assistant-setup>`);
+const make = (extra: Partial<TcAssistantSetup> = {}) =>
+  fixture<TcAssistantSetup>(html`<tc-assistant-setup .goals=${GOALS} .roles=${ROLES} .recommendation=${REC} .step=${extra.step ?? 0} .answers=${extra.answers ?? {}}></tc-assistant-setup>`);
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const radios = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
 const button = (el: Element, label: string) => [...el.querySelectorAll<HTMLButtonElement>("button")].find((b) => text(b) === label)!;
@@ -44,24 +44,22 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 const question = (el: Element) => text(el.querySelector(".ui-asu__q"));
 
 describe("tc-assistant-setup", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the heading, the progress, a radio group of goals with one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("asu");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Set up your assistant");
-      const steps = [...el.querySelectorAll(".ui-asu__step")];
-      expect(steps.map((s) => text(s.querySelector(".ui-asu__step-name")))).toEqual(["Goal", "Role", "Review"]);
-      expect(steps[0].getAttribute("aria-current")).toBe("step");
-      expect(question(el)).toBe("What do you want help with?");
-      const group = el.querySelector('[role="radiogroup"]')!;
-      expect(group.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-asu__q")!.id);
-      expect(radios(el).map((r) => text(r.querySelector(".ui-asu__choice-label")))).toEqual(["Clean survey data", "Draft grant proposals", "Something else"]);
-      expect(radios(el).filter((r) => r.tabIndex === 0)).toHaveLength(1);
-      expect(text(el.querySelector(".ui-asu__count"))).toBe("Step 1 of 3");
-      expect(el.querySelector(".ui-asu__btn--primary")!.textContent!.trim()).toBe("Continue");
-    });
-  }
+  test(`the heading, the progress, a radio group of goals with one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("asu");
+    expect(el.dataset.tc).toBe("");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Set up your assistant");
+    const steps = [...el.querySelectorAll(".ui-asu__step")];
+    expect(steps.map((s) => text(s.querySelector(".ui-asu__step-name")))).toEqual(["Goal", "Role", "Review"]);
+    expect(steps[0].getAttribute("aria-current")).toBe("step");
+    expect(question(el)).toBe("What do you want help with?");
+    const group = el.querySelector('[role="radiogroup"]')!;
+    expect(group.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-asu__q")!.id);
+    expect(radios(el).map((r) => text(r.querySelector(".ui-asu__choice-label")))).toEqual(["Clean survey data", "Draft grant proposals", "Something else"]);
+    expect(radios(el).filter((r) => r.tabIndex === 0)).toHaveLength(1);
+    expect(text(el.querySelector(".ui-asu__count"))).toBe("Step 1 of 3");
+    expect(el.querySelector(".ui-asu__btn--primary")!.textContent!.trim()).toBe("Continue");
+  });
 
   test("Continue says what's missing; picking a goal reports the answers and moves on", async () => {
     const el = await make();
@@ -159,7 +157,7 @@ describe("tc-assistant-setup", () => {
   });
 
   test("the review: the page's recommendation, switches, then Start runs onComplete and says it's ready", async () => {
-    const el = await make("standard", { step: 2, answers: { goal: "survey", role: "steward" } });
+    const el = await make({ step: 2, answers: { goal: "survey", role: "steward" } });
     const recommend: SetupAnswers[] = [];
     el.addEventListener("tc-recommend", (e) => recommend.push((e as CustomEvent<{ answers: SetupAnswers }>).detail.answers));
     expect(question(el)).toBe("Here's what we'll set up");
@@ -187,7 +185,7 @@ describe("tc-assistant-setup", () => {
   });
 
   test("Start: a rejected onComplete says so and can be retried; prevented, nothing runs; Skip fires tc-skip", async () => {
-    const el = await make("clean", { step: 2, answers: { goal: "survey", role: "pi" } });
+    const el = await make({ step: 2, answers: { goal: "survey", role: "pi" } });
     let calls = 0;
     el.onComplete = () => {
       calls++;
@@ -207,7 +205,7 @@ describe("tc-assistant-setup", () => {
   });
 
   test("recommend: a skeleton while it runs, Try again when it fails, and it runs again for new answers", async () => {
-    const el = await make("standard", { answers: { goal: "survey", role: "steward" } });
+    const el = await make({ answers: { goal: "survey", role: "steward" } });
     const asked: SetupAnswers[] = [];
     let fail = true;
     el.recommend = async (answers) => {
@@ -291,11 +289,11 @@ describe("tc-assistant-setup", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-assistant-setup description="A few questions first" .goals=${GOALS} .roles=${ROLES} .answers=${{ goal: "survey" }}></tc-assistant-setup>
-        <tc-assistant-setup look="clean" .goals=${GOALS} .roles=${ROLES} .recommendation=${REC} .step=${2} .answers=${{ goal: "survey", role: "pi" }}></tc-assistant-setup>
-        <tc-assistant-setup look="standard" .goals=${GOALS} .answers=${{ goal: "other" }}></tc-assistant-setup>
+        <tc-assistant-setup .goals=${GOALS} .roles=${ROLES} .recommendation=${REC} .step=${2} .answers=${{ goal: "survey", role: "pi" }}></tc-assistant-setup>
+        <tc-assistant-setup .goals=${GOALS} .answers=${{ goal: "other" }}></tc-assistant-setup>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

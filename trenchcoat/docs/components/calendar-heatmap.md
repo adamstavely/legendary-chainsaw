@@ -522,7 +522,7 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | **This component alone** | 17.0 KB | 7.2 KB |
 | Lit · the library every element is built on, the parts it uses | 15.7 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 26.1 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.0 KB | – |
 | `internal/chart/calendar-month` · Shared Trenchcoat code | 9.5 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
@@ -531,6 +531,7 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/format` · Shared Trenchcoat code | 2.3 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 0.8 KB | – |
@@ -547,8 +548,8 @@ No slots: everything it shows comes from its properties.
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **86.6 KB** | **30.0 KB** |
-| With Lit – the first component on a page | 103.0 KB | 35.5 KB |
+| **Added to a page that already has Lit** | **88.1 KB** | **30.5 KB** |
+| With Lit – the first component on a page | 104.5 KB | 36.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -556,11 +557,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 234 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of data replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.5 ms | data: first render, 234 nodes; update 0.3 ms |
-| 1,000 items | 1.8 ms | data: first render, 234 nodes; update 0.7 ms |
+| First render | **2.6 ms** | the gallery demo's data, 238 DOM nodes – to layout, median of 7 |
+| Typical update | **2.2 ms** | one item of data replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | data: first render, 238 nodes; update 0.6 ms |
+| 1,000 items | 2.9 ms | data: first render, 238 nodes; update 1.3 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

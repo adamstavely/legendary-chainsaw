@@ -9,7 +9,7 @@
 what an action would do before it runs: simulated effects grouped by kind with diffs, field changes and receipts, warnings, totals, then Run for real
 
 - **Element:** `<tc-dry-run>`
-- **Size:** 10.6 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 33.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,9 +63,9 @@ changed and Run can be pressed again, and success turns the status to `ran`.
 7. **Totals** `.ui-dry__totals` – changes, records and the total charged
 8. **Footer** `.ui-dry__foot` – when it was simulated, Re-run simulation, and Cancel, Edit and Run for real
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 Each kind has its own mark as well as a tone – a plus for creates, a pencil for updates, a bin for deletes – and the
 diff's lines start with − and +, so nothing relies on colour. Narrow, the buttons fill the row and an effect's records
 drop under its name.
@@ -195,7 +195,6 @@ export class DryRunExample {
 | `onRun` | – | `DryRunRunner \| undefined` | `undefined` | Runs it for real; a promise shows "Running…" until it settles, a rejection an error Run can retry |
 | `noEdit` | `no-edit` | `boolean` | `false` | Hides Edit |
 | `labels` | – | `Partial<DryRunLabels>` | `{}` | Any of the words, merged over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -405,7 +404,7 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -450,18 +449,17 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 13.7 KB | 5.4 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/dry-run-css` · Shared Trenchcoat code | 11.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/dry-run-css` · Shared Trenchcoat code | 11.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.4 KB** | **10.7 KB** |
-| With Lit – the first component on a page | 55.1 KB | 17.1 KB |
+| **Added to a page that already has Lit** | **33.4 KB** | **10.1 KB** |
+| With Lit – the first component on a page | 49.6 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,13 +467,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of effects replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.4 ms | effects: first render, 786 nodes; update 1.1 ms |
-| 1,000 items | 31 ms | effects: first render, 6,956 nodes; update 9.3 ms |
+| First render | **3.5 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of effects replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | effects: first render, 786 nodes; update 2.5 ms |
+| 1,000 items | 47 ms | effects: first render, 6,956 nodes; update 11 ms |
 
-1,000 items of effects: 31 ms, 6,956 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of effects: 47 ms, 6,956 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

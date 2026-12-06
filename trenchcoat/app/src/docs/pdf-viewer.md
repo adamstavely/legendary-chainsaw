@@ -34,10 +34,9 @@ it into view, boxed on an image page and marked on a text page.
 5. **Passage mark** `.ui-pdfv__mark` – a passage on a text page, marked in its tone
 6. **Passages list** `.ui-pdfv__list` – "3 cited passages": number, label, page and the quote; below the page at narrow widths
 
-## Looks
+## Appearance
 
-Standard puts the heading on the gray tray above a white card holding the thumbnails, the page and the list. Clean
-is one white card with hairline dividers between the rail, the page and the list, and a quieter page well.
+One white card with hairline dividers between the rail, the page and the list, and a quieter page well.
 
 ## Keyboard
 

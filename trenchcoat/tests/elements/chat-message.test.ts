@@ -1,7 +1,7 @@
 /*
- * tc-chat-message: the article and its name in both looks, the side per sender and `align`, the header's author and
+ * tc-chat-message: the article and its name, the side per sender and `align`, the header's author and
  * time words, grouped messages, text and children, attachments (only safe links), the status line with Retry and its
- * cancelable event, streaming, the shared clock, the React wrapper and axe in both looks and both themes.
+ * cancelable event, streaming, the shared clock, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -20,20 +20,18 @@ const NOW = new Date(2026, 2, 12, 15, 40).getTime();
 const q = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel);
 
 describe("tc-chat-message", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: an article named by its author and time`, async () => {
-      const el = await fixture<TcChatMessage>(html`<tc-chat-message look=${look} sender="user" author="Dana Ortiz" .time=${NOW - 5 * 60_000} .now=${NOW} locale="en-US" text="Hello"></tc-chat-message>`);
-      expect(el.dataset.ui).toBe("cmsg");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("article");
-      const name = document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent!;
-      expect(name).toContain("Dana Ortiz");
-      expect(name).toContain("2026");
-      expect(q(el, ".ui-cmsg__author")!.textContent).toBe("Dana Ortiz");
-      expect(q(el, ".ui-cmsg__time")!.textContent).toBe(chatTime(NOW - 5 * 60_000, NOW, "en-US"));
-      expect(q(el, ".ui-cmsg__time")!.getAttribute("datetime")).toBe(new Date(NOW - 5 * 60_000).toISOString());
-    });
-  }
+  test(`an article named by its author and time`, async () => {
+    const el = await fixture<TcChatMessage>(html`<tc-chat-message sender="user" author="Dana Ortiz" .time=${NOW - 5 * 60_000} .now=${NOW} locale="en-US" text="Hello"></tc-chat-message>`);
+    expect(el.dataset.ui).toBe("cmsg");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("article");
+    const name = document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent!;
+    expect(name).toContain("Dana Ortiz");
+    expect(name).toContain("2026");
+    expect(q(el, ".ui-cmsg__author")!.textContent).toBe("Dana Ortiz");
+    expect(q(el, ".ui-cmsg__time")!.textContent).toBe(chatTime(NOW - 5 * 60_000, NOW, "en-US"));
+    expect(q(el, ".ui-cmsg__time")!.getAttribute("datetime")).toBe(new Date(NOW - 5 * 60_000).toISOString());
+  });
 
   test("the side follows the sender, and align moves it", async () => {
     const wrap = await fixture<HTMLElement>(html`<div>
@@ -172,21 +170,19 @@ describe("tc-chat-message", () => {
     host.remove();
   });
 
-  test("axe: no violations, in both looks and both themes", async () => {
+  test("axe: no violations, in both themes", async () => {
     for (const theme of ["light", "dark"]) {
-      for (const look of ["standard", "clean"]) {
-        const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); color: var(--tc-text-primary)">
-          <tc-chat-message look=${look} sender="user" author="Dana Ortiz" .time=${NOW - 60_000} .now=${NOW} text="Can I book the confocal?" status="sent"></tc-chat-message>
-          <tc-chat-message look=${look} author="Facilities Desk" .time=${NOW} .now=${NOW} text="Yes – Thursday 09:00–12:00." .attachments=${[{ name: "booking.ics", size: 2048, href: "https://example.org/b.ics" }]}></tc-chat-message>
-          <tc-chat-message look=${look} sender="system" .time=${NOW} .now=${NOW} text="Priya Shah joined"></tc-chat-message>
-          <tc-chat-message look=${look} sender="tool" text="booking.create → ok"></tc-chat-message>
-          <tc-chat-message look=${look} sender="user" text="Not sent one" status="failed"></tc-chat-message>
-        </div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${theme}/${look}: ${v.id} ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
-        cleanup();
-      }
+      const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); color: var(--tc-text-primary)">
+        <tc-chat-message sender="user" author="Dana Ortiz" .time=${NOW - 60_000} .now=${NOW} text="Can I book the confocal?" status="sent"></tc-chat-message>
+        <tc-chat-message author="Facilities Desk" .time=${NOW} .now=${NOW} text="Yes – Thursday 09:00–12:00." .attachments=${[{ name: "booking.ics", size: 2048, href: "https://example.org/b.ics" }]}></tc-chat-message>
+        <tc-chat-message sender="system" .time=${NOW} .now=${NOW} text="Priya Shah joined"></tc-chat-message>
+        <tc-chat-message sender="tool" text="booking.create → ok"></tc-chat-message>
+        <tc-chat-message sender="user" text="Not sent one" status="failed"></tc-chat-message>
+      </div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${theme}/clean: ${v.id} ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
+      cleanup();
     }
   });
 });

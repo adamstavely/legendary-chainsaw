@@ -110,14 +110,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -454,7 +446,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "select",
      "internal/base",
      "internal/nl-filter-css",
      "tokens.css"
@@ -561,7 +552,7 @@
   "windowed": false
  },
  "size": {
-  "min": 54483,
-  "gzip": 15390
+  "min": 51863,
+  "gzip": 14797
  }
 }

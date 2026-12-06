@@ -47,9 +47,9 @@ With neither, the words become one free-text chip.
 6. **Editor** `.ui-nlf__editor` – field, condition and value for one chip, with Apply, Remove and Cancel
 7. **Error** `.ui-nlf__error` – when the parser rejects, with Try again
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 Field chips use the accent tint; free-text chips are neutral, so people see which words became structure. The editor
 opens in a sunken well under the chips, its three controls in a row – stacked when narrow.
 

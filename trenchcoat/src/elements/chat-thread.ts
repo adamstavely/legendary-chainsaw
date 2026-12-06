@@ -18,7 +18,7 @@ import { ChatClock, chatDay, dayStart, defaultChatTimeLabels, type ChatTimeLabel
  *     Loading… until messages arrive above). What was on screen stays put when they do
  *   · empty, it says so
  * The thread is a `log`: a screen reader hears new messages politely. It takes focus, and PageUp, PageDown, Home and
- * End scroll it. Standard: messages on a gray tray. Clean: a white card.
+ * End scroll it. A white card.
  *
  *   <tc-chat-thread style="height: 420px" .messages=${[…]}></tc-chat-thread>
  */
@@ -387,9 +387,7 @@ export class TcChatThread extends TcElement {
   color: var(--tc-text-primary);
   font-family: var(--tc-font-sans);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cthd"] { --tc-cthd-pad: var(--tc-space-3) var(--tc-space-4); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cthd"] > [data-ui="cmsg"] { --tc-cmsg-bubble-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cthd"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="cthd"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="cthd"]:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="cthd"] > * { flex: none; }
 [data-ui="cthd"] > .ui-cthd__dock { order: 1; }

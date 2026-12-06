@@ -24,8 +24,7 @@ export function marked(text: string, quotes: { q: string; h: PdfHighlight; n: nu
 }
 
 export const pdfViewerCss = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pdfv"] { --tc-pdf-viewer-height: 520px; --tc-pdf-viewer-height-narrow: 360px; --tc-pdf-viewer-well: var(--tc-surface-well); padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pdfv"] { --tc-pdf-viewer-height: 500px; --tc-pdf-viewer-height-narrow: 360px; --tc-pdf-viewer-well: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+[data-ui="pdfv"] { --tc-pdf-viewer-height: 500px; --tc-pdf-viewer-height-narrow: 360px; --tc-pdf-viewer-well: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 [data-ui="pdfv"] { box-sizing: border-box; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 980px; min-width: 0; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); text-align: left; -webkit-font-smoothing: antialiased; }
 [data-ui="pdfv"] *, [data-ui="pdfv"] *::before, [data-ui="pdfv"] *::after { box-sizing: border-box; }
 :where([data-ui="pdfv"]) :is(button, input) { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
@@ -33,10 +32,9 @@ export const pdfViewerCss = /* css */ `
 [data-ui="pdfv"] :is(button, .ui-pdfv__view):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-pdfv__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-pdfv__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pdfv__glyph { stroke-width: 1.5; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pdfv__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pdfv__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pdfv__card > .tc-head + .ui-pdfv__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-pdfv__glyph { stroke-width: 1.5; }
+.ui-pdfv__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-pdfv__card > .tc-head + .ui-pdfv__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* The body: thumbnails, the page, the passages */
 .ui-pdfv__body { display: grid; grid-template-columns: minmax(0, 1fr); }
 .ui-pdfv__body[data-thumbs] { grid-template-columns: 88px minmax(0, 1fr); }

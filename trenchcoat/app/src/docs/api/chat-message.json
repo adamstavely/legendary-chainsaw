@@ -132,14 +132,6 @@
      "default": null,
      "description": "The side it sits on: \"start\", \"end\" or \"center\" (system notes)",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -163,46 +155,27 @@
    "cssProperties": [
     {
      "name": "--tc-cmsg-avatar",
-     "value": "var(--tc-avatar-md)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-avatar-md)"
     },
     {
      "name": "--tc-cmsg-gutter",
-     "value": "var(--tc-space-2-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-2-5)"
     },
     {
      "name": "--tc-cmsg-max",
-     "value": "100%",
-     "looks": [
-      "both"
-     ]
+     "value": "100%"
     },
     {
      "name": "--tc-cmsg-bubble-bg",
-     "value": "var(--tc-fill-default)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-fill-default)"
     },
     {
      "name": "--tc-cmsg-bubble-radius",
-     "value": "var(--tc-radius-lg)",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "var(--tc-radius-lg)"
     },
     {
      "name": "--tc-cmsg-blink",
-     "value": "1.1s",
-     "looks": [
-      "both"
-     ]
+     "value": "1.1s"
     }
    ],
    "tokens": [
@@ -461,7 +434,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -547,7 +519,7 @@
   "windowed": false
  },
  "size": {
-  "min": 26417,
-  "gzip": 8644
+  "min": 24866,
+  "gzip": 8179
  }
 }

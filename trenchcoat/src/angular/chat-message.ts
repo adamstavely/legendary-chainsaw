@@ -75,10 +75,6 @@ export class ChatMessage {
   @Input() set labels(v: TcChatMessage["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcChatMessage["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Retry was pressed on a failed message ({ messageId }: ChatMessageRetry); cancelable – prevented, it stays "Not sent"
    * Types $event; the element dispatches the event itself.

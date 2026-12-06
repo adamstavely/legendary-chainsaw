@@ -1,7 +1,7 @@
 /*
  * <tc-markdown> in real browsers: blocks and inline runs, streaming (only the tail re-parsed, nothing half-typed
  * shown, the caret), safety (raw HTML stays text, unsafe links and images dropped), links and their event, task
- * lists, tables that scroll, heading offset and breaks, the React wrapper and axe in both looks and both themes.
+ * lists, tables that scroll, heading offset and breaks, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -46,39 +46,37 @@ print("hi")
 
 See [the runbook](https://example.org/runbook) or [the job](/jobs/42).`;
 
-const make = (content: string, look: "standard" | "clean" = "standard", attrs = "") => {
+const make = (content: string, attrs = "") => {
   const host = document.createElement("div");
   document.body.append(host);
-  host.innerHTML = `<tc-markdown look="${look}" ${attrs}></tc-markdown>`;
+  host.innerHTML = `<tc-markdown ${attrs}></tc-markdown>`;
   const el = host.firstElementChild as TcMarkdown;
   el.content = content;
   return settle(host).then(() => el);
 };
 
 describe("tc-markdown", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: renders every block as the real element`, async () => {
-      const el = await make(DOC, look);
-      expect(el.dataset.ui).toBe("md");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h1")!.textContent).toBe("Import report");
-      expect(el.querySelector(".ui-md__strong")!.textContent).toBe("survey-sites");
-      expect(el.querySelector("em")!.textContent).toBe("stopped");
-      expect(el.querySelector(".ui-md__code-inline")!.textContent).toBe("1,204");
-      expect(el.querySelector("del")!.textContent).toBe("a code bug");
-      const lists = el.querySelectorAll(":scope .ui-md__body > ul, :scope .ui-md__body > ol");
-      expect(lists).toHaveLength(3);
-      expect(lists[0].querySelector("ul")!.querySelectorAll("li")).toHaveLength(2);
-      expect(lists[1].tagName).toBe("OL");
-      expect(el.querySelector("blockquote")!.textContent!.trim()).toBe("Not a code change.");
-      expect([...el.querySelectorAll("th")].map((t) => t.textContent!.trim())).toEqual(["Step", "Rows"]);
-      expect(el.querySelector("td[data-align='right']")!.textContent!.trim()).toBe("1,204");
-      expect(el.querySelector("hr")).not.toBeNull();
-      const code = el.querySelector("tc-code-block")!;
-      expect(code.language).toBe("py");
-      expect(code.code).toBe('print("hi")');
-    });
-  }
+  test(`renders every block as the real element`, async () => {
+    const el = await make(DOC);
+    expect(el.dataset.ui).toBe("md");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector("h1")!.textContent).toBe("Import report");
+    expect(el.querySelector(".ui-md__strong")!.textContent).toBe("survey-sites");
+    expect(el.querySelector("em")!.textContent).toBe("stopped");
+    expect(el.querySelector(".ui-md__code-inline")!.textContent).toBe("1,204");
+    expect(el.querySelector("del")!.textContent).toBe("a code bug");
+    const lists = el.querySelectorAll(":scope .ui-md__body > ul, :scope .ui-md__body > ol");
+    expect(lists).toHaveLength(3);
+    expect(lists[0].querySelector("ul")!.querySelectorAll("li")).toHaveLength(2);
+    expect(lists[1].tagName).toBe("OL");
+    expect(el.querySelector("blockquote")!.textContent!.trim()).toBe("Not a code change.");
+    expect([...el.querySelectorAll("th")].map((t) => t.textContent!.trim())).toEqual(["Step", "Rows"]);
+    expect(el.querySelector("td[data-align='right']")!.textContent!.trim()).toBe("1,204");
+    expect(el.querySelector("hr")).not.toBeNull();
+    const code = el.querySelector("tc-code-block")!;
+    expect(code.language).toBe("py");
+    expect(code.code).toBe('print("hi")');
+  });
 
   test("task items: disabled checkboxes named by their state and text", async () => {
     const el = await make("- [x] Found the row\n- [ ] Re-ran it");
@@ -119,7 +117,7 @@ describe("tc-markdown", () => {
   });
 
   test("streaming: settled blocks are kept, only the tail is parsed, half-typed markers stay text, the caret sits at the end", async () => {
-    const el = await make("", "standard", "streaming");
+    const el = await make("", "streaming");
     expect(el.querySelector(".ui-md__caret")).not.toBeNull();
     el.content = "First paragraph.\n\nSecond **bol";
     await settle();
@@ -159,7 +157,7 @@ describe("tc-markdown", () => {
   });
 
   test("heading-offset, breaks and renamed labels", async () => {
-    const el = await make("# Title\n\nline one\nline two\n\n[x](https://example.org)", "clean", 'heading-offset="2" breaks');
+    const el = await make("# Title\n\nline one\nline two\n\n[x](https://example.org)", 'heading-offset="2" breaks');
     expect(el.querySelector("h3")!.textContent).toBe("Title");
     expect(el.querySelector(".ui-md__p br")).not.toBeNull();
     el.labels = { newTab: "(new tab)" };
@@ -221,10 +219,10 @@ describe("tc-markdown", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; background: var(--tc-surface-base); color: var(--tc-text-primary)`;
-      wrap.innerHTML = `<tc-markdown look="standard"></tc-markdown><tc-markdown look="clean" streaming></tc-markdown>`;
+      wrap.innerHTML = `<tc-markdown></tc-markdown><tc-markdown streaming></tc-markdown>`;
       wrap.querySelectorAll<TcMarkdown>("tc-markdown").forEach((el) => (el.content = DOC));
       await settle(wrap);
       await finish(wrap);

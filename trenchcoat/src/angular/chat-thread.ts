@@ -55,10 +55,6 @@ export class ChatThread {
   @Input() set messageLabels(v: TcChatThread["messageLabels"]) {
     this.#el.messageLabels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcChatThread["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Load earlier messages was pressed ({ before }: ChatThreadLoadEarlier); cancelable – prevented, the element doesn't show Loading… itself
    * Types $event; the element dispatches the event itself.

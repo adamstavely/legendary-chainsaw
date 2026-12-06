@@ -9,7 +9,7 @@
 first-run setup for an assistant: a goal, a role, then a review of the persona, templates and tools it sets up, each of which can be switched off before Start
 
 - **Element:** `<tc-assistant-setup>`
-- **Size:** 10.9 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,9 +62,9 @@ it). With no roles the role step is left out.
 7. **Footer** `.ui-asu__foot` – Skip for now, the step count, Back and Continue or Start
 8. **Done** `.ui-asu__done` – after Start: "Your assistant is ready" and what was set up
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 The picked card takes the selected fill and a ring, with a check in its mark – never the colour alone. Narrow, the
 cards stack, the step names but the current one fold away and Continue fills the row.
 
@@ -202,7 +202,6 @@ export class AssistantSetupExample {
 | `onComplete` | – | `SetupCompleter \| undefined` | `undefined` | Runs on Start with the result; a promise shows "Setting up…" until it settles, a rejection an error Start can retry |
 | `noSkip` | `no-skip` | `boolean` | `false` | Hides "Skip for now" |
 | `labels` | – | `Partial<AssistantSetupLabels>` | `{}` | Any of the words, merged over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -411,7 +410,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -456,17 +455,16 @@ No slots: everything it shows comes from its properties.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 15.9 KB | 5.8 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/assistant-setup-css` · Shared Trenchcoat code | 11.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/assistant-setup-css` · Shared Trenchcoat code | 10.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.5 KB** | **10.9 KB** |
-| With Lit – the first component on a page | 57.1 KB | 17.7 KB |
+| **Added to a page that already has Lit** | **34.4 KB** | **10.4 KB** |
+| With Lit – the first component on a page | 51.5 KB | 16.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -474,11 +472,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of goals replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | goals: first render, 88 nodes; update 0.1 ms |
-| 1,000 items | 0.8 ms | goals: first render, 88 nodes; update 0.1 ms |
+| First render | **2.4 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of goals replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.7 ms | goals: first render, 88 nodes; update 0.2 ms |
+| 1,000 items | 2.8 ms | goals: first render, 88 nodes; update 0.3 ms |
 
 What it renders doesn't grow with goals (tested to 1,000 items).
 

@@ -1,7 +1,7 @@
 /*
  * <tc-stack-trace> in real browsers: the error and message, the four stack formats, library frames folded, the
  * project root, source lines, the cause chain, tc-open and Copy (tc-copy cancelable), the keyboard, data instead of
- * text, the React wrapper and axe in both looks and both themes.
+ * text, the React wrapper and axe in both themes.
  */
 import axe from "axe-core";
 import * as React from "react";
@@ -51,9 +51,9 @@ Caused by: java.lang.NumberFormatException: For input string: "n/a"
 const GECKO = `parseRow@https://app.example.org/src/rows.js:42:18
 importCsv@https://app.example.org/src/csv.js:88:11`;
 
-const make = async (stack: string, look: "standard" | "clean" = "standard", root = "") => {
+const make = async (stack: string, root = "") => {
   const host = document.body.appendChild(document.createElement("div"));
-  host.innerHTML = `<tc-stack-trace look="${look}" project-root="${root}"></tc-stack-trace>`;
+  host.innerHTML = `<tc-stack-trace project-root="${root}"></tc-stack-trace>`;
   const el = host.firstElementChild as TcStackTrace;
   el.stack = stack;
   await settle(host);
@@ -64,23 +64,21 @@ const fns = (list: Element) => [...list.querySelectorAll(":scope > .ui-strc__fra
 const navs = (el: Element) => [...el.querySelectorAll<HTMLElement>("[data-nav]")].filter((n) => !n.closest("[hidden]"));
 
 describe("tc-stack-trace", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the error as the heading, the message, own frames, library frames folded, one tab stop`, async () => {
-      const el = await make(NODE, look, "/srv/pipeline");
-      expect(el.dataset.ui).toBe("strc");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("TypeError");
-      expect(el.querySelector(".ui-strc__message--top")!.textContent).toBe("Cannot read properties of undefined (reading 'trim')");
-      expect(fns(top(el))).toEqual(["parseRow", "importCsv", "runJob"]);
-      const folds = top(el).querySelectorAll(".ui-strc__fold");
-      expect([...folds].map((f) => f.textContent!.trim())).toEqual(["1 library frame", "2 library frames"]);
-      expect(folds[1].getAttribute("aria-expanded")).toBe("false");
-      // The root is left off the paths shown
-      expect(top(el).querySelector(".ui-strc__loc")!.textContent).toBe("src/import/rows.ts:42:18");
-      expect(el.querySelectorAll('[data-nav][tabindex="0"]')).toHaveLength(1);
-      expect(top(el).getAttribute("aria-label")).toBe("Stack, most recent call first");
-    });
-  }
+  test(`the error as the heading, the message, own frames, library frames folded, one tab stop`, async () => {
+    const el = await make(NODE, "/srv/pipeline");
+    expect(el.dataset.ui).toBe("strc");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("TypeError");
+    expect(el.querySelector(".ui-strc__message--top")!.textContent).toBe("Cannot read properties of undefined (reading 'trim')");
+    expect(fns(top(el))).toEqual(["parseRow", "importCsv", "runJob"]);
+    const folds = top(el).querySelectorAll(".ui-strc__fold");
+    expect([...folds].map((f) => f.textContent!.trim())).toEqual(["1 library frame", "2 library frames"]);
+    expect(folds[1].getAttribute("aria-expanded")).toBe("false");
+    // The root is left off the paths shown
+    expect(top(el).querySelector(".ui-strc__loc")!.textContent).toBe("src/import/rows.ts:42:18");
+    expect(el.querySelectorAll('[data-nav][tabindex="0"]')).toHaveLength(1);
+    expect(top(el).getAttribute("aria-label")).toBe("Stack, most recent call first");
+  });
 
   test("the cause chain is nested: Node's [cause]", async () => {
     const el = await make(NODE);
@@ -92,7 +90,7 @@ describe("tc-stack-trace", () => {
   });
 
   test("Python: newest frame first, source lines with the failing one marked, the chained cause", async () => {
-    const el = await make(PYTHON, "clean", "/srv/etl");
+    const el = await make(PYTHON, "/srv/etl");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("ImportError");
     expect(fns(top(el))).toEqual(["(top level)"]);
     const src = el.querySelector(".ui-strc__frame[data-own] .ui-strc__src")!;
@@ -176,7 +174,7 @@ describe("tc-stack-trace", () => {
   });
 
   test("keyboard: arrows move over frames and library rows, → opens a row, ← goes back to it", async () => {
-    const el = await make(NODE, "standard", "/srv/pipeline");
+    const el = await make(NODE, "/srv/pipeline");
     const first = navs(el)[0];
     first.focus();
     await userEvent.keyboard("{ArrowDown}");
@@ -237,10 +235,10 @@ describe("tc-stack-trace", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-stack-trace look="standard" project-root="/srv/pipeline"></tc-stack-trace><tc-stack-trace look="clean" project-root="/srv/etl"></tc-stack-trace>`;
+      wrap.innerHTML = `<tc-stack-trace project-root="/srv/pipeline"></tc-stack-trace><tc-stack-trace project-root="/srv/etl"></tc-stack-trace>`;
       const [a, b] = wrap.querySelectorAll<TcStackTrace>("tc-stack-trace");
       a.stack = NODE;
       b.stack = PYTHON;

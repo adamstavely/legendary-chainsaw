@@ -20,7 +20,7 @@ import { changeCount, wordDiff } from "./internal/word-diff";
  *     cancelable tc-enhance yourself – prevent it, set `pending` while you work, then `suggestion` and `reasons`
  *   · every change to the draft fires a cancelable tc-value-change ({ value, reason }); Use this also fires tc-use
  *     ({ text }) so a page can hand the prompt to its composer
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-prompt-enhancer value="summarise the grant apps" .enhancer=${(draft, signal) => api.enhance(draft, { signal })}>
  *   </tc-prompt-enhancer>
@@ -375,7 +375,7 @@ export class TcPromptEnhancer extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="pen"] {
+[data-ui="pen"] {
   --tc-pen-spin: var(--tc-duration-reveal-slow);
   --tc-pen-del-bg: light-dark(rgba(220, 38, 38, 0.1), rgba(248, 113, 113, 0.16));
   --tc-pen-ins-bg: light-dark(rgba(22, 163, 74, 0.12), rgba(74, 222, 128, 0.16));
@@ -391,10 +391,8 @@ export class TcPromptEnhancer extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pen"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-pen__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pen"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pen__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="pen"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-pen__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="pen"] *, [data-ui="pen"] *::before, [data-ui="pen"] *::after { box-sizing: border-box; }
 :where([data-ui="pen"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="pen"]) :is(p, ul) { margin: 0; padding: 0; }

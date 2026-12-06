@@ -39,10 +39,9 @@ chained exceptions and the source line under each frame) or Java ("Caused by:", 
 6. **Library run** `.ui-strc__fold` – "4 library frames", opening to `.ui-strc__frames--lib`
 7. **Caused by** `.ui-strc__cause` – the error that caused this one, with its own frames
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Narrower than 480 px, each frame's place goes under its function.
+One white card with the header as its first row. Narrower than 480 px, each frame's place goes under its function.
 
 ## Keyboard
 

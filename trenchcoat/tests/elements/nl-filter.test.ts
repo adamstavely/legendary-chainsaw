@@ -1,7 +1,7 @@
 /*
  * <tc-nl-filter> in real browsers: chip words, reading words through a parser or the page, errors and Try again, the
  * editor, removing and clearing, Search as text instead, the toolbar's roving focus, controlled use, the React wrapper
- * and axe in both looks and both themes.
+ * and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -28,8 +28,8 @@ const START: NlFilterItem[] = [
   { id: "c", field: "updated", op: "in-last", value: 7 },
   { id: "d", field: "", op: "contains", value: "dunes" },
 ];
-const make = (look = "standard", filters = START) =>
-  fixture<TcNlFilter>(html`<tc-nl-filter look=${look} heading="Grants" locale="en-US" .fields=${FIELDS} .filters=${filters}></tc-nl-filter>`);
+const make = (filters = START) =>
+  fixture<TcNlFilter>(html`<tc-nl-filter heading="Grants" locale="en-US" .fields=${FIELDS} .filters=${filters}></tc-nl-filter>`);
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const chips = (el: Element) => [...el.querySelectorAll(".ui-nlf__chip-btn")].map((b) => text(b));
 const chip = (el: Element, words: string) => [...el.querySelectorAll<HTMLButtonElement>(".ui-nlf__chip-btn")].find((b) => text(b) === words)!;
@@ -56,23 +56,21 @@ function manual() {
 }
 
 describe("tc-nl-filter", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a search landmark, chips in words and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("nlf");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector('[role="search"]')).not.toBeNull();
-      expect(text(el.querySelector(`label[for="${input(el).id}"]`))).toBe("Describe what to find");
-      expect(chips(el)).toEqual(["Status is Open", "Amount > $50,000", "Updated in the last 7 days", "contains “dunes”"]);
-      expect(el.querySelector(".ui-nlf__chip:last-of-type")!.hasAttribute("data-free")).toBe(true);
-      const bar = el.querySelector('[role="toolbar"]')!;
-      expect(bar.getAttribute("aria-label")).toBe("Grants: 4 filters");
-      const stops = [...bar.querySelectorAll("button")].filter((b) => b.tabIndex === 0);
-      expect(stops).toHaveLength(1);
-      expect(text(el.querySelector(".ui-nlf__count"))).toBe("4 filters");
-      expect(el.querySelector(".ui-nlf__chip-x")!.getAttribute("aria-label")).toBe("Remove Status is Open");
-    });
-  }
+  test(`a search landmark, chips in words and one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("nlf");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector('[role="search"]')).not.toBeNull();
+    expect(text(el.querySelector(`label[for="${input(el).id}"]`))).toBe("Describe what to find");
+    expect(chips(el)).toEqual(["Status is Open", "Amount > $50,000", "Updated in the last 7 days", "contains “dunes”"]);
+    expect(el.querySelector(".ui-nlf__chip:last-of-type")!.hasAttribute("data-free")).toBe(true);
+    const bar = el.querySelector('[role="toolbar"]')!;
+    expect(bar.getAttribute("aria-label")).toBe("Grants: 4 filters");
+    const stops = [...bar.querySelectorAll("button")].filter((b) => b.tabIndex === 0);
+    expect(stops).toHaveLength(1);
+    expect(text(el.querySelector(".ui-nlf__count"))).toBe("4 filters");
+    expect(el.querySelector(".ui-nlf__chip-x")!.getAttribute("aria-label")).toBe("Remove Status is Open");
+  });
 
   test("describe: dates, labels and operators", async () => {
     const el = await make();
@@ -83,7 +81,7 @@ describe("tc-nl-filter", () => {
   });
 
   test("Enter reads the words through the parser: Reading…, then chips and the Interpreted line", async () => {
-    const el = await make("standard", []);
+    const el = await make([]);
     const { fn, calls } = manual();
     el.parser = fn;
     const changes: NlFiltersChange[] = [];
@@ -108,7 +106,7 @@ describe("tc-nl-filter", () => {
   });
 
   test("a new Enter aborts the parse before it; a rejected parse shows the error with Try again", async () => {
-    const el = await make("standard", []);
+    const el = await make([]);
     const { fn, calls } = manual();
     el.parser = fn;
     await search(el, "open");
@@ -125,7 +123,7 @@ describe("tc-nl-filter", () => {
   });
 
   test("without a parser the words become a free-text chip; tc-parse prevented leaves it to the page", async () => {
-    const el = await make("standard", []);
+    const el = await make([]);
     await search(el, "salt marsh");
     expect(chips(el)).toEqual(["contains “salt marsh”"]);
     el.addEventListener("tc-parse", (e) => {
@@ -307,10 +305,10 @@ describe("tc-nl-filter", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-nl-filter heading="Grants" .fields=${FIELDS} .filters=${START} interpreted="open grants over $50,000"></tc-nl-filter>
-        <tc-nl-filter look="clean" heading="Grants" .fields=${FIELDS} .filters=${START} error="Couldn't read that search."></tc-nl-filter>
+        <tc-nl-filter heading="Grants" .fields=${FIELDS} .filters=${START} error="Couldn't read that search."></tc-nl-filter>
       </div>`);
       const open = wrap.querySelector<HTMLButtonElement>(".ui-nlf__chip-btn")!;
       open.click();

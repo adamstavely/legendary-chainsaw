@@ -1,6 +1,6 @@
 /* <tc-nl-filter>'s styles – kept apart so the element stays within its size budget */
 export const nlFilterCss = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="nlf"] {
+[data-ui="nlf"] {
   --tc-nlf-spin: var(--tc-duration-reveal-slow);
   position: relative;
   box-sizing: border-box;
@@ -14,10 +14,8 @@ export const nlFilterCss = /* css */ `
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="nlf"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-nlf__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="nlf"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-nlf__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="nlf"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-nlf__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="nlf"] *, [data-ui="nlf"] *::before, [data-ui="nlf"] *::after { box-sizing: border-box; }
 :where([data-ui="nlf"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="nlf"]) p { margin: 0; }

@@ -37,9 +37,9 @@ arrives above, the messages on screen stay put.
 6. **Jump to latest** `.ui-cthd__jump` – the pill, in its dock `.ui-cthd__dock`
 7. **Empty** `.ui-cthd__empty` – when there's nothing to show
 
-## Looks
+## Appearance
 
-Standard sets the messages on a gray tray, with people's bubbles white. Clean is one white card. Give the thread a
+The thread is one white card. Give the thread a
 height (or a `max-height`) – it scrolls inside it; `--tc-cthd-max-h` (32rem) caps it when you don't, and
 `--tc-cthd-pad` sets the space around the messages. Narrower than 420 px, bubbles may fill the line.
 

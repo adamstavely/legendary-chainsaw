@@ -339,31 +339,13 @@ export class TcStackTrace extends TcElement {
       ${t.error.message ? html`<p class="ui-strc__message ui-strc__message--top">${t.error.message}</p>` : nothing}
       ${this.renderTrace(t, 0)}
     </div>`;
-    const clean = this.resolvedLook === "clean";
-    return html`${clean ? html`<div class="ui-strc__card">${head}${body}</div>` : html`${head}<div class="ui-strc__card">${body}</div>`}
+    return html`<div class="ui-strc__card">${head}${body}</div>
       <span class="ui-strc__sr" id=${`${this.uid}-keys`}>${w.keys}</span>
       <span class="ui-strc__sr" role="status">${this.said}</span>`;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="strc"] {
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: block;
-  width: 100%;
-  max-width: 760px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="strc"] {
+[data-ui="strc"] {
   box-sizing: border-box;
   container-type: inline-size;
   display: block;
@@ -382,9 +364,8 @@ export class TcStackTrace extends TcElement {
 [data-ui="strc"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 [data-ui="strc"] ol { margin: 0; padding: 0; list-style: none; }
 .ui-strc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-strc__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-strc__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-strc__card > .tc-head + .ui-strc__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-strc__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-strc__card > .tc-head + .ui-strc__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-strc__copy { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; }
 .ui-strc__copy:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-strc__copy[data-copied] { color: var(--tc-status-success-fg); }

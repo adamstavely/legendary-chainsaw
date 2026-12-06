@@ -1,8 +1,8 @@
 /*
- * tc-chat-thread: the log and its name in both looks, messages drawn with date lines and grouping, opening at the
+ * tc-chat-thread: the log and its name, messages drawn with date lines and grouping, opening at the
  * latest message, following new ones while at the bottom, staying put and offering Jump to latest with a count while
  * scrolled up, Load earlier (cancelable, Loading…, keeping the reader's place, the error and Try again), the unread
- * line, the page's own children, the empty state, the keys, the React wrapper and axe in both looks and both themes.
+ * line, the page's own children, the empty state, the keys, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -52,20 +52,18 @@ async function scrollTo(el: HTMLElement, top: number) {
 }
 
 describe("tc-chat-thread", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a focusable log named Conversation`, async () => {
-      const el = await fixture<TcChatThread>(html`<tc-chat-thread look=${look} .messages=${make(2)} .now=${NOW}></tc-chat-thread>`);
-      expect(el.dataset.ui).toBe("cthd");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("log");
-      expect(el.getAttribute("aria-live")).toBe("polite");
-      expect(el.getAttribute("aria-label")).toBe("Conversation");
-      expect(el.tabIndex).toBe(0);
-      el.label = "Facilities Desk chat";
-      await settle();
-      expect(el.getAttribute("aria-label")).toBe("Facilities Desk chat");
-    });
-  }
+  test(`a focusable log named Conversation`, async () => {
+    const el = await fixture<TcChatThread>(html`<tc-chat-thread .messages=${make(2)} .now=${NOW}></tc-chat-thread>`);
+    expect(el.dataset.ui).toBe("cthd");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("log");
+    expect(el.getAttribute("aria-live")).toBe("polite");
+    expect(el.getAttribute("aria-label")).toBe("Conversation");
+    expect(el.tabIndex).toBe(0);
+    el.label = "Facilities Desk chat";
+    await settle();
+    expect(el.getAttribute("aria-label")).toBe("Facilities Desk chat");
+  });
 
   test("draws the messages with a date line between days and groups an author's consecutive messages", async () => {
     const msgs: ChatThreadMessage[] = [
@@ -207,21 +205,19 @@ describe("tc-chat-thread", () => {
     host.remove();
   });
 
-  test("axe: no violations, in both looks and both themes, with the pill showing", async () => {
+  test("axe: no violations, in both themes, with the pill showing", async () => {
     for (const theme of ["light", "dark"]) {
-      for (const look of ["standard", "clean"]) {
-        const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-          <tc-chat-thread look=${look} style="height: 280px; width: 400px" has-earlier .now=${NOW} .messages=${[...make(10), { id: "f", sender: "user", text: "Failed one", status: "failed" }]}></tc-chat-thread>
-        </div>`);
-        const el = wrap.querySelector<TcChatThread>("tc-chat-thread")!;
-        await settle(wrap);
-        await scrollTo(el, 0);
-        await expect.poll(() => pill(el)).not.toBeNull();
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${theme}/${look}: ${v.id} ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
-        cleanup();
-      }
+      const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
+        <tc-chat-thread style="height: 280px; width: 400px" has-earlier .now=${NOW} .messages=${[...make(10), { id: "f", sender: "user", text: "Failed one", status: "failed" }]}></tc-chat-thread>
+      </div>`);
+      const el = wrap.querySelector<TcChatThread>("tc-chat-thread")!;
+      await settle(wrap);
+      await scrollTo(el, 0);
+      await expect.poll(() => pill(el)).not.toBeNull();
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${theme}/clean: ${v.id} ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
+      cleanup();
     }
   });
 });

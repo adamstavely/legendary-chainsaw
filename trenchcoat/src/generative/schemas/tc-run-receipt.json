@@ -153,10 +153,10 @@
         "run": {
           "type": "string"
         },
-        "other": {
+        "total": {
           "type": "string"
         },
-        "total": {
+        "other": {
           "type": "string"
         },
         "download": {

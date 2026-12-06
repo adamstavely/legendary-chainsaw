@@ -17,7 +17,7 @@ import { commitHistoryCss } from "./internal/commit-history-css";
  *   · the list is a grid: one tab stop, ↑ ↓ between rows, ← → between a row's controls, Home End
  *   · times are relative to `now`, or to the element's own clock, refreshed every minute
  *   · narrow, the author's name drops and their initials stay
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-commit-history branch="main" .commits=${[{ sha: "4f2c9e1…", subject: "Fix the export", author: "Ada Byrne", time: 1767000000000 }]}></tc-commit-history>
  */

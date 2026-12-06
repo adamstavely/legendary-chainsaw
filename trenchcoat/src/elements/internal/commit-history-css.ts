@@ -2,24 +2,8 @@
  * The styles of <tc-commit-history>, kept apart from the element so the element stays inside its size budget.
  */
 export const commitHistoryCss = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cmth"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
 /* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cmth"] {
+[data-ui="cmth"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -41,7 +25,6 @@ export const commitHistoryCss = /* css */ `
 :where([data-ui="cmth"] button:not(.tc-btn-sm)) { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="cmth"] button:focus-visible, [data-ui="cmth"] input:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="cmth"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cmth__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="cmth"][bare] .ui-cmth__card { border-radius: 0; background: none; box-shadow: none; }
 
 .ui-cmth__bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--tc-space-3); padding: var(--tc-space-2) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }

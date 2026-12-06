@@ -47,10 +47,9 @@ The page writes the suggestion in one of two ways:
 7. **Undo line** `.ui-pen__used` – after Use this or Edit: "Using the suggestion · Undo"
 8. **Error** `.ui-pen__error` – when the enhancer rejects, with Try again
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-The suggestion sits in a sunken well in both. Removed words are struck through on a soft red tint and new words
+One white card with the header as its first row. The suggestion sits in a sunken well. Removed words are struck through on a soft red tint and new words
 underlined on a soft green one, so the change reads without colour; the tints are `--tc-pen-del-bg` and
 `--tc-pen-ins-bg`. Narrow, the buttons fill the width.
 

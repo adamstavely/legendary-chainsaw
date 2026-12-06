@@ -9,7 +9,7 @@
 a document with the passages an answer cites highlighted on its pages; page through, zoom, use the thumbnails and jump to each passage from the list
 
 - **Element:** `<tc-pdf-viewer>`
-- **Size:** 11.1 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,10 +57,9 @@ it into view, boxed on an image page and marked on a text page.
 5. **Passage mark** `.ui-pdfv__mark` – a passage on a text page, marked in its tone
 6. **Passages list** `.ui-pdfv__list` – "3 cited passages": number, label, page and the quote; below the page at narrow widths
 
-## Looks
+## Appearance
 
-Standard puts the heading on the gray tray above a white card holding the thumbnails, the page and the list. Clean
-is one white card with hairline dividers between the rail, the page and the list, and a quieter page well.
+One white card with hairline dividers between the rail, the page and the list, and a quieter page well.
 
 ## Usage
 
@@ -190,7 +189,6 @@ export class PdfViewerExample {
 | `zoom` | `zoom` | `"fit" \| number` | `"fit"` | "fit": the page fills the width; a number: its scale, 1 being 100 % |
 | `hideThumbnails` | `hide-thumbnails` | `boolean` | `false` | Leaves out the thumbnails rail |
 | `passagesLabel` | `passages-label` | `string` | `"{n} cited passages"` | The passages list's heading; {n} is the count |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -413,7 +411,7 @@ Grant income, page 3".
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -457,20 +455,19 @@ Grant income, page 3".
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 14.4 KB | 5.5 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/pdf-viewer-parts` · Shared Trenchcoat code | 12.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 14.3 KB | 5.5 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/pdf-viewer-parts` · Shared Trenchcoat code | 11.9 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.7 KB** | **11.2 KB** |
-| With Lit – the first component on a page | 59.7 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **34.4 KB** | **10.6 KB** |
+| With Lit – the first component on a page | 53.9 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -478,13 +475,13 @@ Grant income, page 3".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| First render | **2.7 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of pages replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.6 ms | pages: first render, 476 nodes; update 0.6 ms |
-| 1,000 items | 31 ms | pages: first render, 4,076 nodes; update 2.8 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | pages: first render, 476 nodes; update 0.8 ms |
+| 1,000 items | 41 ms | pages: first render, 4,076 nodes; update 5.6 ms |
 
-1,000 items of pages: 31 ms, 4,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of pages: 41 ms, 4,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

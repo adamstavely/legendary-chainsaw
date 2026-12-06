@@ -39,9 +39,9 @@ it). With no roles the role step is left out.
 7. **Footer** `.ui-asu__foot` – Skip for now, the step count, Back and Continue or Start
 8. **Done** `.ui-asu__done` – after Start: "Your assistant is ready" and what was set up
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 The picked card takes the selected fill and a ring, with a check in its mark – never the colour alone. Narrow, the
 cards stack, the step names but the current one fold away and Continue fills the row.
 

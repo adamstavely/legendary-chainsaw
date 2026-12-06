@@ -60,14 +60,6 @@
      "default": null,
      "description": "How many characters the last update parsed – an append parses only the last block",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -84,17 +76,11 @@
    "cssProperties": [
     {
      "name": "--tc-md-quote-bar",
-     "value": "3px",
-     "looks": [
-      "both"
-     ]
+     "value": "3px"
     },
     {
      "name": "--tc-md-check",
-     "value": "14px",
-     "looks": [
-      "both"
-     ]
+     "value": "14px"
     }
    ],
    "tokens": [
@@ -378,8 +364,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
-     "code-block",
      "internal/base",
      "inline-diff",
      "tokens.css"
@@ -526,7 +510,7 @@
   "windowed": false
  },
  "size": {
-  "min": 107077,
-  "gzip": 29628
+  "min": 90634,
+  "gzip": 27359
  }
 }

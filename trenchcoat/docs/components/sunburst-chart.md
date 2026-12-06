@@ -503,6 +503,7 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/hierarchy` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
@@ -515,8 +516,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **70.1 KB** | **24.6 KB** |
-| With Lit – the first component on a page | 86.2 KB | 30.1 KB |
+| **Added to a page that already has Lit** | **71.6 KB** | **25.2 KB** |
+| With Lit – the first component on a page | 87.8 KB | 30.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -524,11 +525,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of data replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | data: first render, 83 nodes; update 0.2 ms |
-| 1,000 items | 1.3 ms | data: first render, 83 nodes; update 0.4 ms |
+| First render | **2.8 ms** | the gallery demo's data, 105 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of data replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.1 ms | data: first render, 105 nodes; update 0.7 ms |
+| 1,000 items | 3.4 ms | data: first render, 105 nodes; update 1.0 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

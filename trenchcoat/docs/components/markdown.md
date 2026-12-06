@@ -9,7 +9,7 @@
 Markdown an assistant writes, rendered as prose while it streams: settled blocks are kept and only the last one re-parsed, nothing half-typed flashes, raw HTML stays text, links are checked and code is drawn by Code Block
 
 - **Element:** `<tc-markdown>`
-- **Size:** 28.9 KB gzip · 104.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.7 KB gzip · 88.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,10 +63,9 @@ the end of the text. Raw HTML is never injected – `<b>` shows as the text "<b>
 9. **Link** `.ui-md__link`
 10. **Caret** `.ui-md__caret` – while streaming
 
-## Looks
+## Appearance
 
-Frameless in both looks – it's prose for the page's own card or chat bubble. Standard sets headings in the semibold
-weight, Clean in the look's strong weight. Component tokens: `--tc-md-quote-bar` (the quote's bar, 3 px) and
+Frameless – it's prose for the page's own card or chat bubble, with headings in the strong weight. Component tokens: `--tc-md-quote-bar` (the quote's bar, 3 px) and
 `--tc-md-check` (the task checkbox, 14 px).
 
 ## Usage
@@ -185,7 +184,6 @@ export class MarkdownExample {
 | `codeLineNumbers` | `code-line-numbers` | `boolean` | `false` | Line numbers in fenced code |
 | `labels` | – | `Partial<MarkdownLabels>` | `{}` | Words the element says itself, merged over defaultMarkdownLabels |
 | `parsedLength` | – | `` | – | How many characters the last update parsed – an append parses only the last block |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -197,10 +195,10 @@ export class MarkdownExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-md-quote-bar` | `3px` | both |
-| `--tc-md-check` | `14px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-md-quote-bar` | `3px` |
+| `--tc-md-check` | `14px` |
 
 #### Design tokens it reads (38)
 
@@ -288,7 +286,7 @@ is `aria-busy`, so screen readers wait for the answer to settle before reading i
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -314,7 +312,7 @@ is `aria-busy`, so screen readers wait for the answer to settle before reading i
 | inert | 102 | 112 | 15.5 | 15.5 | inline-diff | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, code-block, internal/kit, inline-diff | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | inline-diff | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, code-block, internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | code-block | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, inline-diff | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
@@ -337,22 +335,21 @@ is `aria-busy`, so screen readers wait for the answer to settle before reading i
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 14.1 KB | 5.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.8 KB | – |
+| **This component alone** | 14.0 KB | 5.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.4 KB | – |
 | `internal/markdown-parse` · Shared Trenchcoat code | 6.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **104.6 KB** | **29.1 KB** |
-| With Lit – the first component on a page | 127.0 KB | 36.6 KB |
+| [code-block](code-block.md) · Element it renders | 30.4 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| **Added to a page that already has Lit** | **88.5 KB** | **26.8 KB** |
+| With Lit – the first component on a page | 107.5 KB | 33.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -360,9 +357,9 @@ is `aria-busy`, so screen readers wait for the answer to settle before reading i
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 2.4 ms | default properties; includes adding its CSS to the document |
+| First render | **3.7 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 5.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -384,7 +381,7 @@ is `aria-busy`, so screen readers wait for the answer to settle before reading i
 - Pass the Markdown as the model wrote it; don't pre-render it to HTML.
 - Use `heading-offset="1"` (or 2) when the Markdown sits under the page's own headings, so `#` doesn't become a second h1.
 - Turn on `breaks` for chat, where a single newline means a new line.
-- Images need alt text in the Markdown (`![Sites by region](map.png)`); without it the image is treated as decoration.
+- Images need alt text in the Markdown – the words in `![…]` before the image's address; without it the image is treated as decoration.
 
 ## Do and don't
 

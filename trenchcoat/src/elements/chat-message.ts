@@ -259,7 +259,7 @@ export class TcChatMessage extends TcElement {
   font-size: var(--tc-font-size-md);
   line-height: var(--tc-line-height-normal);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cmsg"] { --tc-cmsg-bubble-radius: var(--tc-radius-lg); }
+[data-ui="cmsg"] { --tc-cmsg-bubble-radius: var(--tc-radius-lg); }
 [data-ui="cmsg"][grouped] { padding-top: var(--tc-space-0-5); }
 [data-ui="cmsg"][data-side="start"]:not([sender="system"]) { padding-inline-start: calc(var(--tc-cmsg-avatar) + var(--tc-cmsg-gutter)); }
 [data-ui="cmsg"][data-side="start"][hide-avatar] { padding-inline-start: 0; }

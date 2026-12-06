@@ -17,7 +17,7 @@ import { clamp, prefersReducedMotion as reducedMotion } from "./internal/util";
  * page ("3 cited passages"); picking one goes to its page and scrolls it into view. One page at a time, or every page
  * in one scroll (`mode="scroll"`). Page through with Previous / Next or the page field, zoom to the width or in steps,
  * and jump from the thumbnails (hidden at narrow widths, where the list moves under the page).
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-pdf-viewer heading="Annual report 2025" .pages=${pages} .highlights=${cited}></tc-pdf-viewer>
  *
@@ -368,7 +368,6 @@ export class TcPdfViewer extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const n = this.count;
     const head = cardHead({ icon: docIcon, title: this.heading, id: `${this.uid}-title`, subtitle: this.source ?? nothing });
     const shown = this.mode === "scroll" ? this.pages.map((p, i) => this.renderSheet(p, i)) : this.pages[this.current - 1] ? this.renderSheet(this.pages[this.current - 1], this.current - 1) : nothing;
@@ -382,7 +381,7 @@ export class TcPdfViewer extends TcElement {
       </div>
       ${this.renderList()}
     </div>`;
-    return html`${clean ? html`<div class="ui-pdfv__card">${head}${body}</div>` : html`${head}<div class="ui-pdfv__card">${body}</div>`}
+    return html`<div class="ui-pdfv__card">${head}${body}</div>
       <span class="ui-pdfv__sr" role="status">${this.said}</span>`;
   }
 

@@ -37,35 +37,33 @@ const COMMITS: CommitItem[] = [
   { sha: "d83b5a1e6c0f9247d1a4", subject: "Fix nitrogen totals", body: "Missing readings were counted as zero.", author: "Lena Fischer", time: NOW - 25 * H, checks: "failed" },
   { sha: "a2f9c6e3b18d0574e9c3", subject: "Release 2.4.0", author: "Imani Okafor", time: NOW - 5 * 24 * H, checks: "passed", refs: ["v2.4.0"] },
 ];
-const make = (look: "standard" | "clean" = "standard", extra: Partial<TcCommitHistory> = {}) =>
-  fixture<TcCommitHistory>(html`<tc-commit-history look=${look} branch="main" .commits=${COMMITS} .now=${NOW} .hasMore=${!!extra.hasMore}></tc-commit-history>`);
+const make = (extra: Partial<TcCommitHistory> = {}) =>
+  fixture<TcCommitHistory>(html`<tc-commit-history branch="main" .commits=${COMMITS} .now=${NOW} .hasMore=${!!extra.hasMore}></tc-commit-history>`);
 const row = (el: Element, sha: string) => el.querySelector<HTMLElement>(`.ui-cmth__row[data-sha="${sha}"]`)!;
 const shas = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-cmth__row[data-sha]")].map((r) => r.dataset.sha!.slice(0, 4));
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 
 describe("tc-commit-history", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid with day headings, rows, checks, refs and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("cmth");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("main");
-      expect([...el.querySelectorAll(".ui-cmth__day")].map((d) => d.textContent)).toEqual(["Today", "Yesterday", expect.any(String)]);
-      expect(shas(el)).toEqual(["9c41", "4f2c", "d83b", "a2f9"]);
-      const first = row(el, COMMITS[0].sha);
-      expect([...first.querySelectorAll(".ui-cmth__ref")].map((r) => r.textContent)).toEqual(["HEAD", "main"]);
-      expect(first.querySelector(".ui-cmth__checks")!.textContent).toContain("Checks running");
-      expect(first.querySelector(".ui-cmth__avatar")!.textContent).toBe("IO");
-      expect(first.querySelector(".ui-cmth__time")!.textContent).toContain("1 hr. ago");
-      expect(row(el, COMMITS[2].sha).querySelector(".ui-cmth__checks")!.getAttribute("data-checks")).toBe("failed");
-      expect(first.querySelector(".ui-cmth__hash code")!.textContent).toBe("9c41e07");
-      const tabbable = [...el.querySelectorAll<HTMLElement>('[role="grid"] [tabindex="0"]')];
-      expect(tabbable.length).toBe(1);
-      expect(tabbable[0].classList.contains("ui-cmth__select")).toBe(true);
-    });
-  }
+  test(`a grid with day headings, rows, checks, refs and one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("cmth");
+    expect(el.dataset.tc).toBe("");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("main");
+    expect([...el.querySelectorAll(".ui-cmth__day")].map((d) => d.textContent)).toEqual(["Today", "Yesterday", expect.any(String)]);
+    expect(shas(el)).toEqual(["9c41", "4f2c", "d83b", "a2f9"]);
+    const first = row(el, COMMITS[0].sha);
+    expect([...first.querySelectorAll(".ui-cmth__ref")].map((r) => r.textContent)).toEqual(["HEAD", "main"]);
+    expect(first.querySelector(".ui-cmth__checks")!.textContent).toContain("Checks running");
+    expect(first.querySelector(".ui-cmth__avatar")!.textContent).toBe("IO");
+    expect(first.querySelector(".ui-cmth__time")!.textContent).toContain("1 hr. ago");
+    expect(row(el, COMMITS[2].sha).querySelector(".ui-cmth__checks")!.getAttribute("data-checks")).toBe("failed");
+    expect(first.querySelector(".ui-cmth__hash code")!.textContent).toBe("9c41e07");
+    const tabbable = [...el.querySelectorAll<HTMLElement>('[role="grid"] [tabindex="0"]')];
+    expect(tabbable.length).toBe(1);
+    expect(tabbable[0].classList.contains("ui-cmth__select")).toBe(true);
+  });
 
   test("a merge folds its commits; a prevented tc-expanded-change keeps it shut", async () => {
     const el = await make();
@@ -143,7 +141,7 @@ describe("tc-commit-history", () => {
   });
 
   test("Load more fires tc-load-more with the last hash and shows it's loading; prevented, it doesn't", async () => {
-    const el = await make("standard", { hasMore: true });
+    const el = await make({ hasMore: true });
     const btn = () => el.querySelector<HTMLButtonElement>(".ui-cmth__load")!;
     el.addEventListener("tc-load-more", (e) => e.preventDefault(), { once: true });
     btn().click();
@@ -225,11 +223,11 @@ describe("tc-commit-history", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; width: 560px`;
       wrap.setAttribute("data-tc-theme", theme);
-      wrap.innerHTML = `<tc-commit-history look="standard" branch="main" has-more></tc-commit-history><tc-commit-history look="clean" heading=""></tc-commit-history>`;
+      wrap.innerHTML = `<tc-commit-history branch="main" has-more></tc-commit-history><tc-commit-history heading=""></tc-commit-history>`;
       const els = [...wrap.querySelectorAll<TcCommitHistory>("tc-commit-history")];
       for (const el of els) Object.assign(el, { commits: COMMITS, now: NOW });
       els[0].selected = [COMMITS[0].sha, COMMITS[2].sha];

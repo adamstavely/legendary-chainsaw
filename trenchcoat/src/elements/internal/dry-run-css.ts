@@ -1,6 +1,6 @@
 /* The styles of <tc-dry-run> (dry-run.ts), kept apart so the element stays within its size budget */
 export const dryRunCss = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="dry"] {
+[data-ui="dry"] {
   --tc-dry-spin: 900ms;
   position: relative;
   box-sizing: border-box;
@@ -14,10 +14,8 @@ export const dryRunCss = /* css */ `
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dry"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dry__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dry"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dry__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="dry"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-dry__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="dry"] *, [data-ui="dry"] *::before, [data-ui="dry"] *::after { box-sizing: border-box; }
 :where([data-ui="dry"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="dry"]) :is(p, h4, ul) { margin: 0; padding: 0; }

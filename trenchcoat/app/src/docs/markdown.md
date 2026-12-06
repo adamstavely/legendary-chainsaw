@@ -41,10 +41,9 @@ the end of the text. Raw HTML is never injected – `<b>` shows as the text "<b>
 9. **Link** `.ui-md__link`
 10. **Caret** `.ui-md__caret` – while streaming
 
-## Looks
+## Appearance
 
-Frameless in both looks – it's prose for the page's own card or chat bubble. Standard sets headings in the semibold
-weight, Clean in the look's strong weight. Component tokens: `--tc-md-quote-bar` (the quote's bar, 3 px) and
+Frameless – it's prose for the page's own card or chat bubble, with headings in the strong weight. Component tokens: `--tc-md-quote-bar` (the quote's bar, 3 px) and
 `--tc-md-check` (the task checkbox, 14 px).
 
 ## Keyboard
@@ -67,7 +66,7 @@ is `aria-busy`, so screen readers wait for the answer to settle before reading i
 - Pass the Markdown as the model wrote it; don't pre-render it to HTML.
 - Use `heading-offset="1"` (or 2) when the Markdown sits under the page's own headings, so `#` doesn't become a second h1.
 - Turn on `breaks` for chat, where a single newline means a new line.
-- Images need alt text in the Markdown (`![Sites by region](map.png)`); without it the image is treated as decoration.
+- Images need alt text in the Markdown – the words in `![…]` before the image's address; without it the image is treated as decoration.
 
 ## Do
 

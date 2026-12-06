@@ -18,7 +18,7 @@ import { formatDate } from "./internal/util";
  *   · Re-run simulation fires a cancelable tc-resimulate; unprevented, the status turns "simulating" until the page
  *     passes fresh `effects` and sets it back to "ready"
  *   · the effects that open are one tab stop: ↑ / ↓ / Home / End move, Enter or Space opens; `expanded` is controllable
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-dry-run heading="Archive 2019 survey datasets" .effects=${[{ id: "a", kind: "delete", target: "…" }]}></tc-dry-run>
  */
