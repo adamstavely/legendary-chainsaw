@@ -49,7 +49,7 @@ export const markMatches = (p: string, text: string, query: string) => {
 
 /** How the chats under Pinned are grouped */
 export type ChatGroupBy = "date" | "project" | "status" | "folder";
-export type ChatGroupKind = "pinned" | "folder" | "date" | "project" | "status" | "other";
+export type ChatGroupKind = "pinned" | "folder" | "date" | "project" | "status" | "other" | "messages";
 export type ChatGroup<C> = { key: string; label: string; kind: ChatGroupKind; items: C[]; total: number };
 
 /** What grouping reads from a chat */
@@ -65,14 +65,18 @@ const monthLabel = (ms: number, now: number, locale: string | undefined) => {
   return (d.getFullYear() === new Date(now).getFullYear() ? f.sameYear : f.otherYear).format(d);
 };
 
+/** A search matches the title, and a session's project, branch and detail */
+export const chatMatches = (c: Groupable, q: string) => !q || [c.title, c.project, c.branch, c.detail].some((x) => x?.toLowerCase().includes(q));
+
 /**
  * The groups, in order: Pinned, then by `by` – "date": the folders, then Today, Yesterday, Previous 7 days, Previous
  * 30 days and one per month; "folder": the folders, then No folder; "project": one per project A–Z, then Other;
  * "status": needs you, running, failed, idle, done, then Other. Newest first inside each. While searching, a group
  * holds only the matches but keeps its whole count in `total`; a group with no match goes (an empty folder stays
- * while not searching).
+ * while not searching). `keep` hides chats from the matches (a tag filter) without leaving the counts; `narrow`
+ * (default: searching) hides empty folders.
  */
-export function chatGroups<C extends Groupable>(o: { chats: readonly C[]; folders: readonly { id: string; label: string }[]; query: string; now: number; by: ChatGroupBy; locale?: string }): ChatGroup<C>[] {
+export function chatGroups<C extends Groupable>(o: { chats: readonly C[]; folders: readonly { id: string; label: string }[]; query: string; now: number; by: ChatGroupBy; locale?: string; keep?: (c: C) => boolean; narrow?: boolean }): ChatGroup<C>[] {
   const { now, by } = o;
   const n = new Date(now);
   const day = (back: number) => new Date(n.getFullYear(), n.getMonth(), n.getDate() - back).getTime();
@@ -90,7 +94,7 @@ export function chatGroups<C extends Groupable>(o: { chats: readonly C[]; folder
   };
   for (const { c, t } of sorted) {
     // A search matches the title, and a session's project, branch and detail
-    const match = !q || [c.title, c.project, c.branch, c.detail].some((x) => x?.toLowerCase().includes(q));
+    const match = (!o.keep || o.keep(c)) && chatMatches(c, q);
     if (c.pinned) add("pinned", "Pinned", "pinned", c, match);
     else if (byFolder && c.folder && folderIds.has(c.folder)) add(`folder:${c.folder}`, "", "folder", c, match);
     else if (by === "folder") add("other", "No folder", "other", c, match);
@@ -116,7 +120,7 @@ export function chatGroups<C extends Groupable>(o: { chats: readonly C[]; folder
       const key = `folder:${f.id}`;
       const g = all.get(key);
       // Searching hides folders without a match; otherwise an empty folder still shows
-      if (!q || g?.items.length) groups.push({ key, label: f.label, kind: "folder", items: g?.items ?? [], total: g?.total ?? 0 });
+      if (!(o.narrow ?? q) || g?.items.length) groups.push({ key, label: f.label, kind: "folder", items: g?.items ?? [], total: g?.total ?? 0 });
     }
   const rank = (g: ChatGroup<C>) => (g.kind === "other" ? 1 : 0);
   const rest = [...all.values()].filter((g) => g.kind !== "pinned" && g.kind !== "folder" && g.items.length);

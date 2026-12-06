@@ -9,7 +9,7 @@
 Two models answer the same prompt side by side, streaming together – then A is better, B is better or a tie, with a reason
 
 - **Element:** `<tc-answer-arena>`
-- **Size:** 10.5 KB gzip · 34.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 40.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -32,17 +32,21 @@ B is better, or a tie – and then pick a reason. In blind mode the model names 
 until the vote, so people judge the answers, not the brands. It collects preferences for evaluating models, prompts
 or settings without leaving the product.
 
-Give it three or four answers and it compares them all: the answers sit side by side as columns while each has about
-230 px, and below that become a pager – a tab per answer, or a swipe on touch. The vote turns into “pick the best”:
-one “A is best” per answer, “All equally good” and “All bad”, then a reason. The tc-value-change detail names the
-winning answer as `winnerId` – its `id`, or its model's name.
+Give it three to six answers and it compares them all: three or four sit side by side as columns, five or six in a
+grid of three, while each has about 230 px – below that they become a pager, a tab per answer, or a swipe on touch.
+The vote turns into “pick the best”: one “A is best” per answer, “All equally good” and “All bad”, then a reason. The
+tc-value-change detail names the winning answer as `winnerId` – its `id`, or its model's name.
+
+With `rank`, picking the best opens **Your ranking**: every answer in order, best first, which people reorder with
+Alt + ↑ ↓ or the move buttons. Moving another answer to the top makes it the winner. The vote carries the order as
+`ranking` (letters, best first) and the detail as `rankingIds` (each answer's `id`, or its model).
 
 ### When to use
 
 - Collecting people's preferences between two models, two prompts or two settings on real tasks.
 - Blind comparisons, where knowing the model would bias the vote.
 - Showing two answers to the same question when the difference is the point.
-- Picking the best of three or four models, prompts or settings on the same task.
+- Picking the best of three to six models, prompts or settings on the same task – and, with `rank`, ordering them all.
 
 ### When not to use
 
@@ -56,15 +60,17 @@ winning answer as `winnerId` – its `id`, or its model's name.
 
 2. **Answer** `.ui-arena__pane` – one side's answer, streaming with a caret, and a meta line once done
 3. **Model** `.ui-arena__head` – the side's glyph and name – “Model A” in blind mode until the vote
-4. **Vote** `.ui-arena__votes` – A is better, Tie, B is better; with three or four answers, one “X is best” each, All equally good and All bad
+4. **Vote** `.ui-arena__votes` – A is better, Tie, B is better; with three or more answers, one “X is best” each, All equally good and All bad
 5. **Reasons** `.ui-arena__reasons` – why, offered once there's a vote
-6. **Tabs** `.ui-arena__tabs` – three or four answers on a narrow screen: one tab per answer, with its name once revealed
+6. **Ranking** `.ui-arena__rank` – with `rank`, every answer in order once the best is picked: its place, a button with its letter and name, and move up / move down
+7. **Tabs** `.ui-arena__tabs` – three or more answers on a narrow screen: one tab per answer, with its name once revealed
 
 ## Appearance
 
-One white card split by hairlines: the prompt as the header row on top, the answers side by side, the vote as the last
-row. Two answers stack in containers narrower than 560 px. Three or four answers stay columns while each has about 230
-px, then show one at a time behind the tabs; with them the arena may grow to 1200 px wide.
+One white card split by hairlines: the prompt as the header row on top, the answers side by side, the vote as the
+last row. Two answers stack in containers narrower than 560 px. Three or four answers stay columns, five or six
+a grid of three, while each has about 230 px, then show one at a time behind the tabs; with them the arena may grow
+to 1200 px wide. The ranking's first place takes the selected fill, like the vote it came from.
 
 ## Usage
 
@@ -117,9 +123,11 @@ export function PickTheBest({ answers }: { answers: { id: string; model: string;
       blind
       answers={answers}
       value={vote}
-      onChange={(next, winnerId) => {
+      rank
+      onChange={(next, winnerId, rankingIds) => {
         setVote(next);
         if (winnerId) console.log("Best:", winnerId);
+        if (rankingIds) console.log("Ranking:", rankingIds.join(" › "));
       }}
     />
   );
@@ -198,9 +206,10 @@ export class AnswerArenaExample {
 | Property | Attribute | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `prompt` | `prompt` | `string` | `""` | The prompt both models answered |
-| `answers` | – | `ArenaAnswer[]` | `[]` | The answers: A first, then B – two for a head-to-head, three or four to pick the best (more than four are left out) |
+| `answers` | – | `ArenaAnswer[]` | `[]` | The answers: A first, then B – two for a head-to-head, three to six to pick the best (more than six are left out) |
 | `value` | – | `ArenaVote \| null` | `null` | The vote (null: none yet). Changed by the element unless a tc-value-change listener calls preventDefault() |
 | `blind` | `blind` | `boolean` | `false` | Hide the model names until there's a vote |
+| `rank` | `rank` | `boolean` | `false` | With three or more answers: picking the best opens a ranking of them all, carried in the vote as `ranking` |
 | `question` | `question` | `string` | `"Which answer is better?"` | The question over the vote |
 | `reasons` | – | `array` | `["More accurate", "Easier to follow", "More complete", "Better tone"]` | Reasons offered after A or B wins |
 | `tieReasons` | – | `array` | `["Both good", "Both wrong", "Too close to call"]` | Reasons offered after a tie |
@@ -214,9 +223,9 @@ export class AnswerArenaExample {
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | The vote changed (`{ value: ArenaVote \| null, winnerId? }`: ArenaValueChange); cancelable – prevent it to keep `value` (controlled use) |
 
-#### Design tokens it reads (73)
+#### Design tokens it reads (69)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-avatar-font-weight`, `--tc-avatar-radius-agent`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-avatar-font-weight`, `--tc-avatar-radius-agent`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`
 
 ## Frameworks
 
@@ -243,7 +252,7 @@ export class AnswerArenaExample {
 | `allGoodReasons` | `el.allGoodReasons = …;` | `<… allGoodReasons={…} />` | `<tc-answer-arena :allGoodReasons="…">` | `<tc-answer-arena [allGoodReasons]="…">` | `<tc-answer-arena {allGoodReasons}>` |
 | `badReasons` | `el.badReasons = …;` | `<… badReasons={…} />` | `<tc-answer-arena :badReasons="…">` | `<tc-answer-arena [badReasons]="…">` | `<tc-answer-arena {badReasons}>` |
 
-*Also attributes: `prompt`, `blind`, `question`, `hide-icon` – see the API table.*
+*Also attributes: `prompt`, `blind`, `rank`, `question`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -433,10 +442,10 @@ No slots: everything it shows comes from its properties.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `answers` | `ArenaAnswer[]` | The answers: A first, then B – two for a head-to-head, three or four to pick the best |
+| `answers` | `ArenaAnswer[]` | The answers: A first, then B – two for a head-to-head, three to six to pick the best |
 | `value` | `ArenaVote \| null` | The vote – controlled when defined (null: none yet) |
 | `defaultValue` | `ArenaVote \| null` | The vote at first when uncontrolled – null by default |
-| `onChange` | `(vote: ArenaVote \| null, winnerId?: string) => void` | Every change of the vote: a side, a tie or all bad, then a reason – with the winning answer's id (or model) |
+| `onChange` | `(vote: ArenaVote \| null, winnerId?: string, rankingIds?: string[]) => void` | Every change of the vote: a side, a tie or all bad, then a reason – with the winning answer's id (or model) and, with `rank`, every answer's id in order, best first |
 
 *Renamed or hidden on the wrapper: `answers`, `value`, `defaultValue`, `onChange`*
 
@@ -453,9 +462,17 @@ Follows the WAI-ARIA [Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 | Home / End | Moves to the first or last vote button |
 | Enter / Space | Votes; on a reason, picks it or takes it back |
 
-With three or four answers the vote is a radio group: ← → (and Home / End) move between the choices and choose as
+With three or more answers the vote is a radio group: ← → (and Home / End) move between the choices and choose as
 they move, as radio buttons do. On the pager's tabs, ← → Home End switch answers and Tab moves on into the shown
 answer.
+
+The ranking is one Tab stop:
+
+| Key | What it does |
+|---|---|
+| ↑ / ↓ | Moves between the answers in the ranking |
+| Home / End | Moves to the first or last place |
+| Alt + ↑ / Alt + ↓ | Moves the focused answer one place up or down – to the top makes it the winner |
 
 The vote buttons stay `aria-disabled` until every answer is done.
 
@@ -467,10 +484,14 @@ better.” – in blind mode followed by the names (“A was Atlas, B was Nova.�
 buttons are a toolbar named by the question, each `aria-pressed`; the reasons are a group named “Why?” of
 `aria-pressed` buttons. The winning side is marked “Preferred”.
 
-With three or four answers the status says “All answers are in.”, the vote is a `radiogroup` of `radio` buttons
+With three or more answers the status says “All answers are in.”, the vote is a `radiogroup` of `radio` buttons
 named by the question (“Which answer is best?”), and blind mode names every model after the vote (“A was Atlas, B
 was Nova, C was Lumen.”). On narrow screens the answers are a `tablist` of tabs named “Answer A”… – “(preferred)” on
 the winner, “(writing)” while one streams – each controlling its answer's `tabpanel`.
+
+The ranking is an ordered list named “Your ranking”. Each answer's button says its letter, name and place (“B
+Nova, 2nd of 4”) and is described by the keys that move it; moving says where it went (“B moved to 1st of 4.”). The
+move buttons are named “Move B up” and “Move B down”, `aria-disabled` at the ends.
 
 ### Every component
 
@@ -510,7 +531,7 @@ the winner, “(writing)” while one streams – each controlling its answer's 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/arena-parts, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -520,15 +541,16 @@ the winner, “(writing)” while one streams – each controlling its answer's 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.3 KB | 7.9 KB |
+| **This component alone** | 24.0 KB | 8.0 KB |
 | Lit · the library every element is built on, the parts it uses | 15.7 KB | – |
+| `internal/arena-parts` · Shared Trenchcoat code | 7.9 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **34.5 KB** | **10.5 KB** |
-| With Lit – the first component on a page | 51.1 KB | 16.2 KB |
+| **Added to a page that already has Lit** | **40.9 KB** | **12.0 KB** |
+| With Lit – the first component on a page | 57.5 KB | 17.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -536,11 +558,11 @@ the winner, “(writing)” while one streams – each controlling its answer's 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of reasons replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | reasons: first render, 38 nodes; update 0.1 ms |
-| 1,000 items | 0.8 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| First render | **2.4 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of reasons replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| 1,000 items | 2.3 ms | reasons: first render, 38 nodes; update 0.4 ms |
 
 What it renders doesn't grow with reasons (tested to 1,000 items).
 
@@ -563,7 +585,7 @@ What it renders doesn't grow with reasons (tested to 1,000 items).
 - Show the prompt as people wrote it; don't summarise it.
 - Keep `question` neutral – “Which answer is better?” – rather than leading.
 - Offer three to five `reasons`, each a short quality: “More accurate”, “Easier to follow”. Ties get their own `tieReasons`.
-- With three or four answers, “All equally good” offers `allGoodReasons` and “All bad” offers `badReasons`.
+- With three or more answers, “All equally good” offers `allGoodReasons` and “All bad” offers `badReasons`.
 - Give each answer an `id` when the model's name isn't what your records use – `winnerId` reports it.
 - Use `meta` for facts people may weigh, e.g. “1.8s · 212 tokens” – leave it out in blind tests where it would give a model away.
 
@@ -577,7 +599,8 @@ What it renders doesn't grow with reasons (tested to 1,000 items).
 
 ### Don't
 
-- Don't compare more than four answers here – past four, run an evaluation with `eval-scorecard`.
+- Don't compare more than six answers here – past six, run an evaluation with `eval-scorecard`.
+- Don't ask for a ranking with two answers – the vote already is one; `rank` only applies to three or more.
 - Don't let people vote before both answers are complete – the component holds the vote until then.
 - Don't format answers with HTML – they're plain text with paragraphs, `- ` lists and `**bold**`.
 

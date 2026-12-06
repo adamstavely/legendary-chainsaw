@@ -1302,3 +1302,246 @@ describe("tc-approval-card: requests", () => {
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 });
+
+describe("tc-approval-card: blast radius, reversibility, payment and a delayed run", () => {
+  const BLAST = {
+    groups: [
+      { label: "survey sites", count: 1240 },
+      { label: "published figures", count: 3 },
+    ],
+    sample: ["Harbor Point", "Stillwater Fen", "Kestrel Ridge", "North Mere"],
+    sampleOf: 1240,
+    noun: "records",
+  };
+  const PAYMENT = {
+    merchant: "Fieldstone Outfitters",
+    currency: "USD",
+    items: [
+      { label: "Water samplers ×6", amount: 1170 },
+      { label: "Shipping", amount: 24 },
+    ],
+    card: "Visa 4242 4242 4242 4242",
+  };
+  /** A button's accessible text: its words without the shortcut chip */
+  const named = (b: Element | null | undefined) => (b ? [...b.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE || (n instanceof HTMLElement && n.tagName !== "KBD")).map((n) => n.textContent).join("").replace(/\s+/g, " ").trim() : "");
+
+  test("nothing new shows unless it's set", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Send campaign email" risk="high"></tc-approval-card>`);
+    expect(el.querySelector(".ui-ap__rev, .ui-ap__rev-note, .ui-ap__blast, .ui-ap__pay, .ui-ap__total")).toBeNull();
+    btn(el, "Approve")!.click();
+    await settle();
+    expect(el.querySelector(".ui-ap__cancel-run")).toBeNull();
+  });
+
+  test("reversibility: a tag with an icon and a word beside the risk, and its line – the default or the page's", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Reclassify sites" risk="high" reversibility="irreversible"></tc-approval-card>`);
+    const tag = el.querySelector(".ui-ap__rev")!;
+    expect(tag.textContent!.trim()).toBe("Irreversible");
+    expect(tag.getAttribute("data-rev")).toBe("irreversible");
+    expect(tag.querySelector("svg")!.getAttribute("aria-hidden")).toBe("true");
+    expect(tag.parentElement!.querySelector(".ui-ap__risk")).not.toBeNull();
+    expect(el.querySelector(".ui-ap__rev-note")!.textContent).toBe("It can't be undone once it runs.");
+    el.reversibility = "partial";
+    el.reversibilityNote = "The order can be cancelled until it ships.";
+    el.extrasLabels = { partial: "Partly undoable" };
+    await settle();
+    expect(el.querySelector(".ui-ap__rev")!.textContent!.trim()).toBe("Partly undoable");
+    expect(el.querySelector(".ui-ap__rev-note")!.textContent).toBe("The order can be cancelled until it ships.");
+    cleanup();
+  });
+
+  test("blast radius: the counts, a sample with 'and N more', and the total on Approve and Deny", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Reclassify sites" .blastRadius=${BLAST}></tc-approval-card>`);
+    const groups = [...el.querySelectorAll(".ui-ap__blast-group")].map((g) => g.textContent!.replace(/\s+/g, " ").trim());
+    expect(groups).toEqual(["1,240 survey sites", "3 published figures"]);
+    expect([...el.querySelectorAll(".ui-ap__blast-item")].map((i) => i.textContent)).toEqual(BLAST.sample);
+    expect(el.querySelector(".ui-ap__blast-more")!.textContent).toBe("and 1,236 more");
+    expect(el.querySelector(".ui-ap__blast-label")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Affects 1,243 records:");
+    expect(named(el.querySelector(".ui-ap__approve"))).toBe("Approve 1,243 records");
+    expect(named(el.querySelector(".ui-ap__deny"))).toBe("Deny 1,243 records");
+    // Without a sample's population, it's drawn from the total; adjustable: false hides the button
+    el.blastRadius = { groups: BLAST.groups, sample: ["Harbor Point"], adjustable: false };
+    await settle();
+    expect(el.querySelector(".ui-ap__blast-more")!.textContent).toBe("and 1,242 more");
+    expect(el.querySelector(".ui-ap__adjust")).toBeNull();
+    expect(named(el.querySelector(".ui-ap__approve"))).toBe("Approve 1,243 items");
+  });
+
+  test("Adjust scope fires tc-scope-adjust; with allowChanges it opens the note, unless prevented", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Reclassify sites" .blastRadius=${BLAST}></tc-approval-card>`);
+    const seen: unknown[] = [];
+    el.addEventListener("tc-scope-adjust", (e) => seen.push((e as CustomEvent).detail));
+    el.querySelector<HTMLButtonElement>(".ui-ap__adjust")!.click();
+    await settle();
+    expect(seen).toEqual([{ groups: BLAST.groups, total: 1243 }]);
+    expect(el.querySelector(".ui-ap__note")).toBeNull();
+    el.allowChanges = true;
+    await settle();
+    const stop = (e: Event) => e.preventDefault();
+    el.addEventListener("tc-scope-adjust", stop);
+    el.querySelector<HTMLButtonElement>(".ui-ap__adjust")!.click();
+    await settle();
+    expect(el.querySelector(".ui-ap__note")).toBeNull();
+    el.removeEventListener("tc-scope-adjust", stop);
+    el.querySelector<HTMLButtonElement>(".ui-ap__adjust")!.click();
+    await settle();
+    const field = el.querySelector<HTMLTextAreaElement>(".ui-ap__note-field")!;
+    expect(field.value).toBe("Narrow the scope: ");
+    await expect.poll(() => document.activeElement).toBe(field);
+  });
+
+  test("payment: the merchant, the lines and the total in the currency, and the card only ever masked", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Order samplers" locale="en-US" .payment=${PAYMENT}></tc-approval-card>`);
+    expect(el.querySelector(".ui-ap__pay-merchant")!.textContent).toBe("Fieldstone Outfitters");
+    const lines = [...el.querySelectorAll(".ui-ap__pay-line")].map((l) => [l.querySelector("dt")!.textContent, l.querySelector("dd")!.textContent]);
+    expect(lines).toEqual([
+      ["Water samplers ×6", "$1,170.00"],
+      ["Shipping", "$24.00"],
+      ["Total", "$1,194.00"],
+    ]);
+    const card = el.querySelector(".ui-ap__pay-card")!.textContent!;
+    expect(card).toBe("Charged to Visa ···· 4242");
+    expect(el.textContent).not.toContain("4242 4242");
+    el.payment = { ...PAYMENT, total: 1200, card: "Visa ···· 4242" };
+    await settle();
+    expect(el.querySelector(".ui-ap__pay-total dd")!.textContent).toBe("$1,200.00");
+    expect(el.querySelector(".ui-ap__pay-card-name")!.textContent).toBe("Visa ···· 4242");
+  });
+
+  test("executeIn: 'Runs in 3s · Cancel' after Approve, then tc-execute fires once", async () => {
+    fakeTimers();
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Reclassify sites" execute-in="3000"></tc-approval-card>`);
+    let ran = 0;
+    el.addEventListener("tc-execute", () => ran++);
+    btn(el, "Approve")!.click();
+    await updates(el);
+    expect(el.querySelector(".ui-ap__runs")!.textContent).toBe("Runs in 3s");
+    expect(el.querySelector(".ui-ap__resolved")!.hasAttribute("data-running")).toBe(true);
+    expect(el.querySelector('[role="status"]')!.textContent).toBe("Approved: Reclassify sites. Runs in 3 seconds unless cancelled.");
+    await advance(1000);
+    await updates(el);
+    expect(el.querySelector(".ui-ap__runs")!.textContent).toBe("Runs in 2s");
+    await advance(2500);
+    await updates(el);
+    expect(ran).toBe(1);
+    expect(el.querySelector(".ui-ap__cancel-run")).toBeNull();
+    expect(el.querySelector('[role="status"]')!.textContent).toBe("Running: Reclassify sites");
+    await advance(3000);
+    expect(ran).toBe(1);
+    expect(el.dataset.status).toBe("approved");
+  });
+
+  test("Cancel stops the run and puts the request back to pending; prevented, it keeps running", async () => {
+    fakeTimers();
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Reclassify sites" execute-in="5000"></tc-approval-card>`);
+    let ran = 0;
+    const cancels: unknown[] = [];
+    el.addEventListener("tc-execute", () => ran++);
+    el.addEventListener("tc-cancel", (e) => cancels.push((e as CustomEvent).detail));
+    btn(el, "Approve")!.click();
+    await updates(el);
+    await advance(1000);
+    await updates(el);
+    // Prevented: nothing changes
+    const stop = (e: Event) => e.preventDefault();
+    el.addEventListener("tc-cancel", stop);
+    el.querySelector<HTMLButtonElement>(".ui-ap__cancel-run")!.click();
+    await updates(el);
+    expect(el.dataset.status).toBe("approved");
+    expect(el.querySelector(".ui-ap__cancel-run")).not.toBeNull();
+    el.removeEventListener("tc-cancel", stop);
+    el.querySelector<HTMLButtonElement>(".ui-ap__cancel-run")!.click();
+    await updates(el);
+    expect(cancels.length).toBe(2);
+    expect((cancels[1] as { left: number }).left).toBe(4000);
+    expect(el.dataset.status).toBe("pending");
+    await advance(6000);
+    expect(ran).toBe(0);
+    // A new approval counts down again from the start
+    btn(el, "Approve")!.click();
+    await updates(el);
+    expect(el.querySelector(".ui-ap__runs")!.textContent).toBe("Runs in 5s");
+    await advance(5500);
+    expect(ran).toBe(1);
+  });
+
+  test("with the page's clock (`now`), the run counts down on it", async () => {
+    const t0 = Date.UTC(2026, 10, 6, 14, 0);
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Order samplers" execute-in="10000" .now=${t0}></tc-approval-card>`);
+    let ran = 0;
+    el.addEventListener("tc-execute", () => ran++);
+    btn(el, "Approve")!.click();
+    await settle();
+    expect(el.querySelector(".ui-ap__runs")!.textContent).toBe("Runs in 10s");
+    el.now = t0 + 4200;
+    await settle();
+    expect(el.querySelector(".ui-ap__runs")!.textContent).toBe("Runs in 6s");
+    el.now = t0 + 10_000;
+    await settle();
+    await expect.poll(() => ran).toBe(1);
+    expect(el.querySelector(".ui-ap__runs")).toBeNull();
+  });
+
+  test("React wrapper: onScopeAdjust (true handles it), onExecute and onRunCancel", async () => {
+    fakeTimers();
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const calls: string[] = [];
+    await act(async () =>
+      root.render(
+        React.createElement(ApprovalCard, {
+          title: "Reclassify sites",
+          blastRadius: BLAST,
+          allowChanges: true,
+          executeIn: 2000,
+          onScopeAdjust: ({ total }) => {
+            calls.push(`adjust ${total}`);
+            return true;
+          },
+          onExecute: () => calls.push("execute"),
+          onRunCancel: () => calls.push("cancel"),
+        }),
+      ),
+    );
+    const el = host.querySelector<TcApprovalCard>("tc-approval-card")!;
+    await updates(el);
+    el.querySelector<HTMLButtonElement>(".ui-ap__adjust")!.click();
+    await updates(el);
+    expect(el.querySelector(".ui-ap__note")).toBeNull();
+    el.querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await updates(el);
+    el.querySelector<HTMLButtonElement>(".ui-ap__cancel-run")!.click();
+    await updates(el);
+    expect(el.dataset.status).toBe("pending");
+    el.querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await updates(el);
+    await act(async () => advance(2500));
+    expect(calls).toEqual(["adjust 1243", "cancel", "execute"]);
+    await act(async () => root.unmount());
+  });
+
+  test("axe: every new part, and a running row, in both themes", async () => {
+    const wrap = document.body.appendChild(document.createElement("div"));
+    for (const theme of ["light", "dark"]) {
+      const box = document.createElement("div");
+      box.dataset.tcTheme = theme;
+      box.style.cssText = "padding: 16px; background: var(--tc-surface-base)";
+      for (const reversibility of ["reversible", "partial", "irreversible"]) {
+        const card = document.createElement("tc-approval-card");
+        Object.assign(card, { heading: "Reclassify sites", risk: "high", reversibility, blastRadius: BLAST, payment: PAYMENT, allowChanges: true });
+        box.append(card);
+      }
+      const running = document.createElement("tc-approval-card");
+      Object.assign(running, { heading: "Order samplers", executeIn: 60_000, payment: PAYMENT });
+      box.append(running);
+      wrap.append(box);
+    }
+    await settle(wrap);
+    for (const el of wrap.querySelectorAll<TcApprovalCard>("tc-approval-card")) if (el.executeIn) el.querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await settle(wrap);
+    expect(wrap.querySelectorAll(".ui-ap__cancel-run").length).toBe(2);
+    await finish(wrap);
+    const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});

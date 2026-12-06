@@ -4,7 +4,7 @@ import type { TcAnswerArena, ArenaValueChange } from "@adamstavely/trenchcoat/an
 import "@adamstavely/trenchcoat/answer-arena";
 
 /**
- * <tc-answer-arena> for Angular: Two to four models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.
+ * <tc-answer-arena> for Angular: Two to six models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.
  * 
  * imports: [AnswerArena] in a standalone component – no CUSTOM_ELEMENTS_SCHEMA, and bindings are type-checked.
  */
@@ -19,7 +19,7 @@ export class AnswerArena {
   @Input() set prompt(v: TcAnswerArena["prompt"]) {
     this.#el.prompt = v;
   }
-  /** The answers: A first, then B – two for a head-to-head, three or four to pick the best (more than four are left out) */
+  /** The answers: A first, then B – two for a head-to-head, three to six to pick the best (more than six are left out) */
   @Input() set answers(v: TcAnswerArena["answers"]) {
     this.#el.answers = v;
   }
@@ -30,6 +30,10 @@ export class AnswerArena {
   /** Hide the model names until there's a vote */
   @Input() set blind(v: TcAnswerArena["blind"] | "" | "true" | "false") {
     this.#el.blind = typeof v === "string" ? v !== "false" : v;
+  }
+  /** With three or more answers: picking the best opens a ranking of them all, carried in the vote as `ranking` */
+  @Input() set rank(v: TcAnswerArena["rank"] | "" | "true" | "false") {
+    this.#el.rank = typeof v === "string" ? v !== "false" : v;
   }
   /** The question over the vote */
   @Input() set question(v: TcAnswerArena["question"]) {

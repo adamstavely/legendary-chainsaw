@@ -17,6 +17,27 @@
       "type": "number",
       "description": "Increment used by the native controls."
     },
+    "ticks": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SliderTick"
+          }
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "Marks under the track: true for every step, a number for a mark every that many units, or a list of { value, label } stops"
+    },
+    "snap": {
+      "type": "boolean",
+      "description": "Land on the nearest mark when the slider is let go, and move from mark to mark with the arrow keys"
+    },
     "label": {
       "type": "string",
       "description": "Visible heading or field label."
@@ -46,5 +67,23 @@
       "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)"
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "definitions": {
+    "SliderTick": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "A mark under the track, with optional words under it"
+    }
+  }
 }

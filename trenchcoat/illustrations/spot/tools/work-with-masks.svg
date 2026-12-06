@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-work-with-masks">
+  <title>Work with Masks</title>
+  <defs>
+    <filter id="tcs-tools-work-with-masks-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
+    <style>
+    svg.tcs-tools-work-with-masks:root{color-scheme:light dark}
+    :where(.dark,[data-theme="dark"],[data-tc-theme="dark"]) .tcs-tools-work-with-masks{color-scheme:dark}
+    :where(.light,[data-theme="light"],[data-tc-theme="light"]) .tcs-tools-work-with-masks{color-scheme:light}
+    .tcs-tools-work-with-masks .tile{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#e4e7ec,rgba(255,255,255,0.1))}
+    .tcs-tools-work-with-masks .line{stroke:light-dark(#e6e9ee,#44464d)}
+    .tcs-tools-work-with-masks .sub-box{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#c9ced6,#5c5f67)}
+    .tcs-tools-work-with-masks .mark{fill:light-dark(#dce8fb,#263a5c);stroke:light-dark(#8fb0e8,#6f93d1)}
+    .tcs-tools-work-with-masks .ink{stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-tools-work-with-masks .ink-fill{fill:light-dark(#2f5ea8,#cfdffb);stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-tools-work-with-masks .ink-box{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-tools-work-with-masks .glow{fill:light-dark(rgba(120,160,230,0.22),rgba(120,160,230,0.11))}
+    </style>
+  </defs>
+  <ellipse class="glow" cx="100" cy="154" rx="52" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-work-with-masks-glow)"/>
+  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
+  <clipPath id="tcs-tools-work-with-masks-clip"><circle cx="118" cy="94" r="30"/></clipPath>
+  <rect class="sub-box" x="46" y="62" width="76" height="62" rx="8" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="line" style="stroke-width:3" d="M52 116 L74 92 L88 106 L98 98 L116 116" fill="none" stroke="#e6e9ee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#tcs-tools-work-with-masks-clip)">
+  <rect class="mark" x="46" y="62" width="76" height="62" rx="8" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ink" style="stroke-width:3" d="M52 116 L74 92 L88 106 L98 98 L116 116" fill="none" stroke="#2f5ea8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="ink-fill" cx="104" cy="78" r="5" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle class="ink" style="stroke-width:2.5;stroke-dasharray:5 5" cx="118" cy="94" r="30" fill="none" stroke="#2f5ea8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="ink-box" style="stroke-width:2.5" cx="148" cy="94" r="3.5" fill="#ffffff" stroke="#2f5ea8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

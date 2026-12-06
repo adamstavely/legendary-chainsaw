@@ -48,6 +48,9 @@
         "ended": {
           "type": "number"
         },
+        "context": {
+          "$ref": "#/definitions/TreeAgentContext"
+        },
         "children": {
           "type": "array",
           "items": {
@@ -79,6 +82,34 @@
       "type": "boolean",
       "description": "The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer)"
     },
+    "lastHandoff": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "at": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "at"
+      ],
+      "additionalProperties": false,
+      "description": "The latest handoff between two agents: a light runs from one to the other and the receiving card says so. A new `at` replays it"
+    },
+    "steerable": {
+      "type": "boolean",
+      "description": "Every agent that isn't done gets a Steer button: pause, resume, approve, retry or a message, as tc-steer"
+    },
     "hideIcon": {
       "type": "boolean",
       "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
@@ -96,6 +127,23 @@
         "stopped",
         "waiting"
       ]
+    },
+    "TreeAgentContext": {
+      "type": "object",
+      "properties": {
+        "used": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "used",
+        "limit"
+      ],
+      "additionalProperties": false,
+      "description": "How full an agent's context window is, in tokens"
     },
     "TreeAgent": {
       "type": "object",
@@ -141,6 +189,10 @@
         },
         "ended": {
           "type": "number"
+        },
+        "context": {
+          "$ref": "#/definitions/TreeAgentContext",
+          "description": "How full its context window is – a thin meter under the task"
         },
         "children": {
           "type": "array",

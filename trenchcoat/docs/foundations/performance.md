@@ -12,10 +12,10 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 2650.5 KB | 10083.3 KB | 10.5 KB |
+| [generated-ui](../components/generated-ui.md) | 2667.8 KB | 10141.3 KB | 10.5 KB |
 | [small-multiples](../components/small-multiples.md) | 163.7 KB | 506.3 KB | 5.9 KB |
+| [ai-side-pane](../blocks/ai-side-pane.md) | 161.8 KB | 616.2 KB | 11.1 KB |
 | [chart](../components/chart.md) | 160.4 KB | 497.0 KB | 2.4 KB |
-| [ai-side-pane](../blocks/ai-side-pane.md) | 159.6 KB | 608.5 KB | 11.1 KB |
 | [ai-workspace](../blocks/ai-workspace.md) | 94.8 KB | 362.9 KB | 13.6 KB |
 | [writing-assistant](../components/writing-assistant.md) | 89.5 KB | 335.0 KB | 7.6 KB |
 | [chat-composer](../components/chat-composer.md) | 79.7 KB | 302.2 KB | 29.4 KB |
@@ -30,7 +30,7 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 | [retrieval-inspector](../components/retrieval-inspector.md) | 7.9 ms | 0.7 ms | 1336 |
 | [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 7 ms | 1.8 ms | 1049 |
 | [network-graph](../components/network-graph.md) | 7 ms | 4.2 ms | 161 |
-| [memory-panel](../components/memory-panel.md) | 5.1 ms | 0.9 ms | 306 |
+| [memory-panel](../components/memory-panel.md) | 5.1 ms | 1 ms | 345 |
 | [fan-out-grid](../components/fan-out-grid.md) | 4.8 ms | 0.9 ms | 180 |
 | [json-viewer](../components/json-viewer.md) | 4.8 ms | 1.3 ms | 461 |
 

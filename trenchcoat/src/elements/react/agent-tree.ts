@@ -1,9 +1,9 @@
 import * as React from "react";
-import { type AgentTreeResolution, type TreeAgent as ElementTreeAgent } from "../agent-tree";
+import { type AgentTreeResolution, type AgentTreeSteer, type AgentTreeSteerAction, type TreeAgent as ElementTreeAgent } from "../agent-tree";
 import { h, isNode, useStaged } from "./internal";
 import { RawAgentTree } from "./raw/agent-tree";
 
-export type { TreeAgentStatus } from "../agent-tree";
+export type { AgentTreeHandoff, AgentTreeSteerAction, TreeAgentContext, TreeAgentStatus } from "../agent-tree";
 
 /** React nodes in place of elements: the avatar and the tool marks */
 export type TreeAgent = Omit<ElementTreeAgent, "avatar" | "tools" | "children"> & {
@@ -15,7 +15,7 @@ export type TreeAgent = Omit<ElementTreeAgent, "avatar" | "tools" | "children"> 
 };
 
 type RawAgentTreeProps = React.ComponentProps<typeof RawAgentTree>;
-export type AgentTreeProps = Omit<RawAgentTreeProps, "root" | "heading" | "collapsed" | "resolver" | "selectable" | "onTcCollapsedChange" | "onTcSelect" | "onSelect"> & {
+export type AgentTreeProps = Omit<RawAgentTreeProps, "root" | "heading" | "collapsed" | "resolver" | "selectable" | "onTcCollapsedChange" | "onTcSelect" | "onSelect" | "onTcSteer"> & {
   /** The orchestrator, with its sub-agents nested in `children` – the whole run as one tree */
   root: TreeAgent;
   /** Ids of folded branches. Controlled when defined; otherwise the component keeps them, starting from
@@ -30,13 +30,16 @@ export type AgentTreeProps = Omit<RawAgentTreeProps, "root" | "heading" | "colla
   onResolve?: (agent: TreeAgent, action: AgentTreeResolution) => void | Promise<unknown>;
   /** A click on a card – e.g. to open its log */
   onSelect?: (agent: TreeAgent) => void;
+  /** An action from a card's Steer window: pause, resume, approve, retry or a message (with what was typed). Given, the
+   *  cards get Steer buttons (unless `steerable` is false). Return false to keep the window open */
+  onSteer?: (agent: TreeAgent, action: AgentTreeSteerAction, message: string) => void | boolean;
   /** The heading, and the tree list's name (default "Agents") */
   title?: string;
 };
 
 const NONE: string[] = [];
 
-export function AgentTree({ root, collapsed, defaultCollapsed = NONE, onCollapsedChange, onResolve, onSelect, title = "Agents", ...props }: AgentTreeProps) {
+export function AgentTree({ root, collapsed, defaultCollapsed = NONE, onCollapsedChange, onResolve, onSelect, onSteer, steerable, title = "Agents", ...props }: AgentTreeProps) {
   // Avatars and tool marks given as React nodes render in a hidden staging box; the element clones their DOM
   const marks: [string, React.ReactNode][] = [];
   const collect = (a: TreeAgent) => {
@@ -69,6 +72,7 @@ export function AgentTree({ root, collapsed, defaultCollapsed = NONE, onCollapse
     heading: title,
     collapsed: collapsed ?? last.current,
     selectable: !!onSelect,
+    steerable: steerable ?? !!onSteer,
     resolver: onResolve ? (agent: ElementTreeAgent, action: AgentTreeResolution) => onResolve(original.get(agent.id) ?? (agent as TreeAgent), action) : undefined,
     onTcCollapsedChange: (e: CustomEvent<{ collapsed: string[] }>) => {
       if (collapsed !== undefined) e.preventDefault();
@@ -76,5 +80,10 @@ export function AgentTree({ root, collapsed, defaultCollapsed = NONE, onCollapse
       onCollapsedChange?.(e.detail.collapsed);
     },
     onTcSelect: onSelect ? (e: CustomEvent<{ agent: ElementTreeAgent }>) => onSelect(original.get(e.detail.agent.id) ?? (e.detail.agent as TreeAgent)) : undefined,
+    onTcSteer: onSteer
+      ? (e: CustomEvent<AgentTreeSteer>) => {
+          if (onSteer(original.get(e.detail.agentId) ?? (e.detail.agent as TreeAgent), e.detail.action, e.detail.message) === false) e.preventDefault();
+        }
+      : undefined,
   }));
 }

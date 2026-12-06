@@ -9,7 +9,7 @@
 A model's answer drawn as real components – tables, charts, metrics, forms and callouts from a spec, checked as it arrives, with plain text for anything unknown
 
 - **Element:** `<tc-generated-ui>`
-- **Size:** 2650.5 KB gzip · 10083.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 2667.8 KB gzip · 10141.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -346,8 +346,11 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `internal/facets` · Shared Trenchcoat code | 17.1 KB | – |
 | `internal/chart/spec` · Shared Trenchcoat code | 17.0 KB | – |
 | `internal/approval-stack` · Shared Trenchcoat code | 16.3 KB | – |
+| `internal/approval-extras` · Shared Trenchcoat code | 15.4 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.6 KB | – |
+| `internal/chat-history-parts` · Shared Trenchcoat code | 12.1 KB | – |
 | `internal/fan-out-report` · Shared Trenchcoat code | 11.9 KB | – |
+| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.5 KB | – |
 | `internal/text-details/identifier` · Shared Trenchcoat code | 11.1 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 10.4 KB | – |
 | `internal/progress-css` · Shared Trenchcoat code | 10.0 KB | – |
@@ -357,10 +360,12 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `internal/popover` · Shared Trenchcoat code | 9.3 KB | – |
 | `internal/progress-steps` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/memory-panel-parts` · Shared Trenchcoat code | 9.0 KB | – |
 | `internal/gauge-parts` · Shared Trenchcoat code | 8.5 KB | – |
 | `internal/text-details/entity` · Shared Trenchcoat code | 8.5 KB | – |
 | `internal/mission` · Shared Trenchcoat code | 8.4 KB | – |
 | `internal/breakdown/ranked` · Shared Trenchcoat code | 8.3 KB | – |
+| `internal/arena-parts` · Shared Trenchcoat code | 7.9 KB | – |
 | `internal/heatmap-layouts` · Shared Trenchcoat code | 6.8 KB | – |
 | `internal/text-details/shared` · Shared Trenchcoat code | 6.5 KB | – |
 | `internal/chart/pie` · Shared Trenchcoat code | 6.4 KB | – |
@@ -377,6 +382,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `internal/chart/parse` · Shared Trenchcoat code | 3.3 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/page-state-actions` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/sankey` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/context-window-kit` · Shared Trenchcoat code | 3.1 KB | – |
@@ -439,11 +445,11 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [review-center](review-center.md) · Element it renders | 74.5 KB | – |
 | [evaluation-dataset-editor](evaluation-dataset-editor.md) · Element it renders | 72.3 KB | – |
 | [region-dach](../illustrations/region-dach.md) · Element it renders | 60.5 KB | – |
-| [memory-panel](memory-panel.md) · Element it renders | 54.3 KB | – |
 | [trace-waterfall](trace-waterfall.md) · Element it renders | 54.2 KB | – |
 | [configuration-release-control](configuration-release-control.md) · Element it renders | 53.7 KB | – |
 | [stepper-form](stepper-form.md) · Element it renders | 52.0 KB | – |
 | [integration-flow](../illustrations/integration-flow.md) · Element it renders | 51.8 KB | – |
+| [memory-panel](memory-panel.md) · Element it renders | 50.9 KB | – |
 | [knowledge-source-manager](knowledge-source-manager.md) · Element it renders | 50.2 KB | – |
 | [tool-configuration](tool-configuration.md) · Element it renders | 49.8 KB | – |
 | [transcript-review](transcript-review.md) · Element it renders | 49.6 KB | – |
@@ -453,7 +459,6 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [eval-scorecard](eval-scorecard.md) · Element it renders | 45.2 KB | – |
 | [playbook-canvas](playbook-canvas.md) · Element it renders | 44.1 KB | – |
 | [model-routing](model-routing.md) · Element it renders | 44.1 KB | – |
-| [approval-card](approval-card.md) · Element it renders | 42.4 KB | – |
 | [conversation-annotation](conversation-annotation.md) · Element it renders | 41.8 KB | – |
 | [ai-answer](ai-answer.md) · Element it renders | 41.7 KB | – |
 | [mcp-connection-manager](mcp-connection-manager.md) · Element it renders | 40.5 KB | – |
@@ -464,21 +469,22 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [agent-plan](agent-plan.md) · Element it renders | 39.0 KB | – |
 | [output-schema-builder](output-schema-builder.md) · Element it renders | 38.9 KB | – |
 | [integration-picker](integration-picker.md) · Element it renders | 38.9 KB | – |
-| [chat-history](chat-history.md) · Element it renders | 38.9 KB | – |
 | [workflow-canvas](workflow-canvas.md) · Element it renders | 38.8 KB | – |
 | [trigger-builder](trigger-builder.md) · Element it renders | 38.5 KB | – |
+| [approval-card](approval-card.md) · Element it renders | 38.3 KB | – |
 | [usage-meter](usage-meter.md) · Element it renders | 38.2 KB | – |
 | [ai-summary](ai-summary.md) · Element it renders | 38.2 KB | – |
 | [mention-picker](mention-picker.md) · Element it renders | 37.8 KB | – |
 | [provider-connection](provider-connection.md) · Element it renders | 37.8 KB | – |
 | [text-annotator](text-annotator.md) · Element it renders | 37.7 KB | – |
-| [agent-tree](agent-tree.md) · Element it renders | 37.4 KB | – |
+| [agent-tree](agent-tree.md) · Element it renders | 36.7 KB | – |
 | [world-map](../illustrations/world-map.md) · Element it renders | 36.6 KB | – |
 | [agent-inbox](agent-inbox.md) · Element it renders | 36.3 KB | – |
 | [combobox](combobox.md) · Element it renders | 36.2 KB | – |
 | [org-chart](org-chart.md) · Element it renders | 35.1 KB | – |
 | [data-table](data-table.md) · Element it renders | 35.1 KB | – |
 | [task-board](../blocks/task-board.md) · Element it renders | 34.4 KB | – |
+| [chat-history](chat-history.md) · Element it renders | 34.4 KB | – |
 | [version-history](version-history.md) · Element it renders | 34.4 KB | – |
 | [date-range-picker](date-range-picker.md) · Element it renders | 33.6 KB | – |
 | [preview-frame](preview-frame.md) · Element it renders | 33.6 KB | – |
@@ -529,8 +535,8 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [attestation-check](attestation-check.md) · Element it renders | 26.6 KB | – |
 | [handoff](handoff.md) · Element it renders | 26.3 KB | – |
 | [run-compare](run-compare.md) · Element it renders | 26.2 KB | – |
+| [cell-inspector](cell-inspector.md) · Element it renders | 26.0 KB | – |
 | [color-picker](color-picker.md) · Element it renders | 26.0 KB | – |
-| [cell-inspector](cell-inspector.md) · Element it renders | 25.9 KB | – |
 | [selection-toolbar](selection-toolbar.md) · Element it renders | 25.9 KB | – |
 | [help-video](help-video.md) · Element it renders | 25.8 KB | – |
 | [webhooks](webhooks.md) · Element it renders | 25.8 KB | – |
@@ -561,11 +567,11 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [org-unit-card](org-unit-card.md) · Element it renders | 23.5 KB | – |
 | [step-inspector](step-inspector.md) · Element it renders | 23.5 KB | – |
 | [clarifying-questions](clarifying-questions.md) · Element it renders | 23.2 KB | – |
-| [answer-arena](answer-arena.md) · Element it renders | 23.2 KB | – |
 | [image-generation](image-generation.md) · Element it renders | 23.2 KB | – |
 | [recipe-card](recipe-card.md) · Element it renders | 23.1 KB | – |
 | [review-conflict](review-conflict.md) · Element it renders | 23.0 KB | – |
 | [text-to-speech](text-to-speech.md) · Element it renders | 22.8 KB | – |
+| [page-state](../illustrations/page-state.md) · Element it renders | 22.7 KB | – |
 | [query-builder](query-builder.md) · Element it renders | 22.7 KB | – |
 | [run-log](run-log.md) · Element it renders | 22.6 KB | – |
 | [quality-trend](quality-trend.md) · Element it renders | 22.5 KB | – |
@@ -573,7 +579,6 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [co-occurrence](co-occurrence.md) · Element it renders | 22.2 KB | – |
 | [search-results](search-results.md) · Element it renders | 22.1 KB | – |
 | [access-grants](access-grants.md) · Element it renders | 22.0 KB | – |
-| [page-state](../illustrations/page-state.md) · Element it renders | 22.0 KB | – |
 | [point-and-ask](point-and-ask.md) · Element it renders | 21.9 KB | – |
 | [friction-profile](friction-profile.md) · Element it renders | 21.9 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 21.9 KB | – |
@@ -582,6 +587,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [status-tracker](status-tracker.md) · Element it renders | 21.8 KB | – |
 | [anomaly-card](anomaly-card.md) · Element it renders | 21.8 KB | – |
 | [engagement-quality](engagement-quality.md) · Element it renders | 21.7 KB | – |
+| [answer-arena](answer-arena.md) · Element it renders | 21.7 KB | – |
 | [cover-flow](../illustrations/cover-flow.md) · Element it renders | 21.6 KB | – |
 | [failure-clusters](failure-clusters.md) · Element it renders | 21.5 KB | – |
 | [skill-library](skill-library.md) · Element it renders | 21.4 KB | – |
@@ -631,11 +637,11 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [moderation-queue](moderation-queue.md) · Element it renders | 18.4 KB | – |
 | [red-team-finding](../blocks/red-team-finding.md) · Element it renders | 18.4 KB | – |
 | [prioritisation-matrix](prioritisation-matrix.md) · Element it renders | 18.2 KB | – |
+| [change-impact](change-impact.md) · Element it renders | 18.2 KB | – |
 | [person-hovercard](person-hovercard.md) · Element it renders | 18.2 KB | – |
 | [session-tabs](session-tabs.md) · Element it renders | 18.2 KB | – |
 | [score-survey](score-survey.md) · Element it renders | 18.2 KB | – |
 | [seat-usage](seat-usage.md) · Element it renders | 18.2 KB | – |
-| [change-impact](change-impact.md) · Element it renders | 18.2 KB | – |
 | [geo-location](geo-location.md) · Element it renders | 18.1 KB | – |
 | [schema-fields](schema-fields.md) · Element it renders | 18.1 KB | – |
 | [disagreement-banner](disagreement-banner.md) · Element it renders | 17.9 KB | – |
@@ -801,6 +807,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [slope-chart](slope-chart.md) · Element it renders | 6.3 KB | – |
 | [session-panel](../blocks/session-panel.md) · Element it renders | 6.2 KB | – |
 | [ridgeline-chart](ridgeline-chart.md) · Element it renders | 6.2 KB | – |
+| [slider-field](slider-field.md) · Element it renders | 6.1 KB | – |
 | [chord-chart](chord-chart.md) · Element it renders | 6.1 KB | – |
 | [stack-spread](../motion/stack-spread.md) · Element it renders | 6.0 KB | – |
 | [pareto-chart](pareto-chart.md) · Element it renders | 6.0 KB | – |
@@ -833,7 +840,6 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [chart](chart.md) · Element it renders | 2.5 KB | – |
 | [line-chart](line-chart.md) · Element it renders | 2.3 KB | – |
 | [success-check](../motion/success-check.md) · Element it renders | 2.1 KB | – |
-| [slider-field](slider-field.md) · Element it renders | 2.0 KB | – |
 | [agent-face](agent-face.md) · Element it renders | 1.9 KB | – |
 | [staggered-reveal](../motion/staggered-reveal.md) · Element it renders | 1.9 KB | – |
 | [attention-pulse](../motion/attention-pulse.md) · Element it renders | 1.8 KB | – |
@@ -843,13 +849,13 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | [list-motion](../motion/list-motion.md) · Element it renders | 1.4 KB | – |
 | [radio-group](radio-group.md) · Element it renders | 1.2 KB | – |
 | [collapse](../motion/collapse.md) · Element it renders | 0.9 KB | – |
-| `src/generative/registry.ts` · Dependency | 68.6 KB | – |
-| `src/generative/schemas/tc-ai-side-pane.json` · Dependency | 15.8 KB | – |
+| `src/generative/registry.ts` · Dependency | 68.7 KB | – |
+| `src/generative/schemas/tc-ai-side-pane.json` · Dependency | 16.1 KB | – |
+| `src/generative/schemas/tc-approval-card.json` · Dependency | 10.4 KB | – |
 | `src/generative/schemas/tc-verification-queue.json` · Dependency | 9.3 KB | – |
 | `src/generative/schemas/tc-claim-answer.json` · Dependency | 8.8 KB | – |
-| `src/generative/schemas/tc-approval-card.json` · Dependency | 8.2 KB | – |
 | `src/generative/schemas/tc-line-chart.json` · Dependency | 7.9 KB | – |
-| `src/generative/schemas/tc-mission-control.json` · Dependency | 7.2 KB | – |
+| `src/generative/schemas/tc-mission-control.json` · Dependency | 7.6 KB | – |
 | `src/generative/schemas/tc-bubble-chart.json` · Dependency | 6.9 KB | – |
 | `src/generative/schemas/tc-record-list.json` · Dependency | 6.5 KB | – |
 | `src/generative/schemas/tc-hexbin-chart.json` · Dependency | 6.5 KB | – |
@@ -879,6 +885,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-evaluation-dataset-editor.json` · Dependency | 5.1 KB | – |
 | `src/generative/schemas/tc-treemap.json` · Dependency | 5.1 KB | – |
 | `src/generative/schemas/tc-schema-fields.json` · Dependency | 5.1 KB | – |
+| `src/generative/schemas/tc-chat-history.json` · Dependency | 5.0 KB | – |
 | `src/generative/schemas/tc-model-routing.json` · Dependency | 5.0 KB | – |
 | `src/generative/schemas/tc-slope-chart.json` · Dependency | 5.0 KB | – |
 | `src/generative/schemas/tc-box-plot.json` · Dependency | 5.0 KB | – |
@@ -930,7 +937,6 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-request-log.json` · Dependency | 4.1 KB | – |
 | `src/generative/schemas/tc-reflection-gate.json` · Dependency | 4.1 KB | – |
 | `src/generative/schemas/tc-workflow-canvas.json` · Dependency | 4.0 KB | – |
-| `src/generative/schemas/tc-chat-history.json` · Dependency | 4.0 KB | – |
 | `src/generative/schemas/tc-trust-center.json` · Dependency | 3.9 KB | – |
 | `src/generative/schemas/tc-provider-connection.json` · Dependency | 3.9 KB | – |
 | `src/generative/schemas/tc-lineage-graph.json` · Dependency | 3.9 KB | – |
@@ -944,6 +950,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-fan-out-grid.json` · Dependency | 3.7 KB | – |
 | `src/generative/schemas/tc-access-request.json` · Dependency | 3.7 KB | – |
 | `src/generative/schemas/tc-audit-trail.json` · Dependency | 3.7 KB | – |
+| `src/generative/schemas/tc-memory-panel.json` · Dependency | 3.7 KB | – |
 | `src/generative/schemas/tc-run-log.json` · Dependency | 3.7 KB | – |
 | `src/generative/schemas/tc-search-results.json` · Dependency | 3.7 KB | – |
 | `src/generative/schemas/tc-profile-header.json` · Dependency | 3.6 KB | – |
@@ -972,6 +979,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-diff-viewer.json` · Dependency | 3.3 KB | – |
 | `src/generative/schemas/tc-structured-output.json` · Dependency | 3.3 KB | – |
 | `src/generative/schemas/tc-embed-widget.json` · Dependency | 3.3 KB | – |
+| `src/generative/schemas/tc-agent-tree.json` · Dependency | 3.3 KB | – |
 | `src/generative/schemas/tc-model-access.json` · Dependency | 3.3 KB | – |
 | `src/generative/schemas/tc-engagement-quality.json` · Dependency | 3.2 KB | – |
 | `src/generative/schemas/tc-rate-limit-status.json` · Dependency | 3.2 KB | – |
@@ -995,7 +1003,6 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-confidence-brief.json` · Dependency | 3.0 KB | – |
 | `src/generative/schemas/tc-import-review.json` · Dependency | 3.0 KB | – |
 | `src/generative/schemas/tc-instruction-editor.json` · Dependency | 3.0 KB | – |
-| `src/generative/schemas/tc-memory-panel.json` · Dependency | 3.0 KB | – |
 | `src/generative/schemas/tc-agent-create.json` · Dependency | 3.0 KB | – |
 | `src/generative/schemas/tc-agent-summary.json` · Dependency | 3.0 KB | – |
 | `src/generative/schemas/tc-map-itinerary.json` · Dependency | 3.0 KB | – |
@@ -1034,6 +1041,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-ai-disclosure.json` · Dependency | 2.8 KB | – |
 | `src/generative/schemas/tc-image-generation.json` · Dependency | 2.8 KB | – |
 | `src/generative/schemas/tc-region-overlay.json` · Dependency | 2.8 KB | – |
+| `src/generative/schemas/tc-answer-arena.json` · Dependency | 2.8 KB | – |
 | `src/generative/schemas/tc-deploy-channels.json` · Dependency | 2.8 KB | – |
 | `src/generative/schemas/tc-branch-switcher.json` · Dependency | 2.8 KB | – |
 | `src/generative/schemas/tc-biometric-status.json` · Dependency | 2.8 KB | – |
@@ -1069,9 +1077,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-team-roster.json` · Dependency | 2.5 KB | – |
 | `src/generative/schemas/tc-person-links.json` · Dependency | 2.5 KB | – |
 | `src/generative/schemas/tc-digest.json` · Dependency | 2.5 KB | – |
-| `src/generative/schemas/tc-answer-arena.json` · Dependency | 2.4 KB | – |
 | `src/generative/schemas/tc-correction-propagation.json` · Dependency | 2.4 KB | – |
-| `src/generative/schemas/tc-agent-tree.json` · Dependency | 2.4 KB | – |
 | `src/generative/schemas/tc-line-items.json` · Dependency | 2.4 KB | – |
 | `src/generative/schemas/tc-segmented-control.json` · Dependency | 2.4 KB | – |
 | `src/generative/schemas/tc-assignee-picker.json` · Dependency | 2.4 KB | – |
@@ -1103,6 +1109,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-run-compare.json` · Dependency | 2.2 KB | – |
 | `src/generative/schemas/tc-task-board.json` · Dependency | 2.2 KB | – |
 | `src/generative/schemas/tc-away-summary.json` · Dependency | 2.2 KB | – |
+| `src/generative/schemas/tc-agent-fleet.json` · Dependency | 2.2 KB | – |
 | `src/generative/schemas/tc-work-item.json` · Dependency | 2.2 KB | – |
 | `src/generative/schemas/tc-agreement-tracker.json` · Dependency | 2.2 KB | – |
 | `src/generative/schemas/tc-tree-select.json` · Dependency | 2.2 KB | – |
@@ -1143,7 +1150,6 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-rate-limit-planner.json` · Dependency | 1.9 KB | – |
 | `src/generative/schemas/tc-writing-assistant.json` · Dependency | 1.9 KB | – |
 | `src/generative/schemas/tc-attestation-check.json` · Dependency | 1.9 KB | – |
-| `src/generative/schemas/tc-agent-fleet.json` · Dependency | 1.9 KB | – |
 | `src/generative/schemas/tc-search-history.json` · Dependency | 1.9 KB | – |
 | `src/generative/schemas/tc-fallback-chain.json` · Dependency | 1.9 KB | – |
 | `src/generative/schemas/tc-reasoning-flags.json` · Dependency | 1.8 KB | – |
@@ -1160,8 +1166,10 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-cover-flow.json` · Dependency | 1.7 KB | – |
 | `src/generative/schemas/tc-environment-list.json` · Dependency | 1.7 KB | – |
 | `src/generative/schemas/tc-code-block.json` · Dependency | 1.7 KB | – |
+| `src/generative/schemas/tc-slider-field.json` · Dependency | 1.7 KB | – |
 | `src/generative/schemas/tc-todo-list.json` · Dependency | 1.7 KB | – |
 | `src/generative/schemas/tc-context-tray.json` · Dependency | 1.7 KB | – |
+| `src/generative/schemas/tc-page-state.json` · Dependency | 1.7 KB | – |
 | `src/generative/schemas/tc-tool-call-card.json` · Dependency | 1.6 KB | – |
 | `src/generative/schemas/tc-ai-workspace.json` · Dependency | 1.6 KB | – |
 | `src/generative/schemas/tc-agent-face.json` · Dependency | 1.6 KB | – |
@@ -1204,7 +1212,6 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-speed-reader.json` · Dependency | 1.2 KB | – |
 | `src/generative/schemas/tc-footnotes.json` · Dependency | 1.2 KB | – |
 | `src/generative/schemas/tc-change-summary.json` · Dependency | 1.2 KB | – |
-| `src/generative/schemas/tc-page-state.json` · Dependency | 1.2 KB | – |
 | `src/generative/schemas/tc-grade-distribution.json` · Dependency | 1.2 KB | – |
 | `src/generative/schemas/tc-stepper-form.json` · Dependency | 1.2 KB | – |
 | `src/generative/schemas/tc-switch.json` · Dependency | 1.2 KB | – |
@@ -1212,7 +1219,6 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/generative/schemas/tc-agent-team.json` · Dependency | 1.1 KB | – |
 | `src/generative/schemas/tc-integration-flow.json` · Dependency | 1.1 KB | – |
 | `src/generative/schemas/tc-number-field.json` · Dependency | 1.1 KB | – |
-| `src/generative/schemas/tc-slider-field.json` · Dependency | 1.1 KB | – |
 | `src/generative/schemas/tc-shimmer-fade.json` · Dependency | 1.1 KB | – |
 | `src/vendor/agent-face/engine/states.ts` · Dependency | 1.1 KB | – |
 | `src/generative/schemas/tc-model-wheel.json` · Dependency | 1.0 KB | – |
@@ -1264,8 +1270,8 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | `src/vendor/agent-face/element/no-dom.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
 | `src/vendor/agent-face/engine/index.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **10083.3 KB** | **2650.5 KB** |
-| With Lit – the first component on a page | 10006.9 KB | 2622.8 KB |
+| **Added to a page that already has Lit** | **10141.3 KB** | **2667.8 KB** |
+| With Lit – the first component on a page | 10064.2 KB | 2638.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -1273,9 +1279,9 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 2.0 ms | default properties; includes adding its CSS to the document |
+| First render | **1.2 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 4.7 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -527,7 +527,7 @@
   },
   "agent-fleet": {
    "measuredAt": "2026-12-06",
-   "hash": "f2955d1b3225eee3",
+   "hash": "aabc12a45904268c",
    "bundle": {
     "own": {
      "min": 21264,
@@ -537,7 +537,17 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 18683
+      "min": 18707
+     },
+     {
+      "name": "internal/agent-tree-parts",
+      "kind": "internal",
+      "min": 11705
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9434
      },
      {
       "name": "internal/card-head",
@@ -552,7 +562,7 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 1695
+      "min": 1692
      },
      {
       "name": "internal/kit",
@@ -560,9 +570,14 @@
       "min": 1348
      },
      {
+      "name": "internal/meter",
+      "kind": "internal",
+      "min": 764
+     },
+     {
       "name": "internal/styles",
       "kind": "internal",
-      "min": 436
+      "min": 435
      },
      {
       "name": "internal/util",
@@ -577,7 +592,7 @@
      {
       "name": "agent-tree",
       "kind": "element",
-      "min": 37944
+      "min": 37292
      },
      {
       "name": "src/internal/reduced-motion.ts",
@@ -586,38 +601,38 @@
      }
     ],
     "withoutLit": {
-     "min": 69433,
-     "gzip": 19441
+     "min": 91011,
+     "gzip": 25487
     },
     "withLit": {
-     "min": 88822,
-     "gzip": 26120
+     "min": 110092,
+     "gzip": 32076
     }
    },
    "render": {
     "tag": "tc-agent-fleet",
     "source": "demo",
     "runs": 7,
-    "cold": 11.4,
-    "first": 2.6,
-    "update": 0.2,
+    "cold": 18.4,
+    "first": 4.4,
+    "update": 0.3,
     "updateKind": "one item of agents replaced",
-    "nodes": 225,
+    "nodes": 226,
     "scale": {
      "property": "agents",
      "demoItems": 4,
      "points": [
       {
        "items": 100,
-       "first": 16.4,
-       "update": 1.2,
-       "nodes": 2169
+       "first": 26.3,
+       "update": 1.6,
+       "nodes": 2170
       },
       {
        "items": 1000,
-       "first": 162.3,
-       "update": 8.6,
-       "nodes": 20394
+       "first": 156.8,
+       "update": 8.4,
+       "nodes": 20395
       }
      ]
     },
@@ -1663,22 +1678,32 @@
   },
   "agent-tree": {
    "measuredAt": "2026-12-06",
-   "hash": "6c62a197ccd2c319",
+   "hash": "c5b78614e09f0725",
    "bundle": {
     "own": {
-     "min": 40502,
-     "gzip": 12435
+     "min": 40265,
+     "gzip": 12588
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 18505
+      "min": 18692
+     },
+     {
+      "name": "internal/agent-tree-parts",
+      "kind": "internal",
+      "min": 11705
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9425
      },
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4199
+      "min": 4198
      },
      {
       "name": "internal/controllers",
@@ -1688,7 +1713,7 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 1696
+      "min": 1692
      },
      {
       "name": "internal/kit",
@@ -1696,9 +1721,14 @@
       "min": 1348
      },
      {
+      "name": "internal/meter",
+      "kind": "internal",
+      "min": 764
+     },
+     {
       "name": "internal/styles",
       "kind": "internal",
-      "min": 436
+      "min": 435
      },
      {
       "name": "internal/util",
@@ -1707,23 +1737,23 @@
      }
     ],
     "withoutLit": {
-     "min": 50156,
-     "gzip": 15154
+     "min": 71725,
+     "gzip": 21206
     },
     "withLit": {
-     "min": 69633,
-     "gzip": 21878
+     "min": 91095,
+     "gzip": 27885
     }
    },
    "render": {
     "tag": "tc-agent-tree",
     "source": "demo",
     "runs": 7,
-    "cold": 10.9,
-    "first": 1,
-    "update": 0.1,
+    "cold": 21.5,
+    "first": 2.6,
+    "update": 0.2,
     "updateKind": "re-render with the same data",
-    "nodes": 47,
+    "nodes": 56,
     "scale": null,
     "idle": {
      "visible": {
@@ -2282,7 +2312,7 @@
   },
   "ai-side-pane": {
    "measuredAt": "2026-12-06",
-   "hash": "24ce6933f6a36a7b",
+   "hash": "dac141677efaf6b9",
    "bundle": {
     "own": {
      "min": 35943,
@@ -2300,6 +2330,11 @@
       "min": 22512
      },
      {
+      "name": "internal/chat-history-parts",
+      "kind": "internal",
+      "min": 12306
+     },
+     {
       "name": "internal/popover",
       "kind": "internal",
       "min": 9467
@@ -2312,7 +2347,7 @@
      {
       "name": "internal/chat-rows",
       "kind": "internal",
-      "min": 5964
+      "min": 6014
      },
      {
       "name": "internal/card-head",
@@ -2400,14 +2435,14 @@
       "min": 42203
      },
      {
-      "name": "chat-history",
-      "kind": "element",
-      "min": 39541
-     },
-     {
       "name": "mention-picker",
       "kind": "element",
       "min": 38507
+     },
+     {
+      "name": "chat-history",
+      "kind": "element",
+      "min": 34928
      },
      {
       "name": "reflection-gate",
@@ -2471,20 +2506,20 @@
      }
     ],
     "withoutLit": {
-     "min": 623088,
-     "gzip": 163445
+     "min": 630953,
+     "gzip": 165693
     },
     "withLit": {
-     "min": 638327,
-     "gzip": 168720
+     "min": 646070,
+     "gzip": 170952
     }
    },
    "render": {
     "tag": "tc-ai-side-pane",
     "source": "defaults",
     "runs": 7,
-    "cold": 25.3,
-    "first": 2.6,
+    "cold": 42.1,
+    "first": 2.9,
     "update": 0.4,
     "updateKind": "re-render with the same data",
     "nodes": 198,
@@ -3083,17 +3118,22 @@
   },
   "answer-arena": {
    "measuredAt": "2026-12-06",
-   "hash": "77c0f271869b669f",
+   "hash": "d721754bc2941769",
    "bundle": {
     "own": {
-     "min": 25945,
-     "gzip": 8090
+     "min": 24548,
+     "gzip": 8213
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 16032
+      "min": 16031
+     },
+     {
+      "name": "internal/arena-parts",
+      "kind": "internal",
+      "min": 8057
      },
      {
       "name": "internal/card-head",
@@ -3122,21 +3162,21 @@
      }
     ],
     "withoutLit": {
-     "min": 35315,
-     "gzip": 10779
+     "min": 41844,
+     "gzip": 12247
     },
     "withLit": {
-     "min": 52347,
-     "gzip": 16564
+     "min": 58835,
+     "gzip": 18023
     }
    },
    "render": {
     "tag": "tc-answer-arena",
     "source": "demo",
     "runs": 7,
-    "cold": 9.8,
-    "first": 0.9,
-    "update": 0.2,
+    "cold": 16.9,
+    "first": 2.4,
+    "update": 0.3,
     "updateKind": "one item of reasons replaced",
     "nodes": 38,
     "scale": {
@@ -3145,14 +3185,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1,
+       "first": 2.2,
        "update": 0.1,
        "nodes": 38
       },
       {
        "items": 1000,
-       "first": 0.8,
-       "update": 0.1,
+       "first": 2.3,
+       "update": 0.4,
        "nodes": 38
       }
      ]
@@ -3495,11 +3535,11 @@
   },
   "approval-card": {
    "measuredAt": "2026-12-06",
-   "hash": "20c3507fc430194a",
+   "hash": "df87fc3db99affc4",
    "bundle": {
     "own": {
-     "min": 45790,
-     "gzip": 13633
+     "min": 41886,
+     "gzip": 13234
     },
     "shared": [
      {
@@ -3510,12 +3550,17 @@
      {
       "name": "internal/approval-parts",
       "kind": "internal",
-      "min": 24147
+      "min": 24135
      },
      {
       "name": "internal/approval-stack",
       "kind": "internal",
-      "min": 16544
+      "min": 16548
+     },
+     {
+      "name": "internal/approval-extras",
+      "kind": "internal",
+      "min": 15695
      },
      {
       "name": "internal/card-head",
@@ -3559,38 +3604,38 @@
      }
     ],
     "withoutLit": {
-     "min": 96171,
-     "gzip": 26877
+     "min": 107712,
+     "gzip": 29922
     },
     "withLit": {
-     "min": 115192,
-     "gzip": 33588
+     "min": 126612,
+     "gzip": 36636
     }
    },
    "render": {
     "tag": "tc-approval-card",
     "source": "demo",
     "runs": 7,
-    "cold": 15.7,
-    "first": 1.1,
-    "update": 0.5,
+    "cold": 27.1,
+    "first": 2.3,
+    "update": 0.7,
     "updateKind": "one item of details replaced",
-    "nodes": 59,
+    "nodes": 60,
     "scale": {
      "property": "details",
      "demoItems": 3,
      "points": [
       {
        "items": 100,
-       "first": 2.3,
-       "update": 0.4,
-       "nodes": 350
+       "first": 6.4,
+       "update": 0.8,
+       "nodes": 351
       },
       {
        "items": 1000,
-       "first": 12.4,
-       "update": 1.3,
-       "nodes": 3050
+       "first": 22.6,
+       "update": 2,
+       "nodes": 3051
       }
      ]
     },
@@ -9127,27 +9172,32 @@
   },
   "chat-history": {
    "measuredAt": "2026-12-06",
-   "hash": "ae6227a21e75e9f8",
+   "hash": "0cbea3ffd6be5f8c",
    "bundle": {
     "own": {
-     "min": 42166,
-     "gzip": 11865
+     "min": 37794,
+     "gzip": 11870
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 18654
+      "min": 18659
+     },
+     {
+      "name": "internal/chat-history-parts",
+      "kind": "internal",
+      "min": 12306
      },
      {
       "name": "internal/chat-rows",
       "kind": "internal",
-      "min": 5943
+      "min": 5991
      },
      {
       "name": "internal/card-head",
       "kind": "internal",
-      "min": 4201
+      "min": 4198
      },
      {
       "name": "internal/controllers",
@@ -9157,7 +9207,7 @@
      {
       "name": "internal/base",
       "kind": "internal",
-      "min": 1695
+      "min": 1696
      },
      {
       "name": "internal/agent-status",
@@ -9181,32 +9231,32 @@
      }
     ],
     "withoutLit": {
-     "min": 60637,
-     "gzip": 17850
+     "min": 68483,
+     "gzip": 20272
     },
     "withLit": {
-     "min": 80208,
-     "gzip": 24581
+     "min": 87947,
+     "gzip": 26994
     }
    },
    "render": {
     "tag": "tc-chat-history",
     "source": "demo",
     "runs": 7,
-    "cold": 12.5,
-    "first": 2,
-    "update": 0.6,
+    "cold": 19.5,
+    "first": 4.1,
+    "update": 1,
     "updateKind": "one item of conversations replaced",
-    "nodes": 371,
+    "nodes": 403,
     "scale": {
      "property": "conversations",
      "demoItems": 26,
      "points": [
       {
        "items": 10000,
-       "first": 6.9,
-       "update": 4.3,
-       "nodes": 610
+       "first": 9.6,
+       "update": 4.8,
+       "nodes": 798
       }
      ]
     },
@@ -18754,7 +18804,7 @@
   },
   "generated-ui": {
    "measuredAt": "2026-12-06",
-   "hash": "3481a2ad51df8e15",
+   "hash": "bda05c1f01dbdc7d",
    "bundle": {
     "own": {
      "min": 32937,
@@ -18774,7 +18824,7 @@
      {
       "name": "internal/approval-parts",
       "kind": "internal",
-      "min": 24251
+      "min": 24249
      },
      {
       "name": "internal/answer-passage",
@@ -18812,14 +18862,29 @@
       "min": 16643
      },
      {
+      "name": "internal/approval-extras",
+      "kind": "internal",
+      "min": 15760
+     },
+     {
       "name": "internal/settings",
       "kind": "internal",
       "min": 14909
      },
      {
+      "name": "internal/chat-history-parts",
+      "kind": "internal",
+      "min": 12356
+     },
+     {
       "name": "internal/fan-out-report",
       "kind": "internal",
       "min": 12163
+     },
+     {
+      "name": "internal/agent-tree-parts",
+      "kind": "internal",
+      "min": 11827
      },
      {
       "name": "internal/text-details/identifier",
@@ -18867,6 +18932,11 @@
       "min": 9325
      },
      {
+      "name": "internal/memory-panel-parts",
+      "kind": "internal",
+      "min": 9199
+     },
+     {
       "name": "internal/gauge-parts",
       "kind": "internal",
       "min": 8737
@@ -18885,6 +18955,11 @@
       "name": "internal/breakdown/ranked",
       "kind": "internal",
       "min": 8542
+     },
+     {
+      "name": "internal/arena-parts",
+      "kind": "internal",
+      "min": 8087
      },
      {
       "name": "internal/heatmap-layouts",
@@ -18909,7 +18984,7 @@
      {
       "name": "internal/chat-rows",
       "kind": "internal",
-      "min": 6035
+      "min": 6088
      },
      {
       "name": "internal/text-details/isbn",
@@ -18965,6 +19040,11 @@
       "name": "internal/chart/geometry",
       "kind": "internal",
       "min": 3303
+     },
+     {
+      "name": "internal/page-state-actions",
+      "kind": "internal",
+      "min": 3288
      },
      {
       "name": "internal/chart/sankey",
@@ -19259,7 +19339,7 @@
      {
       "name": "multi-calendar",
       "kind": "element",
-      "min": 81324
+      "min": 81322
      },
      {
       "name": "review-center",
@@ -19275,11 +19355,6 @@
       "name": "region-dach",
       "kind": "element",
       "min": 61930
-     },
-     {
-      "name": "memory-panel",
-      "kind": "element",
-      "min": 55599
      },
      {
       "name": "trace-waterfall",
@@ -19300,6 +19375,11 @@
       "name": "integration-flow",
       "kind": "element",
       "min": 53076
+     },
+     {
+      "name": "memory-panel",
+      "kind": "element",
+      "min": 52121
      },
      {
       "name": "knowledge-source-manager",
@@ -19345,11 +19425,6 @@
       "name": "model-routing",
       "kind": "element",
       "min": 45111
-     },
-     {
-      "name": "approval-card",
-      "kind": "element",
-      "min": 43411
      },
      {
       "name": "conversation-annotation",
@@ -19402,11 +19477,6 @@
       "min": 39825
      },
      {
-      "name": "chat-history",
-      "kind": "element",
-      "min": 39819
-     },
-     {
       "name": "workflow-canvas",
       "kind": "element",
       "min": 39701
@@ -19415,6 +19485,11 @@
       "name": "trigger-builder",
       "kind": "element",
       "min": 39427
+     },
+     {
+      "name": "approval-card",
+      "kind": "element",
+      "min": 39189
      },
      {
       "name": "usage-meter",
@@ -19444,7 +19519,7 @@
      {
       "name": "agent-tree",
       "kind": "element",
-      "min": 38251
+      "min": 37626
      },
      {
       "name": "world-map",
@@ -19475,6 +19550,11 @@
       "name": "task-board",
       "kind": "element",
       "min": 35262
+     },
+     {
+      "name": "chat-history",
+      "kind": "element",
+      "min": 35252
      },
      {
       "name": "version-history",
@@ -19727,14 +19807,14 @@
       "min": 26810
      },
      {
+      "name": "cell-inspector",
+      "kind": "element",
+      "min": 26673
+     },
+     {
       "name": "color-picker",
       "kind": "element",
       "min": 26629
-     },
-     {
-      "name": "cell-inspector",
-      "kind": "element",
-      "min": 26568
      },
      {
       "name": "selection-toolbar",
@@ -19887,11 +19967,6 @@
       "min": 23800
      },
      {
-      "name": "answer-arena",
-      "kind": "element",
-      "min": 23783
-     },
-     {
       "name": "image-generation",
       "kind": "element",
       "min": 23708
@@ -19912,6 +19987,11 @@
       "min": 23362
      },
      {
+      "name": "page-state",
+      "kind": "element",
+      "min": 23204
+     },
+     {
       "name": "query-builder",
       "kind": "element",
       "min": 23204
@@ -19924,7 +20004,7 @@
      {
       "name": "quality-trend",
       "kind": "element",
-      "min": 23088
+      "min": 23084
      },
      {
       "name": "context-tray",
@@ -19945,11 +20025,6 @@
       "name": "access-grants",
       "kind": "element",
       "min": 22561
-     },
-     {
-      "name": "page-state",
-      "kind": "element",
-      "min": 22532
      },
      {
       "name": "point-and-ask",
@@ -19990,6 +20065,11 @@
       "name": "engagement-quality",
       "kind": "element",
       "min": 22251
+     },
+     {
+      "name": "answer-arena",
+      "kind": "element",
+      "min": 22240
      },
      {
       "name": "cover-flow",
@@ -20237,6 +20317,11 @@
       "min": 18681
      },
      {
+      "name": "change-impact",
+      "kind": "element",
+      "min": 18678
+     },
+     {
       "name": "person-hovercard",
       "kind": "element",
       "min": 18670
@@ -20255,11 +20340,6 @@
       "name": "seat-usage",
       "kind": "element",
       "min": 18624
-     },
-     {
-      "name": "change-impact",
-      "kind": "element",
-      "min": 18617
      },
      {
       "name": "geo-location",
@@ -20654,7 +20734,7 @@
      {
       "name": "case-review",
       "kind": "element",
-      "min": 13729
+      "min": 13733
      },
      {
       "name": "message-drafts",
@@ -21029,12 +21109,12 @@
      {
       "name": "waterfall-chart",
       "kind": "element",
-      "min": 6954
+      "min": 6958
      },
      {
       "name": "confetti",
       "kind": "element",
-      "min": 6883
+      "min": 6885
      },
      {
       "name": "file-details",
@@ -21085,6 +21165,11 @@
       "name": "ridgeline-chart",
       "kind": "element",
       "min": 6310
+     },
+     {
+      "name": "slider-field",
+      "kind": "element",
+      "min": 6279
      },
      {
       "name": "chord-chart",
@@ -21247,11 +21332,6 @@
       "min": 2108
      },
      {
-      "name": "slider-field",
-      "kind": "element",
-      "min": 2041
-     },
-     {
       "name": "agent-face",
       "kind": "element",
       "min": 1934
@@ -21299,12 +21379,17 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 70239
+      "min": 70399
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
       "kind": "other",
-      "min": 16156
+      "min": 16457
+     },
+     {
+      "name": "src/generative/schemas/tc-approval-card.json",
+      "kind": "other",
+      "min": 10698
      },
      {
       "name": "src/generative/schemas/tc-verification-queue.json",
@@ -21317,11 +21402,6 @@
       "min": 9055
      },
      {
-      "name": "src/generative/schemas/tc-approval-card.json",
-      "kind": "other",
-      "min": 8367
-     },
-     {
       "name": "src/generative/schemas/tc-line-chart.json",
       "kind": "other",
       "min": 8120
@@ -21329,7 +21409,7 @@
      {
       "name": "src/generative/schemas/tc-mission-control.json",
       "kind": "other",
-      "min": 7395
+      "min": 7773
      },
      {
       "name": "src/generative/schemas/tc-bubble-chart.json",
@@ -21475,6 +21555,11 @@
       "name": "src/generative/schemas/tc-schema-fields.json",
       "kind": "other",
       "min": 5186
+     },
+     {
+      "name": "src/generative/schemas/tc-chat-history.json",
+      "kind": "other",
+      "min": 5163
      },
      {
       "name": "src/generative/schemas/tc-model-routing.json",
@@ -21732,11 +21817,6 @@
       "min": 4134
      },
      {
-      "name": "src/generative/schemas/tc-chat-history.json",
-      "kind": "other",
-      "min": 4129
-     },
-     {
       "name": "src/generative/schemas/tc-trust-center.json",
       "kind": "other",
       "min": 4038
@@ -21800,6 +21880,11 @@
       "name": "src/generative/schemas/tc-audit-trail.json",
       "kind": "other",
       "min": 3783
+     },
+     {
+      "name": "src/generative/schemas/tc-memory-panel.json",
+      "kind": "other",
+      "min": 3762
      },
      {
       "name": "src/generative/schemas/tc-run-log.json",
@@ -21942,6 +22027,11 @@
       "min": 3368
      },
      {
+      "name": "src/generative/schemas/tc-agent-tree.json",
+      "kind": "other",
+      "min": 3334
+     },
+     {
       "name": "src/generative/schemas/tc-model-access.json",
       "kind": "other",
       "min": 3332
@@ -22055,11 +22145,6 @@
       "name": "src/generative/schemas/tc-instruction-editor.json",
       "kind": "other",
       "min": 3107
-     },
-     {
-      "name": "src/generative/schemas/tc-memory-panel.json",
-      "kind": "other",
-      "min": 3100
      },
      {
       "name": "src/generative/schemas/tc-agent-create.json",
@@ -22252,6 +22337,11 @@
       "min": 2858
      },
      {
+      "name": "src/generative/schemas/tc-answer-arena.json",
+      "kind": "other",
+      "min": 2848
+     },
+     {
       "name": "src/generative/schemas/tc-deploy-channels.json",
       "kind": "other",
       "min": 2845
@@ -22427,19 +22517,9 @@
       "min": 2510
      },
      {
-      "name": "src/generative/schemas/tc-answer-arena.json",
-      "kind": "other",
-      "min": 2507
-     },
-     {
       "name": "src/generative/schemas/tc-correction-propagation.json",
       "kind": "other",
       "min": 2494
-     },
-     {
-      "name": "src/generative/schemas/tc-agent-tree.json",
-      "kind": "other",
-      "min": 2492
      },
      {
       "name": "src/generative/schemas/tc-line-items.json",
@@ -22595,6 +22675,11 @@
       "name": "src/generative/schemas/tc-away-summary.json",
       "kind": "other",
       "min": 2271
+     },
+     {
+      "name": "src/generative/schemas/tc-agent-fleet.json",
+      "kind": "other",
+      "min": 2266
      },
      {
       "name": "src/generative/schemas/tc-work-item.json",
@@ -22797,11 +22882,6 @@
       "min": 1969
      },
      {
-      "name": "src/generative/schemas/tc-agent-fleet.json",
-      "kind": "other",
-      "min": 1936
-     },
-     {
       "name": "src/generative/schemas/tc-search-history.json",
       "kind": "other",
       "min": 1933
@@ -22882,6 +22962,11 @@
       "min": 1748
      },
      {
+      "name": "src/generative/schemas/tc-slider-field.json",
+      "kind": "other",
+      "min": 1725
+     },
+     {
       "name": "src/generative/schemas/tc-todo-list.json",
       "kind": "other",
       "min": 1724
@@ -22890,6 +22975,11 @@
       "name": "src/generative/schemas/tc-context-tray.json",
       "kind": "other",
       "min": 1714
+     },
+     {
+      "name": "src/generative/schemas/tc-page-state.json",
+      "kind": "other",
+      "min": 1706
      },
      {
       "name": "src/generative/schemas/tc-tool-call-card.json",
@@ -23102,11 +23192,6 @@
       "min": 1237
      },
      {
-      "name": "src/generative/schemas/tc-page-state.json",
-      "kind": "other",
-      "min": 1236
-     },
-     {
       "name": "src/generative/schemas/tc-grade-distribution.json",
       "kind": "other",
       "min": 1233
@@ -23138,11 +23223,6 @@
      },
      {
       "name": "src/generative/schemas/tc-number-field.json",
-      "kind": "other",
-      "min": 1141
-     },
-     {
-      "name": "src/generative/schemas/tc-slider-field.json",
       "kind": "other",
       "min": 1141
      },
@@ -23403,21 +23483,21 @@
      }
     ],
     "withoutLit": {
-     "min": 10325339,
-     "gzip": 2714161
+     "min": 10384665,
+     "gzip": 2731861
     },
     "withLit": {
-     "min": 10247114,
-     "gzip": 2685737
+     "min": 10305760,
+     "gzip": 2701724
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 2,
-    "first": 0.5,
-    "update": 0.1,
+    "cold": 4.7,
+    "first": 1.2,
+    "update": 0.2,
     "updateKind": "re-render with the same data",
     "nodes": 9,
     "scale": null,
@@ -29019,17 +29099,22 @@
   },
   "memory-panel": {
    "measuredAt": "2026-12-06",
-   "hash": "5da35ea10b688847",
+   "hash": "68eff050d9ead89f",
    "bundle": {
     "own": {
-     "min": 57510,
-     "gzip": 15430
+     "min": 54235,
+     "gzip": 14782
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
       "min": 17819
+     },
+     {
+      "name": "internal/memory-panel-parts",
+      "kind": "internal",
+      "min": 9123
      },
      {
       "name": "internal/card-head",
@@ -29063,38 +29148,38 @@
      }
     ],
     "withoutLit": {
-     "min": 66627,
-     "gzip": 18346
+     "min": 72301,
+     "gzip": 19919
     },
     "withLit": {
-     "min": 85429,
-     "gzip": 24777
+     "min": 91062,
+     "gzip": 26403
     }
    },
    "render": {
     "tag": "tc-memory-panel",
     "source": "demo",
     "runs": 7,
-    "cold": 25,
+    "cold": 25.6,
     "first": 5.1,
-    "update": 0.9,
+    "update": 1,
     "updateKind": "one item of memories replaced",
-    "nodes": 306,
+    "nodes": 345,
     "scale": {
      "property": "memories",
      "demoItems": 10,
      "points": [
       {
        "items": 100,
-       "first": 14.1,
-       "update": 1.7,
-       "nodes": 1872
+       "first": 19.5,
+       "update": 2.5,
+       "nodes": 2163
       },
       {
        "items": 1000,
-       "first": 103.2,
-       "update": 10.8,
-       "nodes": 17532
+       "first": 114.6,
+       "update": 14,
+       "nodes": 20343
       }
      ]
     },
@@ -29681,7 +29766,7 @@
   },
   "mission-control": {
    "measuredAt": "2026-12-06",
-   "hash": "2e37351588b69e76",
+   "hash": "8eff1a6210f134af",
    "bundle": {
     "own": {
      "min": 5483,
@@ -29691,7 +29776,17 @@
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 18745
+      "min": 18754
+     },
+     {
+      "name": "internal/agent-tree-parts",
+      "kind": "internal",
+      "min": 11705
+     },
+     {
+      "name": "internal/popover",
+      "kind": "internal",
+      "min": 9435
      },
      {
       "name": "internal/mission",
@@ -29719,6 +29814,11 @@
       "min": 1348
      },
      {
+      "name": "internal/meter",
+      "kind": "internal",
+      "min": 764
+     },
+     {
       "name": "internal/styles",
       "kind": "internal",
       "min": 436
@@ -29736,12 +29836,12 @@
      {
       "name": "agent-tree",
       "kind": "element",
-      "min": 37952
+      "min": 37320
      },
      {
       "name": "agent-lanes",
       "kind": "element",
-      "min": 32763
+      "min": 32761
      },
      {
       "name": "segmented-control",
@@ -29755,23 +29855,23 @@
      }
     ],
     "withoutLit": {
-     "min": 132262,
-     "gzip": 36596
+     "min": 153871,
+     "gzip": 42696
     },
     "withLit": {
-     "min": 150918,
-     "gzip": 43144
+     "min": 172193,
+     "gzip": 49179
     }
    },
    "render": {
     "tag": "tc-mission-control",
     "source": "defaults",
     "runs": 7,
-    "cold": 28.4,
-    "first": 2.5,
+    "cold": 30.2,
+    "first": 2.8,
     "update": 0.3,
     "updateKind": "re-render with the same data",
-    "nodes": 83,
+    "nodes": 84,
     "scale": null,
     "idle": {
      "visible": {
@@ -32281,22 +32381,27 @@
   },
   "page-state": {
    "measuredAt": "2026-12-06",
-   "hash": "7b6a5357fcb0d1e3",
+   "hash": "77102bf1b3dba527",
    "bundle": {
     "own": {
-     "min": 24496,
-     "gzip": 6562
+     "min": 25270,
+     "gzip": 6845
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 15680
+      "min": 15683
      },
      {
       "name": "internal/card-head",
       "kind": "internal",
       "min": 3258
+     },
+     {
+      "name": "internal/page-state-actions",
+      "kind": "internal",
+      "min": 3254
      },
      {
       "name": "internal/base",
@@ -32320,23 +32425,23 @@
      }
     ],
     "withoutLit": {
-     "min": 32059,
-     "gzip": 9002
+     "min": 35995,
+     "gzip": 9897
     },
     "withLit": {
-     "min": 48709,
-     "gzip": 14770
+     "min": 52602,
+     "gzip": 15643
     }
    },
    "render": {
     "tag": "tc-page-state",
     "source": "demo",
     "runs": 7,
-    "cold": 5.5,
+    "cold": 6.5,
     "first": 0.6,
-    "update": 0.1,
+    "update": 0.2,
     "updateKind": "re-render with the same data",
-    "nodes": 17,
+    "nodes": 18,
     "scale": null,
     "idle": {
      "visible": {
@@ -43471,17 +43576,17 @@
   },
   "slider-field": {
    "measuredAt": "2026-12-06",
-   "hash": "ff2397557230b314",
+   "hash": "73f0e53837a1535b",
    "bundle": {
     "own": {
-     "min": 4139,
-     "gzip": 1979
+     "min": 8411,
+     "gzip": 3592
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
-      "min": 16510
+      "min": 16513
      },
      {
       "name": "internal/settings",
@@ -43509,29 +43614,34 @@
       "min": 435
      },
      {
+      "name": "internal/util",
+      "kind": "internal",
+      "min": 237
+     },
+     {
       "name": "internal/controllers",
       "kind": "internal",
       "min": 132
      }
     ],
     "withoutLit": {
-     "min": 26015,
-     "gzip": 7371
+     "min": 30464,
+     "gzip": 8773
     },
     "withLit": {
-     "min": 43588,
-     "gzip": 13386
+     "min": 48020,
+     "gzip": 14759
     }
    },
    "render": {
     "tag": "tc-slider-field",
     "source": "demo",
     "runs": 7,
-    "cold": 8.1,
-    "first": 0.3,
-    "update": 0.1,
+    "cold": 16.3,
+    "first": 1.2,
+    "update": 0.4,
     "updateKind": "re-render with the same data",
-    "nodes": 7,
+    "nodes": 14,
     "scale": null,
     "idle": {
      "visible": {
@@ -48375,11 +48485,11 @@
   },
   "tooltip": {
    "measuredAt": "2026-12-06",
-   "hash": "5ccc8225ec9808e7",
+   "hash": "0d4fdc0980f54744",
    "bundle": {
     "own": {
-     "min": 4039,
-     "gzip": 2028
+     "min": 5546,
+     "gzip": 2523
     },
     "shared": [
      {
@@ -48419,21 +48529,21 @@
      }
     ],
     "withoutLit": {
-     "min": 25893,
-     "gzip": 7299
+     "min": 27410,
+     "gzip": 7768
     },
     "withLit": {
-     "min": 42557,
-     "gzip": 12963
+     "min": 44075,
+     "gzip": 13418
     }
    },
    "render": {
     "tag": "tc-tooltip",
     "source": "demo",
     "runs": 7,
-    "cold": 7,
-    "first": 0.2,
-    "update": 0,
+    "cold": 14.2,
+    "first": 0.5,
+    "update": 0.1,
     "updateKind": "re-render with the same data",
     "nodes": 3,
     "scale": null,

@@ -685,6 +685,20 @@
         "unread": {
           "type": "boolean",
           "description": "Something new since it was last opened: a dot, and said in words"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Its tags, e.g. [\"Billing\", \"Q4\"] – shown as pills, filtered by the tag bar"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Its messages' text, for search: a chat whose title doesn't match but a message does shows under Messages"
         }
       },
       "required": [

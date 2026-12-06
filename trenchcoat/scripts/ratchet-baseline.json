@@ -110,7 +110,7 @@
     "clock/environment read": 1
   },
   "src/elements/answer-arena.ts": {
-    "KB over the 30 KB element budget": 3
+    "KB over the 30 KB element budget": 2
   },
   "src/elements/api-keys.ts": {
     "clock/environment read": 1,
@@ -121,8 +121,7 @@
   },
   "src/elements/approval-card.ts": {
     "clock/environment read": 1,
-    "literal spacing": 1,
-    "KB over the 30 KB element budget": 34
+    "KB over the 30 KB element budget": 33
   },
   "src/elements/approval-chain.ts": {
     "native <select> (use <tc-select>)": 1
@@ -204,7 +203,7 @@
   },
   "src/elements/chat-history.ts": {
     "clock/environment read": 1,
-    "KB over the 30 KB element budget": 28,
+    "KB over the 30 KB element budget": 27,
     "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": 1
   },
   "src/elements/chat-minimap.ts": {
@@ -527,7 +526,7 @@
     "literal duration": 1,
     "literal border-radius": 1,
     "literal spacing": 8,
-    "KB over the 30 KB element budget": 43,
+    "KB over the 30 KB element budget": 41,
     "hand-rolled switch (use <tc-switch>)": 1
   },
   "src/elements/mention-picker.ts": {

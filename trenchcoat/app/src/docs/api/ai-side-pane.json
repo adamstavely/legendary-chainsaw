@@ -1150,6 +1150,7 @@
      "segmented-control",
      "prompt-library",
      "chat-history",
+     "internal/chat-history-parts",
      "claim-answer",
      "validity-badge",
      "prompt-starters",
@@ -1263,6 +1264,7 @@
      "segmented-control",
      "prompt-library",
      "chat-history",
+     "internal/chat-history-parts",
      "internal/chat-rows",
      "claim-answer",
      "validity-badge",
@@ -1454,7 +1456,8 @@
      "chat-composer",
      "mention-picker",
      "segmented-control",
-     "chat-history"
+     "chat-history",
+     "internal/chat-history-parts"
     ]
    },
    {
@@ -1557,7 +1560,8 @@
      "chat-composer",
      "mention-picker",
      "segmented-control",
-     "chat-history"
+     "chat-history",
+     "internal/chat-history-parts"
     ]
    }
   ]
@@ -1669,7 +1673,7 @@
   "windowed": false
  },
  "size": {
-  "min": 623088,
-  "gzip": 163445
+  "min": 630953,
+  "gzip": 165693
  }
 }
