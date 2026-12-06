@@ -6,6 +6,8 @@ import { TcElement } from "./internal/base";
 import { HotkeyController } from "./internal/controllers";
 import { isMac } from "./internal/util";
 import { lucideLight as lucide } from "./internal/icons";
+import "./checkbox";
+import "./switch";
 
 /*
  * <tc-ai-search> – one search box with two modes. In search mode it's a single-line field with suggestions – the
@@ -52,7 +54,6 @@ const sparkleIcon = (size = 16) =>
 const xIcon = (size = 14) => lucide(size, svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`);
 const sendIcon = () => lucide(16, svg`<path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path>`);
 const clockIcon = () => lucide(14, svg`<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>`);
-const checkIcon = () => html`<svg class="ui-aisr__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>`;
 
 /** The keys of a combination as shown on key chips */
 const comboKeys = (combo: string, mod: string) =>
@@ -161,20 +162,25 @@ export class TcAiSearch extends TcElement {
     this.emit<AiSearchSubmit>("tc-submit", { query: q, mode: this.mode, contents: this.contents, scopes: this.scopes.map((s) => s.id) });
     this.announce = this.mode === "ai" ? "Question sent" : `Searching for ${q}`;
   }
+  /** A nested control's proposal: kept inside, and turned down when the app cancels this element's own event */
+  private onInner(e: CustomEvent<{ value: boolean }>, apply: () => boolean) {
+    e.stopPropagation();
+    if (!apply()) e.preventDefault();
+  }
   private toggleMode() {
     const mode: AiSearchMode = this.mode === "ai" ? "search" : "ai";
-    if (!this.emit<AiSearchModeChange>("tc-mode-change", { mode }, { cancelable: true })) return;
+    if (!this.emit<AiSearchModeChange>("tc-mode-change", { mode }, { cancelable: true })) return false;
     this.mode = mode;
     this.announce = mode === "ai" ? "AI mode on" : "AI mode off";
+    return true;
   }
   private toggleContents() {
     const contents = !this.contents;
     if (!this.emit<AiSearchContentsChange>("tc-contents-change", { contents }, { cancelable: true })) {
-      // Controlled: the checkbox shows the property again
-      this.requestUpdate();
-      return;
+      return false;
     }
     this.contents = contents;
+    return true;
   }
   private removeScope(s: AiSearchScope) {
     if (!this.emit<AiSearchScopeRemove>("tc-scope-remove", { id: s.id }, { cancelable: true })) return;
@@ -367,17 +373,8 @@ export class TcAiSearch extends TcElement {
         ${this.renderList()}
       </div>
       <div class="ui-aisr__opts">
-        <button type="button" role="switch" class="ui-aisr__switch" aria-checked=${ai ? "true" : "false"} @click=${() => this.toggleMode()}>
-          <span class="ui-aisr__track" aria-hidden="true"><span class="ui-aisr__knob"></span></span>
-          ${this.aiLabel}
-        </button>
-        <label class="ui-aisr__check">
-          <span class="ui-aisr__box-check">
-            <input type="checkbox" .checked=${live(this.contents)} @change=${() => this.toggleContents()} />
-            ${checkIcon()}
-          </span>
-          ${this.contentsLabel}
-        </label>
+        <tc-switch .nested=${true} class="ui-aisr__switch" .label=${this.aiLabel} .value=${ai} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onInner(e, () => this.toggleMode())}></tc-switch>
+        <tc-checkbox .nested=${true} class="ui-aisr__check" .label=${this.contentsLabel} .value=${this.contents} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onInner(e, () => this.toggleContents())}></tc-checkbox>
         <span class="ui-aisr__hint" aria-hidden="true">${ai ? html`<kbd>↵</kbd> to ask · <kbd>⇧</kbd><kbd>↵</kbd> new line` : html`<kbd>↵</kbd> to search`}</span>
       </div>
     `;
@@ -470,25 +467,7 @@ textarea.ui-aisr__input { height: auto; min-height: calc(3 * var(--tc-line-heigh
 /* ----- The switches: AI mode, file contents, and the keys on the right ----- */
 .ui-aisr__opts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-5); padding: var(--tc-space-1-5) var(--tc-space-3); font-size: var(--tc-font-size-sm); }
 :where([data-look="standard"], [data-look="standard"] *).ui-aisr__opts { padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-1); }
-.ui-aisr__switch { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-control-h-sm); color: var(--tc-text-secondary); }
-.ui-aisr__track { position: relative; display: block; width: var(--tc-switch-w); height: var(--tc-switch-h); border-radius: var(--tc-switch-radius); background: var(--tc-switch-off); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-aisr__knob { position: absolute; top: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); left: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); width: var(--tc-switch-knob); height: var(--tc-switch-knob); border-radius: var(--tc-radius-full); background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-base) var(--tc-ease-move); }
-.ui-aisr__switch[aria-checked="true"] .ui-aisr__track { background: var(--tc-switch-on); }
-.ui-aisr__switch[aria-checked="true"] .ui-aisr__knob { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
-.ui-aisr__switch[aria-checked="true"] { color: var(--tc-text-primary); }
-.ui-aisr__check { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-control-h-sm); color: var(--tc-text-secondary); cursor: pointer; }
-.ui-aisr__check:has(:checked) { color: var(--tc-text-primary); }
 /* The box: the real checkbox, drawn with tokens, the tick laid over it */
-.ui-aisr__box-check { display: grid; flex: none; }
-.ui-aisr__box-check > * { grid-area: 1 / 1; }
-.ui-aisr__box-check input { width: var(--tc-space-4); height: var(--tc-space-4); margin: 0; border-radius: var(--tc-radius-xs); background: var(--tc-surface-control); box-shadow: inset 0 0 0 1px var(--tc-border-control); appearance: none; cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-aisr__box-check input:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
-.ui-aisr__box-check input:checked { background: var(--tc-surface-inverse); box-shadow: inset 0 0 0 1px var(--tc-surface-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aisr__box-check input:checked { background: var(--tc-accent); box-shadow: none; }
-.ui-aisr__box-check input:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-.ui-aisr__tick { place-self: center; width: var(--tc-space-3); height: var(--tc-space-3); fill: none; stroke: var(--tc-text-on-inverse); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; pointer-events: none; transition: stroke-dashoffset var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aisr__tick { stroke: var(--tc-text-on-accent); }
-.ui-aisr__box-check input:checked + .ui-aisr__tick { stroke-dashoffset: 0; }
 .ui-aisr__hint { display: inline-flex; align-items: center; gap: var(--tc-space-1); margin-left: auto; font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-aisr__hint kbd { margin-right: var(--tc-space-0-5); }
 @keyframes ui-aisr-open { from { opacity: 0; transform: translateY(-2px) scale(0.99); } }
@@ -499,10 +478,6 @@ textarea.ui-aisr__input { height: auto; min-height: calc(3 * var(--tc-line-heigh
 }
 @media (forced-colors: active) {
   .ui-aisr__option[aria-selected="true"] { outline: 2px solid Highlight; }
-  .ui-aisr__track { border: 1px solid ButtonText; }
-  .ui-aisr__box-check input { border: 1px solid ButtonText; }
-  .ui-aisr__box-check input:checked { background: Highlight; }
-  .ui-aisr__tick { stroke: HighlightText; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="aisr"] *, [data-ui="aisr"] *::before, [data-ui="aisr"] *::after { animation: none !important; transition: none !important; }

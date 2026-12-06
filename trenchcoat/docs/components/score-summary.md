@@ -9,7 +9,7 @@
 NPS or CSAT results – the score in big type, the change since last time with a sparkline, the target, the bands with shares and counts, and a bar per score you can pick to filter comments
 
 - **Element:** `<tc-score-summary>`
-- **Size:** 13.8 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.2 KB gzip · 64.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -427,10 +427,10 @@ share and its count. The distribution is a `toolbar` named “Answers by score�
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | itself, tokens.css | Tints and washes mixed from the tokens. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | itself, sparkline, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, score-survey | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, score-survey | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, sparkline, internal/kit, score-survey | Focus rings for keyboard users. |
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | itself | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, score-survey, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
@@ -443,7 +443,7 @@ share and its count. The distribution is a `toolbar` named “Answers by score�
 | field-sizing | 123 | 152 | 26.2 | 26.2 | score-survey | Text fields grow with their text. Without it they keep their minimum height and scroll. |
 | text-wrap: pretty | 117 | No | 26 | 26 | score-survey | Paragraphs may end on a single short word. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, score-survey, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, sparkline, internal/card-head, internal/kit, score-survey, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 

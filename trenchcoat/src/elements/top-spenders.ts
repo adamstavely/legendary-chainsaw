@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import "./sparkline";
 
 /*
  * <tc-top-spenders> – who is behind most of the AI spend, ranked: a row per member, team, API key or agent with its
@@ -168,11 +169,7 @@ export class TcTopSpenders extends TcElement {
 
   private spark(values: number[]) {
     if (values.length < 2) return nothing;
-    const max = Math.max(...values, 0) || 1;
-    const w = 64;
-    const h = 20;
-    const pts = values.map((v, i) => `${((i / (values.length - 1)) * w).toFixed(1)},${(h - 1 - (Math.max(0, v) / max) * (h - 2)).toFixed(1)}`).join(" ");
-    return html`<svg class="ui-topsp__spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${svg`<polyline points=${pts}></polyline>`}</svg>`;
+    return html`<tc-sparkline class="ui-topsp__spark" aria-hidden="true" .values=${values} .min=${0} .max=${Math.max(...values, 0) || 1} markers="none"></tc-sparkline>`;
   }
 
   private renderRow(s: Spender, rank: number, total: number) {
@@ -325,19 +322,18 @@ export class TcTopSpenders extends TcElement {
 .ui-topsp__change[data-dir="up"] { color: var(--tc-status-warning-fg); }
 .ui-topsp__change[data-dir="down"] { color: var(--tc-status-success-fg); }
 .ui-topsp__mark { font-size: var(--tc-font-size-2xs); }
-.ui-topsp__spark { display: block; width: 64px; height: 20px; overflow: visible; }
-.ui-topsp__spark polyline { fill: none; stroke: var(--tc-chart-1); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ui-topsp__spark { display: block; width: 64px; height: 20px; }
+tc-sparkline.ui-topsp__spark { display: block; --tc-spk-w: 64px; --tc-spk-h: 20px; --tc-spk-ink: var(--tc-chart-1); }
 .ui-topsp__tail { padding: var(--tc-space-2-5) var(--tc-space-4) var(--tc-space-3) !important; border-top: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-topsp__empty { padding: var(--tc-space-6) var(--tc-space-4) !important; color: var(--tc-text-muted); text-align: center; }
 /* Narrow: the sparkline goes, and the share bar drops under the name */
 @container (max-width: 520px) {
   .ui-topsp__row { grid-template-columns: var(--tc-space-6) minmax(0, 1fr) auto; }
   .ui-topsp__share { grid-column: 2 / -1; grid-row: 2; }
-  .ui-topsp__spark { display: none; }
+  [data-ui="topsp"] .ui-topsp__spark { display: none; }
 }
 @media (forced-colors: active) {
   .ui-topsp__fill { background: CanvasText !important; }
-  .ui-topsp__spark polyline { stroke: CanvasText; }
   .ui-topsp__chip[aria-pressed="true"] { outline: 2px solid Highlight; }
 }
 @media (prefers-reduced-motion: reduce) {

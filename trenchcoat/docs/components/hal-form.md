@@ -9,7 +9,7 @@
 A form the server describes – a HAL-FORMS document drawn as controls, every type and inline or linked options, checked by its rules and sent as its template asks, as JSON, form encoding or a query string
 
 - **Element:** `<tc-hal-form>`
-- **Size:** 25.5 KB gzip · 91.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.5 KB gzip · 92.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

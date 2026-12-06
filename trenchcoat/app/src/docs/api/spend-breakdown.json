@@ -181,10 +181,6 @@
     "--tc-duration-moderate",
     "--tc-ease-move",
     "--tc-ease-standard",
-    "--tc-field-bg",
-    "--tc-field-h-sm",
-    "--tc-field-radius",
-    "--tc-field-shadow",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
@@ -508,6 +504,23 @@
     ]
    },
    {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "select"
+    ]
+   },
+   {
     "id": "focus-visible",
     "name": ":focus-visible",
     "bcd": "css.selectors.focus-visible",
@@ -522,7 +535,24 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
+     "select",
      "internal/kit"
+    ]
+   },
+   {
+    "id": "individual-transforms",
+    "name": "translate, scale and rotate properties",
+    "bcd": "css.properties.translate",
+    "versions": {
+     "chrome": "104",
+     "edge": "104",
+     "firefox": "72",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "select"
     ]
    },
    {
@@ -540,8 +570,26 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
+     "select",
      "internal/base",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "starting-style",
+    "name": "@starting-style",
+    "bcd": "css.at-rules.starting-style",
+    "versions": {
+     "chrome": "117",
+     "edge": "117",
+     "firefox": "129",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": true,
+    "without": "Parts appear without their entry transition.",
+    "via": [
+     "select"
     ]
    },
    {
@@ -576,35 +624,59 @@
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
      "itself",
+     "select",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "overscroll-contain",
+    "name": "overscroll-behavior: contain",
+    "bcd": "css.properties.overscroll-behavior.contain",
+    "versions": {
+     "chrome": "63",
+     "edge": "18",
+     "firefox": "59",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "Scrolling past the end of a list carries on scrolling the page.",
+    "via": [
+     "select"
     ]
    }
   ]
  },
  "runtime": {
   "timers": [],
-  "frames": [],
+  "frames": [
+   "requestAnimationFrame (select)"
+  ],
   "animations": 0,
   "observers": [
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)"
   ],
   "clock": [],
-  "listeners": [],
+  "listeners": [
+   "document pointerdown (select)",
+   "window resize (select)"
+  ],
   "pauses": {
    "offscreen": [],
    "hidden": [],
    "reducedMotion": [
     "CSS",
+    "CSS (select)",
     "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 32021,
-  "gzip": 10024
+  "min": 49734,
+  "gzip": 14489
  }
 }

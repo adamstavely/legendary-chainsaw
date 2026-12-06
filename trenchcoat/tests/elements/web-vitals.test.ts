@@ -86,7 +86,10 @@ describe("tc-web-vitals", () => {
     const [pl] = zone("cls", "poor");
     expect(pos("cls")).toBeGreaterThan(pl);
     expect(tile(el, "lcp").querySelector(".ui-wvit__track")!.getAttribute("aria-hidden")).toBe("true");
-    expect(tile(el, "lcp").querySelector(".ui-wvit__spark polyline")).not.toBeNull();
+    const spark = tile(el, "lcp").querySelector("tc-sparkline.ui-wvit__spark")!;
+    expect(spark.getAttribute("aria-hidden")).toBe("true");
+    await expect.poll(() => spark.querySelector(".ui-spk__line")).not.toBeNull();
+    expect(Math.round(spark.querySelector(".ui-spk__plot")!.getBoundingClientRect().width)).toBe(Math.round(tile(el, "lcp").querySelector(".ui-wvit__trend")!.getBoundingClientRect().width));
     expect(text(tile(el, "lcp").querySelector(".ui-wvit__trend .ui-wvit__sr"))).toBe("Earlier readings: 2.7 s, 2.9 s, 3.1 s");
     expect(tile(el, "inp").querySelector(".ui-wvit__spark")).toBeNull();
   });
@@ -196,7 +199,8 @@ describe("tc-web-vitals – ids in capitals and missing readings", () => {
     expect(t.querySelector(".ui-wvit__rating")).toBeNull();
     expect(t.querySelector(".ui-wvit__marker")).toBeNull();
     expect(text(t.querySelector(".ui-wvit__value"))).toContain("–");
-    expect(t.querySelector("polyline")!.getAttribute("points")).not.toContain("NaN");
+    await expect.poll(() => t.querySelector(".ui-spk__line")).not.toBeNull();
+    expect(t.querySelector(".ui-spk__line")!.getAttribute("d")).not.toContain("NaN");
     // The count is of the rated ones
     expect(text(el.querySelector(".ui-wvit__count"))).toBe("1/1 good");
   });

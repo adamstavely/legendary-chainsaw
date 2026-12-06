@@ -9,7 +9,7 @@
 DACH map with fading neighbours and a pastel band along the border, switchable to the US, China, India, Brazil or Japan
 
 - **Element:** `<tc-region-dach>`
-- **Size:** 29.5 KB gzip · 80.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 31.7 KB gzip · 88.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,7 +50,7 @@ India, Brazil or Japan; the old map fades out as the new one fades in. Country s
 
 1. **Map** `.ui-rd-map` – the countries of the region, filled, with the neighbours fading out
 2. **Band** `.ui-rd-band` – the pastel light travelling along the outer border
-3. **Menu** `.ui-rd-trigger` – shows the current region and opens the list of the six
+3. **Menu** `.ui-rd-switch` – a `<tc-select>` that shows the current region and opens the list of the six
 
 ## Usage
 
@@ -171,18 +171,15 @@ export class RegionDachExample {
 | --- | --- | --- |
 | `--tc-region-dach-travel` | `14s` | both |
 | `--tc-region-dach-loops` | `2` | both |
-| `--tc-region-dach-chevron` | `light-dark(#737373, #8f8f8f)` | both |
-| `--tc-region-dach-menu-shadow` | `light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4))` | both |
-| `--tc-region-dach-menu-shadow-near` | `light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35))` | both |
 | `--tc-region-dach-drop` | `light-dark(rgba(31, 33, 40, 0.07), rgba(0, 0, 0, 0.45))` | both |
 | `--tc-region-dach-neighbors` | `light-dark(#a6abb3, #5c5c63)` | both |
 | `--tc-region-dach-land` | `light-dark(#f8f8f8, #2c2c30)` | both |
 | `--tc-region-dach-land-edge` | `light-dark(#d6d9de, #4a4a50)` | both |
 | `--tc-region-dach-s` | `1` | not set – this fallback applies |
 
-#### Design tokens it reads (38)
+#### Design tokens it reads (5)
 
-`--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-in`, `--tc-ease-out`, `--tc-ease-spring`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-weight-medium`, `--tc-line-height-none`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-radius-full`, `--tc-region-dach-morph`, `--tc-shadow-control`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-surface-overlay`, `--tc-text-primary`
+`--tc-duration-slow`, `--tc-duration-slowest`, `--tc-ease-in`, `--tc-ease-out`, `--tc-space-3`
 
 ## Frameworks
 
@@ -387,11 +384,12 @@ and `aria-selected` on the one shown.
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | itself, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| inert | 102 | 112 | 15.5 | 15.5 | itself | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| inert | 102 | 112 | 15.5 | 15.5 | select | Closed and leaving parts are out of the tab order and hidden from screen readers. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | select, internal/kit | Focus rings for keyboard users. |
 | aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | select | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, select, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
@@ -401,8 +399,10 @@ and `aria-selected` on the one shown.
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
+| @starting-style | 117 | 129 | 17.5 | 17.5 | select | Parts appear without their entry transition. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | select, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | select | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
 
@@ -438,11 +438,11 @@ and `aria-selected` on the one shown.
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- No animation-frame loop.
+- Animation frames: `requestAnimationFrame` (select).
 - Timers: `setTimeout`.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `IntersectionObserver` (internal/controllers – OnScreenController).
-- Listens on the page: `document pointerdown`, `document visibilitychange` (internal/controllers – OnScreenController).
+- Listens on the page: `document pointerdown` (select), `window resize` (select), `document visibilitychange` (internal/controllers – OnScreenController).
 - Doesn't read the clock.
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*

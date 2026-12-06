@@ -9,7 +9,7 @@
 One paper's impact on one card – venue, topic, grade and authors, downloads, views, citations and attention with a reads sparkline, mentions, who is reading, and peer, reader and sponsor feedback with a sentiment each
 
 - **Element:** `<tc-publication-impact>`
-- **Size:** 12.4 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.2 KB gzip · 59.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -430,9 +430,10 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | itself, tokens.css | Tints and washes mixed from the tokens. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | sparkline, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, audience-mix | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, audience-mix, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, audience-mix, internal/kit, sparkline | Focus rings for keyboard users. |
+| aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, audience-mix, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
@@ -443,7 +444,7 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 | --- | --- | --- | --- | --- | --- | --- |
 | text-wrap: balance | 114 | 121 | 17.5 | 17.5 | itself | Titles break where the line fills up instead of into even lines. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, audience-mix, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, audience-mix, internal/card-head, internal/kit, sparkline, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 

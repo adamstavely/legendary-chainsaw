@@ -305,6 +305,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -340,6 +341,7 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
+     "sparkline",
      "internal/kit"
     ]
    },
@@ -426,6 +428,7 @@
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
      "itself",
+     "sparkline",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
@@ -447,13 +450,14 @@
    "offscreen": [],
    "hidden": [],
    "reducedMotion": [
+    "CSS (sparkline)",
     "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 22908,
-  "gzip": 7888
+  "min": 37351,
+  "gzip": 11805
  }
 }

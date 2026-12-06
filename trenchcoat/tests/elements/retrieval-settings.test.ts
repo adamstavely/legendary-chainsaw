@@ -210,9 +210,10 @@ describe("tc-retrieval-settings", () => {
   test("rerank: a switch named by its label; the model select is off while rerank is", async () => {
     const el = await mount({ ...VALUE, rerank: false, rerankModel: "" });
     await openStage(el, "rerank");
-    const sw = el.querySelector<HTMLButtonElement>(".ui-rset__switch")!;
+    // The shared <tc-switch>
+    const sw = el.querySelector<HTMLInputElement>('.ui-rset__switch [role="switch"]')!;
     expect(sw.getAttribute("role")).toBe("switch");
-    expect(sw.getAttribute("aria-checked")).toBe("false");
+    expect(sw.checked).toBe(false);
     expect(document.getElementById(sw.getAttribute("aria-labelledby")!)!.textContent).toBe("Rerank the kept chunks");
     const select = el.querySelector<HTMLSelectElement>(".ui-rset__model select")!;
     expect(select.disabled).toBe(true);
@@ -317,9 +318,9 @@ describe("tc-retrieval-settings", () => {
     expect(el.value.filters).toHaveLength(2);
     expect(document.activeElement).toBe(remove);
     await openStage(el, "rerank");
-    el.querySelector<HTMLButtonElement>(".ui-rset__switch")!.click();
+    el.querySelector<HTMLInputElement>('.ui-rset__switch [role="switch"]')!.click();
     await settle();
-    expect(el.querySelector(".ui-rset__switch")!.getAttribute("aria-checked")).toBe("true");
+    expect(el.querySelector<HTMLInputElement>('.ui-rset__switch [role="switch"]')!.checked).toBe(true);
   });
 
   test("a different chunking from the index says the sources will be re-indexed", async () => {

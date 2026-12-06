@@ -9,7 +9,7 @@
 An agent workflow, phase by phase – triggers, intake, context, analysis and review as steps you add and order, with review gates, versions and a dry run
 
 - **Element:** `<tc-playbook-canvas>`
-- **Size:** 28.7 KB gzip · 116.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 31.7 KB gzip · 131.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -517,15 +517,15 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | gate-config | The element's value is submitted with its form, and it takes part in form validation and reset. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
+| Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | gate-config, internal/settings | The element's value is submitted with its form, and it takes part in form validation and reset. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | internal/settings, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, gate-config | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, segmented-control, internal/kit, gate-config | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, segmented-control, internal/kit, gate-config, internal/settings | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| inset | 87 | 66 | 14.1 | 14.1 | gate-config | – |
+| structuredClone() | 98 | 94 | 15.4 | 15.4 | internal/settings | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, segmented-control, internal/base, gate-config, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, segmented-control, internal/base, gate-config, internal/settings, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | segmented-control | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | segmented-control | – |
 

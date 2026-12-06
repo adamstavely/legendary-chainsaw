@@ -9,7 +9,7 @@
 A bounded numeric input with native validation
 
 - **Element:** `<tc-number-field>`
-- **Size:** 7.5 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -70,12 +70,12 @@ import "@adamstavely/trenchcoat/number-field";
 import "@adamstavely/trenchcoat/tokens.css";
 import type { TcNumberField } from "@adamstavely/trenchcoat/number-field";
 
-defineProps<{ value: TcNumberField["value"] }>();
+defineProps<{ value: TcNumberField["value"]; nested: TcNumberField["nested"] }>();
 const onValueChange = (e: CustomEvent) => console.log(e.detail);
 </script>
 
 <template>
-  <tc-number-field :value="value" @tc-value-change="onValueChange"></tc-number-field>
+  <tc-number-field :value="value" :nested="nested" @tc-value-change="onValueChange"></tc-number-field>
 </template>
 ```
 
@@ -91,10 +91,11 @@ import type { TcNumberField } from "@adamstavely/trenchcoat/number-field";
 @Component({
   selector: "app-number-field-example",
   imports: [NumberField],
-  template: `<tc-number-field [value]="value()" (tc-value-change)="onValueChange($event)"></tc-number-field>`,
+  template: `<tc-number-field [value]="value()" [nested]="nested()" (tc-value-change)="onValueChange($event)"></tc-number-field>`,
 })
 export class NumberFieldExample {
   readonly value = input.required<TcNumberField["value"]>();
+  readonly nested = input.required<TcNumberField["nested"]>();
   onValueChange(e: CustomEvent) {
     console.log(e.detail);
   }
@@ -111,7 +112,7 @@ export class NumberFieldExample {
   import "@adamstavely/trenchcoat/tokens.css";
   import type { TcNumberField } from "@adamstavely/trenchcoat/number-field";
 
-  let { value }: { value: TcNumberField["value"] } = $props();
+  let { value, nested }: { value: TcNumberField["value"]; nested: TcNumberField["nested"] } = $props();
   let el: TcNumberField;
   // Event names with dashes are listened to on the element
   $effect(() => {
@@ -121,7 +122,7 @@ export class NumberFieldExample {
   });
 </script>
 
-<tc-number-field bind:this={el} {value}></tc-number-field>
+<tc-number-field bind:this={el} {value} {nested}></tc-number-field>
 ```
 
 *Generated from the element's API and compiled in `examples/svelte` by `npm run check:snippets`. The Frameworks section below covers events, control, slots, server rendering and types.*
@@ -141,6 +142,7 @@ export class NumberFieldExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
+| `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
@@ -175,6 +177,7 @@ export class NumberFieldExample {
 | Property | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- |
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-number-field :value="…">` | `<tc-number-field [value]="…">` | `<tc-number-field {value}>` |
+| `nested` | `el.nested = …;` | `<… nested={…} />` | `<tc-number-field :nested="…">` | `<tc-number-field [nested]="…">` | `<tc-number-field {nested}>` |
 
 *Also attributes: `min`, `max`, `step`, `label`, `description`, `name`, `disabled`, `required` – see the API table.*
 

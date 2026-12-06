@@ -60,7 +60,8 @@ const segOpt = (scope: Element, label: string) =>
     return t === label || t === label + label;
   })!;
 const box = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-dhp__check[data-id="${id}"]`)!;
-const sw = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-dhp__switch")!;
+// The training switch: the native one inside the shared <tc-switch>
+const sw = (el: Element) => el.querySelector<HTMLInputElement>('.ui-dhp__switch [role="switch"]')!;
 const effect = (el: Element, field: string) => row(el, field).querySelector<HTMLElement>(".ui-dhp__effect")!;
 const dialog = (el: Element) => el.querySelector<HTMLDialogElement>(".ui-dhp__dialog")!;
 const text = (el: Element | null) => el?.textContent?.replace(/\s+/g, " ").trim();
@@ -172,8 +173,9 @@ describe("tc-data-handling-policy", () => {
     expect(tile(el, "retention").querySelector(".ui-dhp__stage-lock")).toBeNull();
     await openStage(el, "training");
     expect(sw(el).disabled).toBe(true);
-    expect(text(row(el, "training").querySelector(".ui-dhp__lock"))).toBe("Set by Northwind IT");
-    expect(sw(el).getAttribute("aria-describedby")).toBe(row(el, "training").querySelector(".ui-dhp__lock")!.id);
+    // Who set it is the switch's second line, and describes it
+    expect(text(row(el, "training").querySelector(".ui-switch__description"))).toBe("Set by Northwind IT");
+    expect(sw(el).getAttribute("aria-describedby")).toBe(row(el, "training").querySelector(".ui-switch__description")!.id);
     expect(text(row(el, "training").querySelector(":scope > .ui-dhp__hint"))).toBe("Off under the data agreement.");
     // A single redaction category, set by "your organization"
     await openStage(el, "redact");
@@ -224,7 +226,7 @@ describe("tc-data-handling-policy", () => {
     await openStage(el, "training");
     sw(el).click();
     await settle();
-    expect(sw(el).getAttribute("aria-checked")).toBe("true");
+    expect(sw(el).checked).toBe(true);
     expect(seen.map(([f]) => f)).toEqual(["retention", "memory", "logging", "redact", "redact", "training"]);
     expect(seen.at(-1)![1]).toEqual({ retention: "90d", memory: "conversation", logging: "off", redact: ["credentials", "health"], training: true });
     // The inner segmented control's own event doesn't reach the page
@@ -248,7 +250,7 @@ describe("tc-data-handling-policy", () => {
     sw(el).click();
     await settle();
     expect(el.value).toEqual(VALUE);
-    expect(sw(el).getAttribute("aria-checked")).toBe("false");
+    expect(sw(el).checked).toBe(false);
   });
 
   test("unavailable options are disabled with the reason; picking one makes the form invalid", async () => {
@@ -451,7 +453,7 @@ describe("tc-data-handling-policy", () => {
     sw(el).click();
     await settle();
     expect(asked.map((v) => v.training)).toEqual([true]);
-    expect(sw(el).getAttribute("aria-checked")).toBe("false");
+    expect(sw(el).checked).toBe(false);
     await act(async () => root.unmount());
   });
 

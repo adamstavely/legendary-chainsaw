@@ -203,7 +203,9 @@ describe("tc-stories", () => {
     expect(delta.dataset.tone).toBe("good");
     expect(delta.textContent!.replace(/\s+/g, " ").trim()).toBe("+1.2 pts, better");
     expect(conv.querySelector(".ui-sty__context")!.textContent).toBe("vs last week");
-    expect(conv.querySelector("svg.ui-sty__spark")!.getAttribute("aria-hidden")).toBe("true");
+    const spark = conv.querySelector<HTMLElement & { tone: string; type: string }>("tc-sparkline.ui-sty__spark")!;
+    expect(spark.getAttribute("aria-hidden")).toBe("true");
+    expect([spark.type, spark.tone]).toEqual(["area", "success"]);
     expect(getComputedStyle(delta).color).not.toBe(getComputedStyle(conv.querySelector(".ui-sty__context")!).color);
     // A drop where lower is better is good
     const setup = tile(el, "Setup time").querySelector<HTMLElement>(".ui-sty__delta")!;

@@ -232,10 +232,11 @@ describe("tc-output-schema-builder", () => {
     await press(el.querySelector(".ui-osb__value-input")!, "Backspace");
     expect(el.value[1].enum).toEqual(["high"]);
     // Only allowed values off: any text
-    el.querySelector<HTMLButtonElement>('.ui-osb__editor [role="switch"][id$="-only"]')!.click();
+    // The shared <tc-switch>es
+    el.querySelector<HTMLInputElement>('.ui-osb__editor [data-switch="enum"] [role="switch"]')!.click();
     await settle();
     expect(el.value[1].enum).toBeUndefined();
-    el.querySelector<HTMLButtonElement>('.ui-osb__editor [role="switch"][id$="-req"]')!.click();
+    el.querySelector<HTMLInputElement>('.ui-osb__editor [data-switch="required"] [role="switch"]')!.click();
     await settle();
     expect(el.value[1].required).toBe(false);
     const desc = el.querySelectorAll<HTMLInputElement>(".ui-osb__editor input")[1];

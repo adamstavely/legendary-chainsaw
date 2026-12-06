@@ -156,8 +156,6 @@
     "--tc-control-px-md",
     "--tc-control-radius-md",
     "--tc-control-radius-sm",
-    "--tc-duration-fast",
-    "--tc-ease-standard",
     "--tc-field-bg",
     "--tc-field-bg-sunken",
     "--tc-field-font-size",
@@ -181,9 +179,6 @@
     "--tc-font-weight-medium",
     "--tc-line-height-normal",
     "--tc-line-height-tight",
-    "--tc-radius-full",
-    "--tc-shadow-control",
-    "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
     "--tc-space-2",
@@ -395,6 +390,23 @@
     ]
    },
    {
+    "id": "form-associated",
+    "name": "Form association (ElementInternals)",
+    "bcd": "api.ElementInternals.setFormValue",
+    "versions": {
+     "chrome": "77",
+     "edge": "79",
+     "firefox": "98",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": false,
+    "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
+    "via": [
+     "internal/settings"
+    ]
+   },
+   {
     "id": "color-mix",
     "name": "color-mix()",
     "bcd": "css.types.color.color-mix",
@@ -408,6 +420,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -443,7 +456,24 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/settings"
+    ]
+   },
+   {
+    "id": "structured-clone",
+    "name": "structuredClone()",
+    "bcd": "api.structuredClone",
+    "versions": {
+     "chrome": "98",
+     "edge": "98",
+     "firefox": "94",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "via": [
+     "internal/settings"
     ]
    },
    {
@@ -462,6 +492,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -518,14 +549,15 @@
    "offscreen": [],
    "hidden": [],
    "reducedMotion": [
-    "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (switch)",
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/settings › rawSettingsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 30818,
-  "gzip": 8912
+  "min": 47026,
+  "gzip": 12086
  }
 }

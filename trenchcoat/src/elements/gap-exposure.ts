@@ -4,6 +4,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { initials } from "./internal/util";
+import "./switch";
 
 /*
  * <tc-gap-exposure> – the gaps or risks across a portfolio and whether anyone is working on them. Each gap has a
@@ -143,9 +144,16 @@ export class TcGapExposure extends TcElement {
     this.groupBy = next;
   }
   private setUncovered(next: boolean) {
-    if (!this.emit<GapFilterChange>("tc-filter-change", { uncoveredOnly: next }, { cancelable: true })) return;
+    if (!this.emit<GapFilterChange>("tc-filter-change", { uncoveredOnly: next }, { cancelable: true })) return false;
     this.uncoveredOnly = next;
+    return true;
   }
+  /** The switch's proposal: kept inside, and turned down when the app cancels tc-filter-change */
+  private onUncoveredSwitch = (e: CustomEvent<{ value: boolean }>) => {
+    e.stopPropagation();
+    // A proposal of what's already shown (a form reset) changes nothing
+    if (e.detail.value !== this.uncoveredOnly && !this.setUncovered(e.detail.value)) e.preventDefault();
+  };
   private open(g: ExposureGap) {
     this.emit<GapOpen>("tc-open", { id: g.id, gap: g });
   }
@@ -263,9 +271,7 @@ export class TcGapExposure extends TcElement {
                     (k) => html`<button type="button" class="ui-gexp__seg-btn" data-group=${k} aria-pressed=${this.groupBy === k ? "true" : "false"} @click=${() => this.setGroup(k)}>${k === "priority" ? "Priority" : "Severity"}</button>`,
                   )}
                 </div>
-                <button type="button" class="ui-gexp__toggle" role="switch" aria-checked=${this.uncoveredOnly ? "true" : "false"} @click=${() => this.setUncovered(!this.uncoveredOnly)}>
-                  <span class="ui-gexp__switch" aria-hidden="true"></span>Uncovered only
-                </button>
+                <tc-switch .nested=${true} class="ui-gexp__toggle" .label=${"Uncovered only"} .value=${this.uncoveredOnly} @tc-value-change=${this.onUncoveredSwitch}></tc-switch>
               </div>
               ${flat.length
                 ? html`<div class="ui-gexp__groups" data-nav="list" aria-labelledby=${`${id}-title`} role="group" @keydown=${this.onKey}>
@@ -351,11 +357,6 @@ export class TcGapExposure extends TcElement {
 .ui-gexp__seg-btn { height: calc(var(--tc-control-h-sm) - var(--tc-space-1)); padding: 0 var(--tc-space-2-5) !important; border-radius: calc(var(--tc-seg-track-radius) - var(--tc-space-0-5)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-gexp__seg-btn[aria-pressed="true"] { background: var(--tc-seg-thumb-bg) !important; box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
 :where([data-look="standard"], [data-look="standard"] *).ui-gexp__seg-btn[aria-pressed="true"] { font-weight: var(--tc-font-weight-strong); }
-.ui-gexp__toggle { display: inline-flex; align-items: center; gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
-.ui-gexp__switch { position: relative; width: var(--tc-switch-w); height: var(--tc-switch-h); border-radius: var(--tc-switch-radius); background: var(--tc-switch-off); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-gexp__switch::after { content: ""; position: absolute; top: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); left: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); width: var(--tc-switch-knob); height: var(--tc-switch-knob); border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
-.ui-gexp__toggle[aria-checked="true"] .ui-gexp__switch { background: var(--tc-switch-on); }
-.ui-gexp__toggle[aria-checked="true"] .ui-gexp__switch::after { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
 /* ----- The groups and rows ----- */
 .ui-gexp__group-head { display: flex; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-1); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-gexp__group + .ui-gexp__group { border-top: var(--tc-hairline) solid var(--tc-border-default); }
@@ -403,9 +404,6 @@ export class TcGapExposure extends TcElement {
   .ui-gexp__c-owner, .ui-gexp__chev { display: none; }
   .ui-gexp__stat { padding: var(--tc-space-2-5) var(--tc-space-3); }
   .ui-gexp__stat dd { font-size: var(--tc-font-size-xl); }
-}
-@media (forced-colors: active) {
-  .ui-gexp__toggle[aria-checked="true"] .ui-gexp__switch { background: Highlight; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="gexp"] *, [data-ui="gexp"] *::before, [data-ui="gexp"] *::after { animation: none !important; transition: none !important; }

@@ -4,6 +4,7 @@ import { TcElement } from "./internal/base";
 import { formatDate, initials } from "./internal/util";
 import "./audience-mix";
 import type { AudienceMixData } from "./audience-mix";
+import "./sparkline";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { safeUrl } from "./internal/safe-url";
 import { safeMediaUrl } from "./internal/safe-media";
@@ -182,17 +183,9 @@ export class TcPublicationImpact extends TcElement {
   private renderSpark() {
     const pts = this.reads.filter((n) => Number.isFinite(n));
     if (pts.length < 2) return nothing;
-    const max = Math.max(...pts) || 1;
-    const min = Math.min(...pts);
-    const span = max - min || 1;
-    const xy = pts.map((v, i) => [(i / (pts.length - 1)) * 120, 34 - ((v - min) / span) * 30] as const);
-    const line = xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join("");
     return html`<div class="ui-pubi__spark" role="img" aria-label=${`Cumulative reads, rising to ${this.full(pts[pts.length - 1])}`}>
       <span class="ui-pubi__spark-label" aria-hidden="true">Cumulative reads</span>
-      <svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
-        <path class="ui-pubi__spark-area" d=${`${line}L120 36L0 36Z`}></path>
-        <path class="ui-pubi__spark-line" d=${line}></path>
-      </svg>
+      <tc-sparkline class="ui-pubi__spark-chart" aria-hidden="true" type="area" markers="none" .values=${pts}></tc-sparkline>
     </div>`;
   }
 
@@ -361,9 +354,8 @@ a.ui-pubi__topic:hover { color: var(--tc-text-primary); box-shadow: inset 0 0 0 
 .ui-pubi__stat[data-kind="attention"] .ui-pubi__stat-value { color: var(--tc-accent-text); }
 .ui-pubi__spark { position: relative; display: grid; grid-template-rows: auto 1fr; gap: var(--tc-space-1); min-height: 64px; }
 .ui-pubi__spark-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-align: right; }
-.ui-pubi__spark > svg { width: 100%; height: 100%; min-height: 44px; }
-.ui-pubi__spark-line { fill: none; stroke: var(--tc-pubi-ink); stroke-width: 1.75px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.ui-pubi__spark-area { fill: color-mix(in oklab, var(--tc-pubi-ink) 14%, transparent); }
+/* As tall as the old 120 × 36 drawing at this width, never under 44px */
+tc-sparkline.ui-pubi__spark-chart { display: block; aspect-ratio: 120 / 36; min-height: 44px; --tc-spk-w: 100%; --tc-spk-h: 100%; --tc-spk-ink: var(--tc-pubi-ink); --tc-spk-stroke: 1.75px; }
 /* ----- Sections: mentions, who is reading, feedback ----- */
 .ui-pubi__section { display: grid; gap: var(--tc-space-2-5); padding: var(--tc-space-4); }
 .ui-pubi__section-title { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
@@ -396,7 +388,6 @@ a.ui-pubi__topic:hover { color: var(--tc-text-primary); box-shadow: inset 0 0 0 
 }
 @media (forced-colors: active) {
   .ui-pubi__grade, .ui-pubi__sentiment, .ui-pubi__mention, .ui-pubi__quote { border: 1px solid CanvasText; }
-  .ui-pubi__spark-line { stroke: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="pubi"] *, [data-ui="pubi"] *::before, [data-ui="pubi"] *::after { animation: none !important; transition: none !important; }

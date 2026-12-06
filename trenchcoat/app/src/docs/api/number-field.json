@@ -78,6 +78,14 @@
      "readonly": false
     },
     {
+     "name": "nested",
+     "attribute": null,
+     "type": "boolean",
+     "default": "false",
+     "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -156,7 +164,8 @@
    "className": "TcNumberField",
    "module": "@adamstavely/trenchcoat/number-field",
    "data": [
-    "value"
+    "value",
+    "nested"
    ],
    "attributes": [
     {
@@ -402,7 +411,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27161,
-  "gzip": 7721
+  "min": 27300,
+  "gzip": 7762
  }
 }

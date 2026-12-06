@@ -1,6 +1,6 @@
 /*
  * <tc-kpi-board> in real browsers: the cards and their numbers, changes and charts, numbers that roll through the DOM
- * (never a render per frame, and from the old numbers to the new ones on a new range), the pickers' keyboard pattern,
+ * (never a render per frame, and from the old numbers to the new ones on a new range), the pickers (<tc-select>s),
  * controlled range and segment, the day under the pointer, the buttons, bad data, narrow width, the React wrapper and
  * the block on it, and axe in both looks and both themes. Ported from the jsdom regressions of blocks/kpi-board.tsx.
  */
@@ -45,8 +45,9 @@ const make = (extra: Partial<TcKpiBoard> = {}, look: "standard" | "clean" = "sta
     html`<div style="width: 1100px"><tc-kpi-board look=${look} heading="Overview" .data=${DATA} .ranges=${RANGES} .segments=${SEGMENTS} .range=${extra.range} .setup=${extra.setup} .action=${extra.action}></tc-kpi-board></div>`,
   ).then((w) => w.querySelector("tc-kpi-board")!);
 const orders = (el: Element) => el.querySelector('[aria-label="Orders"] .ui-kb__pair b')!.textContent!.trim();
-const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const trigger = (el: Element, label: string) => el.querySelector<HTMLButtonElement>(`[role="combobox"][aria-label="${label}"]`)!;
+type Select = HTMLElement & { label: string; value: string; align: string };
+const picker = (el: Element, label: string) => [...el.querySelectorAll<Select>("tc-select")].find((s) => s.label === label)!;
+const trigger = (el: Element, label: string) => picker(el, label).querySelector<HTMLButtonElement>(".ui-select__trigger")!;
 /** Waits for every roll to land */
 const rolled = (el: Element, text: string) => expect.poll(() => orders(el), { timeout: 3000 }).toBe(text);
 
@@ -121,43 +122,25 @@ describe("<tc-kpi-board>", () => {
     expect(orders(el)).toBe("1,200");
   });
 
-  test("keyboard: arrows open with a ring on the active option, the pointer takes it away, Escape keeps focus on the trigger", async () => {
+  // The keys, focus and closing are <tc-select>'s own, tested in select.test.ts
+  test("the pickers are <tc-select>s named Date range and Segment, lined up at the end, whose own events stay inside", async () => {
     const el = await make();
-    const t = trigger(el, "Date range");
-    const pick = t.parentElement!;
-    t.focus();
-    key(t, "ArrowDown");
-    await settle(el);
-    expect(t.getAttribute("aria-expanded")).toBe("true");
-    expect(pick.hasAttribute("data-keys")).toBe(true);
-    key(t, "ArrowDown");
-    await settle(el);
-    const active = el.querySelector('[role="option"][data-active]')!;
-    expect(t.getAttribute("aria-activedescendant")).toBe(active.id);
-    el.querySelectorAll('[role="option"]')[0].dispatchEvent(new PointerEvent("pointerenter"));
-    await settle(el);
-    expect(pick.hasAttribute("data-keys")).toBe(false);
-    key(t, "Escape");
-    await settle(el);
-    expect(t.getAttribute("aria-expanded")).toBe("false");
-    expect(document.activeElement).toBe(t);
-    // Enter picks the active option
-    key(t, "ArrowDown");
-    await settle(el);
-    key(t, "End");
-    key(t, "Enter");
-    await settle(el);
-    expect(trigger(el, "Date range").textContent).toContain("Last 30 days");
-    expect(document.activeElement).toBe(trigger(el, "Date range"));
-  });
-
-  test("a press outside closes the picker", async () => {
-    const el = await make();
+    expect([picker(el, "Date range").value, picker(el, "Segment").value]).toEqual(["7d", "all"]);
+    expect(picker(el, "Date range").align).toBe("end");
+    expect(picker(el, "Date range").classList.contains("ui-kb__pick")).toBe(true);
+    let leaked = 0;
+    const asked: string[] = [];
+    el.addEventListener("tc-value-change", () => leaked++);
+    el.addEventListener("tc-range-change", (e) => asked.push((e as CustomEvent<KpiRangeChange>).detail.range));
     trigger(el, "Date range").click();
     await settle(el);
-    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    [...el.querySelectorAll<HTMLElement>('[role="option"]')].find((o) => o.textContent!.includes("Last 30 days"))!.click();
     await settle(el);
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
+    expect(leaked).toBe(0);
+    expect(asked).toEqual(["30d"]);
+    expect(el.range).toBe("30d");
+    expect(picker(el, "Date range").value).toBe("30d");
+    expect(trigger(el, "Date range").textContent).toContain("Last 30 days");
   });
 
   test("the day under the pointer: a dot, a tag with the value and the date on the axis; the overview tooltip compares periods", async () => {

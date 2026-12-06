@@ -9,7 +9,7 @@
 An accessible on/off setting
 
 - **Element:** `<tc-switch>`
-- **Size:** 7.5 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -100,12 +100,12 @@ import "@adamstavely/trenchcoat/switch";
 import "@adamstavely/trenchcoat/tokens.css";
 import type { TcSwitch } from "@adamstavely/trenchcoat/switch";
 
-defineProps<{ value: TcSwitch["value"] }>();
+defineProps<{ value: TcSwitch["value"]; nested: TcSwitch["nested"] }>();
 const onValueChange = (e: CustomEvent) => console.log(e.detail);
 </script>
 
 <template>
-  <tc-switch :value="value" @tc-value-change="onValueChange"></tc-switch>
+  <tc-switch :value="value" :nested="nested" @tc-value-change="onValueChange"></tc-switch>
 </template>
 ```
 
@@ -121,10 +121,11 @@ import type { TcSwitch } from "@adamstavely/trenchcoat/switch";
 @Component({
   selector: "app-switch-example",
   imports: [Switch],
-  template: `<tc-switch [value]="value()" (tc-value-change)="onValueChange($event)"></tc-switch>`,
+  template: `<tc-switch [value]="value()" [nested]="nested()" (tc-value-change)="onValueChange($event)"></tc-switch>`,
 })
 export class SwitchExample {
   readonly value = input.required<TcSwitch["value"]>();
+  readonly nested = input.required<TcSwitch["nested"]>();
   onValueChange(e: CustomEvent) {
     console.log(e.detail);
   }
@@ -141,7 +142,7 @@ export class SwitchExample {
   import "@adamstavely/trenchcoat/tokens.css";
   import type { TcSwitch } from "@adamstavely/trenchcoat/switch";
 
-  let { value }: { value: TcSwitch["value"] } = $props();
+  let { value, nested }: { value: TcSwitch["value"]; nested: TcSwitch["nested"] } = $props();
   let el: TcSwitch;
   // Event names with dashes are listened to on the element
   $effect(() => {
@@ -151,7 +152,7 @@ export class SwitchExample {
   });
 </script>
 
-<tc-switch bind:this={el} {value}></tc-switch>
+<tc-switch bind:this={el} {value} {nested}></tc-switch>
 ```
 
 *Generated from the element's API and compiled in `examples/svelte` by `npm run check:snippets`. The Frameworks section below covers events, control, slots, server rendering and types.*
@@ -169,6 +170,7 @@ export class SwitchExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
+| `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
@@ -215,6 +217,7 @@ export class SwitchExample {
 | Property | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- |
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-switch :value="…">` | `<tc-switch [value]="…">` | `<tc-switch {value}>` |
+| `nested` | `el.nested = …;` | `<… nested={…} />` | `<tc-switch :nested="…">` | `<tc-switch [nested]="…">` | `<tc-switch {nested}>` |
 
 *Also attributes: `placement`, `label`, `description`, `name`, `disabled`, `required` – see the API table.*
 

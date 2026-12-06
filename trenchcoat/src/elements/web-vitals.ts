@@ -3,6 +3,7 @@ import { property } from "lit/decorators.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import "./sparkline";
 
 /*
  * <tc-web-vitals> – how a page loads and responds, one tile per measure: the short and full name, the value, a word for
@@ -161,12 +162,8 @@ export class TcWebVitals extends TcElement {
   private spark(m: Resolved) {
     const h = m.history;
     if (h.length < 2) return nothing;
-    const lo = Math.min(...h);
-    const hi = Math.max(...h);
-    const span = hi - lo || 1;
-    const points = h.map((v, i) => `${((i / (h.length - 1)) * 100).toFixed(2)},${(22 - ((v - lo) / span) * 20).toFixed(2)}`).join(" ");
     return html`<div class="ui-wvit__trend">
-      <svg class="ui-wvit__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">${svg`<polyline points=${points}></polyline>`}</svg>
+      <tc-sparkline class="ui-wvit__spark" aria-hidden="true" .values=${h} markers="none"></tc-sparkline>
       <span class="ui-wvit__sr">${this.words.trend}: ${h.map((v) => this.format(v, m.unit)).join(", ")}</span>
     </div>`;
   }
@@ -256,13 +253,11 @@ export class TcWebVitals extends TcElement {
 .ui-wvit__zone[data-zone="poor"] { flex: 1; border-radius: 0 var(--tc-meter-radius) var(--tc-meter-radius) 0; background: var(--tc-status-danger-border); }
 .ui-wvit__marker { position: absolute; top: 50%; width: var(--tc-space-1); height: calc(var(--tc-wvit-track-h) + var(--tc-space-2)); border-radius: var(--tc-radius-full); background: var(--tc-text-strong); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-surface-raised); transform: translate(-50%, -50%); }
 .ui-wvit__trend { min-width: 0; }
-.ui-wvit__spark { display: block; width: 100%; height: var(--tc-space-6); overflow: visible; }
-.ui-wvit__spark polyline { fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+tc-sparkline.ui-wvit__spark { display: block; --tc-spk-w: 100%; --tc-spk-h: var(--tc-space-6); --tc-spk-ink: var(--tc-icon-muted); }
 .ui-wvit__empty { margin: 0; padding: var(--tc-space-6) var(--tc-space-3); color: var(--tc-text-muted); text-align: center; }
 @media (forced-colors: active) {
   .ui-wvit__zone { background: GrayText; }
   .ui-wvit__marker { background: CanvasText; }
-  .ui-wvit__spark polyline { stroke: CanvasText; }
   .ui-wvit__dev[aria-checked="true"] { outline: var(--tc-hairline) solid Highlight; }
 }
 `;

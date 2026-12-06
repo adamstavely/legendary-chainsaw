@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { OnScreenController } from "./internal/controllers";
+import "./select";
 
 /*
  * <tc-world-map> – the Lit port of illustrations/world-map.tsx: a world map with one highlighted continent. Every
@@ -35,10 +36,6 @@ type Layer = { key: number; continent: Continent; phase: Phase };
 
 let serial = 0;
 
-/* chevron-down and check: Lucide (ISC, lucide.dev) */
-const chevronIcon = html`<svg class="ui-wm-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">${svg`<path d="m6 9 6 6 6-6" class="ui-wm-chevron-ink" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
-const tickIcon = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="M20 6 9 17l-5-5"></path>`}</svg>`;
-
 /**
  * A world map with one highlighted continent and a menu to switch it.
  * @tag tc-world-map
@@ -57,20 +54,12 @@ export class TcWorldMap extends TcElement {
 
   /** @internal The current highlight plus any highlight still fading out */
   @state() accessor layers: Layer[] = [];
-  /** @internal The menu is open */
-  @state() accessor open = false;
-  /** @internal The row the pointer or keyboard is on */
-  @state() accessor active = 0;
-  /** @internal The fill shows: the pointer is over a row, or the keyboard moves through the list */
-  @state() accessor shown = false;
 
   private readonly svgId = `ui-wm${++serial}`;
-  private readonly menuId = `ui-wm-menu${serial}`;
   private readonly screen = new OnScreenController(this);
   private resize?: ResizeObserver;
   private fadeTimer = 0;
   private fadeKey = -1;
-  private wasShown = false;
 
   override connectedCallback() {
     super.connectedCallback();
@@ -90,7 +79,6 @@ export class TcWorldMap extends TcElement {
     this.resize?.disconnect();
     window.clearTimeout(this.fadeTimer);
     this.fadeKey = -1;
-    document.removeEventListener("pointerdown", this.away);
   }
 
   private get selected() {
@@ -110,7 +98,7 @@ export class TcWorldMap extends TcElement {
       this.layers = [...this.layers.map((l) => ({ ...l, phase: "exit" as Phase })), { key: top.key + 1, continent: this.continent, phase: "enter" }];
   }
 
-  protected override updated(changed: PropertyValues<this>) {
+  protected override updated() {
     const top = this.layers[this.layers.length - 1];
     const exiting = this.layers.some((l) => l.phase === "exit");
     if (!exiting) {
@@ -124,82 +112,11 @@ export class TcWorldMap extends TcElement {
         this.layers = this.layers.filter((l) => l.phase !== "exit");
       }, 480);
     }
-    if (!this.showSwitcher) return;
-    const trigger = this.querySelector<HTMLElement>(".ui-wm-trigger");
-    const menu = this.querySelector<HTMLElement>(".ui-wm-menu");
-    // The closed menu is a trigger-sized pill in its top-left corner; opening morphs it to the full panel
-    if (trigger && menu && (changed.has("continent") || changed.has("open") || changed.has("showSwitcher"))) {
-      menu.style.setProperty("--from-w", `${trigger.offsetWidth}px`);
-      menu.style.setProperty("--from-h", `${trigger.offsetHeight}px`);
-    }
-    if (changed.has("open") && this.open) this.querySelector<HTMLElement>(".ui-wm-panel")?.focus({ preventScroll: true });
-    // One fill glides between rows; when it first appears it fades in on the spot
-    if (changed.has("active") || changed.has("open") || changed.has("shown")) {
-      const row = this.querySelectorAll<HTMLElement>(".ui-wm-option")[this.active];
-      const fill = this.querySelector<HTMLElement>(".ui-wm-fill");
-      if (row && fill) {
-        fill.dataset.glide = String(this.wasShown && this.shown);
-        fill.style.transform = `translateY(${row.offsetTop}px)`;
-        fill.style.height = `${row.offsetHeight}px`;
-      }
-      this.wasShown = this.shown;
-    }
-    if (changed.has("open")) {
-      if (this.open) document.addEventListener("pointerdown", this.away);
-      else document.removeEventListener("pointerdown", this.away);
-    }
   }
 
-  /** Click outside closes */
-  private away = (event: PointerEvent) => {
-    const target = event.target as Node;
-    if (this.querySelector(".ui-wm-panel")?.contains(target) || this.querySelector(".ui-wm-trigger")?.contains(target)) return;
-    this.close(false);
-  };
-
-  /** Opened from the keyboard, the active row shows its fill (and focus ring) right away; from the pointer it waits */
-  private show(keyboard: boolean) {
-    this.active = this.selected;
-    this.shown = keyboard;
-    this.open = true;
-  }
-
-  private close(refocus: boolean) {
-    this.open = false;
-    if (refocus) this.querySelector<HTMLElement>(".ui-wm-trigger")?.focus();
-  }
-
-  private pick(i: number) {
-    const next = OPTIONS[i].value;
+  private pick(next: Continent) {
     if (next !== this.continent && this.emit<WorldMapContinentChange>("tc-continent-change", { continent: next }, { cancelable: true })) this.continent = next;
-    this.close(true);
   }
-
-  private onTriggerKey = (event: KeyboardEvent) => {
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      this.show(true);
-    }
-  };
-
-  private onPanelKey = (event: KeyboardEvent) => {
-    const last = OPTIONS.length - 1;
-    const moves: Record<string, number> = { ArrowDown: Math.min(last, this.active + 1), ArrowUp: Math.max(0, this.active - 1), Home: 0, End: last };
-    if (event.key in moves) {
-      event.preventDefault();
-      this.active = moves[event.key];
-      this.shown = true;
-    } else if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      this.pick(this.active);
-    } else if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
-      this.close(true);
-    } else if (event.key === "Tab") {
-      this.close(false);
-    }
-  };
 
   private highlight(l: Layer) {
     const shared = this.svgId;
@@ -225,52 +142,19 @@ export class TcWorldMap extends TcElement {
     </g>`;
   }
 
+  /** A <tc-select>; this element keeps the value, so a pick the app turns down never shows */
   private switcher() {
-    const id = this.menuId;
-    const selected = this.selected;
     return html`<div class="ui-wm-switch">
-      <button
-        type="button"
-        class="ui-wm-trigger"
-        aria-haspopup="listbox"
-        aria-expanded=${this.open ? "true" : "false"}
-        aria-controls=${`${id}-list`}
-        aria-label=${`Continent: ${OPTIONS[selected].name}`}
-        @click=${(event: MouseEvent) => (this.open ? this.close(false) : this.show(event.detail === 0))}
-        @keydown=${this.onTriggerKey}
-      >
-        <span>${OPTIONS[selected].name}</span>${chevronIcon}
-      </button>
-      <div class="ui-wm-menu" data-open=${this.open ? "true" : "false"} .inert=${!this.open}>
-        <div
-          id=${`${id}-list`}
-          class="ui-wm-panel"
-          role="listbox"
-          tabindex="-1"
-          aria-label="Select a continent"
-          aria-activedescendant=${`${id}-${this.active}`}
-          @keydown=${this.onPanelKey}
-          @pointerleave=${() => (this.shown = false)}
-        >
-          <span class="ui-wm-fill" aria-hidden="true" data-glide="false" style=${`opacity: ${this.shown ? 1 : 0};`}></span>
-          ${OPTIONS.map(
-            (o, i) => html`<div
-              id=${`${id}-${i}`}
-              role="option"
-              aria-selected=${i === selected ? "true" : "false"}
-              class="ui-wm-option"
-              @pointerenter=${() => {
-                this.active = i;
-                this.shown = true;
-              }}
-              @click=${() => this.pick(i)}
-            >
-              <span class="ui-wm-option-name">${o.name}</span>
-              <span class="ui-wm-check" aria-hidden="true">${tickIcon}</span>
-            </div>`,
-          )}
-        </div>
-      </div>
+      <tc-select
+        label="Continent"
+        .value=${OPTIONS[this.selected].value}
+        .options=${OPTIONS.map((o) => ({ value: o.value, label: o.name }))}
+        @tc-value-change=${(event: CustomEvent<{ value: string }>) => {
+          event.stopPropagation();
+          event.preventDefault();
+          this.pick(event.detail.value as Continent);
+        }}
+      ></tc-select>
     </div>`;
   }
 
@@ -317,9 +201,6 @@ export class TcWorldMap extends TcElement {
   /* One loop of the band around the border; it runs twice and then rests (WCAG 2.2.2) */
   --tc-world-map-travel: 14s;
   --tc-world-map-loops: 2;
-  --tc-world-map-chevron: light-dark(#737373, #8f8f8f);
-  --tc-world-map-menu-shadow: light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
-  --tc-world-map-menu-shadow-near: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35));
   --tc-world-map-drop: light-dark(rgba(31, 33, 40, 0.1), rgba(0, 0, 0, 0.45));
   --tc-world-map-land: light-dark(#e8e8e8, #2a2a2d);
   --tc-world-map-focus: light-dark(#ffffff, #46464c);
@@ -392,147 +273,6 @@ export class TcWorldMap extends TcElement {
   font-family: inherit;
   -webkit-font-smoothing: antialiased;
 }
-.ui-wm-trigger {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-1, 4px);
-  height: var(--tc-control-h-sm, 28px);
-  margin: 0;
-  padding: 0 8px 0 var(--tc-control-px-md, 12px);
-  border: 1px solid var(--tc-border-default, light-dark(#ececec, #2a2a2e));
-  border-radius: var(--tc-radius-full, 999px);
-  background: var(--tc-surface-overlay, light-dark(#ffffff, #232326));
-  box-shadow: var(--tc-shadow-control, 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4)));
-  color: var(--tc-text-primary, light-dark(#171717, #ededed));
-  font: inherit;
-  font-size: var(--tc-control-font-size, 13px);
-  font-weight: var(--tc-control-font-weight, 500);
-  line-height: var(--tc-line-height-none, 1);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform var(--tc-duration-fast, 150ms) var(--tc-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
-}
-.ui-wm-trigger:active {
-  transform: scale(0.96);
-}
-.ui-wm-trigger:focus-visible {
-  outline: var(--tc-focus-ring-width, 2px) solid var(--tc-focus-ring, light-dark(#2f68ff, #6b95ff));
-  outline-offset: var(--tc-focus-ring-offset, 2px);
-}
-.ui-wm-chevron {
-  width: 14px;
-  height: 14px;
-  transition: transform var(--tc-duration-base, 200ms) var(--tc-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
-}
-.ui-wm-trigger[aria-expanded="true"] .ui-wm-chevron {
-  transform: rotate(180deg);
-}
-
-/* Opening morphs the panel out of a trigger-sized pill in its top-left corner */
-.ui-wm-menu {
-  --tc-world-map-morph: var(--tc-duration-slower, 420ms) var(--tc-ease-emphasized, cubic-bezier(0.32, 0.72, 0.24, 1));
-  position: absolute;
-  top: calc(12px + 28px + 6px);
-  left: 12px;
-  width: 172px;
-  /* the shadow sits on the wrapper, so it follows the morphing shape */
-  filter: drop-shadow(0 6px 12px var(--tc-world-map-menu-shadow)) drop-shadow(0 1px 2.5px var(--tc-world-map-menu-shadow-near));
-  transition: visibility 0s linear 0s;
-}
-.ui-wm-menu[data-open="false"] {
-  visibility: hidden;
-  pointer-events: none;
-  transition: visibility 0s linear var(--tc-duration-slow, 320ms);
-}
-.ui-wm-panel {
-  position: relative;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  padding: var(--tc-menu-padding, 4px);
-  background: var(--tc-menu-bg, light-dark(#ffffff, #232326));
-  border: 1px solid var(--tc-border-default, light-dark(#ececec, #2a2a2e));
-  border-radius: var(--tc-menu-radius, 12px);
-  /* No outline: focus shows as a ring on the active row instead (the panel keeps focus, rows are activedescendants) */
-  outline: none;
-  clip-path: inset(0 0 0 0 round var(--tc-menu-radius, 12px));
-  transition: clip-path var(--tc-world-map-morph);
-}
-.ui-wm-menu[data-open="false"] .ui-wm-panel {
-  clip-path: inset(0 calc(100% - var(--from-w)) calc(100% - var(--from-h)) 0 round calc(var(--from-h) / 2));
-  transition: clip-path var(--tc-duration-slow, 320ms) cubic-bezier(0.4, 0, 0.2, 1);
-}
-/* The rows fade in once the shape has opened up, and out first when closing */
-.ui-wm-panel > * {
-  transition:
-    opacity var(--tc-duration-base, 200ms) var(--tc-ease-decelerate, cubic-bezier(0, 0, 0.58, 1)) var(--tc-duration-quick, 120ms),
-    transform var(--tc-duration-slower, 420ms) var(--tc-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) 60ms;
-}
-.ui-wm-menu[data-open="false"] .ui-wm-panel > * {
-  opacity: 0;
-  transition: opacity var(--tc-duration-quick, 120ms) var(--tc-ease-in, cubic-bezier(0.4, 0, 1, 1));
-}
-.ui-wm-menu[data-open="false"] .ui-wm-option {
-  transform: translateY(-4px);
-}
-.ui-wm-fill {
-  position: absolute;
-  top: 0;
-  left: var(--tc-menu-padding, 4px);
-  right: var(--tc-menu-padding, 4px);
-  border-radius: var(--tc-menu-item-radius, 8px);
-  background: var(--tc-menu-item-hover, light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.05)));
-  pointer-events: none;
-  transition:
-    transform var(--tc-duration-base, 200ms) var(--tc-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
-    height var(--tc-duration-base, 200ms) var(--tc-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
-    opacity var(--tc-duration-fast, 150ms) var(--tc-ease-decelerate, cubic-bezier(0, 0, 0.58, 1));
-}
-/* Keyboard: the active row carries the focus ring (≥ 3 : 1), not only the faint fill (WCAG 2.4.7 / 1.4.11) */
-.ui-wm-panel:focus-visible .ui-wm-fill {
-  box-shadow: inset 0 0 0 var(--tc-focus-ring-width, 2px) var(--tc-focus-ring, light-dark(#2f68ff, #6b95ff));
-}
-.ui-wm-fill[data-glide="false"] {
-  transition: opacity var(--tc-duration-fast, 150ms) var(--tc-ease-decelerate, cubic-bezier(0, 0, 0.58, 1));
-}
-.ui-wm-option {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2, 8px);
-  padding: 7px 8px 7px var(--tc-menu-item-px, 10px);
-  border-radius: var(--tc-menu-item-radius, 8px);
-  color: var(--tc-text-primary, light-dark(#171717, #ededed));
-  font-size: var(--tc-menu-item-font-size, 13px);
-  font-weight: var(--tc-font-weight-medium, 500);
-  line-height: var(--tc-line-height-snug, 18px);
-  cursor: pointer;
-}
-.ui-wm-option-name {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-}
-.ui-wm-check {
-  flex: none;
-  width: 15px;
-  height: 15px;
-  opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity var(--tc-duration-fast, 150ms) var(--tc-ease-decelerate, cubic-bezier(0, 0, 0.58, 1)),
-    transform var(--tc-duration-moderate, 260ms) var(--tc-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
-}
-.ui-wm-check svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.ui-wm-option[aria-selected="true"] .ui-wm-check {
-  opacity: 1;
-  transform: none;
-}
-
 
 @media (prefers-reduced-motion: reduce) {
   .ui-wm-band,
@@ -542,17 +282,12 @@ export class TcWorldMap extends TcElement {
   .ui-wm-layer[data-phase="exit"] {
     display: none;
   }
-  [data-ui="wm"] .ui-wm-menu :is(.ui-wm-panel, .ui-wm-panel > *, .ui-wm-fill, .ui-wm-check),
-  [data-ui="wm"] .ui-wm-chevron {
-    transition: none;
-  }
 }
 
 /* Theme colours: light-dark() follows the page theme, wherever it comes from */
 .ui-wm-land { fill: var(--tc-world-map-land); stroke: var(--tc-world-map-land); }
 .ui-wm-focus { fill: var(--tc-world-map-focus); stroke: var(--tc-world-map-focus-edge); }
 .ui-wm-drop { flood-color: var(--tc-world-map-drop); flood-opacity: 1; }
-.ui-wm-chevron-ink { stroke: var(--tc-world-map-chevron); }
 `;
 }
 

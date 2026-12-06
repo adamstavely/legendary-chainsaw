@@ -9,7 +9,7 @@
 A synchronized slider and numeric input
 
 - **Element:** `<tc-slider-field>`
-- **Size:** 7.6 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -70,12 +70,12 @@ import "@adamstavely/trenchcoat/slider-field";
 import "@adamstavely/trenchcoat/tokens.css";
 import type { TcSliderField } from "@adamstavely/trenchcoat/slider-field";
 
-defineProps<{ value: TcSliderField["value"] }>();
+defineProps<{ value: TcSliderField["value"]; nested: TcSliderField["nested"] }>();
 const onValueChange = (e: CustomEvent) => console.log(e.detail);
 </script>
 
 <template>
-  <tc-slider-field :value="value" @tc-value-change="onValueChange"></tc-slider-field>
+  <tc-slider-field :value="value" :nested="nested" @tc-value-change="onValueChange"></tc-slider-field>
 </template>
 ```
 
@@ -91,10 +91,11 @@ import type { TcSliderField } from "@adamstavely/trenchcoat/slider-field";
 @Component({
   selector: "app-slider-field-example",
   imports: [SliderField],
-  template: `<tc-slider-field [value]="value()" (tc-value-change)="onValueChange($event)"></tc-slider-field>`,
+  template: `<tc-slider-field [value]="value()" [nested]="nested()" (tc-value-change)="onValueChange($event)"></tc-slider-field>`,
 })
 export class SliderFieldExample {
   readonly value = input.required<TcSliderField["value"]>();
+  readonly nested = input.required<TcSliderField["nested"]>();
   onValueChange(e: CustomEvent) {
     console.log(e.detail);
   }
@@ -111,7 +112,7 @@ export class SliderFieldExample {
   import "@adamstavely/trenchcoat/tokens.css";
   import type { TcSliderField } from "@adamstavely/trenchcoat/slider-field";
 
-  let { value }: { value: TcSliderField["value"] } = $props();
+  let { value, nested }: { value: TcSliderField["value"]; nested: TcSliderField["nested"] } = $props();
   let el: TcSliderField;
   // Event names with dashes are listened to on the element
   $effect(() => {
@@ -121,7 +122,7 @@ export class SliderFieldExample {
   });
 </script>
 
-<tc-slider-field bind:this={el} {value}></tc-slider-field>
+<tc-slider-field bind:this={el} {value} {nested}></tc-slider-field>
 ```
 
 *Generated from the element's API and compiled in `examples/svelte` by `npm run check:snippets`. The Frameworks section below covers events, control, slots, server rendering and types.*
@@ -141,6 +142,7 @@ export class SliderFieldExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
+| `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
@@ -175,6 +177,7 @@ export class SliderFieldExample {
 | Property | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- |
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-slider-field :value="…">` | `<tc-slider-field [value]="…">` | `<tc-slider-field {value}>` |
+| `nested` | `el.nested = …;` | `<… nested={…} />` | `<tc-slider-field :nested="…">` | `<tc-slider-field [nested]="…">` | `<tc-slider-field {nested}>` |
 
 *Also attributes: `min`, `max`, `step`, `label`, `description`, `name`, `disabled`, `required` – see the API table.*
 

@@ -152,7 +152,6 @@
     "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-moderate",
-    "--tc-ease-move",
     "--tc-ease-standard",
     "--tc-field-bg",
     "--tc-field-font-size",
@@ -204,13 +203,7 @@
     "--tc-surface-raised",
     "--tc-surface-tray",
     "--tc-surface-well",
-    "--tc-switch-h",
-    "--tc-switch-knob",
     "--tc-switch-knob-bg",
-    "--tc-switch-off",
-    "--tc-switch-on",
-    "--tc-switch-radius",
-    "--tc-switch-w",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
@@ -410,7 +403,8 @@
     "progressive": false,
     "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
     "via": [
-     "itself"
+     "itself",
+     "internal/settings"
     ]
    },
    {
@@ -427,6 +421,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -462,23 +457,24 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/settings"
     ]
    },
    {
-    "id": "inset",
-    "name": "inset",
-    "bcd": "css.properties.inset",
+    "id": "structured-clone",
+    "name": "structuredClone()",
+    "bcd": "api.structuredClone",
     "versions": {
-     "chrome": "87",
-     "edge": "87",
-     "firefox": "66",
-     "safari": "14.1",
-     "safari_ios": "14.1"
+     "chrome": "98",
+     "edge": "98",
+     "firefox": "94",
+     "safari": "15.4",
+     "safari_ios": "15.4"
     },
     "progressive": false,
     "via": [
-     "itself"
+     "internal/settings"
     ]
    },
    {
@@ -497,6 +493,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -553,13 +550,15 @@
    "hidden": [],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (switch)",
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/settings › rawSettingsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 47622,
-  "gzip": 13585
+  "min": 64156,
+  "gzip": 16703
  }
 }

@@ -9,7 +9,7 @@
 A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
 
 - **Element:** `<tc-loupe>`
-- **Size:** 14.7 KB gzip · 49.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.8 KB gzip · 50.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

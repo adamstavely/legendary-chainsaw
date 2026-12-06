@@ -10,6 +10,7 @@ import type { Look } from "./internal/look";
 import { safeMediaUrl } from "./internal/safe-media";
 import "./button";
 import "./segmented-control";
+import "./switch";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
 
 /*
@@ -1029,17 +1030,17 @@ export class TcClientContext extends TcElement {
       ${settingRows.map(([key, label, hint, fallback]) => {
         const on = setting(key, fallback);
         return html`<li class="ui-cx__row">
-          <span class="ui-cx__row-main"><strong>${label}</strong><span>${hint}</span></span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked=${on ? "true" : "false"}
-            aria-label=${label}
+          <tc-switch .nested=${true}
             class="ui-cx__toggle"
-            @click=${() => (this.settings = { ...this.settings, [client.id]: { ...this.settings[client.id], [key]: !on } })}
-          >
-            <span></span>
-          </button>
+            placement="end"
+            .label=${label}
+            .description=${hint}
+            .value=${on}
+            @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => {
+              e.stopPropagation();
+              this.settings = { ...this.settings, [client.id]: { ...this.settings[client.id], [key]: e.detail.value } };
+            }}
+          ></tc-switch>
         </li>`;
       })}
     </ul>`;
@@ -1293,11 +1294,8 @@ button.ui-cx__ref:hover { text-decoration-color: currentColor; }
 .ui-cx__fin-value span { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; }
 .ui-cx__fin-value [data-trend="up"] { color: var(--tc-status-success-fg); }
 .ui-cx__fin-value [data-trend="down"] { color: var(--tc-tone-rose-fg); }
-/* Switch: the switch tokens */
-[data-ui="cx"] .ui-cx__toggle { position: relative; flex: none; width: var(--tc-switch-w); height: var(--tc-switch-h); padding: 0; border: 0; border-radius: var(--tc-switch-radius); background: var(--tc-switch-off); cursor: pointer; transition: background-color var(--tc-duration-base) var(--tc-ease-standard); }
-.ui-cx__toggle span { position: absolute; left: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); top: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); width: var(--tc-switch-knob); height: var(--tc-switch-knob); border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
-[data-ui="cx"] .ui-cx__toggle[aria-checked="true"] { background: var(--tc-switch-on); }
-.ui-cx__toggle[aria-checked="true"] span { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
+/* Setting rows: the shared switch across the row, its label weighted like the other rows' names */
+.ui-cx__toggle { flex: 1; min-width: 0; }
 [data-ui="cx"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 
 /* ---------- Narrow ---------- */

@@ -44,7 +44,10 @@ describe("tc-ops-overview", () => {
       expect(text(tile(el, "cases").querySelector(".ui-opo__label"))).toBe("Active cases");
       expect(text(tile(el, "cases").querySelector(".ui-opo__value"))).toBe("1,200");
       expect(text(tile(el, "cases").querySelector(".ui-opo__sub"))).toBe("tracked");
-      expect(tile(el, "cases").querySelector(".ui-opo__spark path")).toBeTruthy();
+      const spark = tile(el, "cases").querySelector("tc-sparkline.ui-opo__spark")!;
+      expect(spark.getAttribute("aria-hidden")).toBe("true");
+      await expect.poll(() => spark.querySelector(".ui-spk__line")).toBeTruthy();
+      expect(spark.querySelector(".ui-spk__plot")!.getBoundingClientRect().height).toBeCloseTo(20, 0);
       expect(tile(el, "risk").querySelector(".ui-opo__value")!.getAttribute("data-tone")).toBe("danger");
       // Not actionable: no buttons
       expect(el.querySelector("button.ui-opo__tile")).toBeNull();

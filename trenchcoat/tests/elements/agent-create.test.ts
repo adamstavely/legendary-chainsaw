@@ -109,8 +109,9 @@ describe("tc-agent-create", () => {
     el.addEventListener("tc-draft-change", (e) => seen.push((e as CustomEvent<AgentCreateDraftChange>).detail));
     await type(q(el, ".ui-agcr__name"), "Claim checker");
     await type(q(el, ".ui-agcr__instructions"), "Check claims.");
-    const email = q(el, '.ui-agcr__switch[data-tool="email"]');
-    expect(email.getAttribute("role")).toBe("switch");
+    // The shared <tc-switch>
+    const email = q<HTMLInputElement>(el, '.ui-agcr__switch[data-tool="email"] [role="switch"]');
+    expect(email.checked).toBe(false);
     email.click();
     await settle();
     const model = q<HTMLSelectElement>(el, ".ui-agcr__model");
@@ -121,7 +122,7 @@ describe("tc-agent-create", () => {
     expect(seen.map((s) => s.field)).toEqual(["name", "instructions", "tools", "model", "questions"]);
     expect(el.draft).toMatchObject({ name: "Claim checker", instructions: "Check claims.", model: "model-m", questions: [{ answer: "Finance" }] });
     expect(el.draft!.tools.find((t) => t.id === "email")!.enabled).toBe(true);
-    expect(email.getAttribute("aria-checked")).toBe("true");
+    expect(email.checked).toBe(true);
   });
 
   test("triggers can be added with Enter and removed, focus staying in the section", async () => {
@@ -147,10 +148,10 @@ describe("tc-agent-create", () => {
   test("a prevented draft change keeps the draft", async () => {
     const el = await withDraft();
     el.addEventListener("tc-draft-change", (e) => e.preventDefault());
-    q(el, '.ui-agcr__switch[data-tool="email"]').click();
+    q(el, '.ui-agcr__switch[data-tool="email"] [role="switch"]').click();
     await settle();
     expect(el.draft!.tools.find((t) => t.id === "email")!.enabled).toBe(false);
-    expect(q(el, '.ui-agcr__switch[data-tool="email"]').getAttribute("aria-checked")).toBe("false");
+    expect(q<HTMLInputElement>(el, '.ui-agcr__switch[data-tool="email"] [role="switch"]').checked).toBe(false);
   });
 
   test("Create fires with the draft, but not without a name", async () => {

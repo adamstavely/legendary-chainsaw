@@ -9,6 +9,7 @@ import { ModalController } from "./internal/modal";
 import { initials } from "./internal/util";
 import { safeUrl } from "./internal/safe-url";
 import { safeMediaUrl } from "./internal/safe-media";
+import "./sparkline";
 
 /*
  * <tc-stories> – a row of avatars for people and accounts, and the "what changed" brief each one opens. A gradient
@@ -625,13 +626,14 @@ export class TcStories extends TcElement {
   private sparkline(values: number[], tone: string) {
     const nums = values.filter((v) => Number.isFinite(v));
     if (nums.length < 2) return nothing;
-    const min = Math.min(...nums);
-    const max = Math.max(...nums);
-    const span = max - min || 1;
-    const pts = nums.map((v, i) => `${((i / (nums.length - 1)) * 100).toFixed(2)},${(28 - ((v - min) / span) * 24).toFixed(2)}`);
-    return html`<svg class="ui-sty__spark" data-tone=${tone} viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
-      ${svg`<path class="ui-sty__spark-area" d=${`M0,32 L${pts.join(" L")} L100,32 Z`}></path><polyline class="ui-sty__spark-line" points=${pts.join(" ")}></polyline>`}
-    </svg>`;
+    return html`<tc-sparkline
+      class="ui-sty__spark"
+      aria-hidden="true"
+      type="area"
+      tone=${tone === "good" ? "success" : tone === "bad" ? "danger" : "neutral"}
+      markers="none"
+      .values=${nums}
+    ></tc-sparkline>`;
   }
 
   protected override render() {
@@ -722,13 +724,7 @@ export class TcStories extends TcElement {
 .ui-sty__delta[data-tone="good"] { color: var(--tc-status-success-fg); }
 .ui-sty__delta[data-tone="bad"] { color: var(--tc-status-danger-fg); }
 .ui-sty__context { color: var(--tc-text-muted); }
-.ui-sty__spark { display: block; width: 100%; height: var(--tc-space-8); margin-top: auto; overflow: visible; }
-.ui-sty__spark-line { fill: none; stroke: var(--tc-chart-neutral); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.ui-sty__spark-area { fill: var(--tc-chart-neutral); opacity: 0.1; }
-.ui-sty__spark[data-tone="good"] .ui-sty__spark-line { stroke: var(--tc-status-success-solid); }
-.ui-sty__spark[data-tone="good"] .ui-sty__spark-area { fill: var(--tc-status-success-solid); }
-.ui-sty__spark[data-tone="bad"] .ui-sty__spark-line { stroke: var(--tc-status-danger-solid); }
-.ui-sty__spark[data-tone="bad"] .ui-sty__spark-area { fill: var(--tc-status-danger-solid); }
+tc-sparkline.ui-sty__spark { display: block; margin-top: auto; --tc-spk-w: 100%; --tc-spk-h: var(--tc-space-8); --tc-spk-ink: var(--tc-chart-neutral); --tc-spk-stroke: 1.75px; }
 
 /* Status: from → to */
 .ui-sty__move { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); }
@@ -827,7 +823,6 @@ export class TcStories extends TcElement {
   .ui-sty__tile { border: 1px solid CanvasText; }
   .ui-sty__tile:not([data-new]) { border-color: GrayText; }
   .ui-sty__new, .ui-sty__state { border: 1px solid CanvasText; }
-  .ui-sty__spark-line { stroke: CanvasText; }
 }
 `;
 }

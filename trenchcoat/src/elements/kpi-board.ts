@@ -5,6 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { reducedMotion } from "../internal/reduced-motion";
 import { TcElement } from "./internal/base";
 import "./button";
+import "./select";
 
 /*
  * <tc-kpi-board> – the top of a dashboard: one date range for everything, three small trend cards, one large overview
@@ -16,8 +17,7 @@ import "./button";
  *     overview does the same for that one card only
  *   · on first view the cards rise in and the lines are drawn from the left (not with reduced motion)
  * Numbers roll by writing the rendered text node each frame – never a render per frame.
- * One look for both looks, as the block had: cards on the page, no tray. The pickers follow the select-only combobox
- * pattern (arrows open and move, Enter or Space picks, Escape closes and keeps focus on the trigger).
+ * One look for both looks, as the block had: cards on the page, no tray. The pickers are <tc-select>s.
  *
  *   <tc-kpi-board .data=${{ "30d": {…} }} .ranges=${[{ id: "30d", label: "Last 30 days" }]}></tc-kpi-board>
  */
@@ -166,10 +166,6 @@ export class TcKpiBoard extends TcElement {
   @state() private accessor day: { id: string; at: number } | null = null;
   @state() private accessor overviewAt: number | null = null;
   @state() private accessor focusAt: number | null = null;
-  /** The open picker, the active row in it, and whether the keyboard drives it (the active row gets a ring) */
-  @state() private accessor open: "range" | "segment" | null = null;
-  @state() private accessor active = 0;
-  @state() private accessor keys = false;
 
   readonly #uid = `tc-kb-${++uid}`;
   /** What each rolling number shows now, and where the next roll starts */
@@ -192,7 +188,6 @@ export class TcKpiBoard extends TcElement {
     super.disconnectedCallback();
     cancelAnimationFrame(this.#frame);
     this.#frame = 0;
-    document.removeEventListener("pointerdown", this.#away);
     // Back in the page, numbers show their targets; a roll that was cut short doesn't resume
     this.#shown = this.#view().targets;
     this.#signature = "";
@@ -211,10 +206,6 @@ export class TcKpiBoard extends TcElement {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
-    if (changed.has("open")) {
-      if (this.open) document.addEventListener("pointerdown", this.#away);
-      else document.removeEventListener("pointerdown", this.#away);
-    }
     this.#roll();
   }
 
@@ -264,96 +255,28 @@ export class TcKpiBoard extends TcElement {
 
   /* ---------- Pickers ---------- */
 
-  #away = (e: PointerEvent) => {
-    if (!(e.target instanceof Node) || !this.querySelector(".ui-kb__pick[data-open]")?.contains(e.target)) this.open = null;
-  };
-
-  #show(which: "range" | "segment", fromKeyboard: boolean) {
-    const options = which === "range" ? this.ranges : (this.segments ?? []);
-    const value = which === "range" ? this.rangeId : this.segmentId;
-    this.active = Math.max(0, options.findIndex((o) => o.id === value));
-    this.keys = fromKeyboard;
-    this.open = which;
+  #choose(which: "range" | "segment", id: string) {
+    if (id === (which === "range" ? this.rangeId : this.segmentId)) return;
+    if (which === "range") {
+      if (this.emit<KpiRangeChange>("tc-range-change", { range: id }, { cancelable: true })) this.range = id;
+    } else if (this.emit<KpiSegmentChange>("tc-segment-change", { segment: id }, { cancelable: true })) this.segment = id;
   }
 
-  #choose(which: "range" | "segment", index: number) {
-    const options = which === "range" ? this.ranges : (this.segments ?? []);
-    const value = which === "range" ? this.rangeId : this.segmentId;
-    this.open = null;
-    const picked = options[index];
-    if (picked && picked.id !== value) {
-      if (which === "range") {
-        if (this.emit<KpiRangeChange>("tc-range-change", { range: picked.id }, { cancelable: true })) this.range = picked.id;
-      } else if (this.emit<KpiSegmentChange>("tc-segment-change", { segment: picked.id }, { cancelable: true })) this.segment = picked.id;
-    }
-    this.querySelector<HTMLElement>(`.ui-kb__pick[data-which="${which}"] .ui-kb__pick-button`)?.focus({ preventScroll: true });
-  }
-
-  #onPickKey(which: "range" | "segment", e: KeyboardEvent) {
-    const options = which === "range" ? this.ranges : (this.segments ?? []);
-    if (this.open !== which) {
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault();
-        this.#show(which, true);
-      }
-      return;
-    }
-    if (e.key !== "Tab") this.keys = true;
-    if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      this.open = null;
-    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      this.active = (this.active + (e.key === "ArrowDown" ? 1 : -1) + options.length) % Math.max(1, options.length);
-    } else if (e.key === "Home" || e.key === "End") {
-      e.preventDefault();
-      this.active = e.key === "Home" ? 0 : options.length - 1;
-    } else if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      this.#choose(which, this.active);
-    } else if (e.key === "Tab") this.open = null;
-  }
-
+  /** A <tc-select>; this element keeps the value, so a pick the app turns down never shows */
   #pick(which: "range" | "segment", label: string, value: string, options: KpiOption[]) {
-    const open = this.open === which;
-    const selected = Math.max(0, options.findIndex((o) => o.id === value));
-    const id = `${this.#uid}-${which}`;
-    return html`<div class="ui-kb__pick" data-which=${which} ?data-open=${open} ?data-keys=${open && this.keys} @keydown=${(e: KeyboardEvent) => this.#onPickKey(which, e)}>
-      <button
-        type="button"
-        class="ui-kb__pick-button"
-        role="combobox"
-        aria-label=${label}
-        aria-haspopup="listbox"
-        aria-expanded=${open ? "true" : "false"}
-        aria-controls=${`${id}-list`}
-        aria-activedescendant=${open ? `${id}-${this.active}` : nothing}
-        @click=${(e: MouseEvent) => (open ? (this.open = null) : this.#show(which, e.detail === 0))}
-      >
-        <span>${options[selected]?.label}</span>${chevronIcon()}
-      </button>
-      ${open
-        ? html`<ul id=${`${id}-list`} class="ui-kb__menu" role="listbox" aria-label=${label}>
-            ${options.map(
-              (o, i) => html`<li
-                id=${`${id}-${i}`}
-                role="option"
-                aria-selected=${i === selected ? "true" : "false"}
-                class="ui-kb__option"
-                ?data-active=${i === this.active}
-                @pointerenter=${() => {
-                  this.active = i;
-                  this.keys = false;
-                }}
-                @click=${() => this.#choose(which, i)}
-              >
-                <span>${o.label}</span>${i === selected ? checkIcon() : nothing}
-              </li>`,
-            )}
-          </ul>`
-        : nothing}
-    </div>`;
+    return html`<tc-select
+      class="ui-kb__pick"
+      data-which=${which}
+      .label=${label}
+      align="end"
+      .value=${value}
+      .options=${options.map((o) => ({ value: o.id, label: o.label }))}
+      @tc-value-change=${(e: CustomEvent<{ value: string }>) => {
+        e.stopPropagation();
+        e.preventDefault();
+        this.#choose(which, e.detail.value);
+      }}
+    ></tc-select>`;
   }
 
   /* ---------- Charts ---------- */
@@ -669,19 +592,8 @@ export class TcKpiBoard extends TcElement {
 .ui-kb__vs i[data-good] { color: var(--tc-status-success-fg); }
 .ui-kb__vs .ui-kb__change { font-size: var(--tc-font-size-md); }
 
-/* Pickers: a select field (field tokens) with a menu (menu tokens) */
-.ui-kb__pick { position: relative; flex: none; }
-.ui-kb__pick-button { display: inline-flex; align-items: center; gap: var(--tc-space-2); height: var(--tc-field-h); margin: 0; padding: 0 var(--tc-space-2-5) 0 var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; font-size: var(--tc-field-font-size); color: var(--tc-text-primary); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-kb__pick-button:hover, .ui-kb__pick[data-open] .ui-kb__pick-button { box-shadow: var(--tc-field-shadow-hover); }
-.ui-kb__pick-button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-.ui-kb__pick-button svg { color: var(--tc-text-muted); transition: transform var(--tc-duration-moderate) var(--tc-ease-emphasized); }
-.ui-kb__pick[data-open] .ui-kb__pick-button svg { transform: rotate(180deg); }
-.ui-kb__menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: var(--tc-z-dropdown); min-width: max(100%, 148px); margin: 0; padding: var(--tc-menu-padding); border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); list-style: none; transform-origin: 100% 0; animation: ui-kb-menu var(--tc-duration-base) var(--tc-ease-emphasized) both; }
-.ui-kb__option { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3-5); height: var(--tc-menu-item-h); padding: 0 var(--tc-menu-item-px); border-radius: var(--tc-menu-item-radius); font-size: var(--tc-menu-item-font-size); color: var(--tc-text-secondary); white-space: nowrap; cursor: pointer; }
-.ui-kb__option[data-active] { background: var(--tc-menu-item-hover); color: var(--tc-text-primary); }
-.ui-kb__pick[data-keys] .ui-kb__option[data-active] { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
-.ui-kb__option[aria-selected="true"] { font-weight: var(--tc-font-weight-medium); color: var(--tc-menu-item-selected-fg); }
-.ui-kb__option svg { color: var(--tc-menu-item-selected-fg); }
+/* Pickers */
+.ui-kb__pick { flex: none; }
 
 .ui-kb__tip { position: absolute; z-index: 3; min-width: 168px; padding: var(--tc-kb-space-9px) var(--tc-kb-space-11px) var(--tc-space-2-5); border-radius: var(--tc-radius-md); background: var(--tc-kpi-board-tip-bg); box-shadow: var(--tc-shadow-overlay); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-kpi-board-tip-fg); pointer-events: none; transform: translate(14px, calc(-100% - 12px)); font-variant-numeric: tabular-nums; animation: ui-kb-in var(--tc-duration-fast) var(--tc-ease-standard) both; }
 .ui-kb__tip[data-side="left"] { transform: translate(calc(-100% - 14px), calc(-100% - 12px)); }
@@ -716,7 +628,6 @@ export class TcKpiBoard extends TcElement {
 @keyframes ui-kb-rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes ui-kb-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-8px -8px -8px -8px); } }
 @keyframes ui-kb-in { from { opacity: 0; } }
-@keyframes ui-kb-menu { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
 
 /* Narrower containers: the overview and the focus card take a full row, then everything stacks */
 @container (max-width: 820px) {
@@ -738,12 +649,8 @@ export class TcKpiBoard extends TcElement {
   .ui-kb__plot--large { min-height: 160px; }
 }
 
-@media (pointer: coarse) {
-  .ui-kb__option { height: 38px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .ui-kb__card, .ui-kb__plot svg, .ui-kb__tag, .ui-kb__tip, .ui-kb__menu, .ui-kb__pick-button, .ui-kb__pick-button svg { animation: none; transition: none; }
+  .ui-kb__card, .ui-kb__plot svg, .ui-kb__tag, .ui-kb__tip { animation: none; transition: none; }
 }
 `;
 }
@@ -756,10 +663,6 @@ const change = (up: boolean, good: boolean, text: string) =>
     ><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" style=${up ? nothing : "transform: scaleY(-1)"}><path d="M4 1.2 7.2 6.4H.8L4 1.2Z" fill="currentColor" /></svg>${text}</span
   >`;
 
-const chevronIcon = () =>
-  svg`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m2.5 3.8 2.5 2.5 2.5-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
-const checkIcon = () =>
-  svg`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.6 6.3 2.2 2.2 4.6-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
 const gearIcon = () =>
   svg`<svg slot="icon" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 4.2h5.2M10.2 4.2H12M2 9.8h1.8M6.8 9.8H12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /><circle cx="8.7" cy="4.2" r="1.5" stroke="currentColor" stroke-width="1.3" /><circle cx="5.3" cy="9.8" r="1.5" stroke="currentColor" stroke-width="1.3" /></svg>`;
 const boxIcon = () =>

@@ -9,7 +9,7 @@
 A form-associated boolean choice
 
 - **Element:** `<tc-checkbox>`
-- **Size:** 8.1 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -112,12 +112,12 @@ import "@adamstavely/trenchcoat/checkbox";
 import "@adamstavely/trenchcoat/tokens.css";
 import type { TcCheckbox } from "@adamstavely/trenchcoat/checkbox";
 
-defineProps<{ value: TcCheckbox["value"] }>();
+defineProps<{ value: TcCheckbox["value"]; nested: TcCheckbox["nested"] }>();
 const onValueChange = (e: CustomEvent) => console.log(e.detail);
 </script>
 
 <template>
-  <tc-checkbox :value="value" @tc-value-change="onValueChange"></tc-checkbox>
+  <tc-checkbox :value="value" :nested="nested" @tc-value-change="onValueChange"></tc-checkbox>
 </template>
 ```
 
@@ -133,10 +133,11 @@ import type { TcCheckbox } from "@adamstavely/trenchcoat/checkbox";
 @Component({
   selector: "app-checkbox-example",
   imports: [Checkbox],
-  template: `<tc-checkbox [value]="value()" (tc-value-change)="onValueChange($event)"></tc-checkbox>`,
+  template: `<tc-checkbox [value]="value()" [nested]="nested()" (tc-value-change)="onValueChange($event)"></tc-checkbox>`,
 })
 export class CheckboxExample {
   readonly value = input.required<TcCheckbox["value"]>();
+  readonly nested = input.required<TcCheckbox["nested"]>();
   onValueChange(e: CustomEvent) {
     console.log(e.detail);
   }
@@ -153,7 +154,7 @@ export class CheckboxExample {
   import "@adamstavely/trenchcoat/tokens.css";
   import type { TcCheckbox } from "@adamstavely/trenchcoat/checkbox";
 
-  let { value }: { value: TcCheckbox["value"] } = $props();
+  let { value, nested }: { value: TcCheckbox["value"]; nested: TcCheckbox["nested"] } = $props();
   let el: TcCheckbox;
   // Event names with dashes are listened to on the element
   $effect(() => {
@@ -163,7 +164,7 @@ export class CheckboxExample {
   });
 </script>
 
-<tc-checkbox bind:this={el} {value}></tc-checkbox>
+<tc-checkbox bind:this={el} {value} {nested}></tc-checkbox>
 ```
 
 *Generated from the element's API and compiled in `examples/svelte` by `npm run check:snippets`. The Frameworks section below covers events, control, slots, server rendering and types.*
@@ -183,6 +184,7 @@ export class CheckboxExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
+| `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
@@ -229,6 +231,7 @@ export class CheckboxExample {
 | Property | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- |
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-checkbox :value="…">` | `<tc-checkbox [value]="…">` | `<tc-checkbox {value}>` |
+| `nested` | `el.nested = …;` | `<… nested={…} />` | `<tc-checkbox :nested="…">` | `<tc-checkbox [nested]="…">` | `<tc-checkbox {nested}>` |
 
 *Also attributes: `indeterminate`, `variant`, `error-message`, `label`, `description`, `name`, `disabled`, `required` – see the API table.*
 
