@@ -3,22 +3,46 @@
   {
    "tag": "tc-line-chart",
    "className": "TcLineChart",
-   "description": "Values over time or along x as lines – one emphasised or each in its own ink – with names at their ends, reference\nlines, the nearest point read across series, and a table view.",
+   "description": "Values over time or along x as lines or filled areas – overlapping, stacked, stacked to 100% or as a streamgraph –\none emphasised or each in its own ink, with names at their ends, reference lines, the nearest point read across\nseries, and a table view.",
    "properties": [
     {
      "name": "dots",
      "attribute": null,
      "type": "boolean | \"auto\"",
      "default": "\"auto\"",
-     "description": "Marks the points: always, never, or \"auto\" – when there are 16 or fewer",
+     "description": "Marks the points of lines: always, never, or \"auto\" – when there are 16 or fewer",
      "readonly": false
     },
     {
-     "name": "area",
-     "attribute": "area",
+     "name": "fill",
+     "attribute": "fill",
+     "type": "LineFill",
+     "default": "\"none\"",
+     "description": "\"none\" draws lines; \"under\" a soft fill under the emphasised line; \"area\" fills every series (several stack unless `stack=\"none\"`)",
+     "readonly": false
+    },
+    {
+     "name": "stack",
+     "attribute": "stack",
+     "type": "LineStack | undefined",
+     "default": "undefined",
+     "description": "\"none\" overlaps the series, \"stacked\" piles them up, \"percent\" stacks them to 100%, \"stream\" makes a streamgraph round a moving centre; any stack fills them. By default stacked when `fill=\"area\"` and there are several, else none",
+     "readonly": false
+    },
+    {
+     "name": "offset",
+     "attribute": "offset",
+     "type": "StreamOffset",
+     "default": "\"wiggle\"",
+     "description": "A streamgraph's centre (`stack=\"stream\"`): \"wiggle\" keeps the layers from swaying; \"silhouette\" centres them on a straight line",
+     "readonly": false
+    },
+    {
+     "name": "reorder",
+     "attribute": "reorder",
      "type": "boolean",
-     "default": "false",
-     "description": "A soft fill under the emphasised line",
+     "default": "true",
+     "description": "Reorders a streamgraph's layers inside-out (early peaks in the middle); `reorder=\"false\"` keeps the data's order",
      "readonly": false
     },
     {
@@ -318,8 +342,20 @@
    ],
    "attributes": [
     {
-     "name": "area",
-     "attribute": "area"
+     "name": "fill",
+     "attribute": "fill"
+    },
+    {
+     "name": "stack",
+     "attribute": "stack"
+    },
+    {
+     "name": "offset",
+     "attribute": "offset"
+    },
+    {
+     "name": "reorder",
+     "attribute": "reorder"
     },
     {
      "name": "heading",
@@ -756,7 +792,7 @@
   "windowed": false
  },
  "size": {
-  "min": 97295,
-  "gzip": 34455
+  "min": 100497,
+  "gzip": 35531
  }
 }

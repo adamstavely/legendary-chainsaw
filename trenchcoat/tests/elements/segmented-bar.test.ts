@@ -4,6 +4,7 @@
  * categorical inks, the entrance and a data change, and the React wrapper.
  */
 import { html } from "lit";
+import axe from "axe-core";
 import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -85,6 +86,43 @@ describe("tc-segmented-bar", () => {
     key(plot(el), "ArrowRight");
     await settle();
     expect(el.querySelector('[role="status"]')!.textContent).toMatch(/^Climate: 250 \(42%\)/);
+  });
+
+  test("total: a headline in the header that rolls to the hovered part and back; the delta in words", async () => {
+    const el = await drawn(await make({ still: true }));
+    el.total = "Total compute";
+    el.delta = -3.1;
+    await settle();
+    const figure = () => el.querySelector(".ui-sgb__figure")!.textContent;
+    await expect.poll(figure).toBe("1,000");
+    expect(el.querySelector(".ui-sgb__total-label")!.textContent).toBe("Total compute");
+    expect(el.querySelector(".ui-sgb__delta")!.textContent!.trim()).toBe("3.1%");
+    expect(el.querySelector(".ui-sgb__delta")!.hasAttribute("data-up")).toBe(false);
+    expect(el.querySelector(".ui-sgb__total .tc-sr-only")!.textContent).toBe("Total compute: 1,000, down 3.1% on the period before");
+    // The keyboard (or the pointer) on a part rolls the figure to it and names it; the delta steps aside
+    key(plot(el), "ArrowRight");
+    await settle();
+    await expect.poll(figure, { timeout: 3000 }).toBe("500");
+    expect(el.querySelector(".ui-sgb__total-label")!.textContent).toBe("Genomics");
+    expect(el.querySelector(".ui-sgb__delta")).toBeNull();
+    key(plot(el), "Escape");
+    await settle();
+    await expect.poll(figure, { timeout: 3000 }).toBe("1,000");
+    // Without total there's no headline
+    el.total = undefined;
+    await settle();
+    expect(el.querySelector(".ui-sgb__total")).toBeNull();
+  });
+
+  test("axe: the headline total", async () => {
+    const wrap = await fixture(html`<div style="width: 600px">
+      <tc-segmented-bar still heading="Revenue" total="Total" .delta=${12.4} .data=${COMPUTE}></tc-segmented-bar>
+      <tc-segmented-bar still look="clean" heading="Clean" total="Total" .delta=${-2} .data=${COMPUTE}></tc-segmented-bar>
+    </div>`);
+    for (const el of wrap.querySelectorAll<TcSegmentedBar>("tc-segmented-bar")) await drawn(el);
+    await Promise.all(document.getAnimations().map((a) => a.finished));
+    const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 
   test("React wrapper: props reach the element; mark events", async () => {

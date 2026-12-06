@@ -1,6 +1,7 @@
 /*
  * <tc-funnel-chart> in real browsers: the shared chart behaviour (chart-kit), the widths and rates, the biggest drop
- * emphasised, rates against the first step and hidden, a data change, the React wrapper and axe.
+ * emphasised, rates against the first step and hidden, a data change, the React wrapper and axe. As a list
+ * (`layout="list"`): left-aligned pills sized to their share of the first step, the counts after them, the shares.
  */
 import { html } from "lit";
 import * as React from "react";
@@ -91,5 +92,53 @@ describe("tc-funnel-chart", () => {
     expect(clicks).toEqual(["Funded"]);
     await act(async () => root.unmount());
     host.remove();
+  });
+});
+
+const CASES = [
+  { label: "Flagged", value: 1000 },
+  { label: "Reviewed", value: 800 },
+  { label: "Escalated", value: 400 },
+  { label: "Closed", value: 300 },
+];
+const makeList = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+  fixture<TcFunnelChart>(
+    html`<div style="width: 560px"><tc-funnel-chart layout="list" look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Case pipeline" .data=${o.data ?? CASES}></tc-funnel-chart></div>`,
+  ).then((w) => w.querySelector("tc-funnel-chart")!);
+
+describe("tc-funnel-chart layout=list", () => {
+  chartBasics({ tag: "tc-funnel-chart", ui: "fnl", kind: "Funnel chart", make: makeList as never, marks: 4, firstRead: /^Flagged: 1,000/ });
+
+  test("left-aligned pills on tracks, each its share of the first; names, counts and shares of the first", async () => {
+    const el = await drawn(await makeList({ still: true }));
+    expect(el.querySelectorAll(".ui-fnl__neck")).toHaveLength(0);
+    expect(el.querySelectorAll(".ui-fnl__track")).toHaveLength(4);
+    const boxes = bars(el).map((b) => b.getBBox());
+    // One left edge, and lengths in proportion to the first step
+    expect(new Set(boxes.map((b) => Math.round(b.x))).size).toBe(1);
+    expect(boxes[1].width / boxes[0].width).toBeCloseTo(0.8, 2);
+    expect(boxes[3].width / boxes[0].width).toBeCloseTo(0.3, 2);
+    // Rates against the first step by default in a list; the lowest emphasised
+    expect(values(el)).toEqual(["Flagged", "1,000", "Reviewed", "800", "80%", "Escalated", "400", "40%", "Closed", "300", "30%"]);
+    expect(el.querySelector(".tc-chart__tick")!.textContent).toBe("vs. first");
+    expect(bars(el).map((b) => b.style.fill)).toEqual(["var(--tc-plot-rest)", "var(--tc-plot-rest)", "var(--tc-plot-rest)", "var(--tc-plot-accent)"]);
+    key(plot(el), "ArrowRight");
+    key(plot(el), "ArrowRight");
+    await settle();
+    expect(status(el)).toMatch(/^Reviewed: 800 · 80% of first step/);
+    expect(el.querySelector(".tc-chart__focus")).not.toBeNull();
+  });
+
+  test("rate-base and hide-rates still apply; the pills grow in", async () => {
+    const el = await drawn(await makeList());
+    const w = () => bars(el)[0].getBBox().width;
+    await expect.poll(w, { timeout: 4000 }).toBeGreaterThan(200);
+    el.rateBase = "previous";
+    await settle();
+    expect(el.querySelector(".tc-chart__tick")!.textContent).toBe("vs. previous");
+    expect(values(el)).toEqual(["Flagged", "1,000", "Reviewed", "800", "80%", "Escalated", "400", "50%", "Closed", "300", "75%"]);
+    el.hideRates = true;
+    await settle();
+    expect(values(el)).toEqual(["Flagged", "1,000", "Reviewed", "800", "Escalated", "400", "Closed", "300"]);
   });
 });

@@ -15,6 +15,7 @@ import { TcElement } from "./internal/base";
  *   · `interactive` makes it one tab stop: ← / → step through the points with a tooltip, Home / End to the ends,
  *     Escape hides the tooltip; pointing at it does the same
  * No tray or card: it's inline.
+ * Size and colour come from --tc-spk-w, --tc-spk-h, --tc-spk-ink and, for the reference line, --tc-spk-ref-ink.
  *
  *   <tc-sparkline label="Samples per day" .values=${[112, 120, 98, 131, 148]} good="up"></tc-sparkline>
  */
@@ -378,7 +379,7 @@ export class TcSparkline extends TcElement {
 .ui-spk__plot[data-type="win-loss"][data-tone="neutral"] .ui-spk__bar[data-dir="up"] { fill: var(--tc-spk-ink); }
 .ui-spk__plot[data-type="win-loss"][data-tone="neutral"] .ui-spk__bar[data-dir="down"] { fill: var(--tc-chart-neutral); }
 .ui-spk__axis { stroke: var(--tc-border-default); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-.ui-spk__ref { stroke: var(--tc-text-muted); stroke-width: 1px; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+.ui-spk__ref { stroke: var(--tc-spk-ref-ink, var(--tc-text-muted)); stroke-width: 1px; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
 .ui-spk__hit { fill: color-mix(in oklab, var(--tc-spk-ink) 14%, transparent); }
 /* Markers are round whatever the drawing's stretch: positioned dots, not SVG circles */
 .ui-spk__dot { position: absolute; width: 5px; height: 5px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--tc-spk-ink); pointer-events: none; }

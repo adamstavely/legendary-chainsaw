@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: react-twin
-related: breakdown-chart, usage-meter, experiment-card, compact-breakdown
+related: breakdown-chart, usage-meter, experiment-card, segmented-bar
 ---
 
 ## Overview
@@ -25,7 +25,7 @@ where the forecast starts; the tooltip reads forecast points as “Forecast · 1
 
 ## When not to use
 
-- Breaking a total down by category rather than over time – use `breakdown-chart`, or `compact-breakdown` in a small
+- Breaking a total down by category rather than over time – use `breakdown-chart`, or `segmented-bar` in a small
   space.
 - Usage against a plan limit – use `usage-meter`.
 - The result of an A/B test, with its confidence – use `experiment-card`.

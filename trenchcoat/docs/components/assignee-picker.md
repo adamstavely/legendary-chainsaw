@@ -9,7 +9,7 @@
 Assign a case or task to a person, a team or a team's round-robin – a chip that opens a search with Assign to me, each person's open items and a load bar against their capacity, Away and Over capacity in words, and Unassign
 
 - **Element:** `<tc-assignee-picker>`
-- **Size:** 11.4 KB gzip · 34.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 34.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -476,7 +476,7 @@ The chip is a button named by the label and the assignee – "Assignee: Noor Had
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -503,9 +503,9 @@ The chip is a button named by the label and the assignee – "Assignee: Noor Had
 | --- | --- | --- |
 | First render | **0.4 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of people replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
 | 100 items | 0.3 ms | people: first render, 8 nodes; update 0.0 ms |
-| 1,000 items | 0.3 ms | people: first render, 8 nodes; update 0.0 ms |
+| 1,000 items | 0.2 ms | people: first render, 8 nodes; update 0.1 ms |
 
 What it renders doesn't grow with people (tested to 1,000 items).
 

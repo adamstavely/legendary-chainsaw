@@ -60,6 +60,14 @@
      "default": "false",
      "description": "Require a nonempty value.",
      "readonly": false
+    },
+    {
+     "name": "nested",
+     "attribute": null,
+     "type": "boolean",
+     "default": "false",
+     "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)",
+     "readonly": false
     }
    ],
    "events": [
@@ -133,7 +141,8 @@
    "module": "@adamstavely/trenchcoat/radio-group",
    "data": [
     "options",
-    "value"
+    "value",
+    "nested"
    ],
    "attributes": [
     {
@@ -367,7 +376,7 @@
   "windowed": false
  },
  "size": {
-  "min": 25216,
-  "gzip": 7118
+  "min": 25354,
+  "gzip": 7159
  }
 }

@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: react-twin
-related: filter-menu, breakdown-chart, kpi-chart
+related: facet-sidebar, breakdown-chart, kpi-chart
 ---
 
 ## Overview
@@ -20,7 +20,7 @@ viewport render, so it stays quick with thousands of rows.
 
 ## When not to use
 
-- Narrowing a table by several facets – pair it with `filter-menu`; the table itself doesn't filter.
+- Narrowing a table by several facets – pair it with `facet-sidebar`; the table itself doesn't filter.
 - Showing how a total splits up, where the shape matters more than the numbers – use `breakdown-chart`.
 - One metric over time – use `kpi-chart`.
 

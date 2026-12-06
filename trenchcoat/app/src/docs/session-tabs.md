@@ -1,7 +1,7 @@
 ---
 pattern: tabs
 status: new
-related: session-list, chat-history, thread-header, panel-dock
+related: chat-history, thread-header, panel-dock
 ---
 
 ## Overview
@@ -20,7 +20,7 @@ button lists the ones out of view.
 ## When not to use
 
 - Every past chat, searchable and grouped – use `chat-history`.
-- Sessions in a sidebar, grouped by project – use `session-list`.
+- Sessions in a sidebar, grouped by project – use `chat-history`.
 - The bar above one thread, with its title and actions – use `thread-header`.
 - Switching between two to six views of one thing – use `segmented-control`.
 

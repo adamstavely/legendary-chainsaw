@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: network-log, run-log, trace-waterfall, json-viewer
+related: run-log, trace-waterfall, json-viewer
 ---
 
 ## Overview
@@ -20,7 +20,6 @@ masked, and Copy as cURL, whose auth header is redacted too.
 
 ## When not to use
 
-- A web page's own network requests – use `network-log`.
 - Agent runs rather than single model calls – use `run-log`.
 - Where the time went inside one run – use `trace-waterfall`.
 - One response to read – use `json-viewer`.

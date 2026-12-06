@@ -416,7 +416,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
-     "itself",
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -454,7 +454,24 @@
     "via": [
      "itself",
      "audience-mix",
-     "internal/kit"
+     "internal/kit",
+     "sparkline"
+    ]
+   },
+   {
+    "id": "aspect-ratio",
+    "name": "aspect-ratio",
+    "bcd": "css.properties.aspect-ratio",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "89",
+     "safari": "15",
+     "safari_ios": "15"
+    },
+    "progressive": false,
+    "via": [
+     "itself"
     ]
    },
    {
@@ -528,6 +545,7 @@
      "audience-mix",
      "internal/card-head",
      "internal/kit",
+     "sparkline",
      "tokens.css"
     ]
    }
@@ -549,13 +567,14 @@
    "reducedMotion": [
     "CSS",
     "CSS (audience-mix)",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (sparkline)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 43835,
-  "gzip": 12227
+  "min": 58268,
+  "gzip": 16152
  }
 }

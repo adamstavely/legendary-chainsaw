@@ -9,7 +9,7 @@
 How values spread across many groups as overlapping density ridges, each with a tick at its median – the highest median emphasised, sortable by median, ridges that rise and reshape when the data changes, and a table view
 
 - **Element:** `<tc-ridgeline-chart>`
-- **Size:** 24.4 KB gzip · 69.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.4 KB gzip · 69.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -44,7 +44,7 @@ ztd-charts (MIT).
 ### When not to use
 
 - A few groups where the quartiles and outliers matter – use [Box Plot](box-plot.md).
-- A single value over time – use [Line Chart](line-chart.md) or [Area Chart](area-chart.md).
+- A single value over time – use [Line Chart](line-chart.md).
 
 ## Anatomy
 
@@ -556,7 +556,6 @@ No slots: everything it shows comes from its properties.
 ## Related
 
 - [Box Plot](box-plot.md) – How values spread within each group – quartile boxes with medians, whiskers to 1.5 IQR and outlier rings, or violins, or both – the highest median emphasised, boxes that open from their medians, and a table view
-- [Area Chart](area-chart.md) – Totals and their make-up over time as filled areas – stacked, stacked to 100% or overlapping – with names at their ends, the nearest month read across every series, and a table view
 - [Line Chart](line-chart.md) – Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
 - [Heatmap](heatmap.md) – A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
 

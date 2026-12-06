@@ -48,6 +48,26 @@
       },
       "description": "With `color-by=\"category\"`: the categories shown, in any order; unset shows them all. Changed by the legend's toggles unless a tc-categories-change listener calls preventDefault()"
     },
+    "levels": {
+      "type": "number",
+      "description": "How many shades, counting empty (5 is empty and four steps); unset shades continuously"
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "month",
+        "year"
+      ],
+      "description": "\"year\": a column per week; \"month\": a block per month, seven days across"
+    },
+    "goal": {
+      "type": "number",
+      "description": "With `layout=\"month\"`: the daily goal – each day a ring filled to it, a check when met, the month's figures in the header"
+    },
+    "selected": {
+      "type": "string",
+      "description": "The selected day, \"YYYY-MM-DD\". Changed by Enter, Space or a click unless a tc-selected-change listener calls preventDefault()"
+    },
     "heading": {
       "type": "string",
       "description": "The heading, and the chart's name"

@@ -1,0 +1,716 @@
+{
+ "elements": [
+  {
+   "tag": "tc-record-list",
+   "className": "TcRecordList",
+   "description": "Records in a list – an icon or avatar, a title, a masked identifier shown one at a time, meta, an amount and a status\neach – with groups, stats, counts by status, sorting, filter chips, a limit with View all, Copy, the page's actions,\nOpen, or single selection.",
+   "properties": [
+    {
+     "name": "heading",
+     "attribute": "heading",
+     "type": "string",
+     "default": "\"Records\"",
+     "description": "The heading, and the list's name",
+     "readonly": false
+    },
+    {
+     "name": "description",
+     "attribute": "description",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "One line under the heading",
+     "readonly": false
+    },
+    {
+     "name": "records",
+     "attribute": null,
+     "type": "RecordItem[]",
+     "default": "[]",
+     "description": "The records, in order",
+     "readonly": false
+    },
+    {
+     "name": "groups",
+     "attribute": null,
+     "type": "RecordGroup[]",
+     "default": "[]",
+     "description": "The groups' names and order; rows name theirs with `group`. An empty group is left out; none for one flat list",
+     "readonly": false
+    },
+    {
+     "name": "stats",
+     "attribute": null,
+     "type": "RecordStat[]",
+     "default": "[]",
+     "description": "Stats shown in a strip above the list: { id, label, value, detail? }",
+     "readonly": false
+    },
+    {
+     "name": "statuses",
+     "attribute": null,
+     "type": "Record<string, RecordStatus>",
+     "default": "{}",
+     "description": "Statuses' names and tones, merged over the defaults; their order is the order `sort=\"status\"` uses",
+     "readonly": false
+    },
+    {
+     "name": "masked",
+     "attribute": "masked",
+     "type": "boolean",
+     "default": "true",
+     "description": "Masks values until revealed; set false to show them in full",
+     "readonly": false
+    },
+    {
+     "name": "revealed",
+     "attribute": null,
+     "type": "string[]",
+     "default": "[]",
+     "description": "The ids whose values are shown. Changed by the user unless a tc-revealed-change listener calls preventDefault()",
+     "readonly": false
+    },
+    {
+     "name": "copyable",
+     "attribute": "copyable",
+     "type": "boolean",
+     "default": "false",
+     "description": "Adds Copy to every row whose value is shown",
+     "readonly": false
+    },
+    {
+     "name": "actions",
+     "attribute": null,
+     "type": "RecordAction[]",
+     "default": "[]",
+     "description": "Actions added to every row, e.g. [{ id: \"message\", label: \"Message\" }]; they fire tc-action",
+     "readonly": false
+    },
+    {
+     "name": "openLabel",
+     "attribute": "open-label",
+     "type": "string",
+     "default": "\"Open\"",
+     "description": "The label of each row's Open button (\"View\", \"Open\"); empty for none",
+     "readonly": false
+    },
+    {
+     "name": "selectable",
+     "attribute": "selectable",
+     "type": "boolean",
+     "default": "false",
+     "description": "Makes the list a single-select listbox: rows are picked rather than holding buttons",
+     "readonly": false
+    },
+    {
+     "name": "selected",
+     "attribute": null,
+     "type": "string | null",
+     "default": "null",
+     "description": "The picked row, when `selectable`. Changed by the user unless a tc-selected-change listener calls preventDefault()",
+     "readonly": false
+    },
+    {
+     "name": "sort",
+     "attribute": "sort",
+     "type": "RecordSort",
+     "default": "\"none\"",
+     "description": "\"none\": as given (default) · \"status\": in the statuses' order, then by title · \"title\": by title",
+     "readonly": false
+    },
+    {
+     "name": "filters",
+     "attribute": "filters",
+     "type": "boolean",
+     "default": "false",
+     "description": "Shows filter chips: All and each status that has rows, with counts",
+     "readonly": false
+    },
+    {
+     "name": "filter",
+     "attribute": "filter",
+     "type": "string",
+     "default": "\"all\"",
+     "description": "The status shown, or \"all\". Changed by the user unless a tc-filter-change listener calls preventDefault()",
+     "readonly": false
+    },
+    {
+     "name": "limit",
+     "attribute": "limit",
+     "type": "number | undefined",
+     "default": "undefined",
+     "description": "Shows only the first this many rows; all when unset",
+     "readonly": false
+    },
+    {
+     "name": "viewAll",
+     "attribute": "view-all",
+     "type": "string",
+     "default": "\"\"",
+     "description": "A View all button's text under the list (fires tc-action { action: \"view-all\" }); empty for none",
+     "readonly": false
+    },
+    {
+     "name": "statusCounts",
+     "attribute": "status-counts",
+     "type": "boolean",
+     "default": "false",
+     "description": "Counts the rows by status in the header, instead of a total",
+     "readonly": false
+    },
+    {
+     "name": "noun",
+     "attribute": "noun",
+     "type": "string",
+     "default": "\"record\"",
+     "description": "What one row is, for the total: \"account\", \"asset\"",
+     "readonly": false
+    },
+    {
+     "name": "nouns",
+     "attribute": "nouns",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The plural of `noun`; by default `noun` + \"s\"",
+     "readonly": false
+    },
+    {
+     "name": "currency",
+     "attribute": "currency",
+     "type": "string",
+     "default": "\"EUR\"",
+     "description": "The currency for amounts that don't name their own, e.g. \"EUR\"",
+     "readonly": false
+    },
+    {
+     "name": "locale",
+     "attribute": "locale",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The language for amounts, e.g. \"fr-FR\"; by default the browser's",
+     "readonly": false
+    },
+    {
+     "name": "empty",
+     "attribute": "empty",
+     "type": "string",
+     "default": "\"Nothing on record.\"",
+     "description": "Shown when there are no records",
+     "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-open",
+     "detail": "",
+     "description": "Open was pressed on a row ({ id, record }: RecordOpen)",
+     "cancelable": false
+    },
+    {
+     "name": "tc-revealed-change",
+     "detail": "",
+     "description": "A value was shown or masked again ({ revealed, id, shown }: RecordRevealedChange); cancelable – prevented, it stays as it was",
+     "cancelable": true
+    },
+    {
+     "name": "tc-selected-change",
+     "detail": "",
+     "description": "A row was picked or cleared, when `selectable` ({ selected, record }: RecordSelectedChange); cancelable – prevented, `selected` stays as it was",
+     "cancelable": true
+    },
+    {
+     "name": "tc-filter-change",
+     "detail": "",
+     "description": "A status filter was chosen ({ filter }: RecordFilterChange); cancelable – prevented, `filter` stays as it was",
+     "cancelable": true
+    },
+    {
+     "name": "tc-copy",
+     "detail": "",
+     "description": "Copy was pressed ({ record, text }: RecordCopy); cancelable – prevented, nothing is copied",
+     "cancelable": true
+    },
+    {
+     "name": "tc-action",
+     "detail": "",
+     "description": "A row action ({ action, record }) or View all ({ action: \"view-all\" }) was pressed (RecordActionEvent)",
+     "cancelable": false
+    }
+   ],
+   "slots": [],
+   "methods": [],
+   "ui": "rcl",
+   "cssProperties": [],
+   "tokens": []
+  }
+ ],
+ "functions": [
+  {
+   "name": "defaultRecordStatuses",
+   "signature": "defaultRecordStatuses: Record<string, RecordStatus>",
+   "description": "The statuses' names and tones used when the page gives none"
+  }
+ ],
+ "react": [
+  {
+   "component": "RecordList",
+   "exported": true,
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "optional": true,
+     "description": "The heading, and the list's name"
+    },
+    {
+     "name": "revealed",
+     "type": "string[]",
+     "optional": true,
+     "description": "The ids whose values are shown – controlled when given"
+    },
+    {
+     "name": "defaultRevealed",
+     "type": "string[]",
+     "optional": true,
+     "description": "The ids shown on mount when `revealed` isn't controlled"
+    },
+    {
+     "name": "onRevealedChange",
+     "type": "(revealed: string[]) => void",
+     "optional": true,
+     "description": "A value was shown or masked again; `revealed` is the new list"
+    },
+    {
+     "name": "selected",
+     "type": "string | null",
+     "optional": true,
+     "description": "The picked row, when `selectable` – controlled when given (null for none)"
+    },
+    {
+     "name": "defaultSelected",
+     "type": "string | null",
+     "optional": true,
+     "description": "The row picked on mount when `selected` isn't controlled"
+    },
+    {
+     "name": "onSelectedChange",
+     "type": "(selected: string | null, record?: RecordItem) => void",
+     "optional": true,
+     "description": "A row was picked or cleared; `record` is the picked one"
+    },
+    {
+     "name": "filter",
+     "type": "string",
+     "optional": true,
+     "description": "The status shown, or \"all\" – controlled when given"
+    },
+    {
+     "name": "defaultFilter",
+     "type": "string",
+     "optional": true,
+     "description": "The status shown on mount when `filter` isn't controlled"
+    },
+    {
+     "name": "onFilterChange",
+     "type": "(filter: string) => void",
+     "optional": true,
+     "description": "A status filter was chosen"
+    },
+    {
+     "name": "onOpen",
+     "type": "(record: RecordItem) => void",
+     "optional": true,
+     "description": "Open was pressed on a row"
+    },
+    {
+     "name": "onCopyValue",
+     "type": "(record: RecordItem, text: string) => boolean | void",
+     "optional": true,
+     "description": "Copy was pressed; return false to stop the copy"
+    },
+    {
+     "name": "onAction",
+     "type": "(action: string, record: RecordItem) => void",
+     "optional": true,
+     "description": "One of the page's row actions was pressed"
+    },
+    {
+     "name": "onViewAll",
+     "type": "() => void",
+     "optional": true,
+     "description": "View all was pressed"
+    }
+   ],
+   "hides": [
+    "heading",
+    "revealed",
+    "selected",
+    "filter",
+    "onCopy",
+    "children"
+   ],
+   "events": {
+    "tc-open": "onOpen",
+    "tc-revealed-change": null,
+    "tc-selected-change": null,
+    "tc-filter-change": null,
+    "tc-copy": "onCopyValue",
+    "tc-action": "onViewAll"
+   }
+  }
+ ],
+ "changelog": [
+  "**[Record List](#/record-list)** (`tc-record-list`) covers accounts, assets, documents, contact points, places and a watchlist: masked identifiers shown one at a time, statuses, groups, stats, filters and selection."
+ ],
+ "frameworks": [
+  {
+   "tag": "tc-record-list",
+   "className": "TcRecordList",
+   "module": "@adamstavely/trenchcoat/record-list",
+   "data": [
+    "records",
+    "groups",
+    "stats",
+    "statuses",
+    "revealed",
+    "actions",
+    "selected"
+   ],
+   "attributes": [
+    {
+     "name": "heading",
+     "attribute": "heading"
+    },
+    {
+     "name": "description",
+     "attribute": "description"
+    },
+    {
+     "name": "masked",
+     "attribute": "masked"
+    },
+    {
+     "name": "copyable",
+     "attribute": "copyable"
+    },
+    {
+     "name": "openLabel",
+     "attribute": "open-label"
+    },
+    {
+     "name": "selectable",
+     "attribute": "selectable"
+    },
+    {
+     "name": "sort",
+     "attribute": "sort"
+    },
+    {
+     "name": "filters",
+     "attribute": "filters"
+    },
+    {
+     "name": "filter",
+     "attribute": "filter"
+    },
+    {
+     "name": "limit",
+     "attribute": "limit"
+    },
+    {
+     "name": "viewAll",
+     "attribute": "view-all"
+    },
+    {
+     "name": "statusCounts",
+     "attribute": "status-counts"
+    },
+    {
+     "name": "noun",
+     "attribute": "noun"
+    },
+    {
+     "name": "nouns",
+     "attribute": "nouns"
+    },
+    {
+     "name": "currency",
+     "attribute": "currency"
+    },
+    {
+     "name": "locale",
+     "attribute": "locale"
+    },
+    {
+     "name": "empty",
+     "attribute": "empty"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-open",
+     "cancelable": false
+    },
+    {
+     "name": "tc-revealed-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-selected-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-filter-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-copy",
+     "cancelable": true
+    },
+    {
+     "name": "tc-action",
+     "cancelable": false
+    }
+   ],
+   "controlled": [
+    {
+     "property": "revealed",
+     "event": "tc-revealed-change"
+    },
+    {
+     "property": "selected",
+     "event": "tc-selected-change"
+    },
+    {
+     "property": "filter",
+     "event": "tc-filter-change"
+    }
+   ],
+   "form": null,
+   "slots": []
+  }
+ ],
+ "browser": {
+  "floor": {
+   "chrome": "123",
+   "edge": "123",
+   "firefox": "120",
+   "safari": "17.5",
+   "safari_ios": "17.5"
+  },
+  "setBy": {
+   "chrome": [
+    "light-dark"
+   ],
+   "edge": [
+    "light-dark"
+   ],
+   "firefox": [
+    "light-dark"
+   ],
+   "safari": [
+    "light-dark"
+   ],
+   "safari_ios": [
+    "light-dark"
+   ]
+  },
+  "features": [
+   {
+    "id": "light-dark",
+    "name": "light-dark()",
+    "bcd": "css.types.color.light-dark",
+    "versions": {
+     "chrome": "123",
+     "edge": "123",
+     "firefox": "120",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": false,
+    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "color-mix",
+    "name": "color-mix()",
+    "bcd": "css.types.color.color-mix",
+    "versions": {
+     "chrome": "111",
+     "edge": "111",
+     "firefox": "113",
+     "safari": "16.2",
+     "safari_ios": "16.2"
+    },
+    "progressive": false,
+    "why": "Tints and washes mixed from the tokens.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "container-size",
+    "name": "Container size queries",
+    "bcd": "css.at-rules.container",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "110",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": false,
+    "why": "Components adapt to the width they're given, not the window's.",
+    "via": [
+     "internal/record-list"
+    ]
+   },
+   {
+    "id": "focus-visible",
+    "name": ":focus-visible",
+    "bcd": "css.selectors.focus-visible",
+    "versions": {
+     "chrome": "86",
+     "edge": "86",
+     "firefox": "85",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Focus rings for keyboard users.",
+    "via": [
+     "internal/record-list",
+     "internal/kit"
+    ]
+   },
+   {
+    "id": "object-hasown",
+    "name": "Object.hasOwn()",
+    "bcd": "javascript.builtins.Object.hasOwn",
+    "versions": {
+     "chrome": "93",
+     "edge": "93",
+     "firefox": "92",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "via": [
+     "internal/util"
+    ]
+   },
+   {
+    "id": "is-where",
+    "name": ":is() and :where()",
+    "bcd": "css.selectors.where",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "78",
+     "safari": "14",
+     "safari_ios": "14"
+    },
+    "progressive": false,
+    "why": "Every rule is keyed on :where() so the page can override it.",
+    "via": [
+     "internal/record-list",
+     "internal/base",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "clipboard",
+    "name": "Async Clipboard (writeText)",
+    "bcd": "api.Clipboard.writeText",
+    "versions": {
+     "chrome": "66",
+     "edge": "79",
+     "firefox": "63",
+     "safari": "13.1",
+     "safari_ios": "13.4"
+    },
+    "progressive": false,
+    "why": "Copy buttons.",
+    "via": [
+     "itself"
+    ]
+   },
+   {
+    "id": "adopted-stylesheets",
+    "name": "adoptedStyleSheets",
+    "bcd": "api.Document.adoptedStyleSheets",
+    "versions": {
+     "chrome": "73",
+     "edge": "79",
+     "firefox": "101",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": true,
+    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
+    "via": [
+     "internal/styles"
+    ]
+   },
+   {
+    "id": "forced-colors",
+    "name": "forced-colors media query",
+    "bcd": "css.at-rules.media.forced-colors",
+    "versions": {
+     "chrome": "89",
+     "edge": "79",
+     "firefox": "89",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
+    "via": [
+     "internal/record-list",
+     "internal/card-head",
+     "internal/kit",
+     "tokens.css"
+    ]
+   }
+  ]
+ },
+ "runtime": {
+  "timers": [
+   "setTimeout"
+  ],
+  "frames": [],
+  "animations": 0,
+  "observers": [
+   "MutationObserver (internal/base › TcElement)",
+   "MutationObserver (internal/controllers › AriaForwardController)"
+  ],
+  "clock": [],
+  "listeners": [],
+  "pauses": {
+   "offscreen": [],
+   "hidden": [],
+   "reducedMotion": [
+    "CSS (internal/record-list)",
+    "CSS (internal/kit › kitCss)"
+   ]
+  },
+  "windowed": false
+ },
+ "size": {
+  "min": 46170,
+  "gzip": 14028
+ }
+}

@@ -9,7 +9,7 @@
 The formatting bar that floats over selected text: quick actions, toggles like bold and italic that show what's on, menus for text style, colour and list, and a link – it fires commands for the page's editor to apply.
 
 - **Element:** `<tc-selection-toolbar>`
-- **Size:** 14.3 KB gzip · 44.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.4 KB gzip · 44.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -531,7 +531,7 @@ changes. Accept or reject it” (focus moves to Accept) or “Couldn't rewrite t
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -555,11 +555,11 @@ changes. Accept or reject it” (focus moves to Accept) or “Couldn't rewrite t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| First render | **0.6 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
 | Typical update | **0.0 ms** | one item of items replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.2 ms | items: first render, 0 nodes; update 0.0 ms |
-| 1,000 items | 19 ms | items: first render, 0 nodes; update 0.0 ms |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | items: first render, 0 nodes; update 0.0 ms |
+| 1,000 items | 14 ms | items: first render, 0 nodes; update 0.0 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

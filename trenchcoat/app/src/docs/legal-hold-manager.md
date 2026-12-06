@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: team-flag-editor, audit-trail, access-review, file-details
+related: team-flag-editor, audit-trail, access-grants, file-details
 ---
 
 ## Overview
@@ -17,7 +17,7 @@ one needs a written reason, and says how many items it frees.
 ## When not to use
 
 - A quick marker on a file – use `team-flag-picker`.
-- Who may see something – use `access-review`.
+- Who may see something – use `access-grants`.
 - The history of what happened – use `audit-trail`.
 
 ## Anatomy

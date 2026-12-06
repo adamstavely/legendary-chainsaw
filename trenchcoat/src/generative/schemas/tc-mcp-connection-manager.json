@@ -46,10 +46,10 @@
         "failed": {
           "type": "string"
         },
-        "connected": {
+        "connecting": {
           "type": "string"
         },
-        "connecting": {
+        "connected": {
           "type": "string"
         },
         "disconnected": {

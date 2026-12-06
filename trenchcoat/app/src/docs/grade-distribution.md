@@ -1,7 +1,7 @@
 ---
 pattern: toolbar
 status: new
-related: traceability-spine, eval-scorecard, feedback-rubric, compact-breakdown
+related: lineage-graph, eval-scorecard, feedback-rubric, segmented-bar
 ---
 
 ## Overview
@@ -21,8 +21,8 @@ shows the grades in proportion, and with `selectable` a grade can be picked as a
 
 - Test cases passing and failing across versions – use `eval-scorecard`.
 - Rating one answer against criteria – use `feedback-rubric`.
-- A share of a whole across many categories – use `compact-breakdown`.
-- Tracing what came of a question – use `traceability-spine`.
+- A share of a whole across many categories – use `segmented-bar`.
+- Tracing what came of a question – use `lineage-graph`.
 
 ## Anatomy
 

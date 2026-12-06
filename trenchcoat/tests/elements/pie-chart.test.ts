@@ -1,6 +1,8 @@
 /*
  * <tc-pie-chart> in real browsers: the shared chart behaviour (chart-kit), slices in the chart inks or emphasis,
- * shares written outside the circle, label modes, sort, the lifted slice, the sweep, the React wrapper and axe.
+ * shares written outside the circle, label modes, sort, the lifted slice, the sweep, the React wrapper and axe. As a
+ * donut (`inner-radius`): the total in the middle with its label, the highlighted value or the page's number there,
+ * the legend beside or under it.
  */
 import { html } from "lit";
 import * as React from "react";
@@ -70,6 +72,88 @@ describe("tc-pie-chart", () => {
     await act(async () => root.render(React.createElement(PieChart, { title: "Funding", data: FUNDING, labelMode: "value", still: true })));
     const el = await drawn(host.querySelector<TcPieChart>("tc-pie-chart")!);
     expect(labels(el)).toEqual(["50", "25", "15", "10"]);
+    await act(async () => root.unmount());
+    host.remove();
+  });
+});
+
+const FINDINGS = [
+  { label: "Critical", value: 3 },
+  { label: "High", value: 9 },
+  { label: "Medium", value: 17 },
+  { label: "Low", value: 21 },
+];
+const makeDonut = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; width?: number } = {}) =>
+  fixture<TcPieChart>(
+    html`<div style=${`width: ${o.width ?? 520}px`}><tc-pie-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Open findings" inner-radius="0.62" center-label="Findings" .data=${o.data ?? FINDINGS}></tc-pie-chart></div>`,
+  ).then((w) => w.querySelector("tc-pie-chart")!);
+const total = (el: Element) => el.querySelector(".tc-pie__total")!.textContent;
+const swatches = (el: Element) => [...el.querySelectorAll<SVGRectElement>(".tc-pie__swatch")];
+
+describe("tc-pie-chart as a donut", () => {
+  chartBasics({ tag: "tc-pie-chart", ui: "pie", kind: "Donut chart", make: makeDonut as never, marks: 4, firstRead: /^Critical: 6% · 3/ });
+
+  test("a pie has no middle and no legend; inner-radius makes the hole", async () => {
+    const el = await drawn(await make({ still: true }));
+    expect(el.innerRadius).toBe(0);
+    expect(el.querySelector(".tc-pie__total")).toBeNull();
+    expect(swatches(el)).toHaveLength(0);
+    el.innerRadius = 0.62;
+    await settle();
+    expect(el.querySelector(".tc-pie__total")).not.toBeNull();
+    expect(swatches(el)).toHaveLength(4);
+    // A donut's slices aren't labelled: its legend has the shares
+    expect(labels(el)).toEqual(["Federal grants", "50%", "Foundations", "25%", "Industry", "15%", "Other", "10%"]);
+  });
+
+  test("the total in the middle with its label; a legend of every slice and its share", async () => {
+    const el = await drawn(await makeDonut({ still: true }));
+    expect(total(el)).toBe("50");
+    expect([...el.querySelectorAll(".tc-chart__tick")].map((t) => t.textContent)).toContain("Findings");
+    expect(swatches(el)).toHaveLength(4);
+    expect(labels(el)).toEqual(["Critical", "6%", "High", "18%", "Medium", "34%", "Low", "42%"]);
+  });
+
+  test("the middle: the highlighted value, a number of the page's, or nothing", async () => {
+    const el = await drawn(await makeDonut({ still: true }));
+    el.centerValue = "highlight";
+    await settle();
+    expect(total(el)).toBe("21");
+    el.centerValue = 7;
+    await settle();
+    expect(total(el)).toBe("7");
+    el.centerValue = null;
+    await settle();
+    expect(el.querySelector(".tc-pie__total")).toBeNull();
+  });
+
+  test("the legend sits beside when there's room, under when narrow, or not at all", async () => {
+    const wide = await drawn(await makeDonut({ still: true }));
+    const wideBox = swatches(wide)[0].getBBox();
+    const narrow = await drawn(await makeDonut({ still: true, width: 260 }));
+    const narrowBoxes = swatches(narrow).map((s) => s.getBBox());
+    // Beside: one column to the right of centre. Under: two columns below the ring
+    expect(wideBox.x).toBeGreaterThan(wide.querySelector(".tc-chart__svg")!.clientWidth / 2);
+    expect(narrowBoxes[1].x).toBeGreaterThan(narrowBoxes[0].x);
+    expect(narrowBoxes[2].y).toBeGreaterThan(narrowBoxes[0].y);
+    narrow.legend = "none";
+    await settle();
+    expect(swatches(narrow)).toHaveLength(0);
+  });
+
+  test("the total counts up with the sweep", async () => {
+    const el = await drawn(await makeDonut());
+    await expect.poll(() => total(el), { timeout: 4000 }).toBe("50");
+  });
+
+  test("React wrapper: donut props reach the element", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    host.style.width = "520px";
+    const root = createRoot(host);
+    await act(async () => root.render(React.createElement(PieChart, { title: "Findings", data: FINDINGS, centerLabel: "Open", innerRadius: 0.5, still: true })));
+    const el = await drawn(host.querySelector<TcPieChart>("tc-pie-chart")!);
+    expect(el.innerRadius).toBe(0.5);
+    expect(el.centerLabel).toBe("Open");
     await act(async () => root.unmount());
     host.remove();
   });

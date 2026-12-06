@@ -27,7 +27,15 @@ export class BarChart {
   @Input() set series(v: TcBarChart["series"]) {
     this.#el.series = v;
   }
-  /** Several series side by side ("grouped"), on top of each other ("stacked") or stacked to 100% ("percent") */
+  /** Each value as a rounded bar ("bar") or a stem with a dot at its end ("lollipop" – lighter with many items; grouped only) */
+  @Input() set mark(v: TcBarChart["mark"]) {
+    this.#el.mark = v;
+  }
+  /** Dashed lines at a value, with an optional label: a goal, a limit – [{ y: 400, label: "Goal 400" }] */
+  @Input() set referenceLines(v: TcBarChart["referenceLines"]) {
+    this.#el.referenceLines = v;
+  }
+  /** Several series side by side ("grouped"), on top of each other ("stacked") or stacked to 100% ("percent"); lollipops are always grouped */
   @Input() set layout(v: TcBarChart["layout"]) {
     this.#el.layout = v;
   }

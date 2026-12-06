@@ -445,7 +445,7 @@ It's a `grid` named by the heading, with one tab stop and its keys in a hidden d
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -468,13 +468,13 @@ It's a `grid` named by the heading, with one tab stop and its keys in a hidden d
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of agents replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | agents: first render, 1,292 nodes; update 1.5 ms |
-| 1,000 items | 74 ms | agents: first render, 12,092 nodes; update 5.3 ms |
+| First render | **1.2 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of agents replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.0 ms | agents: first render, 1,292 nodes; update 0.8 ms |
+| 1,000 items | 49 ms | agents: first render, 12,092 nodes; update 9.1 ms |
 
-1,000 items of agents: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
+1,000 items of agents: 49 ms, 12,092 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

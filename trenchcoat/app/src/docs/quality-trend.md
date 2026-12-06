@@ -1,7 +1,7 @@
 ---
 pattern: toolbar
 status: new
-related: quality-drop, change-impact, kpi-chart, eval-scorecard
+related: anomaly-card, change-impact, kpi-chart, eval-scorecard
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ before it is studied.
 
 ## When not to use
 
-- One drop to act on – what fell, why, and a rollback – use `quality-drop`.
+- One drop to act on – what fell, why, and a rollback – use `anomaly-card`.
 - Before against after for one change, with how sure the difference is – use `change-impact`.
 - One metric with a headline number and a delta – use `kpi-chart`.
 - A fixed set of test cases across versions – use `eval-scorecard`.

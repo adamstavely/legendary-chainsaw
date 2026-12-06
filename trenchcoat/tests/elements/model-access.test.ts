@@ -106,8 +106,9 @@ describe("tc-model-access", () => {
     approval(el, "large-1").click();
     await settle();
     expect(el.access.models["large-1"]).toEqual({ allowed: true, approval: true });
-    const rule = el.querySelector<HTMLButtonElement>(".ui-mac__rule .ui-mac__switch")!;
-    expect(rule.getAttribute("aria-checked")).toBe("true");
+    // The new-model rule is the shared <tc-switch>
+    const rule = el.querySelector<HTMLInputElement>('.ui-mac__rule [role="switch"]')!;
+    expect(rule.checked).toBe(true);
     rule.click();
     await settle();
     expect(el.access.blockNew).toBe(false);

@@ -1,7 +1,7 @@
 ---
 pattern: menu
 status: stable
-related: approval-card, model-picker, tips-panel
+related: approval-card, model-picker, progress-tracker
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ made, and says so if it fails.
 
 - An agent asking permission for an action it's about to take – use `approval-card`.
 - Choosing a model from a full list, with no single recommendation – use `model-picker`.
-- Passive advice and how-tos with nothing to accept – use `tips-panel`.
+- Passive advice and how-tos with nothing to accept – use `progress-tracker`.
 
 ## Anatomy
 

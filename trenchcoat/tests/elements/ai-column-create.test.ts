@@ -46,7 +46,9 @@ describe("tc-ai-column-create", () => {
     expect(el.dataset.ui).toBe("aic");
     expect(el.dataset.look).toBe("clean");
     for (const f of ["name", "type", "prompt", "model"]) expect(el.querySelector(`label[for="${field(el, f).id}"]`)).not.toBeNull();
-    expect(field(el, "web").getAttribute("role")).toBe("switch");
+    // The shared <tc-switch>
+    expect(field(el, "web").querySelector('[role="switch"]')).not.toBeNull();
+    expect(field(el, "web").textContent!.trim()).toBe("Search the web");
     expect([...el.querySelectorAll(".ui-aic__chip")].map((c) => c.textContent!.trim())).toEqual(["Vendor {{vendor}}", "Website {{website}}"]);
     expect(el.querySelector(".ui-aic__estimate")!.textContent).toBe("2,000 rows · about 3 min");
     expect(el.querySelector(".ui-aic__try")!.getAttribute("aria-disabled")).toBe("true");
@@ -153,10 +155,14 @@ describe("tc-ai-column-create", () => {
 
   test("Create fires tc-create with the column and the default model; the web switch toggles", async () => {
     const el = await make("clean", { ...GOOD, model: "" });
-    const web = field(el, "web");
+    const fired: AiColumnValueChange[] = [];
+    el.addEventListener("tc-value-change", (e) => fired.push((e as CustomEvent<AiColumnValueChange>).detail));
+    const web = field(el, "web").querySelector<HTMLInputElement>('[role="switch"]')!;
     web.click();
     await settle();
     expect(el.value.web).toBe(true);
+    // Only the column's own change leaves the element, not the switch's
+    expect(fired.map((d) => d.field)).toEqual(["web"]);
     let column: AiColumnValue | null = null;
     el.addEventListener("tc-create", (e) => (column = (e as CustomEvent<AiColumnRequest>).detail.column));
     el.querySelector<HTMLButtonElement>(".ui-aic__create")!.click();

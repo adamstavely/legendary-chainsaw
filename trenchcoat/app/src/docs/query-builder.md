@@ -1,7 +1,7 @@
 ---
 pattern: form
 status: new
-related: search-history, ai-search, filter-menu, data-table
+related: search-history, ai-search, facet-sidebar, data-table
 ---
 
 ## Overview
@@ -20,7 +20,7 @@ in mono, with Copy and Run. A condition without a value is left out of both unti
 
 ## When not to use
 
-- A few quick filters on a list – use `filter-menu`.
+- A few quick filters on a list – use `facet-sidebar`.
 - Free-text or natural-language search – use `ai-search`.
 - Re-running earlier searches – use `search-history`.
 - Filtering inside a table – use `data-table`.

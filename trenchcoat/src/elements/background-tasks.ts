@@ -10,7 +10,11 @@ import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OffScreenController, RowWindowController } from "./internal/controllers";
 import { PopoverController } from "./internal/popover";
 import { safeUrl } from "./internal/safe-url";
+import { agentActs, agentTaskCss, taskActCss, going, spent, TaskClock, TASK_ICONS as I, taskTime, type AgentTaskAction, type AgentTaskFields, type AgentTaskStatus } from "./internal/agent-task";
+
 import { plural } from "./internal/util";
+
+export { taskTime };
 
 /*
  * <tc-background-tasks> – the person's own long-running jobs (an export, an upload, an agent run, a reindex) at a
@@ -21,8 +25,13 @@ import { plural } from "./internal/util";
  *   · the panel, a non-modal dialog that opens from it (internal/popover.ts), listing Running, Queued, Done and
  *     Failed tasks. `layout="panel"` renders the panel inline as a card, without the indicator.
  * Each task shows an icon for its kind, its label and detail, a progress bar (or "Working…"), the time left and the
- * elapsed time as the app reports them (the element reads no clock), and its actions: Cancel while running or
- * queued, Retry when failed, Open when done with a result. Clear finished removes done and failed tasks.
+ * elapsed time as the app reports them, and its actions: Cancel while running or queued, Retry when failed, Open when
+ * done with a result. Clear finished removes done and failed tasks.
+ *
+ * Agent work. A task can name its `agent`, and two statuses sort first in the attention tone: "needs-you" (Review) and
+ * "paused" (Resume; with `pausable`, a running task gets Pause). An agent's running task offers Stop instead of Cancel.
+ * These are a cancelable tc-task-action; unless prevented, Pause and Resume change the status in `tasks`. A task with
+ * `started` and no `elapsed` counts its time from `now`, or the element's own clock while the list is showing.
  *
  *   <tc-background-tasks .tasks=${[{ id: "e1", label: "Export Q3 revenue", kind: "export", status: "running", progress: 0.4 }]}>
  *   </tc-background-tasks>
@@ -48,9 +57,10 @@ import { plural } from "./internal/util";
  */
 
 export type BackgroundTaskKind = "export" | "import" | "upload" | "download" | "agent" | "index" | "sync" | "task";
-export type BackgroundTaskStatus = "queued" | "running" | "done" | "failed";
+export type BackgroundTaskStatus = "queued" | "running" | "done" | "failed" | AgentTaskStatus;
+export type { AgentTaskAction as BackgroundTaskAgentAction, AgentTaskFields };
 
-export type BackgroundTask = {
+export type BackgroundTask = AgentTaskFields & {
   id: string;
   /** What the job is, in a few words: "Export Q3 revenue" */
   label: string;
@@ -79,6 +89,8 @@ export type BackgroundTask = {
 
 /** tc-task-cancel / tc-task-retry / tc-task-open: the task, and the whole list as it will be if the event isn't prevented */
 export type BackgroundTaskActionDetail = { task: BackgroundTask; tasks: BackgroundTask[] };
+/** tc-task-action: Review, Stop, Pause or Resume on a task, and the list as it will be if the event isn't prevented */
+export type BackgroundTaskAgentDetail = BackgroundTaskActionDetail & { id: string; action: AgentTaskAction };
 /** tc-clear-finished: the tasks it removes, and the list without them */
 export type BackgroundTasksClearDetail = { cleared: BackgroundTask[]; tasks: BackgroundTask[] };
 /** tc-open-change: whether the panel is opening or closing */
@@ -90,6 +102,8 @@ export type BackgroundTasksNotifyChange = { notify: string[]; id: string; on: bo
 export type BackgroundTasksNotify = { id: string; status: "done" | "failed"; task: BackgroundTask; channels?: string[] };
 
 const SECTIONS: { status: BackgroundTaskStatus; title: string }[] = [
+  { status: "needs-you", title: "Needs you" },
+  { status: "paused", title: "Paused" },
   { status: "running", title: "Running" },
   { status: "queued", title: "Queued" },
   { status: "done", title: "Done" },
@@ -104,36 +118,10 @@ const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 /** The badge's text: the active count, up to 99+ */
 const badge = (n: number) => (n > 99 ? "99+" : String(n));
 
-/** A time as the app reported it: 45s · 2m 05s · 1h 05m */
-export function taskTime(ms: number): string {
-  const s = Math.max(0, Math.round(ms / 1000));
-  if (s < 60) return `${s}s`;
-  if (s < 3600) return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
-  return `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}m`;
-}
-
-/* Icons: Lucide (ISC, lucide.dev), 24×24 strokes */
-const KIND_ICONS: Record<BackgroundTaskKind, TemplateResult> = {
-  export: svg`<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/>`,
-  import: svg`<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3 3-3-3"/>`,
-  upload: svg`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>`,
-  download: svg`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>`,
-  agent: svg`<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>`,
-  index: svg`<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>`,
-  sync: svg`<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
-  task: svg`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`,
-};
-/** The indicator's and the card header's icon: stacked layers – work underneath what you're doing */
-const LAYERS = svg`<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>`;
-const CHECK = svg`<path d="M20 6 9 17l-5-5"/>`;
-/* bell, bell-ring */
-const BELL = svg`<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>`;
-const BELL_ON = svg`${BELL}<path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/>`;
-const ALERT = svg`<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>`;
 const icon = (paths: TemplateResult, cls = "") =>
   html`<svg class=${`ui-bgt__svg ${cls}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
-type Counts = { running: number; queued: number; done: number; failed: number; active: number; finished: number };
+type Counts = Record<BackgroundTaskStatus | "active" | "finished", number>;
 
 /**
  * The person's long-running jobs: a header indicator with overall progress, and a panel of running, queued, done
@@ -143,6 +131,7 @@ type Counts = { running: number; queued: number; done: number; failed: number; a
  * @fires tc-task-retry - Retry was chosen on a failed task; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it
  * @fires tc-task-open - Open was chosen on a done task; detail `{ task, tasks }: BackgroundTaskActionDetail`. Cancelable: preventDefault() stops a `result.href` link being followed
  * @fires tc-clear-finished - Clear finished was chosen; detail `{ cleared, tasks }: BackgroundTasksClearDetail` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them
+ * @fires tc-task-action - Review, Stop, Pause or Resume was chosen ({ id, action, task, tasks }: BackgroundTaskAgentDetail); cancelable – prevented, the panel stays open and the task keeps its status
  * @fires tc-open-change - The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is
  * @fires tc-notify-change - The bell or a channel was switched on a task ({ notify, id, on, channels, notifyVia }: BackgroundTasksNotifyChange); cancelable – prevented, nothing changes
  * @fires tc-notify - A watched task finished ({ id, status, task, channels }: BackgroundTasksNotify)
@@ -170,6 +159,10 @@ export class TcBackgroundTasks extends TcElement {
   @property({ attribute: false }) accessor notifyChannels: string[] = [];
   /** The channels chosen for each watched task, with `notifyChannels` */
   @property({ attribute: false }) accessor notifyVia: Record<string, string[]> = {};
+  /** The time now, epoch ms, for tasks with `started`; unset, the element keeps its own clock while the list shows */
+  @property({ type: Number }) accessor now: number | undefined = undefined;
+  /** Offer Pause on running tasks (paused ones always offer Resume) */
+  @property({ type: Boolean }) accessor pausable = false;
 
   /** @internal Finished tasks the person has seen in the open panel – they no longer turn the indicator to a check or an alert */
   @state() accessor seen: ReadonlySet<string> = new Set();
@@ -187,7 +180,7 @@ export class TcBackgroundTasks extends TcElement {
   private focusAfter: string | null = null;
   /** Notify when done: the bell, the channel list and telling the page */
   private readonly notifier = new TaskNotify<BackgroundTask>(this, {
-    watchable: (t) => t.status === "running" || t.status === "queued",
+    watchable: (t) => going(t.status),
     name: (t) => t.label,
     say: (text) => this.say(text),
     emit: (type, detail, options) => this.emit(type, detail, options),
@@ -210,6 +203,7 @@ export class TcBackgroundTasks extends TcElement {
       else this.pop.show();
     },
   });
+  private readonly clock = new TaskClock(this, () => (this.pop.open || this.layout === "panel") && this.now == null && this.tasks.some((t) => t.started != null && t.ended == null && going(t.status)));
   private readonly win = new RowWindowController(this, {
     count: () => this.ordered.length,
     body: () => this.querySelector<HTMLElement>(".ui-bgt__list"),
@@ -244,9 +238,9 @@ export class TcBackgroundTasks extends TcElement {
   }
 
   private get counts(): Counts {
-    const c = { running: 0, queued: 0, done: 0, failed: 0 };
+    const c = { running: 0, queued: 0, done: 0, failed: 0, "needs-you": 0, paused: 0 };
     for (const t of this.tasks) if (t.status in c) c[t.status]++;
-    return { ...c, active: c.running + c.queued, finished: c.done + c.failed };
+    return { ...c, active: c.running + c.queued + c["needs-you"] + c.paused, finished: c.done + c.failed };
   }
 
   /** Overall progress of the active tasks, 0–1: the running tasks that report progress and the queued ones (at 0).
@@ -262,7 +256,7 @@ export class TcBackgroundTasks extends TcElement {
   /** "Background tasks, 3 active (2 running, 1 queued), 1 failed" – it starts with the badge's number */
   private get indicatorName() {
     const c = this.counts;
-    const active = c.active ? `${badge(c.active)} active (${[c.running && `${c.running} running`, c.queued && `${c.queued} queued`].filter(Boolean).join(", ")})` : "";
+    const active = c.active ? `${badge(c.active)} active (${[c["needs-you"] && `${c["needs-you"]} need${c["needs-you"] > 1 ? "" : "s"} you`, c.paused && `${c.paused} paused`, c.running && `${c.running} running`, c.queued && `${c.queued} queued`].filter(Boolean).join(", ")})` : "";
     const parts = [active, c.failed && `${c.failed} failed`, c.done && `${c.done} done`].filter(Boolean);
     return `${this.heading}, ${parts.length ? parts.join(", ") : "none"}`;
   }
@@ -279,9 +273,9 @@ export class TcBackgroundTasks extends TcElement {
       // Announce the tasks that finished or failed since the last list – only ones seen before in another state, so
       // a list that arrives already finished isn't read out – and never each progress tick
       const before = this.known;
-      const news = this.tasks.filter((t) => finished(t) && before.has(t.id) && before.get(t.id) !== t.status);
-      if (news.length) this.say(news.map((t) => this.announce?.(t) ?? `${t.label} ${t.status === "done" ? "ready" : "failed"}`).join(". "));
-      for (const t of news) this.notifier.finished(t, t.status as "done" | "failed");
+      const news = this.tasks.filter((t) => (finished(t) || t.status === "needs-you") && before.has(t.id) && before.get(t.id) !== t.status);
+      if (news.length) this.say(news.map((t) => this.announce?.(t) ?? `${t.label} ${t.status === "done" ? "ready" : t.status === "failed" ? "failed" : "needs you"}`).join(". "));
+      for (const t of news) if (finished(t)) this.notifier.finished(t, t.status as "done" | "failed");
       this.known = new Map(this.tasks.map((t) => [t.id, t.status]));
     }
     if (changed.has("layout") && this.layout === "panel" && !this.hasAttribute("role")) this.setAttribute("role", "region");
@@ -351,6 +345,18 @@ export class TcBackgroundTasks extends TcElement {
     if (!this.emit<BackgroundTaskActionDetail>("tc-task-open", { task, tasks: this.tasks }, { cancelable: true })) e.preventDefault();
   }
 
+  private agentAct(task: BackgroundTask, action: AgentTaskAction) {
+    const status = action === "pause" ? "paused" : action === "resume" ? "running" : task.status;
+    const tasks = this.tasks.map((t) => (t.id === task.id ? { ...t, status } : t));
+    if (!this.emit<BackgroundTaskAgentDetail>("tc-task-action", { id: task.id, action, task, tasks }, { cancelable: true })) return;
+    if (action === "review") return this.setOpen(false);
+    if (status === task.status) return;
+    this.tasks = tasks;
+    this.say(`${task.label} ${action === "pause" ? "paused" : "resumed"}`);
+    // The button pressed goes away: focus moves to the one that takes it back
+    void this.updateComplete.then(() => this.row(task.id)?.querySelector<HTMLElement>(`[data-act="${action === "pause" ? "resume" : "pause"}"]`)?.focus());
+  }
+
   private clearFinished() {
     const cleared = this.tasks.filter(finished);
     const tasks = this.tasks.filter((t) => !finished(t));
@@ -404,7 +410,7 @@ export class TcBackgroundTasks extends TcElement {
     const live = html`<span class="ui-bgt__sr" role="status">${this.status}</span>`;
     if (this.layout === "panel") {
       const head = cardHead({
-        icon: LAYERS,
+        icon: I.layers,
         title: this.heading,
         id: `${this.uid}-title`,
         aside: this.pill(c),
@@ -423,9 +429,9 @@ export class TcBackgroundTasks extends TcElement {
   private renderIndicator(c: Counts) {
     const failedNew = this.tasks.some((t) => t.status === "failed" && !this.seen.has(t.id));
     const doneNew = this.tasks.some((t) => t.status === "done" && !this.seen.has(t.id));
-    const state = c.active ? "busy" : failedNew ? "failed" : doneNew ? "done" : "idle";
+    const state = c["needs-you"] ? "attention" : c.active ? "busy" : failedNew ? "failed" : doneNew ? "done" : "idle";
     const overall = this.overall;
-    const glyph = state === "failed" ? ALERT : state === "done" ? CHECK : LAYERS;
+    const glyph = state === "failed" ? I.alert : state === "done" ? I.check : I.layers;
     return html`<button
       type="button"
       class="ui-bgt__trigger"
@@ -437,8 +443,8 @@ export class TcBackgroundTasks extends TcElement {
       aria-label=${this.indicatorName}
       @click=${() => this.setOpen(!this.open)}
     >
-      <svg class="ui-bgt__ring" viewBox="0 0 32 32" aria-hidden="true" ?data-spin=${state === "busy" && overall === null}>
-        ${state === "busy"
+      <svg class="ui-bgt__ring" viewBox="0 0 32 32" aria-hidden="true" ?data-spin=${!!c.active && overall === null}>
+        ${c.active
           ? svg`<circle class="ui-bgt__track" cx="16" cy="16" r="14"></circle><circle class="ui-bgt__arc" cx="16" cy="16" r="14" pathLength="100" style=${`stroke-dashoffset: ${overall === null ? 72 : 100 - Math.round(overall * 100)}`}></circle>`
           : nothing}
       </svg>
@@ -492,15 +498,18 @@ export class TcBackgroundTasks extends TcElement {
   /** The status line: progress or Working…, time left and elapsed; Done and how long it took; the error */
   private meta(t: BackgroundTask) {
     const time = (ms: number | undefined, f: (s: string) => string) => (ms == null ? "" : f(taskTime(ms)));
+    const el = spent(t, this.now ?? (this.clock.value || undefined));
     const parts =
       t.status === "running"
-        ? [t.progress == null ? "Working…" : `${Math.round(clamp01(t.progress) * 100)}%`, time(t.remaining, (s) => `${s} left`), time(t.elapsed, (s) => `${s} elapsed`)]
+        ? [t.progress == null ? "Working…" : `${Math.round(clamp01(t.progress) * 100)}%`, time(t.remaining, (s) => `${s} left`), time(el, (s) => `${s} elapsed`)]
         : t.status === "queued"
           ? ["Waiting to start"]
           : t.status === "done"
-            ? ["Done", time(t.elapsed, (s) => `took ${s}`)]
-            : [t.error?.trim() || "Failed", time(t.elapsed, (s) => `after ${s}`)];
-    return parts.filter(Boolean).join(" · ");
+            ? ["Done", time(el, (s) => `took ${s}`)]
+            : t.status === "failed"
+              ? [t.error?.trim() || "Failed", time(el, (s) => `after ${s}`)]
+              : [t.status === "paused" ? "Paused" : "Needs you", time(el, (s) => `${s} elapsed`)];
+    return [t.agent, ...parts].filter(Boolean).join(" · ");
   }
 
   private renderRow(t: BackgroundTask) {
@@ -529,10 +538,11 @@ export class TcBackgroundTasks extends TcElement {
           aria-controls=${ifDefined(open ? `${rid}-ch` : undefined)}
           @click=${() => this.notifier.bell(t)}
         >
-          ${icon(watched ? BELL_ON : BELL)}<span class="ui-bgt__sr">Notify me when ${t.label} finishes${menu && watched && via.length ? `: ${via.join(", ")}` : ""}</span>
+          ${icon(watched ? I.bellOn : I.bell)}<span class="ui-bgt__sr">Notify me when ${t.label} finishes${menu && watched && via.length ? `: ${via.join(", ")}` : ""}</span>
         </button>`,
       );
-    if ((t.status === "running" || t.status === "queued") && t.cancelable !== false)
+    acts.push(...agentActs("bgt", t, tab, this.pausable, (a) => this.agentAct(t, a)));
+    if ((t.status === "running" || t.status === "queued") && !(t.agent && t.status === "running") && t.cancelable !== false)
       acts.push(html`<button type="button" class="ui-bgt__act ui-bgt__act--ghost" data-act="cancel" data-focus-key=${t.id} tabindex=${tab} aria-label=${`Cancel ${t.label}`} @click=${() => this.cancel(t)}>Cancel</button>`);
     if (t.status === "failed" && t.retryable !== false)
       acts.push(html`<button type="button" class="ui-bgt__act ui-bgt__act--secondary" data-act="retry" data-focus-key=${t.id} tabindex=${tab} aria-label=${`Retry ${t.label}`} @click=${() => this.retry(t)}>Retry</button>`);
@@ -545,7 +555,7 @@ export class TcBackgroundTasks extends TcElement {
       );
     }
     return html`<li class="ui-bgt__row" data-id=${t.id} data-status=${t.status} data-focus-key=${t.id} tabindex=${tab} aria-labelledby=${`${rid}-l`} aria-describedby=${t.detail ? `${rid}-d ${rid}-m` : `${rid}-m`}>
-      <span class="ui-bgt__icon" aria-hidden="true">${t.icon ? t.icon.cloneNode(true) : icon(KIND_ICONS[t.kind ?? "task"] ?? KIND_ICONS.task)}</span>
+      <span class="ui-bgt__icon" aria-hidden="true">${t.icon ? t.icon.cloneNode(true) : icon(I[t.kind ?? "task"] ?? I.task)}</span>
       <div class="ui-bgt__main">
         <span class="ui-bgt__name" id=${`${rid}-l`}>${t.label}</span>
         ${t.detail ? html`<span class="ui-bgt__detail" id=${`${rid}-d`}>${t.detail}</span>` : nothing}
@@ -751,35 +761,6 @@ export class TcBackgroundTasks extends TcElement {
 [data-offscreen] .ui-bgt__bar .ui-bgt__fill { animation-play-state: paused; }
 .ui-bgt__acts { grid-area: acts; display: flex; align-items: center; gap: var(--tc-space-1); align-self: center; margin-left: var(--tc-space-2); }
 
-/* ---- Actions: Button's sm ghost and secondary recipes ---- */
-.ui-bgt__act {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--tc-control-h-sm);
-  padding: 0 var(--tc-control-px-sm);
-  border-radius: var(--tc-control-radius-sm);
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  line-height: var(--tc-line-height-none);
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-.ui-bgt__act--ghost { color: var(--tc-action-ghost-fg); }
-.ui-bgt__act--ghost:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-.ui-bgt__act--secondary { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-.ui-bgt__act--secondary:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-.ui-bgt__bell { display: inline-grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); }
-.ui-bgt__bell:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-.ui-bgt__bell[data-on] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
-.ui-bgt__bell > .ui-bgt__svg { width: 16px; height: 16px; stroke-width: 2; }
-.ui-bgt__channels { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: var(--tc-space-0-5) var(--tc-space-3); min-width: 0; margin: var(--tc-space-1-5) 0 0; padding: var(--tc-space-2) var(--tc-space-2-5); border: 0; border-radius: var(--tc-radius-md); background: var(--tc-surface-well); }
-.ui-bgt__channels-title { float: left; width: 100%; padding: 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
-.ui-bgt__channel { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-height: var(--tc-control-h-sm); font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); cursor: pointer; }
-.ui-bgt__channel > input { margin: 0; accent-color: var(--tc-accent-solid); }
-.ui-bgt__channel > input:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-bgt__foot { display: flex; justify-content: flex-end; }
 [layout="panel"] > .ui-bgt__foot { padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
 .ui-bgt__pop > .ui-bgt__foot { margin-top: var(--tc-space-1); padding: var(--tc-space-1) 0 0; border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
@@ -804,7 +785,7 @@ export class TcBackgroundTasks extends TcElement {
   .ui-bgt__bar { border: 1px solid CanvasText; }
   .ui-bgt__bell[data-on] { outline: 2px solid Highlight; }
 }
-`;
+` + taskActCss("bgt") + agentTaskCss("bgt");
 }
 
 if (!customElements.get("tc-background-tasks")) customElements.define("tc-background-tasks", TcBackgroundTasks);

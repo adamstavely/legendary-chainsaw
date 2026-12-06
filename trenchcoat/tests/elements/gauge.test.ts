@@ -11,7 +11,8 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/gauge";
-import type { GaugeBand, GaugeValueChange, TcGauge } from "../../src/elements/gauge";
+import type { GaugeBand, GaugeMetric, GaugePart, GaugePartChange, GaugeValueChange, TcGauge } from "../../src/elements/gauge";
+import "../../src/elements/segmented-bar";
 import { TcGauge as GaugeClass } from "../../src/elements/gauge";
 import { Gauge } from "../../src/elements/react/gauge";
 import { cleanup, finish, fixture, settle } from "./helpers";
@@ -329,7 +330,7 @@ describe("tc-gauge", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-gauge label="Storage used" description="Biobank, all racks" unit="%" .value=${72} .bands=${BANDS} .target=${80} .previous=${68} good="down"></tc-gauge>
         <tc-gauge look="clean" variant="semicircle" size="sm" label="Freezer A" unit="°C" .min=${-90} .max=${-60} .value=${-81} .bands=${[{ to: -75, tone: "success", label: "In range" }, { to: -60, tone: "danger", label: "Too warm" }]}></tc-gauge>
@@ -342,4 +343,159 @@ describe("tc-gauge", () => {
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
   }
+
+  /* ---------- From tc-score-ring: variant="segments" ---------- */
+
+  /** Survey records scored on four parts: completeness counts most */
+  const PARTS: GaugePart[] = [
+    { id: "complete", label: "Completeness", value: 90, weight: 4 },
+    { id: "accurate", label: "Accuracy", value: 80, weight: 2 },
+    { id: "fresh", label: "Freshness", value: 60, weight: 1 },
+    { id: "consistent", label: "Consistency", value: 70, weight: 1 },
+  ];
+  const METRICS: GaugeMetric[] = [
+    { label: "Records checked", value: 48210, change: "+2,140" },
+    { label: "Duplicates", value: 386, change: "+41", trend: "bad" },
+    { label: "Median age", value: 19, unit: "days" },
+  ];
+  const BAND_WORDS: GaugeBand[] = [
+    { to: 59, tone: "danger", label: "Needs attention" },
+    { to: 79, tone: "warning", label: "Fair" },
+    { to: 100, tone: "success", label: "Good" },
+  ];
+  const makeParts = (look: "clean" = "clean") =>
+    fixture<TcGauge>(html`<tc-gauge look=${look} label="Data quality" variant="segments" caption="out of 100" .parts=${PARTS} .bands=${BAND_WORDS} .metrics=${METRICS}></tc-gauge>`);
+  const rows = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-gau__row")];
+  const read = (el: Element) => el.querySelector(".ui-gau__read")!.textContent!.replace(/\s+/g, " ").trim();
+
+  test("segments: a segment per part as long as its weight, filled to its value; the reading their weighted average", async () => {
+    const el = await makeParts();
+    const m = meter(el);
+    expect(m.dataset.variant).toBe("segments");
+    // (90×4 + 80×2 + 60 + 70) / 8 = 81.25
+    expect(el.value).toBe(81.25);
+    expect(m.getAttribute("aria-valuetext")).toBe("81.3, Good");
+    expect(read(el)).toBe("81.3 Good out of 100");
+    const fills = [...el.querySelectorAll<SVGPathElement>(".ui-gau__part-fill")];
+    expect(fills.map((f) => f.getAttribute("style"))).toEqual(["stroke-dasharray: 90.00 100", "stroke-dasharray: 80.00 100", "stroke-dasharray: 60.00 100", "stroke-dasharray: 70.00 100"]);
+    // Completeness has half the ring, accuracy a quarter
+    const len = (i: number) => el.querySelectorAll<SVGPathElement>(".ui-gau__part-track")[i].getTotalLength();
+    expect(len(0) / len(1)).toBeCloseTo(2, 1);
+    expect(len(2) / len(3)).toBeCloseTo(1, 1);
+    // A row per part: its share of the whole and its value; the metrics under them
+    expect(rows(el).map((r) => r.textContent!.replace(/\s+/g, " ").trim())).toEqual([
+      "Completeness 50% of the whole 90",
+      "Accuracy 25% of the whole 80",
+      "Freshness 13% of the whole 60",
+      "Consistency 13% of the whole 70",
+    ]);
+    expect([...el.querySelectorAll(".ui-gau__metric-label")].map((d) => d.textContent)).toEqual(["Records checked", "Duplicates", "Median age"]);
+    expect(el.querySelector(".ui-gau__metric-change[data-trend='bad']")!.textContent).toBe("+41");
+    expect(el.querySelector(".ui-gau__metric-value")!.textContent!.trim()).toMatch(/^48,210/);
+  });
+
+  test("segments: pointing at a part or its row isolates it and the middle reads it; the rows are one tab stop", async () => {
+    const el = await makeParts();
+    rows(el)[2].dispatchEvent(new PointerEvent("pointerenter"));
+    await settle();
+    expect(read(el)).toBe("60 Freshness");
+    const parts = [...el.querySelectorAll(".ui-gau__part")];
+    expect(parts.map((g) => g.hasAttribute("data-muted"))).toEqual([true, true, false, true]);
+    rows(el)[2].dispatchEvent(new PointerEvent("pointerleave", { bubbles: true }));
+    el.querySelector(".ui-gau__parts")!.dispatchEvent(new PointerEvent("pointerleave"));
+    await settle();
+    expect(read(el)).toBe("81.3 Good out of 100");
+    expect(rows(el).map((r) => r.tabIndex)).toEqual([0, -1, -1, -1]);
+    rows(el)[0].focus();
+    key(rows(el)[0], "End");
+    await settle();
+    expect(document.activeElement).toBe(rows(el)[3]);
+    expect(read(el)).toBe("70 Consistency");
+    key(rows(el)[3], "Home");
+    await settle();
+    expect(document.activeElement).toBe(rows(el)[0]);
+  });
+
+  test("segments: Enter or a click selects a part (again clears it); Escape clears it; tc-selected-change, cancelable", async () => {
+    const el = await makeParts();
+    const seen: GaugePartChange[] = [];
+    el.addEventListener("tc-selected-change", (e) => seen.push((e as CustomEvent<GaugePartChange>).detail));
+    rows(el)[1].click();
+    await settle();
+    expect(el.selected).toBe("accurate");
+    expect(seen.map((d) => [d.selected, d.item?.label])).toEqual([["accurate", "Accuracy"]]);
+    expect(rows(el)[1].getAttribute("aria-pressed")).toBe("true");
+    expect(el.querySelector('.ui-gau__card [role="status"]')!.textContent).toBe("Selected Accuracy");
+    rows(el)[1].focus();
+    key(rows(el)[1], "Escape");
+    await settle();
+    expect(el.selected).toBeNull();
+    const stop = (e: Event) => e.preventDefault();
+    el.addEventListener("tc-selected-change", stop);
+    el.querySelectorAll<SVGGElement>(".ui-gau__part")[0].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await settle();
+    expect(el.selected).toBeNull();
+    el.removeEventListener("tc-selected-change", stop);
+    el.querySelectorAll<SVGGElement>(".ui-gau__part")[0].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await settle();
+    expect(el.selected).toBe("complete");
+    // A selected part that goes away clears
+    el.parts = PARTS.slice(1);
+    await settle();
+    expect(el.selected).toBeNull();
+  });
+
+  test("the default slot: a split bar under the dial, in the card – a coverage ring is a gauge and a segmented bar", async () => {
+    const wrap = await fixture<HTMLElement>(html`<div style="width: 360px">
+      <tc-gauge label="Gap coverage" unit="%" .value=${61} caption="covered" tone="success">
+        <tc-segmented-bar bare variant="thin" heading="Topics by coverage" .sort=${false} color-mode="categorical" .data=${[{ label: "Well covered", value: 5 }, { label: "Thin", value: 2 }]}></tc-segmented-bar>
+      </tc-gauge>
+    </div>`);
+    const el = wrap.querySelector("tc-gauge")!;
+    expect(read(el)).toBe("61% covered");
+    const bar = el.querySelector("tc-segmented-bar")!;
+    expect(bar.parentElement).toBe(el);
+    const card = el.querySelector(".ui-gau__card")!.getBoundingClientRect();
+    const box = bar.getBoundingClientRect();
+    expect(box.top).toBeGreaterThanOrEqual(card.bottom - 1);
+    expect(getComputedStyle(bar).backgroundColor).toBe(getComputedStyle(el.querySelector(".ui-gau__card")!).backgroundColor);
+  });
+
+  test("React wrapper: parts and children reach the element; an uncontrolled part survives re-renders; a controlled one waits", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const seen: (string | null)[] = [];
+    const props = { label: "Data quality", variant: "segments" as const, parts: PARTS, onSelectedChange: (p: string | null) => void seen.push(p) };
+    await act(async () => root.render(React.createElement(Gauge, { ...props, defaultSelected: "fresh" }, React.createElement("p", { className: "note" }, "Scored this week"))));
+    await settle();
+    const el = host.querySelector("tc-gauge")!;
+    expect(el.selected).toBe("fresh");
+    expect(el.querySelector(":scope > p.note")!.textContent).toBe("Scored this week");
+    rows(el)[0].click();
+    await settle();
+    await act(async () => root.render(React.createElement(Gauge, { ...props, defaultSelected: "fresh" })));
+    expect(el.selected).toBe("complete");
+    await act(async () => root.render(React.createElement(Gauge, { ...props, key: "c", selected: "accurate" })));
+    await settle();
+    const ctl = host.querySelector("tc-gauge")!;
+    rows(ctl)[3].click();
+    await settle();
+    expect(ctl.selected).toBe("accurate");
+    expect(seen).toEqual(["complete", "consistent"]);
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  for (const theme of ["light", "dark"] as const)
+    test(`axe (${theme}): segments, metrics and the default slot`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
+        <tc-gauge label="Data quality" variant="segments" caption="out of 100" selected="fresh" .parts=${PARTS} .bands=${BAND_WORDS} .metrics=${METRICS}></tc-gauge>
+        <tc-gauge look="clean" label="Gap coverage" unit="%" .value=${61} caption="covered" tone="success">
+          <tc-segmented-bar bare variant="thin" heading="Topics by coverage" .sort=${false} .data=${[{ label: "Well covered", value: 5 }, { label: "Thin", value: 2 }]}></tc-segmented-bar>
+        </tc-gauge>
+      </div>`);
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
 });

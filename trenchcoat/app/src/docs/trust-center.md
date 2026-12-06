@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: data-handling-policy, attestation-check, terms-dialog, document-list
+related: data-handling-policy, attestation-check, terms-dialog, record-list
 ---
 
 ## Overview
@@ -27,7 +27,7 @@ may give a certification its own image.
 - Your organisation's own data-handling rules – use `data-handling-policy`.
 - Checking that a signed evidence package is genuine – use `attestation-check`.
 - Agreeing to terms before using a product – use `terms-dialog`.
-- A person's identity or record documents – use `document-list`.
+- A person's identity or record documents – use `record-list`.
 
 ## Anatomy
 

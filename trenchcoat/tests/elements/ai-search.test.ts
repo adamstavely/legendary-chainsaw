@@ -50,9 +50,10 @@ describe("tc-ai-search", () => {
     expect(input.getAttribute("aria-expanded")).toBe("false");
     expect(input.getAttribute("aria-label")).toBe("Search");
     expect([...el.querySelectorAll(".ui-aisr__scope")].map((s) => s.textContent!.trim())).toEqual(["Files", "Case 22-1187"]);
-    const sw = el.querySelector<HTMLElement>('[role="switch"]')!;
-    expect(sw.getAttribute("aria-checked")).toBe("false");
-    expect(sw.textContent!.trim()).toBe("AI mode");
+    // The shared <tc-switch> and <tc-checkbox>
+    const sw = el.querySelector<HTMLInputElement>('.ui-aisr__switch [role="switch"]')!;
+    expect(sw.checked).toBe(false);
+    expect(el.querySelector(".ui-aisr__switch")!.textContent!.trim()).toBe("AI mode");
     expect(el.querySelector(".ui-aisr__check")!.textContent!.trim()).toBe("Search within file contents");
     expect(el.querySelectorAll(".ui-aisr__keys kbd")).toHaveLength(2);
     // An empty search field has no Send yet; it appears with the first character
@@ -72,13 +73,13 @@ describe("tc-ai-search", () => {
     expect(std.querySelector(".ui-aisr__hint")!.textContent!.replace(/\s+/g, " ").trim()).toBe("↵ to ask · ⇧↵ new line");
     expect(clean.querySelector(".ui-aisr__hint")!.textContent!.replace(/\s+/g, " ").trim()).toBe("↵ to search");
     expect(clean.querySelector(".ui-aisr__hint")!.getAttribute("aria-hidden")).toBe("true");
-    // The checkbox is the real one, drawn with tokens; its tick shows when checked
+    // The checkbox is the shared one, drawn with tokens; its tick shows when checked
     const box = clean.querySelector<HTMLInputElement>(".ui-aisr__check input")!;
     expect(getComputedStyle(box).appearance).toBe("none");
     box.click();
     await settle();
     expect(clean.contents).toBe(true);
-    await expect.poll(() => getComputedStyle(clean.querySelector(".ui-aisr__tick")!).strokeDashoffset).toBe("0px");
+    await expect.poll(() => getComputedStyle(clean.querySelector(".ui-aisr__check .ui-checkbox__check")!).strokeDashoffset).toBe("0px");
     // The prompt is three lines tall at least
     const prompt = std.querySelector<HTMLTextAreaElement>("textarea")!;
     expect(prompt.getBoundingClientRect().height).toBeGreaterThanOrEqual(3 * parseFloat(getComputedStyle(prompt).lineHeight) - 1);

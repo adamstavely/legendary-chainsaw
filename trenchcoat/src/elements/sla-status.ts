@@ -6,6 +6,7 @@ import { cardHead } from "./internal/card-head";
 import "./segmented-control";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
 import { lucide } from "./internal/icons";
+import "./sparkline";
 
 /*
  * <tc-sla-status> – how well service levels are being met: a headline on-time share ("94% on time"), a bar splitting
@@ -209,15 +210,11 @@ export class TcSlaStatus extends TcElement {
   private renderTrend() {
     const tr = this.trend.filter((v) => Number.isFinite(v));
     if (tr.length < 2) return nothing;
-    const lo = Math.min(...tr, 0.8);
-    const hi = 1;
-    const span = hi - lo || 1;
-    const d = tr.map((v, i) => `${i ? "L" : "M"}${((i / (tr.length - 1)) * 118 + 1).toFixed(1)} ${(31 - ((Math.min(1, v) - lo) / span) * 30).toFixed(1)}`).join("");
     const first = tr[0];
     const last = tr[tr.length - 1];
     const words = `On time over ${tr.length} weeks, from ${this.pct(first)} to ${this.pct(last)}`;
     return html`<span class="ui-sla__trend" role="img" aria-label=${words} title=${words}>
-      <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d=${d}></path></svg>
+      <tc-sparkline class="ui-sla__trend-chart" aria-hidden="true" .values=${tr} .min=${Math.min(...tr, 0.8)} .max=${1} markers="none"></tc-sparkline>
     </span>`;
   }
 
@@ -315,8 +312,7 @@ export class TcSlaStatus extends TcElement {
 .ui-sla__key-n { color: var(--tc-text-primary); font-variant-numeric: tabular-nums; text-align: right; }
 .ui-sla__key-pct { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; text-align: right; }
 .ui-sla__trend { flex: 0 1 140px; min-width: 96px; height: 36px; }
-.ui-sla__trend svg { width: 100%; height: 100%; overflow: visible; }
-.ui-sla__trend path { fill: none; stroke: var(--tc-chart-1); stroke-width: 1.75px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+tc-sparkline.ui-sla__trend-chart { display: block; height: 100%; --tc-spk-w: 100%; --tc-spk-h: 100%; --tc-spk-ink: var(--tc-chart-1); --tc-spk-stroke: 1.75px; }
 /* ----- The bars: the whole period, then one per type ----- */
 .ui-sla__grid { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-sla__row { display: grid; grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr); align-items: center; gap: var(--tc-space-3); }

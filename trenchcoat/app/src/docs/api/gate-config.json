@@ -167,7 +167,6 @@
     "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-radius-xs",
-    "--tc-shadow-control",
     "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
@@ -182,13 +181,6 @@
     "--tc-status-warning-fg",
     "--tc-surface-control",
     "--tc-surface-raised",
-    "--tc-switch-h",
-    "--tc-switch-knob",
-    "--tc-switch-knob-bg",
-    "--tc-switch-off",
-    "--tc-switch-on",
-    "--tc-switch-radius",
-    "--tc-switch-w",
     "--tc-text-muted",
     "--tc-text-on-accent",
     "--tc-text-placeholder",
@@ -367,7 +359,8 @@
     "progressive": false,
     "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
     "via": [
-     "itself"
+     "itself",
+     "internal/settings"
     ]
    },
    {
@@ -384,6 +377,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -420,23 +414,24 @@
     "via": [
      "itself",
      "segmented-control",
-     "internal/kit"
+     "internal/kit",
+     "internal/settings"
     ]
    },
    {
-    "id": "inset",
-    "name": "inset",
-    "bcd": "css.properties.inset",
+    "id": "structured-clone",
+    "name": "structuredClone()",
+    "bcd": "api.structuredClone",
     "versions": {
-     "chrome": "87",
-     "edge": "87",
-     "firefox": "66",
-     "safari": "14.1",
-     "safari_ios": "14.1"
+     "chrome": "98",
+     "edge": "98",
+     "firefox": "94",
+     "safari": "15.4",
+     "safari_ios": "15.4"
     },
     "progressive": false,
     "via": [
-     "itself"
+     "internal/settings"
     ]
    },
    {
@@ -472,6 +467,7 @@
      "itself",
      "segmented-control",
      "internal/base",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -635,13 +631,15 @@
    "reducedMotion": [
     "CSS",
     "CSS (segmented-control)",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (switch)",
+    "CSS (internal/settings › rawSettingsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 55857,
-  "gzip": 15895
+  "min": 71814,
+  "gzip": 19047
  }
 }

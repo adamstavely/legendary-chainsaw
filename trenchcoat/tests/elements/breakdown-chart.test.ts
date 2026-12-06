@@ -3,9 +3,14 @@
  */
 import { html } from "lit";
 import axe from "axe-core";
+import * as React from "react";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/breakdown-chart";
 import { breakdownStatusIcon, type BreakdownDimension, type BreakdownMeasure, type TcBreakdownChart } from "../../src/elements/breakdown-chart";
+import type { BreakdownRowOpen, BreakdownSliceSelect } from "../../src/elements/breakdown-chart";
+import { BreakdownChart, type Dimension } from "../../src/elements/react/breakdown-chart";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -114,43 +119,20 @@ describe("tc-breakdown-chart", () => {
     expect(total(b)).toBe("0");
   });
 
-  test("Select: picking or Esc returns focus to the button; arrows move; Tab closes", async () => {
+  // The keys, focus and closing are <tc-select>'s own, tested in select.test.ts
+  test("the pickers are labelled <tc-select>s whose own events stay inside", async () => {
     const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${twoMeasures}></tc-breakdown-chart>`);
-    const button = pickerButton(el, 0);
-    // The name holds the label and the value (2.5.3)
-    const name = button.getAttribute("aria-labelledby")!.split(" ").map((id) => document.getElementById(id)!.textContent).join(" ");
-    expect(name).toBe("Measure Points");
-    button.click();
-    await settle();
-    expect(document.activeElement).toBe(option(el, "Points"));
-    key(document.activeElement!, "ArrowDown");
-    expect(document.activeElement).toBe(option(el, "Tasks"));
-    key(document.activeElement!, "Escape");
-    await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
-    expect(document.activeElement).toBe(button);
-    key(button, "ArrowDown");
-    await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeTruthy();
-    option(el, "Tasks").click();
-    await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
-    expect(document.activeElement).toBe(button);
-    expect(button.textContent!.trim()).toBe("Tasks");
-    button.click();
-    await settle();
-    key(document.activeElement!, "Tab");
-    await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
-  });
-
-  test("a click outside closes an open menu", async () => {
-    const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${twoMeasures}></tc-breakdown-chart>`);
+    const selects = [...el.querySelectorAll<HTMLElement & { label: string; value: string }>("tc-select")];
+    expect(selects.map((s) => [s.label, s.value])).toEqual([["Measure", "points"], ["Slice", "year"], ["Segment", "team"]]);
+    let leaked = 0;
+    el.addEventListener("tc-value-change", () => leaked++);
     pickerButton(el, 0).click();
     await settle();
-    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    option(el, "Tasks").click();
     await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
+    expect(leaked).toBe(0);
+    expect(selects[0].value).toBe("count");
+    expect(pickerButton(el, 0).textContent!.trim()).toBe("Tasks");
   });
 
   test("the hover breakdown opens on focus, isn't a live region, and Esc closes it without moving focus", async () => {
@@ -249,11 +231,155 @@ describe("tc-breakdown-chart", () => {
     expect(filled.getBoundingClientRect().width).toBe(900);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${twoMeasures}></tc-breakdown-chart>
       <tc-breakdown-chart look="clean" heading="Clean" .records=${records} .dimensions=${dimensions} .measures=${twoMeasures} .hiddenSegments=${["Core"]}></tc-breakdown-chart>
     </div>`);
+    await Promise.all(document.getAnimations().map((a) => a.finished));
+    const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+  /* ---------- view="ranked" (what Spend Breakdown and Top Spenders did) ---------- */
+
+  const spend = [
+    { who: "Audit", kind: "Team", day: "Mon", cost: 300 },
+    { who: "Audit", kind: "Team", day: "Tue", cost: 120 },
+    { who: "Maya", kind: "Member", day: "Mon", cost: 200 },
+    { who: "Jonas", kind: "Member", day: "Tue", cost: 80 },
+    { who: "Search", kind: "Agent", day: "Mon", cost: 50 },
+    { who: "Search", kind: "Agent", day: "Tue", cost: 50 },
+  ];
+  const before = [
+    { who: "Audit", kind: "Team", day: "Mon", cost: 300 },
+    { who: "Maya", kind: "Member", day: "Mon", cost: 250 },
+    { who: "Jonas", kind: "Member", day: "Mon", cost: 80 },
+  ];
+  const spendDims: BreakdownDimension[] = [
+    { key: "who", label: "Who", values: ["Maya", "Jonas", "Audit", "Search"] },
+    { key: "kind", label: "Kind", values: ["Member", "Team", "Agent"] },
+    { key: "day", label: "Day", values: ["Mon", "Tue"] },
+  ];
+  const money: BreakdownMeasure[] = [{ key: "cost", label: "Cost", unit: "", field: "cost", currency: "USD" }];
+  const ranked = (extra = {}) =>
+    fixture<TcBreakdownChart>(
+      html`<tc-breakdown-chart heading="Top spenders" view="ranked" segment="kind" trend="day" .records=${spend} .previous=${before} .dimensions=${spendDims} .measures=${money}></tc-breakdown-chart>`,
+    ).then((el) => Object.assign(el, extra));
+  const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-bc__rank-row")];
+  const rowText = (el: Element) => rows(el).map((r) => r.querySelector(".tc-sr-only")!.textContent);
+
+  test("ranked: a row per slice value, biggest first, with share, amount in the measure's currency and the change in words", async () => {
+    const el = await ranked();
+    await settle();
+    expect(el.querySelector(".ui-bc__chart")!.closest("[hidden]")).not.toBeNull();
+    expect(el.querySelector('.ui-bc__ranked')!.getAttribute("aria-label")).toBe("Top spenders, ranked by cost");
+    expect(rowText(el)).toEqual([
+      "1. Audit; $420, 53% of the total; Up 40% on the period before",
+      "2. Maya; $200, 25% of the total; Down 20% on the period before",
+      "3. Search; $100, 13% of the total; New on the period before",
+      "4. Jonas; $80, 10% of the total; About the same on the period before",
+    ]);
+    expect(total(el)).toBe("$800");
+    expect(rows(el)[0].querySelector(".ui-bc__change")!.getAttribute("data-dir")).toBe("up");
+    // The share bar is split by the segment's colours; the sparkline runs along `trend`
+    expect(rows(el)[0].querySelectorAll(".ui-bc__fill > span")).toHaveLength(1);
+    expect((rows(el)[0].querySelector("tc-sparkline") as HTMLElement & { values: number[] }).values).toEqual([300, 120]);
+    // Without trend there's no sparkline; the bars view comes back with view="bars"
+    el.trend = undefined;
+    el.view = "bars";
+    await settle();
+    expect(el.querySelector(".ui-bc__chart")!.closest("[hidden]")).toBeNull();
+    expect(rows(el)).toHaveLength(0);
+  });
+
+  test("ranked: past `limit` the long tail folds into one line; hidden segments filter the rows by kind", async () => {
+    const el = await ranked({ limit: 2 });
+    await settle();
+    expect(rows(el)).toHaveLength(2);
+    expect(el.querySelector(".ui-bc__tail")!.textContent).toBe("and 2 others – $180");
+    chip(el, "Member").click();
+    await settle();
+    chip(el, "Agent").click();
+    await settle();
+    expect(rowText(el)).toEqual(["1. Audit; $420, 100% of the total; Up 40% on the period before"]);
+    expect(el.querySelector(".ui-bc__tail")).toBeNull();
+    el.records = [];
+    await settle();
+    expect(el.querySelector(".ui-bc__empty")!.textContent).toBe("Nothing to rank yet.");
+  });
+
+  test("ranked: one tab stop, arrows move; Enter opens the row, then picks or clears it as the filter", async () => {
+    const el = await ranked();
+    await settle();
+    const opened: BreakdownRowOpen[] = [];
+    const picked: BreakdownSliceSelect[] = [];
+    el.addEventListener("tc-row-open", (e) => opened.push((e as CustomEvent<BreakdownRowOpen>).detail));
+    el.addEventListener("tc-slice-select", (e) => picked.push((e as CustomEvent<BreakdownSliceSelect>).detail));
+    expect(rows(el).map((r) => r.tabIndex)).toEqual([0, -1, -1, -1]);
+    rows(el)[0].focus();
+    key(rows(el)[0], "End");
+    await settle();
+    expect(document.activeElement).toBe(rows(el)[3]);
+    key(rows(el)[3], "ArrowUp");
+    await settle();
+    expect(document.activeElement).toBe(rows(el)[2]);
+    expect(rows(el).map((r) => r.tabIndex)).toEqual([-1, -1, 0, -1]);
+    key(rows(el)[2], "Enter");
+    await settle();
+    expect(opened).toEqual([{ dimension: "who", value: "Search", total: 100 }]);
+    expect(picked).toEqual([{ dimension: "who", selected: "Search" }]);
+    expect(el.selected).toBe("Search");
+    expect(rows(el)[2].getAttribute("aria-selected")).toBe("true");
+    expect(rows(el)[0].hasAttribute("data-dim")).toBe(true);
+    // A click on the picked row clears it
+    rows(el)[2].click();
+    await settle();
+    expect(el.selected).toBeNull();
+    // Prevented tc-row-open: opened, not picked
+    const stop = (e: Event) => e.preventDefault();
+    el.addEventListener("tc-row-open", stop);
+    rows(el)[1].click();
+    await settle();
+    expect(el.selected).toBeNull();
+    expect(picked).toHaveLength(2);
+    el.removeEventListener("tc-row-open", stop);
+    // Prevented tc-slice-select: `selected` stays
+    el.addEventListener("tc-slice-select", stop);
+    rows(el)[1].click();
+    await settle();
+    expect(el.selected).toBeNull();
+  });
+
+  test("ranked React: an uncontrolled pick survives parent re-renders; a controlled one waits for the parent", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const seen: (string | null)[] = [];
+    type Props = React.ComponentProps<typeof BreakdownChart>;
+    const base: Props = { title: "Spend", view: "ranked", records: spend, dimensions: spendDims as Dimension[], measures: money, onSliceSelect: (s) => void seen.push(s) };
+    const render = (props: Partial<Props>) => act(async () => root.render(React.createElement(BreakdownChart, { ...base, ...props })));
+    await render({});
+    const el = host.querySelector<TcBreakdownChart>("tc-breakdown-chart")!;
+    await settle();
+    rows(el)[1].click();
+    await settle();
+    await render({ fill: true });
+    await settle();
+    expect(el.selected).toBe("Maya");
+    await render({ selected: null });
+    rows(el)[0].click();
+    await settle();
+    expect(seen).toEqual(["Maya", "Audit"]);
+    expect(el.selected).toBeNull();
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  test("axe: the ranked view", async () => {
+    const wrap = await fixture(html`<div>
+      <tc-breakdown-chart view="ranked" segment="kind" trend="day" selected="Maya" .records=${spend} .previous=${before} .dimensions=${spendDims} .measures=${money}></tc-breakdown-chart>
+      <tc-breakdown-chart look="clean" heading="Clean" view="ranked" limit="2" segment="kind" .records=${spend} .dimensions=${spendDims} .measures=${money}></tc-breakdown-chart>
+    </div>`);
+    await settle();
     await Promise.all(document.getAnimations().map((a) => a.finished));
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

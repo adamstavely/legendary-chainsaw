@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: fact-sheet, travel-itinerary, place-list, version-history
+related: fact-sheet, travel-itinerary, record-list, version-history
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ note and attachments in place.
 - Facts about something, not events – use `fact-sheet`.
 - Trips with routes and documents – use `travel-itinerary`.
 - Versions of one document or setting – use `version-history`.
-- Places rather than events – use `place-list`.
+- Places rather than events – use `record-list`.
 
 ## Anatomy
 

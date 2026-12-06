@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: segmented-control, date-range-picker, activity-calendar, breadcrumbs
+related: segmented-control, date-range-picker, calendar-heatmap, breadcrumbs
 ---
 
 ## Overview

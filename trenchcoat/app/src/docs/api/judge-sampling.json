@@ -125,9 +125,6 @@
     "--tc-card-radius",
     "--tc-card-shadow",
     "--tc-control-h-sm",
-    "--tc-duration-moderate",
-    "--tc-ease-move",
-    "--tc-ease-standard",
     "--tc-field-bg",
     "--tc-field-h-sm",
     "--tc-field-radius",
@@ -167,13 +164,6 @@
     "--tc-status-warning-border",
     "--tc-status-warning-fg",
     "--tc-surface-raised",
-    "--tc-switch-h",
-    "--tc-switch-knob",
-    "--tc-switch-knob-bg",
-    "--tc-switch-off",
-    "--tc-switch-on",
-    "--tc-switch-radius",
-    "--tc-switch-w",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary"
@@ -344,6 +334,23 @@
     ]
    },
    {
+    "id": "form-associated",
+    "name": "Form association (ElementInternals)",
+    "bcd": "api.ElementInternals.setFormValue",
+    "versions": {
+     "chrome": "77",
+     "edge": "79",
+     "firefox": "98",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": false,
+    "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
+    "via": [
+     "internal/settings"
+    ]
+   },
+   {
     "id": "color-mix",
     "name": "color-mix()",
     "bcd": "css.types.color.color-mix",
@@ -357,6 +364,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -392,7 +400,24 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/settings"
+    ]
+   },
+   {
+    "id": "structured-clone",
+    "name": "structuredClone()",
+    "bcd": "api.structuredClone",
+    "versions": {
+     "chrome": "98",
+     "edge": "98",
+     "firefox": "94",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "via": [
+     "internal/settings"
     ]
    },
    {
@@ -411,6 +436,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -445,7 +471,6 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
-     "itself",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
@@ -468,13 +493,15 @@
    "hidden": [],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (switch)",
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/settings › rawSettingsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 28463,
-  "gzip": 8893
+  "min": 44593,
+  "gzip": 11887
  }
 }

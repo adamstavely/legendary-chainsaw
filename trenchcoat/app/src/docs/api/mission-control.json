@@ -3,14 +3,22 @@
   {
    "tag": "tc-mission-control",
    "className": "TcMissionControl",
-   "description": "The home of an agent product – what happened since you looked, who runs under whom, and what needs you, under one\nstatus filter.",
+   "description": "The home of an agent product – what happened since you looked, the agents (as a tree or on lanes of a timeline),\nand what needs you, under one status filter.",
    "properties": [
+    {
+     "name": "view",
+     "attribute": "view",
+     "type": "MissionView",
+     "default": "\"tree\"",
+     "description": "The middle: \"tree\" – the Agent Tree from `root` (default) – or \"lanes\" – the Agent Lanes from `agents` and `tasks`",
+     "readonly": false
+    },
     {
      "name": "root",
      "attribute": null,
      "type": "TreeAgent",
      "default": "{ id: \"\", name: \"\", task: \"\", status: \"queued\" }",
-     "description": "The orchestrator, with its sub-agents as `children` – the Agent Tree's `root`",
+     "description": "Tree view: the orchestrator, with its sub-agents as `children` – the Agent Tree's `root`",
      "readonly": false
     },
     {
@@ -18,7 +26,7 @@
      "attribute": "selectable",
      "type": "boolean",
      "default": "false",
-     "description": "Agent cards are buttons that fire tc-select",
+     "description": "Tree view: agent cards are buttons that fire tc-select",
      "readonly": false
     },
     {
@@ -26,7 +34,7 @@
      "attribute": null,
      "type": "((agent: TreeAgent, action: AgentTreeResolution) => void | Promise<unknown>) | undefined",
      "default": "undefined",
-     "description": "Answers from the tree's \"needs you\" and \"failed\" windows; it may return a promise – the Agent Tree's `resolver`",
+     "description": "Tree view: answers from the tree's \"needs you\" and \"failed\" windows; it may return a promise – the Agent Tree's `resolver`",
      "readonly": false
     },
     {
@@ -34,7 +42,63 @@
      "attribute": null,
      "type": "(amount: number) => string",
      "default": "dollars",
-     "description": "Formats every cost – dollars by default, e.g. \"$0.42\"",
+     "description": "Tree view: formats every cost – dollars by default, e.g. \"$0.42\"",
+     "readonly": false
+    },
+    {
+     "name": "agents",
+     "attribute": null,
+     "type": "LaneAgent[]",
+     "default": "[]",
+     "description": "Lanes view: one lane per agent – Agent Lanes' `agents`",
+     "readonly": false
+    },
+    {
+     "name": "tasks",
+     "attribute": null,
+     "type": "LaneTask[]",
+     "default": "[]",
+     "description": "Lanes view: the agents' tasks – Agent Lanes' `tasks`",
+     "readonly": false
+    },
+    {
+     "name": "span",
+     "attribute": "span",
+     "type": "number | undefined",
+     "default": "SPAN",
+     "description": "Lanes view: how much time the timeline shows, in ms – 30 minutes by default, also when set to undefined",
+     "readonly": false
+    },
+    {
+     "name": "rate",
+     "attribute": "rate",
+     "type": "number | undefined",
+     "default": "undefined",
+     "description": "Lanes view: how fast the timeline's clock runs against real time, for demos – Agent Lanes' `rate`",
+     "readonly": false
+    },
+    {
+     "name": "onApprove",
+     "attribute": null,
+     "type": "LaneTaskHandler | undefined",
+     "default": "undefined",
+     "description": "Lanes view: Approve on a waiting task; it may return a promise",
+     "readonly": false
+    },
+    {
+     "name": "onReject",
+     "attribute": null,
+     "type": "LaneTaskHandler | undefined",
+     "default": "undefined",
+     "description": "Lanes view: Reject on a waiting task; it may return a promise",
+     "readonly": false
+    },
+    {
+     "name": "openable",
+     "attribute": "openable",
+     "type": "boolean",
+     "default": "false",
+     "description": "Lanes view: a task's details show Open, which fires tc-open",
      "readonly": false
     }
    ],
@@ -50,6 +114,12 @@
      "detail": "",
      "description": "An agent was picked in the tree, bubbled from tc-agent-tree (detail: { agent: TreeAgent })",
      "cancelable": false
+    },
+    {
+     "name": "tc-open",
+     "detail": "",
+     "description": "Lanes view: Open was pressed in a task's details (with `openable`), bubbled from tc-agent-lanes ({ task }: LanesOpen)",
+     "cancelable": false
     }
    ],
    "slots": [],
@@ -64,6 +134,11 @@
    "name": "filterAgentTree",
    "signature": "filterAgentTree(root: TreeAgent, filter: MissionFilter): TreeAgent",
    "description": "The agents of `root` with the filter's status, and every agent above one of them"
+  },
+  {
+   "name": "laneAgentStatuses",
+   "signature": "laneAgentStatuses(agents: LaneAgent[], tasks: LaneTask[]): void",
+   "description": "Each lane agent's status from its tasks: running, waiting, failed (its latest task) or done"
   }
  ],
  "react": [
@@ -99,13 +174,19 @@
      "name": "onSelectAgent",
      "type": "(agent: TreeAgent) => void",
      "optional": true,
-     "description": "A click on an agent card – the cards are buttons when given"
+     "description": "Tree view: a click on an agent card – the cards are buttons when given"
     },
     {
      "name": "onResolve",
      "type": "TcMissionControl[\"resolver\"]",
      "optional": true,
-     "description": "An answer from the tree's \"needs you\" or \"failed\" window; it may return a promise"
+     "description": "Tree view: an answer from the tree's \"needs you\" or \"failed\" window; it may return a promise"
+    },
+    {
+     "name": "onOpenTask",
+     "type": "(task: LaneTask) => void",
+     "optional": true,
+     "description": "Lanes view: \"Open\" in a task's details – shown when given"
     },
     {
      "name": "onDecide",
@@ -120,12 +201,14 @@
     "resolver",
     "decide",
     "selectable",
+    "openable",
     "onSelect",
     "children"
    ],
    "events": {
     "tc-filter-change": "onFilterChange",
-    "tc-select": "onSelectAgent"
+    "tc-select": "onSelectAgent",
+    "tc-open": "onOpenTask"
    }
   }
  ],
@@ -138,12 +221,32 @@
    "data": [
     "root",
     "resolver",
-    "formatCost"
+    "formatCost",
+    "agents",
+    "tasks",
+    "onApprove",
+    "onReject"
    ],
    "attributes": [
     {
+     "name": "view",
+     "attribute": "view"
+    },
+    {
      "name": "selectable",
      "attribute": "selectable"
+    },
+    {
+     "name": "span",
+     "attribute": "span"
+    },
+    {
+     "name": "rate",
+     "attribute": "rate"
+    },
+    {
+     "name": "openable",
+     "attribute": "openable"
     }
    ],
    "events": [
@@ -153,6 +256,10 @@
     },
     {
      "name": "tc-select",
+     "cancelable": false
+    },
+    {
+     "name": "tc-open",
      "cancelable": false
     }
    ],
@@ -202,6 +309,7 @@
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
      "agent-tree",
+     "agent-lanes",
      "tokens.css"
     ]
    },
@@ -219,6 +327,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "agent-lanes",
      "tokens.css"
     ]
    },
@@ -254,6 +363,7 @@
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
      "agent-tree",
+     "agent-lanes",
      "internal/mission",
      "decision-inbox"
     ]
@@ -293,6 +403,7 @@
     "via": [
      "agent-tree",
      "internal/kit",
+     "agent-lanes",
      "decision-inbox",
      "segmented-control"
     ]
@@ -311,7 +422,24 @@
     "progressive": false,
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
-     "agent-tree"
+     "agent-tree",
+     "agent-lanes"
+    ]
+   },
+   {
+    "id": "inset",
+    "name": "inset",
+    "bcd": "css.properties.inset",
+    "versions": {
+     "chrome": "87",
+     "edge": "87",
+     "firefox": "66",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "agent-lanes"
     ]
    },
    {
@@ -328,6 +456,7 @@
     "progressive": false,
     "via": [
      "agent-tree",
+     "agent-lanes",
      "segmented-control"
     ]
    },
@@ -347,6 +476,7 @@
     "via": [
      "agent-tree",
      "internal/base",
+     "agent-lanes",
      "decision-inbox",
      "segmented-control",
      "tokens.css"
@@ -382,7 +512,8 @@
     },
     "progressive": false,
     "via": [
-     "internal/controllers"
+     "internal/controllers",
+     "agent-lanes"
     ]
    },
    {
@@ -399,6 +530,7 @@
     "progressive": false,
     "note": "with the -webkit- prefix",
     "via": [
+     "agent-lanes",
      "segmented-control"
     ]
    },
@@ -496,43 +628,52 @@
   "timers": [
    "setInterval, cleared (agent-tree)",
    "setTimeout (agent-tree)",
+   "setTimeout (agent-lanes)",
    "setTimeout (decision-inbox)",
    "setTimeout (segmented-control)"
   ],
   "frames": [
    "requestAnimationFrame, cancelled (agent-tree)",
+   "requestAnimationFrame, cancelled (agent-lanes)",
    "requestAnimationFrame, cancelled (segmented-control)"
   ],
-  "animations": 1,
+  "animations": 4,
   "observers": [
    "ResizeObserver (agent-tree)",
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)",
    "IntersectionObserver (internal/controllers › OnScreenController)",
+   "IntersectionObserver (agent-lanes)",
    "ResizeObserver (segmented-control)"
   ],
   "clock": [
    "Date.now() (agent-tree)",
-   "performance.now() (agent-tree)"
+   "performance.now() (agent-tree)",
+   "Date.now() (agent-lanes)"
   ],
   "listeners": [
    "document visibilitychange (agent-tree)",
    "document pointerdown (agent-tree)",
-   "document visibilitychange (internal/controllers › OnScreenController)"
+   "document visibilitychange (internal/controllers › OnScreenController)",
+   "document visibilitychange (agent-lanes)",
+   "document pointerdown (agent-lanes)"
   ],
   "pauses": {
    "offscreen": [
     "agent-tree",
-    "internal/controllers › OnScreenController"
+    "internal/controllers › OnScreenController",
+    "agent-lanes"
    ],
    "hidden": [
     "agent-tree",
-    "internal/controllers › OnScreenController"
+    "internal/controllers › OnScreenController",
+    "agent-lanes"
    ],
    "reducedMotion": [
     "CSS (agent-tree)",
     "CSS (internal/kit › kitCss)",
+    "CSS (agent-lanes)",
     "CSS (decision-inbox)",
     "CSS (segmented-control)"
    ]
@@ -540,7 +681,7 @@
   "windowed": false
  },
  "size": {
-  "min": 97448,
-  "gzip": 27580
+  "min": 132387,
+  "gzip": 36638
  }
 }

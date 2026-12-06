@@ -95,6 +95,10 @@ export class Heatmap {
   @Input() set canvasThreshold(v: TcHeatmap["canvasThreshold"] | `${number}`) {
     this.#el.canvasThreshold = typeof v === "string" ? Number(v) : v;
   }
+  /** "grid", or "clock": a clock per row, its 24 columns the hours on an AM and a PM ring */
+  @Input() set layout(v: TcHeatmap["layout"]) {
+    this.#el.layout = v;
+  }
   @Input() set look(v: TcHeatmap["look"]) {
     this.#el.look = v;
   }

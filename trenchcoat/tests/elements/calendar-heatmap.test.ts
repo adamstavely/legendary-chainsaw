@@ -11,7 +11,7 @@ import { createRoot } from "react-dom/client";
 import axe from "axe-core";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/calendar-heatmap";
-import type { TcCalendarHeatmap } from "../../src/elements/calendar-heatmap";
+import type { CalendarSelectedChange, TcCalendarHeatmap } from "../../src/elements/calendar-heatmap";
 import { CalendarHeatmap } from "../../src/elements/react/calendar-heatmap";
 import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, finish, fixture, settle } from "./helpers";
@@ -281,6 +281,175 @@ describe("tc-calendar-heatmap", () => {
     key(plot(el), "ArrowRight");
     key(plot(el), "Enter");
     expect(clicks).toEqual(["Mon, June 1"]);
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  /* ---------- From tc-activity-calendar: stepped shades, no-data days, selection, the full grid keys ---------- */
+
+  test("levels: a few stepped shades instead of a ramp; a day whose row has no value is outlined, and the legend says so", async () => {
+    const data = [...DAYS.slice(0, 13), { date: "2026-06-14", value: null }];
+    const el = await drawn(await make({ still: true, data }));
+    el.levels = 3;
+    await settle();
+    const c = cells(el);
+    // Two steps of a top of 15: 3 is the first, 8 and 15 the second; 0 stays empty
+    expect(fillOf(c[0])).toBe(mix(18));
+    expect(fillOf(c[3])).toBe(mix(100));
+    expect(fillOf(c[10])).toBe(mix(100));
+    expect(fillOf(c[2])).toBe("var(--tc-clh-empty)");
+    expect(fillOf(c[13])).toBe("none");
+    expect(c[13].hasAttribute("data-none")).toBe(true);
+    expect(el.querySelectorAll(".ui-clh__ramp .tc-chart__swatch")).toHaveLength(3);
+    expect(el.querySelector(".ui-clh__none")).not.toBeNull();
+    expect(el.querySelector(".ui-clh__legend")!.getAttribute("aria-label")).toBe("Shading from 0 to 15 or more; an outlined day has no data");
+  });
+
+  test("Enter or a click selects a day (again clears it); Escape clears it; tc-selected-change, cancelable; a ring marks it", async () => {
+    const el = await drawn(await make({ still: true }));
+    const p = plot(el);
+    const picks: CalendarSelectedChange[] = [];
+    el.addEventListener("tc-selected-change", (e) => picks.push((e as CustomEvent<CalendarSelectedChange>).detail));
+    key(p, "ArrowRight");
+    key(p, "Enter");
+    await settle();
+    expect(el.selected).toBe("2026-06-01");
+    expect(el.getAttribute("selected")).toBe("2026-06-01");
+    expect(picks).toEqual([{ selected: "2026-06-01", value: 3 }]);
+    expect(status(el)).toBe("Selected Mon, June 1: 3");
+    expect(el.querySelector(".ui-clh__sel")).not.toBeNull();
+    key(p, "Enter");
+    await settle();
+    expect(el.selected).toBeNull();
+    const stop = (e: Event) => e.preventDefault();
+    el.addEventListener("tc-selected-change", stop);
+    key(p, "ArrowRight");
+    key(p, "Enter");
+    await settle();
+    expect(el.selected).toBeNull();
+    el.removeEventListener("tc-selected-change", stop);
+    key(p, "Enter");
+    await settle();
+    expect(el.selected).toBe("2026-06-08");
+    key(p, "Escape");
+    await settle();
+    expect(el.selected).toBeNull();
+    expect(el.querySelector(".ui-clh__sel")).toBeNull();
+    expect(picks.at(-1)).toEqual({ selected: null, value: undefined });
+  });
+
+  test("the grid keys: Page Up / Down four weeks, Home / End along the weekday's row, ⌘/Ctrl+Home / End to the ends", async () => {
+    // Eight weeks, Monday 1 June to Saturday 25 July 2026
+    const data = Array.from({ length: 55 }, (_, i) => ({ date: new Date(2026, 5, 1 + i, 12).toISOString().slice(0, 10), value: (i % 7) + 1 }));
+    const el = await drawn(await make({ still: true, data }));
+    const p = plot(el);
+    const press = async (k: string, mod = false) => {
+      p.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, metaKey: mod, ctrlKey: mod }));
+      await settle();
+      return status(el);
+    };
+    expect(await press("ArrowRight")).toMatch(/^Mon, June 1:/);
+    expect(await press("PageDown")).toMatch(/^Mon, June 29:/);
+    expect(await press("PageUp")).toMatch(/^Mon, June 1:/);
+    expect(await press("ArrowDown")).toMatch(/^Tue, June 2:/);
+    expect(await press("End")).toMatch(/^Tue, July 21:/);
+    expect(await press("Home")).toMatch(/^Tue, June 2:/);
+    expect(await press("End", true)).toMatch(/^Sat, July 25:.*55 of 55/);
+    expect(await press("PageDown")).toMatch(/^Sat, July 25:/);
+    expect(await press("Home", true)).toMatch(/^Mon, June 1:.*1 of 55/);
+  });
+
+  /* ---------- From tc-active-days: layout="month" with a goal ---------- */
+
+  const makeMonth = (look: "clean" = "clean") =>
+    fixture<HTMLElement>(html`<div style="width: 600px"><tc-calendar-heatmap look=${look} still layout="month" goal="8" heading="Samples logged" .data=${DAYS}></tc-calendar-heatmap></div>`).then((w) =>
+      drawn(w.querySelector<TcCalendarHeatmap>("tc-calendar-heatmap")!),
+    );
+
+  test('layout="month" with a goal: a ring per day filled to its share, a check when met, the rest of the month to come; the month\'s figures', async () => {
+    const el = await makeMonth();
+    const goals = [...el.querySelectorAll(".ui-clh__goal")];
+    expect(goals).toHaveLength(14);
+    expect(cells(el)).toHaveLength(0);
+    // 8, 12, 9 and 15 met the goal of 8
+    expect(goals.filter((g) => g.hasAttribute("data-met")).map((g) => goals.indexOf(g))).toEqual([3, 4, 8, 10]);
+    expect(el.querySelectorAll(".ui-clh__check")).toHaveLength(4);
+    expect(goals[0].querySelector(".ui-clh__arc")!.getAttribute("stroke-dasharray")).toBe("37.50 100");
+    expect(goals[2].querySelector(".ui-clh__arc")).toBeNull();
+    expect(goals[0].querySelector(".ui-clh__num")!.textContent).toBe("1");
+    // 15 to 30 June are still to come: their dates, no ring
+    expect(el.querySelectorAll(".ui-clh__num[data-upcoming]")).toHaveLength(16);
+    expect([...el.querySelectorAll(".tc-chart__tick[data-strong]")].map((t) => t.textContent)).toEqual(["June 2026"]);
+    const stats = [...el.querySelectorAll(".ui-clh__stats > div")].map((d) => d.textContent!.replace(/\s+/g, " ").trim());
+    expect(stats).toEqual(["June 2026 4 days at goal", "Best streak 2 days", "Busiest Thursday"]);
+    expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toBe("14 days, max 15, 4 at goal");
+  });
+
+  test('layout="month": ← → a day, ↑ ↓ a week, Page Up / Down a month; each day read with its share of the goal; the pointer finds the day', async () => {
+    const el = await makeMonth();
+    const p = plot(el);
+    key(p, "ArrowRight");
+    await settle();
+    expect(status(el)).toMatch(/^Mon, June 1: 3, 38% of the goal, 1 of 14/);
+    key(p, "ArrowDown");
+    await settle();
+    expect(status(el)).toMatch(/^Mon, June 8: 6, 75% of the goal/);
+    key(p, "ArrowRight");
+    await settle();
+    expect(status(el)).toMatch(/^Tue, June 9:/);
+    key(p, "PageDown");
+    await settle();
+    expect(status(el)).toMatch(/^Sun, June 14:/);
+    key(p, "End");
+    await settle();
+    expect(status(el)).toMatch(/^Sun, June 14:/);
+    key(p, "ArrowLeft");
+    key(p, "Home");
+    await settle();
+    expect(status(el)).toMatch(/^Sun, June 7:/);
+    const r = el.querySelectorAll(".ui-clh__goal")[10].querySelector(".ui-clh__track")!.getBoundingClientRect();
+    p.dispatchEvent(new PointerEvent("pointermove", { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: true, pointerType: "mouse" }));
+    await settle();
+    expect(el.querySelector(".tc-chart__tip-title")!.textContent).toBe("Thu, June 11");
+    expect([...el.querySelectorAll(".tc-chart__tip-value")].map((v) => v.textContent)).toEqual(["15", "188%"]);
+  });
+
+  test(`axe, month layout with a goal and a selection: clean, light and dark`, async () => {
+      for (const scheme of ["light", "dark"]) {
+        const el = await makeMonth("clean");
+        const wrap = el.parentElement!;
+        wrap.style.colorScheme = scheme;
+        el.selected = "2026-06-05";
+        key(plot(el), "ArrowRight");
+        await finish(wrap);
+        const r = await axe.run(wrap);
+        expect(r.violations.flatMap((v) => v.nodes.map((n) => `${scheme} ${v.id} ${n.html.slice(0, 90)}`))).toEqual([]);
+        wrap.remove();
+      }
+    });
+
+  test("React wrapper: an uncontrolled selection survives re-renders; a controlled one waits for the parent", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    host.style.width = "600px";
+    const root = createRoot(host);
+    const changes: [string | null, number | null | undefined][] = [];
+    const props = { title: "Samples", data: DAYS, still: true, onSelectedChange: (d: string | null, v?: number | null) => changes.push([d, v]) };
+    await act(async () => root.render(React.createElement(CalendarHeatmap, { ...props, defaultSelected: "2026-06-03" })));
+    const el = await drawn(host.querySelector<TcCalendarHeatmap>("tc-calendar-heatmap")!);
+    expect(el.selected).toBe("2026-06-03");
+    key(plot(el), "ArrowRight");
+    key(plot(el), "Enter");
+    await settle();
+    expect(changes).toEqual([["2026-06-01", 3]]);
+    await act(async () => root.render(React.createElement(CalendarHeatmap, { ...props, defaultSelected: "2026-06-03" })));
+    expect(el.selected).toBe("2026-06-01");
+    await act(async () => root.render(React.createElement(CalendarHeatmap, { ...props, key: "c", selected: "2026-06-05" })));
+    const ctl = await drawn(host.querySelector<TcCalendarHeatmap>("tc-calendar-heatmap")!);
+    key(plot(ctl), "ArrowRight");
+    key(plot(ctl), "Enter");
+    await settle();
+    expect(ctl.selected).toBe("2026-06-05");
+    expect(changes.at(-1)).toEqual(["2026-06-01", 3]);
     await act(async () => root.unmount());
     host.remove();
   });

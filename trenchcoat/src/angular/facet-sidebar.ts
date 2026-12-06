@@ -47,6 +47,14 @@ export class FacetSidebar {
   @Input() set query(v: TcFacetSidebar["query"]) {
     this.#el.query = v;
   }
+  /** Name for native form submission: hidden inputs named `name[facetId]` (see above); unset, nothing is submitted */
+  @Input() set name(v: TcFacetSidebar["name"]) {
+    this.#el.name = v;
+  }
+  /** Show a row of keyboard hints under the filters (the card's last row) */
+  @Input() set hints(v: TcFacetSidebar["hints"] | "" | "true" | "false") {
+    this.#el.hints = typeof v === "string" ? v !== "false" : v;
+  }
   @Input() set look(v: TcFacetSidebar["look"]) {
     this.#el.look = v;
   }

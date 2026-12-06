@@ -9,7 +9,7 @@
 Bars and lines over one shared x, grouped or stacked bars with lines and dots, a second axis at the right when the ranges are far apart, and a legend that tells bars from lines and names their axis.
 
 - **Element:** `<tc-combo-chart>`
-- **Size:** 28.0 KB gzip · 78.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.1 KB gzip · 78.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -1,7 +1,7 @@
 ---
 pattern: radio
 status: new
-related: date-range-picker, filter-menu, combobox, segmented-control
+related: date-range-picker, facet-sidebar, combobox, segmented-control
 ---
 
 ## Overview
@@ -26,7 +26,7 @@ the last request went.
 ## When not to use
 
 - Picking a date range to look at data – use `date-range-picker`.
-- Filtering a list or a table by conditions – use `filter-menu`.
+- Filtering a list or a table by conditions – use `facet-sidebar`.
 - Picking one event or item from a long list, with nothing else to set – use `combobox`.
 
 ## Anatomy

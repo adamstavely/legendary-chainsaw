@@ -1,5 +1,5 @@
 /*
- * The shading shared by the activity elements (activity-clock, activity-calendar): a value becomes a level from
+ * Stepped shading (from the activity elements, now tc-calendar-heatmap's `levels`): a value becomes a level from
  * empty to full, and a level becomes how much of the ink is mixed into the track.
  */
 

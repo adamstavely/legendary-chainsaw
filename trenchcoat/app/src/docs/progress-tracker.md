@@ -1,7 +1,7 @@
 ---
 pattern: checkbox
 status: stable
-related: setup-guide, stepper-form, usage-meter
+related: stepper-form, usage-meter, todo-list, quickstart
 ---
 
 ## Overview
@@ -12,6 +12,12 @@ it. With `auto-play` it ticks the open steps one after another on its own – us
 state – and stops as soon as someone interacts. Set `readonly` and it becomes a status list for work the product
 does itself: steps can be done, `failed` or `pending`, and say so in words.
 
+Longer lists split into `groups`: collapsible sections, each with its own count, under one bar. With `sequential`
+the steps unlock one after another and a finished group folds away, unfolding the next – a setup guide. A step with
+an `action` (and a `description`) is a row with its own button instead of a checkbox: pressing it fires
+`tc-step-action` and marks the step done, showing its `doneLabel` – a panel of tips. `minimizable` and `closable` add
+Minimize and Close to the header.
+
 ## When to use
 
 - A short list of set-up tasks for a new account or workspace, where order doesn't matter much.
@@ -19,10 +25,13 @@ does itself: steps can be done, `failed` or `pending`, and say so in words.
 - A product tour or landing page that shows the checklist filling up (`auto-play`).
 - The stages of a job the product runs – an import, a publish – shown read only, with a stage that failed or is under
   way (`readonly`, `state`).
+- An onboarding guide in sections that unlock in order (`groups`, `sequential`), which people can minimize or close.
+- Tips or suggestions, each with one action that marks it done (`action`, `description`, `doneLabel`).
 
 ## When not to use
 
-- Set-up tasks that each need instructions, a button and their own content – use `setup-guide`.
+- A numbered walkthrough with code to copy – use `quickstart`.
+- People's own to-dos they add and remove – use `todo-list`.
 - Steps that must be done in order, each with a form – use `stepper-form`.
 - Usage against a limit or a quota – use `usage-meter`.
 
@@ -34,6 +43,22 @@ does itself: steps can be done, `failed` or `pending`, and say so in words.
 4. **Step** `.ui-progress__step` – a check (a cross when failed, a turning ring when pending), the label, the state
    in words when it failed or is pending, and an optional icon
 5. **Pause / Play** `.ui-progress__play` – only with `auto-play`; stops and restarts it
+6. **Group** `.ui-progress__group` – with `groups`: a header button (title, its own count, a chevron) over its steps
+7. **Description** `.ui-progress__desc` – a line under a step's label
+8. **Action** `.ui-progress__act` – a step's button; once taken, its done mark `.ui-progress__done`
+9. **Minimize / Close** `.ui-progress__tool` – with `minimizable` / `closable`
+
+## Props added for groups and actions
+
+| Prop | What it does |
+|---|---|
+| `groups` | `{ id, title, steps }[]` – collapsible sections in place of `steps`, each with its own count |
+| `openGroups` | Ids of the unfolded groups; unset, the tracker keeps its own (all, or with `sequential` the first unfinished) – `tc-open-groups-change` |
+| `sequential` | A step waits until the steps before it are done; a finished group folds away and the next unfolds |
+| `minimizable`, `minimized` | A Minimize / Expand button in the header; the body folds away (inert) – `tc-minimized-change` |
+| `closable` | A Close button in the header – `tc-close` |
+| step `description` | A line under the label (text or a node; the wrapper takes a React node, e.g. with `<Kbd>`) |
+| step `action`, `doneLabel`, `primary` | The step is a row with this button; pressing it fires `tc-step-action { id, step }` (cancelable) and marks it done |
 
 ## Appearance
 
@@ -46,9 +71,10 @@ and the checks blue. It lines through done steps unless `done-style="plain"`; it
 | Key | What it does |
 |---|---|
 | Tab | Moves through Pause / Play (with `auto-play`), then each step |
-| Space / Enter | On a step, ticks or clears it (not a `disabled` one); on Pause / Play, stops or restarts auto play |
+| Space / Enter | On a step, ticks or clears it (not a `disabled` or locked one); on a group header, folds or unfolds it; on an action, takes it; on Pause / Play, stops or restarts auto play |
 
-Failed, pending and read-only steps aren't controls, so Tab passes them; a `disabled` step stays in the tab order.
+Taking an action moves focus onto the step's done mark. When a finished group folds away, focus moves to its header
+first. Failed, pending and read-only steps aren't controls, so Tab passes them; a `disabled` step stays in the tab order.
 
 Any key press or pointer press inside the tracker, other than on Pause / Play, stops auto play.
 
@@ -60,6 +86,12 @@ with `role="checkbox"` and `aria-checked`, named by its label; a `disabled` step
 index, In progress”, “Upload the files, done” (the last two words for screen readers only). Step icons are hidden. With auto play, the button is
 named “Pause auto-play” while it runs and “Play auto-play” when stopped. The visible count is hidden, since the bar
 says the same.
+
+A group header is a button with `aria-expanded` and `aria-controls`, named by its title and “2 of 3 done” (or “done”);
+a folded group is inert. A locked step (`sequential`) has `aria-disabled="true"` and says “finish the step before it
+first”. A step's description describes its checkbox or action button (`aria-describedby`). After an action, one
+persistent `role="status"` line says which step was done and the new count. Minimize and Close are named after the
+heading (“Minimize Setup guide”), and Minimize controls the body.
 
 ## Content
 
@@ -80,7 +112,7 @@ says the same.
 ## Don't
 
 - Don't tick steps people haven't done to make progress look better.
-- Don't put links or buttons in step labels – the whole row is the checkbox.
+- Don't put links or buttons in step labels – the whole row is the checkbox; give the step an `action` instead.
 - Don't mark a step `disabled` without saying, nearby, why it can't be ticked yet.
 - Don't use it for a single task; a list of one is a button.
 
@@ -110,6 +142,19 @@ says the same.
     { id: "index", label: "Build the index", state: "pending" },
   ];
   document.body.append(job);
+
+  // A setup guide in sections that unlock in order, and tips with one action each
+  const guide = document.createElement("tc-progress-tracker");
+  Object.assign(guide, { heading: "Setup guide", sequential: true, minimizable: true, closable: true });
+  guide.groups = [
+    { id: "basics", title: "Set up your store", steps: [{ id: "name", label: "Name your store" }, { id: "logo", label: "Upload a logo" }] },
+    { id: "launch", title: "Launch", steps: [{ id: "pay", label: "Set up payments" }] },
+  ];
+  const tips = document.createElement("tc-progress-tracker");
+  tips.heading = "Tips";
+  tips.steps = [{ id: "digest", label: "Daily digest", description: "One summary each morning", action: "Turn on", doneLabel: "Enabled" }];
+  tips.addEventListener("tc-step-action", (e) => console.log("turn on", e.detail.id));
+  document.body.append(guide, tips);
 </script>
 ```
 

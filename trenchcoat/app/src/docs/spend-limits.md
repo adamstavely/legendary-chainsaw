@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: spend-breakdown, budget-alerts, budget-guard, usage-meter
+related: breakdown-chart, budget-alerts, budget-guard, usage-meter
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ away, and Add limit picks a kind and a member, team or key from the page's list.
 
 - A live run's cap while it runs – use `budget-guard`.
 - One plan's usage against its limit – use `usage-meter`.
-- Where the spend went – use `spend-breakdown`.
+- Where the spend went – use `breakdown-chart`.
 - Alerts on the whole month's budget – use `budget-alerts`.
 
 ## Anatomy
@@ -68,7 +68,7 @@ in a polite status message.
 
 ## Don't
 
-- Don't use a limit as a budget forecast – show where the money's going with `spend-breakdown`.
+- Don't use a limit as a budget forecast – show where the money's going with `breakdown-chart`.
 
 ## Example
 

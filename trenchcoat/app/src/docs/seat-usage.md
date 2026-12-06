@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: top-spenders, usage-meter, team-roster, cost-anomaly
+related: breakdown-chart, usage-meter, team-roster, anomaly-card
 ---
 
 ## Overview
@@ -20,7 +20,7 @@ Reclaim, or a row's own Reclaim seat; a confirmation says who loses access and w
 
 ## When not to use
 
-- Who is spending the most – use `top-spenders`.
+- Who is spending the most – use `breakdown-chart`.
 - One plan's usage against its limit – use `usage-meter`.
 - A directory of the team – use `team-roster`.
 

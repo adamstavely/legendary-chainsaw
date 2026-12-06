@@ -22,7 +22,7 @@ Show more adds the next lot, and placeholder rows stand in while a search runs.
 
 - Rows people sort by column, select and edit – use [Data Table](#/data-table).
 - Suggestions while typing – [AI Search](#/ai-search) has its own.
-- A list of documents with owners and status – use [Document List](#/document-list).
+- A list of documents with owners and status – use [Record List](#/record-list).
 
 ## Anatomy
 

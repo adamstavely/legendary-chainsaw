@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: list-motion, blur-crossfade, setup-guide, comments-panel
+related: list-motion, blur-crossfade, progress-tracker, comments-panel
 ---
 
 ## Overview

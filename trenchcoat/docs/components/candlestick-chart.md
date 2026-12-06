@@ -9,7 +9,7 @@
 A reading's open, high, low and close per period as candles – hollow when it rose, solid when it fell – with moving averages, a volume strip, the latest close tagged, a range to pick or zoom into, and a table view
 
 - **Element:** `<tc-candlestick-chart>`
-- **Size:** 29.4 KB gzip · 84.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.4 KB gzip · 84.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,7 +48,7 @@ the range, with a Show all button to undo it.
 
 ### When not to use
 
-- One value per period – use [Line Chart](line-chart.md) or [Area Chart](area-chart.md).
+- One value per period – use [Line Chart](line-chart.md).
 - The spread of many values without an order in time – use [Box Plot](box-plot.md).
 - A trend inside a sentence or a table cell – use [Sparkline](sparkline.md).
 
@@ -501,7 +501,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -539,13 +539,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of data replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | data: first render, 220 nodes; update 0.5 ms |
-| 1,000 items | 3.5 ms | data: first render, 220 nodes; update 1.6 ms |
+| First render | **2.7 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of data replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.9 ms | data: first render, 220 nodes; update 0.7 ms |
+| 1,000 items | 3.7 ms | data: first render, 220 nodes; update 1.5 ms |
 
-1,000 items of data: 3.5 ms, 220 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 3.7 ms, 220 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -582,7 +582,6 @@ No slots: everything it shows comes from its properties.
 ## Related
 
 - [Line Chart](line-chart.md) – Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
-- [Area Chart](area-chart.md) – Totals and their make-up over time as filled areas – stacked, stacked to 100% or overlapping – with names at their ends, the nearest month read across every series, and a table view
 - [Box Plot](box-plot.md) – How values spread within each group – quartile boxes with medians, whiskers to 1.5 IQR and outlier rings, or violins, or both – the highest median emphasised, boxes that open from their medians, and a table view
 - [Sparkline](sparkline.md) – A small trend chart that sits in text or a table cell – line, area, bars or win-loss, sized from the text – with markers, a reference line, a tone for which way it went and, when interactive, a tooltip per point
 

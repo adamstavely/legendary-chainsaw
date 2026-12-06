@@ -77,10 +77,12 @@ describe("tc-gap-exposure", () => {
     expect(el.groupBy).toBe("severity");
     expect([...el.querySelectorAll(".ui-gexp__group-head .ui-gexp__sev")].map((s) => s.textContent)).toEqual(["Critical", "High", "Medium", "Low"]);
     expect(ids(el)).toEqual(["g1", "g4", "g2", "g3", "g5"]);
-    const toggle = el.querySelector<HTMLButtonElement>(".ui-gexp__toggle")!;
+    // The shared <tc-switch>
+    const toggle = el.querySelector<HTMLInputElement>('.ui-gexp__toggle [role="switch"]')!;
+    expect(el.querySelector(".ui-gexp__toggle")!.textContent!.trim()).toBe("Uncovered only");
     toggle.click();
     await settle();
-    expect(toggle.getAttribute("aria-checked")).toBe("true");
+    expect(toggle.checked).toBe(true);
     expect(el.hasAttribute("uncovered-only")).toBe(true);
     expect(ids(el)).toEqual(["g4", "g2", "g3"]);
     expect(seen).toEqual(["severity", true]);
@@ -121,10 +123,11 @@ describe("tc-gap-exposure", () => {
     el.addEventListener("tc-group-change", (e) => e.preventDefault());
     el.addEventListener("tc-filter-change", (e) => e.preventDefault());
     el.querySelector<HTMLButtonElement>('[data-group="severity"]')!.click();
-    el.querySelector<HTMLButtonElement>(".ui-gexp__toggle")!.click();
+    el.querySelector<HTMLInputElement>('.ui-gexp__toggle [role="switch"]')!.click();
     await settle();
     expect(el.groupBy).toBe("priority");
     expect(el.uncoveredOnly).toBe(false);
+    expect(el.querySelector<HTMLInputElement>('.ui-gexp__toggle [role="switch"]')!.checked).toBe(false);
     el.gaps = GAPS.map((g) => ({ ...g, work: 1 }));
     await settle();
     expect(el.querySelector(".ui-gexp__exposure")).toBeNull();
@@ -171,7 +174,7 @@ describe("tc-gap-exposure", () => {
     const el = host.querySelector("tc-gap-exposure")!;
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Gaps");
     el.querySelector<HTMLButtonElement>('[data-group="severity"]')!.click();
-    el.querySelector<HTMLButtonElement>(".ui-gexp__toggle")!.click();
+    el.querySelector<HTMLInputElement>('.ui-gexp__toggle [role="switch"]')!.click();
     await settle();
     await act(async () => bump());
     await settle();

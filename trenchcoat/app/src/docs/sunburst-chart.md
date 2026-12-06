@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: treemap, donut-chart, pie-chart, bar-chart
+related: treemap, pie-chart, bar-chart
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ data changes. Ported from ztd-charts (MIT).
 
 ## When not to use
 
-- One level of a few shares – use [Donut Chart](#/donut-chart) or [Pie Chart](#/pie-chart).
+- One level of a few shares – use [Pie Chart](#/pie-chart).
 - Many leaves to compare by size – use [Treemap](#/treemap); areas are easier to compare than outer arcs.
 - Precise comparisons – use [Bar Chart](#/bar-chart).
 

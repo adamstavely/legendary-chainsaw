@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: quality-trend, quality-drop, run-compare, dumbbell-chart
+related: quality-trend, anomaly-card, run-compare, dumbbell-chart
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ sample sizes and a line that sums it all up. A segment switch reads the same cha
 ## When not to use
 
 - Scores day by day with every change on the axis – use `quality-trend`.
-- One drop that needs a decision now – use `quality-drop`.
+- One drop that needs a decision now – use `anomaly-card`.
 - Two single runs step by step – use `run-compare`.
 - Before and after for many items with no verdict – use `dumbbell-chart`.
 

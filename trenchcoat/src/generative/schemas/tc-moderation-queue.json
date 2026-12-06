@@ -34,10 +34,10 @@
     "decisionLabels": {
       "type": "object",
       "properties": {
-        "keep": {
+        "remove": {
           "type": "string"
         },
-        "remove": {
+        "keep": {
           "type": "string"
         },
         "restrict": {

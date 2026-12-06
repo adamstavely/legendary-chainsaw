@@ -311,6 +311,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -347,7 +348,8 @@
     "via": [
      "itself",
      "segmented-control",
-     "internal/kit"
+     "internal/kit",
+     "sparkline"
     ]
    },
    {
@@ -503,6 +505,7 @@
      "itself",
      "internal/card-head",
      "internal/kit",
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -546,13 +549,14 @@
    "reducedMotion": [
     "CSS",
     "CSS (segmented-control)",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (sparkline)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 47547,
-  "gzip": 14088
+  "min": 62172,
+  "gzip": 17974
  }
 }

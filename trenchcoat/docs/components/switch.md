@@ -9,7 +9,7 @@
 An accessible on/off setting
 
 - **Element:** `<tc-switch>`
-- **Size:** 7.1 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.2 KB gzip · 26.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -100,12 +100,12 @@ import "@adamstavely/trenchcoat/switch";
 import "@adamstavely/trenchcoat/tokens.css";
 import type { TcSwitch } from "@adamstavely/trenchcoat/switch";
 
-defineProps<{ value: TcSwitch["value"] }>();
+defineProps<{ value: TcSwitch["value"]; nested: TcSwitch["nested"] }>();
 const onValueChange = (e: CustomEvent) => console.log(e.detail);
 </script>
 
 <template>
-  <tc-switch :value="value" @tc-value-change="onValueChange"></tc-switch>
+  <tc-switch :value="value" :nested="nested" @tc-value-change="onValueChange"></tc-switch>
 </template>
 ```
 
@@ -121,10 +121,11 @@ import type { TcSwitch } from "@adamstavely/trenchcoat/switch";
 @Component({
   selector: "app-switch-example",
   imports: [Switch],
-  template: `<tc-switch [value]="value()" (tc-value-change)="onValueChange($event)"></tc-switch>`,
+  template: `<tc-switch [value]="value()" [nested]="nested()" (tc-value-change)="onValueChange($event)"></tc-switch>`,
 })
 export class SwitchExample {
   readonly value = input.required<TcSwitch["value"]>();
+  readonly nested = input.required<TcSwitch["nested"]>();
   onValueChange(e: CustomEvent) {
     console.log(e.detail);
   }
@@ -141,7 +142,7 @@ export class SwitchExample {
   import "@adamstavely/trenchcoat/tokens.css";
   import type { TcSwitch } from "@adamstavely/trenchcoat/switch";
 
-  let { value }: { value: TcSwitch["value"] } = $props();
+  let { value, nested }: { value: TcSwitch["value"]; nested: TcSwitch["nested"] } = $props();
   let el: TcSwitch;
   // Event names with dashes are listened to on the element
   $effect(() => {
@@ -151,7 +152,7 @@ export class SwitchExample {
   });
 </script>
 
-<tc-switch bind:this={el} {value}></tc-switch>
+<tc-switch bind:this={el} {value} {nested}></tc-switch>
 ```
 
 *Generated from the element's API and compiled in `examples/svelte` by `npm run check:snippets`. The Frameworks section below covers events, control, slots, server rendering and types.*
@@ -169,6 +170,7 @@ export class SwitchExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
+| `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
 
 #### Events
 
@@ -214,6 +216,7 @@ export class SwitchExample {
 | Property | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- |
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-switch :value="…">` | `<tc-switch [value]="…">` | `<tc-switch {value}>` |
+| `nested` | `el.nested = …;` | `<… nested={…} />` | `<tc-switch :nested="…">` | `<tc-switch [nested]="…">` | `<tc-switch {nested}>` |
 
 *Also attributes: `placement`, `label`, `description`, `name`, `disabled`, `required` – see the API table.*
 
@@ -464,7 +467,7 @@ A native checkbox with `role="switch"`, named by its label and described by its 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -472,15 +475,15 @@ A native checkbox with `role="switch"`, named by its label and described by its 
 | --- | --- | --- |
 | **This component alone** | 4.9 KB | 2.2 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.7 KB** | **7.5 KB** |
-| With Lit – the first component on a page | 48.3 KB | 14.3 KB |
+| **Added to a page that already has Lit** | **27.8 KB** | **7.6 KB** |
+| With Lit – the first component on a page | 48.4 KB | 14.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -488,9 +491,9 @@ A native checkbox with `role="switch"`, named by its label and described by its 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| First render | **0.2 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
+| Typical update | **0.0 ms** | re-render with the same data |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

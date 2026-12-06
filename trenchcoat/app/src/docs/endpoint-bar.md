@@ -1,7 +1,7 @@
 ---
 pattern: toolbar
 status: new
-related: quickstart, code-block, route-map, json-viewer
+related: quickstart, code-block, json-viewer
 ---
 
 ## Overview
@@ -21,7 +21,6 @@ at the end. Deprecated and Beta show as badges in words, and a short summary can
 
 - A first request with code to copy – use `quickstart`.
 - A full request or response example – use `code-block` or `json-viewer`.
-- An app's own routes, not an API's – use `route-map`.
 
 ## Anatomy
 

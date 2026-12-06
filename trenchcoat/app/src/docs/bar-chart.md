@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: line-chart, area-chart, breakdown-chart, kpi-chart
+related: line-chart, funnel-chart, breakdown-chart, kpi-chart
 ---
 
 ## Overview
@@ -24,6 +24,15 @@ it).
 (`live-label`). Raise its value as the numbers come in and it grows into its new height. Use it on metering and
 billing pages; leave it off for a finished period.
 
+`mark="lollipop"` draws each value as a thin stem with a dot at its end instead of a bar – lighter than bars when
+there are many items, a ranking of 7 to 20, say. Lollipops always stand side by side (`layout` is treated as
+"grouped"); with `orientation="horizontal"` and `sort` they make a ranked list with the names on the left.
+
+`reference-lines` draws dashed lines across the plot at a value, each with an optional label – a goal, a limit
+(`.referenceLines=${[{ y: 400, label: "Goal 400" }]}`); the value axis grows to hold a line above the data. To
+emphasise the bars at or over a goal, give `highlight` a predicate: `.highlight=${(r) => r.y >= 400}`. For a week of
+daily values against a goal, pass the seven days as the data; to page between weeks, swap the data.
+
 `sync` gives several charts one pointer: charts with the same name show the same category at once, each with its own
 tooltip, so a bar chart of requests and a line chart of spend can be read together.
 
@@ -31,28 +40,34 @@ tooltip, so a bar chart of requests and a line chart of spend can be read togeth
 
 - Comparing a value across a handful to a few dozen categories.
 - Showing what a total is made of (`stacked`) or how the mix differs (`percent`).
+- A ranking of many items, kept light: `mark="lollipop"`.
+- Daily values against a goal: `reference-lines` with a `highlight` predicate for the days that met it.
 
 ## When not to use
 
 - Change over time with many points – use [Line Chart](#/line-chart).
 - A stacked bar people slice by measure and segment – use [Breakdown Chart](#/breakdown-chart).
 - One headline metric with its trend – use [KPI Chart](#/kpi-chart).
+- Steps of a process with the share left at each – use [Funnel Chart](#/funnel-chart).
 
 ## Anatomy
 
 1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Bar** `.ui-brc__bar` – one per category and series; the emphasised one in the accent
-3. **Value** `.tc-chart__value` – the value at the bar's end
-4. **Axis** `.tc-chart__grid` – the grid lines and their values; the category names under the bars
-5. **Tooltip** `.tc-chart__tip` – the category and every series' value there
+3. **Stem** `.ui-brc__stem` – a lollipop's line from the baseline (`mark="lollipop"`)
+4. **Dot** `.ui-brc__dot` – a lollipop's end, ringed in the card's colour
+5. **Reference line** `.ui-brc__ref` – a dashed goal or limit with its label
+6. **Value** `.tc-chart__value` – the value at the bar's end
+7. **Axis** `.tc-chart__grid` – the grid lines and their values; the category names under the bars
+8. **Tooltip** `.tc-chart__tip` – the category and every series' value there
 
 ## Appearance
 
 One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
 component. Inks come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and
 `--tc-plot-rest` for emphasis, `--tc-plot-ink-1` … `-6` for categories, `--tc-plot-grid` for grid lines. Values are
-written in the text inks, beside marks rather than on them, so they stay legible whatever the inks are. `still` (or
-the system's reduced-motion setting) draws everything at once.
+written in the text inks, beside marks rather than on them, so they stay legible whatever the inks are.
+`--tc-brc-stem` sets a lollipop stem's width (2.2px). `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 
@@ -81,6 +96,7 @@ the system's reduced-motion setting) draws everything at once.
 - Keep category names short; long ones read better with `orientation="horizontal"`.
 - Give `unit` (" ms", "%") rather than baking it into the values.
 - Sort with `sort` when the order of categories carries no meaning.
+- Label reference lines with what they mean ("Goal 400"), not just the number.
 
 ## Do
 
@@ -96,15 +112,19 @@ the system's reduced-motion setting) draws everything at once.
 
 ```html
 <tc-bar-chart heading="Samples processed" description="This week, by lab"></tc-bar-chart>
+<!-- Lollipops against a target -->
+<tc-bar-chart id="pops" heading="Samples processed" mark="lollipop" orientation="horizontal" sort></tc-bar-chart>
 
 <script type="module">
   import "@adamstavely/trenchcoat/bar-chart";
   import "@adamstavely/trenchcoat/tokens.css";
-  document.querySelector("tc-bar-chart").data = [
+  const data = [
     { x: "Genomics", y: 182 },
     { x: "Imaging", y: 96 },
     { x: "Proteomics", y: 124 },
   ];
+  for (const el of document.querySelectorAll("tc-bar-chart")) el.data = data;
+  document.querySelector("#pops").referenceLines = [{ y: 120, label: "Target 120" }];
 </script>
 ```
 
@@ -119,6 +139,11 @@ const data = [
 ];
 
 export function Samples() {
-  return <BarChart title="Samples processed" description="This week, by lab" data={data} onMarkClick={(e) => console.log(e.label)} />;
+  return (
+    <>
+      <BarChart title="Samples processed" description="This week, by lab" data={data} onMarkClick={(e) => console.log(e.label)} />
+      <BarChart title="Samples against target" data={data} referenceLines={[{ y: 120, label: "Target 120" }]} highlight={(r) => Number(r.y) >= 120} />
+    </>
+  );
 }
 ```

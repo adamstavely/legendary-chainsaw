@@ -24,7 +24,8 @@ const VALUE: GateConfigValue = { triggers: ["low-confidence", "irreversible"], r
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
 const mount = (value: GateConfigValue = VALUE, look: "clean" = "clean") =>
   fixture<TcGateConfig>(html`<tc-gate-config look=${look} .value=${value}></tc-gate-config>`);
-const sw = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-gc__switch[data-id="${id}"]`)!;
+// A condition's switch: the native one inside the shared <tc-switch>
+const sw = (el: Element, id: string) => el.querySelector<HTMLInputElement>(`.ui-gc__switch[data-id="${id}"] [role="switch"]`)!;
 const box = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-gc__check[data-id="${id}"]`)!;
 const sentence = (el: Element) => el.querySelector(".ui-gc__sentence")!.textContent;
 const segOption = (el: Element, label: string) =>
@@ -78,10 +79,10 @@ describe("tc-gate-config", () => {
     const el = await mount();
     const s = sw(el, "low-confidence");
     expect(s.getAttribute("role")).toBe("switch");
-    expect(s.getAttribute("aria-checked")).toBe("true");
+    expect(s.checked).toBe(true);
     expect(document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent).toBe("Confidence is low");
     expect(document.getElementById(s.getAttribute("aria-describedby")!)!.textContent).toBe("The agent rates its own answer under the threshold");
-    expect(sw(el, "no-source").getAttribute("aria-checked")).toBe("false");
+    expect(sw(el, "no-source").checked).toBe(false);
     const seen: GateConfigValue[] = [];
     on(el, "tc-value-change", (e) => seen.push(e.detail.value as GateConfigValue));
     sw(el, "no-source").click();
@@ -89,12 +90,12 @@ describe("tc-gate-config", () => {
     // Kept in the listed order
     expect(seen[0].triggers).toEqual(["low-confidence", "no-source", "irreversible"]);
     expect(el.value.triggers).toEqual(["low-confidence", "no-source", "irreversible"]);
-    expect(sw(el, "no-source").getAttribute("aria-checked")).toBe("true");
+    expect(sw(el, "no-source").checked).toBe(true);
     // Clicking the label text flips it too
-    el.querySelector<HTMLLabelElement>(`label[for="${sw(el, "low-confidence").id}"]`)!.click();
+    el.querySelector<HTMLElement>('.ui-gc__switch[data-id="low-confidence"] .ui-switch__label')!.click();
     await settle();
     expect(el.value.triggers).toEqual(["no-source", "irreversible"]);
-    // Space on a focused switch (a native button)
+    // Space on a focused switch (a native checkbox)
     sw(el, "irreversible").focus();
     sw(el, "irreversible").click();
     sw(el, "no-source").click();
@@ -175,7 +176,7 @@ describe("tc-gate-config", () => {
     box(el, "edit").click();
     await settle();
     expect(el.value).toEqual(VALUE);
-    expect(sw(el, "personal-data").getAttribute("aria-checked")).toBe("false");
+    expect(sw(el, "personal-data").checked).toBe(false);
     expect(box(el, "edit").getAttribute("aria-checked")).toBe("false");
     expect(status.textContent).toBe("");
     el.value = { ...VALUE, triggers: ["personal-data"] };
@@ -194,7 +195,7 @@ describe("tc-gate-config", () => {
     ></tc-gate-config>`);
     expect(el.querySelectorAll(".ui-gc__switch")).toHaveLength(1);
     expect(el.querySelector("tc-segmented-control")).toBeNull();
-    expect(el.querySelector(".ui-gc__cond-desc")).toBeNull();
+    expect(el.querySelector(".ui-switch__description")).toBeNull();
     expect(sw(el, "big").hasAttribute("aria-describedby")).toBe(false);
     expect(sentence(el)).toBe("Pauses when amount is over $500, for finance to review the output. They may sign off.");
   });

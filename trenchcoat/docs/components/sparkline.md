@@ -9,7 +9,7 @@
 A small trend chart that sits in text or a table cell – line, area, bars or win-loss, sized from the text – with markers, a reference line, a tone for which way it went and, when interactive, a tooltip per point
 
 - **Element:** `<tc-sparkline>`
-- **Size:** 7.9 KB gzip · 23.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 23.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,6 +206,7 @@ export class SparklineExample {
 | `--tc-spk-h` | `1.25em` |
 | `--tc-spk-ink` | `var(--tc-chart-1)` |
 | `--tc-spk-stroke` | `1.5px` |
+| `--tc-spk-ref-ink` | `var(--tc-text-muted)` – not set; this fallback applies |
 
 #### Design tokens it reads (28)
 
@@ -334,7 +335,7 @@ screen readers – the summary already ends on it.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -357,10 +358,10 @@ screen readers – the summary already ends on it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of values replaced |
-| First on the page | 5.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | values: first render, 7 nodes; update 0.2 ms |
+| First render | **0.2 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of values replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.3 ms | values: first render, 7 nodes; update 0.1 ms |
 | 1,000 items | 0.6 ms | values: first render, 7 nodes; update 0.3 ms |
 
 What it renders doesn't grow with values (tested to 1,000 items).

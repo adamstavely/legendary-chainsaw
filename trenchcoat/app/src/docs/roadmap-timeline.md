@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: status-tracker, agent-lanes, work-item, activity-calendar
+related: status-tracker, agent-lanes, work-item, calendar-heatmap
 ---
 
 ## Overview

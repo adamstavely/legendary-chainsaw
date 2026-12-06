@@ -6,6 +6,7 @@ import type { ChartBrushChange } from "../internal/chart/xy";
 import { h, useControlled } from "./internal";
 import { RawLineChart } from "./raw/line-chart";
 
+export type { LineFill, LineStack, StreamOffset } from "../line-chart";
 
 type RawProps = React.ComponentProps<typeof RawLineChart>;
 type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcBrush" | "children";

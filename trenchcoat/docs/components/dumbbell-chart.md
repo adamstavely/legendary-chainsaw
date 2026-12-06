@@ -9,7 +9,7 @@
 Two values per item, before and after or target and actual, as a hollow and a solid dot joined by a bar, ordered by the second, the biggest move emphasised, bars that stretch in, and a table view
 
 - **Element:** `<tc-dumbbell-chart>`
-- **Size:** 23.9 KB gzip · 68.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.9 KB gzip · 68.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -44,7 +44,7 @@ into view and glide when the data changes. Ported from ztd-charts (MIT).
 ### When not to use
 
 - Changes where crossings and rank matter more than gaps – use [Slope Chart](slope-chart.md).
-- One value per item – use [Lollipop Chart](lollipop-chart.md) or [Bar Chart](bar-chart.md).
+- One value per item – use [Bar Chart](bar-chart.md).
 - One headline metric against its target – use [KPI Chart](kpi-chart.md).
 
 ## Anatomy
@@ -555,7 +555,6 @@ No slots: everything it shows comes from its properties.
 ## Related
 
 - [Slope Chart](slope-chart.md) – How each item changed between two moments, as lines from first value to last, the biggest rise emphasised, names and values nudged apart on both sides, lines that draw themselves in, and a table view
-- [Lollipop Chart](lollipop-chart.md) – One value per item as a thin stem and dot, ordered from the largest, lying down or upright, the largest emphasised, values past the dots, missing ones written "–", stems that grow in and glide when the data changes, and a table view
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 

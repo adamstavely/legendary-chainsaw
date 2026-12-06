@@ -9,6 +9,7 @@ import { cardHead } from "./internal/card-head";
 import { FocusRescueController, ToolbarController } from "./internal/controllers";
 import "./code-block";
 import "./segmented-control";
+import "./switch";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
 import { plural } from "./internal/util";
 
@@ -341,9 +342,10 @@ export class TcOutputSchemaBuilder extends TcElement {
     return `field_${n}`;
   }
 
+  /** Edits one field; false when it can't be made or the app turned it down */
   private patch(id: string, p: Partial<OutputSchemaField>) {
     const r = this.rowOf(id);
-    if (!r) return;
+    if (!r) return false;
     const f = r.field;
     let next: OutputSchemaField = { ...f, ...p };
     if (p.type && p.type !== f.type) {
@@ -356,7 +358,12 @@ export class TcOutputSchemaBuilder extends TcElement {
     if (p.itemType === "object") next.fields = f.fields ?? [];
     if (!takesEnum(next)) delete next.enum;
     next = this.carry(f, next);
-    this.commit(this.withList(this.value, r.path.slice(0, -1), (list) => list.map((x, i) => (i === r.path[r.path.length - 1] ? next : x))));
+    return this.commit(this.withList(this.value, r.path.slice(0, -1), (list) => list.map((x, i) => (i === r.path[r.path.length - 1] ? next : x))));
+  }
+  /** A switch in the editor: its proposal stays inside, and is turned down when the app cancels tc-value-change */
+  private onSwitch(e: CustomEvent<{ value: boolean }>, on: boolean, apply: () => boolean) {
+    e.stopPropagation();
+    if (e.detail.value !== on && !apply()) e.preventDefault();
   }
 
   private add(inside: boolean) {
@@ -548,7 +555,6 @@ export class TcOutputSchemaBuilder extends TcElement {
 
   private editor(r: Row) {
     const f = r.field;
-    const id = `${this.uid}-e`;
     const values = takesEnum(f) ? f.enum : undefined;
     const addValue = (input: HTMLInputElement) => {
       const v = input.value.trim();
@@ -596,15 +602,21 @@ export class TcOutputSchemaBuilder extends TcElement {
         </label>
       </div>
       <div class="ui-osb__edit-row">
-        <span class="ui-osb__check-wrap">
-          <button type="button" role="switch" class="ui-osb__switch" id=${`${id}-req`} aria-checked=${f.required ? "true" : "false"} @click=${() => this.patch(r.id, { required: !f.required })}><span></span></button>
-          <label for=${`${id}-req`} class="ui-osb__switch-label">Required</label>
-        </span>
+        <tc-switch .nested=${true}
+          class="ui-osb__switch"
+          data-switch="required"
+          .label=${"Required"}
+          .value=${!!f.required}
+          @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onSwitch(e, !!f.required, () => this.patch(r.id, { required: !f.required }))}
+        ></tc-switch>
         ${takesEnum(f)
-          ? html`<span class="ui-osb__check-wrap">
-              <button type="button" role="switch" class="ui-osb__switch" id=${`${id}-only`} aria-checked=${values ? "true" : "false"} @click=${() => this.patch(r.id, { enum: values ? undefined : [] })}><span></span></button>
-              <label for=${`${id}-only`} class="ui-osb__switch-label">Only allowed values</label>
-            </span>`
+          ? html`<tc-switch .nested=${true}
+              class="ui-osb__switch"
+              data-switch="enum"
+              .label=${"Only allowed values"}
+              .value=${!!values}
+              @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onSwitch(e, !!values, () => this.patch(r.id, { enum: values ? undefined : [] }))}
+            ></tc-switch>`
           : nothing}
         <button type="button" class="ui-osb__done" @click=${() => this.closeEditor()}>Done</button>
       </div>
@@ -847,13 +859,6 @@ export class TcOutputSchemaBuilder extends TcElement {
 .ui-osb__input::placeholder { color: var(--tc-text-placeholder); }
 .ui-osb__name-input { font-family: var(--tc-font-mono); }
 .ui-osb__edit-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-4); }
-.ui-osb__check-wrap { display: inline-flex; align-items: center; gap: var(--tc-space-2); }
-.ui-osb__switch-label { color: var(--tc-text-primary); cursor: pointer; }
-.ui-osb__switch { position: relative; flex: none; width: var(--tc-switch-w); height: var(--tc-switch-h); border-radius: var(--tc-switch-radius); background: var(--tc-switch-off) !important; transition: background-color var(--tc-duration-base) var(--tc-ease-standard); }
-.ui-osb__switch[aria-checked="true"] { background: var(--tc-switch-on) !important; }
-.ui-osb__switch span { position: absolute; top: var(--tc-space-0-5); left: var(--tc-space-0-5); width: var(--tc-switch-knob); height: var(--tc-switch-knob); border-radius: calc(var(--tc-switch-radius) - var(--tc-space-0-5)); background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
-.ui-osb__switch[aria-checked="true"] span { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
-.ui-osb__switch::after { content: ""; position: absolute; inset: -8px -6px; }
 .ui-osb__done { height: var(--tc-control-h-sm); margin-left: auto; padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); }
 .ui-osb__values { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); }
 .ui-osb__chip { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-space-0-5) 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-syntax-string); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); }

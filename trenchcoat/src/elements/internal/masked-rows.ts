@@ -1,10 +1,9 @@
 import { html, svg, type ReactiveElement } from "lit";
 
 /*
- * What the masked record lists share – Account List, Asset List, Contact Channels and Document List: an identifier
- * masked until it's shown, one row at a time, through a cancelable tc-revealed-change; the eye icons on the reveal
- * button; and one tab stop for every row's buttons (↑ / ↓ between rows, ← / → between a row's buttons, Home / End).
- * Row content stays each element's own.
+ * The masked-row machinery Record List is built on: an identifier masked until it's shown, one row at a time, through
+ * a cancelable tc-revealed-change; the eye icons on the reveal button; and one tab stop for every row's buttons
+ * (↑ / ↓ between rows, ← / → between a row's buttons, Home / End). Row content is drawn in internal/record-list.ts.
  */
 
 /** A Lucide icon (ISC, lucide.dev) at a size, drawn in the text colour */

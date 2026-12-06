@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: sunburst-chart, donut-chart, pie-chart, bar-chart
+related: sunburst-chart, pie-chart, bar-chart
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ another when the chart scrolls into view and glide to their new sizes when the d
 
 ## When not to use
 
-- A handful of shares where angles read fine – use [Donut Chart](#/donut-chart) or [Pie Chart](#/pie-chart).
+- A handful of shares where angles read fine – use [Pie Chart](#/pie-chart).
 - Comparing items precisely, or values that can be negative – use [Bar Chart](#/bar-chart).
 - Three or more levels where the path matters – use [Sunburst Chart](#/sunburst-chart).
 

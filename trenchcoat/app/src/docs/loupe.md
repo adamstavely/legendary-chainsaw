@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: tooltip, command-menu, isbn-details, dialog
+related: tooltip, command-menu, text-details, dialog
 ---
 
 ## Overview

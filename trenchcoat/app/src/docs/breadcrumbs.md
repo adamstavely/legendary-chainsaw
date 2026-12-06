@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: header-nav, tree-select, document-list, command-menu
+related: header-nav, tree-select, record-list, command-menu
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ button that copies the trail as text.
 
 - The app's main sections – use `header-nav`.
 - Choosing a place in a hierarchy – use `tree-select`.
-- A list of documents in a folder – use `document-list`.
+- A list of documents in a folder – use `record-list`.
 - Jumping anywhere by name – use `command-menu`.
 
 ## Anatomy

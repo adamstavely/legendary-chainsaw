@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: progress-tracker, setup-guide, segmented-control, otp-input
+related: progress-tracker, segmented-control, otp-input
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ to “Step 2 of 4 · Team”.
 
 ## When not to use
 
-- A checklist of tasks people do in any order, across the product – use `progress-tracker` or `setup-guide`.
+- A checklist of tasks people do in any order, across the product – use `progress-tracker`.
 - Switching between views, not moving through steps – use `segmented-control`.
 - A single verification code – use `otp-input`.
 

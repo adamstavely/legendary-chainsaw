@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: activity-calendar, heatmap, line-chart, bar-chart, parallel-chart
+related: heatmap, day-rhythm, line-chart, bar-chart, parallel-chart
 ---
 
 ## Overview
@@ -12,6 +12,15 @@ row, January to December, with the year beside it. The shading mixes the accent 
 little, the full accent for the most – topped at the 95th percentile so one outlier doesn't wash out the rest. A day
 with nothing on it takes the quiet empty ink, and the busiest day is outlined (`highlight` picks others, by ISO date
 or a test). A legend in the header gives the scale from its lowest value to its top.
+
+`levels` steps the shading into a few shades (5 is empty and four steps of activity) for a contribution-graph look; a
+day whose row has no value is outlined – "no data", not zero – and the legend says so. Enter, Space or a click selects
+a day (`selected`, an ISO date, with a cancelable `tc-selected-change`); again, or Escape, clears it.
+
+`layout="month"` draws a block per month instead – seven days across, a row per week, the month's name over it – as
+many to a row as fit the width, with the rest of the last month written in but unmarked. Give it a daily `goal` and
+each day becomes a ring filled to its share of the goal, with a check when it met it; the header then gives the month's
+days at goal, its best streak and its busiest weekday (for the month of the day in focus, else the last).
 
 Weeks fade in from left to right when the chart scrolls into view, and the shades cross-fade when the data changes.
 Above `canvas-threshold` days (4,000 by default, about eleven years) the days are painted on a canvas under the
@@ -25,8 +34,8 @@ drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
 
 ## When not to use
 
-- A year of someone's activity as a contribution graph, with a total, a readout and day selection – use
-  [Activity Calendar](#/activity-calendar).
+- What a day was spent on, hour by hour, rather than how much – use [Day Rhythm](#/day-rhythm).
+- Hours of the day for a few days, as rings – use [Heatmap](#/heatmap) with `layout="clock"`.
 - Two categories against each other – weekday by hour, service by region – rather than dates – use
   [Heatmap](#/heatmap).
 - The trend of a daily value, where the exact level matters more than the pattern – use
@@ -37,14 +46,18 @@ drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
 
 1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Legend** `.ui-clh__legend` – the lowest value, the empty shade and the ramp of shades, and the top of the scale
-3. **Day** `.ui-clh__day` – a square shaded by the day's value; the emphasised day outlined
+3. **Day** `.ui-clh__day` – a square shaded by the day's value; the emphasised day outlined, a day with no data
+   dashed
 4. **Labels** `.tc-chart__tick` – month names along the top, every other weekday down the side, and each year's
    number when there are several
-5. **Ring** `.ui-clh__ring` – round the day under the pointer or the keyboard
+5. **Ring** `.ui-clh__ring` – round the day under the pointer or the keyboard; `.ui-clh__sel` round the selected day
 6. **Tooltip** `.tc-chart__tip` – the day's date and value; by category, its amount for each category too
 7. **Canvas** `.tc-chart__canvas` – where the days are painted above `canvas-threshold`
 8. **Category toggles** `.ui-clh__cats` – with `color-by="category"`, in place of the legend: a toggle per category,
    its swatch filled while it's shown and struck through while it's hidden
+9. **Goal ring** `.ui-clh__goal` – with `layout="month"` and a `goal`: the day's ring filled to its share of the goal,
+   its date `.ui-clh__num` inside and a check `.ui-clh__check` when it met it
+10. **Month figures** `.ui-clh__stats` – with a goal, in place of the legend: days at goal, best streak, busiest weekday
 
 ## Appearance
 
@@ -61,11 +74,13 @@ and the table. `still` (or the system's reduced-motion setting) draws everything
 | Key | Does |
 | --- | --- |
 | Tab | Reaches the plot – one tab stop |
-| ↑ / ↓ | The previous or next day; the tooltip shows it and it's read with its value |
-| ← / → | The same weekday a week earlier or later; past either end, the previous or next day |
-| Home / End | The first or last day |
-| Enter / Space | Picks the day (fires `tc-mark-click`); on a category toggle, shows or hides that category |
-| Escape | Lets go of the day; pressed again, it's the page's |
+| ↑ / ↓ | The previous or next day (by month: a week earlier or later); the tooltip shows it and it's read with its value |
+| ← / → | The same weekday a week earlier or later; past either end, the previous or next day (by month: the previous or next day) |
+| Page Up / Page Down | Four weeks earlier or later (by month: the same date a month earlier or later), or the first or last day |
+| Home / End | Along the weekday's row to its first or last week (by month: the week's first or last day) |
+| ⌘/Ctrl+Home / End | The first or last day |
+| Enter / Space | Picks the day (fires `tc-mark-click`) and selects it, or clears it when it was selected; on a category toggle, shows or hides that category |
+| Escape | Clears the selection and lets go of the day; pressed again, it's the page's |
 
 ## Screen readers
 
@@ -75,7 +90,11 @@ and the table. `still` (or the system's reduced-motion setting) draws everything
 - Moving with the arrows announces the day with its value and position ("Mon, June 1: 3, 1 of 14"); by category, its
   breakdown follows the value ("Mon, June 1: 14 (Spectrometer 9, Microscope 5), 1 of 14").
 - The category toggles are a group named "Categories", each a toggle button that says whether it's shown.
-- The legend is an image named by its range ("Shading from 0 to 15 or more"); the drawing itself is hidden.
+- The legend is an image named by its range ("Shading from 0 to 15 or more"), and says when outlined days have no data;
+  the drawing itself is hidden.
+- Selecting a day announces it ("Selected Mon, June 1: 3"); clearing it says "Selection cleared".
+- With a goal, each day is read with its share of it ("Mon, June 1: 3, 38% of the goal, 1 of 14"), the description adds
+  how many days met it, and the month's figures in the header are a list of terms and values.
 - `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
   samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
   description. Write it when the chart has a takeaway; the numbers are already read.
@@ -91,6 +110,9 @@ and the table. `still` (or the system's reduced-motion setting) draws everything
   one per category – and set `color-by="category"`. Toggling a category off takes it out of every day's total;
   `categories` lists the ones shown, and `tc-categories-change` is cancelable for a controlled list. The last one shown
   can't be turned off.
+- A day with no data is a row whose value is null – leave a day out altogether and it counts as zero.
+- With `layout="month"`, set `goal` to the daily amount that counts as done (minutes active, samples logged); it isn't
+  drawn by year.
 
 ## Do
 
@@ -121,6 +143,7 @@ and the table. `still` (or the system's reduced-motion setting) draws everything
 ```
 
 ```tsx
+import { useState } from "react";
 import { CalendarHeatmap } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
 
@@ -131,6 +154,12 @@ const data = [
 ];
 
 export function Intake() {
-  return <CalendarHeatmap title="Samples logged" description="January to June, by day" data={data} unit=" samples" weekStart={1} onMarkClick={(e) => console.log(e.label)} />;
+  const [day, setDay] = useState<string | null>(null);
+  return (
+    <>
+      <CalendarHeatmap title="Samples logged" description="January to June, by day" data={data} unit=" samples" weekStart={1} levels={5} selected={day} onSelectedChange={setDay} />
+      <CalendarHeatmap title="Bench time" description="Minutes a day against a 40-minute goal" data={data} layout="month" goal={40} unit=" min" />
+    </>
+  );
 }
 ```

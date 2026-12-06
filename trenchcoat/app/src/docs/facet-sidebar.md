@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: results-list, filter-menu, query-builder, date-range-picker
+related: results-list, query-builder, date-range-picker, data-table
 ---
 
 ## Overview
@@ -14,6 +14,16 @@ be picked. A long facet shows five options and "Show 7 more", and one with more 
 Every change fires one cancelable `tc-value-change` with the whole value as it will be, so the filters can live in
 the URL or a store.
 
+- **`name`** – the filters are submitted with the surrounding form as hidden inputs: `name[facetId]` once per picked
+  option, `name[facetId][min]` and `[max]` for a range in use, `name[facetId][from]` and `[to]` for a date.
+- **`chipPrefix`** on a facet – put in front of its chips, e.g. "Score: " → "Score: 80–90". A range's or date's chip
+  uses it in place of "Length: ".
+- **Long facets** – a facet listing more than 60 options (after "Show more") draws only the options near the
+  viewport, with spacers holding the rest of the height, so thousands of options stay quick. ↑ / ↓ / Home / End reach
+  any of them, drawn or not.
+- **The chips** stay on one line – as many as fit, then "+N", which shows them all (wrapping) until pressed again.
+- **`hints`** – a row of key hints under the filters, as the card's last row.
+
 ## When to use
 
 - Narrowing a results page: by kind, owner, programme, size or date.
@@ -21,7 +31,7 @@ the URL or a store.
 
 ## When not to use
 
-- A compact dropdown of filters above a list – use [Filter Menu](#/filter-menu).
+- Picking one value from a long list on its own – use `combobox`.
 - Conditions joined with AND / OR – use [Query Builder](#/query-builder).
 - Picking a date range on its own – use [Date Range Picker](#/date-range-picker).
 
@@ -33,6 +43,8 @@ the URL or a store.
 4. **Option** `.ui-fct__option` – a checkbox or radio, its label and count
 5. **Range** `.ui-fct__range` – a track with two thumbs, and From and To fields
 6. **Show more** `.ui-fct__more` – the rest of a long facet
+7. **More chips** `.ui-fct__chip-more` – "+N", the chips that don't fit on the line
+8. **Hints** `.ui-fct__hints` – the optional row of key hints
 
 ## Appearance
 
@@ -47,6 +59,8 @@ A page can set `--tc-fct-thumb` (the range thumbs' size).
 | --- | --- |
 | Enter / Space on a facet's name | Folds or opens it |
 | Space on an option | Picks or drops it |
+| ↑ / ↓ in checkboxes | Moves to the next or previous option – in a long facet, one not drawn yet too |
+| Home / End in checkboxes | The facet's first or last option |
 | ↑ / ↓ in radios | Moves the choice |
 | ← / → on a range thumb | One step (Shift: ten) |
 | Page Up / Page Down | A tenth of the range |
@@ -58,18 +72,22 @@ A page can set `--tc-fct-thumb` (the range thumbs' size).
 - Options are real checkboxes and radios named by their label and count.
 - Range thumbs are sliders: "Length, lowest", with the value and its unit ("5 pages").
 - Chips are a list; each × says what it removes. Changes are announced in a polite status line, and focus moves to
-  the next chip when one goes.
+  the next chip when one goes. "+N" says "Show 3 more:" and the chips it holds, and whether it's expanded.
+- The key hints are hidden from screen readers; the keys are the controls' own.
+- The options' own boxes stay out of the form; only the hidden inputs `name` adds are submitted.
 
 ## Content
 
 - Name facets with one noun: "Kind", "Programme", "Updated".
 - Order options by count or by meaning, not alphabetically, unless the list is long.
 - Give the range a unit people read naturally: "pages", "MB", "%".
+- Use `chipPrefix` when an option's label means little on its own as a chip: "80–90" → "Score: 80–90".
 
 ## Do
 
 - Keep the counts up to date with the results, so a choice never leads to nothing without warning.
 - Put the most used facets first and fold the rest.
+- Set `name` when the filters belong to a search form, so the page works without script reading `value`.
 
 ## Don't
 
@@ -84,6 +102,20 @@ A page can set `--tc-fct-thumb` (the range thumbs' size).
   const sidebar = document.querySelector("tc-facet-sidebar");
   sidebar.facets = [{ id: "kind", label: "Kind", type: "checkbox", options: [{ value: "doc", label: "Documents", count: 128 }] }];
   sidebar.addEventListener("tc-value-change", (e) => console.log(e.detail.value));
+</script>
+```
+
+In a form – `name` submits `f[kind]=doc`, and `hints` adds the key hints:
+
+```html
+<form action="/search">
+  <tc-facet-sidebar name="f" hints></tc-facet-sidebar>
+  <button>Search</button>
+</form>
+<script type="module">
+  document.querySelector("tc-facet-sidebar").facets = [
+    { id: "kind", label: "Kind", type: "checkbox", chipPrefix: "Kind: ", options: [{ value: "doc", label: "Documents" }, { value: "note", label: "Lab notes" }] },
+  ];
 </script>
 ```
 

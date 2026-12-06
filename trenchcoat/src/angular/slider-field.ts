@@ -51,6 +51,10 @@ export class SliderField {
   @Input() set required(v: TcSliderField["required"] | "" | "true" | "false") {
     this.#el.required = typeof v === "string" ? v !== "false" : v;
   }
+  /** Part of another component, which resets it: a form reset leaves it alone (the component draws it again) */
+  @Input() set nested(v: TcSliderField["nested"] | "" | "true" | "false") {
+    this.#el.nested = typeof v === "string" ? v !== "false" : v;
+  }
   @Input() set look(v: TcSliderField["look"]) {
     this.#el.look = v;
   }

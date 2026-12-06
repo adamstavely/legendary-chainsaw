@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: stable
-related: project-card, kpi-chart, change-summary, compact-breakdown
+related: work-item, kpi-chart, change-summary, segmented-bar
 ---
 
 ## Overview
@@ -20,10 +20,10 @@ picks it as the winner, and an action – “Ship One-page checkout” – appea
 
 ## When not to use
 
-- A project with subtasks and people – use `project-card`.
+- A project with subtasks and people – use `work-item`.
 - One metric over time – use `kpi-chart`.
 - Several metrics that moved since last time, without variants – use `change-summary`.
-- A total split into its parts – use `compact-breakdown`.
+- A total split into its parts – use `segmented-bar`.
 
 ## Anatomy
 

@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: coverage-ring, reliance-gauge, usage-meter, slider-field
+related: segmented-bar, reliance-gauge, usage-meter, slider-field
 ---
 
 ## Overview
@@ -14,6 +14,23 @@ the change under it, coloured by whether it went the good way. A new value sweep
 marks light (or go out) one after another from the old value to the new. With `editable` it's a slider the user can
 drag or move with the arrow keys – on every shape, the ticks ring included.
 
+`variant="segments"` is one score made of weighted parts: a full ring cut into a segment per part (`parts`), each as
+long as its weight and filled as far as its own value, with the parts' weighted average in the middle (and its band
+word, and a `caption` such as “out of 100”). A row per part sits under the ring – its swatch, name, share of the whole
+and value; pointing at a segment or its row, or focusing the row, isolates it, the other segments going quiet and the
+middle reading that part. Enter or a click selects the part (`selected`, with a cancelable `tc-selected-change`); again, or
+Escape, clears it.
+
+`metrics` adds rows of plain facts under the dial – a label, a value and its change, coloured by whether it's good
+news – and the element's children (the default slot) sit at the foot of the card. A share of a whole with a breakdown
+beneath is a gauge with a `caption` and a split bar inside it:
+
+```html
+<tc-gauge label="Gap coverage" unit="%" value="61" caption="covered" tone="success">
+  <tc-segmented-bar bare variant="thin" heading="Topics by coverage" sort="false" color-mode="categorical"></tc-segmented-bar>
+</tc-gauge>
+```
+
 ## When to use
 
 - A reading against limits: a temperature, a pressure, a load, a fill level.
@@ -21,10 +38,12 @@ drag or move with the arrow keys – on every shape, the ticks ring included.
 - Setting a threshold by feel, with `editable`, where the bands give context.
 - A progress-like reading on a dashboard tile, where the ticks ring reads at a glance and looks quieter than a solid
   arc.
+- An overall score made of weighted parts – data quality, readiness, health – with `variant="segments"`.
+- A share of a whole with its breakdown beneath – a gauge with a `caption` and a `tc-segmented-bar` in its default slot.
 
 ## When not to use
 
-- A share of a whole, with a breakdown beneath – use `coverage-ring`.
+- A share of a whole on its own, where the parts matter more than the total – use `segmented-bar`.
 - Whether trust in a model matches how it performs – use `reliance-gauge`.
 - Usage against a quota or plan, with what's left – use `usage-meter`.
 - Entering an exact number in a form – use `slider-field`.
@@ -41,6 +60,11 @@ drag or move with the arrow keys – on every shape, the ticks ring included.
 8. **Bar** `.ui-gau__rail` – the track, fill, bands and target for `bar`
 9. **Change** `.ui-gau__change` – the change since `previous`
 10. **Target text** `.ui-gau__target-text` – the target's name and value
+11. **Parts** `.ui-gau__part` – for `segments`, a segment per part: its track `.ui-gau__part-track` and its fill
+    `.ui-gau__part-fill`
+12. **Part rows** `.ui-gau__parts` – a `.ui-gau__row` per part: swatch, name, share of the whole and value
+13. **Caption** `.ui-gau__caption` – the line under the reading
+14. **Metrics** `.ui-gau__metrics` – a `.ui-gau__metric` per fact: label, value, unit and change
 
 ## Appearance
 
@@ -49,6 +73,9 @@ One white card. The fill takes the current band's solid status colour (`--tc-gau
 ring the lit marks take the same colour and the unlit ones the meter's track; `ticks` sets how many marks there are
 (2–120), and by default the count fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`.
 With reduced motion the marks change at once.
+
+The segments take the chart palette in turn (`--tc-chart-1` to `-6`), or each part's `color`; the parts not in focus
+mix most of the way into the track. The default slot's content is padded to the card's inset.
 
 ## Keyboard
 
@@ -63,11 +90,23 @@ Only when `editable`, where it's one tab stop.
 
 Pressing or dragging along the dial, the ticks ring or the bar sets the value too.
 
+With `variant="segments"` the part rows are one tab stop (`editable` doesn't apply):
+
+| Key | What it does |
+|---|---|
+| ↑ / ↓ / ← / → | Moves to the previous or next part, isolating it |
+| Home / End | Moves to the first or last part |
+| Enter / Space | Selects the part, or clears it if it's selected |
+| Escape | Clears the selection |
+
 ## Screen readers
 
 It's a `meter` – a `slider` when editable – named by its label, with `aria-valuemin`, `aria-valuemax` and
 `aria-valuenow`, and the value read with its band: “72%, Warning”. The drawing and the big number repeat that, so
 they're hidden; the change (“Up 4% from last time”) and the target (“Target 80%”) are plain text after it.
+With `segments` the meter reads the weighted average (“81.3, Good”); the part rows are a group named “Parts”, each a
+toggle button read with its name, share of the whole and value (“Accuracy 25% of the whole 80”), and selecting is
+confirmed politely (“Selected Accuracy”). The metrics are a list of terms and values.
 
 ## Content
 
@@ -75,6 +114,9 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 - List bands from `min` upwards; each runs to its `to`, and the last one to `max`.
 - Set `unit` – “%”, “°C”, “GB” – or `format` for anything else.
 - Name when `previous` was with `previous-label`: “the last reading”, “last month”.
+- Give parts short names and values in the gauge's range (0–100 by default); `weight` is how much each counts – the
+  overall is their average weighted the same way, so `value` isn't set for segments.
+- Keep `caption` to a word or two under the number: “covered”, “out of 100”.
 
 ## Do
 
@@ -113,12 +155,39 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 
 ```tsx
 import { useState } from "react";
-import { Gauge } from "@adamstavely/trenchcoat/react";
+import { Gauge, SegmentedBar } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
 
 export function AlarmLevel() {
   const [value, setValue] = useState(-70);
   return <Gauge label="Alarm level" variant="bar" unit="°C" min={-90} max={-60} step={0.5} editable value={value} onValueChange={setValue} />;
+}
+
+export function DataQuality() {
+  const [selected, setSelected] = useState<string | null>(null);
+  return (
+    <Gauge
+      label="Data quality"
+      variant="segments"
+      caption="out of 100"
+      parts={[
+        { id: "complete", label: "Completeness", value: 91, weight: 4 },
+        { id: "accurate", label: "Accuracy", value: 84, weight: 3 },
+        { id: "fresh", label: "Freshness", value: 62, weight: 2 },
+      ]}
+      metrics={[{ label: "Records checked", value: 48210, change: "+2,140" }]}
+      selected={selected}
+      onSelectedChange={setSelected}
+    />
+  );
+}
+
+export function GapCoverage() {
+  return (
+    <Gauge label="Gap coverage" unit="%" value={61} caption="covered" tone="success">
+      <SegmentedBar bare variant="thin" title="Topics by coverage" sort={false} colorMode="categorical" data={[{ label: "Well covered", value: 5 }, { label: "Thin", value: 2 }]} />
+    </Gauge>
+  );
 }
 
 export function SequencerRun() {

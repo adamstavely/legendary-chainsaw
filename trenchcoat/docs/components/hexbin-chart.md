@@ -9,7 +9,7 @@
 Thousands of points by x and y gathered into hexagons shaded by count, or the sum or mean of a value, with a ramp legend and the densest ringed.
 
 - **Element:** `<tc-hexbin-chart>`
-- **Size:** 24.7 KB gzip · 70.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.7 KB gzip · 70.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

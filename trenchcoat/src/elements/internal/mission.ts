@@ -7,13 +7,13 @@ import "../decision-inbox";
 import "../segmented-control";
 
 /*
- * The frame Mission Control and Mission Timeline share: a heading with one status filter, "Since you looked" on top –
+ * Mission Control's frame (both its tree and its lanes view): a heading with one status filter, "Since you looked" on top –
  * a small chart of the period stacked by what happened and a line in words – the agents in the middle (each block
  * draws its own), and what needs you on the side, in the library's Decision Inbox. The filter applies to all three:
  * it keeps the agents with that status, and the events and decisions that belong to them. Narrow, it stacks with what
  * needs you first.
  *
- * Each block names its prefix (`ui`), draws the middle in renderAgents(), and says each agent's status in
+ * The block names its prefix (`ui`), draws the middle in renderAgents(), and says each agent's status in
  * agentStatuses(); everything else is here, styled by missionCss(prefix).
  */
 
@@ -97,7 +97,7 @@ const FILTERS: MissionFilter[] = ["all", "running", "waiting", "failed"];
 const KINDS: RecapKind[] = ["done", "failed", "needs-you"];
 
 export abstract class TcMissionBase extends TcElement {
-  /** The block's heading – "Mission control" or "Mission timeline" by default */
+  /** The block's heading – "Mission control" by default */
   @property() accessor heading = "";
   /** Since when "Since you looked" counts, epoch ms – by default the first event */
   @property({ type: Number }) accessor since: number | undefined = undefined;

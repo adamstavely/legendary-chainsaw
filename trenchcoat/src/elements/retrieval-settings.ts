@@ -8,6 +8,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { compact, dollars, duration } from "./internal/format";
 import { clamp } from "./internal/util";
+import "./switch";
 
 /*
  * <tc-retrieval-settings> – how a retrieval pipeline finds what the model answers with, edited on a picture of the
@@ -518,22 +519,19 @@ export class TcRetrievalSettings extends TcElement {
 
   private renderRerank() {
     const v = this.value;
-    const switchId = `${this.uid}-rr`;
     const known = this.rerankModels.some((m) => m.id === v.rerankModel);
     return html`<div class="ui-rset__rerank">
-      <span class="ui-rset__toggle">
-        <button
-          type="button"
-          role="switch"
-          id=${switchId}
-          class="ui-rset__switch"
-          aria-checked=${v.rerank ? "true" : "false"}
-          aria-labelledby=${`${switchId}-l`}
-          ?disabled=${this.isDisabled}
-          @click=${() => this.commit({ rerank: !v.rerank, ...(!v.rerank && !known && this.rerankModels[0] ? { rerankModel: this.rerankModels[0].id } : {}) })}
-        ><span></span></button>
-        <label class="ui-rset__toggle-label" id=${`${switchId}-l`} for=${switchId}>Rerank the kept chunks</label>
-      </span>
+      <tc-switch .nested=${true}
+        class="ui-rset__switch"
+        .label=${"Rerank the kept chunks"}
+        .value=${v.rerank}
+        ?disabled=${this.isDisabled}
+        @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => {
+          // The inner control's event stops here: the page hears this element's tc-value-change only
+          e.stopPropagation();
+          if (e.detail.value !== v.rerank && !this.commit({ rerank: !v.rerank, ...(!v.rerank && !known && this.rerankModels[0] ? { rerankModel: this.rerankModels[0].id } : {}) })) e.preventDefault();
+        }}
+      ></tc-switch>
       ${this.rerankModels.length
         ? html`<span class="ui-rset__select ui-rset__model"><select
               class="ui-rset__input"
@@ -614,7 +612,7 @@ export class TcRetrievalSettings extends TcElement {
 .ui-rset__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-rset__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ui-rset__glyph { stroke-width: 1.6; }
-.ui-rset__icon-btn, .ui-rset__add, .ui-rset__switch { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ui-rset__icon-btn, .ui-rset__add { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="rset"] :is(button, input[type="range"]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="rset"] :is(button, input, select):disabled { cursor: not-allowed; opacity: 0.55; }
 
@@ -705,16 +703,9 @@ button.ui-rset__stage[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(
 .ui-rset__add { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-rset__add:hover:not(:disabled) { box-shadow: var(--tc-action-secondary-shadow-hover); }
 
-/* Rerank: the switch pattern, and the model */
+/* Rerank: the shared switch, and the model */
 .ui-rset__rerank { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-4); width: 100%; }
-.ui-rset__toggle { display: inline-flex; align-items: center; gap: var(--tc-space-2-5); min-height: var(--tc-control-h-sm); }
-.ui-rset__toggle-label { color: var(--tc-text-primary); cursor: pointer; }
 .ui-rset__model { flex: 1 1 180px; max-width: 260px; }
-.ui-rset__switch { position: relative; flex: none; width: var(--tc-switch-w); height: var(--tc-switch-h); border-radius: var(--tc-switch-radius); background: var(--tc-switch-off) !important; transition: background-color var(--tc-duration-base) var(--tc-ease-standard); }
-.ui-rset__switch[aria-checked="true"] { background: var(--tc-switch-on) !important; }
-.ui-rset__switch span { position: absolute; top: var(--tc-space-0-5); left: var(--tc-space-0-5); width: var(--tc-switch-knob); height: var(--tc-switch-knob); border-radius: calc(var(--tc-switch-radius) - var(--tc-space-0-5)); background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
-.ui-rset__switch[aria-checked="true"] span { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
-.ui-rset__switch::after { content: ""; position: absolute; inset: -8px -6px; }
 
 /* ---------- What a query costs, from the app ---------- */
 .ui-rset__estimate { display: grid; gap: var(--tc-space-1-5); margin: 0 var(--tc-space-4) var(--tc-space-4); padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); }

@@ -2,6 +2,7 @@ import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import "./switch";
 
 /*
  * <tc-agent-create> – describe an agent in a sentence or two, get a working draft. A field ("What should this agent
@@ -165,16 +166,28 @@ export class TcAgentCreate extends TcElement {
     if (this.emit<AgentCreateGenerate>("tc-generate", { description }, { cancelable: true })) this.streaming = true;
   }
 
+  /** Proposes a change to the draft; false when the app turned it down */
   private edit(field: AgentDraftField, patch: Partial<AgentDraft>) {
-    if (!this.draft) return;
+    if (!this.draft) return false;
     const draft = { ...this.draft, ...patch };
-    if (this.emit<AgentCreateDraftChange>("tc-draft-change", { draft, field }, { cancelable: true })) this.draft = draft;
-    else this.requestUpdate();
+    if (this.emit<AgentCreateDraftChange>("tc-draft-change", { draft, field }, { cancelable: true })) {
+      this.draft = draft;
+      return true;
+    }
+    this.requestUpdate();
+    return false;
   }
 
   private toggleTool(id: string) {
-    if (!this.draft) return;
-    this.edit("tools", { tools: this.draft.tools.map((t) => (t.id === id ? { ...t, enabled: !t.enabled } : t)) });
+    if (!this.draft) return false;
+    return this.edit("tools", { tools: this.draft.tools.map((t) => (t.id === id ? { ...t, enabled: !t.enabled } : t)) });
+  }
+  /** A tool's switch: its proposal is kept inside, and turned down when the app cancels tc-draft-change */
+  private onToolSwitch(e: CustomEvent<{ value: boolean }>, id: string) {
+    e.stopPropagation();
+    // A proposal of what the tool already is (a form reset) changes nothing
+    if (e.detail.value === this.draft?.tools.find((t) => t.id === id)?.enabled) return;
+    if (!this.toggleTool(id)) e.preventDefault();
   }
 
   private addTrigger() {
@@ -249,11 +262,7 @@ export class TcAgentCreate extends TcElement {
           ? html`<ul class="ui-agcr__tools" aria-labelledby=${`${id}-tools`}>
               ${d.tools.map(
                 (t) => html`<li class="ui-agcr__tool">
-                  <button type="button" role="switch" class="ui-agcr__switch" data-tool=${t.id} aria-checked=${t.enabled ? "true" : "false"} aria-describedby=${t.description ? `${id}-tool-${t.id}` : nothing} @click=${() => this.toggleTool(t.id)}>
-                    <span class="ui-agcr__track" aria-hidden="true"><span class="ui-agcr__thumb"></span></span>
-                    <span class="ui-agcr__tool-name">${t.label}</span>
-                  </button>
-                  ${t.description ? html`<span class="ui-agcr__hint" id=${`${id}-tool-${t.id}`}>${t.description}</span>` : nothing}
+                  <tc-switch .nested=${true} class="ui-agcr__switch" data-tool=${t.id} .label=${t.label} .description=${t.description ?? ""} .value=${t.enabled} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onToolSwitch(e, t.id)}></tc-switch>
                 </li>`,
               )}
             </ul>`
@@ -368,7 +377,7 @@ export class TcAgentCreate extends TcElement {
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
 }
-/* The switch's size – override it on the element */
+/* The tool switches' size – override it on the element */
 [data-ui="agcr"] { --tc-agcr-track-w: var(--tc-space-7); --tc-agcr-track-h: var(--tc-space-4); }
 [data-ui="agcr"] *, [data-ui="agcr"] *::before, [data-ui="agcr"] *::after { box-sizing: border-box; }
 [data-ui="agcr"] :where(p, h4, ul) { margin: 0; }
@@ -399,15 +408,9 @@ textarea.ui-agcr__input { padding: var(--tc-space-2) var(--tc-field-px); resize:
 .ui-agcr__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
 .ui-agcr__btn--primary:hover { background: var(--tc-action-primary-bg-hover); box-shadow: var(--tc-action-primary-shadow); }
 .ui-agcr__btn[aria-disabled="true"] { background: var(--tc-fill-default); box-shadow: none; color: var(--tc-text-secondary); cursor: not-allowed; }
-.ui-agcr__btn:focus-visible, .ui-agcr__chip:focus-visible, .ui-agcr__switch:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+.ui-agcr__btn:focus-visible, .ui-agcr__chip:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-agcr__tools { display: grid; gap: var(--tc-space-1-5); }
-.ui-agcr__tool { display: grid; gap: var(--tc-space-0-5); }
-.ui-agcr__switch { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-control-h-sm); margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--tc-text-primary); text-align: left; cursor: pointer; }
-.ui-agcr__track { position: relative; flex: none; width: var(--tc-agcr-track-w); height: var(--tc-agcr-track-h); border-radius: var(--tc-radius-full); background: var(--tc-fill-strong); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-agcr__thumb { position: absolute; top: var(--tc-space-0-5); left: var(--tc-space-0-5); width: calc(var(--tc-agcr-track-h) - var(--tc-space-1)); height: calc(var(--tc-agcr-track-h) - var(--tc-space-1)); border-radius: var(--tc-radius-full); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-agcr__switch[aria-checked="true"] .ui-agcr__track { background: var(--tc-action-primary-bg); }
-.ui-agcr__switch[aria-checked="true"] .ui-agcr__thumb { transform: translateX(calc(var(--tc-agcr-track-w) - var(--tc-agcr-track-h))); }
-.ui-agcr__hint { padding-left: calc(var(--tc-agcr-track-w) + var(--tc-space-2)); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); }
+.ui-agcr__switch { --tc-switch-w: var(--tc-agcr-track-w); --tc-switch-h: var(--tc-agcr-track-h); --tc-switch-knob: calc(var(--tc-agcr-track-h) - var(--tc-space-1)); }
 .ui-agcr__triggers { display: grid; gap: var(--tc-space-1); }
 .ui-agcr__trigger { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-2); padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-2-5); border-radius: var(--tc-control-radius-md); background: var(--tc-fill-subtle); }
 .ui-agcr__trigger-label { min-width: 0; overflow-wrap: anywhere; }
@@ -415,10 +418,7 @@ textarea.ui-agcr__input { padding: var(--tc-space-2) var(--tc-field-px); resize:
 .ui-agcr__question { display: grid; gap: var(--tc-space-1); }
 .ui-agcr__question-text { color: var(--tc-text-primary); }
 .ui-agcr__none { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); }
-@media (prefers-reduced-motion: reduce) { .ui-agcr__track, .ui-agcr__thumb { transition: none; } }
 @media (forced-colors: active) {
-  .ui-agcr__track { border: 1px solid CanvasText; }
-  .ui-agcr__switch[aria-checked="true"] .ui-agcr__track { background: Highlight; forced-color-adjust: none; }
   .ui-agcr__btn[aria-disabled="true"] { color: GrayText; }
 }
 `;

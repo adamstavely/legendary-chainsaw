@@ -5,6 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import "./segmented-control";
+import "./switch";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
 
 /*
@@ -263,11 +264,16 @@ export class TcDataHandlingPolicy extends TcElement {
     return FIELDS.filter((f) => e[f] !== undefined && !same(f, e[f]!, this.value[f]));
   }
 
+  /** Proposes a change; false when it can't be made or the app turned it down */
   private commit(field: DataPolicyField, patch: Partial<DataHandlingPolicyValue>) {
-    if (this.isDisabled || this.lock(field)) return;
+    if (this.isDisabled || this.lock(field)) return false;
     const next: DataHandlingPolicyValue = { ...this.value, ...patch };
-    if (this.emit<DataPolicyChange>("tc-value-change", { value: next, field }, { cancelable: true })) this.value = next;
-    else this.requestUpdate();
+    if (this.emit<DataPolicyChange>("tc-value-change", { value: next, field }, { cancelable: true })) {
+      this.value = next;
+      return true;
+    }
+    this.requestUpdate();
+    return false;
   }
   private flip(id: string) {
     const on = new Set(this.value.redact);
@@ -474,13 +480,14 @@ export class TcDataHandlingPolicy extends TcElement {
   }
 
   /** A field's controls with what's in effect and its lock */
-  private field(field: DataPolicyField, label: string, control: unknown, hint: string | undefined) {
+  /** One field: its label, control, hint, and who locked it – unless the control says that itself (`lockShown`) */
+  private field(field: DataPolicyField, label: string, control: unknown, hint: string | undefined, lockShown = false) {
     const id = `${this.uid}-${field}`;
     const lock = this.lock(field);
     return html`<div class="ui-dhp__field" data-field=${field} ?data-locked=${!!lock}>
       ${label ? html`<span class="ui-dhp__label" id=${id}>${label}</span>` : nothing}
       ${control} ${hint ? html`<span class="ui-dhp__hint" id=${`${id}-hint`}>${hint}</span>` : nothing}
-      <span class="ui-dhp__meta">${lock ? html`<span class="ui-dhp__lock" id=${`${id}-lock`}>${lockIcon()}${this.lockText(lock)}</span>` : nothing}${this.renderEffective(field)}</span>
+      <span class="ui-dhp__meta">${lock && !lockShown ? html`<span class="ui-dhp__lock" id=${`${id}-lock`}>${lockIcon()}${this.lockText(lock)}</span>` : nothing}${this.renderEffective(field)}</span>
       ${lock?.note ? html`<span class="ui-dhp__hint">${lock.note}</span>` : nothing}
     </div>`;
   }
@@ -550,26 +557,25 @@ export class TcDataHandlingPolicy extends TcElement {
   }
 
   private renderTraining() {
-    const id = `${this.uid}-training`;
     const lock = this.lock("training");
-    const flip = () => this.commit("training", { training: !this.value.training });
+    // Who locked it is the switch's second line, so the switch is described by it
     return this.field(
       "training",
       "",
-      html`<span class="ui-dhp__toggle">
-        <button
-          type="button"
-          role="switch"
-          class="ui-dhp__switch"
-          aria-checked=${this.value.training ? "true" : "false"}
-          aria-labelledby=${`${id}-switch`}
-          aria-describedby=${ifDefined(lock ? `${id}-lock` : undefined)}
-          ?disabled=${this.isDisabled || !!lock}
-          @click=${flip}
-        ><span></span></button>
-        <span class="ui-dhp__toggle-label" id=${`${id}-switch`} @click=${flip}>${this.trainingLabel}</span>
-      </span>`,
+      html`<tc-switch .nested=${true}
+        class="ui-dhp__switch"
+        .label=${this.trainingLabel}
+        .description=${lock ? this.lockText(lock) : ""}
+        .value=${this.value.training}
+        ?disabled=${this.isDisabled || !!lock}
+        @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => {
+          // The inner control's event stops here: the page hears this element's tc-value-change only
+          e.stopPropagation();
+          if (e.detail.value !== this.value.training && !this.commit("training", { training: e.detail.value })) e.preventDefault();
+        }}
+      ></tc-switch>`,
       undefined,
+      true,
     );
   }
 
@@ -815,17 +821,6 @@ button.ui-dhp__stage-btn:hover { background: var(--tc-fill-subtle); }
 .ui-dhp__box svg { width: 12px; height: 12px; stroke: var(--tc-text-on-accent); stroke-width: 1.6; stroke-dasharray: 12; stroke-dashoffset: 12; }
 .ui-dhp__check[aria-checked="true"] .ui-dhp__box { background: var(--tc-accent); box-shadow: none; }
 .ui-dhp__check[aria-checked="true"] .ui-dhp__box svg { stroke-dashoffset: 0; }
-
-/* Training: the switch pattern; the off track is --tc-switch-off (≥ 3:1), on is the accent */
-.ui-dhp__toggle { display: flex; align-items: center; gap: var(--tc-space-2-5); min-height: var(--tc-control-h-sm); }
-.ui-dhp__toggle-label { color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); cursor: pointer; }
-.ui-dhp__field[data-locked] .ui-dhp__toggle-label { color: var(--tc-text-secondary); cursor: default; }
-.ui-dhp__switch { position: relative; flex: none; width: var(--tc-switch-w); height: var(--tc-switch-h); border-radius: var(--tc-switch-radius); background: var(--tc-switch-off) !important; transition: background-color var(--tc-duration-base) var(--tc-ease-standard); }
-.ui-dhp__switch[aria-checked="true"] { background: var(--tc-switch-on) !important; }
-.ui-dhp__switch:disabled { opacity: 0.55; }
-.ui-dhp__switch span { position: absolute; top: var(--tc-space-0-5); left: var(--tc-space-0-5); width: var(--tc-switch-knob); height: var(--tc-switch-knob); border-radius: calc(var(--tc-switch-radius) - var(--tc-space-0-5)); background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
-.ui-dhp__switch[aria-checked="true"] span { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
-.ui-dhp__switch::after { content: ""; position: absolute; inset: -8px -6px; }
 
 /* ----- Deletion requests: a small status list ----- */
 .ui-dhp__deletions { display: grid; gap: var(--tc-space-1); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); }

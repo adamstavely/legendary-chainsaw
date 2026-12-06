@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: donut-chart, bar-chart, coverage-ring, citation-sections
+related: bar-chart, gauge, citation-sections, segmented-bar
 ---
 
 ## Overview
@@ -10,26 +10,34 @@ A few shares of a whole as slices. Each slice takes the next chart ink; `color-m
 largest (or `highlight`) and leaves the rest quiet. Shares are written beside the slices, outside the circle, nudged so
 none overlap – `label-mode` writes values or names instead, or nothing.
 
-The slices sweep round from twelve o'clock (`start-angle` turns them) when the chart scrolls into view; the pointed-at
-slice lifts out. Ported from ztd-charts (MIT).
+`inner-radius` (0.2 to 0.9; 0, the default, is a pie) makes it a donut: the hole holds the total, with
+`center-label` under it, and a legend lists every slice and its share. The legend sits beside the donut when there's
+room and under it when narrow (`legend` fixes it, or `legend="none"` drops it); `center-value` shows the highlighted
+slice's value, a number of the page's, or nothing instead of the total. A donut leaves the shares to its legend, so
+its slices aren't labelled unless `label-mode` says so.
+
+The slices sweep round from twelve o'clock (`start-angle` turns them) when the chart scrolls into view, a donut's
+total counting up with them; the pointed-at slice lifts out. Ported from ztd-charts (MIT).
 
 ## When to use
 
 - Two to five shares of one whole.
 - Showing that one part dominates.
+- A breakdown where the total matters as much as the parts: a donut (`inner-radius="0.62"`) for a dashboard tile.
 
 ## When not to use
 
 - Many categories, or comparing close values – use [Bar Chart](#/bar-chart).
-- A total in the middle with a legend – use [Donut Chart](#/donut-chart).
-- One share at a glance – use [Coverage Ring](#/coverage-ring).
+- One share at a glance – use [Gauge](#/gauge).
 
 ## Anatomy
 
 1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Slice** `.tc-pie__slice` – one per item, parted by the card's colour
-3. **Label** `.tc-chart__value` – each slice's share beside it
-4. **Tooltip** `.tc-chart__tip` – the item's value and share
+3. **Label** `.tc-chart__value` – each slice's share beside it (a donut's legend names and shares too)
+4. **Total** `.tc-pie__total` – a donut's number in the middle, with its label under it
+5. **Legend** `.tc-pie__swatch` – a donut's key: each item's ink, name and share
+6. **Tooltip** `.tc-chart__tip` – the item's value and share
 
 ## Appearance
 
@@ -65,11 +73,13 @@ the system's reduced-motion setting) draws everything at once.
 
 - Keep to five slices or fewer; group the rest as "Other".
 - Give values in their own unit; shares are worked out for you.
+- Write a donut's `center-label` as what's counted ("Findings"), not a sentence.
 
 ## Do
 
 - Sort with `sort` when the items have no natural order.
 - Use emphasis to make one share the point.
+- Use a donut's middle for the one number people look for.
 
 ## Don't
 
@@ -80,15 +90,18 @@ the system's reduced-motion setting) draws everything at once.
 
 ```html
 <tc-pie-chart heading="Funding by source"></tc-pie-chart>
+<!-- A donut: the total in the middle and a legend -->
+<tc-pie-chart heading="Funding by source" inner-radius="0.62" center-label="$ millions"></tc-pie-chart>
 
 <script type="module">
   import "@adamstavely/trenchcoat/pie-chart";
   import "@adamstavely/trenchcoat/tokens.css";
-  document.querySelector("tc-pie-chart").data = [
+  const data = [
     { label: "Federal grants", value: 48 },
     { label: "Foundations", value: 21 },
     { label: "Industry", value: 14 },
   ];
+  for (const el of document.querySelectorAll("tc-pie-chart")) el.data = data;
 </script>
 ```
 
@@ -103,6 +116,11 @@ const data = [
 ];
 
 export function Funding() {
-  return <PieChart title="Funding by source" data={data} />;
+  return (
+    <>
+      <PieChart title="Funding by source" data={data} />
+      <PieChart title="Funding by source" innerRadius={0.62} centerLabel="$ millions" data={data} />
+    </>
+  );
 }
 ```

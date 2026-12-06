@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: entity-timeline, place-list, fact-sheet, document-list
+related: entity-timeline, record-list, fact-sheet
 ---
 
 ## Overview
@@ -21,8 +21,8 @@ become journeys headed by their whole route and dates.
 ## When not to use
 
 - Events of every kind in order – use `entity-timeline`.
-- Where someone lives or works – use `place-list`.
-- The documents themselves – use `document-list`.
+- Where someone lives or works – use `record-list`.
+- The documents themselves – use `record-list`.
 
 ## Anatomy
 

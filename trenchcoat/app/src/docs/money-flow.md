@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: account-list, lineage-graph, breakdown-chart, data-table
+related: record-list, lineage-graph, breakdown-chart, data-table
 ---
 
 ## Overview
@@ -30,7 +30,7 @@ of every transfer.
 
 ## When not to use
 
-- The accounts themselves, with their identifiers and status – use `account-list`.
+- The accounts themselves, with their identifiers and status – use `record-list`.
 - Where an AI output came from – use `lineage-graph`.
 - Totals by category, with no flow between them – use `breakdown-chart`.
 - Thousands of transactions to sort and filter – use `data-table`.
@@ -89,7 +89,7 @@ status message, and clearing with “Selection cleared”. The table has a capti
 - Give transfers their own `currency` when they're in more than one. Amounts in different currencies are never added
   together: an entity's totals are given per currency ("out $100 + ¥10,000"), and band widths are only comparable
   within a currency.
-- Pair a selected entity with its accounts in `account-list`.
+- Pair a selected entity with its accounts in `record-list`.
 
 ## Don't
 

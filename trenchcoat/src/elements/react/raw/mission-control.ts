@@ -2,6 +2,7 @@
 import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcMissionControl, type MissionFilterChange, type TreeAgent } from "../../mission-control";
+import type { LanesOpen } from "../../agent-lanes";
 
 /** <tc-mission-control> as React sees it: every property a prop, every event an on… prop */
 export const RawMissionControl = createComponent({
@@ -11,5 +12,6 @@ export const RawMissionControl = createComponent({
   events: {
     onTcFilterChange: "tc-filter-change" as EventName<CustomEvent<MissionFilterChange>>,
     onTcSelect: "tc-select" as EventName<CustomEvent<{ agent: TreeAgent }>>,
+    onTcOpen: "tc-open" as EventName<CustomEvent<LanesOpen>>,
   },
 });

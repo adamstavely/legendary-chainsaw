@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: dumbbell-chart, line-chart, lollipop-chart, bar-chart
+related: dumbbell-chart, line-chart, bar-chart
 ---
 
 ## Overview
@@ -25,7 +25,7 @@ the chart scrolls into view and glide when the data changes. Ported from ztd-cha
 
 - Many moments in between – use [Line Chart](#/line-chart).
 - The size of each gap matters more than rank – use [Dumbbell Chart](#/dumbbell-chart).
-- One value per item – use [Lollipop Chart](#/lollipop-chart) or [Bar Chart](#/bar-chart).
+- One value per item – use [Bar Chart](#/bar-chart).
 
 ## Anatomy
 

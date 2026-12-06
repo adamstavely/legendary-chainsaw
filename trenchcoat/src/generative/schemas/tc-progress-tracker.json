@@ -59,6 +59,36 @@
       ],
       "description": "The card's width: \"compact\" (up to 340 px), \"wide\" (up to 560 px) or \"fill\" (no maximum)"
     },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ProgressGroup"
+      },
+      "description": "Collapsible sections of steps, each with its own count; when set, they're the checklist in place of `steps`"
+    },
+    "openGroups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids of the unfolded groups; unset, the tracker keeps its own (every group, or with `sequential` the first unfinished one)"
+    },
+    "sequential": {
+      "type": "boolean",
+      "description": "Steps unlock in order – one waits until the steps before it are done – and a finished group folds away"
+    },
+    "minimizable": {
+      "type": "boolean",
+      "description": "Shows a Minimize / Expand button in the header"
+    },
+    "minimized": {
+      "type": "boolean",
+      "description": "The body is folded away under the header"
+    },
+    "closable": {
+      "type": "boolean",
+      "description": "Shows a Close button in the header (fires tc-close)"
+    },
     "hideIcon": {
       "type": "boolean",
       "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
@@ -89,6 +119,22 @@
         "readonly": {
           "type": "boolean",
           "description": "Shows its state as text, not as a checkbox"
+        },
+        "description": {
+          "type": "string",
+          "description": "A line under the label – text, or a node (cloned)"
+        },
+        "action": {
+          "type": "string",
+          "description": "Button text: the step becomes a row with this button in place of a checkbox; taking it marks the step done"
+        },
+        "doneLabel": {
+          "type": "string",
+          "description": "Text once the action was taken, e.g. \"Enabled\" (default \"Done\")"
+        },
+        "primary": {
+          "type": "boolean",
+          "description": "Shows the action as the dark button – use once for the step that matters most"
         }
       },
       "required": [
@@ -104,6 +150,30 @@
         "pending"
       ],
       "description": "A step the app drives: \"failed\" (it went wrong) or \"pending\" (under way)"
+    },
+    "ProgressGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProgressStep"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "description": "A collapsible section of steps with its own count"
     }
   }
 }

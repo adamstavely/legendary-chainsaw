@@ -9,7 +9,7 @@
 Saved views as tabs above a list or table – counts, shared and default marks, rename in place, duplicate, share, set as default and delete with a confirmation, and Save changes, Save as new view and Reset when the view on screen has been edited
 
 - **Element:** `<tc-saved-views>`
-- **Size:** 13.2 KB gzip · 44.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 44.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -39,13 +39,13 @@ When the tabs don't fit, they scroll sideways with soft edges, the open one kept
 
 - A list or table people filter the same few ways every day, and want to come back to.
 - Views that a team shares – a queue everyone works from.
-- Pairing with `filter-menu` for the filters themselves, and `data-table` for the rows.
+- Pairing with `facet-sidebar` for the filters themselves, and `data-table` for the rows.
 
 ### When not to use
 
 - Fixed sections that aren't saved filters – use [Segmented Control](segmented-control.md).
 - Open documents or chats – use [Session Tabs](session-tabs.md).
-- One-off filtering that nobody saves – use [Filter Menu](filter-menu.md) on its own.
+- One-off filtering that nobody saves – use [Facet Sidebar](facet-sidebar.md) on its own.
 
 ## Anatomy
 
@@ -526,7 +526,7 @@ The views are a tablist named "Saved views"; each tab is named by its view, then
 
 ## Related
 
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 - [Session Tabs](session-tabs.md) – Open chats as tabs above a thread – status as a mark and a word, unread dots, close, drag or Alt+Shift+arrows to reorder, and a menu of the tabs scrolled out of view
 - [Bulk Action Bar](bulk-action-bar.md) – What can be done to everything selected – how many, the page's actions, Select all and Clear, a question before danger, and Undo for a few seconds afterwards

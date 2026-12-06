@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: travel-itinerary, place-list, geo-location, schedule-card
+related: travel-itinerary, record-list, geo-location, schedule-card
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ tiles wait behind **Show map tiles**, which says which site they load from.
 ## When not to use
 
 - Trips already taken, audited leg by leg – use `travel-itinerary`.
-- Places on record with no order or days – use `place-list`.
+- Places on record with no order or days – use `record-list`.
 - One location with its coordinates – use `geo-location`.
 
 ## Anatomy

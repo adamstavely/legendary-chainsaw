@@ -51,18 +51,6 @@
      "value": "2"
     },
     {
-     "name": "--tc-region-dach-chevron",
-     "value": "light-dark(#737373, #8f8f8f)"
-    },
-    {
-     "name": "--tc-region-dach-menu-shadow",
-     "value": "light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4))"
-    },
-    {
-     "name": "--tc-region-dach-menu-shadow-near",
-     "value": "light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35))"
-    },
-    {
      "name": "--tc-region-dach-drop",
      "value": "light-dark(rgba(31, 33, 40, 0.07), rgba(0, 0, 0, 0.45))"
     },
@@ -85,44 +73,11 @@
     }
    ],
    "tokens": [
-    "--tc-border-default",
-    "--tc-control-font-size",
-    "--tc-control-font-weight",
-    "--tc-control-h-sm",
-    "--tc-control-px-md",
-    "--tc-duration-base",
-    "--tc-duration-fast",
-    "--tc-duration-moderate",
-    "--tc-duration-quick",
     "--tc-duration-slow",
-    "--tc-duration-slower",
     "--tc-duration-slowest",
-    "--tc-ease-decelerate",
-    "--tc-ease-emphasized",
     "--tc-ease-in",
     "--tc-ease-out",
-    "--tc-ease-spring",
-    "--tc-focus-ring",
-    "--tc-focus-ring-offset",
-    "--tc-focus-ring-width",
-    "--tc-font-weight-medium",
-    "--tc-line-height-none",
-    "--tc-line-height-snug",
-    "--tc-menu-bg",
-    "--tc-menu-item-font-size",
-    "--tc-menu-item-hover",
-    "--tc-menu-item-px",
-    "--tc-menu-item-radius",
-    "--tc-menu-padding",
-    "--tc-menu-radius",
-    "--tc-radius-full",
-    "--tc-region-dach-morph",
-    "--tc-shadow-control",
-    "--tc-space-1",
-    "--tc-space-2",
-    "--tc-space-3",
-    "--tc-surface-overlay",
-    "--tc-text-primary"
+    "--tc-space-3"
    ]
   }
  ],
@@ -269,7 +224,7 @@
     "progressive": false,
     "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
     "via": [
-     "itself"
+     "select"
     ]
    },
    {
@@ -286,7 +241,7 @@
     "progressive": false,
     "why": "Focus rings for keyboard users.",
     "via": [
-     "itself",
+     "select",
      "internal/kit"
     ]
    },
@@ -320,6 +275,22 @@
     "progressive": false,
     "via": [
      "itself"
+    ]
+   },
+   {
+    "id": "individual-transforms",
+    "name": "translate, scale and rotate properties",
+    "bcd": "css.properties.translate",
+    "versions": {
+     "chrome": "104",
+     "edge": "104",
+     "firefox": "72",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "select"
     ]
    },
    {
@@ -374,6 +345,23 @@
     ]
    },
    {
+    "id": "starting-style",
+    "name": "@starting-style",
+    "bcd": "css.at-rules.starting-style",
+    "versions": {
+     "chrome": "117",
+     "edge": "117",
+     "firefox": "129",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": true,
+    "without": "Parts appear without their entry transition.",
+    "via": [
+     "select"
+    ]
+   },
+   {
     "id": "adopted-stylesheets",
     "name": "adoptedStyleSheets",
     "bcd": "api.Document.adoptedStyleSheets",
@@ -404,9 +392,27 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
+     "select",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "overscroll-contain",
+    "name": "overscroll-behavior: contain",
+    "bcd": "css.properties.overscroll-behavior.contain",
+    "versions": {
+     "chrome": "63",
+     "edge": "18",
+     "firefox": "59",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "Scrolling past the end of a list carries on scrolling the page.",
+    "via": [
+     "select"
     ]
    }
   ]
@@ -415,7 +421,9 @@
   "timers": [
    "setTimeout"
   ],
-  "frames": [],
+  "frames": [
+   "requestAnimationFrame (select)"
+  ],
   "animations": 0,
   "observers": [
    "ResizeObserver",
@@ -425,7 +433,8 @@
   ],
   "clock": [],
   "listeners": [
-   "document pointerdown",
+   "document pointerdown (select)",
+   "window resize (select)",
    "document visibilitychange (internal/controllers › OnScreenController)"
   ],
   "pauses": {
@@ -438,13 +447,14 @@
    ],
    "reducedMotion": [
     "CSS",
+    "CSS (select)",
     "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 81187,
-  "gzip": 29692
+  "min": 89180,
+  "gzip": 31935
  }
 }

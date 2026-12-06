@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { ChipLineController, FACET_WINDOW_FROM, FacetWindows, facetChips, facetCss, facetHints, facetInputs } from "./internal/facets";
 
 /*
  * <tc-facet-sidebar> – the filters beside search results, each with how many results it would leave. Facets are
@@ -16,6 +17,11 @@ import { cardHead } from "./internal/card-head";
  *   · the range's thumbs are sliders: arrow keys step, Shift for ten steps, Home / End to the ends, or drag
  *   · `search-label` adds a search box above the filters, for the results' own text: each keystroke fires
  *     tc-query-change ({ query }) and the page does the searching; Clear all empties it too
+ *   · ↑ / ↓ / Home / End move across a checkbox facet's options; a facet listing more than 60 draws only the ones
+ *     near the viewport (RowWindowController)
+ *   · with `name`, the filters are submitted with the surrounding form as hidden inputs: `name[facetId]` per picked
+ *     option, `name[facetId][min]` / `[max]` for a range, `name[facetId][from]` / `[to]` for a date
+ *   · The chips stay on one line – as many as fit, "+N" for the rest; `hints` adds a row of key hints
  * One white card, the header its first row.
  *
  *   <tc-facet-sidebar .facets=${[{ id: "kind", label: "Kind", type: "checkbox", options: [{ value: "doc", label: "Documents", count: 12 }] }]}></tc-facet-sidebar>
@@ -33,6 +39,8 @@ export type Facet = {
   max?: number;
   /** The range's step (1) */
   step?: number;
+  /** Put in front of the facet's chips, e.g. "Score: " → "Score: 80–90"; a range or date chip uses it in place of "Label: " */
+  chipPrefix?: string;
   /** What the range counts, after its numbers: "px", "pages", "%" */
   unit?: string;
 };
@@ -53,7 +61,6 @@ const filterGlyph = svg`<line x1="21" x2="14" y1="4" y2="4"></line><line x1="10"
 const lucide = (size: number, body: ReturnType<typeof svg>, cls = "") =>
   html`<svg class=${cls || nothing} width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const chevron = () => lucide(14, svg`<path d="m6 9 6 6 6-6"></path>`, "ui-fct__chevron");
-const xIcon = () => lucide(12, svg`<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>`);
 const searchIcon = () => lucide(14, svg`<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>`);
 const tick = () => html`<svg class="ui-fct__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>`;
 
@@ -98,12 +105,18 @@ export class TcFacetSidebar extends TcElement {
   @property({ attribute: "search-label" }) accessor searchLabel: string | undefined = undefined;
   /** The search box's text. Changed by the user, firing tc-query-change */
   @property() accessor query = "";
+  /** Name for native form submission: hidden inputs named `name[facetId]` (see above); unset, nothing is submitted */
+  @property() accessor name = "";
+  /** Show a row of keyboard hints under the filters (the card's last row) */
+  @property({ type: Boolean }) accessor hints = false;
 
   @state() private accessor expanded = new Set<string>();
   @state() private accessor searches: Record<string, string> = {};
   @state() private accessor announce = "";
 
   private uid = `tc-fct-${++uidCount}`;
+  private line = new ChipLineController(this, "fct");
+  private wins = new FacetWindows(this, "fct");
   private drag: { facet: Facet; end: 0 | 1 } | null = null;
   /** Where focus goes once a removed chip (its index) or Clear all ("all") has gone – here, or when a page that controls `value` applies it */
   private refocus: number | "all" | null = null;
@@ -114,10 +127,13 @@ export class TcFacetSidebar extends TcElement {
       const ids = new Set(this.facets.map((f) => f.id));
       this.expanded = new Set([...this.expanded].filter((id) => ids.has(id)));
     }
+    // A row window for each facet long enough to need one
+    this.wins.sync(new Map(this.facets.filter((f) => f.type !== "range" && f.type !== "date" && (f.options?.length ?? 0) > FACET_WINDOW_FROM).map((f) => [f.id, () => this.listOf(f).shown.length])));
   }
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    this.line.sync(true, this.chips.map((c) => c.label).join("|"));
     if (changed.has("value") && this.refocus !== null) {
       const at = this.refocus;
       this.refocus = null;
@@ -151,13 +167,30 @@ export class TcFacetSidebar extends TcElement {
       if (f.type === "range") {
         const [lo, hi] = v as [number, number];
         const n = (x: number) => new Intl.NumberFormat(this.locale).format(x);
-        out.push({ facet: f, label: `${f.label}: ${f.unit ? this.fmt(hi, f).replace(n(hi), `${n(lo)}–${n(hi)}`) : `${n(lo)}–${n(hi)}`}` });
+        out.push({ facet: f, label: `${f.chipPrefix ?? `${f.label}: `}${f.unit ? this.fmt(hi, f).replace(n(hi), `${n(lo)}–${n(hi)}`) : `${n(lo)}–${n(hi)}`}` });
       } else if (f.type === "date") {
         const d = v as { from?: string; to?: string };
-        out.push({ facet: f, label: `${f.label}: ${d.from && d.to ? `${d.from} – ${d.to}` : d.from ? `from ${d.from}` : `to ${d.to}`}` });
+        out.push({ facet: f, label: `${f.chipPrefix ?? `${f.label}: `}${d.from && d.to ? `${d.from} – ${d.to}` : d.from ? `from ${d.from}` : `to ${d.to}`}` });
       } else {
-        for (const val of v as string[]) out.push({ facet: f, label: f.options?.find((o) => o.value === val)?.label ?? val, option: val });
+        for (const val of v as string[]) out.push({ facet: f, label: `${f.chipPrefix ?? ""}${f.options?.find((o) => o.value === val)?.label ?? val}`, option: val });
       }
+    }
+    return out;
+  }
+
+  /** What a form submits, as [path after the name, value] */
+  private formEntries(): [string, string][] {
+    const out: [string, string][] = [];
+    for (const f of this.facets) {
+      const v = this.value[f.id];
+      if (!facetActive(f, v)) continue;
+      if (f.type === "range") (v as [number, number]).forEach((n, i) => out.push([`[${f.id}][${i ? "max" : "min"}]`, String(n)]));
+      else if (f.type === "date") {
+        const d = v as { from?: string; to?: string };
+        if (d.from) out.push([`[${f.id}][from]`, d.from]);
+        if (d.to) out.push([`[${f.id}][to]`, d.to]);
+      }
+      else for (const o of v as string[]) out.push([`[${f.id}]`, o]);
     }
     return out;
   }
@@ -295,7 +328,8 @@ export class TcFacetSidebar extends TcElement {
 
   /* ---------- Rendering ---------- */
 
-  private renderChoices(f: Facet): TemplateResult {
+  /** A checkbox or radio facet's options: the ones its search matches, and the ones shown */
+  private listOf(f: Facet) {
     const picked = this.facetValue(f) as string[];
     const all = f.options ?? [];
     const q = (this.searches[f.id] ?? "").trim().toLowerCase();
@@ -303,7 +337,13 @@ export class TcFacetSidebar extends TcElement {
     const open = this.expanded.has(f.id) || !!q;
     // Picked options always show, even past the cut
     const shown = open ? matching : matching.filter((o, i) => i < this.showCount || picked.includes(o.value));
+    return { picked, all, q, matching, shown };
+  }
+
+  private renderChoices(f: Facet): TemplateResult {
+    const { picked, all, q, matching, shown } = this.listOf(f);
     const hiddenCount = matching.length - shown.length;
+    // The boxes group by this name, but stay out of any form (form= names no form): `name` submits hidden inputs instead
     const name = `${this.uid}-${f.id}`;
     const fmtCount = (n: number) => new Intl.NumberFormat(this.locale).format(n);
     return html`
@@ -321,13 +361,21 @@ export class TcFacetSidebar extends TcElement {
           </label>`
         : nothing}
       ${shown.length
-        ? html`<div class="ui-fct__options" role=${f.type === "radio" ? "radiogroup" : "group"} aria-label=${f.label}>
-            ${shown.map((o) => {
+        ? html`<div
+            class="ui-fct__options"
+            role=${f.type === "radio" ? "radiogroup" : "group"}
+            aria-label=${f.label}
+            data-list=${f.id}
+            @focusin=${this.wins.track}
+            @focusout=${this.wins.track}
+            @keydown=${(e: KeyboardEvent) => f.type !== "radio" && this.wins.key(e, shown.length)}
+          >
+            ${this.wins.rows(f.id, shown, (o, i) => {
               const on = picked.includes(o.value);
-              return html`<div class="ui-fct__option" ?data-empty=${o.count === 0 && !on}>
+              return html`<div class="ui-fct__option" data-index=${i} ?data-empty=${o.count === 0 && !on}>
                 <label class="ui-fct__option-label">
                   <span class="ui-fct__box" data-type=${f.type}>
-                    <input type=${f.type === "radio" ? "radio" : "checkbox"} name=${name} .checked=${live(on)} @change=${() => this.toggleOption(f, o)} @click=${(e: Event) => {
+                    <input type=${f.type === "radio" ? "radio" : "checkbox"} name=${name} form=${`${this.uid}-own`} .checked=${live(on)} @change=${() => this.toggleOption(f, o)} @click=${(e: Event) => {
                       // A radio that's already on turns off when clicked again – "any"
                       if (f.type === "radio" && on) {
                         e.preventDefault();
@@ -477,125 +525,21 @@ export class TcFacetSidebar extends TcElement {
               />
             </label>`
           : nothing}
-        ${chips.length
-          ? html`<ul class="ui-fct__chips" aria-label="Filters in use">
-              ${chips.map(
-                (c, i) => html`<li class="ui-fct__chip">
-                  <span>${c.label}</span>
-                  <button type="button" class="ui-fct__chip-x" @click=${() => this.removeChip(c, i)}>${xIcon()}<span class="tc-sr-only">Remove ${c.label}</span></button>
-                </li>`,
-              )}
-            </ul>`
-          : nothing}
+        ${facetChips(
+          "fct",
+          chips.map((c, i) => ({ key: `${c.facet.id}:${c.option ?? ""}`, label: c.label, remove: () => this.removeChip(c, i) })),
+          this.line,
+        )}
         ${this.facets.map((f) => this.renderFacet(f))}
         ${this.facets.length ? nothing : html`<p class="ui-fct__none">No filters for these results.</p>`}
+        ${this.hints ? facetHints("fct") : nothing}
       </div>
+      ${this.hints && false ? facetHints("fct") : nothing}
+      ${facetInputs(this.name, this.formEntries())}
     `;
   }
 
-  static override css = /* css */ `
-[data-ui="fct"] {
-  --tc-fct-thumb: var(--tc-space-4);
-  position: relative;
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-[data-ui="fct"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-.ui-fct__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
-[data-ui="fct"] *, [data-ui="fct"] *::before, [data-ui="fct"] *::after { box-sizing: border-box; }
-:where([data-ui="fct"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-[data-ui="fct"] :is(button, [tabindex]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-ui="fct"]) :is(h4, p, ul) { margin: 0; padding: 0; }
-[data-ui="fct"] ul { list-style: none; }
-[data-ui="fct"] svg { display: block; flex: none; }
-.ui-fct__clear { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-accent-text); }
-.ui-fct__clear:hover { text-decoration: underline; text-underline-offset: var(--tc-space-0-5); }
-/* ----- The search box, above the filters: a white field the size of the page's own, not a facet's sunken one ----- */
-.ui-fct__query { margin: var(--tc-space-3) var(--tc-space-3) 0; }
-.ui-fct__query + .ui-fct__chips { padding-top: var(--tc-space-2); }
-.ui-fct__query .ui-fct__search-input { height: var(--tc-field-h); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font-size: var(--tc-field-font-size); }
-.ui-fct__query .ui-fct__search-input:hover { box-shadow: var(--tc-field-shadow-hover); }
-.ui-fct__query .ui-fct__search-input:focus-visible { box-shadow: var(--tc-field-shadow-focus); }
-/* ----- Chips ----- */
-.ui-fct__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-1); }
-.ui-fct__chip { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); min-height: var(--tc-pill-h-lg); padding: 0 var(--tc-space-0-5) 0 var(--tc-space-2-5); border-radius: var(--tc-radius-full); background: var(--tc-fill-selected); font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); animation: ui-fct-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-.ui-fct__chip-x { display: grid; place-items: center; width: var(--tc-space-5); height: var(--tc-space-5); border-radius: var(--tc-radius-full); color: var(--tc-icon-muted); }
-.ui-fct__chip-x:hover { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
-/* ----- Facets ----- */
-.ui-fct__facet { padding: 0 var(--tc-space-2); }
-.ui-fct__facet + .ui-fct__facet { border-top: var(--tc-hairline) solid var(--tc-divider); }
-.ui-fct__toggle { display: flex; align-items: center; gap: var(--tc-space-2); width: 100%; min-height: var(--tc-control-h-md); padding: var(--tc-space-1) var(--tc-space-1-5); border-radius: var(--tc-menu-item-radius); text-align: left; }
-.ui-fct__toggle:hover { background: var(--tc-menu-item-hover); }
-.ui-fct__facet-name { flex: 1; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); }
-.ui-fct__badge { display: inline-grid; place-items: center; min-width: var(--tc-space-5); height: var(--tc-pill-h); padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-full); background: var(--tc-accent); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-on-accent); font-variant-numeric: tabular-nums; }
-.ui-fct__chevron { color: var(--tc-icon-muted); transition: transform var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-fct__facet:not([data-open]) .ui-fct__chevron { transform: rotate(-90deg); }
-.ui-fct__body { display: grid; gap: var(--tc-space-1); padding: 0 var(--tc-space-1-5) var(--tc-space-3); }
-/* Search within a long facet */
-.ui-fct__search { position: relative; display: block; margin-bottom: var(--tc-space-1); }
-.ui-fct__search-icon { position: absolute; top: 50%; left: var(--tc-space-2-5); color: var(--tc-icon-muted); transform: translateY(-50%); pointer-events: none; }
-.ui-fct__search-input { width: 100%; height: var(--tc-control-h-sm); padding: 0 var(--tc-field-px) 0 calc(var(--tc-space-2-5) + var(--tc-space-5)); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-fill-subtle); font: inherit; font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); outline: none; }
-.ui-fct__search-input::placeholder { color: var(--tc-text-placeholder); }
-.ui-fct__search-input::-webkit-search-cancel-button { display: none; }
-.ui-fct__search-input:focus-visible { background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow-focus); }
-/* Options */
-.ui-fct__options { display: grid; grid-template-columns: minmax(0, 1fr); }
-.ui-fct__option-label { display: flex; align-items: center; gap: var(--tc-space-2-5); min-height: var(--tc-control-h-sm); padding: 0 var(--tc-space-1); border-radius: var(--tc-menu-item-radius); font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); cursor: pointer; }
-.ui-fct__option-label:hover { background: var(--tc-menu-item-hover); }
-.ui-fct__option-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-fct__option-count { flex: none; font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-/* An option no result has: dimmed with colour, still pickable */
-.ui-fct__option[data-empty] .ui-fct__option-text { color: var(--tc-text-muted); }
-.ui-fct__box { display: grid; flex: none; }
-.ui-fct__box > * { grid-area: 1 / 1; }
-.ui-fct__box input { width: var(--tc-space-4); height: var(--tc-space-4); margin: 0; border-radius: var(--tc-radius-xs); background: var(--tc-surface-control); box-shadow: inset 0 0 0 1px var(--tc-border-control); appearance: none; cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-fct__box[data-type="radio"] input { border-radius: var(--tc-radius-full); }
-.ui-fct__box input:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
-.ui-fct__box input:checked { background: var(--tc-surface-inverse); box-shadow: inset 0 0 0 1px var(--tc-surface-inverse); }
-.ui-fct__box input:checked { background: var(--tc-accent); box-shadow: inset 0 0 0 1px var(--tc-accent); }
-.ui-fct__box input:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-.ui-fct__tick { place-self: center; width: var(--tc-space-3); height: var(--tc-space-3); fill: none; stroke: var(--tc-text-on-inverse); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; pointer-events: none; transition: stroke-dashoffset var(--tc-duration-moderate) var(--tc-ease-move); }
-.ui-fct__tick { stroke: var(--tc-text-on-accent); }
-.ui-fct__box input:checked + .ui-fct__tick { stroke-dashoffset: 0; }
-.ui-fct__dot { place-self: center; width: var(--tc-space-1-5); height: var(--tc-space-1-5); border-radius: var(--tc-radius-full); background: var(--tc-text-on-inverse); transform: scale(0); pointer-events: none; transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
-.ui-fct__dot { background: var(--tc-text-on-accent); }
-.ui-fct__box input:checked + .ui-fct__dot { transform: scale(1); }
-.ui-fct__more { justify-self: start; margin-top: var(--tc-space-0-5); padding: var(--tc-space-0-5) var(--tc-space-1); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-accent-text); }
-.ui-fct__more:hover { text-decoration: underline; text-underline-offset: var(--tc-space-0-5); }
-.ui-fct__none { padding: var(--tc-space-2) var(--tc-space-1); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-/* ----- Range and date ----- */
-.ui-fct__range { display: grid; gap: var(--tc-space-3); padding-top: var(--tc-space-2); }
-.ui-fct__slider { position: relative; height: var(--tc-fct-thumb); margin: 0 calc(var(--tc-fct-thumb) / 2); touch-action: none; cursor: pointer; }
-.ui-fct__track { position: absolute; top: 50%; left: 0; right: 0; height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); transform: translateY(-50%); }
-.ui-fct__fill { position: absolute; top: 0; bottom: 0; border-radius: inherit; background: var(--tc-accent); }
-.ui-fct__thumb { position: absolute; top: 50%; width: var(--tc-fct-thumb); height: var(--tc-fct-thumb); border-radius: var(--tc-radius-full); background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control), 0 0 0 1px var(--tc-border-control); transform: translate(-50%, -50%); cursor: grab; touch-action: none; }
-.ui-fct__thumb:active { cursor: grabbing; }
-.ui-fct__nums { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tc-space-2); }
-.ui-fct__num { position: relative; display: grid; gap: var(--tc-space-0-5); min-width: 0; }
-.ui-fct__num-label { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
-.ui-fct__num input { width: 100%; min-width: 0; height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; outline: none; }
-.ui-fct__num input:focus-visible { box-shadow: var(--tc-field-shadow-focus); }
-.ui-fct__num input::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: pointer; }
-.ui-fct__unit { position: absolute; right: var(--tc-space-6); bottom: calc((var(--tc-control-h-sm) - var(--tc-line-height-normal) * var(--tc-font-size-xs)) / 2); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); pointer-events: none; }
-@keyframes ui-fct-in { from { opacity: 0; transform: scale(0.96); } }
-@media (forced-colors: active) {
-  .ui-fct__box input { border: 1px solid ButtonText; }
-  .ui-fct__box input:checked { background: Highlight; }
-  .ui-fct__tick { stroke: HighlightText; }
-  .ui-fct__fill { background: Highlight; }
-  .ui-fct__thumb { border: 1px solid ButtonText; }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-ui="fct"] *, [data-ui="fct"] *::before, [data-ui="fct"] *::after { animation: none !important; transition: none !important; }
-}
-`;
+  static override css = facetCss;
 }
 
 if (!customElements.get("tc-facet-sidebar")) customElements.define("tc-facet-sidebar", TcFacetSidebar);

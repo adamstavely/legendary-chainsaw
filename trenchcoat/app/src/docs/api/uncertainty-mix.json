@@ -284,6 +284,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -302,7 +303,25 @@
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
      "itself",
-     "breakdown-chart"
+     "breakdown-chart",
+     "internal/breakdown/ranked"
+    ]
+   },
+   {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "select"
     ]
    },
    {
@@ -320,7 +339,10 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "breakdown-chart",
-     "internal/kit"
+     "select",
+     "internal/kit",
+     "internal/breakdown/ranked",
+     "sparkline"
     ]
    },
    {
@@ -340,6 +362,22 @@
     ]
    },
    {
+    "id": "individual-transforms",
+    "name": "translate, scale and rotate properties",
+    "bcd": "css.properties.translate",
+    "versions": {
+     "chrome": "104",
+     "edge": "104",
+     "firefox": "72",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "select"
+    ]
+   },
+   {
     "id": "is-where",
     "name": ":is() and :where()",
     "bcd": "css.selectors.where",
@@ -355,6 +393,7 @@
     "via": [
      "breakdown-chart",
      "internal/base",
+     "internal/breakdown/ranked",
      "tokens.css"
     ]
    },
@@ -393,6 +432,23 @@
     ]
    },
    {
+    "id": "starting-style",
+    "name": "@starting-style",
+    "bcd": "css.at-rules.starting-style",
+    "versions": {
+     "chrome": "117",
+     "edge": "117",
+     "firefox": "129",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": true,
+    "without": "Parts appear without their entry transition.",
+    "via": [
+     "select"
+    ]
+   },
+   {
     "id": "adopted-stylesheets",
     "name": "adoptedStyleSheets",
     "bcd": "api.Document.adoptedStyleSheets",
@@ -424,9 +480,29 @@
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
      "itself",
+     "select",
      "internal/card-head",
      "internal/kit",
+     "internal/breakdown/ranked",
+     "sparkline",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "overscroll-contain",
+    "name": "overscroll-behavior: contain",
+    "bcd": "css.properties.overscroll-behavior.contain",
+    "versions": {
+     "chrome": "63",
+     "edge": "18",
+     "firefox": "59",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "Scrolling past the end of a list carries on scrolling the page.",
+    "via": [
+     "select"
     ]
    }
   ]
@@ -434,6 +510,7 @@
  "runtime": {
   "timers": [],
   "frames": [
+   "requestAnimationFrame (select)",
    "requestAnimationFrame, cancelled (internal/controllers › SmoothHeightController)"
   ],
   "animations": 0,
@@ -446,7 +523,8 @@
   "clock": [],
   "listeners": [
    "document keydown (breakdown-chart)",
-   "window pointerdown (breakdown-chart)"
+   "document pointerdown (select)",
+   "window resize (select)"
   ],
   "pauses": {
    "offscreen": [],
@@ -454,13 +532,16 @@
    "reducedMotion": [
     "CSS",
     "CSS (breakdown-chart)",
-    "CSS (internal/kit › kitCss)"
+    "CSS (select)",
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/breakdown/ranked)",
+    "CSS (sparkline)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 50535,
-  "gzip": 14632
+  "min": 86715,
+  "gzip": 24767
  }
 }

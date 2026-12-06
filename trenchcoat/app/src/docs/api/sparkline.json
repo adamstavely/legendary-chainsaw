@@ -177,6 +177,11 @@
     {
      "name": "--tc-spk-stroke",
      "value": "1.5px"
+    },
+    {
+     "name": "--tc-spk-ref-ink",
+     "value": "var(--tc-text-muted)",
+     "fallback": true
     }
    ],
    "tokens": [
@@ -475,7 +480,7 @@
   "windowed": false
  },
  "size": {
-  "min": 23998,
-  "gzip": 8138
+  "min": 24021,
+  "gzip": 8145
  }
 }

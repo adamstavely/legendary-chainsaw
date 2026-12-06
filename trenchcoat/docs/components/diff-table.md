@@ -9,7 +9,7 @@
 An AI's proposed edits to a table, reviewed in place – old values struck and new ones marked, added and removed rows, accept or reject per edit, per row or all, undo, a popover with the reason, and edits that sweep in while streaming
 
 - **Element:** `<tc-diff-table>`
-- **Size:** 12.5 KB gzip · 39.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.5 KB gzip · 39.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -466,7 +466,7 @@ named after the row and column.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -492,11 +492,11 @@ named after the row and column.
 | --- | --- | --- |
 | First render | **1.5 ms** | the gallery demo's data, 241 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of rows replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.5 ms | rows: first render, 1,724 nodes; update 1.3 ms |
-| 1,000 items | 55 ms | rows: first render, 16,237 nodes; update 7.8 ms |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.7 ms | rows: first render, 1,724 nodes; update 1.3 ms |
+| 1,000 items | 57 ms | rows: first render, 16,237 nodes; update 8.1 ms |
 
-1,000 items of rows: 55 ms. It renders every item, so a first render passes 50 ms (a long task) at about 910 items – page or filter longer lists.
+1,000 items of rows: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

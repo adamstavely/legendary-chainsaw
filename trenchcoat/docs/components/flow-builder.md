@@ -9,7 +9,7 @@
 An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
 
 - **Element:** `<tc-flow-builder>`
-- **Size:** 28.5 KB gzip · 101.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.5 KB gzip · 101.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

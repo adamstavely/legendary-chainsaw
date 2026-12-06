@@ -288,7 +288,7 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -312,11 +312,11 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of prompts replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | prompts: first render, 117 nodes; update 0.2 ms |
-| 1,000 items | 2.1 ms | prompts: first render, 117 nodes; update 0.4 ms |
+| First render | **2.6 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of prompts replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.6 ms | prompts: first render, 117 nodes; update 0.3 ms |
+| 1,000 items | 2.4 ms | prompts: first render, 117 nodes; update 0.3 ms |
 
 What it renders doesn't grow with prompts (tested to 1,000 items).
 
@@ -324,7 +324,7 @@ What it renders doesn't grow with prompts (tested to 1,000 items).
 
 ### Runtime
 
-- At rest with the demo's data: **51 frames/s** on screen, **0 timer callbacks/s** scrolled away, **nothing** under reduced motion (measured).
+- At rest with the demo's data: **47 frames/s** on screen, **0 timer callbacks/s** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled`.
 - Timers: `setTimeout`.
 - 5 infinite CSS animations.

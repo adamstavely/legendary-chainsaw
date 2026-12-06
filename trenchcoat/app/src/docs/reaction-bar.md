@@ -1,7 +1,7 @@
 ---
 pattern: button
 status: stable
-related: message-actions, comment-thread, project-card
+related: message-actions, comment-thread, work-item
 ---
 
 ## Overview

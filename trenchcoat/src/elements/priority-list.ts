@@ -5,7 +5,8 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { safeMediaUrl } from "./internal/safe-media";
-import { hasTrend, trendLine } from "./internal/trend-line";
+import { hasTrend, trendValue } from "./internal/trend-line";
+import "./sparkline";
 
 /*
  * <tc-priority-list> – a portfolio's topics or projects by priority. Each row has a priority badge (1 is the top tier,
@@ -85,6 +86,7 @@ export const defaultPriorityTiers: Record<number, string> = { 1: "Top priority",
 /** The healths' names used when the page gives none */
 export const defaultPriorityHealthLabels: Record<PriorityHealth, string> = { "at-risk": "At risk", watch: "Watch", "on-track": "On track" };
 let uidCount = 0;
+
 
 
 /**
@@ -261,7 +263,7 @@ export class TcPriorityList extends TcElement {
             : html`<span class="ui-prl__sr">. ${this.health(item.health)}</span>`}
         </span>
         ${this.shows("momentum") ? html`<span class="ui-prl__cell ui-prl__momentum" data-dir=${dir}>
-          ${hasTrend(item.trend) ? html`<svg class="ui-prl__spark" viewBox="0 0 64 20" aria-hidden="true">${trendLine(item.trend ?? [], "ui-prl__spark-lone")}</svg>` : html`<span class="ui-prl__spark" data-none aria-hidden="true"></span>`}
+          ${hasTrend(item.trend) ? html`<tc-sparkline class="ui-prl__spark" aria-hidden="true" .values=${(item.trend ?? []).map((v) => (Number.isFinite(trendValue(v)) ? trendValue(v) : null))}></tc-sparkline>` : html`<span class="ui-prl__spark" data-none aria-hidden="true"></span>`}
           ${change === undefined
             ? nothing
             : html`<span class="ui-prl__change"><span class="ui-prl__sr">. ${this.momentumLabel} ${sayChange}</span><span aria-hidden="true">${dir === "up" ? "▲" : dir === "down" ? "▼" : "–"}&#8202;${this.pct(Math.abs(change))}</span></span>`}
@@ -454,11 +456,10 @@ export class TcPriorityList extends TcElement {
 .ui-prl__momentum { display: flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-muted); }
 .ui-prl__momentum[data-dir="up"] { color: var(--tc-status-success-fg); }
 .ui-prl__momentum[data-dir="down"] { color: var(--tc-status-danger-fg); }
-.ui-prl__spark { width: 52px; height: 20px; overflow: visible; }
+.ui-prl__spark { width: 52px; height: 20px; }
+tc-sparkline.ui-prl__spark { display: block; flex: none; --tc-spk-w: 52px; --tc-spk-h: 20px; --tc-spk-ink: currentColor; }
 /* A row without a trend keeps the line's room when others have one, so every change lines up after the lines */
 .ui-prl__card:not([data-sparks]) .ui-prl__spark[data-none] { display: none; }
-.ui-prl__spark polyline { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.ui-prl__spark circle { fill: currentColor; }
 .ui-prl__change { font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* Coverage: its share over a slim bar, in the danger colour when it's low */
 .ui-prl__coverage { display: grid; gap: var(--tc-space-1); }

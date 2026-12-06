@@ -1,14 +1,14 @@
 import * as React from "react";
-import { type BackgroundTasksNotify, type BackgroundTasksNotifyChange, type BackgroundTask, type BackgroundTaskActionDetail, type BackgroundTasksClearDetail, type BackgroundTasksOpenChange } from "../background-tasks";
+import { type BackgroundTasksNotify, type BackgroundTasksNotifyChange, type BackgroundTask, type BackgroundTaskActionDetail, type BackgroundTasksClearDetail, type BackgroundTasksOpenChange, type BackgroundTaskAgentDetail, type BackgroundTaskAgentAction } from "../background-tasks";
 import { h, useControlled } from "./internal";
 import { RawBackgroundTasks } from "./raw/background-tasks";
 
-export type { BackgroundTask, BackgroundTaskKind, BackgroundTaskStatus, BackgroundTasksLayout, BackgroundTasksNotify, BackgroundTasksNotifyChange } from "../background-tasks";
+export type { BackgroundTask, BackgroundTaskAgentAction, BackgroundTaskAgentDetail, BackgroundTaskKind, BackgroundTaskStatus, BackgroundTasksLayout, BackgroundTasksNotify, BackgroundTasksNotifyChange } from "../background-tasks";
 
 type RawProps = React.ComponentProps<typeof RawBackgroundTasks>;
 
 /** What changed the list: an action and the task it touched (none for clear) */
-export type BackgroundTasksChange = { action: "cancel" | "retry" | "clear"; task?: BackgroundTask; cleared?: BackgroundTask[] };
+export type BackgroundTasksChange = { action: "cancel" | "retry" | "clear" | "pause" | "resume"; task?: BackgroundTask; cleared?: BackgroundTask[] };
 
 export type BackgroundTasksOwnProps = {
   /** The panel's title, and the start of the indicator's name – "Background tasks" by default */
@@ -17,7 +17,7 @@ export type BackgroundTasksOwnProps = {
   tasks?: BackgroundTask[];
   /** The tasks when uncontrolled – the component applies Cancel, Retry and Clear finished itself */
   defaultTasks?: BackgroundTask[];
-  /** Called with the list as it is after Cancel, Retry or Clear finished, and what happened */
+  /** Called with the list as it is after Cancel, Retry, Pause, Resume or Clear finished, and what happened */
   onTasksChange?: (tasks: BackgroundTask[], change: BackgroundTasksChange) => void;
   /** Cancel was chosen on a running or queued task */
   onCancel?: (task: BackgroundTask) => void;
@@ -25,6 +25,8 @@ export type BackgroundTasksOwnProps = {
   onRetry?: (task: BackgroundTask) => void;
   /** Open was chosen on a done task; return false to stop a `result.href` link being followed */
   onOpen?: (task: BackgroundTask) => boolean | void;
+  /** Review, Stop, Pause or Resume was chosen; return false to keep the panel open and the task's status */
+  onTaskAction?: (action: BackgroundTaskAgentAction, task: BackgroundTask) => boolean | void;
   /** Clear finished was chosen, with the done and failed tasks it removes */
   onClearFinished?: (cleared: BackgroundTask[]) => void;
   /** Whether the indicator's panel is open. Controlled when defined */
@@ -46,7 +48,7 @@ export type BackgroundTasksOwnProps = {
   /** A watched task finished */
   onNotify?: (task: BackgroundTask, status: "done" | "failed", channels?: string[]) => void;
 };
-type Wrapped = keyof BackgroundTasksOwnProps | "heading" | "onTcTaskCancel" | "onTcTaskRetry" | "onTcTaskOpen" | "onTcClearFinished" | "onTcOpenChange" | "onTcNotifyChange" | "onTcNotify" | "children";
+type Wrapped = keyof BackgroundTasksOwnProps | "heading" | "onTcTaskCancel" | "onTcTaskRetry" | "onTcTaskOpen" | "onTcClearFinished" | "onTcTaskAction" | "onTcOpenChange" | "onTcNotifyChange" | "onTcNotify" | "children";
 export type BackgroundTasksProps = Omit<RawProps, Wrapped> & BackgroundTasksOwnProps;
 
 const NONE: BackgroundTask[] = [];
@@ -54,7 +56,7 @@ const NONE: BackgroundTask[] = [];
 const NO_IDS: string[] = [];
 const NO_VIA: Record<string, string[]> = {};
 
-export function BackgroundTasks({ title, tasks, defaultTasks = NONE, onTasksChange, onCancel, onRetry, onOpen, onClearFinished, open, defaultOpen = false, onOpenChange, notify, defaultNotify = NO_IDS, notifyVia, defaultNotifyVia = NO_VIA, onNotifyChange, onNotify, ...props }: BackgroundTasksProps) {
+export function BackgroundTasks({ title, tasks, defaultTasks = NONE, onTasksChange, onCancel, onRetry, onOpen, onTaskAction, onClearFinished, open, defaultOpen = false, onOpenChange, notify, defaultNotify = NO_IDS, notifyVia, defaultNotifyVia = NO_VIA, onNotifyChange, onNotify, ...props }: BackgroundTasksProps) {
   const last = React.useRef<BackgroundTasksChange>({ action: "clear" });
   const report = React.useCallback((next: BackgroundTask[]) => onTasksChange?.(next, last.current), [onTasksChange]);
   const t = useControlled<BackgroundTask[]>(tasks, defaultTasks, report);
@@ -90,6 +92,13 @@ export function BackgroundTasks({ title, tasks, defaultTasks = NONE, onTasksChan
       onClearFinished?.(e.detail.cleared);
       last.current = { action: "clear", cleared: e.detail.cleared };
       t.handler(e.detail.tasks, e);
+    },
+    onTcTaskAction: (e: CustomEvent<BackgroundTaskAgentDetail>) => {
+      const { action, task, tasks: next } = e.detail;
+      if (onTaskAction?.(action, task) === false) return e.preventDefault();
+      if (action !== "pause" && action !== "resume") return;
+      last.current = { action, task };
+      t.handler(next, e);
     },
     onTcTaskOpen: (e: CustomEvent<BackgroundTaskActionDetail>) => {
       if (onOpen?.(e.detail.task) === false) e.preventDefault();

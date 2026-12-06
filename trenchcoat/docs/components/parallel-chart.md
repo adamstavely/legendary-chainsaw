@@ -9,7 +9,7 @@
 Parallel coordinates: rows as lines across a vertical axis per measure, each on its own scale, axes that can run upside down, one row emphasised and named, gaps for missing values, a canvas for many rows, and a table view
 
 - **Element:** `<tc-parallel-chart>`
-- **Size:** 24.7 KB gzip · 70.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.7 KB gzip · 70.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

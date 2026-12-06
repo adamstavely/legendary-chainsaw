@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: watchlist, notifications, notification-stack, agent-inbox
+related: record-list, notifications, notification-stack, agent-inbox
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ someone reading it. New alerts slide in and are announced politely, several at o
 
 - Messages for the person using the app – use `notifications`.
 - A short toast that something happened – use `notification-stack`.
-- People or accounts to keep an eye on, rather than events – use `watchlist`.
+- People or accounts to keep an eye on, rather than events – use `record-list`.
 - Work assigned to agents – use `agent-inbox`.
 
 ## Anatomy

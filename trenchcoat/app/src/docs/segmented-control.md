@@ -1,7 +1,7 @@
 ---
 pattern: radio
 status: react-twin
-related: combobox, filter-menu, data-table
+related: combobox, facet-sidebar, data-table
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ written to `values`, with `min` keeping that many on.
 ## When not to use
 
 - More than six options, or options that don't fit in one row – use `combobox`.
-- Filters across more than one facet, or more choices than fit in a row – use `filter-menu`.
+- Filters across more than one facet, or more choices than fit in a row – use `facet-sidebar`.
 - Turning one setting on and off – use a checkbox or a switch.
 - Actions (“Export”, “Share”) rather than a choice – use a `button` for each.
 

@@ -57,7 +57,7 @@ const k = (n) => (n / 1024).toFixed(1);
 const SETS = {
   one: ["button"],
   five: ["button", "segmented-control", "combobox", "data-table", "toaster"],
-  ten: ["button", "segmented-control", "combobox", "data-table", "toaster", "command-menu", "filter-menu", "date-range-picker", "chat-composer", "tool-call-card"],
+  ten: ["button", "segmented-control", "combobox", "data-table", "toaster", "command-menu", "facet-sidebar", "date-range-picker", "chat-composer", "tool-call-card"],
   all64: readdirSync(join(ROOT, "components")).filter((f) => f.endsWith(".tsx") && !f.endsWith("-clean.tsx")).map((f) => f.slice(0, -4)),
 };
 const MODES = { asIs: {}, shared: { shared: true }, tokens: { tokens: true }, cssmin: { cssmin: true }, tokensCssmin: { tokens: true, cssmin: true }, all3: { shared: true, tokens: true, cssmin: true }, extract: { extract: true }, extractShared: { extract: true, shared: true, tokens: true } };

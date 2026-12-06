@@ -76,6 +76,14 @@
      "default": "false",
      "description": "Require a nonempty value.",
      "readonly": false
+    },
+    {
+     "name": "nested",
+     "attribute": null,
+     "type": "boolean",
+     "default": "false",
+     "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)",
+     "readonly": false
     }
    ],
    "events": [
@@ -182,7 +190,8 @@
    "className": "TcCheckbox",
    "module": "@adamstavely/trenchcoat/checkbox",
    "data": [
-    "value"
+    "value",
+    "nested"
    ],
    "attributes": [
     {
@@ -464,7 +473,7 @@
   "windowed": false
  },
  "size": {
-  "min": 29855,
-  "gzip": 7891
+  "min": 29994,
+  "gzip": 7931
  }
 }

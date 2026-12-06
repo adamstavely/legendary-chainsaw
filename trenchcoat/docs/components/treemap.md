@@ -9,7 +9,7 @@
 Parts of a whole as squarified tiles sized by value, nested under group headers with their shares – the largest emphasised, names and shares on card-coloured chips in tiles big enough, tiles that grow in and glide on change
 
 - **Element:** `<tc-treemap>`
-- **Size:** 24.0 KB gzip · 68.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.1 KB gzip · 68.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -44,7 +44,7 @@ another when the chart scrolls into view and glide to their new sizes when the d
 
 ### When not to use
 
-- A handful of shares where angles read fine – use [Donut Chart](donut-chart.md) or [Pie Chart](pie-chart.md).
+- A handful of shares where angles read fine – use [Pie Chart](pie-chart.md).
 - Comparing items precisely, or values that can be negative – use [Bar Chart](bar-chart.md).
 - Three or more levels where the path matters – use [Sunburst Chart](sunburst-chart.md).
 
@@ -469,7 +469,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -507,11 +507,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of data replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | data: first render, 58 nodes; update 0.0 ms |
-| 1,000 items | 0.9 ms | data: first render, 58 nodes; update 0.2 ms |
+| First render | **0.6 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of data replaced |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | data: first render, 58 nodes; update 0.1 ms |
+| 1,000 items | 0.7 ms | data: first render, 58 nodes; update 0.2 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 
@@ -550,7 +550,6 @@ What it renders doesn't grow with data (tested to 1,000 items).
 ## Related
 
 - [Sunburst Chart](sunburst-chart.md) – A hierarchy as rings, top level innermost – the largest leaf and its path to the centre emphasised, outer names and shares beside the circle, inner names on card-coloured chips, rings that sweep round in turn
-- [Donut Chart](donut-chart.md) – Shares of a whole round a hole holding the total, with a legend of every slice and its share beside or under it, slices that sweep round and a total that counts up
 - [Pie Chart](pie-chart.md) – A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 

@@ -9,7 +9,7 @@
 Highlight text in a document in a colour and comment on it – marks in the text, comments in the margin, edit, resolve and filter
 
 - **Element:** `<tc-text-annotator>`
-- **Size:** 21.3 KB gzip · 69.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.3 KB gzip · 69.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: empty-calendar, activity-calendar, date-range-picker, travel-itinerary
+related: empty-calendar, calendar-heatmap, date-range-picker, travel-itinerary
 ---
 
 ## Overview
@@ -27,7 +27,7 @@ two of their own calendars, both events are marked as a conflict, which no singl
 ## When not to use
 
 - An empty state that invites someone to connect their first calendar – use `empty-calendar`.
-- How much happened each day over a year – use `activity-calendar`.
+- How much happened each day over a year – use `calendar-heatmap`.
 - Picking a date range for a filter or a report – use `date-range-picker`.
 - One trip's flights, hotels and meetings in order – use `travel-itinerary`.
 

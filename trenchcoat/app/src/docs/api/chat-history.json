@@ -86,6 +86,22 @@
      "readonly": false
     },
     {
+     "name": "groupBy",
+     "attribute": "group-by",
+     "type": "ChatGroupBy",
+     "default": "\"date\"",
+     "description": "How the chats under Pinned are grouped: \"date\" (the folders, then by date), \"folder\", \"project\" or \"status\"",
+     "readonly": false
+    },
+    {
+     "name": "archivable",
+     "attribute": "archivable",
+     "type": "boolean",
+     "default": "false",
+     "description": "Adds Archive to each chat's menu and hover actions: a cancelable tc-archive, then the chat leaves the list",
+     "readonly": false
+    },
+    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -136,6 +152,12 @@
      "detail": "",
      "description": "Undo brought a deleted chat back; detail `{ id, conversation }: ChatDeleteDetail`",
      "cancelable": false
+    },
+    {
+     "name": "tc-archive",
+     "detail": "",
+     "description": "Archive was pressed (`archivable`); detail `{ id, conversation }: ChatArchiveDetail`. Cancelable: prevented, the chat stays in the list",
+     "cancelable": true
     },
     {
      "name": "tc-new-chat",
@@ -345,6 +367,12 @@
      "description": "Called when Undo brings a deleted chat back"
     },
     {
+     "name": "onArchive",
+     "type": "(id: string, conversation: ChatConversation) => void | false",
+     "optional": true,
+     "description": "Called when a chat is archived (with `archivable`), before it leaves the list – return false to keep it"
+    },
+    {
      "name": "onNewChat",
      "type": "() => void",
      "optional": true,
@@ -385,6 +413,7 @@
     "tc-move": "onMove",
     "tc-delete": "onDelete",
     "tc-restore": "onRestore",
+    "tc-archive": "onArchive",
     "tc-new-chat": "onNewChat",
     "tc-context-change": "onContextChange"
    }
@@ -430,6 +459,14 @@
      "attribute": "locale"
     },
     {
+     "name": "groupBy",
+     "attribute": "group-by"
+    },
+    {
+     "name": "archivable",
+     "attribute": "archivable"
+    },
+    {
      "name": "hideIcon",
      "attribute": "hide-icon"
     }
@@ -462,6 +499,10 @@
     {
      "name": "tc-restore",
      "cancelable": false
+    },
+    {
+     "name": "tc-archive",
+     "cancelable": true
     },
     {
      "name": "tc-new-chat",
@@ -498,7 +539,7 @@
   "floor": {
    "chrome": "123",
    "edge": "123",
-   "firefox": "120",
+   "firefox": "121",
    "safari": "17.5",
    "safari_ios": "17.5"
   },
@@ -510,7 +551,7 @@
     "light-dark"
    ],
    "firefox": [
-    "light-dark"
+    "has"
    ],
    "safari": [
     "light-dark"
@@ -607,6 +648,23 @@
     ]
    },
    {
+    "id": "has",
+    "name": ":has()",
+    "bcd": "css.selectors.has",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "121",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
+    "via": [
+     "internal/chat-rows"
+    ]
+   },
+   {
     "id": "is-where",
     "name": ":is() and :where()",
     "bcd": "css.selectors.where",
@@ -622,7 +680,24 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/chat-rows",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "relative-time-format",
+    "name": "Intl.RelativeTimeFormat",
+    "bcd": "javascript.builtins.Intl.RelativeTimeFormat",
+    "versions": {
+     "chrome": "71",
+     "edge": "79",
+     "firefox": "65",
+     "safari": "14",
+     "safari_ios": "14"
+    },
+    "progressive": false,
+    "via": [
+     "internal/chat-rows"
     ]
    },
    {
@@ -692,6 +767,8 @@
     "via": [
      "internal/card-head",
      "internal/kit",
+     "internal/chat-rows",
+     "internal/agent-status",
      "tokens.css"
     ]
    },
@@ -721,7 +798,7 @@
   "frames": [
    "requestAnimationFrame, cancelled (internal/controllers › RowWindowController)"
   ],
-  "animations": 0,
+  "animations": 1,
   "observers": [
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
@@ -742,13 +819,14 @@
    "hidden": [],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/agent-status › agentStatusCss)"
    ]
   },
   "windowed": true
  },
  "size": {
-  "min": 54683,
-  "gzip": 16092
+  "min": 60759,
+  "gzip": 17887
  }
 }

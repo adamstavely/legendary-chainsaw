@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: pie-chart, donut-chart, funnel-chart, marimekko-chart, meter-row
+related: pie-chart, funnel-chart, marimekko-chart, meter-row
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ changes the cells change ink and the share glides. Ported from ztd-charts (MIT).
 ## When not to use
 
 - Many small shares, or shares that don't make a whole – use [Bar Chart](#/bar-chart).
-- Shares of a whole with a total to show in the middle – use [Donut Chart](#/donut-chart).
+- Shares of a whole with a total to show in the middle – use [Pie Chart](#/pie-chart).
 - How full one thing is, inline – use [Meter Row](#/meter-row).
 
 ## Anatomy

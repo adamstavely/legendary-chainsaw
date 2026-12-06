@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: fact-sheet, document-list, co-occurrence, version-history
+related: fact-sheet, record-list, co-occurrence, version-history
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ with the hash recorded at each step – copyable – and a line saying whether t
 
 ## When not to use
 
-- Identity or record documents with their numbers and expiry – use `document-list`.
+- Identity or record documents with their numbers and expiry – use `record-list`.
 - Facts with their sources and grades – use `fact-sheet`.
 - Versions of one document over time – use `version-history`.
 - Who appears together across events – use `co-occurrence`.

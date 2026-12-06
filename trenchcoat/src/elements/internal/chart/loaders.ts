@@ -2,10 +2,7 @@
 const LOADERS: Record<string, () => Promise<unknown>> = {
   "tc-bar-chart": () => import("../../bar-chart"),
   "tc-line-chart": () => import("../../line-chart"),
-  "tc-area-chart": () => import("../../area-chart"),
   "tc-pie-chart": () => import("../../pie-chart"),
-  "tc-donut-chart": () => import("../../donut-chart"),
-  "tc-lollipop-chart": () => import("../../lollipop-chart"),
   "tc-dumbbell-chart": () => import("../../dumbbell-chart"),
   "tc-slope-chart": () => import("../../slope-chart"),
   "tc-bump-chart": () => import("../../bump-chart"),
@@ -27,7 +24,6 @@ const LOADERS: Record<string, () => Promise<unknown>> = {
   "tc-box-plot": () => import("../../box-plot"),
   "tc-ridgeline-chart": () => import("../../ridgeline-chart"),
   "tc-candlestick-chart": () => import("../../candlestick-chart"),
-  "tc-stream-graph": () => import("../../stream-graph"),
   "tc-radial-bar-chart": () => import("../../radial-bar-chart"),
   "tc-histogram": () => import("../../histogram"),
   "tc-combo-chart": () => import("../../combo-chart"),

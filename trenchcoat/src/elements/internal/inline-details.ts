@@ -2,10 +2,9 @@ import type { ReactiveElement } from "lit";
 import { PopoverController } from "./popover";
 
 /*
- * What the detect-in-text hover cards share – tc-coordinate-details, tc-entity-details, tc-identifier-details,
- * tc-isbn-details and tc-time-details: asking the page about one thing found in their text (InlineLookups), and the
- * card itself – which mark it's open on, opening and closing it, pinning it with a click, the right-click and Menu-key
- * openers, and a status line that announces a repeated message (InlineCard).
+ * What a detect-in-text hover card needs (tc-text-details): asking the page about one thing found in its text
+ * (InlineLookups), and the card itself – which mark it's open on, opening and closing it, pinning it with a click, the
+ * right-click and Menu-key openers, and a status line that announces a repeated message (InlineCard).
  *
  * InlineLookups – asking the page about one thing found in the text.
  * A cancelable lookup event fires first, with `respondWith()` for the answer; when nobody answers and the event isn't
@@ -35,8 +34,8 @@ export class InlineLookups<D> {
   constructor(
     /** Called whenever an entry changes, so the host re-renders */
     private readonly changed: () => void,
-    /** Is this answer something to show? Anything else counts as "nothing known" */
-    private readonly valid: (answer: unknown) => answer is D,
+    /** Is this answer (for this key) something to show? Anything else counts as "nothing known" */
+    private readonly valid: (answer: unknown, key: string) => answer is D,
   ) {}
 
   get(key: string): LookupEntry<D> | undefined {
@@ -76,7 +75,7 @@ export class InlineLookups<D> {
       else if (go) result = resolve(abort.signal);
       const data = await result;
       if (abort.signal.aborted) return undefined;
-      const entry: LookupEntry<D> = { status: "done", data: this.valid(data) ? data : null };
+      const entry: LookupEntry<D> = { status: "done", data: this.valid(data, key) ? data : null };
       this.cache.set(key, entry);
       return entry;
     } catch (err) {
@@ -130,6 +129,9 @@ export function firstOfOverlaps<R extends { start: number; end: number }>(ranges
 /** The status line's next message: a trailing space makes a repeated message count as new for screen readers */
 export const sayAgain = (said: string, text: string) => (said === text ? `${text} ` : text);
 
+/** A dialog card (below the mark, with controls) or a tooltip (above it, nothing to reach) */
+export type InlineCardKind = "dialog" | "tooltip";
+
 /** How a card opens: pinned (it stays until dismissed) and with focus moved into it */
 export type InlineOpen = { pin?: boolean; focus?: boolean };
 
@@ -139,6 +141,7 @@ export type InlineOpen = { pin?: boolean; focus?: boolean };
  * `.ui-<prefix>__pop`; the card's body, lookups and events stay the host's own.
  *   · "dialog" (the default) – below the mark's first line, focus returns to the mark, Tab moves into it
  *   · "tooltip" – above the mark, centred, nothing inside to reach
+ * `kind` may be a function, read each time the card is placed, so one element can open both (per mark).
  */
 export class InlineCard {
   readonly pop: PopoverController;
@@ -153,14 +156,15 @@ export class InlineCard {
       hoverDelay: () => number;
       /** Whether right-click and the Menu key open a card */
       menu?: () => boolean;
-      kind?: "dialog" | "tooltip";
+      kind?: InlineCardKind | (() => InlineCardKind);
       /** A card opened on mark i (it wasn't open there before): reset per-card state, fire tc-open-change, look it up */
       opened: (i: number) => void;
       /** The card closed: reset per-card state and fire tc-open-change */
       closed: () => void;
     },
   ) {
-    const tip = o.kind === "tooltip";
+    const tip = () => (typeof o.kind === "function" ? o.kind() : o.kind) === "tooltip";
+    // The controller reads these when it places the card, so getters follow the open mark's kind
     this.pop = new PopoverController(host, {
       popover: () => host.querySelector<HTMLElement>(`.ui-${o.prefix}__pop`),
       anchor: () => {
@@ -169,11 +173,18 @@ export class InlineCard {
         // The mark's first line, when it wraps
         return m.getClientRects()[0] ?? m.getBoundingClientRect();
       },
-      side: tip ? "top" : "bottom",
-      align: tip ? "center" : "start",
-      kind: tip ? "tooltip" : "dialog",
+      get side() {
+        return tip() ? "top" : "bottom";
+      },
+      get align() {
+        return tip() ? "center" : "start";
+      },
+      get kind() {
+        return tip() ? "tooltip" : "dialog";
+      },
       trigger: () => this.markAt(host.openAt),
-      ...(tip ? {} : { returnFocus: () => this.markAt(host.openAt), tabBridge: true }),
+      returnFocus: () => (tip() ? null : this.markAt(host.openAt)),
+      tabBridge: () => !tip(),
       hover: { delay: o.hoverDelay },
       closeOnFocusOut: true,
       onClose: () => this.closed(),

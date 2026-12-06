@@ -44,7 +44,7 @@ for reduced motion, the menu opens and closes without the morph.
 ### When not to use
 
 - Searching or picking from many items – use [Command Menu](../components/command-menu.md).
-- Choosing filters that stay applied – use [Filter Menu](../components/filter-menu.md).
+- Choosing filters that stay applied – use [Facet Sidebar](../components/facet-sidebar.md).
 - Content that opens in place below a heading – use [Collapse](collapse.md).
 - A card that grows into its full detail view – use [Shared Element](shared-element.md).
 
@@ -397,7 +397,7 @@ you give it an `aria-label`, is labelled by the button. Items are `role="menuite
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -422,9 +422,9 @@ you give it an `aria-label`, is labelled by the button. Items are `role="menuite
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 6.6 ms | default properties; includes adding its CSS to the document |
+| First render | **0.2 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.0 ms** | re-render with the same data |
+| First on the page | 3.4 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -457,4 +457,4 @@ you give it an `aria-label`, is labelled by the button. Items are `role="menuite
 - [Shared Element](shared-element.md) – A piece of content grows into its detail view, with focus moving along and Escape to close, so people keep their place
 - [Collapse](collapse.md) – Content that glides open and shut to its real height, with nothing to measure, and can't be reached while shut
 - [Command Menu](../components/command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
-- [Filter Menu](../components/filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](../components/facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets

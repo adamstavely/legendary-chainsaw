@@ -171,10 +171,10 @@
         "lookups": {
           "type": "string"
         },
-        "calls": {
+        "retries": {
           "type": "string"
         },
-        "retries": {
+        "calls": {
           "type": "string"
         },
         "input": {

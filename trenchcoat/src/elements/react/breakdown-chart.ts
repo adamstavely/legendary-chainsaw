@@ -8,6 +8,8 @@ import {
   type BreakdownHiddenChange,
   type BreakdownMeasure,
   type BreakdownMeasureChange,
+  type BreakdownRowOpen,
+  type BreakdownSliceSelect,
   type BreakdownSegmentChange,
   type BreakdownSliceChange,
   type BreakdownStatusKind,
@@ -16,16 +18,16 @@ import type { Look } from "../internal/look";
 import { h, isNode, useStaged } from "./internal";
 import { RawBreakdownChart } from "./raw/breakdown-chart";
 
-export type { BreakdownRecord } from "../breakdown-chart";
+export type { BreakdownRecord, BreakdownRowOpen, BreakdownSliceSelect, BreakdownView } from "../breakdown-chart";
 /** React nodes in place of elements: icons per value */
 export type Dimension = Omit<BreakdownDimension, "icons"> & { icons?: Record<string, React.ReactNode> };
 export type Measure = BreakdownMeasure;
 
 type RawBreakdownChartProps = React.ComponentProps<typeof RawBreakdownChart>;
-type Controlled = "measure" | "slice" | "segment" | "hidden";
+type Controlled = "measure" | "slice" | "segment" | "hidden" | "selected";
 export type BreakdownChartProps = Omit<
   RawBreakdownChartProps,
-  "heading" | "dimensions" | "records" | "measures" | "hiddenSegments" | Controlled | "onTcMeasureChange" | "onTcSliceChange" | "onTcSegmentChange" | "onTcHiddenChange"
+  "heading" | "dimensions" | "records" | "measures" | "hiddenSegments" | Controlled | "onTcMeasureChange" | "onTcSliceChange" | "onTcSegmentChange" | "onTcHiddenChange" | "onTcRowOpen" | "onTcSliceSelect"
 > & {
   /** The rows to chart – one object per item, with a value for each dimension key and each measure field */
   records: TcBreakdownChart["records"];
@@ -59,6 +61,14 @@ export type BreakdownChartProps = Omit<
   defaultHidden?: string[];
   /** Called when legend chips hide or show segment values, or Show all is pressed */
   onHiddenChange?: (hidden: string[]) => void;
+  /** The ranked row picked as the filter (controlled), or null for none */
+  selected?: string | null;
+  /** The ranked row picked at first, when `selected` is not controlled */
+  defaultSelected?: string | null;
+  /** Called when a ranked row is picked or cleared as the filter */
+  onSliceSelect?: (selected: string | null, dimension: string) => void;
+  /** Called when a ranked row is opened (click, Enter or Space); return false to open it without picking it */
+  onRowOpen?: (detail: BreakdownRowOpen) => boolean | void;
 };
 
 const NO_HIDDEN: string[] = [];
@@ -95,6 +105,10 @@ export function BreakdownChart({
   hidden,
   defaultHidden = NO_HIDDEN,
   onHiddenChange,
+  selected,
+  defaultSelected = null,
+  onSliceSelect,
+  onRowOpen,
   ...props
 }: BreakdownChartProps) {
   const { stage, els } = useStaged(dimensions.flatMap((d, di) => Object.entries(d.icons ?? {}).filter(([, n]) => isNode(n)).map(([v, n]) => [iconKey(di, v), n] as [string, React.ReactNode])));
@@ -109,6 +123,8 @@ export function BreakdownChart({
   const sl = useValue(slice, defaultSlice ?? dimensions[0]?.key ?? "", onSliceChange);
   const sg = useValue(segment, defaultSegment ?? dimensions[1]?.key ?? "none", onSegmentChange);
   const hd = useValue(hidden, defaultHidden, onHiddenChange);
+  const dimension = React.useRef("");
+  const sel = useValue<string | null>(selected, defaultSelected, onSliceSelect ? (next) => onSliceSelect(next, dimension.current) : undefined);
   return h(React.Fragment, null, stage, h(RawBreakdownChart, {
     ...props,
     heading: title,
@@ -118,10 +134,18 @@ export function BreakdownChart({
     slice: sl.value,
     segment: sg.value,
     hiddenSegments: hd.value,
+    selected: sel.value,
     onTcMeasureChange: (e: CustomEvent<BreakdownMeasureChange>) => m.handler(e.detail.measure, e),
     onTcSliceChange: (e: CustomEvent<BreakdownSliceChange>) => sl.handler(e.detail.slice, e),
     onTcSegmentChange: (e: CustomEvent<BreakdownSegmentChange>) => sg.handler(e.detail.segment, e),
     onTcHiddenChange: (e: CustomEvent<BreakdownHiddenChange>) => hd.handler(e.detail.hidden, e),
+    onTcRowOpen: (e: CustomEvent<BreakdownRowOpen>) => {
+      if (onRowOpen?.(e.detail) === false) e.preventDefault();
+    },
+    onTcSliceSelect: (e: CustomEvent<BreakdownSliceSelect>) => {
+      dimension.current = e.detail.dimension;
+      sel.handler(e.detail.selected, e);
+    },
   }));
 }
 

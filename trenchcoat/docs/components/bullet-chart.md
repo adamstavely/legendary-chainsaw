@@ -9,7 +9,7 @@
 Each measure against its target and poor–fair–good ranges, one row each – the one furthest behind in the accent, its own scale or one shared, quiet or status-tinted bands, values at the right
 
 - **Element:** `<tc-bullet-chart>`
-- **Size:** 23.9 KB gzip · 68.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.9 KB gzip · 68.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

@@ -1,7 +1,7 @@
 ---
 pattern: tabs
 status: new
-related: code-block, endpoint-bar, secret-field, setup-guide
+related: code-block, endpoint-bar, secret-field, progress-tracker
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ a warning. Run it hands the request to the page, which sends it and passes the r
 - A single code sample with nothing to set up – use `code-block`.
 - One endpoint's heading on a reference page – use `endpoint-bar`.
 - Entering or storing a secret – use `secret-field`.
-- A checklist of setup tasks across a product – use `setup-guide`.
+- A checklist of setup tasks across a product – use `progress-tracker`.
 
 ## Anatomy
 

@@ -9,7 +9,7 @@
 A portfolio's topics or projects by priority – a tier badge, owner and team, health in words, momentum as a line with its change, coverage as a bar, what's open and the work in flight, with health filters and groups per priority
 
 - **Element:** `<tc-priority-list>`
-- **Size:** 11.7 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.3 KB gzip · 53.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,7 +54,7 @@ the code badge instead; a failed logo isn't retried, so it never flickers, and t
 ### When not to use
 
 - The gaps or risks themselves – use [Gap Exposure](gap-exposure.md).
-- One share across the whole portfolio – use [Coverage Ring](coverage-ring.md).
+- One share across the whole portfolio – use [Gauge](gauge.md).
 - Many columns people sort, filter and edit – use [Data Table](data-table.md).
 - One number and its trend in detail – use [KPI Chart](kpi-chart.md).
 
@@ -460,9 +460,9 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | sparkline, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, sparkline, internal/kit | Focus rings for keyboard users. |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
@@ -472,29 +472,30 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, sparkline, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.3 KB | 9.1 KB |
+| **This component alone** | 31.2 KB | 9.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/trend-line` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **41.6 KB** | **12.4 KB** |
-| With Lit – the first component on a page | 63.3 KB | 19.5 KB |
+| `internal/trend-line` · Shared Trenchcoat code | 0.1 KB | – |
+| [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
+| **Added to a page that already has Lit** | **55.4 KB** | **16.0 KB** |
+| With Lit – the first component on a page | 76.9 KB | 23.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,13 +503,13 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 363 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of items replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 28 ms | items: first render, 3,730 nodes; update 7.2 ms |
-| 1,000 items | 193 ms | items: first render, 37,030 nodes; update 53 ms |
+| First render | **4.9 ms** | the gallery demo's data, 381 DOM nodes – to layout, median of 7 |
+| Typical update | **1.8 ms** | one item of items replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 39 ms | items: first render, 3,930 nodes; update 11 ms |
+| 1,000 items | 608 ms | items: first render, 39,030 nodes; update 85 ms |
 
-1,000 items of items: 193 ms. It renders every item, so a first render passes 50 ms (a long task) at about 260 items – page or filter longer lists.
+1,000 items of items: 608 ms. It renders every item, so a first render passes 50 ms (a long task) at about 80 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -549,7 +550,7 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 ## Related
 
 - [Gap Exposure](gap-exposure.md) – Gaps or risks and whether anyone is working on them – severity in words and a mark, the item and its priority, coverage, owner and what's invested, with the severe uncovered ones called out, grouping by priority or severity and an uncovered-only switch
-- [Coverage Ring](coverage-ring.md) – One share at a glance – a large ring with the percentage and a caption, a title and a line, and a bar from healthiest to needs attention that reads out each segment
+- [Gauge](gauge.md) – One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 

@@ -4,7 +4,7 @@ import type { TcLineChart } from "@adamstavely/trenchcoat/line-chart";
 import "@adamstavely/trenchcoat/line-chart";
 
 /**
- * <tc-line-chart> for Angular: Values over time or along x as lines – one emphasised or each in its own ink – with names at their ends, reference
+ * <tc-line-chart> for Angular: Values over time or along x as lines or filled areas – overlapping, stacked, stacked to 100% or as a streamgraph –
  * 
  * imports: [LineChart] in a standalone component – no CUSTOM_ELEMENTS_SCHEMA, and bindings are type-checked.
  */
@@ -15,13 +15,25 @@ export class LineChart {
   get element(): TcLineChart {
     return this.#el;
   }
-  /** Marks the points: always, never, or "auto" – when there are 16 or fewer */
+  /** Marks the points of lines: always, never, or "auto" – when there are 16 or fewer */
   @Input() set dots(v: TcLineChart["dots"]) {
     this.#el.dots = v;
   }
-  /** A soft fill under the emphasised line */
-  @Input() set area(v: TcLineChart["area"] | "" | "true" | "false") {
-    this.#el.area = typeof v === "string" ? v !== "false" : v;
+  /** "none" draws lines; "under" a soft fill under the emphasised line; "area" fills every series (several stack unless `stack="none"`) */
+  @Input() set fill(v: TcLineChart["fill"]) {
+    this.#el.fill = v;
+  }
+  /** "none" overlaps the series, "stacked" piles them up, "percent" stacks them to 100%, "stream" makes a streamgraph round a moving centre; any stack fills them. By default stacked when `fill="area"` and there are several, else none */
+  @Input() set stack(v: TcLineChart["stack"]) {
+    this.#el.stack = v;
+  }
+  /** A streamgraph's centre (`stack="stream"`): "wiggle" keeps the layers from swaying; "silhouette" centres them on a straight line */
+  @Input() set offset(v: TcLineChart["offset"]) {
+    this.#el.offset = v;
+  }
+  /** Reorders a streamgraph's layers inside-out (early peaks in the middle); `reorder="false"` keeps the data's order */
+  @Input() set reorder(v: TcLineChart["reorder"] | "" | "true" | "false") {
+    this.#el.reorder = typeof v === "string" ? v !== "false" : v;
   }
   /** The x field – dates ("2026-03"), numbers or categories; by default "x" */
   @Input() set x(v: TcLineChart["x"]) {

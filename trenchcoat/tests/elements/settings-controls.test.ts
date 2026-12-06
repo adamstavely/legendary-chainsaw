@@ -54,6 +54,19 @@ describe("settings controls", () => {
     expect(el.querySelector("fieldset")!.disabled).toBe(true);
   });
 
+  test("a nested control leaves form reset to the component it's part of", async () => {
+    const form = await fixture<HTMLFormElement>(html`<form><tc-switch .nested=${true} label="Inner" .value=${false}></tc-switch></form>`);
+    const el = form.querySelector<HTMLElement & { value: boolean }>("tc-switch")!;
+    el.value = true;
+    await settle();
+    let heard = 0;
+    el.addEventListener("tc-value-change", () => heard++);
+    form.reset();
+    await settle();
+    expect(heard).toBe(0);
+    expect(el.value).toBe(true);
+  });
+
   test("slider and number stay synchronized; radio groups submit only their public name", async () => {
     const form = await fixture<HTMLFormElement>(
       html`<form>

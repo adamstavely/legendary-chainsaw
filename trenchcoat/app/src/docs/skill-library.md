@@ -24,7 +24,7 @@ and the page does the adding. Pressing a skill's name opens it, usually in `skil
 - Everything about one skill – its tools, files and runs – use `skill-detail`.
 - MCP servers and the tools they expose – use `mcp-connection-manager`.
 - Which agents may call which tools – use `tool-permissions`.
-- A catalogue of integrations to browse and connect – use the `app-directory` block.
+- A catalogue of integrations to browse and connect – use the `integration-picker` block.
 
 ## Anatomy
 

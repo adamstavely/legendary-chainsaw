@@ -1,5 +1,5 @@
 /*
- * "Notify me when it's done" for a list of tasks – what Running Now and Background Tasks share. The element keeps its
+ * "Notify me when it's done" for a list of tasks – what Background Tasks uses. The element keeps its
  * public properties (notifiable, notify, notifyChannels, notifyVia and the channelsFor state) and its events; this
  * holds the behaviour:
  *   · a bell on each task that can be watched toggles it – or, with notifyChannels, opens a short list of channel

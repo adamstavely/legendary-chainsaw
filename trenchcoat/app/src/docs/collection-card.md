@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: preview-card, panel-card, project-card
+related: preview-card, panel-card, work-item
 ---
 
 ## Overview
@@ -20,7 +20,7 @@ The whole card opens the collection, but a click that ends a text selection does
 
 - One item, such as a single component or page: use `preview-card`.
 - A section of a side panel that folds open: use `panel-card`.
-- A piece of work with progress and people: use `project-card`.
+- A piece of work with progress and people: use `work-item`.
 
 ## Anatomy
 

@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: profile-header, person-links, contact-channels, multi-calendar
+related: profile-header, person-links, record-list, multi-calendar
 ---
 
 ## Overview
@@ -29,7 +29,7 @@ grid. Each has Email, which opens a `mailto:` link, and Message, which fires `tc
 
 - One person's page – use [Profile Header](#/profile-header).
 - Booking a slot in people's calendars – use [Multi Calendar](#/multi-calendar).
-- How to contact one person – use [Contact Channels](#/contact-channels).
+- How to contact one person – use [Record List](#/record-list).
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ hairline round each. Avatars without a picture take a tone from the name, so the
 ## Don't
 
 - Show a status you don't keep up to date – leave `status` out instead.
-- Put personal phone numbers here; link to [Contact Channels](#/contact-channels).
+- Put personal phone numbers here; link to [Record List](#/record-list).
 
 ## Example
 

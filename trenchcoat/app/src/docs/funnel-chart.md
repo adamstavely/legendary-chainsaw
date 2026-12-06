@@ -11,6 +11,11 @@ narrowing down the page, joined by curved necks so the losses read as a flow. Ea
 left and its conversion rate at the right, measured against the step before (or the first, `rate-base="first"`). The
 step with the lowest rate – where most are lost – takes the accent and the rest stay quiet; `highlight` picks another.
 
+`layout="list"` writes the funnel as a list instead, for a card where a funnel's shape would be too tall: one row per
+step, its name in a column as wide as the longest name, a rounded pill on a faint track as long as its share of the
+first step, then the count and the rate. A list measures rates against the first step unless `rate-base` says
+otherwise.
+
 The bars widen out step after step when the chart scrolls into view and glide to new counts when the data changes.
 Ported from ztd-charts (MIT).
 
@@ -18,6 +23,7 @@ Ported from ztd-charts (MIT).
 
 - A process people pass through in order, where the question is where they drop out.
 - Comparing one round of a process with another (this year against last).
+- A compact pipeline in a dashboard card, each stage's share of the first: `layout="list"`.
 
 ## When not to use
 
@@ -28,11 +34,12 @@ Ported from ztd-charts (MIT).
 ## Anatomy
 
 1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
-2. **Bar** `.ui-fnl__bar` – one per step, as wide as its count; the emphasised one in the accent
+2. **Bar** `.ui-fnl__bar` – one per step, as wide as its count; the emphasised one in the accent (a pill in a list)
 3. **Neck** `.ui-fnl__neck` – the curve joining a step to the next
-4. **Name and count** `.tc-chart__value` – at the left of each bar; the rate at the right
-5. **Rate heading** `.tc-chart__tick` – what the rates are measured against
-6. **Tooltip** `.tc-chart__tip` – the step's count, rate and drop-off from the step before
+4. **Track** `.ui-fnl__track` – a list's faint full-length track behind each pill
+5. **Name and count** `.tc-chart__value` – at the left of each bar (a list's count after its pill); the rate at the right
+6. **Rate heading** `.tc-chart__tick` – what the rates are measured against
+7. **Tooltip** `.tc-chart__tip` – the step's count, rate and drop-off from the step before
 
 ## Appearance
 
@@ -84,16 +91,19 @@ the chart tokens through overridable component tokens on the element: `--tc-plot
 
 ```html
 <tc-funnel-chart heading="Grant proposals" description="This year's round"></tc-funnel-chart>
+<!-- The same steps as a list of pills -->
+<tc-funnel-chart heading="Grant proposals" layout="list"></tc-funnel-chart>
 
 <script type="module">
   import "@adamstavely/trenchcoat/funnel-chart";
   import "@adamstavely/trenchcoat/tokens.css";
-  document.querySelector("tc-funnel-chart").data = [
+  const data = [
     { label: "Drafted", value: 148 },
     { label: "Submitted", value: 104 },
     { label: "Shortlisted", value: 39 },
     { label: "Funded", value: 27 },
   ];
+  for (const el of document.querySelectorAll("tc-funnel-chart")) el.data = data;
 </script>
 ```
 
@@ -109,6 +119,11 @@ const data = [
 ];
 
 export function Proposals() {
-  return <FunnelChart title="Grant proposals" description="This year's round" rateBase="first" data={data} onMarkClick={(e) => console.log(e.label)} />;
+  return (
+    <>
+      <FunnelChart title="Grant proposals" description="This year's round" rateBase="first" data={data} onMarkClick={(e) => console.log(e.label)} />
+      <FunnelChart title="Grant proposals" layout="list" data={data} />
+    </>
+  );
 }
 ```

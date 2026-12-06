@@ -436,8 +436,106 @@ describe("tc-heatmap", () => {
     await act(async () => root.unmount());
   });
 
+  describe('layout="clock": a clock per row, 24 hours on an AM and a PM ring', () => {
+    const HOURS = Array.from({ length: 24 }, (_, h) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`);
+    /** Two days of bench use by hour: quiet nights, busy afternoons; Tuesday 3 AM has no data */
+    const DAYS = ["Mon 2", "Tue 3"];
+    const USE = DAYS.map((_, d) => HOURS.map((_, h) => (d === 1 && h === 3 ? null : h < 7 ? 0 : (h % 12) + d * 4)));
+    const clocks = (look: "clean" = "clean") =>
+      fixture<TcHeatmap>(html`<tc-heatmap look=${look} layout="clock" heading="Bench use" unit="min" .rows=${DAYS} .columns=${HOURS} .values=${USE}></tc-heatmap>`);
+    const centre = (el: Element, r: number) => text(el.querySelectorAll(".ui-heat__clock")[r].querySelector(".ui-heat__centre"));
+
+    test("a grid with a row per clock, 24 segments each, shaded like the grid's cells; no data outlined; one tab stop", async () => {
+      const el = await clocks();
+      const grid = el.querySelector('[role="grid"]')!;
+      expect(grid.classList.contains("ui-heat__clocks")).toBe(true);
+      expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Bench use");
+      expect([...grid.querySelectorAll('[role="row"]')].map((r) => r.getAttribute("aria-label"))).toEqual(DAYS);
+      expect(grid.querySelectorAll('[role="gridcell"]')).toHaveLength(48);
+      expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+      expect(cell(el, 0, 0).getAttribute("tabindex")).toBe("0");
+      expect(cell(el, 0, 15).getAttribute("aria-label")).toBe("Mon 2 · 3 PM: 3 min");
+      expect(cell(el, 1, 3).getAttribute("aria-label")).toBe("Tue 3 · 3 AM: No data");
+      expect(cell(el, 1, 3).hasAttribute("data-none")).toBe(true);
+      expect(cell(el, 1, 23).getAttribute("style")).toContain("color-mix(in oklab, var(--tc-heat-ink) 94%");
+      // 3 PM on the outer ring at 3 o'clock, 9 AM on the inner ring at 9
+      const box = (c: Element) => c.getBoundingClientRect();
+      const face = el.querySelector(".ui-heat__face")!.getBoundingClientRect();
+      expect(box(cell(el, 0, 15)).left).toBeGreaterThan(face.left + face.width * 0.8);
+      expect(box(cell(el, 0, 9)).right).toBeLessThan(face.left + face.width * 0.4);
+      expect(box(cell(el, 0, 9)).left).toBeGreaterThan(face.left + face.width * 0.1);
+      expect(centre(el, 0)).toBe("Mon 2");
+    });
+
+    test("keyboard: ← → an hour, ↑ ↓ a day, Page keys between AM and PM, Home / End, ⌘/Ctrl+End; Enter selects, Escape clears", async () => {
+      const el = await clocks();
+      const picks: HeatmapSelectedChange[] = [];
+      el.addEventListener("tc-selected-change", (e) => picks.push((e as CustomEvent<HeatmapSelectedChange>).detail));
+      cell(el, 0, 0).focus();
+      await settle();
+      const at = () => document.activeElement?.getAttribute("data-cell");
+      key(document.activeElement!, "ArrowRight");
+      await settle();
+      expect(at()).toBe("0:1");
+      key(document.activeElement!, "ArrowDown");
+      await settle();
+      expect(at()).toBe("1:1");
+      key(document.activeElement!, "PageDown");
+      await settle();
+      expect(at()).toBe("1:13");
+      expect(centre(el, 1)).toBe("1 PM 5 min");
+      key(document.activeElement!, "PageUp");
+      await settle();
+      expect(at()).toBe("1:1");
+      key(document.activeElement!, "End");
+      await settle();
+      expect(at()).toBe("1:23");
+      key(document.activeElement!, "Home", { metaKey: true, ctrlKey: true });
+      await settle();
+      expect(at()).toBe("0:0");
+      key(document.activeElement!, "Enter");
+      await settle();
+      expect(picks.at(-1)).toEqual({ selected: { row: 0, column: 0 }, value: 0 });
+      expect(cell(el, 0, 0).getAttribute("aria-selected")).toBe("true");
+      key(document.activeElement!, "Escape");
+      await settle();
+      expect(el.selected).toBeNull();
+      expect(text(el.querySelector('[role="status"]'))).toBe("Selection cleared");
+    });
+
+    test("a click selects the hour (again clears it); preventDefault() keeps the selection; the middle reads it", async () => {
+      const el = await clocks();
+      cell(el, 0, 15).dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      await settle();
+      expect(el.selected).toEqual({ row: 0, column: 15 });
+      expect(centre(el, 0)).toBe("3 PM 3 min");
+      const stop = (e: Event) => e.preventDefault();
+      el.addEventListener("tc-selected-change", stop);
+      cell(el, 0, 15).dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      await settle();
+      expect(el.selected).toEqual({ row: 0, column: 15 });
+      el.removeEventListener("tc-selected-change", stop);
+      cell(el, 0, 15).dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      await settle();
+      expect(el.selected).toBeNull();
+    });
+
+    for (const theme of ["light", "dark"] as const)
+      test(`axe (${theme}): no violations`, async () => {
+        const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
+          <tc-heatmap layout="clock" heading="Bench use" unit="min" .rows=${DAYS} .columns=${HOURS} .values=${USE} .selected=${{ row: 1, column: 14 }}></tc-heatmap>
+          <tc-heatmap look="clean" layout="clock" heading="Bench use" unit="min" .rows=${DAYS} .columns=${HOURS} .values=${USE}></tc-heatmap>
+        </div>`);
+        cell(wrap.querySelector("tc-heatmap")!, 0, 2).focus();
+        await settle();
+        await finish(wrap);
+        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(" ")} ${n.failureSummary?.slice(0, 160)}`).join(", ")}`)).toEqual([]);
+      });
+  });
+
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-heatmap heading="Instrument use" description="Share of hours booked" unit="%" show-values crosshair .rows=${ROWS} .columns=${COLUMNS} .values=${VALUES} .selected=${{ row: 2, column: 1 }}></tc-heatmap>
         <tc-heatmap look="clean" scale="diverging" .steps=${0} show-values .rows=${["A"]} .columns=${["1", "2", "3"]} .values=${[[-5, 0, 5]]}></tc-heatmap>

@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: bar-chart, area-chart, waffle-chart, funnel-chart, breakdown-chart
+related: bar-chart, line-chart, waffle-chart, funnel-chart, breakdown-chart
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ changes. Ported from ztd-charts (MIT).
 ## When not to use
 
 - Only the mix matters, not the columns' sizes – use [Bar Chart](#/bar-chart) with `layout="percent"`.
-- The make-up changing over time – use [Area Chart](#/area-chart).
+- The make-up changing over time – use [Line Chart](#/line-chart).
 - One split of a whole – use [Waffle Chart](#/waffle-chart).
 
 ## Anatomy

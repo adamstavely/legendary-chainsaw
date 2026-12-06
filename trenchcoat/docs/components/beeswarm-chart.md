@@ -9,7 +9,7 @@
 A distribution point by point – every value a dot pushed clear of the others, in one row or a row per group with its median marked – the highest group emphasised, dots that grow in, and a canvas for thousands of points
 
 - **Element:** `<tc-beeswarm-chart>`
-- **Size:** 25.3 KB gzip · 71.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.3 KB gzip · 71.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |

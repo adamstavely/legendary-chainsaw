@@ -71,6 +71,13 @@ describe("tc-publication-impact", () => {
     expect(el.querySelector(".ui-pubi__outcome")!.textContent).toBe("resolves gap");
     expect([...el.querySelectorAll(".ui-pubi__stat-label")].map((d) => d.textContent!.trim())).toEqual(["Downloads", "Views", "Citations", "Attention score"]);
     expect(el.querySelector(".ui-pubi__spark")!.getAttribute("aria-label")).toBe(`Cumulative reads, rising to ${new Intl.NumberFormat().format(18000)}`);
+    const spark = el.querySelector("tc-sparkline.ui-pubi__spark-chart")!;
+    expect(spark.getAttribute("aria-hidden")).toBe("true");
+    await expect.poll(() => spark.querySelector(".ui-spk__area")).toBeTruthy();
+    // The drawing runs edge to edge in the old 120 × 36 proportion, at least 44px tall
+    const plot = spark.querySelector(".ui-spk__plot")!.getBoundingClientRect();
+    expect(plot.height).toBeCloseTo(Math.max(44, (plot.width * 36) / 120), 0);
+    expect(Math.round(plot.width)).toBe(Math.round(el.querySelector(".ui-pubi__spark")!.getBoundingClientRect().width));
     expect(el.querySelectorAll(".ui-pubi__mention")).toHaveLength(2);
     const mix = el.querySelector("tc-audience-mix")!;
     expect(mix.hasAttribute("embedded")).toBe(true);

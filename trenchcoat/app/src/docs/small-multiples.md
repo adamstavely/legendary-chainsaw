@@ -19,7 +19,7 @@ largest total of the value channel first.
 
 `shared="y"`, the default, gives every panel the same value axis so their heights compare honestly. It applies to the
 charts with a value range to set – Line, Area and Bar (their `yDomain`) – counting stacked totals when the chart
-stacks; other charts, a donut or a treemap, always fit their own data. `shared="both"` also gives Line, Area and Bar
+stacks; other charts, a donut, a streamgraph or a treemap, always fit their own data. `shared="both"` also gives Line, Area and Bar
 panels the same x values, a gap where a panel has no row; `"none"` lets each panel fit itself.
 
 Columns fit the width: as many as fit at `min-panel-width` (220px by default), down to one. `columns` fixes the count,

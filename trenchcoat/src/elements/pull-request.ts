@@ -407,7 +407,7 @@ export class TcPullRequest extends TcElement {
     const reasonId = `${this.uid}-reason`;
     const methods = this.methods;
     return html`<div class="ui-prq__foot">
-      <tc-switch class="ui-prq__auto" .label=${this.word("autoMerge")} .value=${this.autoMerge} ?disabled=${this.busy} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onAutoMerge(e)}></tc-switch>
+      <tc-switch .nested=${true} class="ui-prq__auto" .label=${this.word("autoMerge")} .value=${this.autoMerge} ?disabled=${this.busy} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onAutoMerge(e)}></tc-switch>
       <div class="ui-prq__merge">
         ${methods.length > 1
           ? html`<select class="ui-prq__method" aria-label=${this.word("method")} ?disabled=${this.busy} @change=${(e: Event) => this.onMethod(e)}>

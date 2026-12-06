@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: header-nav, breadcrumbs, icon-rail, session-list
+related: header-nav, breadcrumbs, icon-rail, chat-history
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ icon-only rail.
 - The tools at the right end of an app header – use `header-nav`.
 - Where the current page sits in a hierarchy – use `breadcrumbs`.
 - A row of views for one panel – use `icon-rail`.
-- A list of conversations or sessions – use `session-list`.
+- A list of conversations or sessions – use `chat-history`.
 
 ## Anatomy
 

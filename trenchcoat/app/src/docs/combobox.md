@@ -1,7 +1,7 @@
 ---
 pattern: combobox
 status: react-twin
-related: command-menu, filter-menu, mention-picker, segmented-control
+related: command-menu, facet-sidebar, mention-picker, segmented-control
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ resets with the form.
 
 - Two to five options that all fit on screen – use `segmented-control` (one choice) or checkboxes.
 - Running commands or jumping somewhere – use `command-menu`.
-- Narrowing a list or a table by several facets at once – use `filter-menu`.
+- Narrowing a list or a table by several facets at once – use `facet-sidebar`.
 - Mentioning people or files inside text someone is writing – use `mention-picker`.
 
 ## Anatomy

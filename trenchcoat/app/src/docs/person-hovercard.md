@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: profile-header, person-links, isbn-details, org-chart
+related: profile-header, person-links, text-details, org-chart
 ---
 
 ## Overview

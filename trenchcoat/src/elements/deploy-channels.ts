@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import "./sparkline";
 
 /*
  * <tc-deploy-channels> – where an agent can be reached, one row per place: a web widget, the API, team chat, email,
@@ -157,10 +158,7 @@ export class TcDeployChannels extends TcElement {
   }
 
   private spark(values: number[]) {
-    const max = Math.max(1, ...values);
-    const step = values.length > 1 ? 56 / (values.length - 1) : 0;
-    const points = values.map((v, i) => `${(i * step).toFixed(1)},${(15 - (Math.max(0, v) / max) * 13).toFixed(1)}`).join(" ");
-    return html`<svg class="ui-dpc__spark" viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points=${points} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline></svg>`;
+    return html`<tc-sparkline class="ui-dpc__spark" aria-hidden="true" .values=${values} .min=${0} markers="none"></tc-sparkline>`;
   }
 
   private renderRow(c: DeployChannel, w: DeployChannelsLabels, nf: Intl.NumberFormat) {
@@ -284,7 +282,7 @@ export class TcDeployChannels extends TcElement {
 [data-status="not-set-up"] .ui-dpc__mark { border-style: dashed; }
 .ui-dpc__version { grid-area: version; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); white-space: nowrap; }
 .ui-dpc__traffic { grid-area: traffic; display: inline-flex; align-items: center; gap: var(--tc-space-2); min-width: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
-.ui-dpc__spark { flex: none; width: var(--tc-dpc-spark-w); height: var(--tc-dpc-spark-h); color: var(--tc-accent); }
+tc-sparkline.ui-dpc__spark { flex: none; display: inline-flex; --tc-spk-w: var(--tc-dpc-spark-w); --tc-spk-h: var(--tc-dpc-spark-h); --tc-spk-ink: var(--tc-accent); }
 .ui-dpc__count { white-space: nowrap; }
 .ui-dpc__actions { grid-area: actions; display: inline-flex; justify-content: flex-end; gap: var(--tc-space-1); }
 .ui-dpc__action {
@@ -316,7 +314,7 @@ export class TcDeployChannels extends TcElement {
 }
 @media (prefers-reduced-motion: reduce) { .ui-dpc__action { transition: none; } }
 @media (forced-colors: active) {
-  .ui-dpc__icon, .ui-dpc__spark { color: CanvasText; }
+  .ui-dpc__icon { color: CanvasText; }
   .ui-dpc__status { border: 1px solid CanvasText; }
   .ui-dpc__action { border: 1px solid ButtonText; }
 }

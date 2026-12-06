@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: access-review, share-panel, entity-timeline, alert-feed
+related: access-grants, share-panel, entity-timeline, alert-feed
 ---
 
 ## Overview
@@ -25,7 +25,7 @@ when any of them have changes.
 
 - The story of one person or case – use `entity-timeline`.
 - What needs attention now – use `alert-feed`.
-- Deciding who keeps access – use `access-review`.
+- Deciding who keeps access – use `access-grants`.
 
 ## Anatomy
 
