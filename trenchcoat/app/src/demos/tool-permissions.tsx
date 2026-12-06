@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type * as UI from "../../../src/elements/react";
-import type { ToolPermissionAgent, ToolPermissionMatrix, ToolPermissionTool } from "../../../src/elements/react";
+import type { ToolPermissionAgent, ToolPermissionMatrix, ToolPermissionTool, ToolPermissionUsage } from "../../../src/elements/react";
 import { caption } from "../demo-kit";
 
 const Star = ({ color }: { color: string }) => (
@@ -65,6 +65,14 @@ const START: ToolPermissionMatrix = {
   ops: { ...SAVED.ops, "github/pr": "allow" },
 };
 
+/** Calls this month – Researcher may read invoices but never has, so that right could go */
+const day = (d: number) => Date.UTC(2026, 10, d, 14);
+const USAGE: ToolPermissionUsage = {
+  coder: { "github/read": { calls: 214, last: day(28) }, "github/pr": { calls: 9, last: day(27) }, "github/push": { calls: 1, last: day(3) }, "slack/read": { calls: 31, last: day(28) }, "slack/post": { calls: 4, last: day(20) } },
+  research: { "github/read": { calls: 58, last: day(26) }, "slack/read": { calls: 77, last: day(28) }, "slack/post": { calls: 2, last: day(12) } },
+  ops: { "github/read": { calls: 12, last: day(25) }, "github/pr": { calls: 3, last: day(24) }, "slack/read": { calls: 40, last: day(28) }, "slack/post": { calls: 18, last: day(28) }, "slack/dm": { calls: 1, last: day(9) }, "stripe/read": { calls: 26, last: day(27) }, "stripe/refund": { calls: 2, last: day(19) } },
+};
+
 export default function Demo({ ui }: { ui: typeof UI }) {
   const { ToolPermissions } = ui;
   const [value, setValue] = useState(START);
@@ -77,6 +85,8 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         description="What each agent may do without asking. Runs pick this up at their next step."
         agents={AGENTS}
         tools={TOOLS}
+        usage={USAGE}
+        locale="en-US"
         value={value}
         onChange={(next, { cause }) => {
           setValue(next);

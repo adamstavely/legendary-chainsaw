@@ -39,7 +39,7 @@ the share.
 ### When not to use
 
 - Someone asking for access themselves – use [Access Request](access-request.md).
-- Allowing an agent to use a tool – use [Permission Request](permission-request.md) or [Tool Permissions](tool-permissions.md).
+- Allowing an agent to use a tool – use or [Tool Permissions](tool-permissions.md).
 - Data anyone may see, with no check to run – a plain share link is enough.
 
 ## Anatomy
@@ -522,7 +522,6 @@ revealing anything the sharer shouldn't learn about that person.
 
 - [Access Request](access-request.md) – Ask for access to one piece of data – the resource with its owner and classification in words, the level, how long, a required justification and the fields needed – then where it stands: pending with who decides, approved with the time left, denied with the reason, or expired
 - [Team Flag Editor](team-flag-editor.md) – Where a team decides what its flags mean – each flag's colour, name, meaning and order, with a check on names and a question before removing a flag that's on files.
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Tool Permissions](tool-permissions.md) – Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 
 ## Changelog

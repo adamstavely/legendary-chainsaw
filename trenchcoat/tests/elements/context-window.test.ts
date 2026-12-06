@@ -191,6 +191,48 @@ for (const look of ["standard", "clean"] as const) {
       expect(document.activeElement).toBe(button(el, "Files"));
     });
 
+    test("status: shown in the tray and announced through the region that's there from the start (from context-map)", async () => {
+      const el = await fixture<TcContextWindow>(html`<tc-context-window look=${look} .parts=${parts} .limit=${128000}></tc-context-window>`);
+      const region = status(el);
+      expect(region.textContent).toBe("");
+      el.status = "Compacting";
+      await settle();
+      expect(status(el)).toBe(region);
+      expect(region.textContent).toBe("Compacting");
+      await until(() => expect(el.querySelector(".ui-cw__caption .ui-cw__swap-item:not([data-out])")!.textContent).toBe("Compacting"));
+      el.status = "";
+      await settle();
+      expect(region.textContent).toBe("");
+    });
+
+    test("compaction: the line under the parts adds it up, is named in words, and a new one is announced (from context-map)", async () => {
+      const el = await fixture<TcContextWindow>(html`<tc-context-window look=${look} .parts=${parts} .limit=${128000}></tc-context-window>`);
+      expect(el.querySelector(".ui-cw__fates")).toBeNull();
+      el.compaction = {
+        before: 120000,
+        kept: [{ id: "sys", label: "System prompt", tokens: 2000 }],
+        summarized: [
+          { id: "f1", label: "checkout.ts", tokens: 30000 },
+          { id: "r1", label: "run_tests", tokens: 50000 },
+        ],
+        summary: 40000,
+        dropped: [{ id: "r2", label: "grep", tokens: 38000 }],
+      };
+      await settle();
+      const line = el.querySelector(".ui-cw__fates")!;
+      expect(line.textContent!.replace(/\s+/g, " ")).toContain("120K → 42K");
+      expect([...line.querySelectorAll(".ui-cw__fate")].map((f) => f.textContent!.trim())).toEqual(["1 kept · 2K", "2 summarized · 80K into 40K", "1 dropped · 38K"]);
+      const words = "Last compaction: 120K to 42K tokens, 1 kept (2K), 2 summarized (80K into 40K), 1 dropped (38K)";
+      expect(line.getAttribute("aria-label")).toBe(words);
+      expect(status(el).textContent).toBe(words);
+      el.compaction = { before: 60000, dropped: [{ id: "r2", label: "grep", tokens: 18000 }] };
+      await settle();
+      expect([...el.querySelectorAll(".ui-cw__fate")].map((f) => f.getAttribute("data-fate"))).toEqual(["dropped"]);
+      el.compaction = null;
+      await settle();
+      expect(el.querySelector(".ui-cw__fates")).toBeNull();
+    });
+
     test("a model icon element is cloned next to the model name", async () => {
       const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       icon.setAttribute("data-mine", "");
@@ -223,6 +265,8 @@ test("axe: no violations in either look", async () => {
   const wrap = await fixture(html`<div>
     <tc-context-window model="Opus" action-label="New chat" .parts=${mixed} .limit=${128000}></tc-context-window>
     <tc-context-window look="clean" heading="Clean" action-label="New chat" .parts=${mixed} .limit=${50000}></tc-context-window>
+    <tc-context-window heading="Compacted" status="Reading files" .compaction=${{ before: 90000, kept: mixed[0].items, dropped: [{ id: "x", label: "x", tokens: 9000 }] }} .parts=${mixed} .limit=${128000}></tc-context-window>
+    <tc-context-window look="clean" heading="Compacted clean" status="Reading files" .compaction=${{ before: 90000, summarized: mixed[0].items, summary: 400 }} .parts=${mixed} .limit=${128000}></tc-context-window>
   </div>`);
   for (const a of document.getAnimations()) a.finish();
   const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

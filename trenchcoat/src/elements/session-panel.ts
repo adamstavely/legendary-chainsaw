@@ -24,7 +24,7 @@ export type { EnvironmentAction, EnvironmentTogglesChange } from "./environment-
  * composes tc-icon-rail, tc-panel-card, tc-environment-list, tc-meter-row, tc-subagent-list and tc-change-list, whose own
  * events bubble from here – except the subagent list's choice, which the panel turns into tc-subagent-change so it isn't
  * mistaken for the rail's tc-selected-change. Environment, Subagents and Changes fold; the other sections are rows that
- * fire tc-section-open, so the page opens whatever it uses for the details, such as tc-context-map, tc-artifact-panel or
+ * fire tc-section-open, so the page opens whatever it uses for the details, such as tc-context-window, tc-artifact-panel or
  * tc-background-tasks. A section with nothing to show is left out.
  *
  *   <tc-session-panel .tools=${tools} .environment=${where} .context=${0.17} connectors="14 to reconnect" outputs="51"

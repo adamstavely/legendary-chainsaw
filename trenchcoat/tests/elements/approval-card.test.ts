@@ -9,9 +9,9 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/approval-card";
-import type { ApprovalDeny, ApprovalDetailsChange, ApprovalEvidenceSelect, ApprovalStatusChange, TcApprovalCard } from "../../src/elements/approval-card";
+import type { ApprovalDeny, ApprovalDetailsChange, ApprovalEvidenceSelect, ApprovalRequest, ApprovalRequestsChange, ApprovalStatusChange, TcApprovalCard } from "../../src/elements/approval-card";
 import { ApprovalCard, type ApprovalDetail } from "../../src/elements/react/approval-card";
-import { cleanup, fixture, settle } from "./helpers";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -841,6 +841,480 @@ describe("tc-approval-card – editable arguments", () => {
     }
     await settle(wrap);
     await Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished));
+    const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});
+
+/* ---------- Ask for changes, How long, who asks – folded in from tc-permission-request ---------- */
+
+const words = (el: Element | null) => el?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+const radio = (el: Element, name: string) => [...el.querySelectorAll<HTMLElement>('[role="radio"]')].find((r) => words(r) === name);
+
+describe("tc-approval-card: Ask for changes", () => {
+  test("a note in the buttons' place; Send needs words, Escape cancels back to the button, ⌘↵ sends the note", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Move the embargo" allow-changes></tc-approval-card>`);
+    const seen: ApprovalStatusChange[] = [];
+    el.addEventListener("tc-status-change", (e) => seen.push((e as CustomEvent<ApprovalStatusChange>).detail));
+    const ask = el.querySelector<HTMLButtonElement>(".ui-ap__ask")!;
+    expect(words(ask)).toBe("Ask for changes");
+    ask.click();
+    await updates(el);
+    const note = el.querySelector<HTMLTextAreaElement>(".ui-ap__note-field")!;
+    await expect.poll(() => document.activeElement).toBe(note);
+    expect(document.querySelector(`label[for="${note.id}"]`)!.textContent).toBe("What should change?");
+    expect(el.querySelector(".ui-ap__approve")).toBeNull();
+    // Escape closes the note – it doesn't deny
+    key(note, "Escape");
+    await updates(el);
+    expect(el.status).toBe("pending");
+    expect(el.querySelector(".ui-ap__note")).toBeNull();
+    await expect.poll(() => document.activeElement).toBe(el.querySelector(".ui-ap__ask"));
+    el.querySelector<HTMLButtonElement>(".ui-ap__ask")!.click();
+    await updates(el);
+    const send = el.querySelector<HTMLButtonElement>(".ui-ap__send")!;
+    expect(send.getAttribute("aria-disabled")).toBe("true");
+    send.click();
+    await updates(el);
+    expect(seen).toEqual([]);
+    const field = el.querySelector<HTMLTextAreaElement>(".ui-ap__note-field")!;
+    field.value = "Keep the 20th";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    await updates(el);
+    // ⌘↵ in the note sends it, rather than approving
+    key(field, "Enter", { metaKey: true, ctrlKey: true });
+    await updates(el);
+    expect(seen).toEqual([{ status: "changes-requested", note: "Keep the 20th" }]);
+    expect(el.status).toBe("changes-requested");
+    expect(words(el.querySelector(".ui-ap__row-status"))).toMatch(/^Changes asked/);
+    expect(words(el.querySelector("[role='status']"))).toBe("Changes asked: Move the embargo");
+  });
+});
+
+describe("tc-approval-card: How long", () => {
+  for (const look of ["standard", "clean"] as const) {
+    test(`${look}: the scopes replace "Always allow"; a radiogroup with arrow keys and roving tabindex; tc-scope-change is cancelable`, async () => {
+      const el = await fixture<TcApprovalCard>(html`<tc-approval-card look=${look} heading="Push to main" .scopes=${["once", "timed", "always"]} duration="30"></tc-approval-card>`);
+      expect(el.querySelector(".ui-ap__always")).toBeNull();
+      const group = el.querySelector('[role="radiogroup"]')!;
+      expect(group.getAttribute("aria-label")).toBe("How long");
+      const once = radio(el, "Just once")!;
+      expect(once.getAttribute("aria-checked")).toBe("true");
+      expect(once.tabIndex).toBe(0);
+      expect(radio(el, "30 min")!.tabIndex).toBe(-1);
+      once.focus();
+      key(once, "ArrowRight");
+      await updates(el);
+      expect(el.scope).toBe("timed");
+      await expect.poll(() => document.activeElement).toBe(radio(el, "30 min"));
+      key(radio(el, "30 min")!, "ArrowLeft");
+      await updates(el);
+      expect(el.scope).toBe("once");
+      // Controlled: reported, not applied
+      el.addEventListener("tc-scope-change", (e) => e.preventDefault(), { once: true });
+      radio(el, "Always")!.click();
+      await updates(el);
+      expect(el.scope).toBe("once");
+    });
+  }
+
+  test("risk high: always isn't offered, and the hint says why", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Drop the table" risk="high" .scopes=${["once", "always"]}></tc-approval-card>`);
+    expect(radio(el, "Always")).toBeUndefined();
+    // One scope left: no picker at all, just the hint
+    expect(el.querySelector('[role="radiogroup"]')).toBeNull();
+    el.scopes = ["once", "timed", "always"];
+    await updates(el);
+    expect([...el.querySelectorAll('[role="radio"]')].map(words)).toEqual(["Just once", "1 hour"]);
+    expect(words(el.querySelector(".ui-ap__scope-hint"))).toMatch(/can't be allowed for always/);
+  });
+
+  test("a timed approval: onApprove and tc-status-change carry scope and until; the row counts down, then expires once", async () => {
+    fakeTimers();
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Push to main" .scopes=${["once", "timed"]} scope="timed" duration="2" .now=${1_000_000}></tc-approval-card>`);
+    const decisions: unknown[] = [];
+    const changes: ApprovalStatusChange[] = [];
+    const expired: unknown[] = [];
+    el.onApprove = (d) => void decisions.push(d);
+    el.addEventListener("tc-status-change", (e) => changes.push((e as CustomEvent<ApprovalStatusChange>).detail));
+    el.addEventListener("tc-grant-expire", (e) => expired.push((e as CustomEvent).detail));
+    el.querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await updates(el);
+    expect(decisions).toEqual([{ always: false, scope: "timed", until: 1_120_000 }]);
+    expect(changes).toEqual([{ status: "approved", scope: "timed", until: 1_120_000 }]);
+    expect(words(el.querySelector(".ui-ap__row-status"))).toBe("Approved for 2 min · 2 min left");
+    expect(words(el.querySelector("[role='status']"))).toBe("Approved for 2 min: Push to main");
+    expect(el.querySelector(".ui-ap__drain")).not.toBeNull();
+    expect(el.querySelector(".ui-ap__revoke")).not.toBeNull();
+    el.now = 1_090_000;
+    await updates(el);
+    expect(words(el.querySelector(".ui-ap__row-status"))).toBe("Approved for 2 min · 1 min left");
+    expect(expired).toEqual([]);
+    el.now = 1_120_000;
+    await updates(el);
+    await updates(el);
+    expect(expired).toEqual([{ until: 1_120_000 }]);
+    expect(words(el.querySelector(".ui-ap__row-status"))).toMatch(/^Access expired/);
+    expect(el.querySelector(".ui-ap__resolved")!.hasAttribute("data-expired")).toBe(true);
+    expect(el.querySelector(".ui-ap__revoke")).toBeNull();
+    expect(words(el.querySelector("[role='status']"))).toBe("Access expired: Push to main");
+    el.now = 1_200_000;
+    await updates(el);
+    expect(expired).toHaveLength(1);
+  });
+
+  test("a timed approval on the card's own clock runs out by itself", async () => {
+    fakeTimers();
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Push to main" .scopes=${["once", "timed"]} scope="timed" duration="1"></tc-approval-card>`);
+    let n = 0;
+    el.addEventListener("tc-grant-expire", () => n++);
+    el.querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await updates(el);
+    expect(words(el.querySelector(".ui-ap__row-status"))).toBe("Approved for 1 min · 1 min left");
+    await advance(59_000, 1000);
+    expect(n).toBe(0);
+    await advance(2_000, 1000);
+    await updates(el);
+    expect(n).toBe(1);
+    expect(words(el.querySelector(".ui-ap__row-status"))).toMatch(/^Access expired/);
+  });
+
+  test("Revoke takes it back: tc-revoke (cancelable), then pending again with focus on Approve", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Push to main" .scopes=${["once", "always"]} scope="always"></tc-approval-card>`);
+    const seen = record(el);
+    el.querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await updates(el);
+    expect(words(el.querySelector(".ui-ap__row-status"))).toMatch(/^Always approved/);
+    const revokes: unknown[] = [];
+    el.addEventListener("tc-revoke", (e) => {
+      revokes.push((e as CustomEvent).detail);
+      if (revokes.length === 1) e.preventDefault();
+    });
+    const revoke = () => el.querySelector<HTMLButtonElement>(".ui-ap__revoke")!;
+    revoke().click();
+    await updates(el);
+    expect(el.status).toBe("approved");
+    revoke().focus();
+    revoke().click();
+    await updates(el);
+    expect(revokes).toEqual([{ scope: "always" }, { scope: "always" }]);
+    expect(el.status).toBe("pending");
+    expect(seen.filter(([n]) => n === "tc-status-change").map(([, d]) => (d as ApprovalStatusChange).status)).toEqual(["approved", "pending"]);
+    await expect.poll(() => document.activeElement).toBe(el.querySelector(".ui-ap__approve"));
+  });
+
+  test("who asks: initials or the avatar in the header, name and model before the description", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Push to main" .description=${"acme/web"} .agent=${{ name: "Code Scout", model: "Claude Sonnet" }}></tc-approval-card>`);
+    expect(words(el.querySelector(".tc-head__icon[data-picture] .ui-ap__avatar"))).toBe("CS");
+    expect(words(el.querySelector(".tc-head__sub"))).toBe("Code Scout · Claude Sonnet · acme/web");
+    expect(document.getElementById(el.getAttribute("aria-describedby")!)!.textContent).toBe("acme/web");
+    const img = document.createElement("img");
+    img.alt = "";
+    el.agent = { name: "Coder", avatar: img };
+    await updates(el);
+    expect(el.querySelector(".tc-head__icon img")).not.toBe(img);
+    expect(el.querySelector(".tc-head__icon img")).not.toBeNull();
+  });
+
+  test("React: onStatusChange gets the scope, onRevoke the scope; an uncontrolled scope survives a parent re-render", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const calls: unknown[][] = [];
+    const revoked: unknown[] = [];
+    const render = () =>
+      root.render(
+        React.createElement(ApprovalCard, {
+          title: "Push to main",
+          scopes: ["once", "timed", "always"],
+          onStatusChange: (...a: unknown[]) => void calls.push(a),
+          onRevoke: (s: unknown) => void revoked.push(s),
+        }),
+      );
+    await act(async () => render());
+    const el = host.querySelector<TcApprovalCard>("tc-approval-card")!;
+    await settle(host);
+    radio(el, "Always")!.click();
+    await updates(el);
+    await act(async () => render());
+    expect(radio(el, "Always")!.getAttribute("aria-checked")).toBe("true");
+    el.querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await updates(el);
+    expect(calls).toEqual([["approved", { scope: "always" }]]);
+    el.querySelector<HTMLButtonElement>(".ui-ap__revoke")!.click();
+    await updates(el);
+    expect(revoked).toEqual(["always"]);
+    expect(calls[1]).toEqual(["pending"]);
+    await act(async () => root.unmount());
+  });
+});
+
+/* ---------- One run's requests as a stack – folded in from tc-approval-gates ---------- */
+
+const NOW = Date.UTC(2026, 10, 6, 14, 10);
+const min = (m: number) => NOW - m * 60_000;
+const requests = (): ApprovalRequest[] => [
+  {
+    id: "embargo",
+    heading: "Move the embargo",
+    agent: { name: "Writer" },
+    kind: "File change",
+    at: min(1),
+    description: "The report goes public a week early.",
+    blocking: true,
+    diff: { path: "report.config.ts", lines: [{ kind: "remove", text: "a" }, { kind: "add", text: "b" }] },
+    holds: ["Build the site", "Publish"],
+    status: "pending",
+  },
+  { id: "migration", heading: "Run the migration", agent: { name: "Analyst" }, kind: "Command", at: min(3), args: { rows: 48210, dry_run: false }, holds: ["Publish", "Regenerate figures"], status: "pending" },
+  { id: "archive", heading: "Archive raw files", agent: { name: "Analyst" }, description: "Moves files to cold storage.", args: { source: "raw/2025" }, status: "approved", decidedAt: min(6) },
+];
+const tallies = (el: Element) => [...el.querySelectorAll(".ui-ap__tally")].map((s) => `${words(s.querySelector("dt"))} ${words(s.querySelector("dd"))}`);
+const top = (el: Element) => el.querySelector<TcApprovalCard>(".ui-ap__top")!;
+const settleStack = async (el: TcApprovalCard) => {
+  await updates(el);
+  const t = el.querySelector<TcApprovalCard>(".ui-ap__top");
+  if (t) await updates(t);
+  await settle(el);
+};
+
+describe("tc-approval-card: requests", () => {
+  for (const look of ["standard", "clean"] as const) {
+    test(`${look}: the header, the strip in words, the top request as a card of its own, the decided list`, async () => {
+      const el = await fixture<TcApprovalCard>(html`<tc-approval-card look=${look} .description=${"Publish the report"} .requests=${requests()} .now=${NOW}></tc-approval-card>`);
+      await settleStack(el);
+      expect(el.hasAttribute("data-stack")).toBe(true);
+      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Approvals");
+      expect(words(el.querySelector(".tc-head__sub"))).toBe("Publish the report");
+      expect(words(el.querySelector(".ui-ap__pill"))).toBe("Waiting on you");
+      expect(tallies(el)).toEqual(["Waiting on you 2", "Decided 1/3", "Run Paused – 3 steps wait on 2 requests"]);
+      expect(words(el.querySelector(".ui-ap__meta-text"))).toBe("Writer · File change · 1m ago");
+      expect(words(el.querySelector(".ui-ap__blocking"))).toBe("Blocking");
+      expect(words(el.querySelector(".ui-ap__pos"))).toBe("1 of 2");
+      expect(words(el.querySelector(".ui-ap__stack > .ui-ap__holds"))).toBe("Holds 2 steps: Build the site, Publish");
+      const card = top(el);
+      expect(card.dataset.look).toBe(look);
+      expect(card.getAttribute("role")).toBe("group");
+      expect(document.getElementById(card.getAttribute("aria-labelledby")!)!.textContent).toBe("Move the embargo");
+      expect(card.querySelector(".ui-ap__code[data-kind='diff']")!.getAttribute("aria-label")).toBe("Changes: report.config.ts");
+      expect(card.querySelector(".ui-ap__ask")).not.toBeNull();
+      expect(card.querySelector(".ui-ap__always")).toBeNull();
+      expect(el.querySelectorAll(".ui-ap__peek").length).toBe(1);
+      const rows = el.querySelectorAll<HTMLButtonElement>(".ui-ap__row");
+      expect([...rows].map(words)).toEqual(["Archive raw files, Analyst · Approved · 6m ago"]);
+      expect(rows[0].tabIndex).toBe(0);
+    });
+  }
+
+  test("without now, times show the time of day", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card locale="en-GB" .requests=${requests()}></tc-approval-card>`);
+    const expected = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit" }).format(min(1));
+    expect(words(el.querySelector(".ui-ap__meta-text"))).toBe(`Writer · File change · ${expected}`);
+  });
+
+  test("Approve: tc-requests-change, not the top card's own events; the next request rises, focus moves to it, it's announced", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card .requests=${requests()} .now=${NOW}></tc-approval-card>`);
+    await settleStack(el);
+    const outside: string[] = [];
+    for (const name of ["tc-status-change", "tc-deny"]) el.addEventListener(name, () => outside.push(name));
+    const changes: ApprovalRequestsChange[] = [];
+    el.addEventListener("tc-requests-change", (e) => changes.push((e as CustomEvent<ApprovalRequestsChange>).detail));
+    const approve = top(el).querySelector<HTMLButtonElement>(".ui-ap__approve")!;
+    approve.focus();
+    approve.click();
+    await settleStack(el);
+    expect(outside).toEqual([]);
+    expect(changes).toHaveLength(1);
+    expect(changes[0].status).toBe("approved");
+    expect(changes[0].request).toMatchObject({ id: "embargo", status: "approved", decidedAt: NOW });
+    expect(el.requests![0].status).toBe("approved");
+    const next = top(el);
+    expect(next.heading).toBe("Run the migration");
+    expect(next.hasAttribute("data-rise")).toBe(true);
+    await expect.poll(() => document.activeElement).toBe(next);
+    expect(words(el.querySelector(":scope > [role='status']"))).toBe("Approved: Move the embargo. Next: Run the migration.");
+    expect([...el.querySelectorAll(".ui-ap__row")].map(words)).toEqual(["Move the embargo, Writer · Approved · just now", "Archive raw files, Analyst · Approved · 6m ago"]);
+    expect(el.querySelector(".ui-ap__item")!.hasAttribute("data-land")).toBe(true);
+    expect(tallies(el)[2]).toBe("Run Paused – 2 steps wait on 1 request");
+  });
+
+  test("the last decision: All decided, focus on its row; Deny reads as Denied", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card .requests=${requests().slice(1)}></tc-approval-card>`);
+    await settleStack(el);
+    const deny = top(el).querySelector<HTMLButtonElement>(".ui-ap__deny")!;
+    deny.focus();
+    deny.click();
+    await settleStack(el);
+    expect(el.querySelector(".ui-ap__top")).toBeNull();
+    expect(words(el.querySelector(".ui-ap__empty"))).toBe("Nothing waits on you");
+    expect(words(el.querySelector(".ui-ap__pill"))).toBe("All decided");
+    expect(tallies(el)).toEqual(["Waiting on you 0", "Decided 2/2", "Run Running – all decided"]);
+    const row = el.querySelector<HTMLElement>(".ui-ap__row[data-id='migration']")!;
+    expect(row.dataset.status).toBe("denied");
+    await expect.poll(() => document.activeElement).toBe(row);
+    expect(words(el.querySelector(":scope > [role='status']"))).toBe("Denied: Run the migration. Nothing waits on you.");
+  });
+
+  test("preventing tc-requests-change keeps the requests and the top card open (controlled)", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card .requests=${requests()}></tc-approval-card>`);
+    await settleStack(el);
+    el.addEventListener("tc-requests-change", (e) => e.preventDefault());
+    const before = el.requests;
+    top(el).querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await settleStack(el);
+    expect(el.requests).toBe(before);
+    expect(top(el).heading).toBe("Move the embargo");
+    expect(top(el).status).toBe("pending");
+  });
+
+  test("onApprove gets the request; a pending promise shows the spinner, a rejection keeps it open with an alert", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card .requests=${requests()}></tc-approval-card>`);
+    let reject!: () => void;
+    const got: ApprovalRequest[] = [];
+    el.onApprove = ({ request }) => {
+      got.push(request!);
+      return new Promise<void>((_, r) => (reject = () => r(new Error("no"))));
+    };
+    await settleStack(el);
+    top(el).querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await settleStack(el);
+    expect(got.map((r) => r.id)).toEqual(["embargo"]);
+    expect(top(el).getAttribute("aria-busy")).toBe("true");
+    expect(top(el).querySelector(".ui-ap__spinner")).not.toBeNull();
+    reject();
+    await expect.poll(() => top(el).querySelector("[role='alert']")).not.toBeNull();
+    expect(el.requests![0].status).toBe("pending");
+  });
+
+  test("Ask for changes: the note goes along to tc-requests-change and the decided row", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card .requests=${requests()} .now=${NOW}></tc-approval-card>`);
+    await settleStack(el);
+    const changes: ApprovalRequestsChange[] = [];
+    el.addEventListener("tc-requests-change", (e) => changes.push((e as CustomEvent<ApprovalRequestsChange>).detail));
+    const card = top(el);
+    card.querySelector<HTMLButtonElement>(".ui-ap__ask")!.click();
+    await updates(card);
+    const note = card.querySelector<HTMLTextAreaElement>(".ui-ap__note-field")!;
+    note.value = "Keep the 20th";
+    note.dispatchEvent(new Event("input", { bubbles: true }));
+    await updates(card);
+    card.querySelector<HTMLButtonElement>(".ui-ap__send")!.click();
+    await settleStack(el);
+    expect(changes[0]).toMatchObject({ status: "changes-requested", note: "Keep the 20th", request: { id: "embargo", note: "Keep the 20th" } });
+    const row = el.querySelector<HTMLButtonElement>(".ui-ap__row[data-id='embargo']")!;
+    expect(words(row)).toBe("Move the embargo, Writer · Changes asked · just now");
+    row.click();
+    await settleStack(el);
+    expect(row.getAttribute("aria-expanded")).toBe("true");
+    const fold = document.getElementById(row.getAttribute("aria-controls")!)!;
+    expect(fold.hidden).toBe(false);
+    expect(words(fold)).toContain("Keep the 20th");
+  });
+
+  test("approve with changes: edited arguments go along, and the decided row says which changed", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card editable-args .requests=${requests().slice(1)} .now=${NOW}></tc-approval-card>`);
+    await settleStack(el);
+    const changes: ApprovalRequestsChange[] = [];
+    el.addEventListener("tc-requests-change", (e) => changes.push((e as CustomEvent<ApprovalRequestsChange>).detail));
+    const card = top(el);
+    card.querySelector<HTMLButtonElement>(".ui-ap__args-edit")!.click();
+    await updates(card);
+    const rows = card.querySelector<HTMLInputElement>(".ui-ap__argfield[type='number']")!;
+    rows.value = "500";
+    rows.dispatchEvent(new Event("input", { bubbles: true }));
+    await updates(card);
+    card.querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await settleStack(el);
+    expect(changes[0]).toMatchObject({ status: "approved", edited: true, args: { rows: 500, dry_run: false } });
+    expect(changes[0].request).toMatchObject({ edited: true, args: { rows: 500, dry_run: false }, originalArgs: { rows: 48210, dry_run: false } });
+    const row = el.querySelector<HTMLButtonElement>(".ui-ap__row[data-id='migration']")!;
+    expect(words(row)).toBe("Run the migration, Analyst · Approved with changes · just now");
+    row.click();
+    await settleStack(el);
+    const fold = document.getElementById(row.getAttribute("aria-controls")!)!;
+    expect([...fold.querySelectorAll(".ui-ap__code[data-kind='args']")].map((c) => c.getAttribute("aria-label"))).toEqual(["Arguments", "As asked"]);
+    expect(words(fold)).toContain("Changed: rows");
+  });
+
+  test("decided rows: one tab stop, arrow keys, Home and End move it; Enter folds open", async () => {
+    const list = requests().map((r) => ({ ...r, status: "approved" as const, decidedAt: r.decidedAt ?? min(2) }));
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card .requests=${list} .now=${NOW}></tc-approval-card>`);
+    await settleStack(el);
+    const rows = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-ap__row")];
+    expect(rows().map((r) => r.tabIndex)).toEqual([0, -1, -1]);
+    rows()[0].focus();
+    key(rows()[0], "ArrowDown");
+    await expect.poll(() => document.activeElement).toBe(rows()[1]);
+    key(rows()[1], "End");
+    await expect.poll(() => document.activeElement).toBe(rows()[2]);
+    expect(rows().map((r) => r.tabIndex)).toEqual([-1, -1, 0]);
+    key(rows()[2], "Home");
+    await expect.poll(() => document.activeElement).toBe(rows()[0]);
+    // Escape and ⌘↵ in the list neither deny nor approve anything
+    key(rows()[0], "Escape");
+    key(rows()[0], "Enter", { metaKey: true, ctrlKey: true });
+    await settleStack(el);
+    expect(el.status).toBe("pending");
+  });
+
+  test("empty, and renamed words", async () => {
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card .requests=${[]} .stackLabels=${{ empty: "Nothing yet", heading: "Gates" }}></tc-approval-card>`);
+    expect(words(el.querySelector(".ui-ap__empty"))).toBe("Nothing yet");
+    expect(words(el.querySelector(".tc-head__title"))).toBe("Gates");
+    expect(el.querySelector(".ui-ap__stats")).toBeNull();
+  });
+
+  test("React: uncontrolled decisions survive a parent re-render; controlled ones wait for the parent", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const seen: unknown[] = [];
+    const initial = requests();
+    const render = (props: Record<string, unknown>) => root.render(React.createElement(ApprovalCard, { title: "", ...props }));
+    await act(async () => render({ defaultRequests: initial, onRequestsChange: (_r: unknown, c: { status: string }) => void seen.push(c.status) }));
+    const el = host.querySelector<TcApprovalCard>("tc-approval-card")!;
+    await settleStack(el);
+    top(el).querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await settleStack(el);
+    await act(async () => render({ defaultRequests: initial, onRequestsChange: (_r: unknown, c: { status: string }) => void seen.push(c.status) }));
+    await settleStack(el);
+    expect(seen).toEqual(["approved"]);
+    expect(top(el).heading).toBe("Run the migration");
+    // Controlled: the parent keeps them
+    await act(async () => render({ requests: initial, onRequestsChange: () => {} }));
+    await settleStack(el);
+    expect(top(el).heading).toBe("Move the embargo");
+    top(el).querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await settleStack(el);
+    expect(top(el).heading).toBe("Move the embargo");
+    await act(async () => root.unmount());
+  });
+
+  test("axe: the stack, a note open, a decided row open and a timed approval, in both looks and both themes", async () => {
+    const wrap = document.body.appendChild(document.createElement("div"));
+    for (const theme of ["light", "dark"]) {
+      const box = document.createElement("div");
+      box.dataset.tcTheme = theme;
+      box.style.cssText = "padding: 16px; background: var(--tc-surface-base)";
+      for (const look of ["standard", "clean"]) {
+        const stack = document.createElement("tc-approval-card");
+        Object.assign(stack, { look, description: "Publish the report", requests: requests(), now: NOW });
+        const grant = document.createElement("tc-approval-card");
+        Object.assign(grant, { look, heading: "Push to main", agent: { name: "Coder" }, scopes: ["once", "timed", "always"], scope: "timed" });
+        box.append(stack, grant);
+      }
+      wrap.append(box);
+    }
+    await settle(wrap);
+    const cards = [...wrap.querySelectorAll<TcApprovalCard>("tc-approval-card[data-stack]")];
+    for (const [i, el] of cards.entries()) {
+      await settleStack(el);
+      if (i % 2) el.querySelector<HTMLButtonElement>(".ui-ap__row")!.click();
+      else top(el).querySelector<HTMLButtonElement>(".ui-ap__ask")!.click();
+      await settleStack(el);
+    }
+    const grants = [...wrap.querySelectorAll<TcApprovalCard>("tc-approval-card:not([data-stack]):not(.ui-ap__top)")];
+    grants[0].querySelector<HTMLButtonElement>(".ui-ap__approve")!.click();
+    await settle(wrap);
+    await finish(wrap);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });

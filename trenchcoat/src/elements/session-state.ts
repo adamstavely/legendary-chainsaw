@@ -13,7 +13,7 @@ import { meterTone } from "./internal/meter";
  *   · a tile with a meter turns warning at `warn-at` (75%) and danger at `danger-at` (90%), said in words too
  *   · with `actionable`, tiles are buttons (← → Home End between them, one tab stop) that fire tc-action; a chip
  *     with `action` is a button too
- * It sits beside tc-session-context-bar (the session's declared terms) and tc-context-map / tc-context-window (what
+ * It sits beside tc-session-context-bar (the session's declared terms) and tc-context-window (what
  * fills the context): this one says where the work stands.
  * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
  *

@@ -44,7 +44,6 @@ run that passes from an agent to a person for approval and on to a tool reads in
 
 ### When not to use
 
-- Who calls which tool, as a network – use [Agent Graph](agent-graph.md).
 - The spans of a single run, measured to the millisecond – use [Trace Waterfall](trace-waterfall.md).
 - One agent's plan, step by step – use [Agent Plan](agent-plan.md).
 - One decision that needs full context and a written reason – use [Approval Card](approval-card.md).
@@ -543,7 +542,6 @@ moves.
 
 ## Related
 
-- [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 - [Agent Plan](agent-plan.md) – An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row

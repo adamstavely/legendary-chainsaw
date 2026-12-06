@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: agent-queue, notification-stack, progress-tracker, toaster
+related: notification-stack, progress-tracker, toaster
 ---
 
 ## Overview
@@ -27,7 +27,6 @@ usual announcement says it finished. `notify` holds the watched tasks. Give `not
 
 ## When not to use
 
-- Watching a pool of agent workers and their throughput – use `agent-queue`.
 - A one-off message that something happened – use `toaster`; a stack of notices to read – use `notification-stack`.
 - Steps the person ticks off themselves – use `progress-tracker`.
 

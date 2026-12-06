@@ -6,13 +6,13 @@ Each component page has a **Performance** section: what the component costs to d
 and update, how far it scales, and what it does when nobody's using it. The numbers come from `npm run measure:perf`
 and live in `app/src/docs/perf.json`; each page says when it was measured.
 
-*512 components measured, between 2026-10-27 and 2026-12-05, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
+*490 components measured, between 2026-10-27 and 2026-12-06, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
 
 ### Largest, on a page that has Lit
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 3144.2 KB | 12554.9 KB | 10.7 KB |
+| [generated-ui](../components/generated-ui.md) | 2969.9 KB | 11809.2 KB | 10.7 KB |
 | [ai-side-pane](../blocks/ai-side-pane.md) | 176.2 KB | 737.6 KB | 11.3 KB |
 | [small-multiples](../components/small-multiples.md) | 157.9 KB | 491.1 KB | 6.0 KB |
 | [chart](../components/chart.md) | 154.5 KB | 481.1 KB | 2.4 KB |

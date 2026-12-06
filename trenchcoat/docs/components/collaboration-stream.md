@@ -43,7 +43,6 @@ writes to everyone or to one participant, with @ to name someone.
 
 ### When not to use
 
-- A task passed along a chain, where what carried over at each step matters – use [Agent Handoff](agent-handoff.md).
 - Who started whom, with costs rolled up – use [Agent Tree](agent-tree.md).
 - One agent's single tool call in detail – use [Tool Call Card](tool-call-card.md).
 - A person chatting with one assistant – use [Chat Composer](chat-composer.md) with your own message list.
@@ -546,7 +545,6 @@ hidden.
 
 ## Related
 
-- [Agent Handoff](agent-handoff.md) – A task passed along a chain of agents – at each handoff how much carried over and, in words, what got lost, with the total in the header
 - [Agent Tree](agent-tree.md) – Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 - [Tool Call Card](tool-call-card.md) – An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up
 - [Chat Composer](chat-composer.md) – Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane

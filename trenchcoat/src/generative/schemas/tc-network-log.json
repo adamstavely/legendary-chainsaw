@@ -90,6 +90,9 @@
         "url": {
           "type": "string"
         },
+        "requests": {
+          "type": "string"
+        },
         "type": {
           "type": "string"
         },
@@ -103,9 +106,6 @@
           "type": "string"
         },
         "request": {
-          "type": "string"
-        },
-        "requests": {
           "type": "string"
         },
         "types": {

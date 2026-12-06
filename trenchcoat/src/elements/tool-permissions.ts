@@ -5,7 +5,8 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
-import { isMac } from "./internal/util";
+import { levelIcon as ICON, shieldIcon as headIcon, toolUseCss, toolUseLine, toolUseWords, type ToolUse } from "./internal/tool-usage";
+import { initials, isMac } from "./internal/util";
 
 /*
  * <tc-tool-permissions> – which agent may use which tools, set up ahead of time: a matrix of tools and their scopes
@@ -54,6 +55,10 @@ export type ToolPermissionChange = { agent: string; tool: string; scope: string;
 export type ToolPermissionCause = { type: "cell"; agent: string; tool: string; scope: string; level: ToolPermissionLevel } | { type: "preset"; preset: string } | { type: "reset" };
 export type ToolPermissionValueChange = { value: ToolPermissionMatrix; changes: ToolPermissionChange[]; cause: ToolPermissionCause };
 export type ToolPermissionSave = { value: ToolPermissionMatrix; changes: ToolPermissionChange[] };
+/** How much an agent used a scope: `calls`, and `last`, the latest call in epoch ms */
+export type ToolPermissionUse = ToolUse;
+/** agent id → "tool id/scope id" → use, as the matrix is keyed; a missing cell reads "Unused" */
+export type ToolPermissionUsage = Record<string, Record<string, ToolPermissionUse>>;
 
 const LEVELS: ToolPermissionLevel[] = ["allow", "ask", "deny"];
 const LEVEL_LABEL: Record<ToolPermissionLevel, string> = { allow: "Allow", ask: "Ask", deny: "Deny" };
@@ -74,26 +79,8 @@ const fit = (s: ToolPermissionScope, level: ToolPermissionLevel) => {
   const ok = offered(s);
   return STRICTER[level].find((l) => ok.includes(l)) ?? level;
 };
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((w) => w[0] ?? "")
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 const clone = (node: Element | undefined) => node?.cloneNode(true);
 let uidCount = 0;
-
-/* Allow, ask and deny – check, circle-help and ban: Lucide (ISC, lucide.dev) */
-/* After Lucide: shield-check – the header's icon */
-const headIcon = svg`<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>`;
-const lucide = (size: number, body: ReturnType<typeof svg>) =>
-  html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
-const ICON: Record<ToolPermissionLevel, () => ReturnType<typeof lucide>> = {
-  allow: () => lucide(14, svg`<path d="M20 6 9 17l-5-5"></path>`),
-  ask: () => lucide(14, svg`<circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path>`),
-  deny: () => lucide(14, svg`<circle cx="12" cy="12" r="10"></circle><path d="m4.9 4.9 14.2 14.2"></path>`),
-};
 
 type Row = { tool: ToolPermissionTool; scope: ToolPermissionScope };
 
@@ -129,6 +116,10 @@ export class TcToolPermissions extends TcElement {
   @property({ attribute: "save-label" }) accessor saveLabel = "Save";
   /** The text of the button that puts back what was last saved */
   @property({ attribute: "reset-label" }) accessor resetLabel = "Reset";
+  /** How much each agent used each scope, shown under its cell; unset shows none */
+  @property({ attribute: false }) accessor usage: ToolPermissionUsage | undefined = undefined;
+  /** Locale for the dates in `usage` */
+  @property() accessor locale: string | undefined = undefined;
 
   @state() private accessor active = { r: 0, c: 0 };
   @state() private accessor open = false;
@@ -308,6 +299,7 @@ export class TcToolPermissions extends TcElement {
     const was = this.levelIn(this.baseline, a.id, row);
     const ok = offered(row.scope);
     const isActive = this.active.r === r && this.active.c === c;
+    const use = this.usage && toolUseWords(this.usage[a.id]?.[keyOf(row.tool.id, row.scope.id)], this.locale);
     return html`<td
       role="gridcell"
       class="ui-tperm__cell"
@@ -339,7 +331,8 @@ export class TcToolPermissions extends TcElement {
           >`,
         )}
       </span>
-      <span class="ui-tperm__sr">${LEVEL_LABEL[level]}${level !== was ? `, changed from ${LEVEL_LABEL[was]}` : ""}</span>
+      ${use ? toolUseLine("tperm", use) : nothing}
+      <span class="ui-tperm__sr">${LEVEL_LABEL[level]}${level !== was ? `, changed from ${LEVEL_LABEL[was]}` : ""}${use ? `, ${use.long}` : ""}</span>
     </td>`;
   }
 
@@ -475,7 +468,7 @@ export class TcToolPermissions extends TcElement {
     `;
   }
 
-  static override css = /* css */ `
+  static override css = toolUseCss("tperm") + /* css */ `
 /* Standard: a gray tray holding a white card; Reset and Save sit on the tray below it */
 :where([data-look="standard"], [data-look="standard"] *)[data-ui="tperm"] {
   position: relative;
@@ -532,7 +525,7 @@ export class TcToolPermissions extends TcElement {
 .ui-tperm__presets-label { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 :where([data-look="standard"], [data-look="standard"] *).ui-tperm__presets-label { font-weight: var(--tc-font-weight-medium); }
 /* Presets – Standard: a segmented track, the matching one raised in white; Clean: separate chips. The checked one also
-   carries a ring in the selected colour, as permission-request's scopes do */
+   carries a ring in the selected colour, as approval-card's "How long" scopes do */
 .ui-tperm__preset { font-weight: var(--tc-font-weight-medium); text-align: center !important; white-space: nowrap; transition: color var(--tc-duration-base) var(--tc-ease-standard), background-color var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-tperm__preset[aria-checked="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow), inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-text-primary); }
 .ui-tperm__preset[aria-checked="false"]:hover { color: var(--tc-text-primary); }

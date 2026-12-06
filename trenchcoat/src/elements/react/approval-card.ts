@@ -5,6 +5,12 @@ import {
   type ApprovalDetailsChange,
   type ApprovalEvidence,
   type ApprovalEvidenceSelect,
+  type ApprovalGrantExpire,
+  type ApprovalRequest,
+  type ApprovalRequestsChange,
+  type ApprovalRevoke,
+  type ApprovalScope,
+  type ApprovalScopeChange,
   type ApprovalStatus,
   type ApprovalStatusChange,
   type DenyReason,
@@ -13,6 +19,7 @@ import { h, isNode, useStaged } from "./internal";
 import { RawApprovalCard } from "./raw/approval-card";
 
 export type {
+  ApprovalAgent,
   ApprovalArgs,
   ApprovalArgSchema,
   ApprovalArgsSchema,
@@ -21,10 +28,15 @@ export type {
   ApprovalDiff,
   ApprovalDiffLine,
   ApprovalEvidence,
+  ApprovalRequest,
+  ApprovalRequestsChange,
   ApprovalRisk,
+  ApprovalScope,
+  ApprovalStackLabels,
   ApprovalStatus,
   DenyReason,
 } from "../approval-card";
+export { defaultApprovalStackLabels } from "../approval-card";
 /** React nodes in place of elements */
 export type ApprovalDetail = {
   label: string;
@@ -34,9 +46,10 @@ export type ApprovalDetail = {
 };
 
 type RawApprovalCardProps = React.ComponentProps<typeof RawApprovalCard>;
-type Nodes = "heading" | "description" | "icon" | "details" | "preview" | "label" | "status" | "editable";
-export type ApprovalCardProps = Omit<RawApprovalCardProps, Nodes | "onTcStatusChange" | "onTcDeny" | "onTcEdit" | "onTcExpire" | "onTcDetailsChange" | "onTcEvidenceSelect" | "children"> & {
-  /** The action, e.g. "Send campaign email" */
+type Nodes = "heading" | "description" | "icon" | "details" | "preview" | "label" | "status" | "editable" | "scope" | "requests";
+type Events = "onTcStatusChange" | "onTcDeny" | "onTcEdit" | "onTcExpire" | "onTcDetailsChange" | "onTcEvidenceSelect" | "onTcScopeChange" | "onTcRevoke" | "onTcGrantExpire" | "onTcRequestsChange";
+export type ApprovalCardProps = Omit<RawApprovalCardProps, Nodes | Events | "children"> & {
+  /** The action, e.g. "Send campaign email" – with `requests`, the stack's heading ("Approvals" when empty) */
   title: string;
   /** One line of context below the title */
   description?: React.ReactNode;
@@ -55,10 +68,27 @@ export type ApprovalCardProps = Omit<RawApprovalCardProps, Nodes | "onTcStatusCh
   /** Starting status when `status` isn't controlled */
   defaultStatus?: ApprovalStatus;
   /**
-   * Called with the new status whenever the card is approved, denied or expires (controlled or not). With
-   * `editableArgs`, an approve also passes the arguments as approved and whether the person changed them
+   * Called with the new status whenever the card is approved, denied, sent back with a note or expires (controlled or
+   * not). With `editableArgs`, an approve also passes the arguments as approved and whether the person changed them;
+   * with `scopes`, the scope and when a timed approval ends; "changes-requested" passes the note
    */
-  onStatusChange?: (status: ApprovalStatus, change?: { args?: ApprovalArgs; edited?: boolean }) => void;
+  onStatusChange?: (status: ApprovalStatus, change?: { args?: ApprovalArgs; edited?: boolean; note?: string; scope?: ApprovalScope; until?: number }) => void;
+  /** With `scopes`: the "How long" choice. Controlled when defined – changes come through `onScopeChange` */
+  scope?: ApprovalScope;
+  /** The starting choice when `scope` isn't controlled */
+  defaultScope?: ApprovalScope;
+  /** Called when a "How long" choice is picked */
+  onScopeChange?: (scope: ApprovalScope) => void;
+  /** Called when Revoke takes a timed or always approval back (the status goes back to "pending") */
+  onRevoke?: (scope: ApprovalScope) => void;
+  /** Called once when a timed approval runs out */
+  onGrantExpire?: (until: number) => void;
+  /** One agent run's requests: given, the card is their stack. Controlled when defined – decisions come back through `onRequestsChange` */
+  requests?: ApprovalRequest[];
+  /** The requests at first, when `requests` isn't controlled */
+  defaultRequests?: ApprovalRequest[];
+  /** Called with every request after the top one was decided, and the decision itself */
+  onRequestsChange?: (requests: ApprovalRequest[], change: Omit<ApprovalRequestsChange, "requests">) => void;
   /** Called when the card is denied, by the user or by the countdown (`reason: "timeout"`) */
   onDeny?: (decision: { reason: DenyReason }) => void;
   /** Shows an "Edit" button */
@@ -108,6 +138,14 @@ export function ApprovalCard({
   onExpire,
   onDetailsChange,
   onEvidenceSelect,
+  scope,
+  defaultScope = "once",
+  onScopeChange,
+  onRevoke,
+  onGrantExpire,
+  requests,
+  defaultRequests,
+  onRequestsChange,
   ...props
 }: ApprovalCardProps) {
   // Edits kept here when the rows aren't controlled, so a parent re-render doesn't undo them
@@ -128,6 +166,8 @@ export function ApprovalCard({
   const { stage: box, els } = useStaged(staged);
   const pick = (key: string, n: React.ReactNode) => textOf(n) ?? (n == null || n === false ? undefined : els[key]);
   const s = useValue(status, defaultStatus, undefined);
+  const sc = useValue(scope, defaultScope, onScopeChange);
+  const rq = useValue(requests, defaultRequests, undefined);
   return h(React.Fragment, null, box, h(RawApprovalCard, {
     ...props,
     heading: title,
@@ -137,12 +177,22 @@ export function ApprovalCard({
     label: pick("label", label),
     details: rows?.map((d, i) => ({ label: d.label, value: pick(`detail-${i}`, d.value) ?? "", ...(d.editable === undefined ? {} : { editable: d.editable }) })),
     status: s.value,
+    scope: sc.value,
+    requests: rq.value,
     editable: !!onEdit,
     onTcStatusChange: (e: CustomEvent<ApprovalStatusChange>) => {
       s.handler(e.detail.status, e);
-      const { args, edited } = e.detail;
-      if (args !== undefined) onStatusChange?.(e.detail.status, { args, edited });
-      else onStatusChange?.(e.detail.status);
+      const { status: next, ...change } = e.detail;
+      if (Object.keys(change).length) onStatusChange?.(next, change);
+      else onStatusChange?.(next);
+    },
+    onTcScopeChange: (e: CustomEvent<ApprovalScopeChange>) => sc.handler(e.detail.scope, e),
+    onTcRevoke: (e: CustomEvent<ApprovalRevoke>) => onRevoke?.(e.detail.scope),
+    onTcGrantExpire: (e: CustomEvent<ApprovalGrantExpire>) => onGrantExpire?.(e.detail.until),
+    onTcRequestsChange: (e: CustomEvent<ApprovalRequestsChange>) => {
+      rq.handler(e.detail.requests, e);
+      const { requests: _all, ...change } = e.detail;
+      onRequestsChange?.(e.detail.requests, change);
     },
     onTcDeny: (e: CustomEvent<ApprovalDeny>) => onDeny?.(e.detail),
     onTcEdit: () => onEdit?.(),

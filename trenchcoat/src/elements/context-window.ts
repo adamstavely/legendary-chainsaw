@@ -7,6 +7,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OnScreenController, rescueFocus } from "./internal/controllers";
+import { arrowIcon, chevronIcon, closeIcon, compactIcon, chevronCss, compactionCss, compactionLine, compactionWords, doneIcon } from "./internal/context-window-kit";
 import { tokenCount as tokens, tokenCountPlain as plain } from "./internal/format";
 import { meterTone } from "./internal/meter";
 import { prefersReducedMotion as reducedMotion } from "./internal/util";
@@ -20,6 +21,7 @@ import { prefersReducedMotion as reducedMotion } from "./internal/util";
  *   · open a part with items (files, tools) and remove single ones – the cells empty in a sweep and everything moves up
  *   · press Compact on the conversation: its cells shimmer while it works, then most of them clear
  *   · the percentage turns amber before the window is full, and the gray tray says how much is left
+ *   · `status` says what the agent is doing ("Compacting"); `compaction` adds up the last one under the parts
  *
  *   <tc-context-window limit="200000" .parts=${[{ id: "chat", label: "Conversation", tokens: 24000, compact: true }]}>
  *   </tc-context-window>
@@ -49,6 +51,19 @@ export type ContextPart = {
   color?: string;
 };
 
+/** What the last compaction did – e.g. the agent compacted on its own; `kept` / `summarized` / `dropped` list what went where */
+export type ContextCompactionSummary = {
+  /** Tokens in the window just before it compacted (after is what the parts hold now) */
+  before: number;
+  kept?: ContextItem[];
+  /** Folded into a summary */
+  summarized?: ContextItem[];
+  /** The summary's size in tokens */
+  summary?: number;
+  /** Left out altogether */
+  dropped?: ContextItem[];
+};
+
 /** Compacts a part; the cells shimmer until the returned promise settles, a rejection says so */
 export type ContextCompactAction = (partId: string, options: { signal: AbortSignal }) => void | Promise<void>;
 
@@ -66,24 +81,6 @@ const PALETTE = [
   "var(--tc-context-window-series-6)",
 ];
 const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
-
-/* ---------- Icons: Standard draws 12px icons with 1.4px strokes, Clean 16px ones with 1.1px strokes ---------- */
-
-const stroked = (clean: boolean, d: string, width?: number) => svg`<path d=${d} stroke="currentColor" stroke-width=${width ?? (clean ? 1.1 : 1.4)} stroke-linecap="round" stroke-linejoin="round"></path>`;
-const chevronIcon = (clean: boolean) =>
-  clean
-    ? html`<svg class="ui-cw__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked(clean, "m5 6.75 3 3 3-3")}</svg>`
-    : html`<svg class="ui-cw__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked(clean, "m3 4.5 3 3 3-3")}</svg>`;
-const closeIcon = (clean: boolean) =>
-  clean
-    ? html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked(clean, "m5 5 6 6m0-6-6 6")}</svg>`
-    : html`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">${stroked(clean, "m2.5 2.5 5 5m0-5-5 5")}</svg>`;
-const doneIcon = (clean: boolean) => html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked(clean, "m2.6 6.3 2.2 2.2 4.6-5", clean ? 1.3 : 1.6)}</svg>`;
-const compactIcon = (clean: boolean) => html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked(clean, "M6 1.5v3m0 0L4.6 3.1M6 4.5l1.4-1.4M6 10.5v-3m0 0L4.6 8.9M6 7.5l1.4 1.4M2 6h8")}</svg>`;
-const arrowIcon = (clean: boolean) =>
-  clean
-    ? html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked(clean, "M3.5 8h9M9 4.5 12.5 8 9 11.5")}</svg>`
-    : html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked(clean, "M2.5 6h7M6.5 3l3 3-3 3")}</svg>`;
 
 type Part = Omit<ContextPart, "items" | "tokens" | "color"> & { items: ContextItem[] | undefined; raw: number; tokens: number; color: string };
 /** Text that changes without a jump: the old line stays for a moment and fades out underneath while the new one fades in */
@@ -126,6 +123,10 @@ export class TcContextWindow extends TcElement {
    * `compact` share at once, until `parts` brings a new size for it
    */
   @property({ attribute: false }) accessor onCompact: ContextCompactAction | undefined = undefined;
+  /** What the agent is doing, a word or two – e.g. "Compacting", "Reading files"; shown in the tray and announced */
+  @property() accessor status = "";
+  /** The last compaction, added up under the parts: before → now, and what was kept, summarized and dropped */
+  @property({ attribute: false }) accessor compaction: ContextCompactionSummary | null | undefined = undefined;
 
   /** @internal Removals made here: a removal holds while the part has the same items (the value is that list) */
   @state() accessor removed: Record<string, string> = {};
@@ -345,6 +346,8 @@ export class TcContextWindow extends TcElement {
     }
     const used = this.list.reduce((sum, p) => sum + p.tokens, 0);
     const share = this.limit > 0 ? used / this.limit : 0;
+    // A new compaction is announced once, in words
+    if (changed.has("compaction") && this.hasUpdated && this.compaction) this.note(compactionWords(this.compaction, used));
     this.dataset.level = { normal: "ok", warning: "warn", danger: "full" }[meterTone(share, this.warnAt, 0.95)];
   }
 
@@ -434,6 +437,7 @@ export class TcContextWindow extends TcElement {
     const free = Math.max(0, this.limit - used);
     if (this.busy) return { key: "busy", content: clean ? html`<span class="ui-cw__shimmer" data-text="Compacting…">Compacting…</span>` : "Compacting…" };
     if (this.failed) return { key: `failed-${this.failed.id}`, content: html`Couldn't compact <b>${this.failed.label}</b> – try again`, tone: "error" };
+    if (this.status && !hotPart && !this.saved) return { key: `status-${this.status}`, content: clean ? html`<span class="ui-cw__shimmer" data-text=${this.status}>${this.status}</span>` : this.status };
     if (hotPart) {
       const pct = this.limit > 0 ? ((hotPart.tokens / this.limit) * 100).toFixed(hotPart.tokens / this.limit < 0.1 ? 1 : 0) : 0;
       return { key: `hot-${hotPart.id}`, content: html`<b>${hotPart.label}</b> · ${pct}% of the window` };
@@ -557,7 +561,9 @@ export class TcContextWindow extends TcElement {
           ? `Saved ${plain(this.saved.amount)} tokens`
           : this.notice
             ? this.notice.text
-            : level === "full"
+            : this.status
+              ? this.status
+              : level === "full"
               ? "Context window is full"
               : level === "warn"
                 ? "Context window is almost full"
@@ -605,6 +611,7 @@ export class TcContextWindow extends TcElement {
             (p) => this.partRow(p, clean),
           )}
         </ul>
+        ${compactionLine(this.compaction, used)}
       </div>
 
       <div class="ui-cw__foot">
@@ -723,7 +730,6 @@ export class TcContextWindow extends TcElement {
 :where([data-look="standard"], [data-look="standard"] *).ui-cw__label { display: flex; flex: 1; align-items: center; gap: var(--tc-space-1); min-width: 0; overflow: hidden; color: var(--tc-text-secondary); white-space: nowrap; text-overflow: ellipsis; }
 :where([data-look="standard"], [data-look="standard"] *).ui-cw__value { flex: none; min-width: 52px; text-align: right; color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 :where([data-look="standard"], [data-look="standard"] *).ui-cw__open { display: grid; flex: none; place-items: center; width: 16px; height: 16px; color: var(--tc-text-muted); }
-.ui-cw__chevron { transition: transform var(--tc-duration-slow) var(--tc-ease-move); }
 :where([data-look="clean"], [data-look="clean"] *).ui-cw__field[data-hot] .ui-cw__cell:not([data-on], [data-free]) { opacity: 0.25; }
 :where([data-look="clean"], [data-look="clean"] *).ui-cw__cell[data-on] { transform: scale(1.1); }
 /* Compacting: a lighter wave washes through the part's cells */
@@ -741,7 +747,6 @@ export class TcContextWindow extends TcElement {
 :where([data-look="clean"], [data-look="clean"] *).ui-cw__value { flex: none; min-width: 52px; text-align: right; color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
 :where([data-look="clean"], [data-look="clean"] *).ui-cw__part[data-hot] .ui-cw__value { color: var(--tc-text-primary); }
 :where([data-look="clean"], [data-look="clean"] *).ui-cw__open { display: grid; flex: none; place-items: center; width: 16px; height: 16px; color: var(--tc-icon-muted); }
-.ui-cw__open[data-open] .ui-cw__chevron { transform: rotate(180deg); }
 :where([data-look="standard"], [data-look="standard"] *).ui-cw__compact { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: 24px; margin-right: -10px; padding: 0 var(--tc-space-1-5) 0 var(--tc-space-1); border-radius: var(--tc-radius-sm); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 :where([data-look="standard"], [data-look="standard"] *).ui-cw__compact:hover:not([aria-disabled="true"]) { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 :where([data-look="clean"], [data-look="clean"] *).ui-cw__compact { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: 24px; margin-right: -8px; padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5); border-radius: var(--tc-radius-sm); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
@@ -810,7 +815,7 @@ export class TcContextWindow extends TcElement {
   background-clip: text;
   animation: ui-cw-sweep var(--tc-duration-shimmer) linear 3;
   pointer-events: none;
-}
+}${compactionCss}${chevronCss}
 @keyframes ui-cw-leave { to { opacity: 0; filter: blur(3px); transform: scale(0.92); } }
 @keyframes ui-cw-swap-in { from { opacity: 0; filter: blur(2px); } }
 @keyframes ui-cw-swap-out { from { opacity: 1; } to { opacity: 0; filter: blur(2px); } }

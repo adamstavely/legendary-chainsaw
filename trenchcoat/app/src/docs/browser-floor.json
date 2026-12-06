@@ -11,31 +11,31 @@
    "features": [
     "light-dark"
    ],
-   "elements": 512
+   "elements": 490
   },
   "edge": {
    "features": [
     "light-dark"
    ],
-   "elements": 512
+   "elements": 490
   },
   "firefox": {
    "features": [
     "has"
    ],
-   "elements": 151
+   "elements": 146
   },
   "safari": {
    "features": [
     "light-dark"
    ],
-   "elements": 512
+   "elements": 490
   },
   "safari_ios": {
    "features": [
     "light-dark"
    ],
-   "elements": 512
+   "elements": 490
   }
  },
  "features": [
@@ -52,7 +52,7 @@
    },
    "progressive": false,
    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
-   "elements": 512
+   "elements": 490
   },
   {
    "id": "color-mix",
@@ -67,7 +67,7 @@
    },
    "progressive": false,
    "why": "Tints and washes mixed from the tokens.",
-   "elements": 512
+   "elements": 490
   },
   {
    "id": "is-where",
@@ -82,7 +82,7 @@
    },
    "progressive": false,
    "why": "Every rule is keyed on :where() so the page can override it.",
-   "elements": 512
+   "elements": 490
   },
   {
    "id": "focus-visible",
@@ -97,7 +97,7 @@
    },
    "progressive": false,
    "why": "Focus rings for keyboard users.",
-   "elements": 511
+   "elements": 489
   },
   {
    "id": "container-size",
@@ -112,7 +112,7 @@
    },
    "progressive": false,
    "why": "Components adapt to the width they're given, not the window's.",
-   "elements": 391
+   "elements": 369
   },
   {
    "id": "inset",
@@ -126,7 +126,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 260
+   "elements": 248
   },
   {
    "id": "inert",
@@ -141,7 +141,7 @@
    },
    "progressive": false,
    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
-   "elements": 219
+   "elements": 208
   },
   {
    "id": "resize-observer",
@@ -155,7 +155,7 @@
     "safari_ios": "13.4"
    },
    "progressive": false,
-   "elements": 207
+   "elements": 197
   },
   {
    "id": "intersection-observer",
@@ -169,7 +169,7 @@
     "safari_ios": "12.2"
    },
    "progressive": false,
-   "elements": 159
+   "elements": 151
   },
   {
    "id": "has",
@@ -184,7 +184,7 @@
    },
    "progressive": false,
    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
-   "elements": 151
+   "elements": 146
   },
   {
    "id": "individual-transforms",
@@ -198,22 +198,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 80
-  },
-  {
-   "id": "mask",
-   "name": "CSS masks",
-   "bcd": "css.properties.mask-image",
-   "versions": {
-    "chrome": "1",
-    "edge": "79",
-    "firefox": "53",
-    "safari": "4",
-    "safari_ios": "3.2"
-   },
-   "progressive": false,
-   "note": "with the -webkit- prefix",
-   "elements": 64
+   "elements": 77
   },
   {
    "id": "clipboard",
@@ -229,6 +214,21 @@
    "progressive": false,
    "why": "Copy buttons.",
    "elements": 64
+  },
+  {
+   "id": "mask",
+   "name": "CSS masks",
+   "bcd": "css.properties.mask-image",
+   "versions": {
+    "chrome": "1",
+    "edge": "79",
+    "firefox": "53",
+    "safari": "4",
+    "safari_ios": "3.2"
+   },
+   "progressive": false,
+   "note": "with the -webkit- prefix",
+   "elements": 60
   },
   {
    "id": "aspect-ratio",
@@ -270,7 +270,7 @@
     "safari_ios": "15.4"
    },
    "progressive": false,
-   "elements": 55
+   "elements": 50
   },
   {
    "id": "form-associated",
@@ -314,7 +314,7 @@
     "safari_ios": "14"
    },
    "progressive": false,
-   "elements": 21
+   "elements": 20
   },
   {
    "id": "dialog",
@@ -357,7 +357,7 @@
     "safari_ios": "12.1"
    },
    "progressive": false,
-   "elements": 6
+   "elements": 4
   },
   {
    "id": "aria-reflection",
@@ -387,7 +387,7 @@
    },
    "progressive": true,
    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
-   "elements": 512
+   "elements": 490
   },
   {
    "id": "adopted-stylesheets",
@@ -402,7 +402,7 @@
    },
    "progressive": true,
    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
-   "elements": 511
+   "elements": 489
   },
   {
    "id": "scrollbar-width",
@@ -417,7 +417,7 @@
    },
    "progressive": true,
    "without": "Scrollbars keep the browser's default width.",
-   "elements": 136
+   "elements": 132
   },
   {
    "id": "overscroll-contain",
@@ -432,7 +432,7 @@
    },
    "progressive": true,
    "without": "Scrolling past the end of a list carries on scrolling the page.",
-   "elements": 97
+   "elements": 93
   },
   {
    "id": "popover",
@@ -462,7 +462,7 @@
    },
    "progressive": true,
    "without": "The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state.",
-   "elements": 31
+   "elements": 27
   },
   {
    "id": "field-sizing",
@@ -477,7 +477,7 @@
    },
    "progressive": true,
    "without": "Text fields grow with their text. Without it they keep their minimum height and scroll.",
-   "elements": 25
+   "elements": 24
   },
   {
    "id": "text-wrap-pretty",
@@ -492,7 +492,7 @@
    },
    "progressive": true,
    "without": "Paragraphs may end on a single short word.",
-   "elements": 18
+   "elements": 17
   },
   {
    "id": "scrollbar-color",

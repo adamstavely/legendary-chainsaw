@@ -44,7 +44,6 @@ did. Nothing executes: the element hands the inputs to the app's `evaluate()` an
 - Setting which agent may use which tool – use [Tool Permissions](tool-permissions.md).
 - Asking a person to approve a real action that's about to happen – use [Approval Card](approval-card.md).
 - Showing the timing and cost of a run that has happened – use [Trace Waterfall](trace-waterfall.md).
-- An agent asking for access in the middle of a run – use [Permission Request](permission-request.md).
 
 ## Anatomy
 
@@ -432,7 +431,6 @@ shows an alert with `errorLabel`.
 - [Tool Permissions](tool-permissions.md) – Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 
 ## Changelog
 

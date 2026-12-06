@@ -82,13 +82,13 @@
         "idle": {
           "type": "string"
         },
+        "failed": {
+          "type": "string"
+        },
         "running": {
           "type": "string"
         },
         "done": {
-          "type": "string"
-        },
-        "failed": {
           "type": "string"
         },
         "skipped": {

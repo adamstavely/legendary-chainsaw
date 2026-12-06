@@ -55,10 +55,10 @@
         "error": {
           "type": "string"
         },
-        "log": {
+        "warn": {
           "type": "string"
         },
-        "warn": {
+        "log": {
           "type": "string"
         },
         "debug": {

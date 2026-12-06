@@ -40,7 +40,6 @@ it.
 
 ### When not to use
 
-- Work an agent is doing, with its own states and approvals – use [Agent Queue](../components/agent-queue.md).
 - A checklist of steps toward one goal – use [Progress Tracker](../components/progress-tracker.md).
 - Items checked against many criteria – use [Coverage Matrix](../components/coverage-matrix.md).
 - Many items with many columns to sort – use [Data Table](../components/data-table.md).
@@ -512,7 +511,6 @@ details", inert while closed; its choices are toggle buttons.
 
 ## Related
 
-- [Agent Queue](../components/agent-queue.md) – The work waiting for your agents, and how fast it moves – jobs drop into a live queue, glide into free worker slots as growing bars and land in Done or Failed, while a depth chart shows the backlog build up when a rate limit pauses the workers and drain when they resume
 - [Progress Tracker](../components/progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Coverage Matrix](../components/coverage-matrix.md) – Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
 - [Filter Menu](../components/filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control

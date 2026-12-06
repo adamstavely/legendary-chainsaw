@@ -30,9 +30,7 @@ const LEGACY_PROPS = {
 const WITHHELD = {
   "tc-ai-side-pane tc-send": "offered as onSend, the element's callback, whose promise keeps the text in the composer",
   "tc-ai-side-pane tc-regenerate": "offered as onRegenerate, the element's callback, which it awaits",
-  "tc-approval-gates tc-decide": "decisions come back through onGatesChange, with the gate and the decision",
   "tc-decision-inbox tc-decide": "offered as onDecide, the element's decide callback, which it awaits",
-  "tc-tool-access-map tc-replay": "offered as onReplay, the element's callback, which it awaits",
 };
 
 const eventProp = (tag, event) => LEGACY_PROPS[`${tag} ${event}`] ?? `on${pascal(event)}`;

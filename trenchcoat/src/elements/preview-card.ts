@@ -11,7 +11,7 @@ import { OnScreenController } from "./internal/controllers";
  * the card. The title is a link (`href`) or a button (tc-open) whose hit area covers the whole card.
  * Standard: the preview on a gray tray, the words on a white card. Clean: one white card, the preview on a well.
  *
- *   <tc-preview-card heading="Agent Cursors" description="Agents working in a document like teammates" src="cursors.png" href="/agent-cursors"></tc-preview-card>
+ *   <tc-preview-card heading="Agent Plan" description="An agent proposes a plan; a person adjusts it, then watches it run" src="plan.png" href="/agent-plan"></tc-preview-card>
  */
 
 export type PreviewCardFit = "cover" | "contain" | "scale";

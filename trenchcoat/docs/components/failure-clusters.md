@@ -4,7 +4,7 @@
 
 # Failure Clusters
 
-**Agents** · New
+**Evaluation & quality** · New
 
 Failing chats grouped by topic, biggest first – a size bar, the count and share, the trend in a word and an arrow, the criteria each fails, and a row that opens to a summary, quotes, Open chats, Add to dataset and Mark as known; filtered by criterion, or as bubbles
 

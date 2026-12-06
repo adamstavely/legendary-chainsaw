@@ -42,7 +42,6 @@ retry ones that failed, without hunting for them in the tree.
 
 ### When not to use
 
-- Agents calling tools and each other as a network rather than a hierarchy – use [Agent Graph](agent-graph.md).
 - When each agent was busy over time – use [Agent Lanes](agent-lanes.md).
 - Where the time and money of one run went, call by call – use [Trace Waterfall](trace-waterfall.md).
 - Many identical workers on one job – use [Fan-out Grid](fan-out-grid.md).
@@ -539,7 +538,6 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 ## Related
 
-- [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 - [Agent Lanes](agent-lanes.md) – Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 - [Agent Steering](agent-steering.md) – Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent

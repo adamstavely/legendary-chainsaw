@@ -71,7 +71,6 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
 
 - Choosing a model with speed, quality and cost side by side – use [Model Picker](model-picker.md), alone or next to a plain field.
 - A full spoken conversation with live captions, rather than dictating one message – use [Voice Mode](voice-mode.md).
-- Asking for permission at the moment an agent acts – use [Permission Request](permission-request.md).
 - Editing generation settings as a page of their own, not from the composer – use [Model Settings](model-settings.md).
 - Commands that act on the app rather than on the message (open a file, switch a page) – use [Command Menu](command-menu.md).
 - Deciding which tools an agent may use across a workspace, with allow / ask / deny – use [Tool Permissions](tool-permissions.md).

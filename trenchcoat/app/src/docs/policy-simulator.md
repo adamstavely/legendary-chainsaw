@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: tool-permissions, approval-card, trace-waterfall, permission-request
+related: tool-permissions, approval-card, trace-waterfall
 ---
 
 ## Overview
@@ -23,7 +23,6 @@ did. Nothing executes: the element hands the inputs to the app's `evaluate()` an
 - Setting which agent may use which tool – use `tool-permissions`.
 - Asking a person to approve a real action that's about to happen – use `approval-card`.
 - Showing the timing and cost of a run that has happened – use `trace-waterfall`.
-- An agent asking for access in the middle of a run – use `permission-request`.
 
 ## Anatomy
 

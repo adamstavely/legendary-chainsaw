@@ -4,7 +4,7 @@
 
 # Fallback Chain
 
-**Agents** · New
+**Models & providers** · New
 
 One request finding a model that answers, as a small flow – each model in fallback order, waiting, trying, failed, answered or skipped, with reasons and timings
 

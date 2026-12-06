@@ -91,9 +91,6 @@
         "close": {
           "type": "string"
         },
-        "tokens": {
-          "type": "string"
-        },
         "median": {
           "type": "string"
         },
@@ -101,6 +98,9 @@
           "type": "string"
         },
         "copyFailed": {
+          "type": "string"
+        },
+        "requests": {
           "type": "string"
         },
         "latency": {
@@ -118,9 +118,6 @@
         "request": {
           "type": "string"
         },
-        "requests": {
-          "type": "string"
-        },
         "requestHeaders": {
           "type": "string"
         },
@@ -134,6 +131,9 @@
           "type": "string"
         },
         "endpoint": {
+          "type": "string"
+        },
+        "tokens": {
           "type": "string"
         },
         "cache": {

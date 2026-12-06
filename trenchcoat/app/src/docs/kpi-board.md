@@ -1,7 +1,7 @@
 ---
 pattern: combobox
 status: new
-related: kpi-chart, breakdown-chart, plan-vs-actual, usage-meter
+related: kpi-chart, breakdown-chart, usage-meter
 ---
 
 ## Overview
@@ -24,7 +24,6 @@ its new value while the lines draw in again.
 
 - One metric over time on its own – use `kpi-chart`.
 - How a total splits into parts – use `breakdown-chart`.
-- Progress against a target or plan – use `plan-vs-actual`.
 - Consumption against a limit or quota – use `usage-meter`.
 
 ## Anatomy

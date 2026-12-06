@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: gate-config, run-checkpoints, delegate-board, trigger-builder
+related: gate-config, run-checkpoints, trigger-builder
 ---
 
 ## Overview
@@ -23,7 +23,6 @@ runs for real. It is an editor of phases and steps, not a free-form canvas.
 
 - Setting up one review gate on its own – use `gate-config`.
 - Going back to a point in a run that already happened – use `run-checkpoints`.
-- Handing tasks to agents – use `delegate-board`.
 - Setting only when an automation starts – use `trigger-builder`.
 
 ## Anatomy
