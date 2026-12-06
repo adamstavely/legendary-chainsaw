@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-grass-world">
+  <title>Grass World</title>
+  <defs>
+    <filter id="tcs-tools-grass-world-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
+    <style>
+    svg.tcs-tools-grass-world:root{color-scheme:light dark}
+    :where(.dark,[data-theme="dark"],[data-tc-theme="dark"]) .tcs-tools-grass-world{color-scheme:dark}
+    :where(.light,[data-theme="light"],[data-tc-theme="light"]) .tcs-tools-grass-world{color-scheme:light}
+    .tcs-tools-grass-world .tile{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#e4e7ec,rgba(255,255,255,0.1))}
+    .tcs-tools-grass-world .sub-box{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#c9ced6,#5c5f67)}
+    .tcs-tools-grass-world .mark{fill:light-dark(#dce8fb,#263a5c);stroke:light-dark(#8fb0e8,#6f93d1)}
+    .tcs-tools-grass-world .ink{stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-tools-grass-world .glow{fill:light-dark(rgba(120,160,230,0.22),rgba(120,160,230,0.11))}
+    </style>
+  </defs>
+  <ellipse class="glow" cx="100" cy="154" rx="52" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-grass-world-glow)"/>
+  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
+  <circle class="sub-box" cx="138" cy="64" r="10" fill="#ffffff" stroke="#c9ced6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="mark" d="M30 128 Q96 92 170 118 V138 Q170 152 156 152 H44 Q30 152 30 138 Z" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ink" style="stroke-width:3" d="M40.6 123.6 Q39.1 117.6 37.6 112.6 M50 119.6 Q52 109.1 54 99.6 M59.4 116.2 Q57.9 107.2 56.4 99.2 M70.3 113 Q72.3 105.5 74.3 99 M81.3 110.6 Q79.8 104.6 78.3 99.6 M92.4 109 Q94.4 98.5 96.4 89 M105 108.2 Q103.5 99.2 102 91.2 M116.3 108.2 Q118.3 100.7 120.3 94.2 M129.2 109.3 Q127.7 103.3 126.2 98.3 M140.7 111.1 Q142.7 100.6 144.7 91.1 M152.4 113.7 Q150.9 104.7 149.4 96.7" fill="none" stroke="#2f5ea8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
