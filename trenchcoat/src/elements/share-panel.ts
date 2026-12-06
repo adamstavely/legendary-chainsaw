@@ -19,7 +19,7 @@ import { initials } from "./internal/util";
  *     `checkEntitlement` at all, nobody can be added: it fails closed
  *   · Share waits until every check has finished, and sends only what passed
  * This tells the person sharing what will happen. It isn't the access control: the server still has to enforce it.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-share-panel resource-name="Trial 12 results" .directory=${people} .access=${access} .checkEntitlement=${check}></tc-share-panel>
  *
@@ -607,23 +607,7 @@ export class TcSharePanel extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="shr"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="shr"] {
+[data-ui="shr"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -643,7 +627,6 @@ export class TcSharePanel extends TcElement {
 [data-ui="shr"] { --tc-shr-avatar: 32px; }
 [data-ui="shr"] *, [data-ui="shr"] *::before, [data-ui="shr"] *::after { box-sizing: border-box; }
 [data-ui="shr"] :where(p) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="shr"] .ui-shr__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-shr__add { display: grid; gap: var(--tc-space-1); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3); }
 .ui-shr__label { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); }
 .ui-shr__search-wrap { display: flex; align-items: center; height: var(--tc-field-h); padding: 0 var(--tc-field-px); border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); }

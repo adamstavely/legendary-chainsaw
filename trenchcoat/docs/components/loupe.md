@@ -9,7 +9,7 @@
 A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
 
 - **Element:** `<tc-loupe>`
-- **Size:** 14.8 KB gzip · 50.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 48.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -29,7 +29,7 @@ The live example is in the gallery at `#/loupe`, at 320 px, 480 px or full width
 
 A design-system inspector laid over the live page, for the people who build it. Turn it on with ⌘⇧L / Ctrl Shift L
 (or `active`). Every component on the page gets an outline: the elements marked `data-ds-component` and the
-library's own elements. Point at one for a card with its name, where its code lives, its size and look, and links to
+library's own elements. Point at one for a card with its name, where its code lives, its size, and links to
 its docs, source and design file. A ruler across the top of the window marks each breakpoint and the window's width,
 and the panel says which breakpoint applies. With Layouts on, flex and grid containers are outlined and listed with
 their direction, gap and alignment.
@@ -59,15 +59,15 @@ reach every one. Escape turns it off.
 3. **Breakpoints** `.ui-lpe__bps` – each breakpoint and its range, the current one marked
 4. **Components list** `.ui-lpe__list` – every component found; pick one to scroll to it and keep its card up
 5. **Outline** `.ui-lpe__outline` – round each component, named when it's the one in focus
-6. **Card** `.ui-lpe__card` – the component's name, path, size, look and links
+6. **Card** `.ui-lpe__card` – the component's name, path, size and links
 7. **Ruler** `.ui-lpe__ruler` – breakpoints across the top of the window, with the window's width
 8. **Layout outline** `.ui-lpe__layout` – round a flex or grid container, with its direction and gap
 
-## Looks
+## Appearance
 
-Standard puts the panel's header on a gray tray above a white card; Clean is one white card with the header as its
-first row. Floating (the default) the panel sits at the window's bottom right with an overlay shadow, and shows only
-while it's on, unless you add `launcher`. With `floating` off, it's a card in the page with an Inspect button.
+One white card with the panel's header as its first row. Floating (the default) the panel sits at the window's bottom
+right with an overlay shadow, and shows only while it's on, unless you add `launcher`. With `floating` off, it's a
+card in the page with an Inspect button.
 
 A page can set `--tc-lpe-outline` (the component outline colour), `--tc-lpe-layout` (layouts), `--tc-lpe-w` (the
 panel's width) and `--tc-lpe-ruler-h`. Breakpoints are coloured from the theme's tones, in order.
@@ -180,7 +180,6 @@ export class LoupeExample {
 | `showLayouts` | `show-layouts` | `boolean` | `false` | Outline and list flex and grid containers. Switched by the user unless tc-feature-change is prevented |
 | `floating` | `floating` | `boolean` | `true` | The panel floats at the window's corner while on; off, it's a card in the page |
 | `launcher` | `launcher` | `boolean` | `false` | Floating and off: show a small button that turns it on |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -195,16 +194,16 @@ export class LoupeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-lpe-w` | `340px` | clean |
-| `--tc-lpe-outline` | `var(--tc-status-info-solid)` | clean |
-| `--tc-lpe-layout` | `var(--tc-tone-pink-solid)` | clean |
-| `--tc-lpe-ruler-h` | `28px` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-lpe-w` | `340px` |
+| `--tc-lpe-outline` | `var(--tc-status-info-solid)` |
+| `--tc-lpe-layout` | `var(--tc-tone-pink-solid)` |
+| `--tc-lpe-ruler-h` | `28px` |
 
-#### Design tokens it reads (92)
+#### Design tokens it reads (88)
 
-`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-pill-h`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-info-solid`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-pink-fg`, `--tc-tone-pink-solid`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-toast`
+`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-pill-h`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-info-solid`, `--tc-surface-inverse`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-pink-fg`, `--tc-tone-pink-solid`, `--tc-tone-violet-fg`, `--tc-z-toast`
 
 ## Frameworks
 
@@ -403,7 +402,7 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -449,20 +448,19 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 38.0 KB | 10.8 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 37.4 KB | 10.7 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/breakpoints` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **50.2 KB** | **14.9 KB** |
-| With Lit – the first component on a page | 69.9 KB | 21.2 KB |
+| **Added to a page that already has Lit** | **48.1 KB** | **14.2 KB** |
+| With Lit – the first component on a page | 64.3 KB | 19.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -470,11 +468,11 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of breakpoints replaced |
-| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | breakpoints: first render, 26 nodes; update 0.1 ms |
-| 1,000 items | 0.5 ms | breakpoints: first render, 26 nodes; update 0.0 ms |
+| First render | **1.3 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of breakpoints replaced |
+| First on the page | 4.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | breakpoints: first render, 26 nodes; update 0.1 ms |
+| 1,000 items | 1.2 ms | breakpoints: first render, 26 nodes; update 0.1 ms |
 
 What it renders doesn't grow with breakpoints (tested to 1,000 items).
 

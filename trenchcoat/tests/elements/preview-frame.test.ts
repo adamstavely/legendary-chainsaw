@@ -1,7 +1,7 @@
 /*
  * <tc-preview-frame> in real browsers: the toolbar and its events, the address and its icon, the sandboxed iframe and
  * children shown instead, phone and tablet widths zoomed to fit, loading, error and empty states, tabs, narrow width,
- * the React wrapper and axe in both looks and both themes.
+ * the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,27 +27,25 @@ const input = (el: Element) => el.querySelector<HTMLInputElement>(".ui-pvf__inpu
 const tool = (el: Element, name: string) => el.querySelector<HTMLButtonElement>(`[data-tool="${name}"]`)!;
 
 describe("tc-preview-frame", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: named toolbar buttons, a labelled address and a viewport radio group with one tab stop`, async () => {
-      const el = await fixture<TcPreviewFrame>(html`<tc-preview-frame look=${look} src="about:blank"></tc-preview-frame>`);
-      expect(el.dataset.ui).toBe("pvf");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Preview");
-      expect(tool(el, "back").textContent!.trim()).toBe("Back");
-      expect(tool(el, "back").disabled).toBe(true);
-      expect(tool(el, "forward").disabled).toBe(true);
-      expect(tool(el, "reload").textContent!.trim()).toBe("Reload");
-      expect(tool(el, "external").textContent!.trim()).toBe("Open in a new window");
-      const label = el.querySelector<HTMLLabelElement>(`label[for="${input(el).id}"]`)!;
-      expect(label.textContent).toBe("Address");
-      const group = el.querySelector('[role="radiogroup"]')!;
-      expect(group.getAttribute("aria-label")).toBe("Viewport");
-      const radios = [...group.querySelectorAll<HTMLElement>('[role="radio"]')];
-      expect(radios.map((r) => r.textContent!.trim())).toEqual(["Phone", "Tablet", "Desktop"]);
-      expect(radios.filter((r) => r.tabIndex === 0).map((r) => r.dataset.vp)).toEqual(["desktop"]);
-      expect(radios.find((r) => r.dataset.vp === "desktop")!.getAttribute("aria-checked")).toBe("true");
-    });
-  }
+  test(`named toolbar buttons, a labelled address and a viewport radio group with one tab stop`, async () => {
+    const el = await fixture<TcPreviewFrame>(html`<tc-preview-frame src="about:blank"></tc-preview-frame>`);
+    expect(el.dataset.ui).toBe("pvf");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Preview");
+    expect(tool(el, "back").textContent!.trim()).toBe("Back");
+    expect(tool(el, "back").disabled).toBe(true);
+    expect(tool(el, "forward").disabled).toBe(true);
+    expect(tool(el, "reload").textContent!.trim()).toBe("Reload");
+    expect(tool(el, "external").textContent!.trim()).toBe("Open in a new window");
+    const label = el.querySelector<HTMLLabelElement>(`label[for="${input(el).id}"]`)!;
+    expect(label.textContent).toBe("Address");
+    const group = el.querySelector('[role="radiogroup"]')!;
+    expect(group.getAttribute("aria-label")).toBe("Viewport");
+    const radios = [...group.querySelectorAll<HTMLElement>('[role="radio"]')];
+    expect(radios.map((r) => r.textContent!.trim())).toEqual(["Phone", "Tablet", "Desktop"]);
+    expect(radios.filter((r) => r.tabIndex === 0).map((r) => r.dataset.vp)).toEqual(["desktop"]);
+    expect(radios.find((r) => r.dataset.vp === "desktop")!.getAttribute("aria-checked")).toBe("true");
+  });
 
   test("the iframe: sandboxed, titled, http(s) or about:blank only", async () => {
     const el = await fixture<TcPreviewFrame>(html`<tc-preview-frame heading="Sample tracker" src="about:blank"></tc-preview-frame>`);
@@ -303,14 +301,14 @@ describe("tc-preview-frame", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
       wrap.innerHTML = `
-        <tc-preview-frame look="standard" heading="A" viewport="phone"><div class="mock-page"><h2>Freezers</h2></div></tc-preview-frame>
-        <tc-preview-frame look="clean" heading="B" src="about:blank" loading></tc-preview-frame>
-        <tc-preview-frame look="standard" heading="C" error="Connection refused" url="http://localhost:5173/"></tc-preview-frame>
-        <tc-preview-frame look="clean" heading="" startable></tc-preview-frame>`;
+        <tc-preview-frame heading="A" viewport="phone"><div class="mock-page"><h2>Freezers</h2></div></tc-preview-frame>
+        <tc-preview-frame heading="B" src="about:blank" loading></tc-preview-frame>
+        <tc-preview-frame heading="C" error="Connection refused" url="http://localhost:5173/"></tc-preview-frame>
+        <tc-preview-frame heading="" startable></tc-preview-frame>`;
       wrap.querySelectorAll<TcPreviewFrame>("tc-preview-frame").forEach((el, i) => {
         el.consoleCount = { errors: i, warnings: 2 };
         if (i < 2) el.tabs = TABS;
@@ -586,10 +584,10 @@ total([1]);
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): the problems list in both looks`, async () => {
+    test(`axe (${theme}): the problems list`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-preview-frame look="standard" heading="A"></tc-preview-frame><tc-preview-frame look="clean" heading="B"></tc-preview-frame>`;
+      wrap.innerHTML = `<tc-preview-frame heading="A"></tc-preview-frame><tc-preview-frame heading="B"></tc-preview-frame>`;
       const els = [...wrap.querySelectorAll<TcPreviewFrame>("tc-preview-frame")];
       for (const el of els) el.html = BROKEN;
       await settle(wrap);

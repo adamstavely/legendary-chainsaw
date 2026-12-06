@@ -2,7 +2,6 @@ import { html, nothing, svg, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-validity-badge> – how fresh a piece of evidence is. Evidence ages: from the moment it was observed it moves
@@ -86,11 +85,10 @@ export function validityAge(ms: number, style: "short" | "long" = "short", local
   return rtf.format(-Math.floor(days / 365.25), "year");
 }
 
-/** Four signal bars, as many filled as the band is fresh. Clean: thinner, rounder */
+/** Four signal bars, as many filled as the band is fresh. Thinner, rounder */
 const FILLED: Record<ValidityBand, number> = { high: 4, good: 3, aging: 2, stale: 1 };
-const barsIcon = (band: ValidityBand, look: Look, size = 12) => {
-  const clean = look === "clean";
-  const w = clean ? 1.6 : 2;
+const barsIcon = (band: ValidityBand, size = 12) => {
+  const w = 1.6;
   const xs = [2.5, 5, 7.5, 10];
   const n = FILLED[band];
   return html`<svg viewBox="0 0 12 12" width=${size} height=${size} fill="none" aria-hidden="true">${xs.map(
@@ -338,21 +336,21 @@ export class TcValidityBadge extends TcElement {
 
   /* ---------- Render ---------- */
 
-  private mark(band: ValidityBand, look: Look, item: ValidityInfo) {
-    return html`<span class="ui-vb__mark" data-band=${band} ?data-contested=${!!item.contested} ?data-superseded=${!!item.superseded} ?data-changed=${!!item.changed} aria-hidden="true">${barsIcon(band, look)}</span>`;
+  private mark(band: ValidityBand, item: ValidityInfo) {
+    return html`<span class="ui-vb__mark" data-band=${band} ?data-contested=${!!item.contested} ?data-superseded=${!!item.superseded} ?data-changed=${!!item.changed} aria-hidden="true">${barsIcon(band)}</span>`;
   }
 
-  private renderBadge(look: Look) {
+  private renderBadge() {
     const band = this.currentBand;
     const item: ValidityInfo = { observed: this.observed, band: this.band, contested: this.contested, superseded: this.superseded, changed: this.changed };
     const w = this.words(item, band);
     const label = this.label(band);
-    return html`${this.mark(band, look, item)}<span class="ui-vb__sr">${w.full}</span>${this.compact
+    return html`${this.mark(band, item)}<span class="ui-vb__sr">${w.full}</span>${this.compact
       ? nothing
       : html`<span class="ui-vb__text" aria-hidden="true">${this.superseded ? html`<span class="ui-vb__flag" data-kind="superseded">${this.supersededLabel}</span><span class="ui-vb__dot">·</span>` : nothing}<span class="ui-vb__band" ?data-struck=${this.superseded}>${label}</span>${w.short && !this.hideAge ? html`<span class="ui-vb__dot">·</span><span class="ui-vb__age">${w.short}</span>` : nothing}${this.contested ? html`<span class="ui-vb__dot">·</span><span class="ui-vb__flag" data-kind="contested">${this.contestedLabel}</span>` : nothing}${this.changed ? html`<span class="ui-vb__dot">·</span><span class="ui-vb__flag" data-kind="changed">${this.changedLabel}</span>` : nothing}</span>`}`;
   }
 
-  private renderStrip(look: Look) {
+  private renderStrip() {
     const boxes = this.boxes;
     const aligned = !!boxes;
     const segments: Segment[] = this.items.map((item, index) => ({ index, item, band: this.bandOf(item), ...(boxes?.[index] ?? {}) }));
@@ -391,14 +389,13 @@ export class TcValidityBadge extends TcElement {
         @blur=${() => this.tip === s.index && (this.tip = null)}
         @click=${() => this.locate(s.index)}
       ><span class="ui-vb__bar" aria-hidden="true"></span></button>${tipShown
-        ? html`<span class="ui-vb__tip" aria-hidden="true"><span class="ui-vb__tip-head">${this.mark(s.band, look, s.item)}<b>${name}</b></span><span class="ui-vb__tip-text">${[s.item.superseded ? this.supersededLabel : "", this.label(s.band), w.short, s.item.contested ? this.contestedLabel : "", s.item.changed ? this.changedLabel : ""].filter(Boolean).join(" · ")}</span></span>`
+        ? html`<span class="ui-vb__tip" aria-hidden="true"><span class="ui-vb__tip-head">${this.mark(s.band, s.item)}<b>${name}</b></span><span class="ui-vb__tip-text">${[s.item.superseded ? this.supersededLabel : "", this.label(s.band), w.short, s.item.contested ? this.contestedLabel : "", s.item.changed ? this.changedLabel : ""].filter(Boolean).join(" · ")}</span></span>`
         : nothing}</span>`;
     })}</div>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    return this.mode === "strip" ? this.renderStrip(look) : this.renderBadge(look);
+    return this.mode === "strip" ? this.renderStrip() : this.renderBadge();
   }
 
   static override css = /* css */ `
@@ -436,8 +433,7 @@ export class TcValidityBadge extends TcElement {
   background: var(--tc-validity-badge-bg);
   color: var(--tc-validity-badge-fg);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-vb__mark { border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vb__mark { width: 18px; height: 18px; border-radius: var(--tc-radius-badge); }
+.ui-vb__mark { width: 18px; height: 18px; border-radius: var(--tc-radius-badge); }
 /* Stale is more than a colour (WCAG 1.4.1): one bar, and an outline like change-summary's bad mark */
 .ui-vb__mark[data-band="stale"]:not([data-superseded]) { box-shadow: inset 0 0 0 1px currentColor; }
 /* Contested: a dashed ring outside the mark */
@@ -447,8 +443,7 @@ export class TcValidityBadge extends TcElement {
 .ui-vb__mark[data-changed]::after, .ui-vb__seg[data-changed]::after { content: ""; position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: var(--tc-radius-full); background: var(--tc-status-info-solid); box-shadow: 0 0 0 1.5px var(--tc-surface-raised); }
 .ui-vb__seg[data-changed]::after { top: -2px; right: auto; left: 50%; transform: translateX(-50%); }
 .ui-vb__text { display: inline-flex; align-items: baseline; gap: var(--tc-space-1); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-vb__band { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vb__band { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); }
+.ui-vb__band { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); }
 .ui-vb__band[data-struck] { color: var(--tc-text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 .ui-vb__age { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-vb__dot { color: var(--tc-text-disabled); }
@@ -479,8 +474,7 @@ export class TcValidityBadge extends TcElement {
 .ui-vb__seg:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-vb__seg:hover { background: var(--tc-fill-subtle); }
 .ui-vb__bar { display: block; height: 100%; border-radius: var(--tc-radius-full); background: linear-gradient(currentColor, currentColor); transition: width var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vb__bar { width: 4px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-vb__bar { width: 3px; }
+.ui-vb__bar { width: 3px; }
 .ui-vb__seg:hover .ui-vb__bar, .ui-vb__seg:focus-visible .ui-vb__bar { width: 6px; }
 /* Not only colour (WCAG 1.4.1): aging bars are dashed, stale ones dotted, superseded ones hatched */
 .ui-vb__seg[data-band="aging"] .ui-vb__bar { background: repeating-linear-gradient(to bottom, currentColor 0 6px, transparent 6px 9px); }

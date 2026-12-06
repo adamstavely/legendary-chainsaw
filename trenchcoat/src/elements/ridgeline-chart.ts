@@ -18,7 +18,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * carries a tick at its median. Ridges rise from their baselines when the chart comes on screen and reshape when the
  * data changes.
  *   · one tab stop: arrows move ridge to ridge, each read with its median and sample size
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-ridgeline-chart heading="Sample temperatures" .data=${[{ group: "Freezer A", value: -79.6 }, …]}></tc-ridgeline-chart>
  */

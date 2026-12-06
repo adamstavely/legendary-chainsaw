@@ -52,14 +52,6 @@
      "default": null,
      "description": "What fell back to text, and why, and the props of a component that were left out – by JSON Pointer path",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -216,7 +208,6 @@
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
      "data-table",
-     "stepper-form",
      "tokens.css"
     ]
    },
@@ -383,12 +374,9 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "data-table",
      "internal/base",
-     "kpi-chart",
      "stepper-form",
-     "structured-output",
      "tokens.css"
     ]
    },
@@ -562,7 +550,7 @@
    "requestAnimationFrame, cancelled (internal/controllers › RowWindowController)",
    "requestAnimationFrame, cancelled (internal/controllers › SmoothHeightController)"
   ],
-  "animations": 5,
+  "animations": 4,
   "observers": [
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
@@ -598,7 +586,7 @@
   "windowed": false
  },
  "size": {
-  "min": 11396760,
-  "gzip": 2851767
+  "min": 10384665,
+  "gzip": 2731861
  }
 }

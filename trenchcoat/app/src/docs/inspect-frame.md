@@ -39,11 +39,10 @@ The rows are the elements matching `targets` inside the content, or by default t
 content's root – the first element down that has more than one. At most eight. Call `measure()` after changing the
 content in a way that keeps its size; size changes are picked up on their own.
 
-## Looks
+## Appearance
 
-One look. The selection and chip use `--tc-inspect-frame-select` (blue by default), the guides
-`--tc-inspect-frame-guide` (red); both follow the page theme. The content keeps its own look – put a
-`<tc-look-provider>` round it to show it in Clean.
+The selection and chip use `--tc-inspect-frame-select` (blue by default), the guides `--tc-inspect-frame-guide` (red);
+both follow the page theme. The content keeps its own appearance.
 
 ## Keyboard
 

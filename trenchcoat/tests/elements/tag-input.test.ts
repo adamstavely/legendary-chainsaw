@@ -1,7 +1,7 @@
 /*
  * <tc-tag-input> in real browsers: adding with Enter, comma, Tab and paste, the rules (unique, max, allow-custom,
  * validate) and tc-invalid-tag, suggestions as a combobox, removing by Backspace, by chip keys and by ×, the form,
- * controlled use, the React wrapper and axe in both looks and both themes.
+ * controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -35,20 +35,18 @@ describe("tc-tag-input", () => {
     expect(splitTags(" a, b\nc ,, \r\nd ")).toEqual(["a", "b", "c", "d"]);
   });
 
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: a labelled input with chips as a list; the input is the one tab stop`, async () => {
-      const el = await fixture<TcTagInput>(html`<tc-tag-input look=${look} label="Keywords" .value=${["Tides", "Harbours"]}></tc-tag-input>`);
-      expect(el.dataset.ui).toBe("tgi");
-      expect(el.dataset.look).toBe(look);
-      expect(document.getElementById(input(el).getAttribute("aria-labelledby")!)!.textContent).toBe("Keywords");
-      expect(el.querySelector(".ui-tgi__chips")!.getAttribute("aria-label")).toBe("Keywords, added");
-      expect(chips(el)).toEqual(["Tides", "Harbours"]);
-      // Without suggestions it's a plain text box
-      expect(input(el).hasAttribute("role")).toBe(false);
-      expect([...el.querySelectorAll("button")].every((b) => b.tabIndex === -1)).toBe(true);
-      expect(el.querySelector(".ui-tgi__x")!.getAttribute("aria-label")).toBe("Remove Tides");
-    });
-  }
+  test(`a labelled input with chips as a list; the input is the one tab stop`, async () => {
+    const el = await fixture<TcTagInput>(html`<tc-tag-input label="Keywords" .value=${["Tides", "Harbours"]}></tc-tag-input>`);
+    expect(el.dataset.ui).toBe("tgi");
+    expect(el.dataset.tc).toBe("");
+    expect(document.getElementById(input(el).getAttribute("aria-labelledby")!)!.textContent).toBe("Keywords");
+    expect(el.querySelector(".ui-tgi__chips")!.getAttribute("aria-label")).toBe("Keywords, added");
+    expect(chips(el)).toEqual(["Tides", "Harbours"]);
+    // Without suggestions it's a plain text box
+    expect(input(el).hasAttribute("role")).toBe(false);
+    expect([...el.querySelectorAll("button")].every((b) => b.tabIndex === -1)).toBe(true);
+    expect(el.querySelector(".ui-tgi__x")!.getAttribute("aria-label")).toBe("Remove Tides");
+  });
 
   test("Enter, comma and Tab add what's typed; tc-value-change says what was added; prevented, nothing changes", async () => {
     const el = await fixture<TcTagInput>(html`<tc-tag-input label="Keywords"></tc-tag-input>`);
@@ -266,12 +264,12 @@ describe("tc-tag-input", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with suggestions open, an error and disabled`, async () => {
+    test(`axe (${theme}): no violations, with suggestions open, an error and disabled`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px 16px 260px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-tag-input label="Keywords" .value=${["Tides", "Harbours"]}></tc-tag-input>
-        <tc-tag-input look="clean" label="Duplicate" .value=${["Tides"]}></tc-tag-input>
+        <tc-tag-input label="Duplicate" .value=${["Tides"]}></tc-tag-input>
         <tc-tag-input label="Disabled" disabled .value=${["Maps"]}></tc-tag-input>
-        <tc-tag-input look="clean" label="Headings" .suggestions=${HEADINGS}></tc-tag-input>
+        <tc-tag-input label="Headings" .suggestions=${HEADINGS}></tc-tag-input>
       </div>`);
       const [, dup, , sug] = [...wrap.querySelectorAll<TcTagInput>("tc-tag-input")];
       await type(dup, "tides");

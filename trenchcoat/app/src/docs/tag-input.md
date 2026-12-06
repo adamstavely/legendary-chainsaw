@@ -34,10 +34,9 @@ under `name`, `required` needs at least one, and it resets with the form.
 5. **Suggestions** `.ui-tgi__pop` – the matching suggestions, the typed text marked
 6. **Error** `.ui-tgi__error` – why the last tag was refused
 
-## Looks
+## Appearance
 
-Standard sets the field in the gray tray with outlined chips. Clean is a white field with filled chips in a smaller,
-medium-weight type. Both grow line by line as chips are added.
+A white field with filled chips in a smaller, medium-weight type. It grows line by line as chips are added.
 
 ## Keyboard
 

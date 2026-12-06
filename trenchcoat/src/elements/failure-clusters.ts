@@ -15,7 +15,7 @@ import { cardHead } from "./internal/card-head";
  * failing chats there are in words. A bubble view shows the clusters as circles sized by count, for a glance.
  *   · the rows are one tab stop: ↑ / ↓ move, Home / End go to the ends, Enter or Space opens and closes a row
  *   · opening is a controllable `open` (one cluster at a time), known ones a controllable `known`
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-failure-clusters .clusters=${[{ id: "c1", label: "Expense limits abroad", count: 142, trend: { direction: "up", change: 12 } }]}></tc-failure-clusters>
  */
@@ -401,13 +401,8 @@ export class TcFailureClusters extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fcl"] {
-  position: relative; box-sizing: border-box; width: 100%; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-muted); text-align: left; -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fcl"] {
+/* One quiet white card */
+[data-ui="fcl"] {
   position: relative; box-sizing: border-box; width: 100%; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased;
 }
@@ -420,7 +415,6 @@ export class TcFailureClusters extends TcElement {
 :where([data-ui="fcl"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="fcl"] :is(button, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-fcl__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fcl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-fcl__total { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 /* ----- Filter and view ----- */
 .ui-fcl__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-3) 0; }

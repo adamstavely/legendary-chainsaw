@@ -33,12 +33,10 @@ below. It is a form control: it submits the code under `name`, checks `required`
 
 A wrong code adds the error message below the boxes; a right one folds them into the success pill.
 
-## Looks
+## Appearance
 
-Standard draws gray boxes that turn white as they fill, with a dark ink ring and a soft halo around the active box,
-and an underlined text link for “Resend code”. Clean draws white boxes with the field edge, a thin blue outline that
-glides between them, and a tab-style “Resend code” button. Both shake on an error and fold into the same success
-pill.
+White boxes with the field edge, a thin blue outline that glides between them, and a tab-style “Resend code” button.
+The boxes shake on an error and fold into a success pill.
 
 ## Keyboard
 

@@ -23,7 +23,7 @@ describe("tc-icon-swap", () => {
   test("shows the first icon when no state is set, without moving, and hides the icons from screen readers", async () => {
     const el = await fixture<TcIconSwap>(html`<tc-icon-swap>${icons}</tc-icon-swap>`);
     expect(el.dataset.ui).toBe("iswp");
-    expect(el.dataset.look).toBeUndefined();
+    expect(el.dataset.tc).toBeUndefined();
     expect(showing(el)).toEqual(["copy"]);
     expect(el.current).toBe("copy");
     expect(el.querySelector("[data-enter], [data-leaving]")).toBeNull();

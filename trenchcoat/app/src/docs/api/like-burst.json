@@ -52,14 +52,6 @@
      "default": "undefined",
      "description": "The locale for writing the count",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -81,31 +73,19 @@
    "cssProperties": [
     {
      "name": "--tc-like-burst-color",
-     "value": "var(--tc-status-danger-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-solid)"
     },
     {
      "name": "--tc-like-burst-idle",
-     "value": "var(--tc-text-secondary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-secondary)"
     },
     {
      "name": "--tc-like-burst-size",
-     "value": "20px",
-     "looks": [
-      "both"
-     ]
+     "value": "20px"
     },
     {
      "name": "--tc-like-burst-reach",
-     "value": "18px",
-     "looks": [
-      "both"
-     ]
+     "value": "18px"
     }
    ],
    "tokens": [
@@ -427,7 +407,7 @@
   "windowed": false
  },
  "size": {
-  "min": 19061,
-  "gzip": 6350
+  "min": 17564,
+  "gzip": 5925
  }
 }

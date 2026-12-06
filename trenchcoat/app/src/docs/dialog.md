@@ -31,11 +31,10 @@ The content and the actions are the app's: the dialog's own control styles stay 
 4. **Close** `.tc-dialog-footer > button` – the built-in button that closes the dialog
 5. **Actions** `.tc-dialog-actions` – the app's buttons, after Close
 
-## Looks
+## Appearance
 
-Standard and Clean share the same white card on a dimmed page, with a hairline above the footer. The look reaches
-the controls inside: a hosted `tc-button` follows its own look, and the built-in Close button uses the look's
-secondary or primary recipe.
+A white card on a dimmed page, with a hairline above the footer. The design reaches the controls inside: a hosted
+`tc-button` keeps its own styling, and the built-in Close button uses the secondary or primary button recipe.
 
 `size` sets how wide the panel may grow: `sm` (480px), `md` (640px, the default), `lg` (880px) or `xl` (1120px),
 never past 90% of the window. `sm` and `md` fit their content up to that width; `lg` and `xl` always take it, for

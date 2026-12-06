@@ -23,7 +23,7 @@ import { diffWords, type DiffSegment } from "./inline-diff";
  *   · run history (with `runs`): the pass rate of each run of the set as bars against the baseline's, each run's change
  *     in words ("+4 points", "−2 points, 3 new failures"), the cases that passed in the baseline and fail now, and Set as
  *     baseline; Table shows the same runs as a table
- * Standard is a gray tray with the scorecard on a white card; Clean is one white card with hairline dividers. Wide,
+ * One white card with hairline dividers. Wide,
  * the open case sits beside the grid; narrow, below it.
  *
  *   <tc-eval-scorecard heading="Support replies" .versions=${versions} .cases=${cases}></tc-eval-scorecard>
@@ -766,8 +766,8 @@ export class TcEvalScorecard extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-evs / inline-size;
 }
-/* Clean: no tray – one white card with hairline dividers */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="evs"] {
+/* No tray – one white card with hairline dividers */
+[data-ui="evs"] {
   --tc-eval-scorecard-col: 48px;
   --tc-eval-scorecard-row: 34px;
   padding: 0;
@@ -783,12 +783,12 @@ export class TcEvalScorecard extends TcElement {
 [data-ui="evs"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-evs__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-evs__glyph { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-evs__glyph { stroke-width: 2; }
-/* ----- The header (cardHead): on the tray in Standard, the card's first row in Clean; the counts are its quiet line ----- */
+.ui-evs__glyph { stroke-width: 2; }
+/* ----- The header (cardHead): the card's first row; the counts are its quiet line ----- */
 .ui-evs__summary { font-variant-numeric: tabular-nums; }
 /* ----- The card ----- */
 .ui-evs__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-evs__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-evs__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 /* ----- The trend: one column per version, the line through their pass rates ----- */
 .ui-evs__trend { position: relative; padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-3-5); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-evs__plot { position: relative; height: 36px; margin: 0 0 var(--tc-space-2-5); }
@@ -803,7 +803,7 @@ export class TcEvalScorecard extends TcElement {
 .ui-evs__ver[data-last] .ui-evs__ver-label { color: var(--tc-text-secondary); font-weight: var(--tc-font-weight-medium); }
 .ui-evs__ver-detail { color: var(--tc-text-muted); font-weight: var(--tc-font-weight-regular); }
 .ui-evs__rate { display: inline-flex; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-evs__rate { font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); }
+.ui-evs__rate { font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); }
 .ui-evs__delta { padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); letter-spacing: 0; }
 .ui-evs__delta[data-tone="better"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-evs__delta[data-tone="worse"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
@@ -830,10 +830,10 @@ export class TcEvalScorecard extends TcElement {
 .ui-evs__grid { position: relative; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; outline: none; }
 .ui-evs__grid:focus-visible:not(:has([data-active])) { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
 .ui-evs__head { position: sticky; top: 0; z-index: 1; background: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-evs__head { background: var(--tc-surface-raised); }
+.ui-evs__head { background: var(--tc-surface-raised); }
 .ui-evs__row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--tc-eval-scorecard-versions), var(--tc-eval-scorecard-col)); align-items: center; height: var(--tc-eval-scorecard-row); padding: 0 var(--tc-space-2) 0 0; border-bottom: var(--tc-hairline) solid var(--tc-border-subtle); }
 .ui-evs__head .ui-evs__row { border-bottom-color: var(--tc-divider); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-evs__head .ui-evs__row { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-evs__head .ui-evs__row { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-evs__rows .ui-evs__row:hover { background: var(--tc-fill-subtle); }
 .ui-evs__row[data-open] { background: var(--tc-fill-subtle); }
 .ui-evs__case { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; height: 100%; padding: 0 var(--tc-space-2) 0 var(--tc-space-3-5); overflow: hidden; white-space: nowrap; cursor: pointer; }
@@ -860,7 +860,7 @@ export class TcEvalScorecard extends TcElement {
 .ui-evs__detail { display: grid; align-content: start; gap: var(--tc-space-3); min-width: 0; padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-evs__detail-head { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-evs__case-title { flex: 1; min-width: 0; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-snug); color: var(--tc-text-strong); overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-evs__case-title { font-weight: var(--tc-font-weight-medium); }
+.ui-evs__case-title { font-weight: var(--tc-font-weight-medium); }
 .ui-evs__close { display: grid; flex: none; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin: calc(-1 * var(--tc-space-1)) calc(-1 * var(--tc-space-1-5)) calc(-1 * var(--tc-space-1)) 0; border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); }
 [data-ui="evs"] .ui-evs__close:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-evs__runs { display: flex; flex-wrap: wrap; gap: var(--tc-space-1); }
@@ -887,13 +887,13 @@ export class TcEvalScorecard extends TcElement {
 .ui-evs__miss, .ui-evs__extra { padding: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .ui-evs__miss { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .ui-evs__extra { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-evs__miss, .ui-evs__extra) { color: var(--tc-text-primary); }
+:is(.ui-evs__miss, .ui-evs__extra) { color: var(--tc-text-primary); }
 .ui-evs__key { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-4); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 /* ----- Run history: bars against the baseline's line (or a table), the runs as radios, the picked run's change ----- */
 .ui-evs__history { display: grid; gap: var(--tc-space-2-5); padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-evs__history-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2-5); }
 .ui-evs__history-title { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-snug); color: var(--tc-text-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-evs__history-title { font-weight: var(--tc-font-weight-medium); }
+.ui-evs__history-title { font-weight: var(--tc-font-weight-medium); }
 .ui-evs__history-base { flex: 1; min-width: 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-evs__table-toggle, .ui-evs__set-base { display: inline-flex; align-items: center; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; }
 [data-ui="evs"] .ui-evs__table-toggle[aria-pressed="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-strong); color: var(--tc-text-primary); }

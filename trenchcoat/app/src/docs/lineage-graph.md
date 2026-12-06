@@ -42,11 +42,10 @@ papers → cited by, one column per stage. A step can carry a short `status` pil
 7. **Legend** `.ui-lng__legend` – a link, a weak link and the lit lineage
 8. **Record** `.ui-lng__record` – the open step: its fields and passage, what it came from and what it feeds
 
-## Looks
+## Appearance
 
-Standard sets the graph in a white card on a gray tray, with the header on the tray; nodes are raised cards with
-semibold titles. Clean drops the tray: the header is the first row of one white card, column headings follow the caption style,
-and links and icons are drawn thinner. Both colour each column's mark the same way and dash weak links.
+One white card with the header as its first row, column headings in the caption style, and thin links and icons. Each
+column's mark is coloured and weak links are dashed.
 
 ## Keyboard
 

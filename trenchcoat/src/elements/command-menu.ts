@@ -15,7 +15,7 @@ import { PopoverController } from "./internal/popover";
  * ↑ ↓ move row by row, ↵ runs, ⌘1–⌘5 run a suggestion, Esc clears the search or closes, ⌘K (Ctrl K elsewhere)
  * focuses the field from anywhere – change it or turn it off with `hotkey`. Tab is left to the browser.
  *
- * Standard sits on a gray tray with the hints under the card; Clean is one white panel with hairline shadows and the
+ * One white panel with hairline shadows and the
  * hints as its last row.
  *
  *   <tc-command-menu .groups=${groups} .onRun=${(id, query) => …} @tc-close=${…}></tc-command-menu>
@@ -221,7 +221,7 @@ export class TcCommandMenu extends TcElement {
   @state() private accessor status: RunStatus | null = null;
   /** @internal What the live regions say; repeats alternate a trailing no-break space, so they're announced again */
   @state() private accessor said: { text: string; alert: boolean; n: number } = { text: "", alert: false, n: 0 };
-  /** @internal The highlight shows while the pointer is over the list or the keyboard moves (Clean fades it) */
+  /** @internal The highlight shows while the pointer is over the list or the keyboard moves (it fades) */
   @state() private accessor lit = true;
   /** @internal "Ctrl", or "⌘" on Apple devices */
   @state() private accessor mod = "Ctrl";
@@ -536,12 +536,12 @@ export class TcCommandMenu extends TcElement {
     else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }
 
-  /** @internal Standard: the tray below the card · Clean: the panel's last row – a hint, or what just ran */
-  private footer(clean: boolean) {
+  /** @internal The panel's last row – a hint, or what just ran */
+  private footer() {
     const { status, ran, mod } = this;
     const hotkey = this.shownHotkey;
-    const cross = clean ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M5 5l6 6M11 5l-6 6"></path>`}</svg>` : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M7 7l10 10M17 7 7 17"></path>`}</svg>`;
-    const check = clean ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="m3.5 8.5 3 3 6-7"></path>`}</svg>` : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="m5 12.5 4.5 4.5L19 7.5"></path>`}</svg>`;
+    const cross = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M5 5l6 6M11 5l-6 6"></path>`}</svg>`;
+    const check = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="m3.5 8.5 3 3 6-7"></path>`}</svg>`;
     return html`<footer class="ui-cm__foot">
       ${status
         ? keyed(
@@ -558,19 +558,15 @@ export class TcCommandMenu extends TcElement {
   }
 
   /** @internal The search field: the panel's first row, or the popover layout's compact field */
-  private renderSearch(clean: boolean, popover: boolean, current: CommandMenuCommand | undefined) {
+  private renderSearch(popover: boolean, current: CommandMenuCommand | undefined) {
     const id = this.baseId;
     const expanded = popover ? this.pop.open : true;
-    const icon = clean || popover
-      ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="7.25" cy="7.25" r="4.75"></circle><path d="m13.5 13.5-2.9-2.9"></path>`}</svg>`
-      : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>`}</svg>`;
+    const icon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="7.25" cy="7.25" r="4.75"></circle><path d="m13.5 13.5-2.9-2.9"></path>`}</svg>`;
     const end = popover
       ? this.shownHotkey
         ? html`<span class="ui-cm__hotkey" aria-hidden="true">${comboKeys(this.shownHotkey, this.mod).map((k) => html`<kbd>${k}</kbd>`)}</span>`
         : nothing
-      : clean
-        ? html`<kbd class="ui-cm__enter" aria-hidden="true"><svg viewBox="0 0 16 16">${svg`<path d="M12.5 4v3a2 2 0 0 1-2 2h-7M6 6.5 3.5 9 6 11.5"></path>`}</svg></kbd>`
-        : html`<span class="ui-cm__enter" aria-hidden="true"><svg viewBox="0 0 24 24">${svg`<path d="M19 6v5a3 3 0 0 1-3 3H6m4-4-4 4 4 4"></path>`}</svg>Enter</span>`;
+      : html`<kbd class="ui-cm__enter" aria-hidden="true"><svg viewBox="0 0 16 16">${svg`<path d="M12.5 4v3a2 2 0 0 1-2 2h-7M6 6.5 3.5 9 6 11.5"></path>`}</svg></kbd>`;
     return html`<label class="ui-cm__search">
       ${icon}
       <input
@@ -656,7 +652,6 @@ export class TcCommandMenu extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const popover = this.layout === "popover";
     const view = this.view();
     const said = this.said;
@@ -666,43 +661,27 @@ export class TcCommandMenu extends TcElement {
     if (popover) {
       // The field, and the results in a popover under it (in the top layer, so a header's overflow never clips it)
       return html`
-        ${this.renderSearch(clean, true, view.current)}
+        ${this.renderSearch(true, view.current)}
         ${this.pop.open
           ? html`<div class="tc-pop ui-cm__pop" style=${`--tc-cm-field-w: ${this.querySelector(".ui-cm__search")?.getBoundingClientRect().width ?? 0}px`}>${this.renderResults(view)}</div>`
           : nothing}
         ${live}
       `;
     }
-    const foot = this.footer(clean);
+    const foot = this.footer();
     return html`
       <div class="ui-cm__card">
-        ${this.renderSearch(clean, false, view.current)}
+        ${this.renderSearch(false, view.current)}
         ${this.renderResults(view)}
-        ${clean ? foot : nothing}
+        ${foot}
       </div>
-      ${!clean ? foot : nothing}
       ${live}
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cm"] {
-  box-sizing: border-box;
-  position: relative;
-  container-type: inline-size;
-  display: grid;
-  width: 100%;
-  max-width: 600px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  color: var(--tc-text-secondary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="cm"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cm"] {
+[data-ui="cm"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift, like a popover */
   box-sizing: border-box;
   position: relative;
@@ -720,57 +699,25 @@ export class TcCommandMenu extends TcElement {
 [data-ui="cm"] *, [data-ui="cm"] *::before, [data-ui="cm"] *::after { box-sizing: border-box; }
 :where([data-ui="cm"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 :where([data-ui="cm"]) svg { display: block; flex: none; }
-/* The white card: search and results */
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__search { display: flex; align-items: center; gap: var(--tc-space-2-5); height: 52px; padding: 0 var(--tc-space-4); border-bottom: 1px solid var(--tc-border-default); cursor: text; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__search > svg { width: 18px; height: 18px; fill: none; stroke: var(--tc-text-muted); stroke-width: 1.8; stroke-linecap: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__search input { flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; font: inherit; font-size: var(--tc-font-size-lg-plus); color: var(--tc-text-primary); outline: none; }
 /* One white panel: search, results and the last row – the edge is a shadow, not a border */
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__card { overflow: hidden; border-radius: var(--tc-radius-xl); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-overlay); }
+.ui-cm__card { overflow: hidden; border-radius: var(--tc-radius-xl); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-overlay); }
 /* Search row */
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__search { display: flex; align-items: center; gap: var(--tc-space-3); height: 48px; padding: 0 var(--tc-space-3) 0 var(--tc-space-3-5); border-bottom: 0.5px solid var(--tc-border-default); cursor: text; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__search > svg { width: 16px; height: 16px; fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.1; stroke-linecap: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__search input { flex: 1; min-width: 0; height: 20px; padding: 0; border: 0; background: transparent; font: inherit; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); caret-color: var(--tc-accent); outline: none; }
+.ui-cm__search { display: flex; align-items: center; gap: var(--tc-space-3); height: 48px; padding: 0 var(--tc-space-3) 0 var(--tc-space-3-5); border-bottom: 0.5px solid var(--tc-border-default); cursor: text; }
+.ui-cm__search > svg { width: 16px; height: 16px; fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.1; stroke-linecap: round; }
+.ui-cm__search input { flex: 1; min-width: 0; height: 20px; padding: 0; border: 0; background: transparent; font: inherit; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); caret-color: var(--tc-accent); outline: none; }
 .ui-cm__search input::placeholder { color: var(--tc-text-muted); }
 /* The field's focus ring goes round the whole panel (the search field is its first row); the input itself draws none */
 .ui-cm__card:has(input:focus-visible) { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__enter { display: inline-flex; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__enter svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__list { position: relative; max-height: 340px; padding: var(--tc-space-1) var(--tc-space-1-5) var(--tc-space-2); overflow-y: auto; scrollbar-width: thin; transition: height var(--tc-duration-slow) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__enter svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-cm__enter svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 /* Results */
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__list { position: relative; max-height: 360px; padding: 0 var(--tc-space-1) var(--tc-space-1); overflow-y: auto; scrollbar-width: thin; transition: height var(--tc-duration-slow) var(--tc-ease-move); }
+.ui-cm__list { position: relative; max-height: 360px; padding: 0 var(--tc-space-1) var(--tc-space-1); overflow-y: auto; scrollbar-width: thin; transition: height var(--tc-duration-slow) var(--tc-ease-move); }
 .ui-cm__group { display: flex; flex-direction: column; }
 .ui-cm__label { padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-1); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__pill {
-  position: absolute;
-  top: 0;
-  left: 6px;
-  right: 6px;
-  border-radius: var(--tc-radius-lg);
-  background: var(--tc-fill-default);
-  transition: transform var(--tc-duration-base) var(--tc-ease-move), height var(--tc-duration-base) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__item { position: relative; display: flex; align-items: center; gap: var(--tc-space-3); height: 40px; padding: 0 var(--tc-space-2-5); border-radius: var(--tc-radius-lg); text-align: left; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--tc-radius-sm);
-  background: var(--tc-surface-overlay);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default);
-  color: var(--tc-text-primary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__logo svg { width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__icon { display: grid; place-items: center; flex: none; width: 26px; height: 26px; color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__glyph { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__label { padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-1); }
+.ui-cm__label { padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-1); }
 /* With text typed, the assistant row sits on top without a label */
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__group:first-child:not(:has(.ui-cm__label)) { padding-top: var(--tc-space-1); }
+.ui-cm__group:first-child:not(:has(.ui-cm__label)) { padding-top: var(--tc-space-1); }
 /* The highlight follows the active row */
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__pill {
+.ui-cm__pill {
   position: absolute;
   top: 0;
   left: 4px;
@@ -781,11 +728,11 @@ export class TcCommandMenu extends TcElement {
   /* A short, crisp move between rows – no long glide; it fades out when the pointer leaves the list */
   transition: transform var(--tc-duration-instant) var(--tc-ease-move), height var(--tc-duration-instant) var(--tc-ease-move), opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__pill[data-lit] { opacity: 1; }
+.ui-cm__pill[data-lit] { opacity: 1; }
 /* While the field has focus the active row is the Enter target: it stays lit and gets a ≥3:1 edge, not only a faint fill */
 [data-ui="cm"]:has(input:focus) .ui-cm__pill { opacity: 1; box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__item { position: relative; display: flex; align-items: center; gap: var(--tc-space-2-5); height: 36px; padding: 0 var(--tc-space-2); border-radius: var(--tc-radius-sm); text-align: left; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__logo {
+.ui-cm__item { position: relative; display: flex; align-items: center; gap: var(--tc-space-2-5); height: 36px; padding: 0 var(--tc-space-2); border-radius: var(--tc-radius-sm); text-align: left; }
+.ui-cm__logo {
   display: grid;
   place-items: center;
   flex: none;
@@ -796,16 +743,15 @@ export class TcCommandMenu extends TcElement {
   box-shadow: 0 0 0 0.5px var(--tc-border-strong), var(--tc-shadow-control);
   color: var(--tc-text-strong);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__logo svg { width: 12px; height: 12px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__icon { display: grid; place-items: center; flex: none; width: 20px; height: 20px; color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__glyph path { vector-effect: non-scaling-stroke; }
+.ui-cm__logo svg { width: 12px; height: 12px; }
+.ui-cm__icon { display: grid; place-items: center; flex: none; width: 20px; height: 20px; color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-cm__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-cm__glyph path { vector-effect: non-scaling-stroke; }
 .ui-cm__item[aria-selected="true"] .ui-cm__icon { color: var(--tc-text-primary); }
 .ui-cm__text { display: flex; flex: 1; align-items: baseline; gap: var(--tc-space-2); min-width: 0; }
 .ui-cm__name { overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
 .ui-cm__hint { overflow: hidden; color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 [data-ui="cm"] mark { border-radius: var(--tc-radius-2xs); background: var(--tc-accent-highlight); color: inherit; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__keys { display: inline-flex; flex: none; gap: var(--tc-space-1); }
 [data-ui="cm"] kbd {
   display: inline-grid;
   place-items: center;
@@ -823,17 +769,14 @@ export class TcCommandMenu extends TcElement {
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 /* Keyboard hints: small chips with an inset hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__keys { display: inline-flex; flex: none; gap: var(--tc-space-0-5); }
+.ui-cm__keys { display: inline-flex; flex: none; gap: var(--tc-space-0-5); }
 .ui-cm__item[aria-selected="true"] kbd { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__enter { padding: 0 var(--tc-space-1); color: var(--tc-icon-muted); }
+.ui-cm__enter { padding: 0 var(--tc-space-1); color: var(--tc-icon-muted); }
 /* A short flash on the row that just ran */
 .ui-cm__item[data-ran] { animation: ui-cm-ran var(--tc-duration-slowest) var(--tc-ease-move); }
 @keyframes ui-cm-ran { 30% { transform: scale(0.985); } }
-/* The tray below the card */
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); height: 38px; padding: 0 var(--tc-space-3); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__foot > span { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }
 /* The last row of the panel */
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__foot {
+.ui-cm__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -845,12 +788,11 @@ export class TcCommandMenu extends TcElement {
   line-height: var(--tc-line-height-tight);
   color: var(--tc-text-muted);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__foot > span { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; white-space: nowrap; }
+.ui-cm__foot > span { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; white-space: nowrap; }
 .ui-cm__done { color: var(--tc-text-primary); animation: ui-cm-in var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__done svg { width: 14px; height: 14px; fill: none; stroke: var(--tc-status-success-solid); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__done-text { overflow: hidden; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__done svg { width: 16px; height: 16px; fill: none; stroke: var(--tc-status-success-solid); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__foot-right { flex: none; }
+.ui-cm__done-text { overflow: hidden; text-overflow: ellipsis; }
+.ui-cm__done svg { width: 16px; height: 16px; fill: none; stroke: var(--tc-status-success-solid); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ui-cm__foot-right { flex: none; }
 .ui-cm__done[data-state="pending"] { color: var(--tc-text-muted); }
 .ui-cm__done[data-state="failed"] { color: var(--tc-status-danger-fg); }
 .ui-cm__done[data-state="failed"] svg { stroke: var(--tc-status-danger-solid); }
@@ -862,14 +804,13 @@ export class TcCommandMenu extends TcElement {
 .ui-cm__foot > .ui-cm__tip,
 .ui-cm__enter { display: none; }
 .ui-cm__list { max-height: 360px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cm__item { height: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__item { height: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__foot:not(:has(.ui-cm__done)) { display: none; }
+.ui-cm__item { height: 40px; }
+.ui-cm__foot:not(:has(.ui-cm__done)) { display: none; }
 }
 /* Touch screens: taller rows */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__item { height: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cm__search { height: 52px; }
+.ui-cm__item { height: 44px; }
+.ui-cm__search { height: 52px; }
 }
 /* "Searching…" and the empty text – quiet rows where results go */
 .ui-cm__state { margin: 0; padding: var(--tc-space-3) var(--tc-space-3-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }

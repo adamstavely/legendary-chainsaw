@@ -1,4 +1,4 @@
-// Reads the dictionary (tokens/tokens.css) and resolves every token to literal values per look, so a
+// Reads the dictionary (tokens/tokens.css) and resolves every token to a literal value, so a
 // component file can carry its own fallbacks: var(--tc-text-muted, light-dark(#646464, #9a9aa1)).
 //   node scripts/tokens.mjs            writes tokens/fallbacks.json and regenerates section 4 of tokens.css
 //                                      (the @supports fallback for browsers without light-dark())
@@ -23,24 +23,26 @@ export const THEME_RULES = `:where(${SYSTEM}) { color-scheme: light dark; }
 /**
  * Forced colours (Windows High Contrast, forced-colors: active) drop box-shadows and replace author colours, so
  * edges drawn with box-shadow and states shown by a fill disappear. These rules give every control in a component
- * (any element inside a [data-look] root) a system-colour edge, show selected / pressed / checked / current states
+ * (any element inside a [data-tc] root) a system-colour edge, show selected / pressed / checked / current states
  * with Highlight, and draw switch knobs. They live in tokens.css (section 3b), which components rely on. :not(#tc-fc) matches everything but lifts the rules to id specificity, so
  * they win over a component's own (even !important) colour rules. Selected items opt out of forced colours
  * (forced-color-adjust: none) because the text backplate would otherwise paint Canvas behind HighlightText. tokens.mjs --check keeps tokens.css section 3b in
  * step.
  */
 export const FORCED_RULES = `@media (forced-colors: active) {
-  :where([data-look], [data-look] *):not(#tc-fc):is(button, [role="button"], [role="switch"], [role="combobox"], [role="checkbox"], [role="radio"], input:not([type="hidden"]), select, textarea):not([role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"]) { border: 1px solid ButtonText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is(input, select, textarea) { border-color: FieldText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([role="listbox"], [role="menu"], [role="dialog"], [role="tooltip"], [role="tablist"], [role="radiogroup"]) { outline: 1px solid CanvasText; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) * { color: HighlightText !important; background: none !important; }
-  :where([data-look], [data-look] *):not(#tc-fc)[role="switch"] span:empty { background: ButtonText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc)[role="switch"][aria-checked="true"] span:empty { background: HighlightText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is(:disabled, [aria-disabled="true"]) { color: GrayText !important; border-color: GrayText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(button, [role="button"], [role="switch"], [role="combobox"], [role="checkbox"], [role="radio"], input:not([type="hidden"]), select, textarea):not([role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"]) { border: 1px solid ButtonText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(input, select, textarea) { border-color: FieldText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([role="listbox"], [role="menu"], [role="dialog"], [role="tooltip"], [role="tablist"], [role="radiogroup"]) { outline: 1px solid CanvasText; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) * { color: HighlightText !important; background: none !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc)[role="switch"] span:empty { background: ButtonText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc)[role="switch"][aria-checked="true"] span:empty { background: HighlightText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(:disabled, [aria-disabled="true"]) { color: GrayText !important; border-color: GrayText !important; }
 }`;
 
-const CLEAN = ':where([data-tc-look="clean"], [data-look="clean"])';
+/** Where the semantic and pattern tokens are declared: the page root and every Trenchcoat host, so a token an app
+ *  overrides on a wrapper reaches the tokens built from it inside each component */
+export const SCOPE = ":where(:root, [data-tc])";
 
 /** Declarations of the first top-level block whose selector starts with `selectorStart` */
 function block(css, selectorStart) {
@@ -54,26 +56,18 @@ function block(css, selectorStart) {
 }
 
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
-const lookBlocks = (css) => ({
-  standard: block(css, ':where(:root, [data-tc-look="standard"]'),
-  clean: block(css, ':where([data-tc-look="clean"]'),
-});
+const semantic = (css) => block(css, `${SCOPE} {`);
 
 export function fallbacks(dictionary = DICTIONARY) {
   const css = stripComments(readFileSync(dictionary, "utf8"));
   const primitives = block(css, ":where(:root) {");
-  const blocks = lookBlocks(css);
-  const looks = { standard: { ...primitives, ...blocks.standard }, clean: { ...primitives, ...blocks.clean } };
-  const out = {};
-  for (const [look, tokens] of Object.entries(looks)) {
-    const resolve = (value, seen = new Set()) =>
-      value.replace(/var\((--tc-[\w-]+)\)/g, (_, name) => {
-        if (seen.has(name) || !(name in tokens)) throw new Error(`${look}: cannot resolve ${name}`);
-        return resolve(tokens[name], new Set([...seen, name]));
-      });
-    out[look] = Object.fromEntries(Object.keys(tokens).map((name) => [name, resolve(tokens[name])]));
-  }
-  return out;
+  const tokens = { ...primitives, ...semantic(css) };
+  const resolve = (value, seen = new Set()) =>
+    value.replace(/var\((--tc-[\w-]+)\)/g, (_, name) => {
+      if (seen.has(name) || !(name in tokens)) throw new Error(`cannot resolve ${name}`);
+      return resolve(tokens[name], new Set([...seen, name]));
+    });
+  return Object.fromEntries(Object.keys(tokens).map((name) => [name, resolve(tokens[name])]));
 }
 
 /** light-dark(A, B) → [A, B] when the whole value is one light-dark() call, else null */
@@ -89,14 +83,14 @@ function splitLightDark(value) {
   return null;
 }
 
-/** Section 4 of tokens.css: every light-dark() token of each look, per theme, for browsers without light-dark()
+/** Section 4 of tokens.css: every light-dark() token, per theme, for browsers without light-dark()
  *  (Chrome < 123, Firefox < 120, Safari < 17.5). Tokens that only reference others (var(), calc(), color-mix()
- *  of a token) follow automatically. Covers the common nestings: theme on an ancestor of the look, or both on
- *  the same element; no attribute and [data-tc-theme="system"] follow the OS. */
+ *  of a token) follow automatically. Covers a theme on the page or on any wrapper around a component; no attribute
+ *  and [data-tc-theme="system"] follow the OS. */
 export function fallbackCss(dictionary = DICTIONARY) {
-  const decls = lookBlocks(stripComments(readFileSync(dictionary, "utf8")));
-  const lines = (look, theme) =>
-    Object.entries(decls[look])
+  const decls = semantic(stripComments(readFileSync(dictionary, "utf8")));
+  const lines = (theme) =>
+    Object.entries(decls)
       .map(([name, value]) => {
         const pair = splitLightDark(value);
         if (!pair && value.includes("light-dark(")) throw new Error(`${name}: make light-dark() the whole value, so the fallback can split it`);
@@ -104,41 +98,28 @@ export function fallbackCss(dictionary = DICTIONARY) {
       })
       .filter(Boolean)
       .join("\n");
-  const std = (sel) => `:where(${sel}),\n  :where(${sel}) :where([data-tc-look="standard"], [data-look="standard"])`;
-  const clean = (sel) => `:where(${sel}) ${CLEAN},\n  ${CLEAN}:where(${sel}),\n  :where([data-tc-look="clean"]) :where(${sel})`;
+  const themed = (sel) => `:where(${sel}),\n  :where(${sel}) :where([data-tc])`;
   const os = `:root:not(${LIGHT}), ${SYSTEM}`;
   return `@supports not (color: light-dark(#000, #fff)) {
-  :where(:root, [data-tc-look="standard"], [data-look="standard"]) {
-${lines("standard", "light")}
-  }
-  ${CLEAN} {
-${lines("clean", "light")}
+  ${SCOPE} {
+${lines("light")}
   }
   @media (prefers-color-scheme: dark) {
-  ${std(os)} {
-${lines("standard", "dark")}
-  }
-  ${clean(os)} {
-${lines("clean", "dark")}
+  ${themed(os)} {
+${lines("dark")}
   }
   }
-  ${std(LIGHT)} {
-${lines("standard", "light")}
+  ${themed(LIGHT)} {
+${lines("light")}
   }
-  ${clean(LIGHT)} {
-${lines("clean", "light")}
-  }
-  ${std(DARK)} {
-${lines("standard", "dark")}
-  }
-  ${clean(DARK)} {
-${lines("clean", "dark")}
+  ${themed(DARK)} {
+${lines("dark")}
   }
 }
 `;
 }
 
-const MARK = "GENERATED by `node scripts/tokens.mjs` from sections 2a/2b – do not edit by hand.\n */\n";
+const MARK = "GENERATED by `node scripts/tokens.mjs` from section 2 – do not edit by hand.\n */\n";
 
 function regenerate(source) {
   const at = source.indexOf(MARK);
@@ -170,6 +151,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeFileSync(DICTIONARY, css);
     writeFileSync(FALLBACKS, json);
     const result = JSON.parse(json);
-    console.log(`tokens/fallbacks.json: ${Object.keys(result.standard).length} standard, ${Object.keys(result.clean).length} clean; tokens.css section 4 regenerated`);
+    console.log(`tokens/fallbacks.json: ${Object.keys(result).length} tokens; tokens.css section 4 regenerated`);
   }
 }

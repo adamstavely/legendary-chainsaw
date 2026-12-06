@@ -33,11 +33,10 @@ exists, but not who disagreed or how, so the other verdict can't anchor their th
 4. **Override** `.ui-rcf__override` – the resolver's own verdict instead of either
 5. **Confirm** `.ui-rcf__foot` – what's still missing, and Confirm resolution
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the verdicts and controls on a white card, and the confirm row back on
-the tray. Clean is one white card with the confirm row as its last row under a hairline. In both, the verdicts sit
-side by side with ≠ between them, and stack when the card is narrower than 400 px.
+One white card with the confirm row as its last row under a hairline. The verdicts sit side by side with ≠ between
+them, and stack when the card is narrower than 400 px.
 
 ## Keyboard
 

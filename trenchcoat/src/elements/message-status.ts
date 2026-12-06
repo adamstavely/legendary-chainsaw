@@ -12,7 +12,7 @@ import { TcElement } from "./internal/base";
  *     in <time datetime> and its tooltip
  *   · Copy (the icon turns into a check), Send again, Branch into a new chat, and Edit – one tab stop, arrow keys between
  * Like Message Actions, the controls stay out of the way until the message is hovered or something in the row is
- * focused; the receipt and time always show. Clean uses the thinner glyphs and the bigger hit targets.
+ * focused; the receipt and time always show. The glyphs are thin and the hit targets big.
  *
  *   <tc-message-status receipt="read" .time=${sentAt} text="Hello"></tc-message-status>
  */
@@ -107,7 +107,7 @@ export function relativeMessageTime(at: number, now: number, labels: MessageStat
   return new Intl.DateTimeFormat(locale, sameYear ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" }).format(at);
 }
 
-/* ---------- Icons: 24-unit outline paths – Standard draws them at 1.7, Clean thinner. Branch and Edit after Lucide (ISC) ---------- */
+/* ---------- Icons: 24-unit outline paths, drawn thin. Branch and Edit after Lucide (ISC) ---------- */
 const glyph = (d: string) => html`<svg viewBox="0 0 24 24" class="ui-mst__glyph" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 const paths = {
   copy: "M9 9.5A1.5 1.5 0 0 1 10.5 8h8A1.5 1.5 0 0 1 20 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 9 18.5zM15 8V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H9",
@@ -390,14 +390,7 @@ export class TcMessageStatus extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mst"] {
-  --tc-mst-btn: var(--tc-control-h-sm);
-  --tc-mst-radius: var(--tc-control-radius-sm);
-  --tc-mst-hover: var(--tc-fill-hover);
-  --tc-mst-stroke: 1.7;
-  --tc-mst-quiet-color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mst"] {
+[data-ui="mst"] {
   --tc-mst-btn: var(--tc-control-h-md);
   --tc-mst-radius: var(--tc-control-radius-md);
   --tc-mst-hover: var(--tc-fill-subtle);
@@ -458,9 +451,7 @@ export class TcMessageStatus extends TcElement {
 .ui-mst__spin { display: grid; place-items: center; }
 .ui-mst__spin[data-spin] { animation: ui-mst-spin var(--tc-duration-reveal) var(--tc-ease-move); }
 .ui-mst__btn[data-busy] .ui-mst__spin { animation: ui-mst-spin var(--tc-duration-reveal-slow) linear infinite; }
-/* Tooltips: above the button, on hover after a beat, on keyboard focus, and briefly after Copy */
-:where([data-look="standard"], [data-look="standard"] *).ui-mst__tip { background: var(--tc-tooltip-bg); color: var(--tc-tooltip-fg); font-size: var(--tc-font-size-xs); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mst__tip { background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); }
+.ui-mst__tip { background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); }
 .ui-mst__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: var(--tc-space-1) var(--tc-space-2); border-radius: var(--tc-tooltip-radius); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); white-space: nowrap; visibility: hidden; opacity: 0; transform: translate(-50%, 3px); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move), visibility 0s linear var(--tc-duration-base); }
 [data-ui="mst"][align="end"] .ui-mst__item:last-child .ui-mst__tip { left: auto; right: 0; transform: translateY(3px); }
 .ui-mst__btn:focus-visible + .ui-mst__tip,

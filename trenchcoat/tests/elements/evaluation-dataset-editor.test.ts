@@ -45,8 +45,8 @@ const many = (n: number): EvaluationCase[] => Array.from({ length: n }, (_, i) =
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- detail types differ per event
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (value: EvaluationDatasetValue = VALUE, look: "standard" | "clean" = "standard") =>
-  fixture<TcEvaluationDatasetEditor>(html`<tc-evaluation-dataset-editor style="width: 760px" look=${look} .value=${value}></tc-evaluation-dataset-editor>`);
+const mount = (value: EvaluationDatasetValue = VALUE) =>
+  fixture<TcEvaluationDatasetEditor>(html`<tc-evaluation-dataset-editor style="width: 760px" .value=${value}></tc-evaluation-dataset-editor>`);
 const grid = (el: Element) => el.querySelector<HTMLElement>(".ui-eds__grid")!;
 const key = (target: Element, k: string, o: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...o }));
 const rows = (el: Element) => [...el.querySelectorAll(".ui-eds__rows .ui-eds__row")];
@@ -106,20 +106,19 @@ describe("helpers", () => {
 });
 
 describe("tc-evaluation-dataset-editor", () => {
-  test("the host is a group named by the heading, in either look; counts and the problem pill", async () => {
+  test("the host is a group named by the heading; counts and the problem pill", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("eds");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Evaluation set");
     expect(el.querySelector(".ui-eds__summary")!.textContent).toBe("4 cases");
     expect(el.querySelector(".ui-eds__status")).toBeNull();
-    el.look = "clean";
     el.heading = "Support replies";
     el.description = "Billing and shipping";
     el.value = { cases: [...CASES, { id: "e", input: "", assertions: [], tags: [], split: "train" }] };
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("aria-label")).toBe("Support replies");
     expect(el.querySelector(".ui-eds__summary")!.textContent).toBe("5 cases · Billing and shipping");
     expect(el.querySelector(".ui-eds__status")!.textContent).toBe("1 problem");
@@ -527,13 +526,13 @@ describe("tc-evaluation-dataset-editor", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const broken: EvaluationDatasetValue = { cases: [...CASES, { id: "e", input: "", assertions: [{ id: "k", type: "schema", value: "{" }], tags: ["x"], split: "nowhere" }] };
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
-        <tc-evaluation-dataset-editor look="standard" .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
-        <tc-evaluation-dataset-editor look="clean" heading="Clean" .value=${VALUE} .versions=${[V1]} compare="v1" .open=${"a"}></tc-evaluation-dataset-editor>
-        <tc-evaluation-dataset-editor look="clean" heading="Empty"></tc-evaluation-dataset-editor>
-        <tc-evaluation-dataset-editor look="clean" .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
+        <tc-evaluation-dataset-editor .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
+        <tc-evaluation-dataset-editor heading="Clean" .value=${VALUE} .versions=${[V1]} compare="v1" .open=${"a"}></tc-evaluation-dataset-editor>
+        <tc-evaluation-dataset-editor heading="Empty"></tc-evaluation-dataset-editor>
+        <tc-evaluation-dataset-editor .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
       </div>`);
       await settle();
       wrap.querySelector<HTMLButtonElement>(".ui-eds__toggle[aria-expanded]")!.click();
@@ -569,9 +568,9 @@ describe("tc-evaluation-dataset-editor", () => {
     { type: "regex", value: "x" },
   ];
   const from = (el: Element) => el.querySelector<HTMLElement>(".ui-eds__from");
-  const mountRun = (o: { run?: EvaluationRun | null; look?: "standard" | "clean"; types?: typeof EVALUATION_ASSERTION_TYPES } = {}) =>
+  const mountRun = (o: { run?: EvaluationRun | null; types?: typeof EVALUATION_ASSERTION_TYPES } = {}) =>
     fixture<TcEvaluationDatasetEditor>(
-      html`<tc-evaluation-dataset-editor style="width: 760px" look=${o.look ?? "standard"} .value=${VALUE} .fromRun=${o.run === undefined ? RUN : o.run} .runChecks=${SUGGEST} .assertionTypes=${o.types ?? [...EVALUATION_ASSERTION_TYPES, NOT]}></tc-evaluation-dataset-editor>`,
+      html`<tc-evaluation-dataset-editor style="width: 760px" .value=${VALUE} .fromRun=${o.run === undefined ? RUN : o.run} .runChecks=${SUGGEST} .assertionTypes=${o.types ?? [...EVALUATION_ASSERTION_TYPES, NOT]}></tc-evaluation-dataset-editor>`,
     );
 
   test("evaluationRunChecks: the page's suggestions the set knows, plus a schema check for a JSON object output", () => {
@@ -734,10 +733,10 @@ describe("tc-evaluation-dataset-editor", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: New case from run in either look, with a bad output and an error (${theme})`, async () => {
+    test(`axe: New case from run, with a bad output and an error (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-evaluation-dataset-editor heading="Standard" .value=${VALUE} .fromRun=${RUN} .runChecks=${SUGGEST} .assertionTypes=${[...EVALUATION_ASSERTION_TYPES, NOT]}></tc-evaluation-dataset-editor>
-        <tc-evaluation-dataset-editor look="clean" heading="Clean" .value=${VALUE} .fromRun=${{ ...RUN, output: '{"a":1}' }}></tc-evaluation-dataset-editor>
+        <tc-evaluation-dataset-editor heading="Clean" .value=${VALUE} .fromRun=${{ ...RUN, output: '{"a":1}' }}></tc-evaluation-dataset-editor>
       </div>`);
       await settle();
       const [a, b] = wrap.querySelectorAll<HTMLElement>(".ui-eds__from");

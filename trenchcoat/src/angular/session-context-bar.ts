@@ -55,10 +55,6 @@ export class SessionContextBar {
   @Input() set meterDanger(v: TcSessionContextBar["meterDanger"] | `${number}`) {
     this.#el.meterDanger = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcSessionContextBar["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An editable term's chip was pressed; detail `{ term, anchor }` (SessionTermEditDetail) – open your editor at `anchor`
    * Types $event; the element dispatches the event itself.

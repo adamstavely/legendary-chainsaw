@@ -39,10 +39,10 @@ It's built to sit in a side panel beside the table: Escape, with nothing open in
 8. **Usage** `.ui-cin__usage` – tokens in, tokens out and cost for this cell
 9. **History** `.ui-cin__history` – earlier values, newest first, with who or what set them
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray above a white card. Clean is one white card with a shadow, the header its
-first row and a slightly smaller value. The status pill and the confidence mark change shape as well as colour.
+One white card with a shadow, the header its first row and a slightly smaller value. The status pill and the
+confidence mark change shape as well as colour.
 
 ## Keyboard
 

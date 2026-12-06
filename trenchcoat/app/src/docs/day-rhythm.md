@@ -35,11 +35,10 @@ full: “Work · 08:00–18:00 · Harbour office”.
 5. **Readout** `.ui-drh__readout` – the block under the pointer or focus, in full
 6. **Legend** `.ui-drh__legend` – each kind and its colour
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight row names. Clean is
-one white card with the header as its first row. The strips, ticks and legend are the same in both. A kind takes a
-chart colour, `--tc-chart-1` to `-6` in order, or the one its `color` names.
+One white card with the header as its first row. A kind takes a chart colour, `--tc-chart-1` to `-6` in order, or the
+one its `color` names.
 
 ## Keyboard
 

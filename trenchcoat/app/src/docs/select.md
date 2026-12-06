@@ -34,11 +34,10 @@ optional description line under each. Options can be disabled: they show, but ca
    all, so a select at the edge of a narrow page never widens it
 4. **Option** `.ui-select__option` – label, optional description, and a check on the chosen one
 
-## Looks
+## Appearance
 
-Both looks use the same trigger, list and keys. The trigger takes the secondary button's tokens and the list the menu
-pattern's, so Standard's is a white button with a ring and a 32 px height, Clean's a 28 px button with a hairline
-shadow; the visible label follows the fields' labels in each look.
+The trigger takes the secondary button's tokens and the list the menu pattern's, so it is a 28 px button with a
+hairline shadow; the visible label follows the fields' labels.
 
 ## Keyboard
 

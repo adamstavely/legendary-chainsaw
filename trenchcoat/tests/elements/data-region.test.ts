@@ -2,7 +2,7 @@
  * <tc-data-region> in real browsers: where the data lives in words, the region cards, each step's checks with the
  * problem in words and focus on the field to fix, the confirmation by typing the workspace's name, cancelable
  * tc-step-change / tc-target-change / tc-migrate, the progress steps and their announcements, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -32,9 +32,9 @@ const PROGRESS: DataRegionProgressStep[] = [
   { id: "index", label: "Re-indexing", status: "pending" },
 ];
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = () =>
   fixture<TcDataRegion>(
-    html`<tc-data-region look=${look} workspace="Halvorsen Research" current="eu-fra" locale="en-GB" .regions=${REGIONS} .stored=${STORED} .impact=${{ downtime: "About 2 hours of read-only time", reindexed: ["Search index", "Embeddings"] }}></tc-data-region>`,
+    html`<tc-data-region workspace="Halvorsen Research" current="eu-fra" locale="en-GB" .regions=${REGIONS} .stored=${STORED} .impact=${{ downtime: "About 2 hours of read-only time", reindexed: ["Search index", "Embeddings"] }}></tc-data-region>`,
   );
 const radio = (el: Element, id: string) => el.querySelector<HTMLInputElement>(`input[type="radio"][value="${id}"]`)!;
 const next = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-drg__next")!;
@@ -45,23 +45,21 @@ const input = (field: HTMLInputElement, value: string) => {
 };
 
 describe("tc-data-region", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: where the data lives in words, the region cards, and the steps`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("drg");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-drg__where")!.textContent).toContain("EU – Frankfurt");
-      const items = [...el.querySelectorAll(".ui-drg__item")].map((i) => i.textContent!.replace(/\s+/g, " ").trim());
-      expect(items).toEqual(["Conversations In this region", "Model processing Outside this region · Runs in the EU and US"]);
-      expect(el.querySelector("legend")!.textContent).toBe("Move the data to");
-      expect(radio(el, "eu-fra").disabled).toBe(true);
-      expect(radio(el, "eu-fra").closest("label")!.textContent).toContain("Current");
-      expect(radio(el, "ap-syd").closest("label")!.textContent).toContain("large-1 not yet available in AP – Sydney");
-      expect(el.querySelector('[aria-current="step"]')!.textContent).toContain("Choose");
-      expect(title(el)).toBe("Choose");
-      expect(el.querySelector(".ui-drg__back")).toBeNull();
-    });
-  }
+  test(`where the data lives in words, the region cards, and the steps`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("drg");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-drg__where")!.textContent).toContain("EU – Frankfurt");
+    const items = [...el.querySelectorAll(".ui-drg__item")].map((i) => i.textContent!.replace(/\s+/g, " ").trim());
+    expect(items).toEqual(["Conversations In this region", "Model processing Outside this region · Runs in the EU and US"]);
+    expect(el.querySelector("legend")!.textContent).toBe("Move the data to");
+    expect(radio(el, "eu-fra").disabled).toBe(true);
+    expect(radio(el, "eu-fra").closest("label")!.textContent).toContain("Current");
+    expect(radio(el, "ap-syd").closest("label")!.textContent).toContain("large-1 not yet available in AP – Sydney");
+    expect(el.querySelector('[aria-current="step"]')!.textContent).toContain("Choose");
+    expect(title(el)).toBe("Choose");
+    expect(el.querySelector(".ui-drg__back")).toBeNull();
+  });
 
   test("each step is checked: no region, no date, no time – the problem in words, aria-invalid and focus on the field", async () => {
     const el = await make();
@@ -241,10 +239,10 @@ describe("tc-data-region", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, on Choose, Confirm with a problem and Progress`, async () => {
+    test(`axe (${theme}): no violations, on Choose, Confirm with a problem and Progress`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-data-region heading="Data region" workspace="W" current="eu-fra" .regions=${REGIONS} .stored=${STORED}></tc-data-region>
-        <tc-data-region look="clean" workspace="W" current="eu-fra" step="confirm" target="eu-dub" .regions=${REGIONS}></tc-data-region>
+        <tc-data-region workspace="W" current="eu-fra" step="confirm" target="eu-dub" .regions=${REGIONS}></tc-data-region>
         <tc-data-region workspace="W" current="eu-fra" step="progress" .regions=${REGIONS} .progress=${PROGRESS}></tc-data-region>
       </div>`);
       await finish(wrap);

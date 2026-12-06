@@ -32,7 +32,7 @@
         "tray",
         "underline"
       ],
-      "description": "\"tray\", \"underline\" or \"buttons\" (Clean only – Standard shows it as \"tray\"). Unset: \"tray\" in Standard, \"buttons\" in Clean"
+      "description": "\"tray\", \"underline\" or \"buttons\" (default \"buttons\")"
     },
     "fullWidth": {
       "type": "boolean",

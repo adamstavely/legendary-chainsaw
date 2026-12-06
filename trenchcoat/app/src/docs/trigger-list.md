@@ -30,9 +30,9 @@ Every way an agent starts, one row each: a schedule, a webhook, an event in anot
 7. **Edit** `.ui-trl__edit`
 8. **Add trigger** `.ui-trl__add` – opens `.ui-trl__menu` of `.ui-trl__item` kinds
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A trigger that's off has its summary in secondary text. In a narrow container the kind sits above the summary. `--tc-trl-switch-w`, `--tc-trl-switch-h`, `--tc-trl-knob` and `--tc-trl-kind-w` size the switch and the kind column.
+One white card, with the header as its first row. A trigger that's off has its summary in secondary text. In a narrow container the kind sits above the summary. `--tc-trl-switch-w`, `--tc-trl-switch-h`, `--tc-trl-knob` and `--tc-trl-kind-w` size the switch and the kind column.
 
 ## Keyboard
 

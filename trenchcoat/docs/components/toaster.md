@@ -9,7 +9,7 @@
 Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss
 
 - **Element:** `<tc-toaster>`
-- **Size:** 13.7 KB gzip · 45.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 39.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,11 +55,10 @@ fans it out into a list, and people can swipe a toast away or press Esc. Timers 
 4. **Action** `.ui-ts__action` – one button, such as Undo
 5. **Close** `.ui-ts__close` – the × that shows on hover and focus (always on touch screens)
 
-## Looks
+## Appearance
 
-Standard draws 18 px status icons, a muted description and a smaller action button. Clean uses 16 px icons, an info
-icon in the accent colour, a darker description and a full-height action button. Both stack, fan out, swipe and
-time out the same way.
+Toasts use 16 px icons, an info icon in the accent colour, a dark description and a full-height action button. They
+stack, fan out, swipe and time out.
 
 ## Usage
 
@@ -185,20 +184,19 @@ export class ToasterExample {
 | `hairline` | `hairline` | `boolean` | `true` | A 1px line along the bottom of a toast that runs down with its timer |
 | `closeButton` | `closeButton` | `boolean` | `true` | Show a close button on hover and focus (always on touch screens) |
 | `label` | `label` | `string` | `"Notifications"` | Name of the region for screen readers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Component tokens
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-toaster-width` | `356px` | standard, clean |
-| `--tc-toaster-offset` | `24px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-toaster-width` | `356px` |
+| `--tc-toaster-offset` | `24px` |
 
-#### Design tokens it reads (50)
+#### Design tokens it reads (46)
 
-`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-z-toast`
+`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-z-toast`
 
 #### Functions
 
@@ -292,7 +290,7 @@ Esc – focus goes to the next toast, to where it was before the hotkey, or to t
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -339,16 +337,15 @@ Esc – focus goes to the next toast, to where it was before the hotkey, or to t
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 34.2 KB | 10.4 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| **This component alone** | 30.1 KB | 10.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **45.3 KB** | **13.8 KB** |
-| With Lit – the first component on a page | 67.9 KB | 21.2 KB |
+| **Added to a page that already has Lit** | **39.7 KB** | **13.0 KB** |
+| With Lit – the first component on a page | 58.8 KB | 19.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -356,11 +353,11 @@ Esc – focus goes to the next toast, to where it was before the hotkey, or to t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
+| First render | **1.0 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 2.5 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 4 React commits (clean), 4 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

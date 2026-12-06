@@ -2,7 +2,7 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Shapes } from "@lucide/vue";
 import { computed, ref } from "vue";
 import type { Direction, Rect } from "../canvas/geometry";
-import { thumbOf, type Look, type Piece, type Theme } from "../data/pieces";
+import { thumbOf, type Piece, type Theme } from "../data/pieces";
 import LivePreview from "./LivePreview.vue";
 
 const props = defineProps<{
@@ -30,7 +30,6 @@ const props = defineProps<{
   /** Graph layout: what it's built with and where it's used, said to screen readers (the links show it) */
   composition: string;
   theme: Theme;
-  look: Look;
 }>();
 const emit = defineEmits<{ select: []; open: []; move: [direction: Direction]; similar: [] }>();
 
@@ -44,7 +43,7 @@ const alikeText = computed(() =>
 );
 
 const domId = computed(() => `piece-${props.piece.id.replace(/[^a-z0-9-]/gi, "-")}`);
-const thumb = computed(() => thumbOf(props.piece, props.theme, props.look));
+const thumb = computed(() => thumbOf(props.piece, props.theme));
 // A live piece that fails to start falls back to its thumbnail
 const failed = ref(false);
 const initials = computed(() =>

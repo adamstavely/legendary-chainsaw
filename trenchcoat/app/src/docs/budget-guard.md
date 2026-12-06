@@ -36,10 +36,9 @@ the run's status.
 5. **Note** `.ui-bgd__fold` – the warning or the stop, with the buttons that raise the cap
 6. **Footer** `.ui-bgd__foot` – what's left, and Stop run or End run
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray above a white card, with the footer on the tray below it. Clean is one
-white card with a shadow, the header its first row and a little more room in the amount. Both show the same meters, warning and stop.
+One white card with a shadow, the header its first row and a little more room in the amount.
 
 ## Keyboard
 

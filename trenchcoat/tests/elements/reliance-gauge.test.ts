@@ -1,5 +1,5 @@
 /*
- * <tc-reliance-gauge> in real browsers: the host and both looks, the dial (given index, or from reliance and
+ * <tc-reliance-gauge> in real browsers: the host, the dial (given index, or from reliance and
  * accuracy) and its bands, which way trust leans, the trend and its keyboard, signals against both thresholds, the
  * recommendation and its sentence (and overrides), the episode buttons, switching the review level (and controlled
  * use), the React wrapper and axe.
@@ -17,7 +17,6 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const TREND: RelianceWindow[] = [
@@ -27,25 +26,23 @@ const TREND: RelianceWindow[] = [
   { label: "Week 4", index: 0.83 },
 ];
 const sig = (id: string, value: number, extra: Partial<RelianceSignal> = {}): RelianceSignal => ({ id, label: id === "a" ? "Accepted unedited" : "Sources not opened", value, ...extra });
-const gauge = (o: { look?: string; signals?: RelianceSignal[]; level?: string } = {}) =>
+const gauge = (o: { signals?: RelianceSignal[]; level?: string } = {}) =>
   fixture<TcRelianceGauge>(
-    html`<tc-reliance-gauge look=${o.look ?? "standard"} scope="Last 30 days" reliance="0.9" accuracy="0.73" review-level=${o.level ?? "routine"} overtrust="6" undertrust="1" .trend=${TREND} .signals=${o.signals ?? [sig("a", 0.4), sig("b", 0.3)]}></tc-reliance-gauge>`,
+    html`<tc-reliance-gauge scope="Last 30 days" reliance="0.9" accuracy="0.73" review-level=${o.level ?? "routine"} overtrust="6" undertrust="1" .trend=${TREND} .signals=${o.signals ?? [sig("a", 0.4), sig("b", 0.3)]}></tc-reliance-gauge>`,
   );
 
 describe("tc-reliance-gauge", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading`, async () => {
-      const el = await gauge({ look });
-      expect(el.dataset.ui).toBe("rlg");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Reliance");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Last 30 days");
-      expect(el.querySelector(".ui-rlg__index")!.textContent).toBe("0.83");
-      expect(el.querySelector(".ui-rlg__pill")!.textContent).toBe("Drifting");
-      expect(el.dataset.band).toBe("drifting");
-    });
-  }
+  test(`the host is the root and a region named by its heading`, async () => {
+    const el = await gauge();
+    expect(el.dataset.ui).toBe("rlg");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Reliance");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Last 30 days");
+    expect(el.querySelector(".ui-rlg__index")!.textContent).toBe("0.83");
+    expect(el.querySelector(".ui-rlg__pill")!.textContent).toBe("Drifting");
+    expect(el.dataset.band).toBe("drifting");
+  });
 
   test("the dial is a meter: from reliance and accuracy, or a given index; bands follow the thresholds", async () => {
     const el = await gauge();
@@ -294,12 +291,12 @@ describe("tc-reliance-gauge", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-reliance-gauge scope="Routine" reliance="0.82" accuracy="0.8" review-level="routine" .trend=${TREND} .signals=${[sig("a", 0.3)]}></tc-reliance-gauge>
         <tc-reliance-gauge heading="Spot" browsable reliance="0.9" accuracy="0.73" overtrust="4" review-level="routine" .trend=${TREND} .signals=${[sig("a", 0.66), sig("b", 0.2)]}></tc-reliance-gauge>
-        <tc-reliance-gauge look="clean" heading="Mandatory" browsable index="0.6" undertrust="3" review-level="routine" .trend=${TREND} .signals=${[sig("a", 0.9)]}></tc-reliance-gauge>
-        <tc-reliance-gauge look="clean" heading="Clean spot" reliance="0.6" accuracy="0.8" .signals=${[sig("b", 0.62)]}></tc-reliance-gauge>
+        <tc-reliance-gauge heading="Mandatory" browsable index="0.6" undertrust="3" review-level="routine" .trend=${TREND} .signals=${[sig("a", 0.9)]}></tc-reliance-gauge>
+        <tc-reliance-gauge heading="Clean spot" reliance="0.6" accuracy="0.8" .signals=${[sig("b", 0.62)]}></tc-reliance-gauge>
       </div>`);
       await wait(700);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
@@ -321,8 +318,8 @@ describe("tc-reliance-gauge – calibration by domain, agent ranking, the tray",
     { id: "s", label: "Clause summariser", rating: 0.91, detail: "412 answers" },
     { id: "o", label: "Obligation extractor", rating: 0.84 },
   ];
-  const withData = (look = "standard") =>
-    fixture<TcRelianceGauge>(html`<tc-reliance-gauge look=${look} reliance="0.9" accuracy="0.73" .domains=${DOMAINS} .agents=${AGENTS}></tc-reliance-gauge>`);
+  const withData = () =>
+    fixture<TcRelianceGauge>(html`<tc-reliance-gauge reliance="0.9" accuracy="0.73" .domains=${DOMAINS} .agents=${AGENTS}></tc-reliance-gauge>`);
 
   test("neither section shows without data", async () => {
     const el = await gauge();
@@ -374,15 +371,12 @@ describe("tc-reliance-gauge – calibration by domain, agent ranking, the tray",
     expect(plain(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent)).toBe("Ranking");
   });
 
-  test("Standard sits on the library's tray, with the card on the tray's surface; Clean is one card", async () => {
-    const probe = await fixture<HTMLDivElement>(html`<div style="background: var(--tc-surface-tray)"><div style="background: var(--tc-surface-on-tray)"></div></div>`);
+  test("the host is one raised card; the cuts in the arc are the card's colour", async () => {
+    const probe = await fixture<HTMLDivElement>(html`<div style="background: var(--tc-surface-raised)"></div>`);
     const el = await withData();
     expect(getComputedStyle(el).backgroundColor).toBe(getComputedStyle(probe).backgroundColor);
-    expect(getComputedStyle(el.querySelector(".ui-rlg__card")!).backgroundColor).toBe(getComputedStyle(probe.firstElementChild!).backgroundColor);
     // The cuts in the arc and meters are the card's colour, so they read as gaps
-    expect(getComputedStyle(el.querySelector(".ui-rlg__notch")!).stroke).toBe(getComputedStyle(probe.firstElementChild!).backgroundColor);
-    const clean = await withData("clean");
-    expect(getComputedStyle(clean.querySelector(".ui-rlg__notch")!).stroke).toBe(getComputedStyle(clean).backgroundColor);
+    expect(getComputedStyle(el.querySelector(".ui-rlg__notch")!).stroke).toBe(getComputedStyle(el).backgroundColor);
   });
 
   test("the wrapper: domains and agents reach the element", async () => {
@@ -399,11 +393,9 @@ describe("tc-reliance-gauge – calibration by domain, agent ranking, the tray",
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: the table and the ranking pass in both looks (${theme})`, async () => {
+    test(`axe: the table and the ranking pass (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
-        ${looks.map(
-          (look) => html`<tc-reliance-gauge look=${look} aria-label=${`Reliance ${look}`} reliance="0.9" accuracy="0.73" .domains=${DOMAINS} .agents=${AGENTS}></tc-reliance-gauge>`,
-        )}
+        <tc-reliance-gauge aria-label="Reliance" reliance="0.9" accuracy="0.73" .domains=${DOMAINS} .agents=${AGENTS}></tc-reliance-gauge>
       </div>`);
       await settle();
       await wait(50);

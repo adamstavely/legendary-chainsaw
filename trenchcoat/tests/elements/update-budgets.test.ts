@@ -23,7 +23,7 @@ const ENTRANCE_MS = 2000;
 const tags: string[] = [];
 const define = customElements.define.bind(customElements);
 customElements.define = (name, ctor, options) => {
-  if (name.startsWith("tc-") && name !== "tc-look-provider") tags.push(name);
+  if (name.startsWith("tc-")) tags.push(name);
   define(name, ctor, options);
 };
 await import("../../src/elements/index");

@@ -9,7 +9,7 @@
 One paper's impact on one card – venue, topic, grade and authors, downloads, views, citations and attention with a reads sparkline, mentions, who is reading, and peer, reader and sponsor feedback with a sentiment each
 
 - **Element:** `<tc-publication-impact>`
-- **Size:** 16.2 KB gzip · 59.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.7 KB gzip · 56.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,10 +56,9 @@ Peer / Reader / Sponsor and summed up as “2 positive · 1 mixed”.
 5. **Filter** `.ui-pubi__filter` – All / Peer / Reader / Sponsor
 6. **Quote** `.ui-pubi__quote` – kind, who and where, sentiment, the quote and its date
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray. Clean is one white card. Sections are divided by hairlines in both. The
-sparkline uses `--tc-pubi-ink` (by default `--tc-chart-1`).
+One white card. Sections are divided by hairlines. The sparkline uses `--tc-pubi-ink` (by default `--tc-chart-1`).
 
 ## Usage
 
@@ -193,7 +192,6 @@ export class PublicationImpactExample {
 | `kindLabels` | – | `Partial<Record<PublicationFeedbackKind, string>>` | `{}` | The feedback kinds' names, merged over the defaults (Peer, Reader, Sponsor) |
 | `sentimentLabels` | – | `Partial<Record<PublicationSentiment, string>>` | `{}` | The sentiments' names, merged over the defaults (Positive, Mixed, Negative) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -205,13 +203,13 @@ export class PublicationImpactExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pubi-ink` | `var(--tc-chart-1)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pubi-ink` | `var(--tc-chart-1)` |
 
-#### Design tokens it reads (87)
+#### Design tokens it reads (83)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-sm`, `--tc-border-default`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-eyebrow-color`, `--tc-eyebrow-font-size`, `--tc-eyebrow-font-weight`, `--tc-eyebrow-line-height`, `--tc-eyebrow-tracking`, `--tc-eyebrow-transform`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-display-sm`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-pubi-bg`, `--tc-pubi-fg`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-sm`, `--tc-border-default`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-eyebrow-color`, `--tc-eyebrow-font-size`, `--tc-eyebrow-font-weight`, `--tc-eyebrow-line-height`, `--tc-eyebrow-tracking`, `--tc-eyebrow-transform`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-display-sm`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-pubi-bg`, `--tc-pubi-fg`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`
 
 #### Functions
 
@@ -409,7 +407,7 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -434,7 +432,7 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 | Container size queries | 105 | 110 | 16 | 16 | itself, audience-mix | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, audience-mix, internal/kit, sparkline | Focus rings for keyboard users. |
 | aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, audience-mix, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -454,21 +452,20 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.3 KB | 6.8 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.6 KB | 6.7 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
-| [audience-mix](audience-mix.md) · Element it renders | 11.8 KB | – |
-| **Added to a page that already has Lit** | **59.6 KB** | **16.3 KB** |
-| With Lit – the first component on a page | 79.1 KB | 22.6 KB |
+| [audience-mix](audience-mix.md) · Element it renders | 11.2 KB | – |
+| **Added to a page that already has Lit** | **56.8 KB** | **15.7 KB** |
+| With Lit – the first component on a page | 72.8 KB | 21.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -476,11 +473,11 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 175 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of reads replaced |
-| First on the page | 4.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | reads: first render, 175 nodes; update 0.7 ms |
-| 1,000 items | 4.1 ms | reads: first render, 175 nodes; update 0.9 ms |
+| First render | **2.4 ms** | the gallery demo's data, 175 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of reads replaced |
+| First on the page | 2.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | reads: first render, 175 nodes; update 0.4 ms |
+| 1,000 items | 2.8 ms | reads: first render, 175 nodes; update 0.6 ms |
 
 What it renders doesn't grow with reads (tested to 1,000 items).
 

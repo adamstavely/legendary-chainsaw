@@ -4,7 +4,7 @@ import { RawAgentTeam } from "./raw/agent-team";
 
 export type { AgentTeamMember, AgentTeamTool as AgentTool } from "../agent-team";
 
-export type AgentTeamProps = Omit<React.ComponentProps<typeof RawAgentTeam>, "children" | "look" | "members"> & {
+export type AgentTeamProps = Omit<React.ComponentProps<typeof RawAgentTeam>, "children" | "members"> & {
   /** Exactly three agents, left to right */
   members: [AgentTeamMember, AgentTeamMember, AgentTeamMember];
 };

@@ -35,11 +35,9 @@ button lists the ones out of view.
 7. **More** `.ui-stab__more` – the count of tabs out of view, opening `.ui-stab__menu`
 8. **New** `.ui-stab__new` – the "+" button
 
-## Looks
+## Appearance
 
-Standard puts the strip on the gray tray, with the open tab a white card on it. Clean is one white bar; the open tab is
-filled, with an accent underline. Component tokens: `--tc-stab-min` and `--tc-stab-max` (a tab's narrowest and widest),
-`--tc-stab-fade` (how far the edges fade).
+One white bar; the open tab is filled, with an accent underline. Component tokens: `--tc-stab-min` and `--tc-stab-max` (a tab's narrowest and widest), `--tc-stab-fade` (how far the edges fade).
 
 ## Keyboard
 

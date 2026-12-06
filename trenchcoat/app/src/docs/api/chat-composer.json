@@ -310,52 +310,12 @@
      "readonly": false
     },
     {
-     "name": "queue",
-     "attribute": "queue",
-     "type": "boolean",
-     "default": "false",
-     "description": "Queues what's sent while `busy` instead of sending it: a \"Queued\" stack above the composer to edit, reorder, remove or send now",
-     "readonly": false
-    },
-    {
-     "name": "busy",
-     "attribute": "busy",
-     "type": "boolean",
-     "default": "false",
-     "description": "The reply is still coming – with `queue`, Send adds to the queue; when it turns false the first queued message is sent",
-     "readonly": false
-    },
-    {
-     "name": "queued",
-     "attribute": null,
-     "type": "ChatQueuedMessage[]",
-     "default": "[]",
-     "description": "The queued messages, first to go first (tc-queued-change)",
-     "readonly": false
-    },
-    {
-     "name": "autoSendQueued",
-     "attribute": "auto-send-queued",
-     "type": "boolean",
-     "default": "true",
-     "description": "Sends the first queued message when `busy` turns false; off, they wait for \"Send now\"",
-     "readonly": false
-    },
-    {
      "name": "pickedSkill",
      "attribute": null,
      "type": "ChatSkill | null",
      "default": null,
      "description": "The message's skill, from its id – a skill the composer hasn't seen is named by its id",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -444,12 +404,6 @@
      "cancelable": true
     },
     {
-     "name": "tc-queued-change",
-     "detail": "",
-     "description": "The queue changed – a message added while `busy`, edited, moved, removed, or taken off to be sent (`ChatQueuedChange`: `{ queued, change, message }`); cancelable – prevent it to control `queued`",
-     "cancelable": true
-    },
-    {
      "name": "tc-temporary-change",
      "detail": "",
      "description": "The temporary-chat toggle was pressed (`ChatTemporaryChange`: `{ temporary }`); cancelable – prevent it to control `temporary`",
@@ -474,93 +428,34 @@
    "cssProperties": [
     {
      "name": "--tc-chat-composer-shimmer",
-     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-chat-composer-alert",
-     "value": "var(--tc-status-danger-fg)",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-chat-composer-alert-bg",
-     "value": "var(--tc-status-danger-bg)",
-     "looks": [
-      "standard"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)"
     },
     {
      "name": "--tc-chat-composer-load",
-     "value": "650ms",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-chat-composer-swap",
-     "value": "620ms",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-chat-composer-ease-swap",
-     "value": "cubic-bezier(0.72, 0, 0.1, 1)",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-chat-composer-span",
-     "value": "1900",
-     "looks": [
-      "both"
-     ],
-     "fallback": true
-    },
-    {
-     "name": "--tc-chat-composer-grow",
-     "value": "0",
-     "looks": [
-      "both"
-     ],
-     "fallback": true
+     "value": "650ms"
     },
     {
      "name": "--tc-chat-composer-lines",
      "value": "1",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
    "tokens": [
     "--tc-accent",
     "--tc-accent-subtle",
-    "--tc-accent-text",
     "--tc-action-ghost-bg-hover",
     "--tc-action-ghost-fg",
     "--tc-action-primary-bg",
     "--tc-action-primary-bg-hover",
     "--tc-action-primary-fg",
-    "--tc-action-primary-shadow",
     "--tc-action-secondary-bg",
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
+    "--tc-border-control-hover",
     "--tc-border-default",
     "--tc-border-strong",
     "--tc-card-radius",
-    "--tc-chat-composer-card-h",
-    "--tc-chat-composer-frame",
-    "--tc-chat-composer-inset",
     "--tc-control-font-size",
     "--tc-control-font-weight",
     "--tc-control-h-md",
@@ -585,6 +480,7 @@
     "--tc-ease-spring",
     "--tc-ease-standard",
     "--tc-fill-default",
+    "--tc-fill-selected",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring",
@@ -615,7 +511,6 @@
     "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-radius-xs",
-    "--tc-shadow-control",
     "--tc-shadow-raised",
     "--tc-space-0-5",
     "--tc-space-1",
@@ -630,17 +525,20 @@
     "--tc-status-danger-bg",
     "--tc-status-danger-border",
     "--tc-status-danger-fg",
-    "--tc-status-info-border",
     "--tc-surface-control",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-tray-radius",
+    "--tc-tooltip-bg",
+    "--tc-tooltip-fg",
+    "--tc-tooltip-font-size",
+    "--tc-tooltip-px",
+    "--tc-tooltip-py",
+    "--tc-tooltip-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -866,24 +764,6 @@
      "type": "(temporary: boolean) => void",
      "optional": true,
      "description": "The temporary-chat toggle was pressed"
-    },
-    {
-     "name": "queued",
-     "type": "ChatQueuedMessage[]",
-     "optional": true,
-     "description": "The queued messages, with `queue` on (controlled). Leave undefined to let the composer keep them"
-    },
-    {
-     "name": "defaultQueued",
-     "type": "ChatQueuedMessage[]",
-     "optional": true,
-     "description": "The queue at first when uncontrolled"
-    },
-    {
-     "name": "onQueuedChange",
-     "type": "(queued: ChatQueuedMessage[], change: Omit<ChatQueuedChange, \"queued\">) => void",
-     "optional": true,
-     "description": "The queue changed: the queue now, what changed and the message it changed"
     }
    ],
    "hides": [
@@ -899,8 +779,7 @@
     "onSend",
     "tools",
     "activeTools",
-    "temporary",
-    "queued"
+    "temporary"
    ],
    "events": {
     "tc-value-change": "onValueChange",
@@ -917,7 +796,6 @@
     "tc-limit-action": "onLimitAction",
     "tc-trial-action": "onTrialAction",
     "tc-active-tools-change": null,
-    "tc-queued-change": null,
     "tc-temporary-change": null,
     "tc-items-change": null,
     "tc-pick": "onMentionPick"
@@ -952,8 +830,7 @@
     "pageContext",
     "limit",
     "tools",
-    "activeTools",
-    "queued"
+    "activeTools"
    ],
    "attributes": [
     {
@@ -1039,18 +916,6 @@
     {
      "name": "showTemporary",
      "attribute": "show-temporary"
-    },
-    {
-     "name": "queue",
-     "attribute": "queue"
-    },
-    {
-     "name": "busy",
-     "attribute": "busy"
-    },
-    {
-     "name": "autoSendQueued",
-     "attribute": "auto-send-queued"
     }
    ],
    "events": [
@@ -1111,10 +976,6 @@
      "cancelable": true
     },
     {
-     "name": "tc-queued-change",
-     "cancelable": true
-    },
-    {
      "name": "tc-temporary-change",
      "cancelable": true
     },
@@ -1156,10 +1017,6 @@
     {
      "property": "temporary",
      "event": "tc-temporary-change"
-    },
-    {
-     "property": "queued",
-     "event": "tc-queued-change"
     }
    ],
    "form": {
@@ -1285,8 +1142,7 @@
      "context-tray",
      "model-picker",
      "model-settings",
-     "prompt-library",
-     "internal/composer-queue"
+     "prompt-library"
     ]
    },
    {
@@ -1332,8 +1188,7 @@
      "model-picker",
      "model-settings",
      "segmented-control",
-     "prompt-library",
-     "internal/composer-queue"
+     "prompt-library"
     ]
    },
    {
@@ -1412,7 +1267,6 @@
      "model-settings",
      "segmented-control",
      "prompt-library",
-     "internal/composer-queue",
      "tokens.css"
     ]
    },
@@ -1560,7 +1414,6 @@
      "internal/card-head",
      "internal/kit",
      "mention-picker",
-     "internal/composer-queue",
      "internal/popover",
      "tokens.css"
     ]
@@ -1638,14 +1491,13 @@
     "CSS (model-settings)",
     "CSS (segmented-control)",
     "CSS (prompt-library)",
-    "CSS (internal/composer-queue › composerQueueCss)",
     "CSS (internal/popover › popoverCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 409126,
-  "gzip": 95548
+  "min": 309403,
+  "gzip": 81586
  }
 }

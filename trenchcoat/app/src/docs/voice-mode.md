@@ -36,11 +36,10 @@ Set `orb-variant` to change the orb's face: `sphere`, `ring`, `wave`, `bars`, `b
 5. **Interrupt** `.ui-vm__interrupt` – stops the assistant while it thinks or speaks
 6. **End** `.ui-vm__end` – ends the conversation
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the controls on the tray below it and a larger orb. Clean is one white
-card with hairline shadows; the controls are its last row and the orb is a little smaller. Both caption the same
-way and blink the state dots a few times before they hold still.
+One white card with hairline shadows; the controls are its last row. It captions the state and blinks the state dots a
+few times before they hold still.
 
 ## Keyboard
 

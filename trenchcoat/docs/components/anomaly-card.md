@@ -9,7 +9,7 @@
 One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo
 
 - **Element:** `<tc-anomaly-card>`
-- **Size:** 40.9 KB gzip · 123.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 40.4 KB gzip · 120.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,10 +63,9 @@ Nothing in it is about money or scores: `metric`, `format`, `unit` and `labels` 
 7. **Where it clusters** `.ui-anc__chips` – topics or places with their share
 8. **Actions** `.ui-anc__actions` – the remedies, Investigate and Mark as expected; a confirmation; or Undo
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The open status, the off-by percentage and the cause bars use the danger status colours; once the
+One white card with the header as its first row. The open status, the off-by percentage and the cause bars use the danger status colours; once the
 card is marked as expected or an action has run, the pill goes quiet and the card folds to one line with Undo. The
 first action is the primary button; an action with `tone: "danger"` has a red confirm button.
 
@@ -213,7 +212,6 @@ export class AnomalyCardExample {
 | `labels` | – | `Partial<AnomalyLabels>` | `{}` | The card's words, merged over defaultAnomalyLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone dates are read in |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,9 +223,9 @@ export class AnomalyCardExample {
 | `tc-investigate` | – | No | Investigate was pressed ({ target }: AnomalyTarget) |
 | `tc-evidence-open` | – | No | An evidence row was opened ({ id, evidence }: AnomalyEvidenceOpen) |
 
-#### Design tokens it reads (65)
+#### Design tokens it reads (61)
 
-`--tc-accent-text`, `--tc-action-danger-bg`, `--tc-action-danger-bg-hover`, `--tc-action-danger-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-danger-bg`, `--tc-action-danger-bg-hover`, `--tc-action-danger-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`
 
 ## Frameworks
 
@@ -426,7 +424,7 @@ group named by its question. A status change is confirmed politely with the stat
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -455,7 +453,7 @@ group named by its question. A status change is confirmed politely with the stat
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/chart/element, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -478,20 +476,20 @@ group named by its question. A status change is confirmed politely with the stat
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.6 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
+| **This component alone** | 24.1 KB | 6.9 KB |
+| Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.2 KB | – |
 | `internal/chart/xy` · Shared Trenchcoat code | 18.7 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 1.4 KB | – |
@@ -503,15 +501,14 @@ group named by its question. A status change is confirmed politely with the stat
 | `internal/chart/parse` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/lazy` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [line-chart](line-chart.md) · Element it renders | 2.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **123.8 KB** | **41.1 KB** |
-| With Lit – the first component on a page | 143.1 KB | 47.2 KB |
+| **Added to a page that already has Lit** | **120.8 KB** | **40.4 KB** |
+| With Lit – the first component on a page | 136.6 KB | 45.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -521,9 +518,9 @@ group named by its question. A status change is confirmed politely with the stat
 | --- | --- | --- |
 | First render | **2.7 ms** | the gallery demo's data, 129 DOM nodes – to layout, median of 7 |
 | Typical update | **1.6 ms** | one item of series replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.8 ms | series: first render, 129 nodes; update 1.5 ms |
-| 1,000 items | 3.1 ms | series: first render, 129 nodes; update 1.6 ms |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.3 ms | series: first render, 129 nodes; update 1.2 ms |
+| 1,000 items | 2.8 ms | series: first render, 129 nodes; update 1.4 ms |
 
 What it renders doesn't grow with series (tested to 1,000 items).
 

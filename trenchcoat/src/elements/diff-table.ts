@@ -14,7 +14,7 @@ import { PopoverController } from "./internal/popover";
  *   · `streaming` sweeps the edits in a row at a time, a light passing down the table (all at once with reduced motion)
  *   · `decisions` can be controlled: every change asks first with tc-decisions-change (and tc-edit-change for one edit)
  *   · narrow: the table scrolls sideways under a sticky first column
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-diff-table .columns=${[{ key: "owner", label: "Owner" }]} .rows=${[…]} .edits=${[…]}></tc-diff-table>
  */
@@ -486,26 +486,8 @@ export class TcDiffTable extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dftb"] {
-  --tc-diff-table-bg: var(--tc-surface-on-tray);
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dftb"] {
+/* One quiet white card */
+[data-ui="dftb"] {
   --tc-diff-table-bg: var(--tc-surface-raised);
   position: relative;
   display: block;
@@ -528,7 +510,6 @@ export class TcDiffTable extends TcElement {
 [data-ui="dftb"] :is(button, [data-at]):focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 [data-ui="dftb"] svg { display: inline-block; flex: none; vertical-align: middle; }
 .ui-dftb__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dftb__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-dftb__count { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }
 .ui-dftb__count[data-done] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-dftb__bar { display: flex; flex-wrap: wrap; gap: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }

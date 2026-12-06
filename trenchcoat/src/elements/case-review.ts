@@ -234,8 +234,7 @@ export class TcCaseReview extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="csr"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="csr"] {
+[data-ui="csr"] {
   display: block; box-sizing: border-box; width: 100%; container-type: inline-size;
   font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
 }

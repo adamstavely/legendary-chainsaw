@@ -13,7 +13,7 @@ import { cardHead } from "./internal/card-head";
  *   · a block that runs past midnight (22:00–07:00) is drawn as two pieces, the evening and the morning
  *   · the blocks are one tab stop: ← / → move along the row, ↑ / ↓ to the block at the same time in the next row,
  *     Home / End to the row's ends; Enter or Space fires tc-select
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-day-rhythm .kinds=${[{ id: "home", label: "Home" }]} .rows=${[{ id: "wk", label: "Weekdays", segments: [{ start: 0, end: 420, kind: "home" }] }]}></tc-day-rhythm>
  */
@@ -271,25 +271,8 @@ export class TcDayRhythm extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="drh"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-  --tc-drh-bg: var(--tc-surface-on-tray);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="drh"] {
+/* One quiet white card */
+[data-ui="drh"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -313,14 +296,12 @@ export class TcDayRhythm extends TcElement {
 [data-ui="drh"] svg { display: block; flex: none; }
 :where([data-ui="drh"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ui-drh__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-drh__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The strips: a row label column when there are rows, then the day ----- */
 .ui-drh__body { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-drh__body { padding-top: var(--tc-space-1); }
+.ui-drh__body { padding-top: var(--tc-space-1); }
 .ui-drh__row, .ui-drh__axis { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--tc-space-3); }
 .ui-drh__body[data-labelled] :is(.ui-drh__row, .ui-drh__axis) { grid-template-columns: 76px minmax(0, 1fr); }
 .ui-drh__row-label { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-drh__row-label { font-weight: var(--tc-font-weight-medium); }
 .ui-drh__strip { position: relative; height: 30px; overflow: hidden; border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
 .ui-drh__item { position: absolute; top: 0; bottom: 0; }
 /* A block: its kind's colour as a tint with a solid edge, so the words on it stay readable */

@@ -66,18 +66,16 @@ beneath is a gauge with a `caption` and a split bar inside it:
 13. **Caption** `.ui-gau__caption` – the line under the reading
 14. **Metrics** `.ui-gau__metrics` – a `.ui-gau__metric` per fact: label, value, unit and change
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray; Clean is one white card. The dial is the same in both. The fill takes the
-current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), and `size` sets the dial to 112, 168 or
-216 px through `--tc-gau-dial`, which a page can also set directly. On the ticks ring the lit marks take the same
-colour and the unlit ones the meter's track; `ticks` sets how many marks there are (2–120), and by default the count
-fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`. With reduced motion the marks change
-at once.
+One white card. The fill takes the current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), and
+`size` sets the dial to 112, 168 or 216 px through `--tc-gau-dial`, which a page can also set directly. On the ticks
+ring the lit marks take the same colour and the unlit ones the meter's track; `ticks` sets how many marks there are
+(2–120), and by default the count fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`.
+With reduced motion the marks change at once.
 
 The segments take the chart palette in turn (`--tc-chart-1` to `-6`), or each part's `color`; the parts not in focus
-mix most of the way into the track. The default slot's content is padded to the card's inset and, in Standard, sits on
-the card's colour at its foot.
+mix most of the way into the track. The default slot's content is padded to the card's inset.
 
 ## Keyboard
 

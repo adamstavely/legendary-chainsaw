@@ -61,7 +61,7 @@ describe("tc-trace-waterfall", () => {
   test("the host is the root; the tree is named by the heading", async () => {
     const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall .root=${done} elapsed="3000" heading="Agent trace"></tc-trace-waterfall>`);
     expect(el.dataset.ui).toBe("tw");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Agent trace");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Agent trace");
     expect(el.querySelector(".ui-tw__pill")!.textContent).toBe("Done");
@@ -312,10 +312,10 @@ describe("tc-trace-waterfall", () => {
     expect(logo.isConnected).toBe(false);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-trace-waterfall .root=${done} elapsed="3000" open-id="b"></tc-trace-waterfall>
-      <tc-trace-waterfall look="clean" heading="Clean trace" .root=${running} elapsed="1500"></tc-trace-waterfall>
+      <tc-trace-waterfall heading="Clean trace" .root=${running} elapsed="1500"></tc-trace-waterfall>
     </div>`);
     // An animation cancelled by a re-render rejects `finished` (WebKit); that one is done too
     await Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {})));
@@ -472,12 +472,12 @@ describe("tc-trace-waterfall", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: the critical path and the cost list in both looks (${theme})`, async () => {
+    test(`axe: the critical path and the cost list (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-trace-waterfall critical-path .root=${branchy} elapsed="10000" heading="Critical"></tc-trace-waterfall>
-        <tc-trace-waterfall look="clean" critical-path .root=${branchy} elapsed="10000" heading="Critical clean"></tc-trace-waterfall>
+        <tc-trace-waterfall critical-path .root=${branchy} elapsed="10000" heading="Critical clean"></tc-trace-waterfall>
         <tc-trace-waterfall sort="cost" critical-path .root=${branchy} elapsed="10000" heading="Costs"></tc-trace-waterfall>
-        <tc-trace-waterfall look="clean" sort="cost" .root=${branchy} elapsed="10000" heading="Costs clean"></tc-trace-waterfall>
+        <tc-trace-waterfall sort="cost" .root=${branchy} elapsed="10000" heading="Costs clean"></tc-trace-waterfall>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

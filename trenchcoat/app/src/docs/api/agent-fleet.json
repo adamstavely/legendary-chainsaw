@@ -62,14 +62,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -104,19 +96,11 @@
    "cssProperties": [
     {
      "name": "--tc-agent-fleet-card-min",
-     "value": "220px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "220px"
     },
     {
      "name": "--tc-agent-fleet-column",
-     "value": "250px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "250px"
     }
    ],
    "tokens": [
@@ -177,16 +161,11 @@
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tracking-normal",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -422,7 +401,8 @@
     "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
     "via": [
      "agent-tree",
-     "internal/controllers"
+     "internal/controllers",
+     "internal/popover"
     ]
    },
    {
@@ -474,7 +454,8 @@
     },
     "progressive": false,
     "via": [
-     "itself"
+     "itself",
+     "internal/popover"
     ]
    },
    {
@@ -527,7 +508,8 @@
     "progressive": false,
     "via": [
      "itself",
-     "agent-tree"
+     "agent-tree",
+     "internal/popover"
     ]
    },
    {
@@ -544,6 +526,23 @@
     "progressive": false,
     "via": [
      "internal/controllers"
+    ]
+   },
+   {
+    "id": "popover",
+    "name": "Popover API",
+    "bcd": "api.HTMLElement.popover",
+    "versions": {
+     "chrome": "114",
+     "edge": "114",
+     "firefox": "125",
+     "safari": "17",
+     "safari_ios": "18.3"
+    },
+    "progressive": true,
+    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
+    "via": [
+     "internal/popover"
     ]
    },
    {
@@ -580,6 +579,8 @@
      "itself",
      "internal/card-head",
      "internal/kit",
+     "internal/popover",
+     "internal/agent-tree-parts",
      "tokens.css"
     ]
    }
@@ -589,10 +590,12 @@
   "timers": [
    "setInterval, cleared",
    "setInterval, cleared (agent-tree)",
-   "setTimeout (agent-tree)"
+   "setTimeout (agent-tree)",
+   "setTimeout (internal/popover › PopoverController)"
   ],
   "frames": [
-   "requestAnimationFrame, cancelled (agent-tree)"
+   "requestAnimationFrame, cancelled (agent-tree)",
+   "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
   ],
   "animations": 2,
   "observers": [
@@ -601,7 +604,8 @@
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)",
-   "IntersectionObserver (internal/controllers › OnScreenController)"
+   "IntersectionObserver (internal/controllers › OnScreenController)",
+   "ResizeObserver (internal/popover › PopoverController)"
   ],
   "clock": [
    "Date.now()",
@@ -626,13 +630,15 @@
    "reducedMotion": [
     "CSS",
     "CSS (agent-tree)",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/popover › popoverCss)",
+    "CSS (internal/agent-tree-parts › agentTreePartsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 82445,
-  "gzip": 21381
+  "min": 91011,
+  "gzip": 25487
  }
 }

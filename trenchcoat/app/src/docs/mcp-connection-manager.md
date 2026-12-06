@@ -36,11 +36,10 @@ does the work and reports back through `connections`.
 4. **Add server** `.ui-mcs__add` – opens the form to add one
 5. **Connected count** `.ui-mcs__pill` – how many of the servers are connected
 
-## Looks
+## Appearance
 
-Standard is a white card on the gray tray with Add server and the note on the tray below; the count is a filled pill
-and the capability badges are filled. Clean is one white card with Add server in its last row; the count is plain
-text, the badges are hairline outlines and the icons are thinner. The remove dialog is the same in both.
+One white card with Add server in its last row; the count is plain text, the badges are hairline outlines and the
+icons are thin.
 
 ## Keyboard
 

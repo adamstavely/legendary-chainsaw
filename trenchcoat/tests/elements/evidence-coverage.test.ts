@@ -1,5 +1,5 @@
 /*
- * <tc-evidence-coverage> in real browsers: the host and both looks, the rows and the summary, status labels, the
+ * <tc-evidence-coverage> in real browsers: the host, the rows and the summary, status labels, the
  * request flow (no resolver, resolver success, failure and retry, prevented with the app's own state), focus after a
  * request, the inline disclosure, the React wrapper and axe.
  */
@@ -23,26 +23,24 @@ const SOURCES: CoverageSource[] = [
   { id: "b", label: "Filings", status: "stale", age: "14 months" },
   { id: "c", label: "Field reports", status: "none" },
 ];
-const make = (look = "standard", sources = SOURCES) =>
-  fixture<TcEvidenceCoverage>(html`<tc-evidence-coverage look=${look} scope="For this answer" .sources=${sources}></tc-evidence-coverage>`);
+const make = (sources = SOURCES) =>
+  fixture<TcEvidenceCoverage>(html`<tc-evidence-coverage scope="For this answer" .sources=${sources}></tc-evidence-coverage>`);
 const row = (el: Element, i: number) => el.querySelectorAll<HTMLElement>(".ui-evc__row")[i];
 const btn = (el: Element, i: number) => row(el, i).querySelector<HTMLButtonElement>("button");
 
 describe("tc-evidence-coverage", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a region named by its heading, with the count in the header and the summary first`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("evc");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Evidence coverage");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("For this answer");
-      expect(plain(el.querySelector(".ui-evc__pill")!.textContent)).toBe("1 of 3 current");
-      expect(plain(el.querySelector(".ui-evc__summary")!.textContent)).toBe("Couldn't see Field reports. Filings (14 months) is out of date.");
-      // Standard: the header sits on the tray before the card; Clean: inside it
-      expect(!!el.querySelector(".ui-evc__card .tc-head")).toBe(look === "clean");
-    });
-  }
+  test(`a region named by its heading, with the count in the header and the summary first`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("evc");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Evidence coverage");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("For this answer");
+    expect(plain(el.querySelector(".ui-evc__pill")!.textContent)).toBe("1 of 3 current");
+    expect(plain(el.querySelector(".ui-evc__summary")!.textContent)).toBe("Couldn't see Field reports. Filings (14 months) is out of date.");
+    // The header sits inside the card
+    expect(!!el.querySelector(".ui-evc__card .tc-head")).toBe(true);
+  });
 
   test("one row per source with its state; stale shows its age as given; only gaps can be requested", async () => {
     const el = await make();
@@ -57,7 +55,7 @@ describe("tc-evidence-coverage", () => {
   });
 
   test("the summary covers every case, and can be replaced; labels are properties", async () => {
-    const el = await make("standard", [{ id: "a", label: "A", status: "current" }]);
+    const el = await make([{ id: "a", label: "A", status: "current" }]);
     expect(plain(el.querySelector(".ui-evc__summary")!.textContent)).toBe("Every source is current.");
     expect(el.dataset.tone).toBe("current");
     el.sources = [
@@ -193,10 +191,10 @@ describe("tc-evidence-coverage", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-evidence-coverage .sources=${SOURCES}></tc-evidence-coverage>
-        <tc-evidence-coverage look="clean" heading="Clean" .sources=${SOURCES.map((s, i) => (i === 2 ? { ...s, request: "failed" as const } : s))}></tc-evidence-coverage>
+        <tc-evidence-coverage heading="Clean" .sources=${SOURCES.map((s, i) => (i === 2 ? { ...s, request: "failed" as const } : s))}></tc-evidence-coverage>
         <tc-evidence-coverage inline open .sources=${SOURCES.map((s, i) => (i === 1 ? { ...s, request: "requested" as const } : s))}></tc-evidence-coverage>
       </div>`);
       await wait(400);

@@ -47,7 +47,7 @@ import {
  *     its events (↑ / ↓ between them, Enter for details, Delete to delete, Escape back to the slot). Month is a grid
  *     of days the same way; Agenda a list. Escape closes a popover and returns focus
  *   · narrow: the sidebar folds behind a Calendars button, Week shows three days and then one
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-multi-calendar .calendars=${[…]} .events=${[…]} @tc-event-create=${save}></tc-multi-calendar>
  */
@@ -1634,24 +1634,8 @@ export class TcMultiCalendar extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mcal"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mcal"] {
+/* One quiet white card */
+[data-ui="mcal"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -1670,16 +1654,14 @@ export class TcMultiCalendar extends TcElement {
 }
 /* An hour's height, the time column, the sidebar's width, the grid's height and a column's least width – override any of them on the element */
 [data-ui="mcal"] { --tc-mcal-hour: 48px; --tc-mcal-gutter: 56px; --tc-mcal-side: 240px; --tc-mcal-height: 600px; --tc-mcal-col-min: 112px; --tc-mcal-hairline: 1px; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mcal"] { --tc-mcal-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mcal"] { --tc-mcal-bg: var(--tc-surface-raised); }
+[data-ui="mcal"] { --tc-mcal-bg: var(--tc-surface-raised); }
 [data-ui="mcal"] *, [data-ui="mcal"] *::before, [data-ui="mcal"] *::after { box-sizing: border-box; }
 [data-ui="mcal"] p, [data-ui="mcal"] h4, [data-ui="mcal"] dl, [data-ui="mcal"] dd, [data-ui="mcal"] ul, [data-ui="mcal"] fieldset { margin: 0; padding: 0; }
 [data-ui="mcal"] ul { list-style: none; }
 [data-ui="mcal"] fieldset { border: 0; min-width: 0; }
 [data-ui="mcal"] button { font: inherit; color: inherit; }
 .ui-mcal__icon { display: block; flex: none; width: 16px; height: 16px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mcal__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mcal__card { border-top: var(--tc-mcal-hairline) solid var(--tc-border-subtle); }
+.ui-mcal__card { border-top: var(--tc-mcal-hairline) solid var(--tc-border-subtle); }
 /* ----- The header's count ----- */
 .ui-mcal__count { display: grid; flex: none; justify-items: end; }
 .ui-mcal__count-value { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }

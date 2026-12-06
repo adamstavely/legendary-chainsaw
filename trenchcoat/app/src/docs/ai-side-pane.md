@@ -36,11 +36,10 @@ breakpoint it becomes a sheet over the page.
 7. **Rail** `.ui-sp__rail` – the collapsed pane: Expand and New chat
 8. **Launcher** `.ui-sp__launcher` – "Ask AI" while the pane is closed
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray with the conversation and composer on a white card, and a hairline between
-page and pane. Clean is one white surface: the header is its first row, with a hairline from the page. Every part
-inside – answers, gate, history, composer – takes the same look.
+One white surface: the header is its first row, with a hairline from the page. Every part inside – answers, gate,
+history, composer – sits on that same surface.
 
 ## Keyboard
 

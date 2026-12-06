@@ -9,7 +9,7 @@
 Set up a routine: name, frequency and start time in a time zone with the next run worked out, first run now or on schedule, email notifications and instructions, with Dismiss and Create routine
 
 - **Element:** `<tc-routine-form>`
-- **Size:** 17.2 KB gzip · 65.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.7 KB gzip · 52.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,10 @@ PM”). Dismiss and Create routine sit at the foot – Save routine when editing
 8. **Error** `.ui-rtn__error` – under a required field that's empty
 9. **Foot** `.ui-rtn__foot` – Dismiss `.ui-rtn__dismiss` and the main button `.ui-rtn__submit`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. Below about 520 px the labels move above their controls; below about 340 px the day and the time stack
-and the two buttons share the foot. The label column's width is `--tc-rtn-label-w`.
+One white card with the header as its first row. Below about 520 px the labels move above their controls; below about
+340 px the day and the time stack and the two buttons share the foot. The label column's width is `--tc-rtn-label-w`.
 
 ## Usage
 
@@ -186,7 +185,6 @@ export class RoutineFormExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for days and times, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<RoutineLabels>` | `{}` | The form's words, merged over defaultRoutineLabels |
 | `nextRun` | – | `number \| null` | – | The next scheduled run, epoch ms |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -202,13 +200,13 @@ export class RoutineFormExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rtn-label-w` | `148px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rtn-label-w` | `148px` |
 
-#### Design tokens it reads (56)
+#### Design tokens it reads (52)
 
-`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-space-0-5`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-8`, `--tc-status-danger-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-space-0-5`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-8`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -452,7 +450,7 @@ moves focus to the first. Creating says “Routine created” with the next run.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -502,18 +500,17 @@ moves focus to the first. Creating says “Routine created” with the next run.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.5 KB | 7.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 21.6 KB | 7.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **65.4 KB** | **17.3 KB** |
-| With Lit – the first component on a page | 87.6 KB | 24.7 KB |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
+| **Added to a page that already has Lit** | **52.4 KB** | **15.7 KB** |
+| With Lit – the first component on a page | 71.1 KB | 22.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -521,9 +518,9 @@ moves focus to the first. Creating says “Routine created” with the next run.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| First render | **2.6 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | re-render with the same data |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

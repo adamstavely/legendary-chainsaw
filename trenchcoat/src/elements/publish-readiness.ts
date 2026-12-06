@@ -18,7 +18,7 @@ import "./progress-tracker";
  *     plain text with `plain-blockers`
  *   · checks still to run (e.g. during approval), a note on who approves, and the publish action in the dialog's
  *     footer, held back while anything blocks (tc-publish)
- * Standard: the summary's header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-publish-readiness subject="Weekly digest" version="v1.3" .checks=${[…]}></tc-publish-readiness>
  */
@@ -193,7 +193,7 @@ export class TcPublishReadiness extends TcElement {
     const note = this.content(this.note);
     return html`<div class="ui-prd__dialog">
       <p class="ui-prd__eyebrow">${this.subject}${this.version ? ` · ${this.version}` : ""}</p>
-      <tc-progress-tracker look=${this.resolvedLook} fit="fill" done-style="plain" heading="Before release" .steps=${steps} .done=${s.done} @tc-done-change=${this.onTick}></tc-progress-tracker>
+      <tc-progress-tracker fit="fill" done-style="plain" heading="Before release" .steps=${steps} .done=${s.done} @tc-done-change=${this.onTick}></tc-progress-tracker>
       <p class="ui-prd__said" role="status" aria-live="polite">${this.said}</p>
       ${s.pending.length
         ? html`<ul class="ui-prd__later">
@@ -235,7 +235,6 @@ export class TcPublishReadiness extends TcElement {
 
   protected override render() {
     const s = this.status();
-    const look = this.resolvedLook;
     const confirmed = this.confirmed ?? [];
     const total = this.list.length;
     const tone = s.ready ? "success" : s.blockers ? "danger" : "warning";
@@ -261,17 +260,15 @@ export class TcPublishReadiness extends TcElement {
             <p class="ui-prd__count"><b>${s.passed}</b> of ${total} checks passed</p>
             <p class="ui-prd__status" ?data-ready=${s.ready}>${s.text}</p>
           </div>
-          <tc-button look=${look} variant=${s.ready ? "primary" : "secondary"} label=${s.ready ? "Publish…" : "Review checks"} @click=${() => this.setOpen(true)}></tc-button>
+          <tc-button variant=${s.ready ? "primary" : "secondary"} label=${s.ready ? "Publish…" : "Review checks"} @click=${() => this.setOpen(true)}></tc-button>
         </div>
       </section>
       <tc-dialog
-        look=${look}
         label=${this.heading}
         description="Releasing needs every check to pass – nothing goes live on its own."
         ?open=${this.open}
         .content=${this.renderDialogBody(s)}
         .actions=${html`<tc-button
-          look=${look}
           variant="primary"
           label=${this.publishLabel}
           ?disabled=${!s.ready || this.publishDisabled}
@@ -305,12 +302,12 @@ export class TcPublishReadiness extends TcElement {
 }
 [data-ui="prd"] *, [data-ui="prd"] *::before, [data-ui="prd"] *::after { box-sizing: border-box; }
 
-/* The summary card: Standard puts the header on the gray tray above the white card; Clean is one white card */
+/* The summary card: one white card */
 .ui-prd__card { max-width: 520px; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 .ui-prd__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meter meter" "summary action"; align-items: center; gap: var(--tc-space-3) var(--tc-space-4); padding: var(--tc-space-4); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-prd__body > tc-button { grid-area: action; }
-[data-ui="prd"][data-look="clean"] .ui-prd__card { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-[data-ui="prd"][data-look="clean"] .ui-prd__body { padding: 0 var(--tc-space-4) var(--tc-space-4); border-radius: 0; background: none; box-shadow: none; }
+[data-ui="prd"][data-ui] .ui-prd__card { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="prd"][data-ui] .ui-prd__body { padding: 0 var(--tc-space-4) var(--tc-space-4); border-radius: 0; background: none; box-shadow: none; }
 @container (max-width: 380px) { .ui-prd__body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meter" "summary" "action"; } }
 
 .ui-prd__version { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }

@@ -9,7 +9,7 @@
 Every control a running agent needs in one composer – Stop, then Resume from where the answer stopped, Retry or Dismiss; steer it mid-answer or queue what's next as numbered chips; Chat or Act, permissions and how full the context is, folding into More when narrow
 
 - **Element:** `<tc-run-controls>`
-- **Size:** 9.9 KB gzip · 33.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 31.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,10 +60,10 @@ Every button is an event: the app streams, stops and resumes, and owns the state
 7. **Context** `.ui-runc__context` – a ring and "62% of context"
 8. **Main button** `.ui-runc__round` – Send, or Stop while it answers
 
-## Looks
+## Appearance
 
-Standard puts the composer card on the gray tray; Clean is one white card. `heading` adds a card header. Under 440 px
-the mode and permissions fold into **More** and the context shows its percentage only.
+One white card. `heading` adds a card header. Under 440 px the mode and permissions fold into **More** and the context
+shows its percentage only.
 
 ## Usage
 
@@ -188,7 +188,6 @@ export class RunControlsExample {
 | `value` | `value` | `string` | `""` | The text in the field |
 | `disabled` | `disabled` | `boolean` | `false` | Everything disabled |
 | `labels` | – | `Partial<RunControlsLabels>` | `{}` | The words it uses, merged over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -206,9 +205,9 @@ export class RunControlsExample {
 | `tc-permission-change` | – | Yes | A permission was chosen ({ permission }: RunControlsPermissionChange); cancelable – prevented, `permission` stays as it was |
 | `tc-queue-change` | – | Yes | An ask was queued or removed ({ queue }: RunControlsQueueChange); cancelable – prevented, `queue` stays as it was |
 
-#### Design tokens it reads (70)
+#### Design tokens it reads (66)
 
-`--tc-accent-solid`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-menu-bg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent-solid`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-menu-bg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -414,7 +413,7 @@ announces "Answering…", "Stopped at 1,240 characters", "Connection lost at 1,2
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -460,17 +459,16 @@ announces "Answering…", "Stopped at 1,240 characters", "Connection lost at 1,2
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.8 KB | 6.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.1 KB | 6.8 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/queued-notes` · Shared Trenchcoat code | 1.0 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **33.5 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 55.9 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **31.3 KB** | **9.5 KB** |
+| With Lit – the first component on a page | 50.3 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -478,13 +476,13 @@ announces "Answering…", "Stopped at 1,240 characters", "Connection lost at 1,2
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 36 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 36 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of queue replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.8 ms | queue: first render, 630 nodes; update 0.5 ms |
-| 1,000 items | 29 ms | queue: first render, 6,030 nodes; update 4.6 ms |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.9 ms | queue: first render, 630 nodes; update 0.4 ms |
+| 1,000 items | 28 ms | queue: first render, 6,030 nodes; update 4.7 ms |
 
-1,000 items of queue: 29 ms, 6,030 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of queue: 28 ms, 6,030 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

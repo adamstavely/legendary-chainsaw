@@ -39,12 +39,11 @@ setting `summary`, `points` and `entities` as they arrive.
 7. **Footer** `.ui-fsum__foot` – when and by which model, then Copy, Regenerate and Open file
 8. **Error** `.ui-fsum__error` – what went wrong, with Retry
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the file's header on the tray above it and a stronger selected length.
-Clean is one white card with the header as its first row, roomier summary lines and thinner icons. The header icon
-takes the file type's colour in both: red for PDF, green for spreadsheets, amber for slides, pink for images and
-violet for audio and video.
+One white card with the header as its first row, roomier summary lines and thinner icons. The header icon takes the
+file type's colour: red for PDF, green for spreadsheets, amber for slides, pink for images and violet for audio and
+video.
 
 ## Keyboard
 

@@ -22,9 +22,9 @@ Children arrive one after another, once, the first time they're seen. The waits 
 
 1. **Host** `[data-ui="srv"]` – each direct child arrives in turn
 
-## Looks
+## Appearance
 
-No look of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Lay out its children by styling the element as you would the list.
+It has no surface of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Lay out its children by styling the element as you would the list.
 
 ## Keyboard
 

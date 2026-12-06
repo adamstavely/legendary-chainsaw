@@ -2,7 +2,7 @@
 //   · no legacy custom properties (--ui-…) and no bare ones outside the --tc- namespace, except short
 //     per-element values set from JS (--i, --x, --w …), which aren't design tokens
 //   · in the hand-written libraries (blocks, illustrations, motion), every reference to a dictionary token
-//     carries a fallback, and that fallback is exactly the dictionary's value for the file's look – so a lone copied
+//     carries a fallback, and that fallback is exactly the dictionary's value – so a lone copied
 //     file renders like it does with tokens.css. Components in src/components rely on tokens.css and have none.
 //   node scripts/check-tokens.mjs [file…]
 //   node scripts/check-tokens.mjs --fix [file…]   rewrite fallbacks to the dictionary's current values
@@ -42,14 +42,13 @@ const lineOf = (source, at) => source.slice(0, at).split("\n").length;
 let fixed = 0;
 for (const file of files) {
   let source = readFileSync(file, "utf8");
-  const look = file.endsWith("-clean.tsx") ? "clean" : "standard";
   if (FIX) {
     // Rewrite from the end so earlier offsets stay valid
-    const refs = file.startsWith("src/") ? [] : [...references(source)].filter((r) => r.fallback !== null && FB[look][r.name] !== undefined).reverse();
+    const refs = file.startsWith("src/") ? [] : [...references(source)].filter((r) => r.fallback !== null && FB[r.name] !== undefined).reverse();
     for (const ref of refs) {
       const open = source.indexOf(",", ref.at) + 1;
       const end = open + source.slice(open).indexOf(ref.fallback) + ref.fallback.length;
-      const next = ` ${FB[look][ref.name]}`;
+      const next = ` ${FB[ref.name]}`;
       if (source.slice(open, end) !== next) {
         source = source.slice(0, open) + next + source.slice(end);
         fixed++;
@@ -65,7 +64,7 @@ for (const file of files) {
   // Components in src/ read tokens.css (the package requires it), so their references carry no fallbacks to check
   if (file.startsWith("src/")) continue;
   for (const ref of references(source)) {
-    const expected = FB[look][ref.name];
+    const expected = FB[ref.name];
     if (expected === undefined) continue; // a component token (--tc-<component>-…), defined in the file
     const norm = (s) => s?.replace(/\s+/g, " ");
     if (norm(ref.fallback) !== norm(expected))

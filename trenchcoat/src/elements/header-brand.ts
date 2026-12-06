@@ -14,7 +14,6 @@ import { safeUrl } from "./internal/safe-url";
  *
  * Sized from the page: --tc-hb-name-size, --tc-hb-logo-size, --tc-hb-weight and --tc-hb-gap. `inverse` is for a
  * dark header bar in either theme – the brand takes the dark theme's colours, as tc-header-nav's `inverse` does.
- * Standard and Clean differ only in their tokens' values.
  */
 
 export type HeaderBrandNavigate = { href: string };
@@ -75,7 +74,6 @@ export class TcHeaderBrand extends TcElement {
   text-decoration: none;
   white-space: nowrap;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-hb__brand { letter-spacing: var(--tc-tracking-snug); }
 a.ui-hb__brand { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 a.ui-hb__brand:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* The name keeps its whole width, and a line height relative to its own size, so a large name is never clipped */

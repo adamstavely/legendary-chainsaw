@@ -17,7 +17,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *     control it. Run fires tc-submit ({ value, query }).
  *   · every control is a native select, input, radio or button with a label, so the keyboard is the browser's own
  *   · a condition without a value is left out of both read-backs until it has one
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-query-builder .fields=${[{ id: "type", label: "Type", type: "enum", options: [...] }]}></tc-query-builder>
  */
@@ -433,25 +433,8 @@ export class TcQueryBuilder extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="qb"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  --tc-qb-conj: var(--tc-space-10);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="qb"] {
+/* One quiet white card */
+[data-ui="qb"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -475,10 +458,9 @@ export class TcQueryBuilder extends TcElement {
 [data-ui="qb"] ol { margin: 0; padding: 0; list-style: none; }
 [data-ui="qb"] p, [data-ui="qb"] fieldset { margin: 0; }
 [data-ui="qb"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-qb__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- A group: its AND / OR switch, its conditions, then Add ----- */
 .ui-qb__group { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-qb__group:not([data-nested]) { padding-top: var(--tc-space-2); }
+.ui-qb__group:not([data-nested]) { padding-top: var(--tc-space-2); }
 .ui-qb__group[data-nested] { gap: var(--tc-space-2-5); padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-2); border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-qb__group-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); }
 .ui-qb__match { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); }

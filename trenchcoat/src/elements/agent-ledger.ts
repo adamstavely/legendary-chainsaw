@@ -9,7 +9,7 @@ import { FocusRescueController, OnScreenController } from "./internal/controller
 
 /*
  * <tc-agent-ledger> – the Lit port of src/components/agent-ledger.tsx: everything an agent changed in your systems,
- * each change with an undo. A soft gray tray with the agent and the count, a white card with a row per change –
+ * each change with an undo. One white card with the agent and the count on top and a row per change –
  * newest first, new ones sliding in as the agent works.
  *   · every row keeps its height: the system's logo, what was done and to what, and before → after
  *   · point at a row and its time turns into "Undo"; point at Undo and every change that builds on it lights up –
@@ -20,8 +20,8 @@ import { FocusRescueController, OnScreenController } from "./internal/controller
  *   <tc-agent-ledger agent="Launch agent" .entries=${[{ id: "a", action: "Changed price", system: "Stripe", at }]}>
  *   </tc-agent-ledger>
  *
- * Clean drops the gray tray for one quiet white card with the header as its first row: smaller logo tiles, medium
- * weights, 0.5px dividers, and Undo / Redo as flat text buttons instead of raised pills.
+ * One quiet white card with the header as its first row: smaller logo tiles, medium weights, 0.5px dividers, and
+ * Undo / Redo as flat text buttons.
  */
 
 export type LedgerEntry = {
@@ -305,7 +305,7 @@ export class TcAgentLedger extends TcElement {
     });
     const status = html`<span class="ui-alg__sr" role="status">${this.said}</span>`;
 
-    // Standard: the header on the tray, the list is the white card. Clean: one card, the header its first row
+    // One card, the header its first row
     const list = html`
       <ol class="ui-alg__panel" aria-labelledby=${this.label}>
         ${repeat(
@@ -364,41 +364,13 @@ export class TcAgentLedger extends TcElement {
           },
         )}
       </ol>`;
-    return this.resolvedLook === "clean" ? html`<div class="ui-alg__card">${head}${list}</div>${status}` : html`${head}${list}${status}`;
+    return html`<div class="ui-alg__card">${head}${list}</div>${status}`;
   }
 
   static override css = /* css */ `
 
 /* Colors, sizes and motion as variables – override them on [data-ui="alg"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="alg"] {
-  /* Three layers: the gray tray, the white panel on it and the tiles on the panel (lighter again in dark) */
-  --tc-agent-ledger-tray-bg: var(--tc-surface-tray);
-  --tc-agent-ledger-panel-bg: var(--tc-surface-on-tray);
-  --tc-agent-ledger-card-bg: var(--tc-surface-control);
-  /* Rows an undo would also revert (blue) or keep (amber) */
-  --tc-agent-ledger-also-bg: light-dark(#f5f8ff, #1c2232);
-  --tc-agent-ledger-also-chip-bg: light-dark(#e3ecff, #1d2b4d);
-  --tc-agent-ledger-kept-bg: light-dark(#fff8ee, #2a2219);
-  --tc-agent-ledger-row: 62px;
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-agent-ledger-tray-bg);
-  container: ui-alg / inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-regular);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors, sizes and motion as variables – override them on [data-ui="alg"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="alg"] {
+[data-ui="alg"] {
   /* The icon tiles sit a step lighter than the panel in dark */
   --tc-agent-ledger-card-bg: var(--tc-surface-control);
   --tc-agent-ledger-also-chip-bg: light-dark(rgba(0, 96, 226, 0.09), rgba(91, 154, 255, 0.16));
@@ -422,112 +394,74 @@ export class TcAgentLedger extends TcElement {
 }
 [data-ui="alg"] *, [data-ui="alg"] *::before, [data-ui="alg"] *::after { box-sizing: border-box; }
 :where([data-ui="alg"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="alg"]) button { letter-spacing: inherit; }
 [data-ui="alg"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-alg__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-ui="alg"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__sum { display: flex; align-items: center; gap: var(--tc-space-3-5); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__sum b { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__sum { display: flex; align-items: center; gap: var(--tc-space-3-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__sum b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
+.ui-alg__sum { display: flex; align-items: center; gap: var(--tc-space-3-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-alg__sum b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-alg__sum-undone { animation: ui-alg-fade var(--tc-duration-moderate) var(--tc-ease-standard) both; }
 /* Under the title, on a line of its own */
 .ui-alg__error { display: block; color: var(--tc-status-danger-fg); animation: ui-alg-fade var(--tc-duration-moderate) var(--tc-ease-standard) both; }
 .ui-alg__row[data-pending] .ui-alg__act { cursor: progress; opacity: 0.6; }
-/* ----- The white card: one row per change, newest first ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__panel { display: grid; margin: 0; padding: var(--tc-space-1-5); overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-agent-ledger-panel-bg); box-shadow: var(--tc-card-shadow); list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; column-gap: var(--tc-space-3); min-height: var(--tc-agent-ledger-row); padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-2-5); border-radius: var(--tc-radius-lg); transition: background-color var(--tc-duration-base) var(--tc-ease-standard); animation: ui-alg-grow var(--tc-duration-slowest) var(--tc-ease-move) backwards; }
-/* A new change opens its row – the card grows smoothly instead of jumping – and then fades in */
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row > * { animation: ui-alg-in var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-fast) backwards; }
 /* ----- The white panel: one row per change, newest first ----- */
-/* Clean: one card – the header is its first row, the rows sit under a hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__panel { display: grid; margin: 0; padding: var(--tc-space-1); border-top: var(--tc-hairline) solid var(--tc-divider); list-style: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; column-gap: var(--tc-space-3); min-height: var(--tc-agent-ledger-row); padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2) var(--tc-space-2-5); border-radius: var(--tc-radius-sm); transition: background-color var(--tc-duration-base) var(--tc-ease-standard); animation: ui-alg-grow var(--tc-duration-slowest) var(--tc-ease-move) backwards; }
+/* One card – the header is its first row, the rows sit under a hairline */
+.ui-alg__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-alg__panel { display: grid; margin: 0; padding: var(--tc-space-1); border-top: var(--tc-hairline) solid var(--tc-divider); list-style: none; }
+.ui-alg__row { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; column-gap: var(--tc-space-3); min-height: var(--tc-agent-ledger-row); padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2) var(--tc-space-2-5); border-radius: var(--tc-radius-sm); transition: background-color var(--tc-duration-base) var(--tc-ease-standard); animation: ui-alg-grow var(--tc-duration-slowest) var(--tc-ease-move) backwards; }
 /* A new change opens its row – the panel grows smoothly instead of jumping – and then fades in */
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row > * { animation: ui-alg-in var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-fast) backwards; }
+.ui-alg__row > * { animation: ui-alg-in var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-fast) backwards; }
 .ui-alg__row[data-initial], .ui-alg__row[data-initial] > * { animation: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row + .ui-alg__row::before { content: ""; position: absolute; top: 0; right: 12px; left: 54px; height: var(--tc-hairline); background: var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row:hover { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row + .ui-alg__row::before { content: ""; position: absolute; top: -0.25px; right: 12px; left: 50px; height: var(--tc-hairline); background: var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row:hover { background: var(--tc-fill-subtle); }
+.ui-alg__row + .ui-alg__row::before { content: ""; position: absolute; top: -0.25px; right: 12px; left: 50px; height: var(--tc-hairline); background: var(--tc-divider); }
+.ui-alg__row:hover { background: var(--tc-fill-subtle); }
 /* Pointing at Undo: this row and every change built on it light up */
 .ui-alg__row[data-preview] { background: var(--tc-accent-subtle); }
 .ui-alg__row[data-chain="also"] { background: var(--tc-agent-ledger-also-bg); }
 .ui-alg__row[data-chain="kept"] { background: var(--tc-agent-ledger-kept-bg); }
 .ui-alg__row:is([data-preview], [data-chain]) + .ui-alg__row::before, .ui-alg__row:is([data-preview], [data-chain])::before { opacity: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--tc-radius-md); background: var(--tc-agent-ledger-card-bg); box-shadow: var(--tc-shadow-raised); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-muted); transition: opacity var(--tc-duration-slow) var(--tc-ease-standard), filter var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__icon > svg { width: 16px; height: 16px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--tc-radius-sm); background: var(--tc-agent-ledger-card-bg); box-shadow: var(--tc-shadow-raised); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); transition: opacity var(--tc-duration-slow) var(--tc-ease-standard), filter var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__icon > svg { width: 14px; height: 14px; }
+.ui-alg__icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--tc-radius-sm); background: var(--tc-agent-ledger-card-bg); box-shadow: var(--tc-shadow-raised); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); transition: opacity var(--tc-duration-slow) var(--tc-ease-standard), filter var(--tc-duration-slow) var(--tc-ease-standard); }
+.ui-alg__icon > svg { width: 14px; height: 14px; }
 /* Two lines: what was done to what – then before → after */
 .ui-alg__main { position: relative; display: grid; min-width: 0; }
 .ui-alg__what { position: relative; display: flex; align-items: baseline; gap: var(--tc-space-1-5); justify-self: start; min-width: 0; max-width: 100%; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__action { flex: none; font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__target { min-width: 0; overflow: hidden; color: var(--tc-text-muted); text-overflow: ellipsis; transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__change { display: flex; align-items: baseline; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__action { flex: none; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__target { min-width: 0; overflow: hidden; color: var(--tc-text-secondary); text-overflow: ellipsis; transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__change { display: flex; align-items: baseline; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
+.ui-alg__action { flex: none; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
+.ui-alg__target { min-width: 0; overflow: hidden; color: var(--tc-text-secondary); text-overflow: ellipsis; transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
+.ui-alg__change { display: flex; align-items: baseline; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 .ui-alg__before { flex: none; text-decoration: line-through; text-decoration-color: var(--tc-text-disabled); }
 .ui-alg__arrow { flex: none; color: var(--tc-icon-muted); }
 .ui-alg__detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__after { min-width: 0; overflow: hidden; color: var(--tc-text-muted); text-overflow: ellipsis; }
-/* Undone: a line draws across what was done, a beat after each other down the chain, and the row goes quiet */
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__strike { position: absolute; top: 50%; left: -2px; width: calc(100% + 4px); height: 1.5px; border-radius: var(--tc-radius-2xs); background: var(--tc-text-muted); transform: scaleX(0); transform-origin: left; pointer-events: none; transition: transform var(--tc-duration-slower) var(--tc-ease-move) calc(var(--o, 0) * var(--tc-duration-quick)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__after { min-width: 0; overflow: hidden; color: var(--tc-text-secondary); text-overflow: ellipsis; }
+.ui-alg__after { min-width: 0; overflow: hidden; color: var(--tc-text-secondary); text-overflow: ellipsis; }
 /* Undone: a line draws across the text, a beat after each other down the chain, and the row goes quiet */
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__strike { position: absolute; top: 50%; left: -2px; width: calc(100% + 4px); height: 1px; border-radius: var(--tc-radius-2xs); background: var(--tc-text-muted); transform: scaleX(0); transform-origin: left; pointer-events: none; transition: transform var(--tc-duration-slower) var(--tc-ease-move) calc(var(--o, 0) * var(--tc-duration-quick)); }
+.ui-alg__strike { position: absolute; top: 50%; left: -2px; width: calc(100% + 4px); height: 1px; border-radius: var(--tc-radius-2xs); background: var(--tc-text-muted); transform: scaleX(0); transform-origin: left; pointer-events: none; transition: transform var(--tc-duration-slower) var(--tc-ease-move) calc(var(--o, 0) * var(--tc-duration-quick)); }
 .ui-alg__row[data-undone] .ui-alg__strike { transform: scaleX(1); }
 .ui-alg__row[data-undone] :is(.ui-alg__action, .ui-alg__target, .ui-alg__after) { color: var(--tc-text-muted); transition-delay: calc(var(--o, 0) * var(--tc-duration-quick)); }
 .ui-alg__row[data-undone] .ui-alg__icon { opacity: 0.5; filter: grayscale(1); transition-delay: calc(var(--o, 0) * var(--tc-duration-quick)); }
 /* On the right: one slot – the time, or Undo / Redo on hover, or what an undo does to this row */
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__end { position: relative; display: grid; justify-items: end; align-items: center; min-width: 120px; min-height: var(--tc-control-h-sm); }
+.ui-alg__end { position: relative; display: grid; justify-items: end; align-items: center; min-width: 108px; min-height: var(--tc-control-h-sm); }
 /* The time only shows – the buttons in the same slot sit on top and get every click */
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__time { grid-area: 1 / 1; pointer-events: none; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity var(--tc-duration-fast) var(--tc-ease-standard); }
-/* On the right: one slot – the time, or Undo / Redo on hover, or what an undo does to this row */
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__end { position: relative; display: grid; justify-items: end; align-items: center; min-width: 108px; min-height: var(--tc-control-h-sm); }
-/* The time only shows – the buttons in the same slot sit on top and get every click */
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__time { grid-area: 1 / 1; pointer-events: none; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-alg__time { grid-area: 1 / 1; pointer-events: none; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-alg__row[data-undone] .ui-alg__time { color: var(--tc-text-muted); }
-/* Undo / Redo: Button's secondary recipe (Standard) and its ghost recipe (Clean), small size */
+/* Undo / Redo: Button's ghost recipe, small size */
 .ui-alg__act { position: relative; z-index: 1; grid-area: 1 / 1; display: inline-flex; align-items: center; min-height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); font-weight: var(--tc-control-font-weight); white-space: nowrap; opacity: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__act { gap: var(--tc-space-1-5); margin-right: -4px; padding: 0 var(--tc-control-px-sm) 0 calc(var(--tc-control-px-sm) - 2px); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); color: var(--tc-action-secondary-fg); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__act { gap: var(--tc-space-1); margin-right: -6px; padding: 0 var(--tc-control-px-sm); font-size: var(--tc-font-size-sm); color: var(--tc-action-ghost-fg); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row:is(:hover, :focus-within) .ui-alg__time[data-hide] { opacity: 0; }
+.ui-alg__act { gap: var(--tc-space-1); margin-right: -6px; padding: 0 var(--tc-control-px-sm); font-size: var(--tc-font-size-sm); color: var(--tc-action-ghost-fg); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-alg__row:is(:hover, :focus-within) .ui-alg__time[data-hide] { opacity: 0; }
 .ui-alg__row:is(:hover, :focus-within, [data-preview]) .ui-alg__act { opacity: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row:is(:hover, :focus-within) .ui-alg__time[data-hide],
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row[data-preview] .ui-alg__time[data-hide] { opacity: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__act:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row[data-preview] .ui-alg__act { color: var(--tc-accent-text); }
 /* What an undo does to this row: a status pill (header size) */
 .ui-alg__flag { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--tc-space-1); min-height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; animation: ui-alg-fade var(--tc-duration-fast) var(--tc-ease-standard) both; }
 .ui-alg__flag[data-kind="also"] { background: var(--tc-agent-ledger-also-chip-bg); color: var(--tc-accent-text); }
 .ui-alg__flag[data-kind="kept"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
-/* ----- Narrow: smaller gaps, the time stands alone ----- */
-@container ui-alg (max-width: 480px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row { column-gap: var(--tc-space-2-5); padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__row + .ui-alg__row::before { left: 50px; right: 8px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__end { min-width: 76px; }
-  /* The logo already says where – the time stands alone */
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__sys { display: none; }
-  /* Undo and Redo shrink to their icon – the label stays for screen readers */
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__act { width: var(--tc-control-h-sm); justify-content: center; padding: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-alg__act-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row[data-preview] .ui-alg__time[data-hide] { opacity: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row[data-preview] .ui-alg__act { background: var(--tc-agent-ledger-also-chip-bg); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__act:hover { background: var(--tc-action-ghost-bg-hover); }
+.ui-alg__row[data-preview] .ui-alg__time[data-hide] { opacity: 0; }
+.ui-alg__row[data-preview] .ui-alg__act { background: var(--tc-agent-ledger-also-chip-bg); color: var(--tc-accent-text); }
+.ui-alg__act:hover { background: var(--tc-action-ghost-bg-hover); }
 /* ----- Narrow: smaller gaps, the system's name drops from the time ----- */
 @container ui-alg (max-width: 480px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row { column-gap: var(--tc-space-2-5); padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__row + .ui-alg__row::before { left: 46px; right: 8px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__end { min-width: 64px; }
+.ui-alg__row { column-gap: var(--tc-space-2-5); padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-2); }
+.ui-alg__row + .ui-alg__row::before { left: 46px; right: 8px; }
+.ui-alg__end { min-width: 64px; }
   /* The logo already says where – the time stands alone */
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__sys { display: none; }
+.ui-alg__sys { display: none; }
   /* Undo and Redo shrink to their icon – the label stays for screen readers */
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__act { width: var(--tc-control-h-sm); justify-content: center; padding: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-alg__act-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ui-alg__act { width: var(--tc-control-h-sm); justify-content: center; padding: 0; }
+.ui-alg__act-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* Touch screens can't point: Undo and Redo show on every row, in place of the time */
 @media (hover: none) {

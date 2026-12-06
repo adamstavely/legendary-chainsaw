@@ -1,6 +1,6 @@
 /*
  * <tc-switch> in real browsers: its label and second line, the switch at the start or the end of a settings row, the
- * thumb that stretches while pressed, the React wrapper and axe in both looks and both themes. Form association and
+ * thumb that stretches while pressed, the React wrapper and axe in both themes. Form association and
  * the scoped primitive styles are covered in settings-controls and dialog.
  */
 import { html } from "lit";
@@ -20,11 +20,10 @@ const input = (el: Element) => el.querySelector<HTMLInputElement>("input")!;
 const byId = (id: string | null) => (id ? id.split(" ").map((i) => document.getElementById(i)!.textContent!.trim()) : []);
 
 describe("tc-switch", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: a switch named by its label, described by its second line`, async () => {
-      const el = await fixture<TcSwitch>(html`<tc-switch look=${look} label="Email digest" description="Once a day, at 8:00"></tc-switch>`);
+  test(`a switch named by its label, described by its second line`, async () => {
+      const el = await fixture<TcSwitch>(html`<tc-switch label="Email digest" description="Once a day, at 8:00"></tc-switch>`);
       expect(el.dataset.ui).toBe("switch");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.tc).toBe("");
       expect(input(el).getAttribute("role")).toBe("switch");
       expect(byId(input(el).getAttribute("aria-labelledby"))).toEqual(["Email digest"]);
       expect(byId(input(el).getAttribute("aria-describedby"))).toEqual(["Once a day, at 8:00"]);
@@ -77,13 +76,12 @@ describe("tc-switch", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: start and end, on and off – ${look}, ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: start and end, on and off – clean, ${theme}`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; display: grid; gap: 8px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-switch look=${look} label="Streaming" .value=${true}></tc-switch>
-          <tc-switch look=${look} label="Email digest" description="Once a day" placement="end"></tc-switch>
-          <tc-switch look=${look} label="Locked" disabled></tc-switch>
+          <tc-switch label="Streaming" .value=${true}></tc-switch>
+          <tc-switch label="Email digest" description="Once a day" placement="end"></tc-switch>
+          <tc-switch label="Locked" disabled></tc-switch>
         </div>`);
         await finish(wrap);
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -29,10 +29,9 @@ a small action, such as Save, or a switch. Long paths end in an ellipsis, with t
 5. **Action** `.ui-enl__action` – a small button
 6. **Switch** `.ui-enl__switch` – a `tc-switch`, named by the label
 
-## Looks
+## Appearance
 
-Standard puts the header, if any, on the gray tray above a white card; Clean is one white card. `bare` drops the tray and
-card, for a place that already has one.
+One white card, with the header, if any, as its first row. `bare` drops the card, for a place that already has one.
 
 ## Keyboard
 

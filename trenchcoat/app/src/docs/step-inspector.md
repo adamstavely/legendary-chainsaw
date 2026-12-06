@@ -34,11 +34,10 @@ the last run's input and output show as JSON.
 7. **Test** `.ui-sti__test` – Test with sample
 8. **Last run** `.ui-sti__run` – how it went, and its Input and Output in `.ui-sti__json`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. Inputs sit on a sunken panel each; a missing one has a warning outline as well as its
-message. Set the JSON block's height with `--tc-sti-json-h`.
+One white card, with the header as its first row. Inputs sit on a sunken panel each; a missing one has a warning
+outline as well as its message. Set the JSON block's height with `--tc-sti-json-h`.
 
 ## Keyboard
 

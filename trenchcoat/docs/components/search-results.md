@@ -9,7 +9,7 @@
 results of a search across files, grouped by file with the matched text marked, with match case, whole word and regular expression toggles, collapse all, and an optional replace preview.
 
 - **Element:** `<tc-search-results>`
-- **Size:** 11.3 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,11 @@ be replaced. Nothing here searches: the page answers `tc-search` and passes back
 6. **Actions** `.ui-srh__actions` – the page's buttons, then Collapse all or Expand all
 7. **Empty** `.ui-srh__empty` – before a search, no results, or an error
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-A page can set `--tc-srh-line-w`, the width kept for line numbers, and `--tc-srh-toggle`, the size of the three toggles.
-When the card is narrower than 300 px, the folder beside a file's name is left out.
+One white card with the header as its first row. A page can set `--tc-srh-line-w`, the width kept for line numbers,
+and `--tc-srh-toggle`, the size of the three toggles. When the card is narrower than 300 px, the folder beside a
+file's name is left out.
 
 ## Usage
 
@@ -199,7 +199,6 @@ export class SearchResultsExample {
 | `maxHeight` | `max-height` | `number` | `480` | Height in px at which the results scroll |
 | `actions` | – | `SearchResultsActionItem[]` | `[]` | Buttons in the header, before Collapse all |
 | `labels` | – | `Partial<SearchResultsLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -219,14 +218,14 @@ export class SearchResultsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-srh-line-w` | `4ch` | both |
-| `--tc-srh-toggle` | `24px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-srh-line-w` | `4ch` |
+| `--tc-srh-toggle` | `24px` |
 
-#### Design tokens it reads (59)
+#### Design tokens it reads (55)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-violet-fg`
 
 #### Functions
 
@@ -447,7 +446,7 @@ is a `role="status"`, so a finished search is announced; an error is an alert. T
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -472,7 +471,7 @@ is a `role="status"`, so a finished search is announced; an error is an alert. T
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -486,22 +485,21 @@ is a `role="status"`, so a finished search is announced; an error is an alert. T
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.6 KB | 8.1 KB |
-| Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 24.1 KB | 8.0 KB |
+| Lit · the library every element is built on, the parts it uses | 17.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **35.5 KB** | **11.4 KB** |
-| With Lit – the first component on a page | 56.9 KB | 18.3 KB |
+| **Added to a page that already has Lit** | **33.6 KB** | **10.9 KB** |
+| With Lit – the first component on a page | 51.5 KB | 17.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -509,12 +507,12 @@ is a `role="status"`, so a finished search is announced; an error is an alert. T
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of results replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 5.3 ms | results: first render, 709 nodes; update 1.5 ms |
+| First render | **1.5 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of results replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 5.4 ms | results: first render, 709 nodes; update 4.4 ms |
 
-Windowed: 10,000 items of results render 709 nodes in 5.3 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of results render 709 nodes in 5.4 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

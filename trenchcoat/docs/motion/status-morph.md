@@ -9,7 +9,7 @@
 One state's mark changing into the next with its word – pending, checking, done, failed or warning – with polite announcing on request
 
 - **Element:** `<tc-status-morph>`
-- **Size:** 5.3 KB gzip · 14.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.9 KB gzip · 12.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -47,9 +47,9 @@ One state's mark changing into the next, with its word. The old mark fades and s
 1. **Mark** `.ui-smo-mark` – holds `.ui-smo-icon`, the state's mark
 2. **Word** `.ui-smo-word` – the state in words
 
-## Looks
+## Appearance
 
-No look of its own. It follows the status tokens, `--tc-duration-moderate` and `--tc-ease-move`, and sizes to the surrounding text.
+It has no surface of its own. It follows the status tokens, `--tc-duration-moderate` and `--tc-ease-move`, and sizes to the surrounding text.
 
 ## Usage
 
@@ -206,7 +206,7 @@ The word is plain text and the mark is hidden. Changes aren't announced unless `
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -249,16 +249,15 @@ The word is plain text and the mark is hidden. Changes aren't announced unless `
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 5.9 KB | 2.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **14.3 KB** | **5.3 KB** |
-| With Lit – the first component on a page | 34.5 KB | 11.9 KB |
+| **Added to a page that already has Lit** | **12.9 KB** | **4.9 KB** |
+| With Lit – the first component on a page | 29.6 KB | 10.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -268,7 +267,7 @@ The word is plain text and the mark is hidden. Changes aren't announced unless `
 | --- | --- | --- |
 | First render | **0.3 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First on the page | 7.1 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -19,7 +19,7 @@ import { RollingNumber } from "./internal/rolling-number";
  * an optional `delta` pill (the change on the period before); a period switch stays the page's (a Segmented Control
  * that swaps `data`). Not Segmented Control, which is a set of buttons.
  *   · one tab stop: arrows move part to part, each read with its value and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-segmented-bar heading="Compute by lab" .data=${[{ label: "Genomics", value: 420 }, …]}></tc-segmented-bar>
  */
@@ -216,7 +216,7 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
 /* The headline total in the header: the big figure, its label (or the hovered part's name) and the delta pill */
 .ui-sgb__total { display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: var(--tc-space-2); margin-inline-end: var(--tc-space-2); font-variant-numeric: tabular-nums; }
 .ui-sgb__figure { font-size: var(--tc-font-size-2xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sgb__figure { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-sgb__figure { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
 .ui-sgb__total-label { grid-row: 2; grid-column: 1 / -1; overflow: hidden; max-width: 16em; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
 .ui-sgb__delta { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-space-1-5) 0 var(--tc-space-1); border-radius: var(--tc-pill-radius); background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); }
 .ui-sgb__delta[data-up] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }

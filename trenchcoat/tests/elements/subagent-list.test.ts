@@ -31,9 +31,9 @@ const AGENTS: Subagent[] = [
   { id: "old", name: "Security review", status: "done", endedAt: NOW - 3 * 24 * H },
 ];
 
-const make = (o: { look?: string; agents?: Subagent[]; now?: number | null; selected?: string | null } = {}) =>
+const make = (o: { agents?: Subagent[]; now?: number | null; selected?: string | null } = {}) =>
   fixture<TcSubagentList>(
-    html`<tc-subagent-list style="width: 360px" look=${o.look ?? "standard"} .agents=${o.agents ?? AGENTS} .now=${o.now === null ? undefined : (o.now ?? NOW)} .selected=${o.selected ?? null}></tc-subagent-list>`,
+    html`<tc-subagent-list style="width: 360px" .agents=${o.agents ?? AGENTS} .now=${o.now === null ? undefined : (o.now ?? NOW)} .selected=${o.selected ?? null}></tc-subagent-list>`,
   );
 const rows = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-sba__row")];
 const texts = (el: Element, sel: string) => [...el.querySelectorAll(sel)].map((n) => plain(n.textContent));
@@ -60,21 +60,19 @@ describe("helpers", () => {
 });
 
 describe("tc-subagent-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: Active and Done groups with counts; rows with names, activity, status words and times`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("sba");
-      expect(el.dataset.look).toBe(look);
-      expect(visible(el, ".ui-sba__label")).toEqual(["Active · 2", "Done · 4"]);
-      expect(texts(el, ".ui-sba__name")).toEqual(["Review a11y current", "Check citations", "Review data security current", "Fresh forms papers", "Bugbot", "Security review"]);
-      expect(texts(el, ".ui-sba__activity")).toEqual(["Waiting · awaiting command message", "reading 14 of 40 sources", "Failed · the archive didn't answer", "Stopped"]);
-      expect(texts(el, ".ui-sba__time")).toEqual(["1m 26s", "1h 2m", "just now", "1h ago", "12h ago", "3d ago"]);
-      expect(plain(el.querySelector("h3")!.textContent)).toBe("Subagents");
-      expect(plain(el.querySelector(".ui-sba__count")!.textContent)).toBe("2 active");
-      const lists = [...el.querySelectorAll("ul")];
-      expect(lists.map((u) => plain(document.getElementById(u.getAttribute("aria-labelledby")!)!.textContent))).toEqual(["Active · , 2", "Done · , 4"]);
-    });
-  }
+  test(`Active and Done groups with counts; rows with names, activity, status words and times`, async () => {
+    const el = await make({});
+    expect(el.dataset.ui).toBe("sba");
+    expect(el.dataset.tc).toBe("");
+    expect(visible(el, ".ui-sba__label")).toEqual(["Active · 2", "Done · 4"]);
+    expect(texts(el, ".ui-sba__name")).toEqual(["Review a11y current", "Check citations", "Review data security current", "Fresh forms papers", "Bugbot", "Security review"]);
+    expect(texts(el, ".ui-sba__activity")).toEqual(["Waiting · awaiting command message", "reading 14 of 40 sources", "Failed · the archive didn't answer", "Stopped"]);
+    expect(texts(el, ".ui-sba__time")).toEqual(["1m 26s", "1h 2m", "just now", "1h ago", "12h ago", "3d ago"]);
+    expect(plain(el.querySelector("h3")!.textContent)).toBe("Subagents");
+    expect(plain(el.querySelector(".ui-sba__count")!.textContent)).toBe("2 active");
+    const lists = [...el.querySelectorAll("ul")];
+    expect(lists.map((u) => plain(document.getElementById(u.getAttribute("aria-labelledby")!)!.textContent))).toEqual(["Active · , 2", "Done · , 4"]);
+  });
 
   test("each row is a button named by its name, state in words, activity and time; marks are decorative and drawn per agent", async () => {
     const el = await make();
@@ -203,10 +201,10 @@ describe("tc-subagent-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-subagent-list .now=${NOW} .agents=${AGENTS} selected="sec"></tc-subagent-list>
-        <tc-subagent-list look="clean" .now=${NOW} .agents=${AGENTS}></tc-subagent-list>
+        <tc-subagent-list .now=${NOW} .agents=${AGENTS}></tc-subagent-list>
         <tc-subagent-list bare heading=""></tc-subagent-list>
       </div>`);
       await finish(wrap);

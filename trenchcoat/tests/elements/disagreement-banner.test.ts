@@ -1,7 +1,7 @@
 /*
  * <tc-disagreement-banner> in real browsers: the word diff on both sides, the count, long answers shortened to the
  * changes and the toggle (controlled and not), pointing at a change, dismiss and open-the-earlier-session, the
- * wrapper, axe in both looks and themes.
+ * wrapper, axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,28 +26,26 @@ const text = (n: Element | null) => n!.textContent!.replace(/\s+/g, " ").trim();
 const cell = (el: Element, side: string) => el.querySelector(`.ui-dsb__cell[data-side="${side}"]`)!;
 
 describe("tc-disagreement-banner", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is a group named by the heading; both answers, the difference marked on each side`, async () => {
-      const el = await fixture<TcDisagreementBanner>(html`<tc-disagreement-banner look=${look} question="Can we end the contract early?" .earlier=${EARLIER} .current=${TODAY}></tc-disagreement-banner>`);
-      expect(el.dataset.ui).toBe("dsb");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("block");
-      expect(el.getAttribute("role")).toBe("group");
-      expect(el.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-dsb__title")!.id);
-      expect(text(el.querySelector(".ui-dsb__title"))).toBe("This answer differs from an earlier one");
-      expect(text(el.querySelector(".ui-dsb__question"))).toBe("Question: “Can we end the contract early?”");
-      expect(text(el.querySelector(".ui-dsb__count"))).toBe("1 difference");
-      expect([text(cell(el, "earlier").querySelector(".ui-dsb__name")), text(cell(el, "earlier").querySelector(".ui-dsb__when"))]).toEqual(["Earlier", "Oct 12"]);
-      expect([text(cell(el, "current").querySelector(".ui-dsb__name")), text(cell(el, "current").querySelector(".ui-dsb__when"))]).toEqual(["Today", "Today, 10:42"]);
-      expect([...cell(el, "earlier").querySelectorAll("del")].map((d) => d.textContent)).toEqual(["30"]);
-      expect(cell(el, "earlier").querySelector("ins")).toBeNull();
-      expect([...cell(el, "current").querySelectorAll("ins")].map((d) => d.textContent)).toEqual(["60"]);
-      expect(text(cell(el, "current").querySelector(".ui-dsb__text"))).toBe(TODAY.text);
-      // Short answers: nothing to shorten, so no toggle; no actions asked for, so no foot
-      expect(el.querySelector(".ui-dsb__foot")).toBeNull();
-      expect(el.querySelector(".ui-dsb__icon")).toBeNull();
-    });
-  }
+  test(`the host is a group named by the heading; both answers, the difference marked on each side`, async () => {
+    const el = await fixture<TcDisagreementBanner>(html`<tc-disagreement-banner question="Can we end the contract early?" .earlier=${EARLIER} .current=${TODAY}></tc-disagreement-banner>`);
+    expect(el.dataset.ui).toBe("dsb");
+    expect(el.dataset.tc).toBe("");
+    expect(getComputedStyle(el).display).toBe("block");
+    expect(el.getAttribute("role")).toBe("group");
+    expect(el.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-dsb__title")!.id);
+    expect(text(el.querySelector(".ui-dsb__title"))).toBe("This answer differs from an earlier one");
+    expect(text(el.querySelector(".ui-dsb__question"))).toBe("Question: “Can we end the contract early?”");
+    expect(text(el.querySelector(".ui-dsb__count"))).toBe("1 difference");
+    expect([text(cell(el, "earlier").querySelector(".ui-dsb__name")), text(cell(el, "earlier").querySelector(".ui-dsb__when"))]).toEqual(["Earlier", "Oct 12"]);
+    expect([text(cell(el, "current").querySelector(".ui-dsb__name")), text(cell(el, "current").querySelector(".ui-dsb__when"))]).toEqual(["Today", "Today, 10:42"]);
+    expect([...cell(el, "earlier").querySelectorAll("del")].map((d) => d.textContent)).toEqual(["30"]);
+    expect(cell(el, "earlier").querySelector("ins")).toBeNull();
+    expect([...cell(el, "current").querySelectorAll("ins")].map((d) => d.textContent)).toEqual(["60"]);
+    expect(text(cell(el, "current").querySelector(".ui-dsb__text"))).toBe(TODAY.text);
+    // Short answers: nothing to shorten, so no toggle; no actions asked for, so no foot
+    expect(el.querySelector(".ui-dsb__foot")).toBeNull();
+    expect(el.querySelector(".ui-dsb__icon")).toBeNull();
+  });
 
   test("labels, the summary, and identical answers", async () => {
     const el = await fixture<TcDisagreementBanner>(html`<tc-disagreement-banner summary="The notice period doubled." .earlier=${{ ...EARLIER, label: "Session 41" }} .current=${{ text: EARLIER.text, label: "Now" }}></tc-disagreement-banner>`);
@@ -190,13 +188,13 @@ describe("tc-disagreement-banner", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme, shortened and in full", async () => {
+  test("axe: no violations or theme, shortened and in full", async () => {
     for (const theme of ["light", "dark"]) {
       for (const expanded of [false, true]) {
         const wrap = await fixture(html`<div data-tc-theme=${theme}>
           <div style="width: 760px"><tc-disagreement-banner dismissible can-open ?expanded=${expanded} question="Can we end it early?" summary="The notice period doubled." .earlier=${{ ...EARLIER, text: LONG_A }} .current=${{ ...TODAY, text: LONG_B }}></tc-disagreement-banner></div>
-          <div style="width: 320px"><tc-disagreement-banner look="clean" dismissible can-open ?expanded=${expanded} .earlier=${{ ...EARLIER, text: LONG_A }} .current=${{ ...TODAY, text: LONG_B }}></tc-disagreement-banner></div>
-          <div style="width: 760px"><tc-disagreement-banner look="clean" .earlier=${{ text: "We ship today." }} .current=${{ text: "We ship today and tomorrow." }}></tc-disagreement-banner></div>
+          <div style="width: 320px"><tc-disagreement-banner dismissible can-open ?expanded=${expanded} .earlier=${{ ...EARLIER, text: LONG_A }} .current=${{ ...TODAY, text: LONG_B }}></tc-disagreement-banner></div>
+          <div style="width: 760px"><tc-disagreement-banner .earlier=${{ text: "We ship today." }} .current=${{ text: "We ship today and tomorrow." }}></tc-disagreement-banner></div>
         </div>`);
         wrap.getAnimations({ subtree: true }).forEach((a) => a.finish());
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

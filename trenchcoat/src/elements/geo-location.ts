@@ -18,7 +18,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *   · the points are a single-select listbox (↑ / ↓ / Home / End move, Enter or Space picks); the notation is a
  *     radio group (← / → switch)
  *   · following a link fires a cancelable tc-open first, so a page can open its own map instead
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-geo-location label="North weather mast" latitude="57.0412" longitude="-3.6127"></tc-geo-location>
  */
@@ -391,24 +391,8 @@ export class TcGeoLocation extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="geo"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="geo"] {
+/* One quiet white card */
+[data-ui="geo"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -430,9 +414,8 @@ export class TcGeoLocation extends TcElement {
 [data-ui="geo"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="geo"] p { margin: 0; }
 [data-ui="geo"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="geo"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-geo__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-geo__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="geo"] svg[stroke-width] { stroke-width: 1.6; }
+.ui-geo__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-geo__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* ----- Points ----- */
 .ui-geo__points { display: grid; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
@@ -448,7 +431,6 @@ export class TcGeoLocation extends TcElement {
 .ui-geo__body { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
 .ui-geo__main { display: grid; gap: var(--tc-space-1); }
 .ui-geo__label { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-geo__label { font-weight: var(--tc-font-weight-medium); }
 .ui-geo__coords { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ui-geo__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); margin-top: var(--tc-space-1); }
 /* Decimal / DMS: a small segmented control */

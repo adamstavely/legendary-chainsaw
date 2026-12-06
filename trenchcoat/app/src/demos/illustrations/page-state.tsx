@@ -3,6 +3,13 @@ import type * as UI from "../../../../src/elements/react";
 /* Every full-page and empty state, each at a moment in a fictional case-review app with the note a page would put
    beside it. nothing-found, something-wrong and no-access have no words of their own; the note says it instead. */
 
+/** The states that offer a next step, and the step */
+const ACTIONS: Partial<Record<(typeof NOTES)[number][0], { label: string; href?: string }>> = {
+  "something-wrong": { label: "Retry" },
+  "session-expired": { label: "Sign in again" },
+  "first-use": { label: "Open a case" },
+};
+
 const NOTES = [
   ["nothing-found", "Nothing matches “card testing 2019”. Try other words, or clear the filters."],
   ["first-use", "Open your first case, or import cases from a spreadsheet."],
@@ -26,7 +33,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
     <div style={{ width: "100%", maxWidth: 900, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 16, textAlign: "center", fontSize: 13, color: "var(--tc-text-secondary)" }}>
       {NOTES.map(([status, note]) => (
         <div key={status}>
-          <PageState status={status} />
+          <PageState status={status} action={ACTIONS[status]} />
           <p style={{ margin: "4px 0 0" }}>{note}</p>
         </div>
       ))}

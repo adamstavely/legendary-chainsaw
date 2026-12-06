@@ -1,7 +1,7 @@
 /*
  * <tc-clarifying-questions> in real browsers: single, multiple and text questions with "You decide", the value as a
  * cancelable change, Enter moving on and sending from the last, required answers, skip, the sent reply, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -54,17 +54,14 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 const finishAnimations = () => document.getAnimations().forEach((a) => a.effect?.getComputedTiming().iterations !== Infinity && a.finish());
 
 describe("tc-clarifying-questions", () => {
-  test("the host is the root, in both looks; Clean puts Send inside the card", async () => {
-    const el = await fixture<TcClarifyingQuestions>(html`<tc-clarifying-questions look="standard" intro="I'll draft once I know." .questions=${QUESTIONS}></tc-clarifying-questions>`);
+  test("the host is the root; Send sits inside the card", async () => {
+    const el = await fixture<TcClarifyingQuestions>(html`<tc-clarifying-questions intro="I'll draft once I know." .questions=${QUESTIONS}></tc-clarifying-questions>`);
     expect(el.dataset.ui).toBe("clq");
-    expect(el.dataset.look).toBe("standard");
-    expect(el.querySelector(".ui-clq__form > .ui-clq__foot")).not.toBeNull();
-    el.look = "clean";
-    await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-clq__form > .ui-clq__foot")).toBeNull();
     expect(el.querySelector(".ui-clq__card > .ui-clq__foot")).not.toBeNull();
-    const provided = await fixture(html`<tc-look-provider look="clean"><tc-clarifying-questions></tc-clarifying-questions></tc-look-provider>`);
-    expect(provided.querySelector("tc-clarifying-questions")!.dataset.look).toBe("clean");
+    const provided = await fixture(html`<div><tc-clarifying-questions></tc-clarifying-questions></div>`);
+    expect(provided.querySelector("tc-clarifying-questions")!.dataset.tc).toBe("");
   });
 
   test("a form named by the heading; each question a group with its answers", async () => {
@@ -308,25 +305,23 @@ describe("tc-clarifying-questions", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-clarifying-questions look=${look} intro="Before I start." .questions=${QUESTIONS} .value=${{ length: { values: ["long"] }, areas: { values: ["rev"] } }}></tc-clarifying-questions>
-            <tc-clarifying-questions look=${look} .questions=${QUESTIONS} .value=${{ length: { decide: true }, areas: { decide: true } }} sent></tc-clarifying-questions>
-          </div>`,
-        );
-        // A flagged question too
-        const first = wrap.querySelector("tc-clarifying-questions")!;
-        first.value = {};
-        await settle();
-        btn(first, "Send answers")!.click();
-        await settle();
-        finishAnimations();
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-clarifying-questions intro="Before I start." .questions=${QUESTIONS} .value=${{ length: { values: ["long"] }, areas: { values: ["rev"] } }}></tc-clarifying-questions>
+          <tc-clarifying-questions .questions=${QUESTIONS} .value=${{ length: { decide: true }, areas: { decide: true } }} sent></tc-clarifying-questions>
+        </div>`,
+      );
+      // A flagged question too
+      const first = wrap.querySelector("tc-clarifying-questions")!;
+      first.value = {};
+      await settle();
+      btn(first, "Send answers")!.click();
+      await settle();
+      finishAnimations();
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

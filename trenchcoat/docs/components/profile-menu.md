@@ -9,7 +9,7 @@
 Account card with the signed-in user, menu actions and profile setup progress
 
 - **Element:** `<tc-profile-menu>`
-- **Size:** 8.7 KB gzip · 30.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 23.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,11 +60,10 @@ it fires `tc-item-select` with `checked` as it should become; the card doesn't f
 5. **Setup** `.ui-pm__setup` – profile setup progress, with `setup`
 6. **Next step** `.ui-pm__next` – a shortcut to the next open setup step
 
-## Looks
+## Appearance
 
-Standard sets the white menu card on a gray tray, like the chat composer, and puts the setup progress in the tray
-below the card. Clean has no tray: one white menu card with a hairline shadow, smaller rows and thinner icons, and
-the setup progress as its last row under a hairline.
+One white menu card with a hairline shadow, smaller rows and thinner icons, and the setup progress as its last row
+under a hairline.
 
 ## Usage
 
@@ -186,7 +185,6 @@ export class ProfileMenuExample {
 | `avatar` | – | `Element \| undefined` | `undefined` | Replaces the default avatar (cloned) |
 | `items` | – | `ProfileMenuItem[] \| undefined` | `undefined` | The actions; unset shows Settings, Docs, Apps and Logout |
 | `setup` | – | `ProfileSetup \| undefined` | `undefined` | Profile setup progress under the actions – leave unset to hide |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -199,13 +197,13 @@ export class ProfileMenuExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-profile-menu-icon-stroke` | `1.1` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-profile-menu-icon-stroke` | `1.1` |
 
-#### Design tokens it reads (82)
+#### Design tokens it reads (61)
 
-`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-subtitle-line-height`, `--tc-surface-on-tray`, `--tc-surface-tray`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`
 
 #### Functions
 
@@ -307,7 +305,7 @@ adds something the name doesn't.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -353,16 +351,15 @@ adds something the name doesn't.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.0 KB | 6.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.1 KB | 5.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.3 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 52.8 KB | 16.3 KB |
+| **Added to a page that already has Lit** | **23.0 KB** | **7.7 KB** |
+| With Lit – the first component on a page | 42.0 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -370,15 +367,15 @@ adds something the name doesn't.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of items replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.7 ms | items: first render, 668 nodes; update 1.4 ms |
-| 1,000 items | 21 ms | items: first render, 6,518 nodes; update 16 ms |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | items: first render, 668 nodes; update 1.4 ms |
+| 1,000 items | 19 ms | items: first render, 6,518 nodes; update 12 ms |
 
-1,000 items of items: 21 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 19 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -404,7 +401,7 @@ adds something the name doesn't.
 ### Do
 
 - Put sign-out last, so it's easy to find and hard to hit by accident.
-- Pass your own `items` with the icons the module exports (`SettingsIcon`, `LogoutIcon` …) so they match the look.
+- Pass your own `items` with the icons the module exports (`SettingsIcon`, `LogoutIcon` …) so they match.
 - Hide `setup` once every step is done – the bar stays at 100 % otherwise.
 
 ### Don't

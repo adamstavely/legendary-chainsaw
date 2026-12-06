@@ -52,14 +52,6 @@
      "default": "{}",
      "description": "Rename any of the words",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -114,7 +106,6 @@
     "--tc-space-2",
     "--tc-space-3",
     "--tc-status-danger-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-text-primary",
     "--tc-text-secondary"
@@ -296,7 +287,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -386,7 +376,7 @@
   "windowed": false
  },
  "size": {
-  "min": 19693,
-  "gzip": 6731
+  "min": 17941,
+  "gzip": 6253
  }
 }

@@ -12,6 +12,7 @@ import { lazyArray } from "./internal/chart/lazy";
 import { extent, fitDomain, scaleLinear, scaleSqrt } from "./internal/chart/scale";
 import { linearFit, loess } from "./internal/chart/stats";
 import { labelBox, overlaps, textWidth, type Box } from "./internal/chart/text";
+import { pointTable } from "./internal/chart/table";
 import type { Accessor, ChartEvent, Row, TooltipData } from "./internal/chart/types";
 
 /*
@@ -27,7 +28,7 @@ import type { Accessor, ChartEvent, Row, TooltipData } from "./internal/chart/ty
  * stat tiles under the chart.
  *   · one tab stop: arrows move point to point in data order, each read with x, y and size
  *   · the legend is a toolbar of toggle buttons with one tab stop: arrows move, Enter or Space shows or hides
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-bubble-chart heading="Grants" .data=${[{ x: 3, y: 12, size: 40, label: "Genomics" }]}></tc-bubble-chart>
  */
@@ -142,6 +143,14 @@ export class TcBubbleChart<T = Row> extends TcChartElement<DotMark, T> {
 
   protected override seriesHeader() {
     return "Group";
+  }
+
+  /** Table and CSV: a row per point */
+  protected override tableModel(limit?: number) {
+    const f = this.frame;
+    const t = this.shownTotal;
+    const pt = (d: Dot) => ({ name: d.label || this.nth(d.i + 1), group: this.groupList[d.g], x: d.vx, y: d.vy, size: d.vs });
+    return pointTable(this.dots, pt, { header: this.tableHeader(), groupHeader: this.group ? this.seriesHeader() : undefined, xHeader: this.xLabel || "x", yHeader: this.yLabel || "y", sizeHeader: this.size ? "Size" : undefined, x: this.geo.xFmt, y: f.fv, size: f.fmt, total: t === null ? null : { raw: this.totalValue(), text: t }, limit });
   }
 
   /** A point's ink: its group's, muted while the legend isolates another group; else the emphasis ink */
@@ -550,11 +559,10 @@ export class TcBubbleChart<T = Row> extends TcChartElement<DotMark, T> {
 .ui-bbl__swatch { background: var(--tc-bbl-key); box-shadow: inset 0 0 0 1.5px var(--tc-bbl-key); }
 .ui-bbl__key[aria-pressed="false"] { color: var(--tc-text-muted); text-decoration: line-through; }
 .ui-bbl__key[aria-pressed="false"] .ui-bbl__swatch { background: none; }
-/* Stat tiles under the chart: white tiles on the Standard tray, wells inside the Clean card */
+/* Stat tiles under the chart: wells inside the card */
 .ui-bbl__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--tc-bbl-stat-min), 1fr)); gap: var(--tc-space-2); margin: var(--tc-space-2) 0 0; padding: 0; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bbl"]:not([bare]) .ui-bbl__stats { margin: 0; padding: 0 var(--tc-space-4) var(--tc-space-4); }
+[data-ui="bbl"]:not([bare]) .ui-bbl__stats { margin: 0; padding: 0 var(--tc-space-4) var(--tc-space-4); }
 .ui-bbl__stat { min-width: 0; padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-surface-sunken); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bbl"] .ui-bbl__stat { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-bbl__stat-label { overflow: hidden; font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
 .ui-bbl__stat-value { margin: var(--tc-space-0-5) 0 0; font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-bbl__stat-change { font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); }

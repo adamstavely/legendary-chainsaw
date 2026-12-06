@@ -2,7 +2,7 @@
  * <tc-gauge> in real browsers: the meter and what it's read as, the band the value falls in, the bands, ticks and
  * target, the change from `previous`, the shapes and sizes, the ticks ring (its count, what's lit, the lights changing
  * in turn, reduced motion), the editable slider by keyboard and pointer, controlled use, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,27 +26,25 @@ const BANDS: GaugeBand[] = [
 ];
 const meter = (el: Element) => el.querySelector<HTMLElement>(".ui-gau__meter")!;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "standard" | "clean" = "standard") =>
-  fixture<TcGauge>(html`<tc-gauge look=${look} label="Storage used" unit="%" .value=${72} .bands=${BANDS} .target=${80} .previous=${68} good="down"></tc-gauge>`);
+const make = () =>
+  fixture<TcGauge>(html`<tc-gauge label="Storage used" unit="%" .value=${72} .bands=${BANDS} .target=${80} .previous=${68} good="down"></tc-gauge>`);
 
 describe("tc-gauge", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a meter named by its label, read with its band`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("gau");
-      expect(el.dataset.look).toBe(look);
-      const m = meter(el);
-      expect(m.getAttribute("role")).toBe("meter");
-      expect(m.hasAttribute("tabindex")).toBe(false);
-      expect(document.getElementById(m.getAttribute("aria-labelledby")!)!.textContent).toBe("Storage used");
-      expect([m.getAttribute("aria-valuenow"), m.getAttribute("aria-valuemin"), m.getAttribute("aria-valuemax")]).toEqual(["72", "0", "100"]);
-      expect(m.getAttribute("aria-valuetext")).toBe("72%, Warning");
-      expect(el.querySelector(".ui-gau__value")!.textContent).toBe("72%");
-      const band = el.querySelector<HTMLElement>(".ui-gau__band-label")!;
-      expect(band.textContent!.trim()).toBe("Warning");
-      expect(band.dataset.tone).toBe("warning");
-    });
-  }
+  test(`a meter named by its label, read with its band`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("gau");
+    expect(el.dataset.tc).toBe("");
+    const m = meter(el);
+    expect(m.getAttribute("role")).toBe("meter");
+    expect(m.hasAttribute("tabindex")).toBe(false);
+    expect(document.getElementById(m.getAttribute("aria-labelledby")!)!.textContent).toBe("Storage used");
+    expect([m.getAttribute("aria-valuenow"), m.getAttribute("aria-valuemin"), m.getAttribute("aria-valuemax")]).toEqual(["72", "0", "100"]);
+    expect(m.getAttribute("aria-valuetext")).toBe("72%, Warning");
+    expect(el.querySelector(".ui-gau__value")!.textContent).toBe("72%");
+    const band = el.querySelector<HTMLElement>(".ui-gau__band-label")!;
+    expect(band.textContent!.trim()).toBe("Warning");
+    expect(band.dataset.tone).toBe("warning");
+  });
 
   test("the band: up to and including each `to`, the last running to max; no bands, no band word", async () => {
     const el = await make();
@@ -332,12 +330,12 @@ describe("tc-gauge", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-gauge label="Storage used" description="Biobank, all racks" unit="%" .value=${72} .bands=${BANDS} .target=${80} .previous=${68} good="down"></tc-gauge>
-        <tc-gauge look="clean" variant="semicircle" size="sm" label="Freezer A" unit="°C" .min=${-90} .max=${-60} .value=${-81} .bands=${[{ to: -75, tone: "success", label: "In range" }, { to: -60, tone: "danger", label: "Too warm" }]}></tc-gauge>
+        <tc-gauge variant="semicircle" size="sm" label="Freezer A" unit="°C" .min=${-90} .max=${-60} .value=${-81} .bands=${[{ to: -75, tone: "success", label: "In range" }, { to: -60, tone: "danger", label: "Too warm" }]}></tc-gauge>
         <tc-gauge editable variant="bar" label="Alarm level" .value=${30} .bands=${BANDS} .previous=${40} good="up"></tc-gauge>
-        <tc-gauge look="clean" variant="ticks" label="Run progress" unit="%" .value=${64} .bands=${BANDS} .target=${70}></tc-gauge>
+        <tc-gauge variant="ticks" label="Run progress" unit="%" .value=${64} .bands=${BANDS} .target=${70}></tc-gauge>
         <tc-gauge editable variant="ticks" size="lg" label="Fan speed" unit="%" .value=${40}></tc-gauge>
       </div>`);
       await finish(wrap);
@@ -365,8 +363,8 @@ describe("tc-gauge", () => {
     { to: 79, tone: "warning", label: "Fair" },
     { to: 100, tone: "success", label: "Good" },
   ];
-  const makeParts = (look: "standard" | "clean" = "standard") =>
-    fixture<TcGauge>(html`<tc-gauge look=${look} label="Data quality" variant="segments" caption="out of 100" .parts=${PARTS} .bands=${BAND_WORDS} .metrics=${METRICS}></tc-gauge>`);
+  const makeParts = () =>
+    fixture<TcGauge>(html`<tc-gauge label="Data quality" variant="segments" caption="out of 100" .parts=${PARTS} .bands=${BAND_WORDS} .metrics=${METRICS}></tc-gauge>`);
   const rows = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-gau__row")];
   const read = (el: Element) => el.querySelector(".ui-gau__read")!.textContent!.replace(/\s+/g, " ").trim();
 
@@ -489,10 +487,10 @@ describe("tc-gauge", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe (${theme}): segments, metrics and the default slot in either look`, async () => {
+    test(`axe (${theme}): segments, metrics and the default slot`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-gauge label="Data quality" variant="segments" caption="out of 100" selected="fresh" .parts=${PARTS} .bands=${BAND_WORDS} .metrics=${METRICS}></tc-gauge>
-        <tc-gauge look="clean" label="Gap coverage" unit="%" .value=${61} caption="covered" tone="success">
+        <tc-gauge label="Gap coverage" unit="%" .value=${61} caption="covered" tone="success">
           <tc-segmented-bar bare variant="thin" heading="Topics by coverage" .sort=${false} .data=${[{ label: "Well covered", value: 5 }, { label: "Thin", value: 2 }]}></tc-segmented-bar>
         </tc-gauge>
       </div>`);

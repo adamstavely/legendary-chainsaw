@@ -35,10 +35,6 @@ export class SensitivityLabelPicker {
   @Input() set labels(v: TcSensitivityLabelPicker["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcSensitivityLabelPicker["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The label changed ({ value, label, reason, direction }: SensitivityValueChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.

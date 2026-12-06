@@ -14,7 +14,7 @@ import { FocusRescueController } from "./internal/controllers";
  *     version are marked, and you say how close yours is
  *   · checkpoint – name one claim you'll verify (from `claims`, or typed), and how
  * The fields are stepper-form's: a label, the control and a message that appears after a Submit that didn't pass.
- * Standard is a gray tray with the prompt on a white card; Clean is one white card with a hairline above the buttons.
+ * One white card with a hairline above the buttons.
  * `brief` is the short version for deadline situations: each mode asks one combined question in one field, says
  * plainly that it's the short version, and still records the answer (tc-submit carries `brief: true`).
  *
@@ -648,8 +648,8 @@ export class TcReflectionGate extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-rg / inline-size;
 }
-/* Clean: no tray – one white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rg"] {
+/* No tray – one white card */
+[data-ui="rg"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -665,23 +665,23 @@ export class TcReflectionGate extends TcElement {
 .ui-rg__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* ----- The header on the tray: the mark, the heading and what it's for ----- */
 .ui-rg__bar { display: flex; align-items: flex-start; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__bar { padding: var(--tc-space-4) var(--tc-space-5) 0; }
+.ui-rg__bar { padding: var(--tc-space-4) var(--tc-space-5) 0; }
 .ui-rg__mark { display: grid; flex: none; place-items: center; width: 16px; height: calc(var(--tc-font-size-md) * var(--tc-line-height-normal)); color: var(--tc-accent-text); }
 .ui-rg__mark-svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__mark-svg { stroke-width: 1.5; }
+.ui-rg__mark-svg { stroke-width: 1.5; }
 .ui-rg__head { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-rg__title { font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); color: var(--tc-title-color); }
 .ui-rg__tag { display: inline-flex; align-items: center; height: var(--tc-pill-h); margin-left: var(--tc-space-1); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); letter-spacing: normal; vertical-align: 1px; white-space: nowrap; }
 .ui-rg__desc { font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); color: var(--tc-subtitle-color); text-wrap: pretty; }
 /* ----- The card ----- */
 .ui-rg__card { display: grid; min-width: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__card { border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-rg__card { border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-rg__body { display: grid; gap: var(--tc-space-4); min-width: 0; padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__body { padding: var(--tc-space-4) var(--tc-space-5) var(--tc-space-4); }
+.ui-rg__body { padding: var(--tc-space-4) var(--tc-space-5) var(--tc-space-4); }
 /* ----- Fields: stepper-form's recipe ----- */
 .ui-rg__field { display: grid; min-width: 0; }
 .ui-rg__label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--tc-space-2); margin-bottom: var(--tc-space-1-5); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__label { margin-left: var(--tc-space-0-5); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-rg__label { margin-left: var(--tc-space-0-5); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 .ui-rg__optional { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
 .ui-rg__input { display: flex; min-width: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); transition: box-shadow var(--tc-duration-quick) var(--tc-ease-standard); cursor: text; }
 .ui-rg__input:hover { box-shadow: var(--tc-field-shadow-hover); }
@@ -697,23 +697,21 @@ export class TcReflectionGate extends TcElement {
 .ui-rg__choices { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--tc-space-2); min-width: 0; border-radius: var(--tc-radius-xl); }
 .ui-rg__choices--claims { grid-auto-flow: row; }
 .ui-rg__choice { position: relative; display: grid; align-content: start; gap: var(--tc-space-0-5); min-width: 0; padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-xl); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-default); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__choice { border-radius: var(--tc-radius-md); box-shadow: var(--tc-shadow-raised); transition: background-color var(--tc-duration-instant) var(--tc-ease-standard); }
-/* Hover: a darker ring (Standard), a light fill (Clean); picked: the accent tint and ring */
-:where([data-look="standard"], [data-look="standard"] *).ui-rg__choice:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__choice:hover { background: var(--tc-fill-subtle); }
+.ui-rg__choice { border-radius: var(--tc-radius-md); box-shadow: var(--tc-shadow-raised); transition: background-color var(--tc-duration-instant) var(--tc-ease-standard); }
+.ui-rg__choice:hover { background: var(--tc-fill-subtle); }
 .ui-rg__choice[aria-checked="true"] { background: var(--tc-accent-subtle); box-shadow: inset 0 0 0 1.5px var(--tc-accent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__choice[aria-checked="true"] { box-shadow: inset 0 0 0 1px var(--tc-accent); }
+.ui-rg__choice[aria-checked="true"] { box-shadow: inset 0 0 0 1px var(--tc-accent); }
 .ui-rg__field[data-invalid] .ui-rg__choice:not([aria-checked="true"]) { box-shadow: inset 0 0 0 1px var(--tc-status-danger-border); }
 .ui-rg__choice:focus-visible { outline-offset: 2px; }
 .ui-rg__choice-top { display: flex; align-items: flex-start; gap: var(--tc-space-2); min-width: 0; }
 .ui-rg__choice-title { flex: 1; min-width: 0; font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__choice-title { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-rg__choice-title { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
 .ui-rg__choices--claims .ui-rg__choice-title { font-weight: var(--tc-font-weight-regular); }
 .ui-rg__choice-hint { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-wrap: pretty; }
 .ui-rg__radio { position: relative; flex: none; width: 16px; height: 16px; margin-top: var(--tc-space-0-5); border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 1.5px var(--tc-border-control); transition: box-shadow var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__radio { width: 14px; height: 14px; transform: translateY(1px); box-shadow: inset 0 0 0 1px var(--tc-border-control); }
+.ui-rg__radio { width: 14px; height: 14px; transform: translateY(1px); box-shadow: inset 0 0 0 1px var(--tc-border-control); }
 .ui-rg__radio::after { content: ""; position: absolute; inset: 4px; border-radius: var(--tc-radius-full); background: var(--tc-accent); transform: scale(0); transition: transform var(--tc-duration-slow) var(--tc-ease-spring); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__radio::after { inset: 3.5px; }
+.ui-rg__radio::after { inset: 3.5px; }
 .ui-rg__choice[aria-checked="true"] .ui-rg__radio { box-shadow: inset 0 0 0 1.5px var(--tc-accent); }
 .ui-rg__choice[aria-checked="true"] .ui-rg__radio::after { transform: scale(1); }
 /* A segmented row (how sure): the seg pattern – a track with a raised thumb */
@@ -741,29 +739,29 @@ export class TcReflectionGate extends TcElement {
 .ui-rg__gaps-n { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 /* ----- The buttons: Button's ghost and primary recipes ----- */
 .ui-rg__foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__foot { padding: var(--tc-space-2-5) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-rg__foot { padding: var(--tc-space-2-5) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rg__btn { display: inline-flex; flex: none; align-items: center; justify-content: center; height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-rg__btn--ghost { margin-right: auto; color: var(--tc-action-ghost-fg); }
 [data-ui="rg"] .ui-rg__btn--ghost:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__btn--ghost { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-[data-ui="rg"]:where([data-look="clean"]) .ui-rg__btn--ghost:hover { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
+.ui-rg__btn--ghost { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
+[data-ui="rg"] .ui-rg__btn--ghost:hover { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-rg__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
 [data-ui="rg"] .ui-rg__btn--primary:hover { background: var(--tc-action-primary-bg-hover); }
 [data-ui="rg"] .ui-rg__btn--primary:active { background: var(--tc-action-primary-bg-active); }
 .ui-rg__btn:active { transform: scale(0.97); }
 /* ----- Done or skipped: one line, what was noted, the answer ----- */
 .ui-rg__card--result { gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__card--result { padding: var(--tc-space-3) var(--tc-space-5) var(--tc-space-4); }
+.ui-rg__card--result { padding: var(--tc-space-3) var(--tc-space-5) var(--tc-space-4); }
 .ui-rg__result { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; border-radius: var(--tc-radius-sm); animation: ui-rg-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-rg__badge { display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: var(--tc-radius-full); background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-rg__badge[data-phase="skipped"] { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
 .ui-rg__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__glyph { stroke-width: 1.7; }
+.ui-rg__glyph { stroke-width: 1.7; }
 .ui-rg__result-text { flex: 1; min-width: 0; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-rg__text-btn { flex: none; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 [data-ui="rg"] .ui-rg__text-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-rg__noted { display: grid; border-radius: var(--tc-radius-xl); box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rg__noted { border-radius: var(--tc-radius-md); box-shadow: var(--tc-shadow-raised); }
+.ui-rg__noted { border-radius: var(--tc-radius-md); box-shadow: var(--tc-shadow-raised); }
 .ui-rg__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-3); }
 .ui-rg__row + .ui-rg__row { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rg__row dt { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
@@ -776,7 +774,7 @@ export class TcReflectionGate extends TcElement {
   .ui-rg__pair { grid-template-columns: minmax(0, 1fr); }
   .ui-rg__row { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-0-5); }
   .ui-rg__body { padding-right: var(--tc-space-3-5); padding-left: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rg__body, :where([data-look="clean"], [data-look="clean"] *).ui-rg__bar { padding-right: var(--tc-space-4); padding-left: var(--tc-space-4); }
+  .ui-rg__body, .ui-rg__bar { padding-right: var(--tc-space-4); padding-left: var(--tc-space-4); }
 }
 @media (pointer: coarse) {
   .ui-rg__btn { height: var(--tc-control-h-lg); }

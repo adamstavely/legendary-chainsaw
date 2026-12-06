@@ -23,9 +23,9 @@ Rows that glide. When a list's rows are reordered, added or removed, each one mo
 
 1. **List** `[data-ui="lsm"]` – holds the rows, which stay your own elements
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `duration`; by default it follows `--tc-duration-slow`.
+A page can set `duration`; by default it follows `--tc-duration-slow`.
 
 ## Keyboard
 

@@ -31,7 +31,7 @@ const reduceQuery = () => (typeof matchMedia === "function" ? matchMedia("(prefe
  */
 export class TcLeadSourcing extends TcElement {
   static override ui = "ls";
-  static override looks = false;
+  static override scoped = false;
 
   /** Describes the scene to assistive tech (role="img"); without it the illustration is decorative and hidden */
   @property() accessor label: string | undefined = undefined;

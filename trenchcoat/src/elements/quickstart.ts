@@ -15,7 +15,7 @@ import { lucide } from "./internal/icons";
  *   · the language is the page's to own: tc-language-change ({ language }) is cancelable, and with `storage-key` the
  *     choice is remembered in localStorage (read and written inside try/catch)
  *   · the snippets are plain HTTP against `base-url` and `endpoint` – no SDK
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-quickstart base-url="https://api.example.com" .endpoint=${{ method: "POST", path: "/v1/records/search",
  *     body: { query: "travel policy" } }} api-key="sk-test-…"></tc-quickstart>
@@ -421,24 +421,8 @@ export class TcQuickstart extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="qks"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="qks"] {
+/* One quiet white card */
+[data-ui="qks"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -461,8 +445,7 @@ export class TcQuickstart extends TcElement {
 [data-ui="qks"] ol { margin: 0; padding: 0; list-style: none; }
 [data-ui="qks"] p, [data-ui="qks"] h4 { margin: 0; }
 [data-ui="qks"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="qks"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-qks__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="qks"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-qks__card { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); min-width: 0; }
 /* ----- Tabs ----- */
 .ui-qks__tabs { display: flex; gap: var(--tc-space-1); overflow-x: auto; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
@@ -470,7 +453,6 @@ export class TcQuickstart extends TcElement {
 .ui-qks__tab:hover { color: var(--tc-text-primary); }
 .ui-qks__tab[aria-selected="true"] { color: var(--tc-text-primary); }
 .ui-qks__tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto var(--tc-space-2) 0; height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-accent-solid); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-qks__tab[aria-selected="true"] { font-weight: var(--tc-font-weight-medium); }
 .ui-qks__tab:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); border-radius: var(--tc-radius-sm); }
 /* ----- Steps ----- */
 .ui-qks__steps { display: grid; gap: var(--tc-space-4); }
@@ -478,7 +460,6 @@ export class TcQuickstart extends TcElement {
 .ui-qks__num { display: grid; place-items: center; width: var(--tc-qks-num); height: var(--tc-qks-num); border-radius: var(--tc-radius-full); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-qks__step-body { display: grid; gap: var(--tc-space-2); min-width: 0; }
 .ui-qks__step-title { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-qks__step-title { font-weight: var(--tc-font-weight-medium); }
 .ui-qks__note { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 /* ----- Code ----- */
 .ui-qks__code { position: relative; min-width: 0; }

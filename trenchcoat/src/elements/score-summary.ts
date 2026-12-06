@@ -17,8 +17,7 @@ import "./sparkline";
  *   · the distribution is a bar per score; the bars are one tab stop (arrows move, Enter picks, Escape clears), and
  *     picking one fires tc-score-select – to filter the comments, say
  *   · `previous` or `trend` add the change ("Up 6 points from Q2") and a sparkline; `target` adds a marker
- * Standard is a gray tray with the header on it and the results on a white card; Clean is one white card, the header
- * its first row.
+ * One white card, the header its first row.
  *
  *   <tc-score-summary kind="nps" .responses=${[4, 2, 3, 5, 6, 9, 12, 30, 41, 58, 70]}></tc-score-summary>
  *
@@ -398,8 +397,8 @@ export class TcScoreSummary extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-ssm / inline-size;
 }
-/* Clean: no tray – one white card, the header its first row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ssm"] {
+/* No tray – one white card, the header its first row */
+[data-ui="ssm"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -415,7 +414,7 @@ export class TcScoreSummary extends TcElement {
 .ui-ssm__total { flex: none; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 /* ----- The card ----- */
 .ui-ssm__card { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ssm__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-ssm__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 /* ----- The score, the change and the sparkline; the meter beside them ----- */
 .ui-ssm__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--tc-space-3) var(--tc-space-6); }
 .ui-ssm__score { display: grid; gap: var(--tc-space-1); min-width: 0; }

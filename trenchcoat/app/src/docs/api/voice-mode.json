@@ -92,14 +92,6 @@
      "default": "{}",
      "description": "The line under the orb, per state and while muted",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -134,17 +126,11 @@
    "cssProperties": [
     {
      "name": "--tc-voice-mode-blink",
-     "value": "var(--tc-duration-reveal-slow)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-duration-reveal-slow)"
     },
     {
      "name": "--tc-voice-orb-accent",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent)"
     }
    ],
    "tokens": [
@@ -178,20 +164,17 @@
     "--tc-ease-in-out",
     "--tc-ease-move",
     "--tc-ease-standard",
-    "--tc-fill-hover",
     "--tc-fill-selected",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
     "--tc-hairline",
     "--tc-icon-muted",
     "--tc-line-height-normal",
-    "--tc-line-height-relaxed",
     "--tc-radius-2xs",
     "--tc-radius-md",
     "--tc-space-0-5",
@@ -200,14 +183,11 @@
     "--tc-space-2",
     "--tc-space-3",
     "--tc-space-4",
-    "--tc-space-5",
     "--tc-status-danger-bg",
     "--tc-status-danger-border",
     "--tc-status-danger-fg",
     "--tc-status-danger-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
@@ -217,9 +197,7 @@
     "--tc-title-font-size",
     "--tc-title-font-weight",
     "--tc-title-line-height",
-    "--tc-title-tracking",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-title-tracking"
    ]
   }
  ],
@@ -621,7 +599,7 @@
   "frames": [
    "requestAnimationFrame, cancelled (voice-orb)"
   ],
-  "animations": 2,
+  "animations": 1,
   "observers": [
    "IntersectionObserver (voice-orb)",
    "MutationObserver (voice-orb)",
@@ -654,7 +632,7 @@
   "windowed": false
  },
  "size": {
-  "min": 47557,
-  "gzip": 15312
+  "min": 42686,
+  "gzip": 14414
  }
 }

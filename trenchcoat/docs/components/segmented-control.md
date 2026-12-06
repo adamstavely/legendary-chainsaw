@@ -9,7 +9,7 @@
 Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 
 - **Element:** `<tc-segmented-control>`
-- **Size:** 10.7 KB gzip · 43.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,12 +59,10 @@ written to `values`, with `min` keeping that many on.
 4. **Badge** `.ui-seg__badge` – a small tinted tag, such as “Save 20%”
 5. **Toggle** `[multiple] .ui-seg__opt[aria-pressed="true"]` – with `multiple`, an option that's on, filled on its own
 
-## Looks
+## Appearance
 
-Standard is a gray tray with a white raised pill that glides and stretches to the picked option, and the picked
-label turns bold without shifting the layout. Clean defaults to separate quiet chips with the picked one filled, and
-glides faster. Both offer the underline variant for tabs; `variant="buttons"` only exists in Clean – Standard shows
-it as the tray.
+By default it is separate quiet chips with the picked one filled, which glides to the picked option. It also offers
+the underline variant for tabs, and `variant="buttons"`.
 
 ## Usage
 
@@ -186,7 +184,7 @@ export class SegmentedControlExample {
 | `options` | – | `SegmentOption[]` | `[]` | The options to switch between, in order – two to six read best |
 | `value` | `value` | `string \| undefined` | `undefined` | The picked value; unset picks the first enabled option. Changed by the user unless a tc-value-change listener calls preventDefault() |
 | `size` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height and text size of the control: "sm", "md" or "lg" |
-| `variant` | `variant` | `"buttons" \| "tray" \| "underline" \| undefined` | `undefined` | "tray", "underline" or "buttons" (Clean only – Standard shows it as "tray"). Unset: "tray" in Standard, "buttons" in Clean |
+| `variant` | `variant` | `"buttons" \| "tray" \| "underline" \| undefined` | `undefined` | "tray", "underline" or "buttons" (default "buttons") |
 | `fullWidth` | `full-width` | `boolean` | `false` | Fill the container with equal segments |
 | `kind` | `kind` | `"radio" \| "tabs"` | `"radio"` | "radio" (a radiogroup, the default) or "tabs" (a tablist that switches panels) |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every option off; the hidden form input is disabled too |
@@ -195,7 +193,6 @@ export class SegmentedControlExample {
 | `multiple` | `multiple` | `boolean` | `false` | Several options can be on at once: a group of toggle buttons, read from and written to `values` |
 | `values` | – | `string[]` | `[]` | With `multiple`: the options that are on. Changed by the user unless a tc-values-change listener calls preventDefault() |
 | `min` | `min` | `number` | `0` | With `multiple`: how many options must stay on – the last ones can't be turned off |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -208,21 +205,20 @@ export class SegmentedControlExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-segmented-control-h` | `var(--tc-control-h-md)` | standard, clean |
-| `--tc-segmented-control-px` | `var(--tc-control-px-md)` | standard, clean |
-| `--tc-segmented-control-fs` | `var(--tc-font-size-md)` | standard, clean |
-| `--tc-segmented-control-radius` | `var(--tc-seg-track-radius)` | standard |
-| `--tc-segmented-control-pad` | `var(--tc-seg-pad)` | standard, clean |
-| `--tc-segmented-control-icon` | `16px` | standard, clean |
-| `--tc-segmented-control-gap` | `8px` | standard, clean |
-| `--tc-segmented-control-lh` | `var(--tc-line-height-normal)` | clean |
-| `--tc-segmented-control-ring` | `3px` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-segmented-control-h` | `var(--tc-control-h-md)` |
+| `--tc-segmented-control-px` | `var(--tc-control-px-md)` |
+| `--tc-segmented-control-fs` | `var(--tc-font-size-md)` |
+| `--tc-segmented-control-lh` | `var(--tc-line-height-normal)` |
+| `--tc-segmented-control-icon` | `16px` |
+| `--tc-segmented-control-gap` | `8px` |
+| `--tc-segmented-control-pad` | `var(--tc-seg-pad)` |
+| `--tc-segmented-control-ring` | `3px` |
 
-#### Design tokens it reads (56)
+#### Design tokens it reads (47)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-selected`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-lg`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-segmented-control-fade-l`, `--tc-segmented-control-fade-r`, `--tc-segmented-control-min`, `--tc-space-1`, `--tc-space-1-5`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-selected`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-lg`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-segmented-control-fade-l`, `--tc-segmented-control-fade-r`, `--tc-segmented-control-min`, `--tc-space-1`, `--tc-space-1-5`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -461,7 +457,7 @@ toggle button, not pressed”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -509,16 +505,15 @@ toggle button, not pressed”.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 34.6 KB | 8.1 KB |
-| Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 24.0 KB | 7.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **43.7 KB** | **10.7 KB** |
-| With Lit – the first component on a page | 65.5 KB | 17.9 KB |
+| **Added to a page that already has Lit** | **31.6 KB** | **9.5 KB** |
+| With Lit – the first component on a page | 49.9 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -528,13 +523,13 @@ toggle button, not pressed”.
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 17 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of options replaced |
-| First on the page | 5.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.8 ms | options: first render, 353 nodes; update 0.4 ms |
-| 1,000 items | 50 ms | options: first render, 3,503 nodes; update 2.7 ms |
+| First on the page | 4.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | options: first render, 353 nodes; update 0.4 ms |
+| 1,000 items | 46 ms | options: first render, 3,503 nodes; update 3.2 ms |
 
-1,000 items of options: 50 ms, 3,503 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of options: 46 ms, 3,503 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

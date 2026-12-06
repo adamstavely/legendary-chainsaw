@@ -9,7 +9,7 @@
 An answer you can check claim by claim – where each came from (a source, the model's knowledge, an inference), how sure it is, and the strongest case against it
 
 - **Element:** `<tc-claim-answer>`
-- **Size:** 18.0 KB gzip · 64.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 59.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,13 +66,11 @@ analytical, predictive or opinion – so people know how much uncertainty to exp
 6. **Counter-position** `.ui-cla__counter` – the strongest case against the answer, folded
 7. **Caption** `.ui-cla__caption` – how many claims rest on a source or a medium, or what the pointer is on
 
-## Looks
+## Appearance
 
-Standard sets the answer on a white card in a gray tray, with the caption on the tray and the open claim on a light
-gray well. Clean is one white card: the caption is its last row under a hairline, the open claim is a raised card of
-its own and the key's buttons are smaller. Both use the same underlines – solid for sourced, dashed for model
-knowledge, dotted for inferred, double for the media types and wavy for the memory types – so the families read
-without colour, and the label names each type.
+One white card: the caption is its last row under a hairline, the open claim is a raised card of its own and the key's
+buttons are small. The underlines are solid for sourced, dashed for model knowledge, dotted for inferred, double for
+the media types and wavy for the memory types, so the families read without colour, and the label names each type.
 
 ## Usage
 
@@ -222,7 +220,6 @@ export class ClaimAnswerExample {
 | `counterLabel` | `counter-label` | `string` | `"Strongest case against"` | The counter-position's toggle |
 | `verifyLabel` | `verify-label` | `string` | `"Send to verification"` | The button that sends a claim to verification |
 | `queuedLabel` | `queued-label` | `string` | `"In verification queue"` | What that button says once the claim is queued |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -232,9 +229,9 @@ export class ClaimAnswerExample {
 | `tc-queued-change` | – | Yes | "Send to verification" was pressed; detail `{ queued, claim }` (ClaimQueuedChange) – the ids in the queue after it. Cancelable. |
 | `tc-verify` | – | No | A claim was sent to verification (after tc-queued-change, whether or not that was prevented); detail `{ claim, sources }` (ClaimVerifyDetail) |
 
-#### Design tokens it reads (90)
+#### Design tokens it reads (82)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-claim-answer-bg`, `--tc-claim-answer-fg`, `--tc-claim-answer-line`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-source-grounded-bg`, `--tc-source-grounded-fg`, `--tc-source-inferred-bg`, `--tc-source-inferred-fg`, `--tc-source-media-bg`, `--tc-source-media-fg`, `--tc-source-memory-bg`, `--tc-source-memory-fg`, `--tc-source-model-bg`, `--tc-source-model-fg`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-claim-answer-bg`, `--tc-claim-answer-fg`, `--tc-claim-answer-line`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-source-grounded-bg`, `--tc-source-grounded-fg`, `--tc-source-inferred-bg`, `--tc-source-inferred-fg`, `--tc-source-media-bg`, `--tc-source-media-fg`, `--tc-source-memory-bg`, `--tc-source-memory-fg`, `--tc-source-model-bg`, `--tc-source-model-fg`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -440,7 +437,7 @@ Each source's freshness badge says, for example, “Aging source, observed 5 mon
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -482,25 +479,24 @@ Each source's freshness badge says, for example, “Aging source, observed 5 mon
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 36.3 KB | 10.3 KB |
-| Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 33.5 KB | 9.8 KB |
+| Lit · the library every element is built on, the parts it uses | 16.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/source-line` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| [validity-badge](validity-badge.md) · Element it renders | 17.8 KB | – |
-| **Added to a page that already has Lit** | **64.6 KB** | **18.2 KB** |
-| With Lit – the first component on a page | 85.3 KB | 24.9 KB |
+| [validity-badge](validity-badge.md) · Element it renders | 17.3 KB | – |
+| **Added to a page that already has Lit** | **59.7 KB** | **17.1 KB** |
+| With Lit – the first component on a page | 77.0 KB | 23.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -508,13 +504,13 @@ Each source's freshness badge says, for example, “Aging source, observed 5 mon
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 101 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 101 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of claims replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | claims: first render, 338 nodes; update 1.1 ms |
-| 1,000 items | 34 ms | claims: first render, 2,705 nodes; update 3.9 ms |
+| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.4 ms | claims: first render, 338 nodes; update 0.3 ms |
+| 1,000 items | 21 ms | claims: first render, 2,705 nodes; update 4.9 ms |
 
-1,000 items of claims: 34 ms, 2,705 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of claims: 21 ms, 2,705 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

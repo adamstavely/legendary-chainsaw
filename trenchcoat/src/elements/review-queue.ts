@@ -16,7 +16,7 @@ import { ModalController } from "./internal/modal";
  *     or previous item; S skips; U undoes the last submit; N goes to the note; ? lists the keys
  *   · progress reads "12 of 40 · 3 skipped" with a bar; when every item is done, "Review skipped" goes back to them
  *   · a submit fires a cancelable tc-grade ({ id, grades, verdict, note }); prevented, the item stays open
- * Standard: the header and progress on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header and progress its first row.
  *
  *   <tc-review-queue .items=${items} .criteria=${criteria} @tc-grade=${save}></tc-review-queue>
  */
@@ -591,7 +591,7 @@ export class TcReviewQueue extends TcElement {
       <dialog
         class="ui-rvq__dialog"
         aria-labelledby=${`${this.uid}-dlg`}
-        data-look=${this.resolvedLook}
+        data-tc
         @cancel=${(e: Event) => {
           e.preventDefault();
           this.keysOpen = false;
@@ -635,7 +635,7 @@ export class TcReviewQueue extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-rvq / inline-size;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rvq"] { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="rvq"] { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="rvq"] *, [data-ui="rvq"] *::before, [data-ui="rvq"] *::after, .ui-rvq__dialog * { box-sizing: border-box; }
 [data-ui="rvq"] :is(ol, p, h4, h2), .ui-rvq__dialog :is(p, h2) { margin: 0; padding: 0; }
 :where([data-ui="rvq"]) button, :where(.ui-rvq__dialog) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -644,14 +644,14 @@ export class TcReviewQueue extends TcElement {
 .ui-rvq__card:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="rvq"] button:disabled { cursor: default; color: var(--tc-text-disabled); }
 .ui-rvq__glyph { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rvq__glyph { stroke-width: 1.6; }
+.ui-rvq__glyph { stroke-width: 1.6; }
 /* ----- The header's progress ----- */
 .ui-rvq__progress { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-2); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-rvq__bar { display: block; width: 72px; height: 6px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-default); }
 .ui-rvq__bar-fill { display: block; height: 100%; background: var(--tc-accent); transition: inline-size var(--tc-duration-base) var(--tc-ease-move); }
 /* ----- The card ----- */
 .ui-rvq__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rvq__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-rvq__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-rvq__empty { padding: var(--tc-space-6) var(--tc-space-4); color: var(--tc-text-muted); text-align: center; }
 .ui-rvq__nav { display: flex; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-2) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rvq__pos { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
@@ -665,7 +665,7 @@ export class TcReviewQueue extends TcElement {
 .ui-rvq__blocks[data-ref="yes"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); }
 .ui-rvq__block { display: grid; align-content: start; gap: var(--tc-space-1); min-width: 0; }
 .ui-rvq__label { display: block; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rvq__label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-rvq__label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-rvq__optional { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); text-transform: none; letter-spacing: normal; }
 .ui-rvq__text { max-height: var(--tc-rvq-text-h); overflow: auto; padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-surface-well); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ui-rvq__block[data-kind="reference"] .ui-rvq__text { box-shadow: inset 2px 0 0 var(--tc-status-success-solid); }

@@ -46,12 +46,12 @@ lay out by hand and pan and zoom.
 7. **Step actions** `.ui-flb__actions` – move up, move down and remove, shown on hover
 8. **Undo, Redo and Test run** `.ui-flb__tools`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The step picker floats in the same look. Each kind's icon has its own colour – `--tc-flb-trigger`, `--tc-flb-llm`, `--tc-flb-tool`,
-`--tc-flb-condition`, `--tc-flb-approval`, `--tc-flb-output` and `--tc-flb-wait` – and `--tc-flb-step-w`,
-`--tc-flb-link-h` and `--tc-flb-line` size the cards and the lines. Narrower than 520 px, an If / else's paths stack.
+One white card with the header as its first row. The step picker floats in the same style. Each kind's icon has its
+own colour – `--tc-flb-trigger`, `--tc-flb-llm`, `--tc-flb-tool`, `--tc-flb-condition`, `--tc-flb-approval`,
+`--tc-flb-output` and `--tc-flb-wait` – and `--tc-flb-step-w`, `--tc-flb-link-h` and `--tc-flb-line` size the cards
+and the lines. Narrower than 520 px, an If / else's paths stack.
 
 ## Keyboard
 

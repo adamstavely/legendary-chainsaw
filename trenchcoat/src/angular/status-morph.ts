@@ -31,8 +31,4 @@ export class StatusMorph {
   @Input() set labels(v: TcStatusMorph["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcStatusMorph["look"]) {
-    this.#el.look = v;
-  }
 }

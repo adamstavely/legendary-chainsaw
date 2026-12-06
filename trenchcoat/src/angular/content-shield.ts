@@ -39,10 +39,6 @@ export class ContentShield {
   @Input() set labels(v: TcContentShield["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcContentShield["look"]) {
-    this.#el.look = v;
-  }
   /**
    * It was revealed or hidden ({ revealed }: ContentShieldRevealedChange); cancelable – prevented, `revealed` stays as it was
    * Types $event; the element dispatches the event itself.

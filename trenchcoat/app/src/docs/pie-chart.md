@@ -39,13 +39,13 @@ total counting up with them; the pointed-at slice lifts out. Ported from ztd-cha
 5. **Legend** `.tc-pie__swatch` – a donut's key: each item's ink, name and share
 6. **Tooltip** `.tc-chart__tip` – the item's value and share
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, `--tc-plot-ink-1` … `-6` for
-categories, `--tc-plot-grid` for grid lines. Values are written in the text inks, beside marks rather than on them, so
-they stay legible whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and
+`--tc-plot-rest` for emphasis, `--tc-plot-ink-1` … `-6` for categories, `--tc-plot-grid` for grid lines. Values are
+written in the text inks, beside marks rather than on them, so they stay legible whatever the inks are. `still` (or
+the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

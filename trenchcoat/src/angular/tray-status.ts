@@ -31,8 +31,4 @@ export class TrayStatus {
   @Input() set label(v: TcTrayStatus["label"]) {
     this.#el.label = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcTrayStatus["look"]) {
-    this.#el.look = v;
-  }
 }

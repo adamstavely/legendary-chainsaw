@@ -66,7 +66,7 @@
      "attribute": "done-style",
      "type": "ProgressDoneStyle",
      "default": "\"strike\"",
-     "description": "How done steps look: \"strike\" draws a line through them, \"plain\" only grays them",
+     "description": "How done steps are drawn: \"strike\" draws a line through them, \"plain\" only grays them",
      "readonly": false
     },
     {
@@ -74,7 +74,7 @@
      "attribute": "fit",
      "type": "ProgressFit",
      "default": "\"compact\"",
-     "description": "The card's width: \"compact\" (up to 360 px), \"wide\" (up to 560 px) or \"fill\" (no maximum)",
+     "description": "The card's width: \"compact\" (up to 340 px), \"wide\" (up to 560 px) or \"fill\" (no maximum)",
      "readonly": false
     },
     {
@@ -123,14 +123,6 @@
      "type": "boolean",
      "default": "false",
      "description": "Shows a Close button in the header (fires tc-close)",
-     "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     },
     {
@@ -629,7 +621,7 @@
   "windowed": false
  },
  "size": {
-  "min": 46965,
-  "gzip": 13311
+  "min": 41570,
+  "gzip": 12450
  }
 }

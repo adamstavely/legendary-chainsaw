@@ -23,8 +23,8 @@ const BRANCHES: BranchItem[] = [
   { name: "fix/sample-export", kind: "local", ahead: 1 },
   { name: "origin/main", kind: "remote" },
 ];
-const make = (look: "standard" | "clean" = "standard", inline = false) =>
-  fixture<TcBranchSwitcher>(html`<tc-branch-switcher look=${look} ?inline=${inline} current="feature/booking-calendar" base="main" .branches=${BRANCHES} .now=${NOW}></tc-branch-switcher>`);
+const make = (inline = false) =>
+  fixture<TcBranchSwitcher>(html`<tc-branch-switcher ?inline=${inline} current="feature/booking-calendar" base="main" .branches=${BRANCHES} .now=${NOW}></tc-branch-switcher>`);
 const trigger = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-brsw__trigger")!;
 const filter = (el: Element) => el.querySelector<HTMLInputElement>(".ui-brsw__filter")!;
 const names = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-brsw__option")].map((o) => o.dataset.name ?? "create");
@@ -35,19 +35,17 @@ const type = (input: HTMLInputElement, value: string) => {
 };
 
 describe("tc-branch-switcher", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the trigger names the branch with its counts`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("brsw");
-      expect(el.dataset.look).toBe(look);
-      const t = trigger(el);
-      expect(t.querySelector(".ui-brsw__current")!.textContent).toBe("feature/booking-calendar");
-      expect(t.querySelector(".ui-brsw__counts")!.textContent).toBe("↑2↓5");
-      expect(t.textContent).toContain("2 ahead, 5 behind of main, uncommitted changes, Change branch");
-      expect(t.getAttribute("aria-expanded")).toBe("false");
-      expect(el.querySelector(".ui-brsw__pop")).toBeNull();
-    });
-  }
+  test(`the trigger names the branch with its counts`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("brsw");
+    expect(el.dataset.tc).toBe("");
+    const t = trigger(el);
+    expect(t.querySelector(".ui-brsw__current")!.textContent).toBe("feature/booking-calendar");
+    expect(t.querySelector(".ui-brsw__counts")!.textContent).toBe("↑2↓5");
+    expect(t.textContent).toContain("2 ahead, 5 behind of main, uncommitted changes, Change branch");
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    expect(el.querySelector(".ui-brsw__pop")).toBeNull();
+  });
 
   test("times and counts follow locale and labels; a date from another year shows its year", async () => {
     const branches: BranchItem[] = [
@@ -103,7 +101,7 @@ describe("tc-branch-switcher", () => {
   });
 
   test("a prevented tc-current-change keeps the branch", async () => {
-    const el = await make("standard", true);
+    const el = await make(true);
     el.addEventListener("tc-current-change", (e) => e.preventDefault());
     (el.querySelector('[data-name="main"]') as HTMLElement).click();
     await settle();
@@ -120,7 +118,7 @@ describe("tc-branch-switcher", () => {
   });
 
   test("the filter narrows the list and offers to create a new name from the base", async () => {
-    const el = await make("standard", true);
+    const el = await make(true);
     const queries: string[] = [];
     el.addEventListener("tc-query-change", (e) => queries.push((e as CustomEvent).detail.query));
     type(filter(el), "main");
@@ -144,7 +142,7 @@ describe("tc-branch-switcher", () => {
   });
 
   test("a prevented tc-query-change keeps the text; nothing matching says so", async () => {
-    const el = await make("standard", true);
+    const el = await make(true);
     el.addEventListener("tc-query-change", (e) => e.preventDefault(), { once: true });
     type(filter(el), "ma");
     await settle();
@@ -176,7 +174,7 @@ describe("tc-branch-switcher", () => {
   });
 
   test("a local branch with a prefix doesn't hide Create; a remote one under its local name does", async () => {
-    const el = await make("standard", true);
+    const el = await make(true);
     el.branches = [{ name: "feature/login", kind: "local" }, { name: "origin/fix", kind: "remote" }];
     type(filter(el), "login");
     await settle();
@@ -187,14 +185,14 @@ describe("tc-branch-switcher", () => {
   });
 
   test("typed text with {base} or $ stays as typed in the Create label", async () => {
-    const el = await make("standard", true);
+    const el = await make(true);
     type(filter(el), "{base}$&");
     await settle();
     expect(el.querySelector(".ui-brsw__create")!.textContent!.trim()).toBe("Create branch “{base}$&” from main");
   });
 
   test("option ids stay unique when branches come and go", async () => {
-    const el = await make("standard", true);
+    const el = await make(true);
     el.branches = [{ name: "a", kind: "local" }, { name: "b", kind: "local" }];
     await settle();
     el.branches = [{ name: "b", kind: "local" }, { name: "c", kind: "local" }, { name: "d", kind: "local" }];
@@ -219,7 +217,7 @@ describe("tc-branch-switcher", () => {
   });
 
   test("inline draws the list in place without a trigger", async () => {
-    const el = await make("clean", true);
+    const el = await make(true);
     expect(el.querySelector(".ui-brsw__trigger")).toBeNull();
     expect(el.querySelector(".ui-brsw__pop")).toBeNull();
     expect(names(el)).toHaveLength(4);
@@ -253,10 +251,10 @@ describe("tc-branch-switcher", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, open or inline`, async () => {
+    test(`axe (${theme}): no violations, open or inline`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; width: 380px`;
-      wrap.innerHTML = `<tc-branch-switcher look="standard"></tc-branch-switcher><tc-branch-switcher look="clean" inline heading="Pick"></tc-branch-switcher>`;
+      wrap.innerHTML = `<tc-branch-switcher></tc-branch-switcher><tc-branch-switcher inline heading="Pick"></tc-branch-switcher>`;
       const els = [...wrap.querySelectorAll<TcBranchSwitcher>("tc-branch-switcher")];
       for (const el of els) Object.assign(el, { branches: BRANCHES, current: "feature/booking-calendar", now: NOW });
       els[1].query = "ma";

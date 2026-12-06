@@ -253,7 +253,7 @@ const css = /* css */ `
  */
 export class TcIntegrationGrid extends TcElement {
   static override ui = "ig";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Up to 22 logos, filled row by row around the centre tile – defaults to a set of well-known tools */

@@ -1,6 +1,6 @@
 /*
  * <tc-investment-balance> in real browsers: shares per tier, over- and under-invested flags, the computed and
- * overridden finding, totals, selecting a tier, the listbox keyboard, the React wrapper and axe in both looks and
+ * overridden finding, totals, selecting a tier, the listbox keyboard, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -25,24 +25,22 @@ const TIERS: InvestmentTier[] = [
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
 const flags = (el: Element, id: string) => [...row(el, id).querySelectorAll<HTMLElement>(".ui-invb__measure")].map((m) => m.dataset.mark);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") => fixture<TcInvestmentBalance>(html`<tc-investment-balance look=${look} locale="en-US" .tiers=${TIERS}></tc-investment-balance>`);
+const make = () => fixture<TcInvestmentBalance>(html`<tc-investment-balance locale="en-US" .tiers=${TIERS}></tc-investment-balance>`);
 
 describe("tc-investment-balance", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a listbox with an option per tier, one tab stop, shares in text and bars`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("invb");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="listbox"]')!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Investment vs priority");
-      expect(list.querySelectorAll('[role="option"]')).toHaveLength(3);
-      expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      const pcts = [...row(el, "p1").querySelectorAll(".ui-invb__pct")].map((p) => p.textContent);
-      expect(pcts).toEqual(["10%", "40%", "10%"]);
-      expect(row(el, "p1").querySelector('[data-kind="budget"] .ui-invb__num')!.textContent).toBe("$4M");
-      expect(row(el, "p1").querySelector<HTMLElement>('[data-kind="budget"] .ui-invb__fill')!.style.inlineSize).toBe("40%");
-    });
-  }
+  test(`a listbox with an option per tier, one tab stop, shares in text and bars`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("invb");
+    expect(el.dataset.tc).toBe("");
+    const list = el.querySelector('[role="listbox"]')!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Investment vs priority");
+    expect(list.querySelectorAll('[role="option"]')).toHaveLength(3);
+    expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    const pcts = [...row(el, "p1").querySelectorAll(".ui-invb__pct")].map((p) => p.textContent);
+    expect(pcts).toEqual(["10%", "40%", "10%"]);
+    expect(row(el, "p1").querySelector('[data-kind="budget"] .ui-invb__num')!.textContent).toBe("$4M");
+    expect(row(el, "p1").querySelector<HTMLElement>('[data-kind="budget"] .ui-invb__fill')!.style.inlineSize).toBe("40%");
+  });
 
   test("flags: over and under by the threshold, in words; the finding names the biggest gap; totals add up", async () => {
     const el = await make();
@@ -168,10 +166,10 @@ describe("tc-investment-balance", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-investment-balance .tiers=${TIERS} selected="p1"></tc-investment-balance>
-        <tc-investment-balance look="clean" .tiers=${TIERS}></tc-investment-balance>
+        <tc-investment-balance .tiers=${TIERS}></tc-investment-balance>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

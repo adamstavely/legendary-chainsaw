@@ -9,7 +9,7 @@
 Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
 
 - **Element:** `<tc-image-grid>`
-- **Size:** 15.8 KB gzip · 56.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 50.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ each other with a divider to drag between them. The app can put its own state on
 5. **Alt text** `.ui-igrid__alt` – the image's description, with a button to edit it
 6. **Summary** `.ui-igrid__foot` – “4 images · 1 needs alt text”, or the comparison and its Swap and Done
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the grid on a white card below it and the summary on the tray under that.
-Clean drops the tray: one white card whose first row is the header and whose last row holds the summary. Both use the same tiles, shimmer and compare view.
-Both stop at 560 px wide; set `fill` to let the grid take its container's whole width, for a gallery page or a wide pane.
+One white card whose first row is the header and whose last row holds the summary. It stops at 560 px wide; set `fill`
+to let the grid take its container's whole width, for a gallery page or a wide pane.
 
 ## Usage
 
@@ -192,7 +191,6 @@ export class ImageGridExample {
 | `split` | `split` | `number` | `50` | Where the compare divider is: 0–100, percent from the left |
 | `openable` | `openable` | `boolean` | `false` | Done tiles open: clicking the image, or Space or O on the tile, fires tc-open (for a viewer or a detail pane) |
 | `fill` | `fill` | `boolean` | `false` | Grow to the container's width instead of stopping at 560px |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -211,16 +209,16 @@ export class ImageGridExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-image-grid-well` | `var(--tc-fill-subtle)` | standard, clean |
-| `--tc-image-grid-cols` | `2` | not set – this fallback applies |
-| `--tc-image-grid-ratio` | `1` | not set – this fallback applies |
-| `--tc-image-grid-split` | `50%` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-image-grid-well` | `var(--tc-fill-subtle)` |
+| `--tc-image-grid-cols` | `2` – not set; this fallback applies |
+| `--tc-image-grid-ratio` | `1` – not set; this fallback applies |
+| `--tc-image-grid-split` | `50%` – not set; this fallback applies |
 
-#### Design tokens it reads (96)
+#### Design tokens it reads (91)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-gray-0`, `--tc-hairline`, `--tc-icon-muted`, `--tc-image-grid-badge`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xl`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-color-strong`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-gray-0`, `--tc-hairline`, `--tc-icon-muted`, `--tc-image-grid-badge`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-color-strong`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`
 
 ## Frameworks
 
@@ -443,7 +441,7 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -491,19 +489,18 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 45.6 KB | 12.6 KB |
-| Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 41.3 KB | 12.2 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **56.7 KB** | **15.9 KB** |
-| With Lit – the first component on a page | 79.8 KB | 23.5 KB |
+| **Added to a page that already has Lit** | **50.8 KB** | **15.0 KB** |
+| With Lit – the first component on a page | 70.5 KB | 21.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -513,11 +510,11 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 | --- | --- | --- |
 | First render | **1.3 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of tiles replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | tiles: first render, 1,197 nodes; update 1.3 ms |
-| 1,000 items | 141 ms | tiles: first render, 11,772 nodes; update 7.4 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | tiles: first render, 1,197 nodes; update 1.0 ms |
+| 1,000 items | 135 ms | tiles: first render, 11,772 nodes; update 7.5 ms |
 
-1,000 items of tiles: 141 ms. It renders every item, so a first render passes 50 ms (a long task) at about 350 items – page or filter longer lists.
+1,000 items of tiles: 135 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

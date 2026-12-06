@@ -31,7 +31,7 @@ const PARTICLES = [0, 45, 90, 135, 180, 225, 270, 315];
  */
 export class TcLikeBurst extends TcElement {
   static override ui = "lkb";
-  static override looks = false;
+  static override scoped = false;
 
   /** On (liked) or off */
   @property({ type: Boolean, reflect: true }) accessor pressed = false;

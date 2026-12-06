@@ -40,10 +40,9 @@ Nothing in it is about money or scores: `metric`, `format`, `unit` and `labels` 
 7. **Where it clusters** `.ui-anc__chips` – topics or places with their share
 8. **Actions** `.ui-anc__actions` – the remedies, Investigate and Mark as expected; a confirmation; or Undo
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The open status, the off-by percentage and the cause bars use the danger status colours; once the
+One white card with the header as its first row. The open status, the off-by percentage and the cause bars use the danger status colours; once the
 card is marked as expected or an action has run, the pill goes quiet and the card folds to one line with Undo. The
 first action is the primary button; an action with `tone: "danger"` has a red confirm button.
 

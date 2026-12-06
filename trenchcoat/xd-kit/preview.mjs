@@ -1,7 +1,7 @@
 // Draws extracted components back as SVG, beside a screenshot of the real thing, so the kit can be checked without XD.
 // The SVG follows XD's rules where they differ from the web's: one drop shadow per shape, point text placed by its
 // baseline, area text wrapped in its box.
-//   node xd-kit/preview.mjs <slug> [variant]     → xd-kit/.preview/<slug>.<variant>.html (variant: standard-light …)
+//   node xd-kit/preview.mjs <slug> [variant]     → xd-kit/.preview/<slug>.<variant>.html (variant: light or dark)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

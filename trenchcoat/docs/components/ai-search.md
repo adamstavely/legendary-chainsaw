@@ -9,7 +9,7 @@
 One search box with an AI mode – recent and suggested searches as you type, a multi-line prompt with example prompts in AI mode, Search within file contents, removable scope chips, Clear and ⌘K
 
 - **Element:** `<tc-ai-search>`
-- **Size:** 14.5 KB gzip · 58.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 54.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,12 +58,11 @@ Every submit says what to search for, in which mode, whether to look inside file
 5. **Examples** `.ui-aisr__examples` – prompts to start from, inside the card in AI mode
 6. **Switches** `.ui-aisr__opts` – AI mode and Search within file contents, with the keys that send on the right
 
-## Looks
+## Appearance
 
-Standard is a white search card on a gray tray, with the switches on the tray below it; its suggestions are a menu card
-on a tray too. Clean is one white card with the switches as its last row, below a divider, and one menu for the
-suggestions. Focus rings the whole card rather than the input. The keys hint on the right of the switches and the ⌘K
-chips go when the search is narrower than about 460 px.
+One white card with the switches as its last row, below a divider, and one menu for the suggestions. Focus rings the
+whole card rather than the input. The keys hint on the right of the switches and the ⌘K chips go when the search is
+narrower than about 460 px.
 
 ## Usage
 
@@ -184,7 +183,6 @@ export class AiSearchExample {
 | `aiLabel` | `ai-label` | `string` | `"AI mode"` | The AI mode switch's label |
 | `contentsLabel` | `contents-label` | `string` | `"Search within file contents"` | The contents switch's label |
 | `hotkey` | – | `string \| false` | `"mod+k"` | Focuses the field from anywhere ("mod+k" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off. The newest element on a combination takes it; the others hide their hint |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -196,9 +194,9 @@ export class AiSearchExample {
 | `tc-query-change` | – | Yes | The text changed ({ query }: AiSearchQueryChange); cancelable – prevented, `value` stays as it was |
 | `tc-scope-remove` | – | Yes | A scope chip was removed ({ id }: AiSearchScopeRemove); cancelable – prevented, `scopes` stays as it was |
 
-#### Design tokens it reads (85)
+#### Design tokens it reads (80)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-font-size`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-halo`, `--tc-focus-halo-width`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-font-size`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-halo`, `--tc-focus-halo-width`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-violet-fg`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -398,7 +396,7 @@ Files”. Searching, asking, switching mode and removing a scope are confirmed i
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -447,21 +445,20 @@ Files”. Searching, asking, switching mode and removing a scope are confirmed i
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.9 KB | 7.2 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.8 KB | 7.0 KB |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [checkbox](checkbox.md) · Element it renders | 5.6 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **58.5 KB** | **14.6 KB** |
-| With Lit – the first component on a page | 78.8 KB | 21.1 KB |
+| **Added to a page that already has Lit** | **54.9 KB** | **13.9 KB** |
+| With Lit – the first component on a page | 71.6 KB | 19.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -470,10 +467,10 @@ Files”. Searching, asking, switching mode and removing a scope are confirmed i
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.9 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of suggestions replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | suggestions: first render, 37 nodes; update 0.1 ms |
-| 1,000 items | 0.6 ms | suggestions: first render, 37 nodes; update 0.1 ms |
+| Typical update | **0.2 ms** | one item of suggestions replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | suggestions: first render, 37 nodes; update 0.0 ms |
+| 1,000 items | 1.0 ms | suggestions: first render, 37 nodes; update 0.1 ms |
 
 What it renders doesn't grow with suggestions (tested to 1,000 items).
 

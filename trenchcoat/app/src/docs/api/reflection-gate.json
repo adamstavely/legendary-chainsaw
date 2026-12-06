@@ -92,14 +92,6 @@
      "default": "{}",
      "description": "Any of the gate's texts, to change the wording or the language",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -148,7 +140,6 @@
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
     "--tc-border-control",
-    "--tc-border-control-hover",
     "--tc-border-default",
     "--tc-border-subtle",
     "--tc-caption-color",
@@ -674,7 +665,7 @@
   "windowed": false
  },
  "size": {
-  "min": 46897,
-  "gzip": 13269
+  "min": 44174,
+  "gzip": 12737
  }
 }

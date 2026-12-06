@@ -36,14 +36,12 @@ the composer at the bottom. Times read “4min ago” and stay current while the
 5. **Run edit** `.ui-cp__actions` – Run edit, or “Edit applied” with Undo
 6. **Composer** `.ui-cp__composer` – your avatar, the field and Send
 
-## Looks
+## Appearance
 
-Standard puts the heading and the composer on a gray tray with the feed on a white card between them; the filters are
-a segmented track with a raised thumb and Run edit looks like a secondary button. Clean is one white card with
-hairline shadows: the filters are separate buttons, the composer is the card's last row under a hairline, Run edit is
-the white button with a hairline shadow and a play glyph, and “Running…” shimmers. In both, Resolve shows on hover
-(always on touch screens) and a resolved comment is struck through. Avatars are 24 px in Standard and 20 px in Clean,
-where `/edit` is a small gray tag – the same as in `comment-thread`.
+One white card with hairline shadows: the filters are separate buttons, the composer is the card's last row under a
+hairline, Run edit is the white button with a hairline shadow and a play glyph, and “Running…” shimmers. Resolve shows
+on hover (always on touch screens) and a resolved comment is struck through. Avatars are 20 px, and `/edit` is a small
+gray tag – the same as in `comment-thread`.
 
 ## Keyboard
 

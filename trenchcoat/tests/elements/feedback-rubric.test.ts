@@ -1,7 +1,7 @@
 /*
  * <tc-feedback-rubric> in real browsers: the criteria as radio groups (APG), the failure types, the correction editor,
  * the payload, Send with its check of required scores, sent and editing again, controlled use, the wrapper, axe in
- * both looks and themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -24,63 +24,61 @@ const radios = (el: Element, id: string) => [...group(el, id).querySelectorAll<H
 const chips = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-fbr__chip")];
 
 describe("tc-feedback-rubric", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; the answer, a scale per criterion, the failure types, the correction button`, async () => {
-      const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric look=${look} .answer=${ANSWER}></tc-feedback-rubric>`);
-      expect(el.dataset.ui).toBe("fbr");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("block");
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Rate this answer");
-      expect(el.querySelector(".ui-fbr__card")!.getAttribute("role")).toBe("group");
-      expect(el.querySelector(".ui-fbr__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(text(el.querySelector(".ui-fbr__quote"))).toBe(ANSWER);
-      expect(text(el.querySelector(".ui-fbr__progress"))).toBe("0 of 3 scored");
-      const groups = [...el.querySelectorAll('[role="radiogroup"]')];
-      expect(groups.map((g) => document.getElementById(g.getAttribute("aria-labelledby")!)!.textContent)).toEqual(FEEDBACK_CRITERIA.map((c) => c.label));
-      expect(document.getElementById(groups[0].getAttribute("aria-describedby")!)!.textContent).toBe("Is everything it says true?");
-      expect(groups[0].getAttribute("aria-required")).toBe("true");
-      expect(radios(el, "accuracy").map((r) => text(r))).toEqual(["1, Poor", "2, Weak", "3, Fair", "4, Good", "5, Excellent"]);
-      expect(chips(el).map((c) => c.textContent!.trim())).toEqual(FEEDBACK_FAILURES.map((f) => f.label));
-      expect(el.querySelector(".ui-fbr__chips")!.getAttribute("role")).toBe("group");
-      expect(text(el.querySelector(".ui-fbr__start"))).toBe("Write the answer it should have been");
-      expect(el.querySelector("textarea")).toBeNull();
-    });
+  test(`the host is the root; the answer, a scale per criterion, the failure types, the correction button`, async () => {
+    const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric .answer=${ANSWER}></tc-feedback-rubric>`);
+    expect(el.dataset.ui).toBe("fbr");
+    expect(el.dataset.tc).toBe("");
+    expect(getComputedStyle(el).display).toBe("block");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Rate this answer");
+    expect(el.querySelector(".ui-fbr__card")!.getAttribute("role")).toBe("group");
+    expect(el.querySelector(".ui-fbr__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(text(el.querySelector(".ui-fbr__quote"))).toBe(ANSWER);
+    expect(text(el.querySelector(".ui-fbr__progress"))).toBe("0 of 3 scored");
+    const groups = [...el.querySelectorAll('[role="radiogroup"]')];
+    expect(groups.map((g) => document.getElementById(g.getAttribute("aria-labelledby")!)!.textContent)).toEqual(FEEDBACK_CRITERIA.map((c) => c.label));
+    expect(document.getElementById(groups[0].getAttribute("aria-describedby")!)!.textContent).toBe("Is everything it says true?");
+    expect(groups[0].getAttribute("aria-required")).toBe("true");
+    expect(radios(el, "accuracy").map((r) => text(r))).toEqual(["1, Poor", "2, Weak", "3, Fair", "4, Good", "5, Excellent"]);
+    expect(chips(el).map((c) => c.textContent!.trim())).toEqual(FEEDBACK_FAILURES.map((f) => f.label));
+    expect(el.querySelector(".ui-fbr__chips")!.getAttribute("role")).toBe("group");
+    expect(text(el.querySelector(".ui-fbr__start"))).toBe("Write the answer it should have been");
+    expect(el.querySelector("textarea")).toBeNull();
+  });
 
-    test(`${look}: a scale is an APG radio group – one tab stop; arrows, Home and End move and pick, wrapping`, async () => {
-      const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric look=${look}></tc-feedback-rubric>`);
-      const values: FeedbackRating[] = [];
-      el.addEventListener("tc-value-change", (e) => values.push((e as CustomEvent<FeedbackRubricValueChange>).detail.value));
-      expect(radios(el, "tone").map((r) => r.tabIndex)).toEqual([0, -1, -1, -1, -1]);
-      radios(el, "tone")[0].focus();
-      key(radios(el, "tone")[0], "ArrowRight");
-      await settle();
-      // Nothing picked yet: the first arrow picks the first level
-      expect(el.value.scores.tone).toBe(1);
-      key(document.activeElement!, "ArrowRight");
-      key(document.activeElement!, "ArrowDown");
-      await settle();
-      expect(el.value.scores.tone).toBe(3);
-      expect(document.activeElement).toBe(radios(el, "tone")[2]);
-      expect(radios(el, "tone").map((r) => r.getAttribute("aria-checked"))).toEqual(["false", "false", "true", "false", "false"]);
-      expect(radios(el, "tone").map((r) => r.tabIndex)).toEqual([-1, -1, 0, -1, -1]);
-      expect(text(group(el, "tone").parentElement!.querySelector(".ui-fbr__level-word"))).toBe("Fair");
-      key(document.activeElement!, "End");
-      await settle();
-      expect(el.value.scores.tone).toBe(5);
-      key(document.activeElement!, "ArrowRight");
-      await settle();
-      expect(el.value.scores.tone).toBe(1);
-      key(document.activeElement!, "ArrowLeft");
-      await settle();
-      expect(el.value.scores.tone).toBe(5);
-      key(document.activeElement!, "Home");
-      await settle();
-      radios(el, "accuracy")[3].click();
-      await settle();
-      expect(values.map((v) => v.scores)).toEqual([{ tone: 1 }, { tone: 2 }, { tone: 3 }, { tone: 5 }, { tone: 1 }, { tone: 5 }, { tone: 1 }, { tone: 1, accuracy: 4 }]);
-      expect(text(el.querySelector(".ui-fbr__progress"))).toBe("2 of 3 scored");
-    });
-  }
+  test(`a scale is an APG radio group – one tab stop; arrows, Home and End move and pick, wrapping`, async () => {
+    const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric></tc-feedback-rubric>`);
+    const values: FeedbackRating[] = [];
+    el.addEventListener("tc-value-change", (e) => values.push((e as CustomEvent<FeedbackRubricValueChange>).detail.value));
+    expect(radios(el, "tone").map((r) => r.tabIndex)).toEqual([0, -1, -1, -1, -1]);
+    radios(el, "tone")[0].focus();
+    key(radios(el, "tone")[0], "ArrowRight");
+    await settle();
+    // Nothing picked yet: the first arrow picks the first level
+    expect(el.value.scores.tone).toBe(1);
+    key(document.activeElement!, "ArrowRight");
+    key(document.activeElement!, "ArrowDown");
+    await settle();
+    expect(el.value.scores.tone).toBe(3);
+    expect(document.activeElement).toBe(radios(el, "tone")[2]);
+    expect(radios(el, "tone").map((r) => r.getAttribute("aria-checked"))).toEqual(["false", "false", "true", "false", "false"]);
+    expect(radios(el, "tone").map((r) => r.tabIndex)).toEqual([-1, -1, 0, -1, -1]);
+    expect(text(group(el, "tone").parentElement!.querySelector(".ui-fbr__level-word"))).toBe("Fair");
+    key(document.activeElement!, "End");
+    await settle();
+    expect(el.value.scores.tone).toBe(5);
+    key(document.activeElement!, "ArrowRight");
+    await settle();
+    expect(el.value.scores.tone).toBe(1);
+    key(document.activeElement!, "ArrowLeft");
+    await settle();
+    expect(el.value.scores.tone).toBe(5);
+    key(document.activeElement!, "Home");
+    await settle();
+    radios(el, "accuracy")[3].click();
+    await settle();
+    expect(values.map((v) => v.scores)).toEqual([{ tone: 1 }, { tone: 2 }, { tone: 3 }, { tone: 5 }, { tone: 1 }, { tone: 5 }, { tone: 1 }, { tone: 1, accuracy: 4 }]);
+    expect(text(el.querySelector(".ui-fbr__progress"))).toBe("2 of 3 scored");
+  });
 
   test("failure types toggle; the correction starts from the answer, counts the changes, starts over and goes", async () => {
     const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric .answer=${ANSWER}></tc-feedback-rubric>`);
@@ -297,12 +295,12 @@ describe("tc-feedback-rubric", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – editing with an error and the JSON open, and sent; wide and narrow", async () => {
+  test("axe: no violations or theme – editing with an error and the JSON open, and sent; wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 560px"><tc-feedback-rubric .answer=${ANSWER} .value=${{ scores: { accuracy: 2 }, failures: ["hallucination"], correction: "Fixed it" }}></tc-feedback-rubric></div>
-        <div style="width: 560px"><tc-feedback-rubric look="clean" sent .answer=${ANSWER} .value=${{ scores: { accuracy: 2, completeness: 3, tone: 4 }, failures: ["incomplete"], correction: null }}></tc-feedback-rubric></div>
-        <div style="width: 320px"><tc-feedback-rubric look="clean" .answer=${ANSWER}></tc-feedback-rubric></div>
+        <div style="width: 560px"><tc-feedback-rubric sent .answer=${ANSWER} .value=${{ scores: { accuracy: 2, completeness: 3, tone: 4 }, failures: ["incomplete"], correction: null }}></tc-feedback-rubric></div>
+        <div style="width: 320px"><tc-feedback-rubric .answer=${ANSWER}></tc-feedback-rubric></div>
         <div style="width: 320px"><tc-feedback-rubric sent .value=${{ scores: { accuracy: 2 }, failures: [], correction: "Fixed" }}></tc-feedback-rubric></div>
       </div>`);
       const first = wrap.querySelector("tc-feedback-rubric")!;

@@ -51,10 +51,6 @@ export class Dialog {
   @Input() set closeLabel(v: TcDialog["closeLabel"]) {
     this.#el.closeLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcDialog["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Proposed open state (detail: { open }); cancelable.
    * Types $event; the element dispatches the event itself.

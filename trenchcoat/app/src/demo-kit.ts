@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 /**
  * Shared styles for the gallery demos' own chrome (captions, reset buttons, sample cards around a component).
  * The gallery doesn't load tokens.css, so every value is a token with its light-dark() fallback – the demo chrome
- * follows the stage's theme and, where a page does load tokens.css, the look's values.
+ * follows the stage's theme and, where a page does load tokens.css, its values.
  * Buttons copy the library Button's secondary and ghost styles (the pattern tokens), so they read like the components.
  */
 

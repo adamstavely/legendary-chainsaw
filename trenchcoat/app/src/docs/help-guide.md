@@ -30,9 +30,12 @@ Opening fires `tc-guide-open` first, with the guide's `href` and title. It's can
 2. **Label** `.ui-hgd__label` – words beside the icon, when `label` is set
 3. **Tooltip** `.ui-hgd__tip` – the title, reading time and Updated, on hover and keyboard focus, when there's no label
 
-## Looks
+## Appearance
 
-The icon is the same in Standard and Clean: the text colour, a shade quieter (`--tc-hgd-ink`), turning to the full text colour on hover (`--tc-hgd-ink-hover`). With `label` it becomes a small pill. `size` sets it against the text around it – `sm` 1em for labels and toolbars, `md` 1.25em for section headings, `lg` 1.5em for page titles – and `--tc-hgd-size` takes any length. `--tc-hgd-dot` sets the Updated dot's colour (the accent by default).
+The icon is the text colour, a shade quieter (`--tc-hgd-ink`), turning to the full text colour on hover
+(`--tc-hgd-ink-hover`). With `label` it becomes a small pill. `size` sets it against the text around it – `sm` 1em for
+labels and toolbars, `md` 1.25em for section headings, `lg` 1.5em for page titles – and `--tc-hgd-size` takes any
+length. `--tc-hgd-dot` sets the Updated dot's colour (the accent by default).
 
 ## Keyboard
 

@@ -5,7 +5,7 @@
 //   status: stable                    stable · new · react-twin (a frozen React version still exists)
 //   related: command-menu, filter-menu
 //   ---
-//   ## Overview · ## When to use · ## When not to use · ## Anatomy · ## Looks (or ## Theme, for single-look pieces) ·
+//   ## Overview · ## When to use · ## When not to use · ## Anatomy · ## Appearance (or ## Theme) ·
 //   ## Keyboard · ## Screen readers ·
 //   ## Content · ## Do · ## Don't · ## Example
 //
@@ -28,7 +28,7 @@ export type Guidance = {
   text: string;
 };
 
-export const SECTION_ORDER = ["Overview", "When to use", "When not to use", "Anatomy", "Looks", "Keyboard", "Screen readers", "Content", "Do", "Don't", "Example"] as const;
+export const SECTION_ORDER = ["Overview", "When to use", "When not to use", "Anatomy", "Appearance", "Keyboard", "Screen readers", "Content", "Do", "Don't", "Example"] as const;
 
 export function parseGuidance(source: string): Guidance {
   const fm = source.match(/^---\n([\s\S]*?)\n---\n?/);

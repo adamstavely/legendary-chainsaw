@@ -49,13 +49,11 @@ switcher, so people can step back to the original.
 9. **Report form** `.ui-ma__report` – the reasons (`.ui-ma__reasons`), optional details (`.ui-ma__details`) and Send
    report; after sending, the confirmation (`.ui-ma__reported`) with Undo (`.ui-ma__undo`)
 
-## Looks
+## Appearance
 
-Standard uses 30 px icon buttons with full-size line icons, and the feedback row is a small card with gray reason
-chips. Clean uses ghost icon buttons with thin or solid 16 px glyphs; a pressed action takes the selected-tab look,
-the reasons are tab-style buttons and Send is the dark chip. In both, the icons sit a step lighter until the
-message is hovered. The report form follows the feedback row: a small card in Standard, part of the message's card in
-Clean.
+Ghost icon buttons with thin or solid 16 px glyphs; a pressed action takes the selected-tab style, the reasons are
+tab-style buttons and Send is the dark chip. The icons sit a step lighter until the message is hovered. The report
+form follows the feedback row, as part of the message's card.
 
 ## Keyboard
 

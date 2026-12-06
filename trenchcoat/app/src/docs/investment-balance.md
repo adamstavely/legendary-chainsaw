@@ -34,11 +34,10 @@ budget.” – and the page can write its own.
 4. **Flag** `.ui-invb__flag` – Over or Under, with an arrow, when a share is off balance
 5. **Total** `.ui-invb__total` – the items, budget and people across every tier
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray and medium-weight column names. Clean is one
-white card with the header as its first row. The bars use `--tc-fill-strong` for items, `--tc-chart-1` for budget and
-`--tc-chart-2` for people in both.
+One white card with the header as its first row. The bars use `--tc-fill-strong` for items, `--tc-chart-1` for budget
+and `--tc-chart-2` for people.
 
 ## Keyboard
 

@@ -30,10 +30,10 @@ further out. The placeholder lines shimmer and the glow under the front card bre
 3. **Placeholder lines** `.ui-ec-front .ui-ec-bar` – the empty rows that shimmer a few times and rest
 4. **Button** `.ui-ec-front .ui-ec-btn` – the disabled-looking “Join meeting” button, drawn, not a real control
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`: in dark the cards turn charcoal with faint edges and
-the badge a translucent peach. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting.
+Colours follow the page theme through `light-dark()`: in dark the cards turn charcoal with faint edges and the badge a
+translucent peach. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting.
 
 ## Keyboard
 

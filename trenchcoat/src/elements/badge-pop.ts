@@ -22,7 +22,7 @@ export type BadgePopPosition = "top-end" | "top-start" | "bottom-end" | "bottom-
  */
 export class TcBadgePop extends TcElement {
   static override ui = "bdp";
-  static override looks = false;
+  static override scoped = false;
 
   /** The count; 0 hides the badge */
   @property({ type: Number }) accessor count = 0;

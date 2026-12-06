@@ -20,14 +20,6 @@
      "default": "[\"like\", \"comment\", \"repost\", \"share\"]",
      "description": "The actions to show, in order",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -44,18 +36,11 @@
    "cssProperties": [
     {
      "name": "--tc-reaction-bar-ease",
-     "value": "cubic-bezier(0.85, 0, 0.15, 1)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "cubic-bezier(0.85, 0, 0.15, 1)"
     },
     {
      "name": "--tc-reaction-bar-h",
-     "value": "36px",
-     "looks": [
-      "clean"
-     ]
+     "value": "36px"
     }
    ],
    "tokens": [
@@ -63,39 +48,29 @@
     "--tc-accent-text",
     "--tc-border-default",
     "--tc-border-selected",
-    "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-instant",
     "--tc-duration-slow",
     "--tc-duration-slower",
     "--tc-ease-in-out",
     "--tc-ease-standard",
-    "--tc-fill-hover",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-weight-medium",
     "--tc-hairline",
     "--tc-icon-muted",
     "--tc-line-height-normal",
-    "--tc-radius-full",
     "--tc-radius-sm",
-    "--tc-reaction-bar-tone",
-    "--tc-shadow-raised",
     "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
     "--tc-space-2",
     "--tc-space-2-5",
-    "--tc-status-info-solid",
-    "--tc-surface-overlay",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tone-pink-solid",
-    "--tc-tone-violet-solid"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -313,7 +288,7 @@
   "windowed": false
  },
  "size": {
-  "min": 22253,
-  "gzip": 7228
+  "min": 17079,
+  "gzip": 6420
  }
 }

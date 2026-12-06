@@ -43,10 +43,6 @@ export class TaskBoard {
   @Input() set now(v: TcTaskBoard["now"] | `${number}`) {
     this.#el.now = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcTaskBoard["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A card was added, edited, moved or deleted ({ tasks, task, change }: TaskBoardTasksChange); cancelable – prevented, `tasks` stays
    * Types $event; the element dispatches the event itself.

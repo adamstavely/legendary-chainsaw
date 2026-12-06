@@ -44,12 +44,11 @@ the console count and a list of problems under the page, with **Ask to fix** to 
 10. **Problems** `.ui-pvf__errors` – with `html`, what the page reported: each message `.ui-pvf__error` with its line,
     and Ask to fix `.ui-pvf__fix`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. A page can set `--tc-pvf-inset`, the gap around a phone or tablet, and
-`--tc-pvf-backdrop`, the colour behind it, and `--tc-pvf-errors-h`, the tallest the problems list grows before it
-scrolls.
+One white card with the header as its first row. `bare` drops the card. A page can set `--tc-pvf-inset`, the gap
+around a phone or tablet, and `--tc-pvf-backdrop`, the colour behind it, and `--tc-pvf-errors-h`, the tallest the
+problems list grows before it scrolls.
 
 Below about 30rem, as in a side panel, the address takes its own line under the buttons.
 

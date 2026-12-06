@@ -8,7 +8,7 @@ import { meterBar, meterTone, type MeterTone } from "./internal/meter";
  * <tc-meter-row> – how full something is, on one line: a label, a percentage and a tiny bar. Past warnAt and dangerAt the
  * tone changes, with a mark and a word as well as the colour. It can be a button that opens the details, and `compact`
  * hides the label from sight, for sitting beside a panel card's value.
- * Standard: a white card on a gray tray. Clean: one white card.
+ * One white card.
  *
  *   <tc-meter-row label="Storage used" value="0.17"></tc-meter-row>
  *   <tc-meter-row label="Storage used" value="812" max="1000" interactive></tc-meter-row>
@@ -111,9 +111,7 @@ export class TcMeterRow extends TcElement {
   line-height: var(--tc-line-height-normal);
   color: var(--tc-text-primary);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mrw"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mrw"] .ui-mrw__row { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mrw"] .ui-mrw__row { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="mrw"] .ui-mrw__row { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="mrw"][bare], [data-ui="mrw"][compact] { padding: 0; border-radius: 0; background: none; }
 [data-ui="mrw"][compact] { width: auto; }
 [data-ui="mrw"][bare] .ui-mrw__row, [data-ui="mrw"][compact] .ui-mrw__row { background: none; box-shadow: none; padding: 0; }

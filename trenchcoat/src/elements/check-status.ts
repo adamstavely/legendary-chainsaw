@@ -15,7 +15,7 @@ import { lucide } from "./internal/icons";
  *   · `counts` takes totals when there are no details; `checks` wins when both are given
  *   · the rows' buttons are one tab stop: ↑ / ↓ move between rows, ← / → to a failing row's Re-run
  *   · `bare` drops the tray and card, for a place that already has one
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-check-status .checks=${[{ id: "unit", name: "Unit tests", state: "failing" }]} retryable></tc-check-status>
  *   <tc-check-status compact .counts=${{ passing: 5, failing: 1, pending: 5, skipped: 0 }}></tc-check-status>
@@ -231,24 +231,8 @@ export class TcCheckStatus extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cks"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cks"] {
+/* One quiet white card */
+[data-ui="cks"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -272,7 +256,6 @@ export class TcCheckStatus extends TcElement {
 [data-ui="cks"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="cks"] svg { display: block; flex: none; }
 .ui-cks__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cks__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="cks"][bare] .ui-cks__card { border-radius: 0; background: none; box-shadow: none; }
 .ui-cks__summary { margin: 0; padding: var(--tc-space-3) var(--tc-space-4); color: var(--tc-text-primary); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); }
 .ui-cks__row { display: flex; align-items: stretch; border-top: var(--tc-hairline) solid var(--tc-divider); }

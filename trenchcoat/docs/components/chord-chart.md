@@ -9,7 +9,7 @@
 What a handful of groups exchange with each other – an arc per group sized by what it sends and receives, a ribbon per pair showing both directions, the largest group and its ribbons in the accent, and a table view
 
 - **Element:** `<tc-chord-chart>`
-- **Size:** 24.3 KB gzip · 70.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.8 KB gzip · 68.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,13 +61,13 @@ glide to their new angles. Ported from ztd-charts (MIT).
 4. **Name** `.tc-chart__value` – the group's name outside its arc
 5. **Tooltip** `.tc-chart__tip` – a group's sent and received, or a pair's two directions
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. The emphasised group and its ribbons take
-`--tc-plot-accent`; the other ribbons `--tc-plot-rest`, the other arcs `--tc-plot-line-rest` – override any of them
-on the element. Ribbons are parted by a hairline of the card's colour. `pad-angle` sets the gap between groups in
-radians. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. The emphasised group and its ribbons take `--tc-plot-accent`; the other ribbons `--tc-plot-rest`, the other
+arcs `--tc-plot-line-rest` – override any of them on the element. Ribbons are parted by a hairline of the card's
+colour. `pad-angle` sets the gap between groups in radians. `still` (or the system's reduced-motion setting) draws
+everything at once.
 
 ## Usage
 
@@ -200,7 +200,6 @@ export class ChordChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,9 +224,9 @@ export class ChordChartExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cdc-part` | `0.6` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cdc-part` | `0.6` |
 
 #### Design tokens it reads (2)
 
@@ -430,7 +429,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -459,7 +458,7 @@ No slots: everything it shows comes from its properties.
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -483,14 +482,14 @@ No slots: everything it shows comes from its properties.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 8.5 KB | 3.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 1.1 KB | – |
@@ -499,15 +498,14 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **70.9 KB** | **24.4 KB** |
-| With Lit – the first component on a page | 90.5 KB | 30.6 KB |
+| **Added to a page that already has Lit** | **68.4 KB** | **23.8 KB** |
+| With Lit – the first component on a page | 84.5 KB | 29.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -516,10 +514,10 @@ No slots: everything it shows comes from its properties.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.9 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of data replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | data: first render, 68 nodes; update 0.2 ms |
-| 1,000 items | 0.8 ms | data: first render, 68 nodes; update 0.2 ms |
+| Typical update | **0.3 ms** | one item of data replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | data: first render, 68 nodes; update 0.1 ms |
+| 1,000 items | 1.1 ms | data: first render, 68 nodes; update 0.2 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

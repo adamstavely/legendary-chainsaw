@@ -24,9 +24,11 @@ One icon turning into the next – copy into a check, play into pause, menu into
 1. **Box** `[data-ui="iswp"]` – one cell holding every icon, sized to the largest
 2. **Icon** `[data-state]` – your own icons; the one showing has `data-active`, and while they swap the old one has `data-leaving` and the new one `data-enter`
 
-## Looks
+## Appearance
 
-No look of its own. The icons keep their colour and size. It follows `--tc-duration-moderate` and `--tc-ease-move`, and a page can override `--tc-iswp-turn` (90deg), `--tc-iswp-shrink` (0.5) and `--tc-iswp-blur` (4px). With reduced motion the icons simply crossfade.
+The icons keep their colour and size. It follows `--tc-duration-moderate` and `--tc-ease-move`, and a page can
+override `--tc-iswp-turn` (90deg), `--tc-iswp-shrink` (0.5) and `--tc-iswp-blur` (4px). With reduced motion the icons
+simply crossfade.
 
 ## Keyboard
 

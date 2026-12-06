@@ -36,7 +36,7 @@
     },
     "label": {
       "type": "string",
-      "description": "Small line above the card (Clean: at the top of the card), e.g. \"Suggested by AI · Make it shorter\""
+      "description": "Small line above the card (at the top of the card), e.g. \"Suggested by AI · Make it shorter\""
     },
     "fill": {
       "type": "boolean",

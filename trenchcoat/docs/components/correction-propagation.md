@@ -9,7 +9,7 @@
 How far a correction reaches – every artifact and released package that cites the corrected claim, each sent for review, nothing rewritten behind your back
 
 - **Element:** `<tc-correction-propagation>`
-- **Size:** 9.9 KB gzip · 34.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ the correction's reach has been handled.
 5. **Item** `.ui-cpr__row` – what cites the claim, where, the citing passage, and its actions or state
 6. **Note** `.ui-cpr__note` – what the component won't do
 
-## Looks
+## Appearance
 
-Standard sets the card on a gray tray with the header above it, and the actions are raised secondary buttons. Clean is
-one white card with the header as its first row: captions in small capitals, thinner icons and hairline-outlined actions. Both strike
-the old wording through in red and mark released packages with a violet tag.
+One white card with the header as its first row: captions in small capitals, thinner icons and hairline-outlined
+actions. The old wording is struck through in red and released packages carry a violet tag.
 
 ## Usage
 
@@ -195,7 +194,6 @@ export class CorrectionPropagationExample {
 | `states` | – | `Record<string, CorrectionState>` | `{}` | Each item's state by id; an item not named here uses its own `state`, else "pending". Changed by the user unless a tc-states-change listener calls preventDefault() |
 | `note` | `note` | `string` | `"Nothing is changed automatically – each item waits for a person."` | The line under the list – what the component won't do |
 | `emptyText` | `empty-text` | `string` | `"Nothing else cites this claim."` | Shown when nothing cites the claim |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -211,15 +209,14 @@ export class CorrectionPropagationExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-correction-propagation-tray-bg` | `var(--tc-surface-tray)` | standard |
-| `--tc-correction-propagation-panel-bg` | `var(--tc-surface-raised)` | standard, clean |
-| `--tc-correction-propagation-tile-bg` | `var(--tc-surface-control)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-correction-propagation-panel-bg` | `var(--tc-surface-raised)` |
+| `--tc-correction-propagation-tile-bg` | `var(--tc-surface-control)` |
 
-#### Design tokens it reads (89)
+#### Design tokens it reads (82)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-12`, `--tc-space-14`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-12`, `--tc-space-14`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`
 
 ## Frameworks
 
@@ -407,7 +404,7 @@ says what happened: “Marked superseded: Q3 vendor risk report. 3 still pending
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -445,22 +442,21 @@ says what happened: “Marked superseded: Q3 vendor risk report. 3 still pending
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.6 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.3 KB | 6.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **34.9 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 57.4 KB | 17.4 KB |
+| **Added to a page that already has Lit** | **31.0 KB** | **9.2 KB** |
+| With Lit – the first component on a page | 50.1 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,13 +464,13 @@ says what happened: “Marked superseded: Q3 vendor risk report. 3 still pending
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of candidates replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 32 ms | candidates: first render, 2,592 nodes; update 1.4 ms |
-| 1,000 items | 251 ms | candidates: first render, 25,542 nodes; update 7.4 ms |
+| First render | **1.4 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of candidates replaced |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | candidates: first render, 2,592 nodes; update 1.0 ms |
+| 1,000 items | 234 ms | candidates: first render, 25,542 nodes; update 8.0 ms |
 
-1,000 items of candidates: 251 ms. It renders every item, so a first render passes 50 ms (a long task) at about 200 items – page or filter longer lists.
+1,000 items of candidates: 234 ms. It renders every item, so a first render passes 50 ms (a long task) at about 210 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

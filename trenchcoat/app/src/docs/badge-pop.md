@@ -25,9 +25,11 @@ A count badge on a corner of what it wraps – an icon button, an avatar or a ta
 2. **Badge** `.ui-bdp__badge` – the pill or dot on the corner
 3. **Digits** `.ui-bdp__digits` – the number, rolling between `.ui-bdp__out` and `.ui-bdp__in`
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-badge-pop-bg`, `--tc-badge-pop-fg`, `--tc-badge-pop-ring` (the ring that separates it from what's under it), `--tc-badge-pop-size`, `--tc-badge-pop-dot` and `--tc-badge-pop-offset`. `position` picks the corner: `top-end` (the default), `top-start`, `bottom-end` or `bottom-start`.
+A page can set `--tc-badge-pop-bg`, `--tc-badge-pop-fg`, `--tc-badge-pop-ring` (the ring that separates it from what's
+under it), `--tc-badge-pop-size`, `--tc-badge-pop-dot` and `--tc-badge-pop-offset`. `position` picks the corner:
+`top-end` (the default), `top-start`, `bottom-end` or `bottom-start`.
 
 ## Keyboard
 

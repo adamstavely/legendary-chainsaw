@@ -27,10 +27,6 @@ export class WorldMap {
   @Input() set label(v: TcWorldMap["label"]) {
     this.#el.label = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcWorldMap["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Cancelable, when the viewer picks a continent; detail: WorldMapContinentChange ({ continent })
    * Types $event; the element dispatches the event itself.

@@ -16,7 +16,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * cumulative share where they end is written beside the line. Bars grow in one after another, then the line draws
  * itself across them; a data change glides.
  *   · one tab stop: arrows move bar to bar, each read with its value, share and running share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-pareto-chart heading="Audit findings" .data=${[{ label: "Labelling", value: 42 }, { label: "Storage", value: 17 }]}></tc-pareto-chart>
  */

@@ -26,9 +26,9 @@ const PAPERS = [
   { source: "Ravi", target: "Sofia", value: 1 },
   { source: "Tomas", target: "Leah", value: 1 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcNetworkGraph>(
-    html`<div style="width: 560px"><tc-network-graph look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Co-authors" .data=${o.data ?? PAPERS}></tc-network-graph></div>`,
+    html`<div style="width: 560px"><tc-network-graph ?bare=${o.bare} ?still=${o.still} heading="Co-authors" .data=${o.data ?? PAPERS}></tc-network-graph></div>`,
   ).then((w) => w.querySelector("tc-network-graph")!);
 const circles = (el: Element) => [...el.querySelectorAll<SVGCircleElement>(".ui-nwg__node")];
 const links = (el: Element) => [...el.querySelectorAll<SVGLineElement>(".ui-nwg__link")];
@@ -134,7 +134,7 @@ describe("tc-network-graph", () => {
     const rows = [...el.querySelectorAll(".tc-chart__tip-row")].map((r) => r.textContent!.replace(/\s+/g, " ").trim());
     expect(rows).toEqual(["Group Climate", "Links 1", "Linked to Tomas"]);
     // The table: node, group, links
-    expect(el.querySelector(".tc-sr-only tbody tr")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Ines · Genomics 3 links: Ravi, Sofia, Tomas");
+    expect([...el.querySelector(".tc-sr-only tbody tr")!.children].map((c) => c.textContent!.trim()).join(" ")).toBe("Ines Genomics 3 links: Ravi, Sofia, Tomas");
   });
 
   test("a node's neighbourhood is lit and the rest quieted, names included", async () => {

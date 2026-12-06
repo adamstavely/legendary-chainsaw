@@ -9,7 +9,7 @@
 diagnostics from a build, type check or linter, grouped by file, with a severity filter with counts, a text filter, severity marks that aren't colour alone, and quick fixes.
 
 - **Element:** `<tc-problem-list>`
-- **Size:** 10.1 KB gzip · 32.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,12 +55,12 @@ the page passes `problems` and a `status`, and decides what opening one or apply
 6. **Summary** `.ui-prob__summary` – the counts in the header
 7. **Empty** `.ui-prob__empty` – "No problems", with a check
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Errors are red with a circled cross, warnings amber with a triangle, notes blue with a circled i. A page can set
-`--tc-prob-indent`, how far problems sit under their file, and `--tc-prob-mark-nudge`, which lines the mark up with the
-message's first line. When the card is narrower than 360 px, fix buttons show only their icon and folders are left out.
+One white card with the header as its first row. Errors are red with a circled cross, warnings amber with a triangle,
+notes blue with a circled i. A page can set `--tc-prob-indent`, how far problems sit under their file, and
+`--tc-prob-mark-nudge`, which lines the mark up with the message's first line. When the card is narrower than 360 px,
+fix buttons show only their icon and folders are left out.
 
 ## Usage
 
@@ -176,7 +176,6 @@ export class ProblemListExample {
 | `maxHeight` | `max-height` | `number` | `480` | Height in px at which the list scrolls |
 | `actions` | – | `ProblemListActionItem[]` | `[]` | Buttons in the header |
 | `labels` | – | `Partial<ProblemListLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -195,14 +194,14 @@ export class ProblemListExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-prob-indent` | `var(--tc-space-4)` | both |
-| `--tc-prob-mark-nudge` | `3px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-prob-indent` | `var(--tc-space-4)` |
+| `--tc-prob-mark-nudge` | `3px` |
 
-#### Design tokens it reads (58)
+#### Design tokens it reads (54)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-prob-level`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-prob-level`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -415,7 +414,7 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -439,7 +438,7 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -459,16 +458,15 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.5 KB | 7.4 KB |
-| Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.1 KB | 7.4 KB |
+| Lit · the library every element is built on, the parts it uses | 17.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.8 KB** | **10.1 KB** |
-| With Lit – the first component on a page | 54.2 KB | 17.2 KB |
+| **Added to a page that already has Lit** | **30.9 KB** | **9.6 KB** |
+| With Lit – the first component on a page | 48.8 KB | 15.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -476,13 +474,13 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 201 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 201 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of problems replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | problems: first render, 1,857 nodes; update 2.3 ms |
-| 1,000 items | 78 ms | problems: first render, 17,607 nodes; update 7.6 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.5 ms | problems: first render, 1,857 nodes; update 1.2 ms |
+| 1,000 items | 56 ms | problems: first render, 17,607 nodes; update 8.2 ms |
 
-1,000 items of problems: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
+1,000 items of problems: 56 ms. It renders every item, so a first render passes 50 ms (a long task) at about 900 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

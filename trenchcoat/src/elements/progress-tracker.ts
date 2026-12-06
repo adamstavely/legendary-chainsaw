@@ -12,7 +12,7 @@ import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-progress-tracker> – the Lit port of src/components/progress-tracker.tsx: a checklist with a progress bar.
- * Standard puts the header on a gray tray above the white card with the bar and the steps. Clean is one white card
+ * One white card
  * with hairline shadows (the header is its first row), quiet gray type, a thin blue bar and blue checks.
  *
  *   <tc-progress-tracker heading="Getting started" .steps=${[{ id: "a", label: "Create your account", done: true }]}>
@@ -64,7 +64,7 @@ export type ProgressGroup = { id: string; title: string; steps: ProgressStep[] }
 
 /** How done steps look: a line through them ("strike"), or grayed only ("plain") */
 export type ProgressDoneStyle = "strike" | "plain";
-/** The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (its container's width) */
+/** The card's width: "compact" (up to 340 px), "wide" (up to 560 px) or "fill" (its container's width) */
 export type ProgressFit = "compact" | "wide" | "fill";
 
 const STATUS_TEXT = { done: "Done", open: "Not done", failed: "Failed", pending: "In progress" } as const;
@@ -109,9 +109,9 @@ export class TcProgressTracker extends TcElement {
   @property({ type: Number }) accessor interval = 2200;
   /** A status list: every step shows its state as text, nothing can be ticked and auto play stays off */
   @property({ type: Boolean, reflect: true }) accessor readonly = false;
-  /** How done steps look: "strike" draws a line through them, "plain" only grays them */
+  /** How done steps are drawn: "strike" draws a line through them, "plain" only grays them */
   @property({ attribute: "done-style", reflect: true }) accessor doneStyle: ProgressDoneStyle = "strike";
-  /** The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (no maximum) */
+  /** The card's width: "compact" (up to 340 px), "wide" (up to 560 px) or "fill" (no maximum) */
   @property({ reflect: true }) accessor fit: ProgressFit = "compact";
   /** Collapsible sections of steps, each with its own count; when set, they're the checklist in place of `steps` */
   @property({ attribute: false }) accessor groups: ProgressGroup[] | undefined = undefined;
@@ -312,7 +312,7 @@ export class TcProgressTracker extends TcElement {
     const count = this.all.filter((s) => !s.state && done.has(s.id)).length;
     const progress = total ? count / total : 0;
     const playing = this.playing;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: svg`<path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>`,
       title: this.heading,

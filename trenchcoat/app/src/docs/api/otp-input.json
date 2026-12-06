@@ -148,14 +148,6 @@
      "default": "\"\"",
      "description": "Id of a visible label (a heading or <label>) that names the field – preferred over `label` (WCAG 2.5.3, 3.3.2)",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -185,26 +177,16 @@
    "cssProperties": [
     {
      "name": "--tc-otp-input-box-size",
-     "value": "40px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "40px"
     },
     {
      "name": "--tc-otp-input-gap",
-     "value": "8px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "8px"
     }
    ],
    "tokens": [
     "--tc-accent",
-    "--tc-accent-text",
     "--tc-border-default",
-    "--tc-border-strong",
     "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-moderate",
@@ -222,7 +204,6 @@
     "--tc-focus-ring",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-size-xl",
@@ -232,10 +213,8 @@
     "--tc-line-height-normal",
     "--tc-line-height-tight",
     "--tc-radius-2xs",
-    "--tc-radius-full",
     "--tc-radius-md",
     "--tc-radius-sm",
-    "--tc-radius-xs",
     "--tc-shadow-raised",
     "--tc-shimmer",
     "--tc-space-1",
@@ -244,11 +223,8 @@
     "--tc-space-2-5",
     "--tc-space-3",
     "--tc-space-3-5",
-    "--tc-space-4",
     "--tc-status-danger-bg",
-    "--tc-status-danger-border",
     "--tc-status-danger-fg",
-    "--tc-status-danger-solid",
     "--tc-status-success-bg",
     "--tc-status-success-solid",
     "--tc-surface-raised",
@@ -701,7 +677,7 @@
   "windowed": false
  },
  "size": {
-  "min": 49757,
-  "gzip": 13230
+  "min": 38180,
+  "gzip": 11997
  }
 }

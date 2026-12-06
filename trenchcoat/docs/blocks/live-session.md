@@ -9,7 +9,7 @@
 Work with a team of agents while they work – their conversation with a composer in the middle, the team's plan ticking off beside it, the shared context under it; picking an agent points at its steps and its messages (uses `collaboration-stream`, `meter-row`, `segmented-control`)
 
 - **Element:** `<tc-live-session>`
-- **Size:** 36.2 KB gzip · 139.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.1 KB gzip · 123.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Work with a team of agents while they work – their conversation with a compose
 
 ## Example
 
-The live example is in the gallery at `#/blocks/live-session`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/live-session`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,11 +54,10 @@ agent's tab in the stream picks it here too. Narrow, the plan goes under the str
 4. **Step** `.ui-lses__step` – a step's mark, title, detail and agent
 5. **Context** `.ui-lses__context` – how full the shared context is
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. In Standard the plan is a gray tray with its steps on a white card; in Clean
-it's one white card. The stream and the meter carry the look the rest of the way. The picked agent's steps take the
-accent tint with a bar on the left; the others' titles go muted but stay readable.
+The block is a page section, not a card. The plan is one white card. The picked agent's steps take the accent tint
+with a bar on the left; the others' titles go muted but stay readable.
 
 ## Usage
 
@@ -216,7 +215,6 @@ export class LiveSessionExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | A locale for the stream's times |
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | A time zone for the stream's times, e.g. "Europe/Vienna" |
 | `labels` | – | `Partial<LiveSessionLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,9 +223,9 @@ export class LiveSessionExample {
 | --- | --- | --- | --- |
 | `tc-agent-change` | – | Yes | An agent was picked, or the whole team ({ agent, participant }: LiveSessionAgentChange); cancelable – prevented, `agent` stays as it was |
 
-#### Design tokens it reads (46)
+#### Design tokens it reads (43)
 
-`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-base`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-head-glyph-stroke`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-base`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-head-glyph-stroke`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -426,7 +424,7 @@ words. Marks are hidden. The stream announces its own messages.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -454,7 +452,7 @@ words. Marks are hidden. The stream announces its own messages.
 | :has() | 105 | 121 | 15.4 | 15.4 | mention-picker | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | mention-picker, meter-row | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, collaboration-stream, mention-picker, internal/base, meter-row, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | collaboration-stream, mention-picker, internal/base, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | mention-picker, segmented-control | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | segmented-control | – |
 
@@ -479,25 +477,24 @@ words. Marks are hidden. The stream announces its own messages.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 12.8 KB | 4.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 12.3 KB | 4.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
-| [collaboration-stream](../components/collaboration-stream.md) · Element it renders | 34.1 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [meter-row](../components/meter-row.md) · Element it renders | 6.1 KB | – |
-| **Added to a page that already has Lit** | **139.9 KB** | **36.3 KB** |
-| With Lit – the first component on a page | 161.7 KB | 43.5 KB |
+| [mention-picker](../components/mention-picker.md) · Element it renders | 37.6 KB | – |
+| [collaboration-stream](../components/collaboration-stream.md) · Element it renders | 33.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [meter-row](../components/meter-row.md) · Element it renders | 5.7 KB | – |
+| **Added to a page that already has Lit** | **123.6 KB** | **34.1 KB** |
+| With Lit – the first component on a page | 141.9 KB | 40.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,9 +502,9 @@ words. Marks are hidden. The stream announces its own messages.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | default properties, 66 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| First render | **1.8 ms** | default properties, 66 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 25 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

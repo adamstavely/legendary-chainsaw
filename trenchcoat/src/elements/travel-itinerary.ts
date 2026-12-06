@@ -14,7 +14,7 @@ import { lucideLight as lucide } from "./internal/icons";
  * reliability grade, and flags such as "No record", "Cash ticket" or "Identity mismatch" in words with a mark.
  * Grouped, consecutive legs become journeys headed by their route – LYS → IST → DXB → GVA → LYS – and their dates.
  *   · the legs are one tab stop: ↑ / ↓ move between them, Home / End to the first and last; Enter opens a leg (tc-open)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-travel-itinerary .legs=${[{ id: "l1", date: Date.parse("2026-05-28"), from: "LYS", to: "IST", mode: "air",
  *     carrier: "TK1814", confidence: 0.99 }]}></tc-travel-itinerary>
@@ -288,24 +288,8 @@ export class TcTravelItinerary extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="trit"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="trit"] {
+/* One quiet white card */
+[data-ui="trit"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -327,9 +311,8 @@ export class TcTravelItinerary extends TcElement {
 [data-ui="trit"] ul, [data-ui="trit"] ol { margin: 0; padding: 0; list-style: none; }
 [data-ui="trit"] p { margin: 0; }
 [data-ui="trit"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="trit"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="trit"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-trit__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-trit__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-trit__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-trit__count-flagged { color: var(--tc-status-warning-fg); }
 /* ----- Journeys ----- */

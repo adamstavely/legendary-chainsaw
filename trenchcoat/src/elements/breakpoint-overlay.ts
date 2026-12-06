@@ -17,7 +17,7 @@ import { lucideLight as lucide } from "./internal/icons";
  * a resizable container. It's Loupe's breakpoint ruler on its own: Loupe adds components and flex and grid layouts.
  *
  * Floating (the default) the badge and panel sit at the window's `corner`. With `floating` off it's an ordinary card
- * in the page, always open. Standard: the header on a gray tray above a white card. Clean: one white card.
+ * in the page, always open.
  *
  *   <tc-breakpoint-overlay></tc-breakpoint-overlay>
  *   <tc-breakpoint-overlay .breakpoints=${[{ id: "compact", max: 599 }, { id: "wide", min: 600 }]}></tc-breakpoint-overlay>
@@ -311,7 +311,7 @@ export class TcBreakpointOverlay extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="bpo"] {
+[data-ui="bpo"] {
   --tc-bpo-w: 340px;
   --tc-bpo-ruler-h: 28px;
   position: relative;
@@ -345,10 +345,8 @@ export class TcBreakpointOverlay extends TcElement {
 .ui-bpo__dot { width: var(--tc-space-2); height: var(--tc-space-2); flex: none; border-radius: var(--tc-radius-full); background: var(--tone); }
 /* ----- The panel ----- */
 [data-ui="bpo"][floating] .ui-bpo__panel { width: 100%; box-shadow: var(--tc-shadow-overlay); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bpo__panel { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bpo__body { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bpo__panel { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bpo__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-bpo__panel { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-bpo__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-bpo__body { display: grid; gap: var(--tc-space-3); max-height: min(70vh, 560px); overflow-y: auto; padding: var(--tc-space-3); scrollbar-width: thin; }
 [data-ui="bpo"]:not([floating]) .ui-bpo__body { max-height: none; }
 .ui-bpo__close { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); }

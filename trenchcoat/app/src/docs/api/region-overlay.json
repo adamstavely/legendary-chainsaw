@@ -86,14 +86,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -134,19 +126,11 @@
    "cssProperties": [
     {
      "name": "--tc-region-overlay-side",
-     "value": "300px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "300px"
     },
     {
      "name": "--tc-region-overlay-image-max",
-     "value": "520px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "520px"
     }
    ],
    "tokens": [
@@ -155,7 +139,6 @@
     "--tc-accent-subtle",
     "--tc-border-default",
     "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-control-h-sm",
     "--tc-divider",
     "--tc-duration-base",
@@ -199,17 +182,13 @@
     "--tc-status-info-fg",
     "--tc-status-warning-fg",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-surface-well",
     "--tc-text-muted",
     "--tc-text-on-accent",
     "--tc-text-on-inverse",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -709,7 +688,7 @@
   "windowed": false
  },
  "size": {
-  "min": 34078,
-  "gzip": 10112
+  "min": 31124,
+  "gzip": 9523
  }
 }

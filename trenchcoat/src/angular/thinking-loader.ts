@@ -87,10 +87,6 @@ export class ThinkingLoader {
   @Input() set variant(v: TcThinkingLoader["variant"]) {
     this.#el.variant = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcThinkingLoader["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The timer moved to another phase (detail: { phase: number }); cancelable – the phase stays if a listener calls preventDefault()
    * Types $event; the element dispatches the event itself.

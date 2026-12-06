@@ -11,7 +11,7 @@ import { ToolbarController } from "./internal/controllers";
  * glance back. Play, Pause and Resume, Stop, and previous / next sentence sit in a toolbar; under it are the voice,
  * the speed (0.5–2×) and the pitch. Click any sentence to read from there. A line under the passage says where it is
  * ("Sentence 3 of 12") and roughly how long is left.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-text-to-speech heading="Field station guide" .text=${passage}></tc-text-to-speech>
  *
@@ -491,15 +491,8 @@ export class TcTextToSpeech extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tts"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-secondary);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tts"] {
+/* One quiet white card */
+[data-ui="tts"] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -512,8 +505,7 @@ export class TcTextToSpeech extends TcElement {
 [data-ui="tts"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="tts"] p { margin: 0; }
 .ui-tts__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tts__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tts__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-tts__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 
 .ui-tts__pill { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5); border-radius: var(--tc-radius-full); background: var(--tc-accent-subtle); color: var(--tc-accent-text); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
 .ui-tts__pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -534,8 +526,8 @@ export class TcTextToSpeech extends TcElement {
 .ui-tts__sentence[data-next] { text-decoration: underline; text-decoration-color: var(--tc-border-selected); text-decoration-thickness: 2px; text-underline-offset: var(--tc-space-1); }
 .ui-tts__word { border-radius: var(--tc-radius-2xs); }
 .ui-tts__word[data-current] { background: var(--tc-accent-solid); color: var(--tc-text-on-accent); box-shadow: 0 0 0 2px var(--tc-accent-solid); }
-/* Clean: its solid accent is a touch light for white text, so the word gets a stronger tint of the accent and the accent text */
-:where([data-look="clean"], [data-look="clean"] *).ui-tts__word[data-current] { background: var(--tc-accent-highlight); color: var(--tc-accent-text); box-shadow: 0 0 0 2px var(--tc-accent-highlight); }
+/* Its solid accent is a touch light for white text, so the word gets a stronger tint of the accent and the accent text */
+.ui-tts__word[data-current] { background: var(--tc-accent-highlight); color: var(--tc-accent-text); box-shadow: 0 0 0 2px var(--tc-accent-highlight); }
 
 .ui-tts__progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); padding: 0 var(--tc-space-5) var(--tc-space-3); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 
@@ -551,7 +543,7 @@ export class TcTextToSpeech extends TcElement {
 .ui-tts__play:disabled { background: var(--tc-fill-subtle); box-shadow: none; }
 .ui-tts__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .ui-tts__play .ui-tts__glyph { fill: currentColor; stroke-width: 1.5; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tts__glyph { stroke-width: 1.4; }
+.ui-tts__glyph { stroke-width: 1.4; }
 
 .ui-tts__settings { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--tc-space-4); }
 .ui-tts__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
@@ -568,8 +560,8 @@ export class TcTextToSpeech extends TcElement {
 .ui-tts__range:disabled { cursor: not-allowed; }
 .ui-tts__range::-webkit-slider-runnable-track { height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: linear-gradient(to right, var(--tc-meter-fill) var(--fill), var(--tc-meter-track) var(--fill)); }
 .ui-tts__range::-moz-range-track { height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: linear-gradient(to right, var(--tc-meter-fill) var(--fill), var(--tc-meter-track) var(--fill)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tts__range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tts__range::-moz-range-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
+.ui-tts__range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
+.ui-tts__range::-moz-range-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
 .ui-tts__range::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: calc((var(--tc-meter-h) - var(--tc-space-4)) / 2); border: 0; border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control), 0 0 0 1px var(--tc-border-control); appearance: none; -webkit-appearance: none; }
 .ui-tts__range::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control), 0 0 0 1px var(--tc-border-control); }
 .ui-tts__range:focus-visible { outline: none; }

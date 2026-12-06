@@ -29,9 +29,9 @@ their entitlements are checked. It composes `tc-team-flag-picker`, `tc-file-summ
 4. **Main** `.ui-fld__main` – the summary and versions, each left out when there's nothing to show
 5. **Side** `.ui-fld__side` – sharing, beside the rest on a wide page and below it on a narrow one
 
-## Looks
+## Appearance
 
-The composed components follow Standard or Clean. A page can set `--tc-fld-preview`.
+A page can set `--tc-fld-preview`.
 
 ## Keyboard
 

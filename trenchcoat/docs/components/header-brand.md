@@ -9,7 +9,7 @@
 The product's logo and name at the start of a full-width app header – a link home an app's router can take over, sized from the page, never clipped, with an inverse look for a dark bar
 
 - **Element:** `<tc-header-brand>`
-- **Size:** 5.1 KB gzip · 13.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.6 KB gzip · 11.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,12 +50,11 @@ so a large name sits whole in the bar.
 2. **Logo** `.ui-hb__logo` – the `icon`, cloned, in a square box `--tc-hb-logo-size` wide
 3. **Name** `.ui-hb__name` – the product's name, at `--tc-hb-name-size`
 
-## Looks
+## Appearance
 
-Standard and Clean differ only in their tokens' values: the name's colour, weight and tracking. Size the brand from
-the page with `--tc-hb-name-size` (default `--tc-font-size-lg`), `--tc-hb-logo-size` (24px), `--tc-hb-weight`
-(semibold) and `--tc-hb-gap` (`--tc-space-2`); `--tc-hb-line-height` (1.1) is relative to the name's size. On a dark
-bar, `inverse` draws the brand in the dark theme's colours whatever the page's theme.
+Size the brand from the page with `--tc-hb-name-size` (default `--tc-font-size-lg`), `--tc-hb-logo-size` (24px),
+`--tc-hb-weight` (semibold) and `--tc-hb-gap` (`--tc-space-2`); `--tc-hb-line-height` (1.1) is relative to the name's
+size. On a dark bar, `inverse` draws the brand in the dark theme's colours whatever the page's theme.
 
 ## Usage
 
@@ -171,7 +170,6 @@ export class HeaderBrandExample {
 | `href` | `href` | `string \| undefined` | `undefined` | Where the brand links to; without it (or when it isn't a safe link) the brand is plain text |
 | `icon` | – | `Element \| undefined` | `undefined` | The logo – an SVG or img element, cloned before the name |
 | `inverse` | `inverse` | `boolean` | `false` | On a dark header bar: draw the brand in the dark theme's colours whatever the page's theme |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -183,17 +181,17 @@ export class HeaderBrandExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-hb-gap` | `var(--tc-space-2)` | not set – this fallback applies |
-| `--tc-hb-weight` | `var(--tc-font-weight-semibold)` | not set – this fallback applies |
-| `--tc-hb-name-size` | `var(--tc-font-size-lg)` | not set – this fallback applies |
-| `--tc-hb-line-height` | `1.1` | not set – this fallback applies |
-| `--tc-hb-logo-size` | `24px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-hb-gap` | `var(--tc-space-2)` – not set; this fallback applies |
+| `--tc-hb-weight` | `var(--tc-font-weight-semibold)` – not set; this fallback applies |
+| `--tc-hb-name-size` | `var(--tc-font-size-lg)` – not set; this fallback applies |
+| `--tc-hb-line-height` | `1.1` – not set; this fallback applies |
+| `--tc-hb-logo-size` | `24px` – not set; this fallback applies |
 
-#### Design tokens it reads (9)
+#### Design tokens it reads (8)
 
-`--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-weight-semibold`, `--tc-radius-md`, `--tc-space-2`, `--tc-text-primary`, `--tc-tracking-snug`
+`--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-weight-semibold`, `--tc-radius-md`, `--tc-space-2`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -274,7 +272,7 @@ same. Without `href` the name is plain text.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -317,17 +315,16 @@ same. Without `href` the name is plain text.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 4.8 KB | 2.4 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 4.7 KB | 2.4 KB |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **13.4 KB** | **5.1 KB** |
-| With Lit – the first component on a page | 33.2 KB | 11.5 KB |
+| **Added to a page that already has Lit** | **11.9 KB** | **4.6 KB** |
+| With Lit – the first component on a page | 28.1 KB | 10.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -336,8 +333,8 @@ same. Without `href` the name is plain text.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.3 ms** | the gallery demo's data, 6 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 3.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

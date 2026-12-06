@@ -47,13 +47,12 @@ Compact replaces the step list and footer with the **trail** `.ui-pl__trail`: a 
 `.ui-pl__tmark` on its rail, `.ui-pl__light` down the line of the step under way, and `.ui-pl__count` and
 `.ui-pl__toggle` (Hide steps) in the header.
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and the footer – the hint, Cancel and
-Run plan, later the run's status – on the tray below it. Clean keeps everything in one white card, the header as its
-first row and the footer as its last with a secondary Cancel; a running status line shimmers, and the done and failed
-marks sit in round badges. Compact keeps the look's header placement – on the tray in Standard, the card's first row in
-Clean. A page can set `--tc-pl-tmark`, `--tc-pl-submark` and `--tc-pl-light` (how long the light takes down the trail).
+One white card holding everything: the header is its first row and the footer – the hint, a secondary Cancel and Run
+plan, later the run's status – its last. A running status line shimmers, and the done and failed marks sit in round
+badges. Compact keeps the header as the card's first row. A page can set `--tc-pl-tmark`, `--tc-pl-submark` and
+`--tc-pl-light` (how long the light takes down the trail).
 
 ## Keyboard
 

@@ -39,7 +39,7 @@ const node = (avatar: TeamInviteAvatar | undefined, cls: string) =>
  */
 export class TcTeamInvite extends TcElement {
   static override ui = "ti";
-  static override looks = false;
+  static override scoped = false;
 
   /** The two teammates that are already connected, then the one being invited */
   @property({ attribute: false }) accessor avatars: TeamInviteAvatar[] = [];

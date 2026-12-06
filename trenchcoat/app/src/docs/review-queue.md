@@ -38,12 +38,11 @@ when everything is done a summary offers to go back to the skipped ones.
 7. **Done** `.ui-rvq__done` – the summary when every item is graded or skipped
 8. **Keys dialog** `.ui-rvq__dialog` – every shortcut, in a table
 
-## Looks
+## Appearance
 
-Standard puts the heading and progress on a gray tray with the queue on a white card. Clean is one white card with
-hairline dividers and uppercase captions. A picked Pass is green and a picked Fail red, each with a mark and the word.
-Below 560 px wide, the blocks stack and each criterion's grades go under its name. Long inputs and outputs scroll
-within `--tc-rvq-text-h` (180 px).
+One white card with hairline dividers and uppercase captions. A picked Pass is green and a picked Fail red, each with
+a mark and the word. Below 560 px wide, the blocks stack and each criterion's grades go under its name. Long inputs
+and outputs scroll within `--tc-rvq-text-h` (180 px).
 
 ## Keyboard
 

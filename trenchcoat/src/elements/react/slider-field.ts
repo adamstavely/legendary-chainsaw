@@ -2,6 +2,8 @@ import * as React from "react";
 import { h, useControlled } from "./internal";
 import { RawSliderField as Raw } from "./raw/slider-field";
 
+export type { SliderTick, SliderTicks } from "../slider-field";
+
 export type SliderFieldProps = Omit<
   React.ComponentProps<typeof Raw>,
   "value" | "defaultValue" | "onChange" | "onTcValueChange"

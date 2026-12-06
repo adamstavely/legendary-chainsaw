@@ -47,7 +47,7 @@ function watch(el: Element) {
  */
 export class TcSkeleton extends TcElement {
   static override ui = "shm";
-  static override looks = false;
+  static override scoped = false;
 
   /** Width – a number is px, a string any CSS length; defaults to 100% */
   @property({ converter: lengthConverter }) accessor width: number | string | undefined = undefined;
@@ -194,7 +194,7 @@ export class TcSkeleton extends TcElement {
  */
 export class TcShimmerText extends TcElement {
   static override ui = "shm-text";
-  static override looks = false;
+  static override scoped = false;
   static override css = TcSkeleton.css;
 
   /** The label */
@@ -243,7 +243,7 @@ export type ShimmerFadePhase = "content" | "waiting" | "shimmer" | "fading";
  */
 export class TcShimmerFade extends TcElement {
   static override ui = "shm-fade";
-  static override looks = false;
+  static override scoped = false;
   static override css = /* css */ `
 [data-ui="shm-fade"] { position: relative; display: block; }
 /* The lines, and a placeholder of the page's own, only while they stand in for the content */

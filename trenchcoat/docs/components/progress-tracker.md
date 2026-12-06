@@ -9,7 +9,7 @@
 Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 - **Element:** `<tc-progress-tracker>`
-- **Size:** 13.0 KB gzip · 45.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -70,12 +70,11 @@ Minimize and Close to the header.
 8. **Action** `.ui-progress__act` – a step's button; once taken, its done mark `.ui-progress__done`
 9. **Minimize / Close** `.ui-progress__tool` – with `minimizable` / `closable`
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card with a thick dark bar and dark checks, with roomier
-padding. Clean is a narrower white card with the header as its first row, hairline shadows and quieter gray type; the
-bar is thin and blue and the checks blue. Both lines through done steps unless `done-style="plain"`; both are up to
-360 px (Clean 340 px) wide, 560 px with `fit="wide"`, or as wide as their container with `fit="fill"`.
+A narrow white card with the header as its first row, hairline shadows and quieter gray type; the bar is thin and blue
+and the checks blue. It lines through done steps unless `done-style="plain"`; it is up to 340 px wide, 560 px with
+`fit="wide"`, or as wide as its container with `fit="fill"`.
 
 ## Usage
 
@@ -218,15 +217,14 @@ export class ProgressTrackerExample {
 | `autoPlay` | `auto-play` | `boolean` | `false` | Ticks the open steps one after another, then starts over |
 | `interval` | `interval` | `number` | `2200` | Pause between two automatic steps, in ms |
 | `readonly` | `readonly` | `boolean` | `false` | A status list: every step shows its state as text, nothing can be ticked and auto play stays off |
-| `doneStyle` | `done-style` | `ProgressDoneStyle` | `"strike"` | How done steps look: "strike" draws a line through them, "plain" only grays them |
-| `fit` | `fit` | `ProgressFit` | `"compact"` | The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (no maximum) |
+| `doneStyle` | `done-style` | `ProgressDoneStyle` | `"strike"` | How done steps are drawn: "strike" draws a line through them, "plain" only grays them |
+| `fit` | `fit` | `ProgressFit` | `"compact"` | The card's width: "compact" (up to 340 px), "wide" (up to 560 px) or "fill" (no maximum) |
 | `groups` | – | `ProgressGroup[] \| undefined` | `undefined` | Collapsible sections of steps, each with its own count; when set, they're the checklist in place of `steps` |
 | `openGroups` | – | `string[] \| undefined` | `undefined` | Ids of the unfolded groups; unset, the tracker keeps its own (every group, or with `sequential` the first unfinished one) |
 | `sequential` | `sequential` | `boolean` | `false` | Steps unlock in order – one waits until the steps before it are done – and a finished group folds away |
 | `minimizable` | `minimizable` | `boolean` | `false` | Shows a Minimize / Expand button in the header |
 | `minimized` | `minimized` | `boolean` | `false` | The body is folded away under the header |
 | `closable` | `closable` | `boolean` | `false` | Shows a Close button in the header (fires tc-close) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -458,7 +456,7 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -505,18 +503,17 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 12.1 KB | 4.8 KB |
-| Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/progress-css` · Shared Trenchcoat code | 13.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.5 KB | – |
+| `internal/progress-css` · Shared Trenchcoat code | 10.0 KB | – |
 | `internal/progress-steps` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **45.9 KB** | **13.1 KB** |
-| With Lit – the first component on a page | 66.7 KB | 19.9 KB |
+| **Added to a page that already has Lit** | **40.6 KB** | **12.2 KB** |
+| With Lit – the first component on a page | 57.9 KB | 18.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -524,15 +521,15 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.9 ms | steps: first render, 923 nodes; update 1.3 ms |
-| 1,000 items | 52 ms | steps: first render, 9,023 nodes; update 15 ms |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.9 ms | steps: first render, 923 nodes; update 1.5 ms |
+| 1,000 items | 47 ms | steps: first render, 9,023 nodes; update 17 ms |
 
-1,000 items of steps: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 960 items – page or filter longer lists.
+1,000 items of steps: 47 ms, 9,023 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

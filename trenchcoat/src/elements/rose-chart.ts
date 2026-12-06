@@ -18,7 +18,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * line where the first wedge starts. A single series emphasises its largest wedge (`highlight` picks others). Wedges
  * grow out from the centre when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move wedge to wedge, each read with its value (and each series' part)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-rose-chart heading="Applications by month" .data=${[{ label: "Jan", value: 42 }, …]}></tc-rose-chart>
  */

@@ -9,7 +9,7 @@
 Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 - **Element:** `<tc-ai-answer>`
-- **Size:** 39.5 KB gzip · 163.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.5 KB gzip · 125.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -83,17 +83,14 @@ now and, when you name one, “Use <fallback>” to answer with another model.
 8. **Source viewer** `.ui-ans__viewer` – the side sheet: the source's title and site, Previous / Next passage
 9. **Notice** `.ui-ans__notice` – an interrupted answer (why, Continue and Retry) or an unavailable model (busy or
 
-## Looks
+## Appearance
 
-Standard sets the question on a gray tray, the answer on a white card below it and the footer on the tray, and its assistant is
-a small blue cloud whose eyes scan the sources and follow the text. Clean has no tray: one white card holds
-everything, the question as its first row and the footer as its last, and the assistant is a blue sparkle; its icons are smaller and thinner. Both
-stream, cite and preview the same way. The notice is a soft gray panel under the text in both looks, its first button
-the primary one.
+One white card holds everything, the question as its first row and the footer as its last. The assistant is a blue
+sparkle, and its icons are small and thin. Answers stream, cite and preview. The notice is a soft gray panel under the
+text, its first button the primary one.
 
-The passage is a gray well on Standard's card and a small raised card in Clean. The source viewer follows the look:
-Standard puts the document in a white card on a gray sheet, Clean is one sheet with hairlines. It's 560px wide, or the
-whole screen when that's narrower – set `--tc-ai-answer-viewer-w` on the element to change it.
+The passage is a small raised card. The source viewer is one sheet with hairlines. It's 560px wide, or the whole
+screen when that's narrower – set `--tc-ai-answer-viewer-w` on the element to change it.
 
 ## Usage
 
@@ -292,7 +289,6 @@ export class AiAnswerExample {
 | `actionLabel` | `action-label` | `string` | `""` | A button at the end of the last row that fires tc-action, e.g. "Follow up" |
 | `documents` | – | `Record<string, string>` | `{}` | Full text of the sources' documents, by document id (a source's `document`, else its id) – turns on View in document |
 | `loadDocument` | – | `AnswerDocumentLoader \| undefined` | `undefined` | Loads a document's full text when `documents` doesn't have it – turns on View in document for every source |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -315,14 +311,13 @@ export class AiAnswerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-ai-answer-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | standard, clean |
-| `--tc-ai-answer-source-ring-lit` | `light-dark(#cfcfd3, #4a4a50)` | standard |
+| Custom property | Value |
+| --- | --- |
+| `--tc-ai-answer-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
 
-#### Design tokens it reads (104)
+#### Design tokens it reads (87)
 
-`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-ai-answer-mark-edge`, `--tc-ai-answer-mark-eye-shade`, `--tc-border-default`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -570,7 +565,7 @@ people move to it.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -590,7 +585,7 @@ people move to it.
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | itself, internal/answer-passage, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | itself, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, message-actions, internal/answer-passage | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, message-actions, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
@@ -616,30 +611,29 @@ people move to it.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 60.6 KB | 14.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/answer-passage` · Shared Trenchcoat code | 27.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/answer-mark` · Shared Trenchcoat code | 3.8 KB | – |
+| **This component alone** | 44.1 KB | 13.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/answer-passage` · Shared Trenchcoat code | 22.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/answer-text` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/answer-mark` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [message-actions](message-actions.md) · Element it renders | 56.5 KB | – |
+| [message-actions](message-actions.md) · Element it renders | 45.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **163.8 KB** | **39.7 KB** |
-| With Lit – the first component on a page | 186.1 KB | 47.3 KB |
+| **Added to a page that already has Lit** | **125.5 KB** | **34.5 KB** |
+| With Lit – the first component on a page | 144.3 KB | 41.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -647,22 +641,22 @@ people move to it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of feedbackReasons replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | feedbackReasons: first render, 55 nodes; update 0.2 ms |
-| 1,000 items | 0.7 ms | feedbackReasons: first render, 55 nodes; update 0.1 ms |
+| First render | **1.2 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of feedbackReasons replaced |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | feedbackReasons: first render, 55 nodes; update 0.1 ms |
+| 1,000 items | 1.1 ms | feedbackReasons: first render, 55 nodes; update 0.2 ms |
 
 What it renders doesn't grow with feedbackReasons (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 28 React commits (clean), 25 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **1 frames/s, 0 timer callbacks/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled`.
 - Timers: `setInterval, cleared`, `setTimeout`, `setTimeout` (message-actions).
-- 11 infinite CSS animations.
+- 8 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `ResizeObserver`, `ResizeObserver` (message-actions), `MutationObserver` (message-actions), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController).
 - Listens on the page: `document keydown`, `document visibilitychange` (internal/controllers – OnScreenController).

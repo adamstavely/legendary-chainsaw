@@ -192,8 +192,7 @@ export class TcSessionPanel extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ssp"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ssp"] {
+[data-ui="ssp"] {
   display: block;
   box-sizing: border-box;
   width: 100%;

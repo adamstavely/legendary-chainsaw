@@ -1,6 +1,6 @@
 /*
  * <tc-request-log> in real browsers: columns, status words and classes, latency bars, chips, the details (bodies,
- * headers, masking), Copy as cURL, the keyboard, empty and narrow states, the React wrapper and axe in both looks and
+ * headers, masking), Copy as cURL, the keyboard, empty and narrow states, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -25,7 +25,7 @@ const REQUESTS: ProviderRequest[] = [
   { id: "q4", at: T + 5_000, provider: "Provider", model: "large-1", endpoint: "/v1/messages", status: 503, latency: 4_000 },
   { id: "q5", at: T + 6_000, provider: "Provider", model: "embed-1", endpoint: "/v1/embeddings", method: "POST", status: 400, latency: 100 },
 ];
-const make = (look: "standard" | "clean" = "standard", requests = REQUESTS) => fixture<TcRequestLog>(html`<tc-request-log look=${look} locale="en-US" base-url="https://api.provider.example" .requests=${requests}></tc-request-log>`);
+const make = (requests = REQUESTS) => fixture<TcRequestLog>(html`<tc-request-log locale="en-US" base-url="https://api.provider.example" .requests=${requests}></tc-request-log>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-rqlg__row")];
 const ids = (el: Element) => rows(el).map((r) => r.dataset.id);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
@@ -37,26 +37,24 @@ const key = async (el: TcRequestLog, k: string, target: Element = document.activ
 };
 
 describe("tc-request-log", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid of requests, newest first, with status words and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rqlg");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(["Time", "Model", "Endpoint", "Status", "Latency", "Tokens in → out", "Cost", "Cache"]);
-      expect(ids(el)).toEqual(["q5", "q4", "q3", "q2", "q1"]);
-      const cells = (id: string) => [...el.querySelector(`.ui-rqlg__row[data-id="${id}"]`)!.querySelectorAll('[role="gridcell"]')].map(text);
-      expect(cells("q1").slice(1)).toEqual(["Provider large-1", "POST /v1/messages", "200", "2 s", "8,120 → 610", "$0.05", "Hit"]);
-      expect(cells("q3")[3]).toBe("429 Rate limited");
-      expect(cells("q4")[3]).toBe("503 Unavailable");
-      expect(cells("q2")[7]).toBe("Miss");
-      expect(cells("q4")[5]).toBe("–");
-      expect(rows(el).map((r) => r.dataset.tone)).toEqual(["warning", "danger", "warning", "success", "success"]);
-      expect(el.querySelectorAll('.ui-rqlg__row[tabindex="0"]')).toHaveLength(1);
-      expect(text(el.querySelector(".ui-rqlg__errors"))).toBe("3 errors");
-      expect(text(el.querySelector(".ui-rqlg__foot"))!.replace(/\s*·\s*/g, " · ")).toBe("5 requests · 3 errors · 500 ms median · $0.05");
-    });
-  }
+  test(`a grid of requests, newest first, with status words and one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rqlg");
+    expect(el.dataset.tc).toBe("");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(["Time", "Model", "Endpoint", "Status", "Latency", "Tokens in → out", "Cost", "Cache"]);
+    expect(ids(el)).toEqual(["q5", "q4", "q3", "q2", "q1"]);
+    const cells = (id: string) => [...el.querySelector(`.ui-rqlg__row[data-id="${id}"]`)!.querySelectorAll('[role="gridcell"]')].map(text);
+    expect(cells("q1").slice(1)).toEqual(["Provider large-1", "POST /v1/messages", "200", "2 s", "8,120 → 610", "$0.05", "Hit"]);
+    expect(cells("q3")[3]).toBe("429 Rate limited");
+    expect(cells("q4")[3]).toBe("503 Unavailable");
+    expect(cells("q2")[7]).toBe("Miss");
+    expect(cells("q4")[5]).toBe("–");
+    expect(rows(el).map((r) => r.dataset.tone)).toEqual(["warning", "danger", "warning", "success", "success"]);
+    expect(el.querySelectorAll('.ui-rqlg__row[tabindex="0"]')).toHaveLength(1);
+    expect(text(el.querySelector(".ui-rqlg__errors"))).toBe("3 errors");
+    expect(text(el.querySelector(".ui-rqlg__foot"))!.replace(/\s*·\s*/g, " · ")).toBe("5 requests · 3 errors · 500 ms median · $0.05");
+  });
 
   test("latency bars scale to the slowest request", async () => {
     const el = await make();
@@ -153,7 +151,7 @@ describe("tc-request-log", () => {
   });
 
   test("no requests, nothing matching, and narrow width", async () => {
-    const empty = await make("standard", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-rqlg__empty"))).toBe("No requests yet");
     const el = await make();
     el.models = ["nothing"];
@@ -186,12 +184,11 @@ describe("tc-request-log", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make(look);
+        const el = await make();
         el.selected = "q1";
         await finish(el.parentElement!);
         const r = await axe.run(el);

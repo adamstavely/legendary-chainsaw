@@ -40,7 +40,7 @@ const open = async (el: TcProviderConnection) => {
   await settle();
   return el;
 };
-const mount = async (look: "standard" | "clean" = "standard", value = VALUE) => open(await fixture<TcProviderConnection>(html`<tc-provider-connection look=${look} .providers=${PROVIDERS} .credentials=${CREDENTIALS} .value=${value}></tc-provider-connection>`));
+const mount = async (value = VALUE) => open(await fixture<TcProviderConnection>(html`<tc-provider-connection .providers=${PROVIDERS} .credentials=${CREDENTIALS} .value=${value}></tc-provider-connection>`));
 const $ = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel)!;
 const testBtn = (el: Element) => $<HTMLButtonElement>(el, ".ui-prv__test");
 const pill = (el: Element) => $(el, ".ui-prv__pill").textContent!.trim();
@@ -61,11 +61,10 @@ const runTest = async (el: TcProviderConnection) => {
 };
 
 describe("tc-provider-connection", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: the host is a group named by the heading, with the fields and Not tested`, async () => {
-      const el = await mount(look);
+  test(`the host is a group named by the heading, with the fields and Not tested`, async () => {
+      const el = await mount();
       expect(el.dataset.ui).toBe("prv");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.tc).toBe("");
       expect(el.getAttribute("role")).toBe("group");
       expect(el.getAttribute("aria-label")).toBe("Model provider");
       expect(el.dataset.state).toBe("untested");
@@ -457,12 +456,12 @@ describe("tc-provider-connection", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-provider-connection .providers=${PROVIDERS} .credentials=${CREDENTIALS} .value=${VALUE} .check=${{ status: "healthy", at: "09:42", latencyMs: 120, models: MODELS }} description="Production"></tc-provider-connection>
-        <tc-provider-connection look="clean" heading="Clean" .providers=${PROVIDERS} .credentials=${CREDENTIALS} .value=${{ ...VALUE, credentialRef: "kv/old" }} .check=${{ status: "model-unavailable", models: [MODELS[1]] }}></tc-provider-connection>
+        <tc-provider-connection heading="Clean" .providers=${PROVIDERS} .credentials=${CREDENTIALS} .value=${{ ...VALUE, credentialRef: "kv/old" }} .check=${{ status: "model-unavailable", models: [MODELS[1]] }}></tc-provider-connection>
         <tc-provider-connection heading="Failed" .value=${{ ...VALUE, endpoint: "nope" }} .check=${{ status: "auth-failed" }}></tc-provider-connection>
-        <tc-provider-connection look="clean" heading="Expired" .value=${VALUE} .check=${{ status: "expired" }}></tc-provider-connection>
+        <tc-provider-connection heading="Expired" .value=${VALUE} .check=${{ status: "expired" }}></tc-provider-connection>
       </div>`);
       const [, , failed] = wrap.querySelectorAll<TcProviderConnection>("tc-provider-connection");
       testBtn(failed).click();

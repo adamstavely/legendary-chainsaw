@@ -20,7 +20,7 @@ import { defaultWorkflowStatusLabels, workflowKind, workflowKindIcon, type Workf
  *   · on a +: Enter opens the picker – type to search, ↑ / ↓ and Enter add a step, Escape returns to the +
  *   · on a step: Enter or F2 renames it, Alt + ↑ / ↓ moves it, Delete removes it; ⌘Z / Ctrl+Z undoes, ⇧⌘Z / Ctrl+Y redoes
  *   · narrow, an If / else's paths stack instead of sitting side by side
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-flow-builder .trigger=${{ title: "Form submitted" }} .flow=${steps} .statuses=${{ classify: "running" }}></tc-flow-builder>
  */
@@ -596,13 +596,7 @@ export class TcFlowBuilder extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="flb"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="flb"] {
+[data-ui="flb"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
@@ -622,13 +616,11 @@ export class TcFlowBuilder extends TcElement {
   --tc-flb-link-h: 36px;
   --tc-flb-add: 22px;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="flb"] { --tc-flb-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="flb"] { --tc-flb-bg: var(--tc-surface-raised); }
+[data-ui="flb"] { --tc-flb-bg: var(--tc-surface-raised); }
 [data-ui="flb"] *, [data-ui="flb"] *::before, [data-ui="flb"] *::after { box-sizing: border-box; }
 :where([data-ui="flb"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="flb"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="flb"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-flb__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-flb__card { position: relative; }
 .ui-flb__tools { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-1); }
 .ui-flb__count { margin-right: var(--tc-space-1); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }

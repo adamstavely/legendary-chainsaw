@@ -1,7 +1,7 @@
 /*
  * <tc-file-summary> in real browsers: the file's header, idle → summarising (shimmer, then streamed text) → done,
  * error with Retry, key points with citation chips and links, mentions, Short / Detailed, Copy, Regenerate and Open
- * file, polite announcements, the React wrapper and axe in both looks and both themes.
+ * file, polite announcements, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -31,9 +31,8 @@ const ENTITIES: FileSummaryEntity[] = [
 ];
 const SUMMARY = "Revenue grew 18%.\n\nCosts rose faster than planned.";
 
-const make = (look: "standard" | "clean" = "standard", status = "done", extra = {}) =>
+const make = (status = "done", extra = {}) =>
   fixture<TcFileSummary>(html`<tc-file-summary
-    look=${look}
     status=${status}
     model="Claude Sonnet"
     coverage="Covers 46 of 48 pages"
@@ -59,37 +58,35 @@ describe("tc-file-summary", () => {
     expect(fileSummaryKind({ name: "x.pdf", kind: "doc" })).toBe("doc");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the header names the file with its type, size and pages; the summary, points, mentions and coverage show when done`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("fsum");
-      expect(el.dataset.look).toBe(look);
-      expect(el.dataset.kind).toBe("pdf");
-      expect(el.querySelector(".tc-head__title")!.textContent!.trim()).toBe("Q3 report.pdf");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("PDF · 2.4 MB · 48 pages");
-      expect([...el.querySelectorAll(".ui-fsum__p")].map((p) => p.textContent)).toEqual(["Revenue grew 18%.", "Costs rose faster than planned."]);
-      expect(el.querySelector(".ui-fsum__summary")!.getAttribute("aria-busy")).toBe("false");
-      expect(el.querySelector(".ui-fsum__caret")).toBeNull();
-      expect(el.querySelectorAll(".ui-fsum__point")).toHaveLength(2);
-      expect([...el.querySelectorAll(".ui-fsum__cite")].map((c) => [c.querySelector('[aria-hidden="true"]')!.textContent, c.querySelector(".tc-sr-only")!.textContent])).toEqual([
-        ["p. 4", "Open page 4"],
-        ["p. 12", "Open page 12"],
-        ["4:32", "Open at 4 minutes 32 seconds"],
-      ]);
-      expect([...el.querySelectorAll(".ui-fsum__caption")].map((c) => c.textContent)).toEqual(["Key points", "People & organisations", "Dates & amounts"]);
-      // Read as "Northwind Ltd, mentioned 63 times"; the count is shown as a number
-      expect([...el.querySelectorAll(".ui-fsum__chip")].map((c) => c.querySelector(".ui-fsum__chip-label")!.textContent! + (c.querySelector(".tc-sr-only")?.textContent ?? ""))).toEqual(["Northwind Ltd, mentioned 63 times", "Amara Diallo, mentioned 1 time", "$42.6M"]);
-      expect(el.querySelector(".ui-fsum__coverage")!.textContent).toBe("Covers 46 of 48 pages");
-      const by = el.querySelector(".ui-fsum__by")!.textContent!;
-      expect(by).toContain(new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(2026, 9, 27, 15, 4)));
-      expect(by).toContain("with Claude Sonnet");
-      // Open file only with href or openable
-      expect(el.querySelector(".ui-fsum__open")).toBeNull();
-    });
-  }
+  test(`the header names the file with its type, size and pages; the summary, points, mentions and coverage show when done`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("fsum");
+    expect(el.dataset.tc).toBe("");
+    expect(el.dataset.kind).toBe("pdf");
+    expect(el.querySelector(".tc-head__title")!.textContent!.trim()).toBe("Q3 report.pdf");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("PDF · 2.4 MB · 48 pages");
+    expect([...el.querySelectorAll(".ui-fsum__p")].map((p) => p.textContent)).toEqual(["Revenue grew 18%.", "Costs rose faster than planned."]);
+    expect(el.querySelector(".ui-fsum__summary")!.getAttribute("aria-busy")).toBe("false");
+    expect(el.querySelector(".ui-fsum__caret")).toBeNull();
+    expect(el.querySelectorAll(".ui-fsum__point")).toHaveLength(2);
+    expect([...el.querySelectorAll(".ui-fsum__cite")].map((c) => [c.querySelector('[aria-hidden="true"]')!.textContent, c.querySelector(".tc-sr-only")!.textContent])).toEqual([
+      ["p. 4", "Open page 4"],
+      ["p. 12", "Open page 12"],
+      ["4:32", "Open at 4 minutes 32 seconds"],
+    ]);
+    expect([...el.querySelectorAll(".ui-fsum__caption")].map((c) => c.textContent)).toEqual(["Key points", "People & organisations", "Dates & amounts"]);
+    // Read as "Northwind Ltd, mentioned 63 times"; the count is shown as a number
+    expect([...el.querySelectorAll(".ui-fsum__chip")].map((c) => c.querySelector(".ui-fsum__chip-label")!.textContent! + (c.querySelector(".tc-sr-only")?.textContent ?? ""))).toEqual(["Northwind Ltd, mentioned 63 times", "Amara Diallo, mentioned 1 time", "$42.6M"]);
+    expect(el.querySelector(".ui-fsum__coverage")!.textContent).toBe("Covers 46 of 48 pages");
+    const by = el.querySelector(".ui-fsum__by")!.textContent!;
+    expect(by).toContain(new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(2026, 9, 27, 15, 4)));
+    expect(by).toContain("with Claude Sonnet");
+    // Open file only with href or openable
+    expect(el.querySelector(".ui-fsum__open")).toBeNull();
+  });
 
   test("idle offers Summarise; summarising shows a shimmer, then streamed text with a caret; done and error are announced", async () => {
-    const el = await make("standard", "idle");
+    const el = await make("idle");
     const asked = vi.fn();
     el.addEventListener("tc-summarise", asked);
     expect(el.querySelector(".ui-fsum__foot")).toBeNull();
@@ -175,7 +172,7 @@ describe("tc-file-summary", () => {
   test("Copy puts the summary and key points on the clipboard and shows Copied; Regenerate and Open file fire their events", async () => {
     const writes: string[] = [];
     vi.spyOn(navigator.clipboard, "writeText").mockImplementation(async (t: string) => void writes.push(t));
-    const el = await make("standard", "done", { openable: true });
+    const el = await make("done", { openable: true });
     const copied: string[] = [];
     el.addEventListener("tc-copy", (e) => copied.push((e as CustomEvent<{ text: string }>).detail.text));
     button(el, "Copy").click();
@@ -203,7 +200,7 @@ describe("tc-file-summary", () => {
   });
 
   test("audio shows its duration and offers times; focus left on a vanishing button moves to Short / Detailed", async () => {
-    const el = await make("standard", "idle", { file: { name: "Board call.m4a", duration: 3_872_000 } });
+    const el = await make("idle", { file: { name: "Board call.m4a", duration: 3_872_000 } });
     expect(el.dataset.kind).toBe("audio");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Audio · 1:04:32");
     expect(el.querySelector(".ui-fsum__idle-text")!.textContent).toContain("times");
@@ -278,12 +275,12 @@ describe("tc-file-summary", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, done, summarising and error`, async () => {
+    test(`axe (${theme}): no violations, done, summarising and error`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-file-summary status="done" href="/q3.pdf" model="Claude Sonnet" coverage="Covers 46 of 48 pages" .file=${FILE} .summary=${SUMMARY} .points=${POINTS} .entities=${ENTITIES}></tc-file-summary>
-        <tc-file-summary look="clean" status="done" openable .file=${FILE} .summary=${SUMMARY} .points=${POINTS} .entities=${ENTITIES}></tc-file-summary>
+        <tc-file-summary status="done" openable .file=${FILE} .summary=${SUMMARY} .points=${POINTS} .entities=${ENTITIES}></tc-file-summary>
         <tc-file-summary status="summarising" .file=${FILE}></tc-file-summary>
-        <tc-file-summary look="clean" status="error" error="The model timed out." .file=${FILE}></tc-file-summary>
+        <tc-file-summary status="error" error="The model timed out." .file=${FILE}></tc-file-summary>
         <tc-file-summary status="idle" .file=${FILE}></tc-file-summary>
       </div>`);
       await finish(wrap);

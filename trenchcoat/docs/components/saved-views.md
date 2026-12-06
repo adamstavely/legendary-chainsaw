@@ -9,7 +9,7 @@
 Saved views as tabs above a list or table – counts, shared and default marks, rename in place, duplicate, share, set as default and delete with a confirmation, and Save changes, Save as new view and Reset when the view on screen has been edited
 
 - **Element:** `<tc-saved-views>`
-- **Size:** 13.7 KB gzip · 46.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 44.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,9 +57,10 @@ When the tabs don't fit, they scroll sideways with soft edges, the open one kept
 4. **Edited bar** `.ui-svw__dirty` – `.ui-svw__dirty-note` and Reset, Save as new view and `.ui-svw__save`, or `.ui-svw__naming` while a name is given
 5. **Rename** `.ui-svw__rename` – the name field that takes a tab's place while it's renamed
 
-## Looks
+## Appearance
 
-Standard: the strip sits on the gray tray and the open view is a white card on it. Clean: one white bar, the open view filled with an accent underline. `--tc-svw-min` and `--tc-svw-max` bound a tab's width, `--tc-svw-menu-w` sets the menu's.
+One white bar, the open view filled with an accent underline. `--tc-svw-min` and `--tc-svw-max` bound a tab's width,
+`--tc-svw-menu-w` sets the menu's.
 
 ## Usage
 
@@ -189,7 +190,6 @@ export class SavedViewsExample {
 | `controls` | `controls` | `string \| undefined` | `undefined` | The id of the list or table the views filter, for aria-controls |
 | `hideCreate` | `hide-create` | `boolean` | `false` | Hides "+ New view" |
 | `labels` | – | `Partial<SavedViewsLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -209,17 +209,17 @@ export class SavedViewsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-svw-min` | `88px` | both |
-| `--tc-svw-max` | `240px` | both |
-| `--tc-svw-fade` | `24px` | both |
-| `--tc-svw-dot` | `6px` | both |
-| `--tc-svw-menu-w` | `220px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-svw-min` | `88px` |
+| `--tc-svw-max` | `240px` |
+| `--tc-svw-fade` | `24px` |
+| `--tc-svw-dot` | `6px` |
+| `--tc-svw-menu-w` | `220px` |
 
-#### Design tokens it reads (54)
+#### Design tokens it reads (52)
 
-`--tc-accent`, `--tc-action-danger-bg`, `--tc-action-danger-bg-hover`, `--tc-action-danger-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-danger-bg`, `--tc-action-danger-bg-hover`, `--tc-action-danger-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -416,7 +416,7 @@ The views are a tablist named "Saved views"; each tab is named by its view, then
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -459,24 +459,23 @@ The views are a tablist named "Saved views"; each tab is named by its view, then
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.5 KB | 8.1 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.5 KB | 8.0 KB |
+| Lit · the library every element is built on, the parts it uses | 17.3 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **46.3 KB** | **13.8 KB** |
-| With Lit – the first component on a page | 67.9 KB | 20.9 KB |
+| **Added to a page that already has Lit** | **44.0 KB** | **13.3 KB** |
+| With Lit – the first component on a page | 62.2 KB | 19.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -484,13 +483,13 @@ The views are a tablist named "Saved views"; each tab is named by its view, then
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of views replaced |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | views: first render, 1,222 nodes; update 1.4 ms |
-| 1,000 items | 49 ms | views: first render, 12,022 nodes; update 11 ms |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.8 ms | views: first render, 1,222 nodes; update 1.4 ms |
+| 1,000 items | 54 ms | views: first render, 12,022 nodes; update 14 ms |
 
-1,000 items of views: 49 ms, 12,022 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of views: 54 ms. It renders every item, so a first render passes 50 ms (a long task) at about 920 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

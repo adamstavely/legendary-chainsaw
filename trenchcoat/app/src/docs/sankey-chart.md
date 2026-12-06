@@ -40,14 +40,13 @@ changes, nodes and bands glide to their new sizes. Ported from ztd-charts (MIT).
 5. **Backing** `.ui-snk__backing` – the card-coloured panel under names that sit over the flows
 6. **Tooltip** `.tc-chart__tip` – a node's total and its flows in and out, or a flow's value and share
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. The emphasised node and its flows take
-`--tc-plot-accent`; the other flows `--tc-plot-rest`, the other nodes `--tc-plot-line-rest` – override any of them on
-the element. Names are written in the text inks beside the nodes, never on a band. `node-width` and `node-padding`
-set the nodes' width and the space between them. `still` (or the system's reduced-motion setting) draws everything at
-once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. The
+emphasised node and its flows take `--tc-plot-accent`; the other flows `--tc-plot-rest`, the other nodes
+`--tc-plot-line-rest` – override any of them on the element. Names are written in the text inks beside the nodes,
+never on a band. `node-width` and `node-padding` set the nodes' width and the space between them. `still` (or the
+system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

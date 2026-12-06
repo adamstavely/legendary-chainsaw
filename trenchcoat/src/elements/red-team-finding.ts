@@ -15,7 +15,7 @@ import { cardHead } from "./internal/card-head";
  *   · the invariants it failed – the rules that must always hold
  *   · the scenario that found it, and the evidence it left
  *   · the response, as the library's <tc-agent-ledger>: every change made in response, newest first, each with an undo
- * Standard: each card's header on a gray tray above a white card. Clean: one white card each, the header its first row.
+ * One white card each, the header its first row.
  * Keyboard: the findings are a listbox – ↑ ↓ Home End move and pick (the detail follows), Tab moves on to the detail.
  * Picking fires the cancelable tc-finding-change – prevented, `finding` stays (controlled use).
  *
@@ -208,7 +208,7 @@ export class TcRedTeamFinding extends TcElement {
           ? html`<div class="ui-rtf__row ui-rtf__affected">
               ${f.affected?.length ? html`<ul class="ui-rtf__chips" aria-label="Affected">${f.affected.map((a) => html`<li class="ui-rtf__chip">${a}</li>`)}</ul>` : nothing}
               ${this.rerun
-                ? html`<tc-button variant="secondary" size="sm" look=${this.resolvedLook} label="Run again" @click=${() => this.emit<FindingRerun>("tc-rerun", { finding: f })}
+                ? html`<tc-button variant="secondary" size="sm" label="Run again" @click=${() => this.emit<FindingRerun>("tc-rerun", { finding: f })}
                     >${glyph(icons.rerun, "icon")}</tc-button
                   >`
                 : nothing}
@@ -269,7 +269,6 @@ export class TcRedTeamFinding extends TcElement {
       </div>
 
       <tc-agent-ledger
-        look=${this.resolvedLook}
         heading="Response timeline"
         .agent=${this.responder}
         .entries=${f.responses ?? NONE}
@@ -309,13 +308,13 @@ export class TcRedTeamFinding extends TcElement {
 }
 @container (max-width: 760px) { .ui-rtf__layout { grid-template-columns: minmax(0, 1fr); } }
 
-/* A card: Standard puts the header on the gray tray above the white card; Clean is one white card, header first */
+/* A card: one white card, header first */
 .ui-rtf__card { min-width: 0; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 .ui-rtf__body { padding: var(--tc-space-3) var(--tc-space-4); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-[data-ui="rtf"][data-look="clean"] .ui-rtf__card { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-[data-ui="rtf"][data-look="clean"] .ui-rtf__body { padding: 0 var(--tc-space-4) var(--tc-space-4); border-radius: 0; background: none; box-shadow: none; }
+[data-ui="rtf"][data-ui] .ui-rtf__card { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="rtf"][data-ui] .ui-rtf__body { padding: 0 var(--tc-space-4) var(--tc-space-4); border-radius: 0; background: none; box-shadow: none; }
 .ui-rtf__list .ui-rtf__body { padding: var(--tc-space-1); }
-[data-ui="rtf"][data-look="clean"] .ui-rtf__list .ui-rtf__body { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
+[data-ui="rtf"][data-ui] .ui-rtf__list .ui-rtf__body { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
 
 /* Pills: tinted status recipes */
 .ui-rtf__pill { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }
@@ -324,11 +323,11 @@ export class TcRedTeamFinding extends TcElement {
 .ui-rtf__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-rtf__pill[data-tone="info"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-rtf__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-/* Clean's status tints are see-through: on a selected or hovered finding they'd stack on its fill and lose contrast, so lay them on the card's own surface */
-:where([data-look="clean"], [data-look="clean"] *).ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="danger"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="warning"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="info"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="success"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
+/* The status tints are see-through: on a selected or hovered finding they'd stack on its fill and lose contrast, so lay them on the card's own surface */
+.ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="danger"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
+.ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="warning"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
+.ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="info"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
+.ui-rtf__option:is([aria-selected="true"], :hover) .ui-rtf__pill[data-tone="success"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
 .ui-rtf__count { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-rtf__tag, .ui-rtf__chip { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size); white-space: nowrap; }
 .ui-rtf__chip { font-family: var(--tc-font-mono); }
@@ -352,7 +351,7 @@ export class TcRedTeamFinding extends TcElement {
 .ui-rtf__detail { display: grid; gap: var(--tc-space-4); min-width: 0; animation: ui-rtf-in var(--tc-duration-moderate) var(--tc-ease-out) both; }
 .ui-rtf__intro { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-1) var(--tc-space-1) 0; }
 .ui-rtf__title { margin: 0; font-size: var(--tc-font-size-2xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-display-sm); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-strong); text-wrap: balance; }
-[data-ui="rtf"][data-look="clean"] .ui-rtf__title { font-weight: var(--tc-font-weight-medium); }
+[data-ui="rtf"][data-ui] .ui-rtf__title { font-weight: var(--tc-font-weight-medium); }
 .ui-rtf__summary, .ui-rtf__text { margin: 0; color: var(--tc-text-secondary); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-relaxed); max-width: 68ch; }
 .ui-rtf__text { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); margin-bottom: var(--tc-space-2-5); }
 .ui-rtf__affected { justify-content: space-between; gap: var(--tc-space-3); }

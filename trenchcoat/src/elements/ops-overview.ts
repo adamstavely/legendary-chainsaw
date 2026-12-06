@@ -15,7 +15,7 @@ import "./sparkline";
  * green when things went the right way and red when they didn't, and says so in words. With `actionable` the tiles
  * are buttons that fire tc-action with their id.
  *   · actionable tiles are one tab stop: ← / → (and ↑ / ↓) move between them, Home / End to the ends
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-ops-overview heading="Command overview" status="All operations active" health="nominal"
  *     .tiles=${[{ id: "subjects", label: "Active cases", value: 12, change: 2 }]}></tc-ops-overview>
@@ -181,24 +181,8 @@ export class TcOpsOverview extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="opo"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="opo"] {
+/* One quiet white card */
+[data-ui="opo"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -222,7 +206,6 @@ export class TcOpsOverview extends TcElement {
 [data-ui="opo"] p { margin: 0; }
 [data-ui="opo"] svg { display: block; flex: none; }
 .ui-opo__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-opo__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The health pill ----- */
 .ui-opo__health { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
 .ui-opo__health[data-health="nominal"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }

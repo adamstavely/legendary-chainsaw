@@ -34,7 +34,7 @@ export type { CalendarLayout, CalendarSelectedChange } from "./internal/chart/ca
  * the month's days at goal, best streak and busiest weekday in the header (internal/chart/calendar-month).
  *   · one tab stop, a grid: ↑ ↓ move a day, ← → a week, Page Up / Down four weeks, Home / End along the weekday's row,
  *     ⌘/Ctrl+Home / End to the first and last day; by month ← → a day, ↑ ↓ a week, Page Up / Down a month
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-calendar-heatmap heading="Samples logged" .data=${[{ date: "2026-03-02", value: 14 }]}></tc-calendar-heatmap>
  */

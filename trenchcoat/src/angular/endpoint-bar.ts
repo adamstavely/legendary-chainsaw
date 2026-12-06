@@ -59,10 +59,6 @@ export class EndpointBar {
   @Input() set labels(v: TcEndpointBar["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcEndpointBar["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An environment was picked ({ environment }: EndpointEnvironmentChange); cancelable – prevented, `environment` stays as it was
    * Types $event; the element dispatches the event itself.

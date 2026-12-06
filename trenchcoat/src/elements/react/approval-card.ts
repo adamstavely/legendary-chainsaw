@@ -9,6 +9,8 @@ import {
   type ApprovalRequest,
   type ApprovalRequestsChange,
   type ApprovalRevoke,
+  type ApprovalRunCancel,
+  type ApprovalScopeAdjust,
   type ApprovalScope,
   type ApprovalScopeChange,
   type ApprovalStatus,
@@ -22,6 +24,14 @@ export type {
   ApprovalAgent,
   ApprovalArgs,
   ApprovalArgSchema,
+  ApprovalBlastGroup,
+  ApprovalBlastRadius,
+  ApprovalExtrasLabels,
+  ApprovalPayment,
+  ApprovalPaymentItem,
+  ApprovalReversibility,
+  ApprovalRunCancel,
+  ApprovalScopeAdjust,
   ApprovalArgsSchema,
   ApprovalConsequences,
   ApprovalDecision,
@@ -36,7 +46,7 @@ export type {
   ApprovalStatus,
   DenyReason,
 } from "../approval-card";
-export { defaultApprovalStackLabels } from "../approval-card";
+export { defaultApprovalExtrasLabels, defaultApprovalStackLabels } from "../approval-card";
 /** React nodes in place of elements */
 export type ApprovalDetail = {
   label: string;
@@ -47,7 +57,7 @@ export type ApprovalDetail = {
 
 type RawApprovalCardProps = React.ComponentProps<typeof RawApprovalCard>;
 type Nodes = "heading" | "description" | "icon" | "details" | "preview" | "label" | "status" | "editable" | "scope" | "requests";
-type Events = "onTcStatusChange" | "onTcDeny" | "onTcEdit" | "onTcExpire" | "onTcDetailsChange" | "onTcEvidenceSelect" | "onTcScopeChange" | "onTcRevoke" | "onTcGrantExpire" | "onTcRequestsChange";
+type Events = "onTcStatusChange" | "onTcDeny" | "onTcEdit" | "onTcExpire" | "onTcDetailsChange" | "onTcEvidenceSelect" | "onTcScopeChange" | "onTcRevoke" | "onTcGrantExpire" | "onTcRequestsChange" | "onTcScopeAdjust" | "onTcExecute" | "onTcCancel";
 export type ApprovalCardProps = Omit<RawApprovalCardProps, Nodes | Events | "children"> & {
   /** The action, e.g. "Send campaign email" – with `requests`, the stack's heading ("Approvals" when empty) */
   title: string;
@@ -102,6 +112,15 @@ export type ApprovalCardProps = Omit<RawApprovalCardProps, Nodes | Events | "chi
   onDetailsChange?: (details: ApprovalDetail[], change: { index: number; label: string; value: string }) => void;
   /** Called when an evidence chip without `href` is pressed */
   onEvidenceSelect?: (evidence: ApprovalEvidence, index: number) => void;
+  /**
+   * With `blastRadius`: called when "Adjust scope" is pressed. Return true to handle it yourself; otherwise, with
+   * `allowChanges`, the card opens "Ask for changes" to say how
+   */
+  onScopeAdjust?: (change: ApprovalScopeAdjust) => boolean | void;
+  /** With `executeIn`: called once when the delay after Approve runs out – run the action now */
+  onExecute?: () => void;
+  /** With `executeIn`: called when Cancel is pressed before it runs (the status goes back to "pending") */
+  onRunCancel?: (change: ApprovalRunCancel) => void;
 };
 
 /**
@@ -138,6 +157,9 @@ export function ApprovalCard({
   onExpire,
   onDetailsChange,
   onEvidenceSelect,
+  onScopeAdjust,
+  onExecute,
+  onRunCancel,
   scope,
   defaultScope = "once",
   onScopeChange,
@@ -205,5 +227,10 @@ export function ApprovalCard({
       } else setEdits((x) => ({ ...x, [index]: value }));
     },
     onTcEvidenceSelect: (e: CustomEvent<ApprovalEvidenceSelect>) => onEvidenceSelect?.(e.detail.evidence, e.detail.index),
+    onTcScopeAdjust: (e: CustomEvent<ApprovalScopeAdjust>) => {
+      if (onScopeAdjust?.(e.detail) === true) e.preventDefault();
+    },
+    onTcExecute: () => onExecute?.(),
+    onTcCancel: (e: CustomEvent<ApprovalRunCancel>) => onRunCancel?.(e.detail),
   }));
 }

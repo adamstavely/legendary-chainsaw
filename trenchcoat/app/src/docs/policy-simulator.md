@@ -33,11 +33,9 @@ did. Nothing executes: the element hands the inputs to the app's `evaluate()` an
 5. **Rule** `.ui-psim__rule` – the rule that decided it: name, id and where it lives
 6. **Trace** `.ui-psim__trace` – every rule in the order it was checked; the deciding one marked
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray holding the form, with the result in a second white card below it. Clean is
-one white card, with the result under a hairline. Clean's labels and examples are quieter; the decision colours and
-the trace are the same in both.
+One white card, with the result under a hairline and quiet labels and examples.
 
 ## Keyboard
 

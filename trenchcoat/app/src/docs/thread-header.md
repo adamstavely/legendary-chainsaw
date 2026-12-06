@@ -31,11 +31,9 @@ toggles fold into the menu.
 5. **More** `.ui-thd__more` – opens `.ui-thd__menu`
 6. **Menu item** `.ui-thd__menu-item` – an action; danger ones after a `.ui-thd__sep`
 
-## Looks
+## Appearance
 
-Standard is a bar on the gray tray; Clean is one white bar. Under about 32rem of its own width, the chips hide and Share
-and the toggles move into the menu, where the toggles are checkable items. Component tokens: `--tc-thd-chip-max` (a
-chip's widest) and `--tc-thd-menu-w`.
+One white bar. Under about 32rem of its own width, the chips hide and Share and the toggles move into the menu, where the toggles are checkable items. Component tokens: `--tc-thd-chip-max` (a chip's widest) and `--tc-thd-menu-w`.
 
 ## Keyboard
 

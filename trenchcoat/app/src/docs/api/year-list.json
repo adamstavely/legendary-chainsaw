@@ -84,14 +84,6 @@
      "default": null,
      "description": "The years shown, in order (read-only): `years`, or `to` down to `from`",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -108,26 +100,15 @@
    "cssProperties": [
     {
      "name": "--tc-yl-width",
-     "value": "136px",
-     "looks": [
-      "both"
-     ]
+     "value": "136px"
     },
     {
      "name": "--tc-yl-chosen-bg",
-     "value": "var(--tc-fill-selected)",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "var(--tc-fill-selected)"
     },
     {
      "name": "--tc-yl-chosen-fg",
-     "value": "var(--tc-text-primary)",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "var(--tc-text-primary)"
     }
    ],
    "tokens": [
@@ -340,7 +321,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -424,7 +404,7 @@
   "windowed": false
  },
  "size": {
-  "min": 18002,
-  "gzip": 6371
+  "min": 16329,
+  "gzip": 5908
  }
 }

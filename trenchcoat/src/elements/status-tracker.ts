@@ -18,7 +18,7 @@ import { formatDate } from "./internal/util";
  *     Enter or Space opens a step's record, Escape closes it; Close returns focus to the step
  *   · narrower than 480 px, or with orientation="vertical", the steps stack with the line down the left; many steps
  *     scroll sideways with the current one in view
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-status-tracker noun="Gate" .steps=${[{ id: "scope", label: "Pre-registration & scope", status: "cleared" }, …]}></tc-status-tracker>
  */
@@ -348,23 +348,8 @@ export class TcStatusTracker extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="stk"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="stk"] {
+/* One quiet white card */
+[data-ui="stk"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -393,21 +378,19 @@ export class TcStatusTracker extends TcElement {
 [data-ui="stk"] h4, [data-ui="stk"] p, [data-ui="stk"] dl, [data-ui="stk"] dd { margin: 0; }
 [data-ui="stk"] svg { display: block; flex: none; }
 .ui-stk__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-stk__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The legend, beside the heading ----- */
 .ui-stk__legend { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 .ui-stk__key { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }
 .ui-stk__swatch { width: 12px; height: 12px; border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 2px var(--tc-stk-ink); }
 /* ----- The steps: a column each, on one line ----- */
 .ui-stk__scroll { overflow-x: auto; padding: var(--tc-space-5) var(--tc-space-2) var(--tc-space-4); scrollbar-width: thin; }
-:where([data-look="clean"], [data-look="clean"] *).ui-stk__scroll { padding-top: var(--tc-space-3); }
+.ui-stk__scroll { padding-top: var(--tc-space-3); }
 .ui-stk__list { position: relative; display: grid; grid-template-columns: repeat(var(--tc-stk-count), minmax(var(--tc-stk-step), 1fr)); }
 .ui-stk__item { position: relative; display: flex; min-width: 0; }
 .ui-stk__step { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--tc-space-2); min-width: 0; padding: 0 var(--tc-space-2) var(--tc-space-1); border-radius: var(--tc-radius-lg); text-align: center; outline: none; }
 .ui-stk__step:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* The marker: a ring in the status's ink around its mark */
 .ui-stk__marker { position: relative; display: grid; flex: none; place-items: center; width: var(--tc-stk-marker); height: var(--tc-stk-marker); border-radius: var(--tc-radius-full); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 2px var(--tc-stk-ink); color: var(--tc-stk-fg); transition: box-shadow var(--tc-duration-moderate) var(--tc-ease-standard), color var(--tc-duration-moderate) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-stk__marker { background: var(--tc-surface-on-tray); }
 .ui-stk__num { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; }
 .ui-stk__item[data-tone="neutral"] .ui-stk__num { color: var(--tc-text-secondary); }
 /* The current step wears a soft halo */

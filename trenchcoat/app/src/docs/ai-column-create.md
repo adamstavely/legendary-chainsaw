@@ -36,11 +36,9 @@ hands the column back, beside the page's estimate of what the run will take.
 9. **Estimate** `.ui-aic__estimate` – what the run will take, from the page
 10. **Try on 3 rows** `.ui-aic__try` and **Create column** `.ui-aic__create`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card holding the form, with the estimate and the buttons on the
-tray below. Clean is one white card: the header its first row, the buttons its last. Narrower than 460 px, the paired
-fields stack.
+One white card: the header its first row, the buttons its last. Narrower than 460 px, the paired fields stack.
 
 ## Keyboard
 

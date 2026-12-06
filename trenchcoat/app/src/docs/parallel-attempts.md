@@ -33,11 +33,10 @@ together.
 4. **Lane** `.ui-pa__lane` – the bar that fills as the attempt runs
 5. **Result** `.ui-pa__end` – the percentage, then the score or “Failed”; “Use this one” once all are through
 
-## Looks
+## Appearance
 
-Standard stacks a white card per attempt on the gray tray, with the header on the tray above them. Clean drops the
-tray: the header sits above the list and every attempt is a quiet card with hairline shadows. Both race the same bars, fade
-the attempts not in use, and mark the best one green.
+The header sits above the list and every attempt is a quiet card with hairline shadows. The attempts race bars, fade
+those not in use, and mark the best one green.
 
 ## Keyboard
 

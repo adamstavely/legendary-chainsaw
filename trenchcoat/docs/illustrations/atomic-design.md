@@ -9,7 +9,7 @@
 Atomic design one stage at a time – the five stages from abstract to concrete, then atoms, a search-form molecule, a header organism, a wireframe template and the finished page (`stage`)
 
 - **Element:** `<tc-atomic-design>`
-- **Size:** 8.7 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,10 +57,10 @@ The same parts carry from stage to stage, so a talk, a design-system guide or on
 4. **Placeholders** `.ui-atd-dash` – the template's dashed frames, where content will go
 6. **Words** `.ui-atd-caption` – optional words under the drawing, from `caption`
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own. Its frame is 4 : 3, like `accessibility-principles`, so the words
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own. Its frame is 4 : 3, like `accessibility-principles`, so the words
 fit; each stage's parts rise in one after another when it appears.
 
 ## Usage
@@ -164,21 +164,21 @@ export class AtomicDesignExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-atomic-design-tile` | `light-dark(#ffffff, #2a2a2e)` | both |
-| `--tc-atomic-design-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` | both |
-| `--tc-atomic-design-line` | `light-dark(#e6e9ee, #44464d)` | both |
-| `--tc-atomic-design-faint` | `light-dark(#c9ced6, #5f636c)` | both |
-| `--tc-atomic-design-mark` | `light-dark(#fbe7cf, #5a4426)` | both |
-| `--tc-atomic-design-mark-edge` | `light-dark(#e9b872, #c79a57)` | both |
-| `--tc-atomic-design-ink` | `light-dark(#8a5a17, #f3d6a6)` | both |
-| `--tc-atomic-design-sky` | `light-dark(#dce8fb, #263a5c)` | both |
-| `--tc-atomic-design-hill` | `light-dark(#a6dcdc, #3f7f80)` | both |
-| `--tc-atomic-design-hill-far` | `light-dark(#d9f2f2, #1d3c3d)` | both |
-| `--tc-atomic-design-glow` | `light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))` | both |
-| `--tc-atomic-design-soft` | `12px` | both |
-| `--tc-atomic-design-beat` | `3s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-atomic-design-tile` | `light-dark(#ffffff, #2a2a2e)` |
+| `--tc-atomic-design-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` |
+| `--tc-atomic-design-line` | `light-dark(#e6e9ee, #44464d)` |
+| `--tc-atomic-design-faint` | `light-dark(#c9ced6, #5f636c)` |
+| `--tc-atomic-design-mark` | `light-dark(#fbe7cf, #5a4426)` |
+| `--tc-atomic-design-mark-edge` | `light-dark(#e9b872, #c79a57)` |
+| `--tc-atomic-design-ink` | `light-dark(#8a5a17, #f3d6a6)` |
+| `--tc-atomic-design-sky` | `light-dark(#dce8fb, #263a5c)` |
+| `--tc-atomic-design-hill` | `light-dark(#a6dcdc, #3f7f80)` |
+| `--tc-atomic-design-hill-far` | `light-dark(#d9f2f2, #1d3c3d)` |
+| `--tc-atomic-design-glow` | `light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))` |
+| `--tc-atomic-design-soft` | `12px` |
+| `--tc-atomic-design-beat` | `3s` |
 
 #### Design tokens it reads (12)
 
@@ -248,7 +248,7 @@ The host is `role="img"`, named by a sentence for the stage – "Atoms: a label,
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -293,15 +293,14 @@ The host is `role="img"`, named by a sentence for the stage – "Atoms: a label,
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 17.2 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **26.1 KB** | **8.8 KB** |
-| With Lit – the first component on a page | 45.8 KB | 15.2 KB |
+| **Added to a page that already has Lit** | **24.6 KB** | **8.3 KB** |
+| With Lit – the first component on a page | 40.9 KB | 13.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -309,9 +308,9 @@ The host is `role="img"`, named by a sentence for the stage – "Atoms: a label,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| First render | **0.9 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

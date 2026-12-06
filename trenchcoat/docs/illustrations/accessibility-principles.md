@@ -9,7 +9,7 @@
 Visual, hearing, motor and cognitive needs on pastel tiles, with arrows up from the four principles that serve them – perceivable, operable, understandable and robust – for an accessibility statement or design guide
 
 - **Element:** `<tc-accessibility-principles>`
-- **Size:** 6.7 KB gzip · 19.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.3 KB gzip · 17.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,11 @@ that explains how the product is built.
 4. **Gear** `.ui-acp-gear` – in the cognitive head; it turns a few times and rests
 5. **Words** `.ui-acp-caption` – optional words under the drawing, from `caption`
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own, so it takes on whatever it sits on. Its frame is 4 : 3, taller
-than the 3 : 2 state illustrations, so the words fit.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own, so it takes on whatever it sits on. Its frame is 4 : 3, taller than
+the 3 : 2 state illustrations, so the words fit.
 
 ## Usage
 
@@ -159,16 +159,16 @@ export class AccessibilityPrinciplesExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-accessibility-principles-tile` | `light-dark(#ffffff, #2a2a2e)` | both |
-| `--tc-accessibility-principles-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` | both |
-| `--tc-accessibility-principles-mark` | `light-dark(#e0eef5, #1f3542)` | both |
-| `--tc-accessibility-principles-mark-edge` | `light-dark(#9cc6da, #5d93ad)` | both |
-| `--tc-accessibility-principles-ink` | `light-dark(#245a73, #cfe7f2)` | both |
-| `--tc-accessibility-principles-glow` | `light-dark(rgba(120, 175, 205, 0.26), rgba(120, 175, 205, 0.12))` | both |
-| `--tc-accessibility-principles-soft` | `12px` | both |
-| `--tc-accessibility-principles-beat` | `3s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-accessibility-principles-tile` | `light-dark(#ffffff, #2a2a2e)` |
+| `--tc-accessibility-principles-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` |
+| `--tc-accessibility-principles-mark` | `light-dark(#e0eef5, #1f3542)` |
+| `--tc-accessibility-principles-mark-edge` | `light-dark(#9cc6da, #5d93ad)` |
+| `--tc-accessibility-principles-ink` | `light-dark(#245a73, #cfe7f2)` |
+| `--tc-accessibility-principles-glow` | `light-dark(rgba(120, 175, 205, 0.26), rgba(120, 175, 205, 0.12))` |
+| `--tc-accessibility-principles-soft` | `12px` |
+| `--tc-accessibility-principles-beat` | `3s` |
 
 #### Design tokens it reads (12)
 
@@ -238,7 +238,7 @@ the text beside it already says the same, and it's left out of the accessibility
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -283,15 +283,14 @@ the text beside it already says the same, and it's left out of the accessibility
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 10.3 KB | 3.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **19.1 KB** | **6.7 KB** |
-| With Lit – the first component on a page | 38.9 KB | 13.1 KB |
+| **Added to a page that already has Lit** | **17.7 KB** | **6.3 KB** |
+| With Lit – the first component on a page | 33.9 KB | 11.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -299,9 +298,9 @@ the text beside it already says the same, and it's left out of the accessibility
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

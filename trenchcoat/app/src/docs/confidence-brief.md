@@ -34,12 +34,10 @@ text” puts the whole brief on the clipboard, ready to paste into an email or a
 5. **Provenance record** `.ui-cfb__ref` – the record's reference, which opens it
 6. **Copy as text** `.ui-cfb__copy` – the whole brief as plain text
 
-## Looks
+## Appearance
 
-Standard sets a white page in the gray tray: the header and Copy as text above it, the provenance reference on the
-tray below. Clean is one white card with the header as its first row and the reference as its last, a quieter
-conclusion and thinner icons. Both print without the tray, the shadows or the copy button. The lists sit in two
-columns on a wide card and stack below 460 px.
+One white card with the header as its first row and the reference as its last, a quieter conclusion and thinner icons.
+It prints without the shadows or the copy button. The lists sit in two columns on a wide card and stack below 460 px.
 
 ## Keyboard
 

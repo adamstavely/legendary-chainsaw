@@ -33,11 +33,10 @@ press shows both in full. People can dismiss it, or open the earlier session to 
 4. **Changed words** `.ui-dsb__ins` – what only today's answer says, underlined; the earlier side's are struck through
 5. **Foot** `.ui-dsb__foot` – your summary, “Show full answers” and “Open earlier session”
 
-## Looks
+## Appearance
 
-Standard puts the heading on a gray tray and the two answers on a white card inside it. Clean is one white card with
-hairline dividers; its struck words are gray and its added words keep the text colour, over the same tints. Both
-stack the answers – earlier above today's – when the banner is narrow.
+One white card with hairline dividers; its struck words are gray and its added words keep the text colour, over the
+same tints. The answers stack – earlier above today's – when the banner is narrow.
 
 ## Keyboard
 

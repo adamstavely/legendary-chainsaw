@@ -36,11 +36,10 @@ translators. The formatters are exported too, for a page or a server: `formatRef
 4. **Reference** `.ui-bib__ref` – the reference with a hanging indent; IEEE's number in its own column
 5. **Tags** `.ui-bib__tags` – the reference's tags
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-Titles and journals are in italics where the style sets them so. Selected entries have a soft fill. A page can widen
-the hanging indent with `--tc-bib-indent`.
+One white card with the header as its first row. Titles and journals are in italics where the style sets them so.
+Selected entries have a soft fill. A page can widen the hanging indent with `--tc-bib-indent`.
 
 ## Keyboard
 

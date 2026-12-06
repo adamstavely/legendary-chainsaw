@@ -23,9 +23,9 @@ const QUEUE = MONTHS.flatMap((x, k) => [
   { x, y: [42, 48, 61, 55, 70][k], series: "GPU" },
   { x, y: [12, 14, 13, 16, 18][k], series: "CPU" },
 ]);
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcLineChart>(
-    html`<div style="width: 640px"><tc-line-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Median queue time" unit=" min" .series=${"series"} .data=${o.data ?? QUEUE}></tc-line-chart></div>`,
+    html`<div style="width: 640px"><tc-line-chart ?bare=${o.bare} ?still=${o.still} heading="Median queue time" unit=" min" .series=${"series"} .data=${o.data ?? QUEUE}></tc-line-chart></div>`,
   ).then((w) => w.querySelector("tc-line-chart")!);
 const lines = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".tc-xy__line")];
 
@@ -121,9 +121,11 @@ describe("tc-line-chart", () => {
     at("pointermove", 0.6);
     at("pointerup", 0.6);
     await settle();
-    const rows = () => el.querySelectorAll(".tc-sr-only tbody tr").length;
+    // The marks the keyboard reaches follow the zoom; the table, like the CSV, keeps every x
+    const rows = () => (el as unknown as { model: { events: unknown[] } }).model.events.length;
     expect(rows()).toBeLessThan(5);
     expect(rows()).toBeGreaterThan(1);
+    expect(el.querySelectorAll(".tc-sr-only tbody tr")).toHaveLength(5);
     el.querySelector<HTMLButtonElement>(".tc-chart__reset")!.click();
     await settle();
     expect(rows()).toBe(5);
@@ -155,7 +157,12 @@ describe("tc-line-chart", () => {
     // The axis grows to hold the band (GPU's top is 70 × 1.25): no edge goes above the plot's top
     const ys = bands.flatMap((b) => b.getAttribute("d")!.match(/-?\d+(\.\d+)?/g)!.map(Number).filter((_, i) => i % 2 === 1));
     expect(Math.min(...ys)).toBeGreaterThanOrEqual(9);
-    expect(el.querySelector(".tc-sr-only table tbody tr")!.textContent).toMatch(/GPU 42 min \(33\.6 min–52\.5 min\)/);
+    // The table and CSV give each band's edges columns of their own
+    const table = el.querySelector(".tc-sr-only table")!;
+    const cells = (r: Element) => [...r.children].map((c) => c.textContent!.trim());
+    expect(cells(table.querySelector("thead tr")!).slice(0, 4)).toEqual(["x", "GPU", "GPU low", "GPU high"]);
+    expect(cells(table.querySelector("tbody tr")!).slice(1, 4)).toEqual(["42 min", "33.6 min", "52.5 min"]);
+    expect(el.toCsv().split("\r\n")[0]).toMatch(/^x,GPU,GPU low,GPU high,/);
   });
 
   test("a wide table's band belongs to the emphasised series; stacked areas have none", async () => {
@@ -190,9 +197,9 @@ const ROWS = [
   { month: "2026-02", hot: 120, warm: 330, archive: 650 },
   { month: "2026-03", hot: 150, warm: 350, archive: 700 },
 ];
-const makeArea = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const makeArea = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcLineChart>(
-    html`<div style="width: 640px"><tc-line-chart fill="area" look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Storage by tier" unit=" TB" .x=${"month"} .y=${["hot", "warm", "archive"]} .data=${o.data ?? ROWS}></tc-line-chart></div>`,
+    html`<div style="width: 640px"><tc-line-chart fill="area" ?bare=${o.bare} ?still=${o.still} heading="Storage by tier" unit=" TB" .x=${"month"} .y=${["hot", "warm", "archive"]} .data=${o.data ?? ROWS}></tc-line-chart></div>`,
   ).then((w) => w.querySelector("tc-line-chart")!);
 const areas = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".tc-xy__area")];
 
@@ -254,9 +261,9 @@ const HOURS = [
 ];
 const WEEKS = ["W1", "W2", "W3", "W4", "W5", "W6"];
 const GPU = WEEKS.flatMap((x, k) => LABS.map((series, s) => ({ x, series, y: HOURS[s][k] })));
-const makeStream = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const makeStream = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcLineChart>(
-    html`<div style="width: 600px"><tc-line-chart stack="stream" look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .series=${"series"} .data=${o.data ?? GPU}></tc-line-chart></div>`,
+    html`<div style="width: 600px"><tc-line-chart stack="stream" ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .series=${"series"} .data=${o.data ?? GPU}></tc-line-chart></div>`,
   ).then((w) => w.querySelector("tc-line-chart")!);
 const names = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);
 

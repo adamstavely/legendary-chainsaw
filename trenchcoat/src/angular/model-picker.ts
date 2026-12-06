@@ -47,10 +47,6 @@ export class ModelPicker {
   @Input() set side(v: TcModelPicker["side"]) {
     this.#el.side = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcModelPicker["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A model was picked (`{ value: string }`); cancelable – prevent it to keep `value` (controlled use)
    * Types $event; the element dispatches the event itself.

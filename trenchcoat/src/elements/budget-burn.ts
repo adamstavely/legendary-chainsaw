@@ -12,7 +12,7 @@ import { initials } from "./internal/util";
  * should be by now, and the row says "Ahead of pace", "On pace" or "Behind pace" in words. The header totals what's
  * allocated, spent and committed; a segmented control sorts by burn or by budget.
  *   · the rows are one tab stop: ↑ / ↓ / Home / End move between them, Enter or a click opens one (tc-open)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-budget-burn period="0.45" .items=${[{ id: "nc", label: "Neuromorphic Computing", budget: 3.8e6, spent: 1.9e6 }]}></tc-budget-burn>
  */
@@ -247,25 +247,8 @@ export class TcBudgetBurn extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bburn"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bburn"] {
+/* One quiet white card */
+[data-ui="bburn"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -289,15 +272,13 @@ export class TcBudgetBurn extends TcElement {
 [data-ui="bburn"] ul, [data-ui="bburn"] dl, [data-ui="bburn"] dd { margin: 0; padding: 0; list-style: none; }
 [data-ui="bburn"] p { margin: 0; }
 .ui-bburn__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bburn__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The sort: a small segmented control ----- */
 .ui-bburn__sort { display: inline-flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-bburn__sort-btn { height: calc(var(--tc-control-h-sm) - var(--tc-seg-pad) * 2); padding: 0 var(--tc-space-2-5) !important; border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-none); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-bburn__sort-btn[aria-pressed="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bburn__sort-btn[aria-pressed="true"] { font-weight: var(--tc-font-weight-strong); }
 /* ----- Totals ----- */
 .ui-bburn__totals { display: flex; flex-wrap: wrap; gap: var(--tc-space-2) var(--tc-space-6); padding: var(--tc-space-3) var(--tc-space-4) !important; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bburn__totals { padding-top: var(--tc-space-1) !important; }
+.ui-bburn__totals { padding-top: var(--tc-space-1) !important; }
 .ui-bburn__totals dt { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-bburn__totals dd { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-bburn__of { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
@@ -330,7 +311,6 @@ export class TcBudgetBurn extends TcElement {
 .ui-bburn__team { display: inline-flex; }
 .ui-bburn__avatar { display: grid; place-items: center; width: 24px; height: 24px; margin-inline-start: calc(-1 * var(--tc-space-1-5)); border-radius: var(--tc-radius-full); background: var(--tc-surface-sunken); box-shadow: 0 0 0 2px var(--tc-surface-raised); color: var(--tc-text-secondary); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-avatar-font-weight); line-height: var(--tc-line-height-none); }
 .ui-bburn__avatar:first-child { margin-inline-start: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bburn__avatar { box-shadow: 0 0 0 2px var(--tc-surface-on-tray); }
 .ui-bburn__empty { padding: var(--tc-space-6) var(--tc-space-4) !important; color: var(--tc-text-muted); text-align: center; }
 /* Narrow: two lines a row – what and money, then burn and people */
 @container (max-width: 560px) {

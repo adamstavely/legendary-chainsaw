@@ -9,7 +9,7 @@
 One chat thread shared by several people and one model – grouped messages with names, joins and leaves, who's here and typing, @-mentions, a switch for whether the model answers every message or only when mentioned, and "Replying to" on its answers
 
 - **Element:** `<tc-multiplayer-thread>`
-- **Size:** 21.9 KB gzip · 75.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.0 KB gzip · 70.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ Typing @ in the composer offers the model and the other people.
 7. **Mention** `.ui-mpt__mention` – an @-mention of a person or the model, marked in the text
 8. **Composer** `.ui-mpt__composer` – the field, Send, and a hint about when the model answers
 
-## Looks
+## Appearance
 
-Standard puts the header, the presence strip and the composer on a gray tray, with the conversation in a white card
-between them. Clean is one white card: header, presence, conversation and composer as rows divided by hairlines, with
-smaller avatars. `--tc-mpt-max-height` sets how tall the conversation grows before it scrolls.
+One white card: header, presence, conversation and composer as rows divided by hairlines, with small avatars.
+`--tc-mpt-max-height` sets how tall the conversation grows before it scrolls.
 
 ## Usage
 
@@ -205,7 +204,6 @@ export class MultiplayerThreadExample {
 | `hideMode` | `hide-mode` | `boolean` | `false` | Hides the mode switch – the page decides when the model answers |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for times |
 | `labels` | – | `Partial<MultiplayerThreadLabels>` | `{}` | Words the page can rename, merged over defaultMultiplayerThreadLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,17 +223,17 @@ export class MultiplayerThreadExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-mpt-max-height` | `380px` | both |
-| `--tc-mpt-gutter` | `var(--tc-avatar-sm)` | both, clean |
-| `--tc-mpt-dot-step` | `160ms` | both |
-| `--tc-mpt-dot` | `5px` | both |
-| `--tc-mpt-dot-gap` | `3px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-mpt-max-height` | `380px` |
+| `--tc-mpt-gutter` | `var(--tc-avatar-sm)` |
+| `--tc-mpt-dot-step` | `160ms` |
+| `--tc-mpt-dot` | `5px` |
+| `--tc-mpt-dot-gap` | `3px` |
 
-#### Design tokens it reads (62)
+#### Design tokens it reads (59)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-md`, `--tc-avatar-sm`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-inverse`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-md`, `--tc-avatar-sm`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-inverse`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 #### Functions
 
@@ -444,7 +442,7 @@ fieldset of two radios named "Assistant answers"; the field is described by the 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -488,26 +486,25 @@ fieldset of two radios named "Assistant answers"; the field is described by the 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.3 KB | 7.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.4 KB | 7.8 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
-| **Added to a page that already has Lit** | **75.1 KB** | **21.9 KB** |
-| With Lit – the first component on a page | 97.3 KB | 29.2 KB |
+| [mention-picker](mention-picker.md) · Element it renders | 37.6 KB | – |
+| **Added to a page that already has Lit** | **70.6 KB** | **21.0 KB** |
+| With Lit – the first component on a page | 89.3 KB | 27.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -515,13 +512,13 @@ fieldset of two radios named "Assistant answers"; the field is described by the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of items replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.8 ms | items: first render, 749 nodes; update 2.4 ms |
-| 1,000 items | 104 ms | items: first render, 6,920 nodes; update 21 ms |
+| First render | **3.8 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of items replaced |
+| First on the page | 25 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | items: first render, 749 nodes; update 3.6 ms |
+| 1,000 items | 99 ms | items: first render, 6,920 nodes; update 20 ms |
 
-1,000 items of items: 104 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
+1,000 items of items: 99 ms. It renders every item, so a first render passes 50 ms (a long task) at about 500 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

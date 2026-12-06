@@ -23,9 +23,9 @@ const INSTRUMENTS = [
   { label: "Confocal", uptime: 79, cost: 12, queue: 3 },
   { label: "NMR", uptime: 84, cost: 33, queue: 11 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcParallelChart>(
-    html`<div style="width: 600px"><tc-parallel-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Instruments" .data=${o.data ?? INSTRUMENTS}></tc-parallel-chart></div>`,
+    html`<div style="width: 600px"><tc-parallel-chart ?bare=${o.bare} ?still=${o.still} heading="Instruments" .data=${o.data ?? INSTRUMENTS}></tc-parallel-chart></div>`,
   ).then((w) => w.querySelector("tc-parallel-chart")!);
 const lines = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-pcc__line")];
 const ticks = (el: Element) => [...el.querySelectorAll(".tc-chart__tick")].map((t) => t.textContent);
@@ -115,7 +115,8 @@ describe("tc-parallel-chart", () => {
     const ctx = cv.getContext("2d")!;
     // On the emphasised line where it meets the first axis, and in the empty corner
     const hi = inside.lines[0];
-    expect(ctx.getImageData(Math.round(inside.axX(0) * k), Math.round(hi.ys[0] * k), 1, 1).data[3]).toBeGreaterThan(200);
+    // The accent ink is itself a little translucent (77%), so a fully covered pixel reads about 196
+    expect(ctx.getImageData(Math.round(inside.axX(0) * k), Math.round(hi.ys[0] * k), 1, 1).data[3]).toBeGreaterThan(180);
     expect(ctx.getImageData(1, 1, 1, 1).data[3]).toBe(0);
     key(plot(el), "End");
     await settle();

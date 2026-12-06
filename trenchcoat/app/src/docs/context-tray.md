@@ -33,12 +33,10 @@ what's no longer needed – and undo a removal from the tray or with ⌘Z. The t
 5. **Remove** `.ui-ctt__remove` – × takes the chip out of context
 6. **Caption** `.ui-ctt__foot` – what's free or over, the last removal, and Undo
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header in the tray above the card and the caption and Undo below
-it. Clean is one white card with a hairline shadow, the header as its first row, quieter chips and thinner icons, and
-the caption as its last row. In both, hovering a
-chip lights its segment in the meter, and a removed chip folds away.
+One white card with a hairline shadow, the header as its first row, quieter chips and thinner icons, and the caption
+as its last row. Hovering a chip lights its segment in the meter, and a removed chip folds away.
 
 ## Keyboard
 

@@ -197,7 +197,6 @@ export function feedKey(e: KeyboardEvent, ids: string[], at: number): string | "
 export const reportCss = /* css */ `
 [data-ui="fog"] :where(.ui-fog__outcome, .ui-fog__findings) :where(h4, p, ul) { margin: 0; padding: 0; list-style: none; }
 .ui-fog__outcome, .ui-fog__findings { display: grid; gap: var(--tc-space-1); min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *) :is(.ui-fog__outcome, .ui-fog__findings) { margin-top: var(--tc-space-4); padding-top: var(--tc-space-3); box-shadow: inset 0 var(--tc-hairline) var(--tc-border-subtle); }
 .ui-fog__headline { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-fog__groups, .ui-fog__feed { display: grid; gap: var(--tc-space-0-5); }
 .ui-fog__group-toggle, .ui-fog__finding { display: flex; align-items: center; gap: var(--tc-space-2); width: 100%; min-height: var(--tc-control-h-sm); padding: var(--tc-space-1) var(--tc-space-2); border-radius: var(--tc-control-radius-sm); color: var(--tc-text-primary); }
@@ -241,19 +240,15 @@ export const reportCss = /* css */ `
 export const tipCss = /* css */ `
 /* ----- The window over a cell: can be hovered, closes with Escape ----- */
 .ui-fog__tip { position: absolute; top: 0; left: 0; z-index: 5; display: grid; gap: var(--tc-space-1); width: max-content; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); transform-origin: var(--x, 50%) bottom; animation: ui-fog-tip var(--tc-duration-fast) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__tip { max-width: min(290px, calc(100% - 16px)); padding: var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__tip { max-width: min(280px, calc(100% - 16px)); padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
+.ui-fog__tip { max-width: min(280px, calc(100% - 16px)); padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
 .ui-fog__tip[data-side="below"] { transform-origin: var(--x, 50%) top; }
 .ui-fog__tip-head { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-fog__tip-label { min-width: 0; overflow: hidden; font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
 .ui-fog__pill { flex: none; height: var(--tc-pill-h); margin-left: auto; padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fan-out-grid-status-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); color: var(--tc-fan-out-grid-status-ink); }
 .ui-fog__tip-meta { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__tip-meta { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__tip-meta { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *) :is(.ui-fog__tip-result, .ui-fog__tip-error) { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-fog__tip-result, .ui-fog__tip-error) { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__tip-result { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__tip-result { color: var(--tc-text-secondary); }
+.ui-fog__tip-meta { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+:is(.ui-fog__tip-result, .ui-fog__tip-error) { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
+.ui-fog__tip-result { color: var(--tc-text-secondary); }
 .ui-fog__tip-error { color: var(--tc-status-danger-fg); }
 `;
 

@@ -9,7 +9,7 @@
 An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up
 
 - **Element:** `<tc-tool-call-card>`, `<tc-tool-call-group>`
-- **Size:** 13.9 KB gzip · 55.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 40.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ transcript stays readable.
 6. **Code** `.ui-tc__code` – the arguments or the result, highlighted, capped with “Show all” when long
 7. **Group header** `.ui-tc-group__head` – the stacked icons, “Used 3 tools” and the total time
 
-## Looks
+## Appearance
 
-Standard puts the tool's icon in a small bordered gray tile and divides the details from the header with a 1px
-line. Clean drops the tile – a bare, muted 16px icon – and uses hairline dividers and a slightly taller header.
-Both use the same status marks, timers and JSON colours, and the group's label shimmers while any call is running.
+The tool's icon is bare and muted at 16px, and hairline dividers separate the details from a slightly tall header.
+Status marks, timers and JSON colours follow the tokens, and the group's label shimmers while any call is running.
 
 ## Usage
 
@@ -204,7 +203,6 @@ export class ToolCallCardExample {
 | `openOnError` | `open-on-error` | `boolean` | `true` | Opens the card when the call fails and closes it again on the next run, unless someone toggled it |
 | `onRetry` | – | `(() => void \| Promise<unknown>) \| undefined` | `undefined` | Shows a Retry button next to the error – may return a promise: Retry waits for it, a rejection is shown |
 | `maxCodeHeight` | `max-code-height` | `number` | `220` | Height in px after which arguments and result are capped with a fade and "Show all" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -216,18 +214,17 @@ export class ToolCallCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-tool-call-card-code-bg` | `light-dark(#fafafa, #212123)` | standard, clean |
-| `--tc-tool-call-card-error-bg` | `light-dark(rgba(217, 58, 43, 0.04), rgba(255, 110, 100, 0.07))` | standard, clean |
-| `--tc-tool-call-card-tc-tile` | `light-dark(#f5f5f5, #1d1d20)` | standard |
-| `--tc-tool-call-card-syntax-string` | `light-dark(rgba(0, 123, 172, 0.9), #5fc8e8)` | standard, clean |
-| `--tc-tool-call-card-syntax-number` | `light-dark(#b25b0c, #f2a65a)` | standard, clean |
-| `--tc-tool-call-card-syntax-literal` | `light-dark(#5b5bd6, #a5a5ff)` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-tool-call-card-code-bg` | `light-dark(#fafafa, #212123)` |
+| `--tc-tool-call-card-error-bg` | `light-dark(rgba(217, 58, 43, 0.04), rgba(255, 110, 100, 0.07))` |
+| `--tc-tool-call-card-syntax-string` | `light-dark(rgba(0, 123, 172, 0.9), #5fc8e8)` |
+| `--tc-tool-call-card-syntax-literal` | `light-dark(#5b5bd6, #a5a5ff)` |
+| `--tc-tool-call-card-syntax-number` | `light-dark(#b25b0c, #f2a65a)` |
 
-#### Design tokens it reads (60)
+#### Design tokens it reads (56)
 
-`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-violet-fg`
+`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 ### `<tc-tool-call-group>`
 
@@ -242,7 +239,6 @@ export class ToolCallCardExample {
 | `duration` | `duration` | `number \| undefined` | `undefined` | Total duration in ms – otherwise the sum of the cards' durations, or the time measured while running |
 | `open` | `open` | `boolean` | `false` | Expanded. Changed by the user unless a tc-open-change listener calls preventDefault() |
 | `cards` | – | `TcToolCallCard[]` | – | The cards in this group, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -260,18 +256,17 @@ export class ToolCallCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-tool-call-card-code-bg` | `light-dark(#fafafa, #212123)` | standard, clean |
-| `--tc-tool-call-card-error-bg` | `light-dark(rgba(217, 58, 43, 0.04), rgba(255, 110, 100, 0.07))` | standard, clean |
-| `--tc-tool-call-card-tc-tile` | `light-dark(#f5f5f5, #1d1d20)` | standard |
-| `--tc-tool-call-card-syntax-string` | `light-dark(rgba(0, 123, 172, 0.9), #5fc8e8)` | standard, clean |
-| `--tc-tool-call-card-syntax-number` | `light-dark(#b25b0c, #f2a65a)` | standard, clean |
-| `--tc-tool-call-card-syntax-literal` | `light-dark(#5b5bd6, #a5a5ff)` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-tool-call-card-code-bg` | `light-dark(#fafafa, #212123)` |
+| `--tc-tool-call-card-error-bg` | `light-dark(rgba(217, 58, 43, 0.04), rgba(255, 110, 100, 0.07))` |
+| `--tc-tool-call-card-syntax-string` | `light-dark(rgba(0, 123, 172, 0.9), #5fc8e8)` |
+| `--tc-tool-call-card-syntax-literal` | `light-dark(#5b5bd6, #a5a5ff)` |
+| `--tc-tool-call-card-syntax-number` | `light-dark(#b25b0c, #f2a65a)` |
 
-#### Design tokens it reads (60)
+#### Design tokens it reads (56)
 
-`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-violet-fg`
+`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 ## Frameworks
 
@@ -485,7 +480,7 @@ timed out after 1.5s (ETIMEDOUT)”. Inside a group the cards stay quiet and the
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -511,7 +506,7 @@ timed out after 1.5s (ETIMEDOUT)”. Inside a group the cards stay quiet and the
 | inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | itself | – |
@@ -533,17 +528,16 @@ timed out after 1.5s (ETIMEDOUT)”. Inside a group the cards stay quiet and the
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 45.4 KB | 11.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 31.9 KB | 9.8 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **55.0 KB** | **14.0 KB** |
-| With Lit – the first component on a page | 77.6 KB | 21.4 KB |
+| **Added to a page that already has Lit** | **40.0 KB** | **12.1 KB** |
+| With Lit – the first component on a page | 59.2 KB | 18.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -551,9 +545,9 @@ timed out after 1.5s (ETIMEDOUT)”. Inside a group the cards stay quiet and the
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 42 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| First render | **0.9 ms** | the gallery demo's data, 42 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

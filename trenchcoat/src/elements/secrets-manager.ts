@@ -13,7 +13,7 @@ import "./secret-field";
  * expiring first. Values are write-only: Set or Replace opens a password field, Save hands the value to the page in a
  * cancelable `tc-secret-set` and the element forgets it at once – it never shows a value and never holds one after.
  * Delete asks first and names the agents that will stop working. Add secret takes a new name in UPPER_SNAKE_CASE.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-secrets-manager .secrets=${secrets} .scopes=${["Workspace", "Invoice matcher"]}></tc-secrets-manager>
  */
@@ -325,7 +325,6 @@ export class TcSecretsManager extends TcElement {
             <tc-secret-field
               id=${fieldId}
               class="ui-sec__value"
-              look=${this.resolvedLook}
               .label=${w.valueOf.replace("{name}", s.name)}
               .value=${live(this.draft)}
               @tc-value-change=${this.onValue}
@@ -436,7 +435,7 @@ export class TcSecretsManager extends TcElement {
               </select>
             </div>`
           : nothing}
-        <tc-secret-field class="ui-sec__value ui-sec__new-value" look=${this.resolvedLook} .label=${w.valueOf.replace("{name}", this.newName.trim() || w.name.toLowerCase())} .value=${live(this.draft)} @tc-value-change=${this.onValue}></tc-secret-field>
+        <tc-secret-field class="ui-sec__value ui-sec__new-value" .label=${w.valueOf.replace("{name}", this.newName.trim() || w.name.toLowerCase())} .value=${live(this.draft)} @tc-value-change=${this.onValue}></tc-secret-field>
       </div>
       <div class="ui-sec__form-actions">
         <button type="button" class="tc-btn-sm ui-sec__new-cancel" @click=${() => this.closeAdd()}>${w.cancel}</button>
@@ -475,12 +474,7 @@ export class TcSecretsManager extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sec"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sec"] {
+[data-ui="sec"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -490,7 +484,6 @@ export class TcSecretsManager extends TcElement {
 [data-ui="sec"] .tc-btn-sm[data-primary]:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); }
 [data-ui="sec"] *, [data-ui="sec"] *::before, [data-ui="sec"] *::after { box-sizing: border-box; }
 [data-ui="sec"] :where(p, h3) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sec"] .ui-sec__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-sec__count { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-sec__group + .ui-sec__group { box-shadow: inset 0 var(--tc-hairline) var(--tc-border-subtle); }
 .ui-sec__group-title { display: flex; align-items: center; gap: var(--tc-space-1-5); padding: var(--tc-space-3) var(--tc-space-4) 0; color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); line-height: var(--tc-caption-line-height); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }

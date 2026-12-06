@@ -36,12 +36,10 @@ document, one bar per paragraph, so people can see which parts rest on old evide
 5. **Strip** `.ui-vb__strip` – the margin strip, one bar per paragraph
 6. **Bar** `.ui-vb__seg` – one paragraph's band; dashed when aging, dotted when stale
 
-## Looks
+## Appearance
 
-Standard draws the mark as a 20px square with small rounded corners and the band in the primary text colour, like
-`change-summary`'s trend marks. Clean makes the mark a little smaller and rounder, draws thinner bars and sets the
-band in the secondary text colour, so a row of badges stays quiet. In the strip, Standard's bars are 4px wide and
-Clean's 3px; both widen on hover and focus.
+The mark is a small, round square with thin bars and the band in the secondary text colour, so a row of badges stays
+quiet. In the strip the bars are 3px wide and widen on hover and focus.
 
 ## Keyboard
 

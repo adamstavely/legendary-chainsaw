@@ -37,11 +37,10 @@ yours, then the agent's, streamed – to `turns`.
 5. **Save** `.ui-trp__save` – "Save as test case" under a finished reply; "Saved as a test case" afterwards
 6. **Composer** `.ui-trp__compose` – the message field, Reset conversation and Send
 
-## Looks
+## Appearance
 
-Standard puts the heading, the agent's name and the badge on a gray tray with the panel on a white card inside it.
-Clean is one white card with hairline dividers. The draft badge is amber and the live one green, and both say which in
-words. The log's height is `--tc-trp-log-h` (320 px), which a page can override on `[data-ui="trp"]`.
+One white card with hairline dividers. The draft badge is amber and the live one green, and both say which in words.
+The log's height is `--tc-trp-log-h` (320 px), which a page can override on `[data-ui="trp"]`.
 
 ## Keyboard
 

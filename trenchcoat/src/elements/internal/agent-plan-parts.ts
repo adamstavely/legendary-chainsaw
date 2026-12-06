@@ -1,5 +1,4 @@
 import { html, svg } from "lit";
-import { ifDefined } from "lit/directives/if-defined.js";
 import type { AgentPlanStepStatus } from "../agent-plan";
 
 /*
@@ -70,8 +69,8 @@ export const downIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<
 export const removeIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path>`}</svg>`;
 export const addIcon = html`<svg viewBox="0 0 16 16">${svg`<path d="M8 4.5v7M4.5 8h7"></path>`}</svg>`;
 export const runIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M5.5 3.8v8.4L12 8z"></path>`}</svg>`;
-/** The run's status mark in the footer: a drawn check when done, else an alert; Clean puts it in a round badge */
-export const footMark = (done: boolean, clean: boolean) =>
+/** The run's status mark in the footer: a drawn check when done, else an alert, in a round badge. */
+export const footMark = (done: boolean) =>
   done
-    ? html`<svg viewBox="0 0 16 16" class=${ifDefined(clean ? `ui-${P}__badge` : undefined)}>${svg`<circle cx="8" cy="8" r=${clean ? 7 : 6.5}></circle><path d=${clean ? "M5.2 8.2 7.1 10l3.7-4" : "M5.4 8.2 7.2 10l3.4-3.8"} pathLength="1" class=${`ui-${P}__draw`}></path>`}</svg>`
-    : html`<svg viewBox="0 0 16 16" class=${ifDefined(clean ? `ui-${P}__badge` : undefined)}>${svg`<circle cx="8" cy="8" r=${clean ? 7 : 6.5}></circle><path d=${clean ? "M8 4.8v3.8M8 11.2h.01" : "M8 4.9v3.6M8 11h.01"}></path>`}</svg>`;
+    ? html`<svg viewBox="0 0 16 16" class=${`ui-${P}__badge`}>${svg`<circle cx="8" cy="8" r="7"></circle><path d="M5.2 8.2 7.1 10l3.7-4" pathLength="1" class=${`ui-${P}__draw`}></path>`}</svg>`
+    : html`<svg viewBox="0 0 16 16" class=${`ui-${P}__badge`}>${svg`<circle cx="8" cy="8" r="7"></circle><path d="M8 4.8v3.8M8 11.2h.01"></path>`}</svg>`;

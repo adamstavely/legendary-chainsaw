@@ -1,7 +1,7 @@
 /*
  * <tc-ai-disclosure> in real browsers: the mark's kinds and words, the card it opens (what made it, the review, the
  * limits, Report a problem), Escape and focus, the notice with its links and Dismiss, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -38,13 +38,12 @@ const markBtn = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-aid__m
 const card = (el: Element) => el.querySelector<HTMLElement>(".ui-aid__card");
 
 describe("tc-ai-disclosure", () => {
-  test("the mark: a button named by its words, in both looks; kind and label set the words", async () => {
+  test("the mark: a button named by its words,; kind and label set the words", async () => {
     const el = await mark();
     expect(el.dataset.ui).toBe("aid");
-    expect(el.dataset.look).toBe("clean");
-    el.look = "standard";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("variant")).toBe("mark");
     const b = markBtn(el);
     expect(b.textContent!.trim()).toBe("AI-generated");
@@ -59,9 +58,8 @@ describe("tc-ai-disclosure", () => {
     el.label = "Drafted by AI";
     await settle();
     expect(markBtn(el).textContent!.trim()).toBe("Drafted by AI");
-    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
   });
 
   test("pressing the mark opens a dialog card: what made it, the review, the limits; Escape closes it and focus returns", async () => {
@@ -200,24 +198,22 @@ describe("tc-ai-disclosure", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}; color: ${theme === "dark" ? "#fff" : "#111"}">
-            <tc-ai-disclosure look=${look} variant="notice" contact-href="#c" learn-href="#l" dismissible reportable></tc-ai-disclosure>
-            <p>Case summary <tc-ai-disclosure look=${look} model="Review assistant" .madeAt=${MADE} .limits=${LIMITS} reportable></tc-ai-disclosure></p>
-            <p>Note <tc-ai-disclosure look=${look} kind="assisted" reviewed-by="Priya Shah"></tc-ai-disclosure></p>
-            <p>Letter <tc-ai-disclosure look=${look} kind="edited"></tc-ai-disclosure></p>
-          </div>`,
-        );
-        const m = wrap.querySelectorAll<TcAiDisclosure>("tc-ai-disclosure")[1];
-        markBtn(m).click();
-        await settle();
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}; color: ${theme === "dark" ? "#fff" : "#111"}">
+          <tc-ai-disclosure variant="notice" contact-href="#c" learn-href="#l" dismissible reportable></tc-ai-disclosure>
+          <p>Case summary <tc-ai-disclosure model="Review assistant" .madeAt=${MADE} .limits=${LIMITS} reportable></tc-ai-disclosure></p>
+          <p>Note <tc-ai-disclosure kind="assisted" reviewed-by="Priya Shah"></tc-ai-disclosure></p>
+          <p>Letter <tc-ai-disclosure kind="edited"></tc-ai-disclosure></p>
+        </div>`,
+      );
+      const m = wrap.querySelectorAll<TcAiDisclosure>("tc-ai-disclosure")[1];
+      markBtn(m).click();
+      await settle();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

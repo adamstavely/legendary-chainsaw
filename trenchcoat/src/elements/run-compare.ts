@@ -18,7 +18,7 @@ import { plural } from "./internal/util";
  *   · time, cost, tokens, steps and score sit under each run; the candidate's carry the change against the baseline,
  *     green when better, red when worse
  *   · a candidate still running streams in – the diff follows as it grows
- * Standard is a gray tray with the comparison on a white card; Clean is one white card with hairline dividers.
+ * One white card with hairline dividers.
  * Narrow, the two sides stack: baseline above candidate.
  *
  *   <tc-run-compare heading="Refund reply" .baseline=${v3} .candidate=${v4}></tc-run-compare>
@@ -349,7 +349,7 @@ export class TcRunCompare extends TcElement {
     const titleId = `${this.uid}-title`;
 
     return html`
-      ${/* The header (.tc-head): on the tray in Standard, the card's first row in Clean; how much differs under the title,
+      ${/* The header (.tc-head): the card's first row; how much differs under the title,
            the tabs at the right */ cardHead({
         icon: compareMark,
         title: this.heading,
@@ -411,8 +411,8 @@ export class TcRunCompare extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-rc / inline-size;
 }
-/* Clean: no tray – one white card with hairline dividers */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rc"] {
+/* No tray – one white card with hairline dividers */
+[data-ui="rc"] {
   --tc-run-compare-strike: light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7));
   padding: 0;
   border-radius: var(--tc-card-radius);
@@ -430,14 +430,14 @@ export class TcRunCompare extends TcElement {
 /* Tabs: the segmented pattern – a track with a raised thumb */
 .ui-rc__tabs { display: flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-rc__tab { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: calc(var(--tc-control-h-md) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-2-5); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rc__tab { padding: 0 var(--tc-space-2); }
+.ui-rc__tab { padding: 0 var(--tc-space-2); }
 [data-ui="rc"] .ui-rc__tab:hover { color: var(--tc-text-primary); }
 [data-ui="rc"] .ui-rc__tab[aria-selected="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
 .ui-rc__badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-rc__tab[aria-selected="true"] .ui-rc__badge { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 /* ----- The card ----- */
 .ui-rc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rc__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-rc__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 /* Two sides, a hairline between them; narrow, they stack */
 .ui-rc__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .ui-rc__pair > * { min-width: 0; padding: var(--tc-space-3) var(--tc-space-4); }
@@ -450,7 +450,7 @@ export class TcRunCompare extends TcElement {
 .ui-rc__head[data-side="candidate"] .ui-rc__tile { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-rc__who { display: flex; flex: 1; align-items: baseline; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; white-space: nowrap; }
 .ui-rc__label { flex: none; font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rc__label { font-weight: var(--tc-font-weight-medium); }
+.ui-rc__label { font-weight: var(--tc-font-weight-medium); }
 .ui-rc__model { min-width: 0; overflow: hidden; color: var(--tc-text-muted); text-overflow: ellipsis; }
 .ui-rc__none { color: var(--tc-text-muted); }
 .ui-rc__status { flex: none; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); }
@@ -478,8 +478,8 @@ export class TcRunCompare extends TcElement {
 .ui-rc__del, .ui-rc__ins { padding: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-rc__del { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); text-decoration: line-through; text-decoration-color: var(--tc-run-compare-strike); text-decoration-thickness: 1px; }
 .ui-rc__ins { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); text-decoration: underline; text-decoration-color: var(--tc-status-success-solid); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rc__del { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rc__ins { color: var(--tc-text-primary); }
+.ui-rc__del { color: var(--tc-text-muted); }
+.ui-rc__ins { color: var(--tc-text-primary); }
 .ui-rc__del[data-hot] { background: var(--tc-run-compare-del-hot); }
 .ui-rc__ins[data-hot] { background: var(--tc-run-compare-ins-hot); }
 /* Where the other side has words this one lacks: a thin mark, so the place shows */

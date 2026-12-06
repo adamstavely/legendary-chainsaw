@@ -30,7 +30,7 @@ export type IconSwapStateChange = { state: string };
  */
 export class TcIconSwap extends TcElement {
   static override ui = "iswp";
-  static override looks = false;
+  static override scoped = false;
 
   /** The icon to show: the `data-state` of one of its icons; unset, or unknown, shows the first */
   @property({ reflect: true }) accessor state: string | undefined = undefined;

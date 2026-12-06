@@ -78,10 +78,10 @@
     "statusLabels": {
       "type": "object",
       "properties": {
-        "none": {
+        "partial": {
           "type": "string"
         },
-        "partial": {
+        "none": {
           "type": "string"
         },
         "gap": {

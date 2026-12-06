@@ -9,7 +9,7 @@
 Where work stands in a fixed sequence of steps – gates or stages on a line, each cleared, pending, blocked or not reached in words and marks, the line filling as they clear, the current step marked, a legend, and a step's evidence record on click
 
 - **Element:** `<tc-status-tracker>`
-- **Size:** 10.6 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,12 +60,11 @@ evidence.
 5. **Step** `.ui-stk__step` – the marker, "GATE 5", the name, the status in words and the date
 6. **Record** `.ui-stk__detail` – the open step: its status, date and owner, the summary and the evidence
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header and legend on the tray above it. Clean is one white card
-with the header as its first row. The markers, line and record are the same in both. Each tone's ring, wash and
-words come from the status tokens; `--tc-stk-marker` sets the marker's size and `--tc-stk-step` the narrowest a
-step may be before the line scrolls sideways.
+One white card, with the header as its first row. Each tone's ring, wash and words come from the status tokens;
+`--tc-stk-marker` sets the marker's size and `--tc-stk-step` the narrowest a step may be before the line scrolls
+sideways.
 
 ## Usage
 
@@ -190,7 +189,6 @@ export class StatusTrackerExample {
 | `legend` | `legend` | `boolean` | `true` | Shows the statuses in use beside the heading |
 | `selected` | – | `string \| null` | `null` | The step whose record is open. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -203,14 +201,14 @@ export class StatusTrackerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-stk-marker` | `36px` | both |
-| `--tc-stk-step` | `132px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-stk-marker` | `36px` |
+| `--tc-stk-step` | `132px` |
 
-#### Design tokens it reads (76)
+#### Design tokens it reads (72)
 
-`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-border-control`, `--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-stk-count`, `--tc-stk-fg`, `--tc-stk-ink`, `--tc-stk-wash`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-border-control`, `--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-stk-count`, `--tc-stk-fg`, `--tc-stk-ink`, `--tc-stk-wash`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`
 
 #### Functions
 
@@ -407,7 +405,7 @@ record”. The markers, badge and line are hidden – the words say the same.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -452,18 +450,17 @@ record”. The markers, badge and line are hidden – the words say the same.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.8 KB | 7.5 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.9 KB | 7.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **35.5 KB** | **10.6 KB** |
-| With Lit – the first component on a page | 57.2 KB | 17.8 KB |
+| **Added to a page that already has Lit** | **33.1 KB** | **10.1 KB** |
+| With Lit – the first component on a page | 51.3 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -471,13 +468,13 @@ record”. The markers, badge and line are hidden – the words say the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 162 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.5 ms | steps: first render, 1,558 nodes; update 1.5 ms |
-| 1,000 items | 66 ms | steps: first render, 15,358 nodes; update 14 ms |
+| First render | **1.2 ms** | the gallery demo's data, 162 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
+| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.2 ms | steps: first render, 1,558 nodes; update 1.5 ms |
+| 1,000 items | 74 ms | steps: first render, 15,358 nodes; update 18 ms |
 
-1,000 items of steps: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
+1,000 items of steps: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

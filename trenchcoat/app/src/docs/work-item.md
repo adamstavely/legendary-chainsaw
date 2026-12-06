@@ -43,10 +43,9 @@ button, and either way opening it fires tc-open.
 8. **Money** `.ui-wki__money` – spent against budget, with a slim bar
 9. **Source** `.ui-wki__source` – where a mirrored item comes from
 
-## Looks
+## Appearance
 
-Both looks are a white card. Standard lifts it with the card shadow and a medium-weight title. Clean uses the quieter
-Clean shadow and a lighter title. The content is the same in both.
+A white card lifted with a quiet shadow and a light title.
 
 ## Keyboard
 

@@ -1,5 +1,5 @@
 {
-  "$description": "Trenchcoat primitives: raw values, the same in every look and theme. Components use the semantic and pattern tokens in the look and theme sets, which point here.",
+  "$description": "Trenchcoat primitives: raw values, the same in every theme. Components use the semantic and pattern tokens in the theme sets, which point here.",
   "gray": {
     "0": {
       "$type": "color",

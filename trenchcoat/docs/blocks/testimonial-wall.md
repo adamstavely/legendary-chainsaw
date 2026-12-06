@@ -9,7 +9,7 @@
 The landing-page wall of quotes – columns that scroll endlessly in opposite directions, ease to a stop on hover and scrub with inertia, with a Pause / Play button (uses `button`)
 
 - **Element:** `<tc-testimonial-wall>`
-- **Size:** 12.9 KB gzip · 40.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.5 KB gzip · 38.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The landing-page wall of quotes – columns that scroll endlessly in opposite di
 
 ## Example
 
-The live example is in the gallery at `#/blocks/testimonial-wall`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/testimonial-wall`; Replay restarts its animations.
 
 ## Overview
 
@@ -53,11 +53,11 @@ and with reduced motion it's a static grid of every quote.
 5. **Quote** `.ui-twl__quote`
 6. **Person** `.ui-twl__who` – the avatar `.ui-twl__avatar` (photo or initials), the name `.ui-twl__name` with a
 
-## Looks
+## Appearance
 
-One look: white cards on the page's background. Set the wall's height with `--tc-testimonial-wall-height` (600 px).
-Component tokens on the element: `--tc-twl-gap`, `--tc-twl-fade` (the edges' fade), `--tc-twl-dim` (how far the other
-cards step back while one is hovered) and the stars' `--tc-twl-star` / `--tc-twl-star-off`.
+White cards on the page's background. Set the wall's height with `--tc-testimonial-wall-height` (600 px). Component
+tokens on the element: `--tc-twl-gap`, `--tc-twl-fade` (the edges' fade), `--tc-twl-dim` (how far the other cards step
+back while one is hovered) and the stars' `--tc-twl-star` / `--tc-twl-star-off`.
 
 ## Usage
 
@@ -172,7 +172,6 @@ export class TestimonialWallExample {
 | `pauseButton` | `pause-button` | `boolean` | `true` | Show the Pause / Play button (on by default – moving content needs a way to stop it, WCAG 2.2.2) |
 | `label` | `label` | `string` | `"What customers say"` | Accessible name of the wall |
 | `buttonLabels` | – | `{ pause: string; play: string }` | `{ pause: "Pause testimonials", play: "Play testimonials" }` | The Pause button's name, and the Play button's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -184,21 +183,21 @@ export class TestimonialWallExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-twl-star` | `light-dark(#a3a3a8, #7a7a82)` | both |
-| `--tc-twl-star-off` | `light-dark(#e2e2e5, #2f2f34)` | both |
-| `--tc-twl-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06))` | both |
-| `--tc-twl-gap` | `16px` | both |
-| `--tc-twl-fade` | `96px` | both |
-| `--tc-twl-dim` | `0.62` | both |
-| `--tc-twl-avatar` | `36px` | both |
-| `--tc-twl-card-pad` | `18px 20px` | both |
-| `--tc-twl-card-gap` | `14px` | both |
-| `--tc-twl-name-gap` | `5px` | both |
-| `--tc-twl-id-gap` | `1px` | both |
-| `--tc-twl-cols` | `3` | not set – this fallback applies |
-| `--tc-testimonial-wall-height` | `600px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-twl-star` | `light-dark(#a3a3a8, #7a7a82)` |
+| `--tc-twl-star-off` | `light-dark(#e2e2e5, #2f2f34)` |
+| `--tc-twl-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06))` |
+| `--tc-twl-gap` | `16px` |
+| `--tc-twl-fade` | `96px` |
+| `--tc-twl-dim` | `0.62` |
+| `--tc-twl-avatar` | `36px` |
+| `--tc-twl-card-pad` | `18px 20px` |
+| `--tc-twl-card-gap` | `14px` |
+| `--tc-twl-name-gap` | `5px` |
+| `--tc-twl-id-gap` | `1px` |
+| `--tc-twl-cols` | `3` – not set; this fallback applies |
+| `--tc-testimonial-wall-height` | `600px` – not set; this fallback applies |
 
 #### Design tokens it reads (31)
 
@@ -398,7 +397,7 @@ reads “Rated 4 out of 5”, the verified mark “Verified customer”.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -449,19 +448,18 @@ reads “Rated 4 out of 5”, the verified mark “Verified customer”.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 17.8 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **40.7 KB** | **13.0 KB** |
-| With Lit – the first component on a page | 60.6 KB | 19.5 KB |
+| **Added to a page that already has Lit** | **38.7 KB** | **12.5 KB** |
+| With Lit – the first component on a page | 55.2 KB | 18.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,11 +467,11 @@ reads “Rated 4 out of 5”, the verified mark “Verified customer”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | default properties, 21 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| First render | **0.9 ms** | default properties, 21 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

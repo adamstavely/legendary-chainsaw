@@ -395,13 +395,10 @@ export class TcAttestationCheck extends TcElement {
     if (this.phase === "checking") body = this.renderChecking();
     else if (r) body = this.renderResult(r);
     else body = html`${this.phase === "error" ? this.renderError() : nothing}${this.renderForm()}`;
-    // Standard: the header sits on the tray above the card; Clean: it's the card's first row
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({ icon: shieldMark, title: this.heading, id: titleId });
     return html`
-      ${clean ? nothing : head}
       <div class="ui-atc__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-atc__body">${body}</div>
         ${r && this.phase !== "checking"
           ? html`<div class="ui-atc__foot">
@@ -415,30 +412,7 @@ export class TcAttestationCheck extends TcElement {
   }
 
   static override css = /* css */ `
-/* Colours and sizes as variables – override them on [data-ui="atc"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="atc"] {
-  --tc-attestation-check-tray-bg: var(--tc-surface-tray);
-  --tc-attestation-check-panel-bg: var(--tc-surface-on-tray);
-  --tc-attestation-check-area-bg: var(--tc-surface-well);
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 520px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-attestation-check-tray-bg);
-  container: ui-atc / inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-regular);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="atc"] {
+[data-ui="atc"] {
   --tc-attestation-check-panel-bg: var(--tc-surface-raised);
   --tc-attestation-check-area-bg: var(--tc-surface-raised);
   position: relative;
@@ -463,8 +437,7 @@ export class TcAttestationCheck extends TcElement {
 [data-ui="atc"] svg { display: block; flex: none; }
 .ui-atc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-atc__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-atc__glyph { stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-atc__glyph { stroke-width: 1.4; }
+.ui-atc__glyph { stroke-width: 1.4; }
 /* ----- The white card ----- */
 .ui-atc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-attestation-check-panel-bg); box-shadow: var(--tc-card-shadow); }
 .ui-atc__body { display: grid; padding: var(--tc-space-3); }
@@ -472,8 +445,7 @@ export class TcAttestationCheck extends TcElement {
 .ui-atc__file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 /* The drop area: dropzone's, smaller */
 .ui-atc__area { position: relative; display: grid; justify-items: center; gap: var(--tc-space-1); width: 100%; padding: var(--tc-space-5) var(--tc-space-4); border-radius: var(--tc-radius-xl); background: var(--tc-attestation-check-area-bg); text-align: center; transition: background-color var(--tc-duration-base) var(--tc-ease-standard), border-color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-atc__area { border: 1.5px dashed var(--tc-border-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-atc__area { border: 1px dashed var(--tc-border-strong); border-radius: var(--tc-radius-lg); }
+.ui-atc__area { border: 1px dashed var(--tc-border-strong); border-radius: var(--tc-radius-lg); }
 .ui-atc__area:hover:not(:disabled) { border-color: var(--tc-border-control-hover); background: var(--tc-fill-subtle); }
 .ui-atc__area[data-dragging] { border-style: solid; border-color: var(--tc-border-selected); background: var(--tc-accent-subtle); }
 .ui-atc__area:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -524,11 +496,10 @@ export class TcAttestationCheck extends TcElement {
 .ui-atc__result[data-valid="false"] .ui-atc__verdict { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-atc__verdict-icon { display: grid; flex: none; place-items: center; }
 .ui-atc__verdict-svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: ui-atc-pop var(--tc-duration-slower) var(--tc-ease-spring) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-atc__verdict-svg { stroke-width: 1.4; }
+.ui-atc__verdict-svg { stroke-width: 1.4; }
 .ui-atc__verdict-text { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-atc__verdict-title { font-size: var(--tc-font-size-lg-plus); line-height: var(--tc-line-height-relaxed); }
-:where([data-look="standard"], [data-look="standard"] *).ui-atc__verdict-title { font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *).ui-atc__verdict-title { font-weight: var(--tc-font-weight-medium); }
+.ui-atc__verdict-title { font-weight: var(--tc-font-weight-medium); }
 .ui-atc__verdict-name { overflow: hidden; color: var(--tc-text-secondary); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
 .ui-atc__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--tc-space-2) var(--tc-space-4); padding: 0 var(--tc-space-1); }
 .ui-atc__fact { display: grid; gap: var(--tc-space-0-5); min-width: 0; }

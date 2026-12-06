@@ -20,7 +20,7 @@ export type OtpInputProps = Omit<RawOtpInputProps, "value" | "errorMessage" | "r
 };
 export type OtpInputOwnProps = Pick<
   OtpInputProps,
-  "length" | "separator" | "numeric" | "value" | "defaultValue" | "onChange" | "onComplete" | "status" | "errorMessage" | "clearOnError" | "successLabel" | "onResend" | "resendIn" | "align" | "disabled" | "name" | "required" | "autoFocus" | "label" | "labelledBy" | "look" | "className" | "ref"
+  "length" | "separator" | "numeric" | "value" | "defaultValue" | "onChange" | "onComplete" | "status" | "errorMessage" | "clearOnError" | "successLabel" | "onResend" | "resendIn" | "align" | "disabled" | "name" | "required" | "autoFocus" | "label" | "labelledBy" | "className" | "ref"
 >;
 export function OtpInput({ value, defaultValue = "", onChange, errorMessage, onResend, ...props }: OtpInputProps) {
   const v = useControlled(value, defaultValue, onChange);

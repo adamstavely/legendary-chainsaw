@@ -44,14 +44,6 @@
      "default": "undefined",
      "description": "Profile setup progress under the actions – leave unset to hide",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -74,17 +66,11 @@
    "cssProperties": [
     {
      "name": "--tc-profile-menu-icon-stroke",
-     "value": "1.1",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "1.1"
     }
    ],
    "tokens": [
     "--tc-accent",
-    "--tc-border-default",
-    "--tc-card-radius",
     "--tc-divider",
     "--tc-duration-base",
     "--tc-duration-fast",
@@ -98,7 +84,6 @@
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
@@ -106,7 +91,6 @@
     "--tc-hairline",
     "--tc-icon-muted",
     "--tc-line-height-normal",
-    "--tc-line-height-snug",
     "--tc-line-height-tight",
     "--tc-menu-bg",
     "--tc-menu-item-h",
@@ -126,9 +110,7 @@
     "--tc-pill-px",
     "--tc-pill-radius",
     "--tc-radius-full",
-    "--tc-radius-md",
     "--tc-radius-sm",
-    "--tc-radius-xl",
     "--tc-shadow-control",
     "--tc-space-0-5",
     "--tc-space-1",
@@ -136,14 +118,6 @@
     "--tc-space-2",
     "--tc-space-2-5",
     "--tc-space-3",
-    "--tc-space-3-5",
-    "--tc-space-4",
-    "--tc-space-4-5",
-    "--tc-subtitle-color",
-    "--tc-subtitle-font-size",
-    "--tc-subtitle-line-height",
-    "--tc-surface-on-tray",
-    "--tc-surface-tray",
     "--tc-switch-h",
     "--tc-switch-knob",
     "--tc-switch-knob-bg",
@@ -155,15 +129,8 @@
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-title-color",
-    "--tc-title-font-size",
-    "--tc-title-font-weight",
-    "--tc-title-line-height",
-    "--tc-title-tracking",
     "--tc-tone-rose-bg",
-    "--tc-tone-rose-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-rose-fg"
    ]
   }
  ],
@@ -491,7 +458,7 @@
   "windowed": false
  },
  "size": {
-  "min": 31075,
-  "gzip": 8903
+  "min": 23564,
+  "gzip": 7864
  }
 }

@@ -1,7 +1,7 @@
 /*
- * <tc-routine-form> in real browsers: the structure in both looks, the next run in a time zone (clock changes, short
+ * <tc-routine-form> in real browsers: the structure, the next run in a time zone (clock changes, short
  * months, hourly and weekday routines), the start-time controls by frequency, validation, the events with
- * preventDefault, its own clock, the React wrapper and axe in both looks and both themes.
+ * preventDefault, its own clock, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -40,8 +40,8 @@ const fmt = (t: number | null, tz = LA) => {
   const w = wall(t, tz);
   return typeof w === "string" ? w : `${w.year}-${w.month}-${w.day} ${w.hour}:${w.minute} ${w.weekday}`;
 };
-const make = (look: "standard" | "clean" = "standard", value: RoutineDraft = DRAFT) =>
-  fixture<TcRoutineForm>(html`<tc-routine-form look=${look} time-zone=${LA} .now=${NOW} .value=${value}></tc-routine-form>`);
+const make = (value: RoutineDraft = DRAFT) =>
+  fixture<TcRoutineForm>(html`<tc-routine-form time-zone=${LA} .now=${NOW} .value=${value}></tc-routine-form>`);
 
 describe("nextRoutineRun", () => {
   test("weekly, daily, weekdays and monthly, in the routine's time zone", () => {
@@ -90,34 +90,32 @@ describe("nextRoutineRun", () => {
 });
 
 describe("tc-routine-form", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: header with the Routines link, labelled rows, next run, and the foot`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rtn");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Create a routine");
-      expect(el.querySelector(".tc-head__sub")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Each run uses credits. Turn routines off anytime from Routines");
-      // Without an href, Routines is a button
-      expect(el.querySelector("button.ui-rtn__link")!.textContent).toBe("Routines");
-      expect([...el.querySelectorAll(".ui-rtn__label")].map((l) => l.textContent!.trim())).toEqual(["Name", "Frequency", "Start time", "First run", "Email notification", "Instructions"]);
-      const form = el.querySelector("form")!;
-      expect(form.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      const name = el.querySelector<HTMLInputElement>('input[type="text"]')!;
-      expect(name.value).toBe("Coral bleaching study updates");
-      expect(el.querySelector<HTMLLabelElement>(`label[for="${name.id}"]`)!.textContent!.trim()).toBe("Name");
-      expect(el.querySelector(".ui-rtn__hint")!.textContent).toBe("Time zone: America/Los_Angeles");
-      expect(el.querySelector(".ui-rtn__next")!.textContent!.replace(/\s+/g, " ").trim()).toBe(
-        `Next run: ${new Intl.DateTimeFormat(undefined, { timeZone: LA, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(Date.UTC(2026, 9, 29, 20, 45))}`,
-      );
-      expect(el.nextRun).toBe(Date.UTC(2026, 9, 29, 20, 45));
-      // Weekly: the day and the time
-      expect(el.querySelector<HTMLSelectElement>('[aria-label="Start time: day of the week"]')!.value).toBe("4");
-      expect(el.querySelector<HTMLInputElement>('input[type="time"]')!.value).toBe("13:45");
-      expect(el.querySelector(".ui-rtn__start")!.getAttribute("aria-labelledby")).toBe(el.querySelector('[data-row="start"] .ui-rtn__label')!.id);
-      expect(el.querySelector("tc-segmented-control")!.getAttribute("look")).toBe(look);
-      expect([...el.querySelectorAll(".ui-rtn__foot button")].map((b) => b.textContent!.trim())).toEqual(["Dismiss", "Create routine"]);
-    });
-  }
+  test(`header with the Routines link, labelled rows, next run, and the foot`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rtn");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Create a routine");
+    expect(el.querySelector(".tc-head__sub")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Each run uses credits. Turn routines off anytime from Routines");
+    // Without an href, Routines is a button
+    expect(el.querySelector("button.ui-rtn__link")!.textContent).toBe("Routines");
+    expect([...el.querySelectorAll(".ui-rtn__label")].map((l) => l.textContent!.trim())).toEqual(["Name", "Frequency", "Start time", "First run", "Email notification", "Instructions"]);
+    const form = el.querySelector("form")!;
+    expect(form.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    const name = el.querySelector<HTMLInputElement>('input[type="text"]')!;
+    expect(name.value).toBe("Coral bleaching study updates");
+    expect(el.querySelector<HTMLLabelElement>(`label[for="${name.id}"]`)!.textContent!.trim()).toBe("Name");
+    expect(el.querySelector(".ui-rtn__hint")!.textContent).toBe("Time zone: America/Los_Angeles");
+    expect(el.querySelector(".ui-rtn__next")!.textContent!.replace(/\s+/g, " ").trim()).toBe(
+      `Next run: ${new Intl.DateTimeFormat(undefined, { timeZone: LA, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(Date.UTC(2026, 9, 29, 20, 45))}`,
+    );
+    expect(el.nextRun).toBe(Date.UTC(2026, 9, 29, 20, 45));
+    // Weekly: the day and the time
+    expect(el.querySelector<HTMLSelectElement>('[aria-label="Start time: day of the week"]')!.value).toBe("4");
+    expect(el.querySelector<HTMLInputElement>('input[type="time"]')!.value).toBe("13:45");
+    expect(el.querySelector(".ui-rtn__start")!.getAttribute("aria-labelledby")).toBe(el.querySelector('[data-row="start"] .ui-rtn__label')!.id);
+    expect((el.querySelector("tc-segmented-control") as HTMLElement).dataset.tc).toBe("");
+    expect([...el.querySelectorAll(".ui-rtn__foot button")].map((b) => b.textContent!.trim())).toEqual(["Dismiss", "Create routine"]);
+  });
 
   test("the start-time controls follow the frequency", async () => {
     const el = await make();
@@ -175,7 +173,7 @@ describe("tc-routine-form", () => {
   });
 
   test("validation: Create with fields missing shows each error, announces them and focuses the first; no tc-submit", async () => {
-    const el = await make("standard", { ...emptyRoutine() });
+    const el = await make({ ...emptyRoutine() });
     const submits: RoutineSubmit[] = [];
     el.addEventListener("tc-submit", (e) => submits.push((e as CustomEvent<RoutineSubmit>).detail));
     // Nothing shows before a try
@@ -195,7 +193,7 @@ describe("tc-routine-form", () => {
     await settle();
     expect([...el.querySelectorAll(".ui-rtn__error")].map((e) => e.textContent)).toEqual(["Say what each run should do"]);
     // Leaving an empty field shows its error before any try
-    const fresh = await make("clean", { ...emptyRoutine() });
+    const fresh = await make({ ...emptyRoutine() });
     fresh.querySelector<HTMLTextAreaElement>("textarea")!.dispatchEvent(new Event("blur"));
     await settle();
     expect([...fresh.querySelectorAll(".ui-rtn__error")].map((e) => e.textContent)).toEqual(["Say what each run should do"]);
@@ -215,7 +213,7 @@ describe("tc-routine-form", () => {
     await settle();
     expect(log).toHaveLength(2);
     // Prevented: no announcement
-    const quiet = await make("clean");
+    const quiet = await make();
     quiet.addEventListener("tc-submit", (e) => e.preventDefault());
     quiet.querySelector<HTMLButtonElement>(".ui-rtn__submit")!.click();
     await settle();
@@ -354,10 +352,10 @@ describe("tc-routine-form", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with errors showing`, async () => {
+    test(`axe (${theme}): no violations, with errors showing`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-routine-form time-zone=${LA} routines-href="/routines" .now=${NOW} .value=${DRAFT}></tc-routine-form>
-        <tc-routine-form look="clean" time-zone=${LA} mode="edit" .now=${NOW} .value=${{ ...emptyRoutine(), frequency: "monthly" }}></tc-routine-form>
+        <tc-routine-form time-zone=${LA} mode="edit" .now=${NOW} .value=${{ ...emptyRoutine(), frequency: "monthly" }}></tc-routine-form>
       </div>`);
       wrap.querySelectorAll<HTMLElement>(".ui-rtn__submit")[1].click();
       await finish(wrap);

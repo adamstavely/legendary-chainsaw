@@ -33,11 +33,10 @@ announced. Each action fires a cancelable event first, so a page can do it its o
 5. **Dialog** `.ui-cpm__dialog` – View as Markdown: the page's title, the text, Copy and Close
 6. **Text** `.ui-cpm__text` – the Markdown, scrollable and focusable
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean: a split button like the library's small secondary button, and a menu on the
-menu tokens. `--tc-cpm-menu-w` sets the menu's width (264px), and `--tc-cpm-dialog-w` and `--tc-cpm-dialog-h` the
-dialog's size.
+A split button like the library's small secondary button, and a menu on the menu tokens. `--tc-cpm-menu-w` sets the
+menu's width (264px), and `--tc-cpm-dialog-w` and `--tc-cpm-dialog-h` the dialog's size.
 
 ## Keyboard
 

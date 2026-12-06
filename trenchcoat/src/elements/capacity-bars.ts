@@ -16,7 +16,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  *   · the rows are a WAI-ARIA grid: ↑ / ↓ move between people, ← / → between a person and the pieces of their bar,
  *     Home / End to the row's ends; the readout names the piece in focus. Enter or Space selects (or clears) the
  *     person, Escape clears it; selecting fires a cancelable tc-selected-change
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-capacity-bars .people=${[{ id: "am", name: "Arjun Mehta", capacity: 1, allocations: [{ id: "crm", label: "Climate Resilience Modeling", amount: 0.7 }] }]}></tc-capacity-bars>
  */
@@ -283,25 +283,8 @@ export class TcCapacityBars extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="capb"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="capb"] {
+/* One quiet white card */
+[data-ui="capb"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -322,13 +305,12 @@ export class TcCapacityBars extends TcElement {
 [data-ui="capb"] *, [data-ui="capb"] *::before, [data-ui="capb"] *::after { box-sizing: border-box; }
 [data-ui="capb"] p { margin: 0; }
 .ui-capb__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-capb__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-capb__count { display: inline-flex; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-capb__count[data-over] { color: var(--tc-status-warning-fg); font-weight: var(--tc-font-weight-medium); }
 .ui-capb__over-mark { font-size: var(--tc-font-size-2xs); }
 /* ----- Rows: the person on the left, their bar on the right ----- */
 .ui-capb__grid { display: grid; padding: var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-capb__grid { padding-top: 0; }
+.ui-capb__grid { padding-top: 0; }
 .ui-capb__row { position: relative; display: grid; grid-template-columns: minmax(180px, 0.9fr) minmax(0, 2fr); align-items: start; gap: var(--tc-space-4); padding: var(--tc-space-2-5); border-radius: var(--tc-radius-md); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-capb__row + .ui-capb__row::before { content: ""; position: absolute; top: 0; left: var(--tc-space-2-5); right: var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-capb__row:hover { background: var(--tc-fill-subtle); }

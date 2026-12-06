@@ -32,11 +32,10 @@ has bodies in several media types, a select picks one.
 7. **Body** `.ui-rex__body` – a `tc-code-block` with syntax colours and Copy
 8. **No body** `.ui-rex__nobody` – said when the status has none, such as 304
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`--tc-rex-indicator` sets the thickness of the chosen tab's underline. The body is a bare `tc-code-block`, so its
-`--tc-code-block-*` properties set the syntax colours.
+One white card with the header as its first row. `--tc-rex-indicator` sets the thickness of the chosen tab's
+underline. The body is a bare `tc-code-block`, so its `--tc-code-block-*` properties set the syntax colours.
 
 ## Keyboard
 

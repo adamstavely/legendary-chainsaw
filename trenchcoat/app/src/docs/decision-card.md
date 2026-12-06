@@ -44,12 +44,10 @@ typing.
 6. **Buttons** `.ui-dcd__foot` – Later and Send, or Later, Decline and Approve; Decline swaps in a reason field and Back
 7. **Receipt** `.ui-dcd__receipt` – after sending: a check, what was decided, the agent, and Undo for `undo-ms`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray and the question and options on a white card below it, with the buttons on
-the tray. Options are outlined rows. Clean is one white card with the header as its first row: options are flat gray
-rows and the buttons sit in the card's last row. In both, the picked option is tinted with the accent and ringed, and
-its number fills.
+One white card with the header as its first row: options are flat gray rows and the buttons sit in the card's last
+row. The picked option is tinted with the accent and ringed, and its number fills.
 
 Variants lay out as a grid of tiles at least `--tc-dcd-tile` wide (132px by default); the picked tile's preview gets
 the selected ring as well.

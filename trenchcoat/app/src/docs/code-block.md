@@ -34,10 +34,9 @@ Long code can be capped to a height; the body then scrolls and follows the end u
 
 In the diff, long runs of unchanged lines fold behind a “Show N unchanged lines” button.
 
-## Looks
+## Appearance
 
-Standard sets the head on the gray tray and the code on a white card below it. Clean is one white card with a
-hairline head row above the code. `bare` drops the tray and card in both, for a code block inside another
+One white card with a hairline head row above the code. `bare` drops the card, for a code block inside another
 component's card – the diff counts then move into the head.
 
 ## Keyboard

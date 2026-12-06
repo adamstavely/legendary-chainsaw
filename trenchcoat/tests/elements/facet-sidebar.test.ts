@@ -1,6 +1,6 @@
 /*
  * <tc-facet-sidebar> in real browsers: checkboxes, radios, range sliders and fields, dates, chips with Clear all,
- * folding, Show more and a facet's search, zero counts, controlled use, the React wrapper and axe in both looks and
+ * folding, Show more and a facet's search, zero counts, controlled use, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -29,7 +29,7 @@ const facet = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-
 const option = (el: Element, id: string, label: string) => [...facet(el, id).querySelectorAll<HTMLLabelElement>(".ui-fct__option-label")].find((l) => text(l.querySelector(".ui-fct__option-text")) === label)!;
 const chips = (el: Element) => [...el.querySelectorAll(".ui-fct__chip > span")].map(text);
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look = "standard", value: FacetValues = {}) => fixture<TcFacetSidebar>(html`<tc-facet-sidebar look=${look} .facets=${FACETS} .value=${value}></tc-facet-sidebar>`);
+const make = (value: FacetValues = {}) => fixture<TcFacetSidebar>(html`<tc-facet-sidebar .facets=${FACETS} .value=${value}></tc-facet-sidebar>`);
 
 describe("tc-facet-sidebar", () => {
   test("facetActive: what narrows", () => {
@@ -40,26 +40,24 @@ describe("tc-facet-sidebar", () => {
     expect(facetActive(FACETS[4], { to: "2026-01-01" })).toBe(true);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: facets with counts, a group per facet, zero counts dimmed`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("fct");
-      expect(el.dataset.look).toBe(look);
-      expect([...el.querySelectorAll(".ui-fct__toggle")].map((b) => [text(b), b.getAttribute("aria-expanded")])).toEqual([
-        ["Kind", "true"],
-        ["Programme", "true"],
-        ["Access", "true"],
-        ["Length", "true"],
-        ["Updated", "true"],
-      ]);
-      expect(facet(el, "kind").querySelector('[role="group"]')!.getAttribute("aria-label")).toBe("Kind");
-      expect(facet(el, "access").querySelector('[role="radiogroup"]')).not.toBeNull();
-      const img = option(el, "kind", "Images");
-      expect(img.closest(".ui-fct__option")!.hasAttribute("data-empty")).toBe(true);
-      expect(img.querySelector("input")!.disabled).toBe(false);
-      expect(el.querySelector(".ui-fct__chips")).toBeNull();
-    });
-  }
+  test(`facets with counts, a group per facet, zero counts dimmed`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("fct");
+    expect(el.dataset.tc).toBe("");
+    expect([...el.querySelectorAll(".ui-fct__toggle")].map((b) => [text(b), b.getAttribute("aria-expanded")])).toEqual([
+      ["Kind", "true"],
+      ["Programme", "true"],
+      ["Access", "true"],
+      ["Length", "true"],
+      ["Updated", "true"],
+    ]);
+    expect(facet(el, "kind").querySelector('[role="group"]')!.getAttribute("aria-label")).toBe("Kind");
+    expect(facet(el, "access").querySelector('[role="radiogroup"]')).not.toBeNull();
+    const img = option(el, "kind", "Images");
+    expect(img.closest(".ui-fct__option")!.hasAttribute("data-empty")).toBe(true);
+    expect(img.querySelector("input")!.disabled).toBe(false);
+    expect(el.querySelector(".ui-fct__chips")).toBeNull();
+  });
 
   test("checkbox and radio: chips appear, Clear all; a picked radio clicked again goes back to any", async () => {
     const el = await make();
@@ -125,7 +123,7 @@ describe("tc-facet-sidebar", () => {
   });
 
   test("a chip's × removes it and focus moves on; prevented, the value stays", async () => {
-    const el = await make("standard", { kind: ["doc", "note"] });
+    const el = await make({ kind: ["doc", "note"] });
     el.querySelectorAll<HTMLButtonElement>(".ui-fct__chip-x")[0].click();
     await settle();
     expect(el.value).toEqual({ kind: ["note"] });
@@ -182,7 +180,7 @@ describe("tc-facet-sidebar", () => {
   });
 
   test("range fields: emptied goes back to its end; a value that changes nothing is put back; dates past each other swap", async () => {
-    const el = await make("standard", { pages: [20, 80] });
+    const el = await make({ pages: [20, 80] });
     const fields = facet(el, "pages").querySelectorAll<HTMLInputElement>('input[type="number"]');
     const commit = async (f: HTMLInputElement, v: string) => {
       f.value = v;
@@ -212,7 +210,7 @@ describe("tc-facet-sidebar", () => {
   });
 
   test("controlled: after a chip's × or Clear all, focus moves on once the page applies the change", async () => {
-    const el = await make("standard", { kind: ["doc", "note"] });
+    const el = await make({ kind: ["doc", "note"] });
     el.addEventListener("tc-value-change", (e) => {
       e.preventDefault();
       el.value = (e as CustomEvent<FacetValueChange>).detail.value;
@@ -272,10 +270,10 @@ describe("tc-facet-sidebar", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); width: 300px">
         <tc-facet-sidebar .facets=${FACETS} .value=${{ kind: ["doc"], pages: [10, 60] }}></tc-facet-sidebar>
-        <tc-facet-sidebar look="clean" search-label="Search topics" query="kelp" .facets=${FACETS} .collapsed=${["prog"]}></tc-facet-sidebar>
+        <tc-facet-sidebar search-label="Search topics" query="kelp" .facets=${FACETS} .collapsed=${["prog"]}></tc-facet-sidebar>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -321,7 +319,7 @@ describe("tc-facet-sidebar: form, chips, hints and long facets", () => {
 
   test("clean: chips stay on one line; “+N” shows every hidden chip (removable) and folds back", async () => {
     const many: FacetValues = { kind: ["doc", "note"], prog: ["coral", "kelp", "seagrass"] };
-    const wrap = await fixture(html`<div style="width: 220px"><tc-facet-sidebar look="clean" .facets=${FACETS} .value=${many}></tc-facet-sidebar></div>`);
+    const wrap = await fixture(html`<div style="width: 220px"><tc-facet-sidebar .facets=${FACETS} .value=${many}></tc-facet-sidebar></div>`);
     const el = wrap.firstElementChild as TcFacetSidebar;
     await settle();
     await expect.poll(() => !!el.querySelector(".ui-fct__chips button.ui-fct__chip-more")).toBe(true);
@@ -351,23 +349,14 @@ describe("tc-facet-sidebar: form, chips, hints and long facets", () => {
     expect(el.querySelectorAll(".ui-fct__chips > li.ui-fct__chip")).toHaveLength(4);
   });
 
-  test("standard: chips wrap onto as many lines as they need, with no “+N”", async () => {
-    const wrap = await fixture(html`<div style="width: 220px"><tc-facet-sidebar look="standard" .facets=${FACETS} .value=${{ kind: ["doc", "note"], prog: ["coral", "kelp", "seagrass"] }}></tc-facet-sidebar></div>`);
-    await settle();
-    expect(wrap.querySelectorAll(".ui-fct__chips > li.ui-fct__chip")).toHaveLength(5);
-    expect(wrap.querySelector(".ui-fct__chip-more")).toBeNull();
-    expect(wrap.querySelector(".ui-fct__measure")).toBeNull();
-  });
-
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: hints are off by default; on, a hidden row – in the tray under the card, or the card's last row`, async () => {
-      const el = await make(look);
+  test(`hints are off by default; on, a hidden row – in the tray under the card, or the card's last row`, async () => {
+      const el = await make();
       expect(el.querySelector(".ui-fct__hints")).toBeNull();
       el.hints = true;
       await settle();
       const row = el.querySelector(".ui-fct__hints")!;
       expect(row.getAttribute("aria-hidden")).toBe("true");
-      expect(row.parentElement!.classList.contains("ui-fct__card")).toBe(look === "clean");
+      expect(row.parentElement!.classList.contains("ui-fct__card")).toBe(true);
       expect([...row.querySelectorAll("kbd")].map((k) => k.textContent)).toEqual(["↑", "↓", "Space"]);
       expect(text(row)).toMatch(/to move.*to pick/);
     });
@@ -463,11 +452,11 @@ describe("tc-facet-sidebar: form, chips, hints and long facets", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe (${theme}): one-line chips with “+N”, hints and hidden inputs in both looks`, async () => {
+    test(`axe (${theme}): one-line chips with “+N”, hints and hidden inputs`, async () => {
       const many: FacetValues = { kind: ["doc", "note"], prog: ["coral", "kelp", "seagrass"] };
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); width: 260px">
         <tc-facet-sidebar name="a" hints .facets=${FACETS} .value=${many}></tc-facet-sidebar>
-        <tc-facet-sidebar look="clean" name="b" hints .facets=${FACETS} .value=${many}></tc-facet-sidebar>
+        <tc-facet-sidebar name="b" hints .facets=${FACETS} .value=${many}></tc-facet-sidebar>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

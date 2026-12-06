@@ -41,11 +41,10 @@ writes to everyone or to one participant, with @ to name someone.
 10. **Composer** `.ui-cls__composer` – the message box, the To picker and Send
 11. **New messages** `.ui-cls__new` – appears when messages arrive while you're scrolled up
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card that holds the tabs, the log and the composer. Clean is
-one white card with the header as its first row and a hairline under it. Both narrow the same way: under 480 px the
-model and cost leave the message header (they stay in Details) and the tabs scroll sideways.
+One white card with the header as its first row and a hairline under it, holding the tabs, the log and the composer.
+Under 480 px the model and cost leave the message header (they stay in Details) and the tabs scroll sideways.
 
 Component token: `--tc-collaboration-stream-log-h` – the log's maximum height (420 px).
 

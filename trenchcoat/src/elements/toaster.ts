@@ -709,25 +709,7 @@ export class TcToaster extends TcElement {
 
   static override css = /* css */ `
 /* Colors and motion as variables – override them on [data-ui="ts"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ts"] {
-  --tc-toaster-width: 356px;
-  --tc-toaster-offset: 24px;
-  position: fixed;
-  z-index: var(--tc-z-toast);
-  box-sizing: border-box;
-  width: var(--tc-toaster-width);
-  max-width: calc(100% - 2 * var(--tc-toaster-offset));
-  margin: 0;
-  padding: 0;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  -webkit-font-smoothing: antialiased;
-  outline: none;
-}
-/* Colors and motion as variables – override them on [data-ui="ts"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ts"] {
+[data-ui="ts"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   /* Toasts float above the page: the same hairline with a wider, very soft drop */
   --tc-toaster-width: 356px;
@@ -786,42 +768,30 @@ export class TcToaster extends TcElement {
 .ui-ts__card { position: relative; height: 100%; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-overlay); }
 .ui-ts__toast:focus-visible .ui-ts__card { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* Content is measured; the card clips it while it grows or shrinks */
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__content { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); padding: var(--tc-space-3-5); transition: opacity var(--tc-duration-moderate) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__content[data-action] { padding-right: var(--tc-space-2-5); }
-/* Content is measured; the card clips it while it grows or shrinks */
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__content { display: flex; align-items: flex-start; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3) var(--tc-space-3); transition: opacity var(--tc-duration-moderate) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__content[data-action] { padding-right: var(--tc-space-3); }
+.ui-ts__content { display: flex; align-items: flex-start; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3) var(--tc-space-3); transition: opacity var(--tc-duration-moderate) var(--tc-ease-standard); }
+.ui-ts__content[data-action] { padding-right: var(--tc-space-3); }
 /* Toasts behind the front one only show their edge */
 .ui-ts__toast[data-behind] .ui-ts__content,
 .ui-ts__toast[data-behind] .ui-ts__timer { opacity: 0; }
 .ui-ts__text { position: relative; flex: 1; min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__title { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__desc { margin-top: 1px; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__title { font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__desc { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); overflow-wrap: anywhere; }
+.ui-ts__title { font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); overflow-wrap: anywhere; }
+.ui-ts__desc { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); overflow-wrap: anywhere; }
 /* Changed text slides in with a soft blur; the old text fades out on top */
 .ui-ts__copy[data-changed] { animation: ui-ts-text-in var(--tc-duration-slow) var(--tc-ease-move) both; }
 .ui-ts__ghost { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; animation: ui-ts-text-out var(--tc-duration-base) var(--tc-ease-standard) both; }
-/* Status icon: one drawing that morphs from spinner to check or cross */
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__icon { display: grid; place-items: center; flex: none; width: 20px; height: 20px; color: var(--tc-text-muted); transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
 /* Status icon, 16px on the title's line: one drawing that morphs from spinner to check or cross */
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__icon { display: grid; place-items: center; flex: none; width: 16px; height: 20px; color: var(--tc-icon-muted); transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
+.ui-ts__icon { display: grid; place-items: center; flex: none; width: 16px; height: 20px; color: var(--tc-icon-muted); transition: color var(--tc-duration-slow) var(--tc-ease-standard); }
 .ui-ts__icon[data-type="success"] { color: var(--tc-status-success-fg); }
 .ui-ts__icon[data-type="error"] { color: var(--tc-status-danger-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__icon[data-type="info"] { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__icon[data-type="custom"] > * { width: 18px; height: 18px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__status { width: 18px; height: 18px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__icon[data-type="info"] { color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__icon[data-type="custom"] > * { width: 16px; height: 16px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__status { width: 16px; height: 16px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ui-ts__icon[data-type="info"] { color: var(--tc-accent-text); }
+.ui-ts__icon[data-type="custom"] > * { width: 16px; height: 16px; }
+.ui-ts__status { width: 16px; height: 16px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ui-ts__icon[data-type="success"] .ui-ts__status,
 .ui-ts__icon[data-type="error"] .ui-ts__status { animation: ui-ts-pop var(--tc-duration-slower) var(--tc-ease-spring) both; }
 .ui-ts__spin { transform-box: fill-box; transform-origin: center; animation: ui-ts-spin var(--tc-duration-reveal) linear infinite; animation-play-state: paused; }
 .ui-ts__icon[data-type="loading"] .ui-ts__spin { animation-play-state: running; }
 /* The arc closes into a quiet ring; the spin freezes where it is, so nothing jumps */
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__ring { stroke-dasharray: 1 0; stroke-opacity: 0.28; transition: stroke-dasharray var(--tc-duration-slowest) var(--tc-ease-move), stroke-opacity var(--tc-duration-slow) var(--tc-ease-standard); }
-/* The arc closes into a quiet ring; the spin freezes where it is, so nothing jumps */
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__ring { stroke-dasharray: 1 0; stroke-opacity: 0.24; transition: stroke-dasharray var(--tc-duration-slowest) var(--tc-ease-move), stroke-opacity var(--tc-duration-slow) var(--tc-ease-standard); }
+.ui-ts__ring { stroke-dasharray: 1 0; stroke-opacity: 0.24; transition: stroke-dasharray var(--tc-duration-slowest) var(--tc-ease-move), stroke-opacity var(--tc-duration-slow) var(--tc-ease-standard); }
 .ui-ts__icon[data-type="loading"] .ui-ts__ring { stroke-dasharray: 0.28 0.72; stroke-opacity: 1; }
 .ui-ts__mark { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
 .ui-ts__info { opacity: 0; transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
@@ -830,7 +800,7 @@ export class TcToaster extends TcElement {
 .ui-ts__icon[data-type="error"] .ui-ts__x2 { opacity: 1; stroke-dashoffset: 0; animation: ui-ts-draw var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-fast) both; }
 .ui-ts__icon[data-type="error"] .ui-ts__x2 { animation-delay: var(--tc-duration-moderate); }
 .ui-ts__icon[data-type="info"] .ui-ts__info { opacity: 1; }
-/* The action: a secondary button, like Button's (control tokens; 28px in both looks) */
+/* The action: a secondary button, like Button's (control tokens; 28px) */
 .ui-ts__action {
   flex: none;
   align-self: center;
@@ -846,8 +816,7 @@ export class TcToaster extends TcElement {
   white-space: nowrap;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__action { height: var(--tc-control-h-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__action { height: var(--tc-control-h-md); }
+.ui-ts__action { height: var(--tc-control-h-md); }
 .ui-ts__action:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-ts__action:active { transform: scale(0.97); }
 /* Close: a small round button on the corner (24px – 2.5.8), shown on hover and focus */
@@ -872,24 +841,9 @@ export class TcToaster extends TcElement {
 .ui-ts__close::before { content: ""; position: absolute; inset: -4px; }
 .ui-ts__toast:not([data-behind]):hover .ui-ts__close,
 .ui-ts__toast:not([data-behind]):focus-within .ui-ts__close { opacity: 1; transform: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__glyph { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ui-ts__glyph { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 /* The timer as a hairline – it stops whenever the timer does */
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__timer {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 0;
-  height: 1px;
-  background: var(--tc-border-subtle);
-  transform-origin: left;
-  animation-name: ui-ts-timer;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-  transition: opacity var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__glyph { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-/* The timer as a hairline – it stops whenever the timer does */
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__timer {
+.ui-ts__timer {
   position: absolute;
   left: 12px;
   right: 12px;
@@ -911,7 +865,7 @@ export class TcToaster extends TcElement {
 @keyframes ui-ts-text-out { from { opacity: 1; } to { opacity: 0; transform: translateY(-4px); filter: blur(3px); } }
 /* Narrow stacks: a little less padding */
 @container (max-width: 300px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ts__content { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-2-5); }
+.ui-ts__content { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-2-5); }
 }
 /* Phones: full width along the edge with 12px gutters */
 @media (max-width: 600px) {
@@ -925,7 +879,6 @@ export class TcToaster extends TcElement {
 .ui-ts__toast:not([data-behind]) .ui-ts__close { opacity: 1; transform: none; }
 .ui-ts__close::before { inset: -8px; }
 .ui-ts__action { height: 36px; margin: -8px -2px -8px 0; padding: 0 var(--tc-space-3-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ts__action { border-radius: var(--tc-radius-lg); font-size: var(--tc-font-size-md); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="ts"] *:not(.ui-ts__spin):not(.ui-ts__timer), [data-ui="ts"] *::before, [data-ui="ts"] *::after { animation: none !important; transition: none !important; }

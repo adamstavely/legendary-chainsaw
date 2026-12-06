@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-dither-lab">
+  <title>Dither Lab</title>
+  <defs>
+    <filter id="tcs-tools-dither-lab-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
+    <style>
+    svg.tcs-tools-dither-lab:root{color-scheme:light dark}
+    :where(.dark,[data-theme="dark"],[data-tc-theme="dark"]) .tcs-tools-dither-lab{color-scheme:dark}
+    :where(.light,[data-theme="light"],[data-tc-theme="light"]) .tcs-tools-dither-lab{color-scheme:light}
+    .tcs-tools-dither-lab .tile{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#e4e7ec,rgba(255,255,255,0.1))}
+    .tcs-tools-dither-lab .mark{fill:light-dark(#dce8fb,#263a5c);stroke:light-dark(#8fb0e8,#6f93d1)}
+    .tcs-tools-dither-lab .ink-fill{fill:light-dark(#2f5ea8,#cfdffb);stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-tools-dither-lab .glow{fill:light-dark(rgba(120,160,230,0.22),rgba(120,160,230,0.11))}
+    </style>
+  </defs>
+  <ellipse class="glow" cx="100" cy="154" rx="52" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-dither-lab-glow)"/>
+  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
+  <rect class="mark" x="46" y="54" width="108" height="86" rx="10" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="67.7" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="82.9" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="90.5" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="98.1" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="113.3" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="128.5" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="143.7" y="60" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="68.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="68.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="68.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="90.5" y="68.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="105.7" y="68.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="120.9" y="68.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="77.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="77.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="67.7" y="77.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="77.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="82.9" y="77.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="98.1" y="77.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="113.3" y="77.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="128.5" y="77.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="85.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="85.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="85.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="90.5" y="85.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="105.7" y="85.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="67.7" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="82.9" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="90.5" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="98.1" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="113.3" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="128.5" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="143.7" y="94.4" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="103" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="103" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="103" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="90.5" y="103" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="105.7" y="103" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="120.9" y="103" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="111.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="111.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="67.7" y="111.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="111.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="82.9" y="111.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="98.1" y="111.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="113.3" y="111.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="128.5" y="111.6" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="120.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="120.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="120.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="90.5" y="120.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="105.7" y="120.2" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="52.5" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="60.1" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="67.7" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="75.3" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="82.9" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="90.5" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="98.1" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="113.3" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="128.5" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="ink-fill" style="stroke-width:0" x="143.7" y="128.8" width="4.2" height="4.2" rx="0.6" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

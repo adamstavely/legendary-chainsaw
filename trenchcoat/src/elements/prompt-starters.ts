@@ -5,7 +5,6 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-prompt-starters> – where to begin, and what to ask next. In an empty chat it offers starters, grouped
@@ -19,7 +18,7 @@ import type { Look } from "./internal/look";
  *
  * The list is the WAI-ARIA listbox: one tab stop, ↑ ↓ Home End move, Enter uses the suggestion the way it's set to,
  * → fills the composer instead (edit first), and typing a letter jumps to the next suggestion that starts with it.
- * Standard sets the list on a white card in a gray tray, with the key hints on the tray; Clean is one white card.
+ * One white card.
  * Follow-ups are compact rows with a turn-arrow; starters have tinted icon tiles and a hint.
  */
 
@@ -77,7 +76,7 @@ const ICONS: Record<PromptStarterIconName, TemplateResult> = {
 const followIcon = svg`<path d="M3.5 2.75v4.5a2 2 0 0 0 2 2h7"></path><path d="m10 6.25 3 3-3 3"></path>`;
 /* After Lucide: lightbulb, for the header */
 const headIcon = svg`<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6M10 22h4"></path>`;
-const glyph = (body: TemplateResult, look: Look) => html`<svg class="ui-pst__glyph" viewBox="0 0 16 16" aria-hidden="true" stroke-width=${look === "clean" ? 1.2 : 1.5}>${body}</svg>`;
+const glyph = (body: TemplateResult) => html`<svg class="ui-pst__glyph" viewBox="0 0 16 16" aria-hidden="true" stroke-width=${1.2}>${body}</svg>`;
 
 type Row = { key: string; item: PromptStarter; group: PromptStarterGroup | null; index: number };
 
@@ -191,14 +190,14 @@ export class TcPromptStarters extends TcElement {
 
   /* ---------- Render ---------- */
 
-  private iconOf(r: Row, look: Look) {
-    if (this.variant === "follow-ups" && !r.item.icon) return glyph(followIcon, look);
+  private iconOf(r: Row) {
+    if (this.variant === "follow-ups" && !r.item.icon) return glyph(followIcon);
     const icon = r.item.icon ?? r.group?.icon ?? "sparkle";
-    if (typeof icon === "string") return glyph(ICONS[icon as PromptStarterIconName] ?? ICONS.sparkle, look);
+    if (typeof icon === "string") return glyph(ICONS[icon as PromptStarterIconName] ?? ICONS.sparkle);
     return icon.cloneNode(true);
   }
 
-  private option(r: Row, look: Look) {
+  private option(r: Row) {
     const it = r.item;
     const label = it.label ?? it.text;
     const mode = this.modeOf(it);
@@ -218,15 +217,15 @@ export class TcPromptStarters extends TcElement {
       @click=${(e: MouseEvent) => this.choose(r, (e.target as Element).closest(".ui-pst__fill") ? "fill" : mode)}
       @keydown=${(e: KeyboardEvent) => this.onKey(e, r)}
     >
-      <span class="ui-pst__icon" data-tone=${ifDefined(starters ? (r.group?.tone ?? "gray") : undefined)}>${this.iconOf(r, look)}</span>
+      <span class="ui-pst__icon" data-tone=${ifDefined(starters ? (r.group?.tone ?? "gray") : undefined)}>${this.iconOf(r)}</span>
       <span class="ui-pst__text">
         <span class="ui-pst__label">${label}</span>
         ${starters && it.hint ? html`<span class="ui-pst__hint">${it.hint}</span>` : nothing}
         <span class="ui-pst__sr">, ${mode === "send" ? this.sendLabel : this.fillLabel}</span>
       </span>
       ${mode === "send"
-        ? html`<span class="ui-pst__fill" title=${this.fillLabel} aria-hidden="true">${glyph(ICONS.write, look)}</span>`
-        : html`<span class="ui-pst__go" aria-hidden="true">${glyph(svg`<path d="M3 8h10M9 4l4 4-4 4"></path>`, look)}</span>`}
+        ? html`<span class="ui-pst__fill" title=${this.fillLabel} aria-hidden="true">${glyph(ICONS.write)}</span>`
+        : html`<span class="ui-pst__go" aria-hidden="true">${glyph(svg`<path d="M3 8h10M9 4l4 4-4 4"></path>`)}</span>`}
     </div>`;
   }
 
@@ -240,9 +239,8 @@ export class TcPromptStarters extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const headId = `${this.uid}-h`;
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({ icon: headIcon, title: this.heading, id: headId });
     let body: TemplateResult;
     if (this.loading)
@@ -261,15 +259,14 @@ export class TcPromptStarters extends TcElement {
             const gid = `${this.uid}-g${gi}`;
             return html`<div class="ui-pst__group" role="group" aria-labelledby=${gid}>
               <span class="ui-pst__group-label" id=${gid}>${g.label}</span>
-              ${this.rows.filter((r) => r.group === g).map((r) => this.option(r, look))}
+              ${this.rows.filter((r) => r.group === g).map((r) => this.option(r))}
             </div>`;
           })}
-        ${loose.map((r) => this.option(r, look))}
+        ${loose.map((r) => this.option(r))}
       </div>`;
     }
     const foot = this.hints && this.rows.length && !this.loading ? this.foot() : nothing;
-    if (look === "clean") return html`<div class="ui-pst__card">${head}${body}${foot}</div>`;
-    return html`${head}<div class="ui-pst__card">${body}</div>${foot}`;
+    return html`<div class="ui-pst__card">${head}${body}${foot}</div>`;
   }
 
   static override css = /* css */ `
@@ -287,11 +284,9 @@ export class TcPromptStarters extends TcElement {
 }
 [data-ui="pst"] *, [data-ui="pst"] *::before, [data-ui="pst"] *::after { box-sizing: border-box; }
 [data-ui="pst"][data-empty] { display: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pst"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 :where([data-ui="pst"]) svg { display: block; flex: none; }
 .ui-pst__card { min-width: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pst__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pst__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-pst__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 /* The list */
 .ui-pst__list { display: grid; padding: var(--tc-menu-padding); }
 .ui-pst__group { display: grid; }
@@ -323,7 +318,7 @@ export class TcPromptStarters extends TcElement {
   animation-delay: calc(var(--i, 0) * var(--tc-duration-instant) / 2);
   -webkit-tap-highlight-color: transparent;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pst__option { gap: var(--tc-space-2); }
+.ui-pst__option { gap: var(--tc-space-2); }
 .ui-pst__option:hover { background: var(--tc-menu-item-hover); }
 .ui-pst__option:focus-visible { background: var(--tc-menu-item-hover); box-shadow: 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
 /* Icons: tinted tiles for starters, a plain turn-arrow for follow-ups */
@@ -331,7 +326,7 @@ export class TcPromptStarters extends TcElement {
 .ui-pst__icon > svg { width: 16px; height: 16px; }
 .ui-pst__glyph { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 [data-ui="pst"][variant="starters"] .ui-pst__icon { width: var(--tc-avatar-md); height: var(--tc-avatar-md); border-radius: var(--tc-radius-md); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pst"][variant="starters"] .ui-pst__icon { border-radius: var(--tc-radius-badge); }
+[data-ui="pst"][variant="starters"] .ui-pst__icon { border-radius: var(--tc-radius-badge); }
 .ui-pst__icon[data-tone="blue"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-pst__icon[data-tone="green"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-pst__icon[data-tone="violet"] { background: var(--tc-tone-violet-bg); color: var(--tc-tone-violet-fg); }
@@ -356,10 +351,9 @@ export class TcPromptStarters extends TcElement {
 .ui-pst__skeleton > span:last-child { width: 60%; height: 10px; }
 [data-ui="pst"][variant="follow-ups"] .ui-pst__skeleton > span:first-child { width: 16px; height: 16px; }
 .ui-pst__empty { margin: 0; padding: var(--tc-space-4); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); text-align: center; }
-/* Key hints: on the tray in Standard, the card's last row in Clean */
+/* Key hints: the card's last row */
 .ui-pst__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-1) var(--tc-space-3); min-height: 32px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-pst__foot { padding: var(--tc-space-1) var(--tc-space-2-5) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pst__foot { padding: var(--tc-space-1) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-pst__foot { padding: var(--tc-space-1) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-pst__keys { display: inline-flex; align-items: center; gap: var(--tc-space-1); white-space: nowrap; }
 .ui-pst__keys > span { margin: 0 var(--tc-space-1-5) 0 var(--tc-space-0-5); }
 .ui-pst__keys > span:last-child { margin-right: 0; }

@@ -37,10 +37,9 @@ which opens that person.
 7. **Strength** `.ui-plk__strength` – the strength in words, with bars
 8. **Show all** `.ui-plk__more` – reveals the people past `max`, or hides them again
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The rows, tags and strength are the same in both; a strong link's bars use the accent.
+One white card with the header as its first row. A strong link's bars use the accent.
 
 ## Keyboard
 

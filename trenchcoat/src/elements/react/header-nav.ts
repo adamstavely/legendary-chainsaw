@@ -34,7 +34,7 @@ export type HeaderNavOwnProps = {
 };
 export type HeaderNavProps = Omit<RawProps, keyof HeaderNavOwnProps | "panel" | "onTcPanelChange" | "onTcAccountSelect" | "onTcSetupContinue" | "children"> & HeaderNavOwnProps;
 
-export function HeaderNav({ notifications, apps, accountItems, onAccountSelect, setup, onSetupContinue, open, defaultOpen = null, onOpenChange, look, ...props }: HeaderNavProps) {
+export function HeaderNav({ notifications, apps, accountItems, onAccountSelect, setup, onSetupContinue, open, defaultOpen = null, onOpenChange, ...props }: HeaderNavProps) {
   const controlled = open !== undefined;
   const [own, setOwn] = React.useState<HeaderNavPanel | null>(defaultOpen);
   const panel = controlled ? open : own;
@@ -69,7 +69,6 @@ export function HeaderNav({ notifications, apps, accountItems, onAccountSelect, 
       RawHeaderNav,
       {
         ...props,
-        look,
         panel,
         accountItems: items,
         setup,
@@ -83,7 +82,6 @@ export function HeaderNav({ notifications, apps, accountItems, onAccountSelect, 
       notifications &&
         h(Notifications, {
           ...notifications,
-          look,
           open: panel === "notifications",
           onOpenChange: (next: boolean) => {
             notifications.onOpenChange?.(next);
@@ -93,7 +91,6 @@ export function HeaderNav({ notifications, apps, accountItems, onAccountSelect, 
       apps &&
         h(AppPicker, {
           ...apps,
-          look,
           open: panel === "apps",
           onOpenChange: (next: boolean) => {
             apps.onOpenChange?.(next);

@@ -33,10 +33,10 @@ it.
 6. **Drop line** `.ui-tb__drop` – where a dragged card will land
 7. **Panel** `.ui-tb__panel` – the open card: title, status, priority, labels, assignee and Delete
 
-## Looks
+## Appearance
 
-Standard is a white panel with a hairline border; Clean lifts it with the card shadow and rounds the lanes and cards
-a little less. Lanes, cards and the panel are the same in both. `--tc-tb-scrim` sets the wash behind the open panel.
+The panel is lifted with the card shadow and the lanes and cards are rounded a little. `--tc-tb-scrim` sets the wash
+behind the open panel.
 
 ## Keyboard
 

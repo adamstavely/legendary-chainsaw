@@ -19,7 +19,7 @@ import { initials } from "./internal/util";
  * tile when it has none), picked the same way. When several decisions wait, "1 of 3" with previous / next
  * steps through them (the page swaps the content).
  * Sending folds the card into a one-line receipt – "You chose: Archive the duplicates" – with Undo for a few seconds.
- * Standard: the header on a gray tray above a white card, Send on the tray below. Clean: one white card.
+ * One white card.
  *
  *   <tc-decision-card agent="Records agent" question="Which copy should I keep?" .options=${options}
  *     @tc-decision=${(e) => agent.answer(e.detail)}></tc-decision-card>
@@ -460,7 +460,6 @@ export class TcDecisionCard extends TcElement {
   protected override render() {
     const status = html`<span class="ui-dcd__sr" role="status">${this.said}</span>`;
     if (this.sent) return html`${this.renderReceipt()}${status}`;
-    const clean = this.resolvedLook === "clean";
     const head = this.renderHead();
     const body = html`<div class="ui-dcd__body">
       <p class="ui-dcd__question" id=${`${this.uid}-q`}>${this.question}</p>
@@ -472,34 +471,15 @@ export class TcDecisionCard extends TcElement {
         ? html`<span class="ui-dcd__sr" id=${`${this.uid}-keys`}>Arrow keys or 1 to ${Math.min(9, this.choices.length)} pick; Control or Command Enter sends; Escape decides later</span>`
         : nothing;
     return html`<section class="ui-dcd__form" aria-labelledby=${`${this.uid}-agent ${this.uid}-q`} @keydown=${this.onKey}>
-        ${clean ? html`<div class="ui-dcd__card" tabindex="-1">${head}${body}${this.renderFoot()}</div>` : html`${head}<div class="ui-dcd__card" tabindex="-1">${body}</div>${this.renderFoot()}`}
+        ${html`<div class="ui-dcd__card" tabindex="-1">${head}${body}${this.renderFoot()}</div>`}
         ${keys}
       </section>
       ${status}`;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; Later and Send sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dcd"] {
-  position: relative;
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  /* The option number's size – the option text lines up after it */
-  --tc-dcd-num: 22px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dcd"] {
+/* One white card */
+[data-ui="dcd"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -520,7 +500,7 @@ export class TcDecisionCard extends TcElement {
 [data-ui="dcd"] p { margin: 0; }
 .ui-dcd__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-dcd__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-dcd__glyph { stroke-width: 1.5; }
+.ui-dcd__glyph { stroke-width: 1.5; }
 .ui-dcd__initials { display: grid; place-items: center; width: 100%; height: 100%; font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-none); color: var(--tc-accent-text); background: var(--tc-accent-subtle); }
 .ui-dcd__status { color: var(--tc-status-warning-fg); font-weight: var(--tc-font-weight-medium); }
 .ui-dcd__waited { font-variant-numeric: tabular-nums; }
@@ -531,18 +511,17 @@ export class TcDecisionCard extends TcElement {
 .ui-dcd__count { padding: 0 var(--tc-space-1); }
 /* ----- The card ----- */
 .ui-dcd__card { min-width: 0; outline: none; animation: ui-dcd-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dcd__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dcd__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-dcd__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-dcd__body { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-dcd__body { padding-top: var(--tc-space-1); }
+.ui-dcd__body { padding-top: var(--tc-space-1); }
 .ui-dcd__question { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); text-wrap: pretty; }
 .ui-dcd__context { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); text-wrap: pretty; }
 /* ----- Options: numbered rows, the picked one tinted and ringed ----- */
 .ui-dcd__choices { display: grid; gap: var(--tc-space-1); margin-top: var(--tc-space-1); }
 .ui-dcd__choice { display: flex; align-items: center; gap: var(--tc-space-2-5); min-height: var(--tc-control-h-md); padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-dcd__choice { border-radius: var(--tc-radius-md); box-shadow: none; background: var(--tc-fill-subtle); }
+.ui-dcd__choice { border-radius: var(--tc-radius-md); box-shadow: none; background: var(--tc-fill-subtle); }
 .ui-dcd__choice:hover { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-dcd__choice:hover { background: var(--tc-fill-default); }
+.ui-dcd__choice:hover { background: var(--tc-fill-default); }
 .ui-dcd__choice[aria-checked="true"] { background: var(--tc-accent-subtle) !important; box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
 .ui-dcd__num { display: grid; flex: none; place-items: center; width: var(--tc-dcd-num); height: var(--tc-dcd-num); border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
 [aria-checked="true"] > .ui-dcd__num { background: var(--tc-accent-solid); color: var(--tc-text-on-accent); }
@@ -575,10 +554,9 @@ export class TcDecisionCard extends TcElement {
 .ui-dcd__input[aria-invalid="true"] { box-shadow: var(--tc-field-shadow-invalid); }
 .ui-dcd__input::placeholder { color: var(--tc-text-placeholder); }
 .ui-dcd__error { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-status-danger-fg); }
-/* ----- The tray below the card (Standard) / the card's last row (Clean) ----- */
+/* ----- The card's last row ----- */
 .ui-dcd__foot { display: flex; justify-content: flex-end; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dcd__foot { padding: var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-dcd__foot { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-dcd__foot { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-dcd__buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--tc-space-1); }
 .ui-dcd__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-2); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-quick) var(--tc-ease-standard); }
 .ui-dcd__btn:active { transform: scale(0.98); }
@@ -594,8 +572,7 @@ export class TcDecisionCard extends TcElement {
 .ui-dcd__kbd { display: grid; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-on-inverse-bg); font-family: inherit; font-size: var(--tc-kbd-font-size); font-weight: var(--tc-kbd-font-weight); line-height: var(--tc-line-height-none); color: inherit; }
 /* ----- The receipt: one quiet line ----- */
 .ui-dcd__receipt { display: flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-control-h-md); padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-3); border-radius: var(--tc-card-radius); outline: none; animation: ui-dcd-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-dcd__receipt { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-dcd__receipt { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-dcd__receipt { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-dcd__receipt:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-dcd__tick { display: grid; flex: none; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-dcd__tick .ui-dcd__glyph { width: 12px; height: 12px; stroke-width: 2.4; }

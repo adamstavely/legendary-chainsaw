@@ -9,7 +9,7 @@
 Where a session runs, as rows of machine, folders, repository and branch, each with an optional small action or a switch.
 
 - **Element:** `<tc-environment-list>`
-- **Size:** 9.6 KB gzip · 35.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -52,10 +52,9 @@ a small action, such as Save, or a switch. Long paths end in an ellipsis, with t
 5. **Action** `.ui-enl__action` – a small button
 6. **Switch** `.ui-enl__switch` – a `tc-switch`, named by the label
 
-## Looks
+## Appearance
 
-Standard puts the header, if any, on the gray tray above a white card; Clean is one white card. `bare` drops the tray and
-card, for a place that already has one.
+One white card, with the header, if any, as its first row. `bare` drops the card, for a place that already has one.
 
 ## Usage
 
@@ -169,7 +168,6 @@ export class EnvironmentListExample {
 | `items` | – | `EnvironmentItem[]` | `[]` | The rows, in order |
 | `toggles` | – | `Record<string, boolean>` | `{}` | The switches' values by row id. Changed by the user unless a tc-toggles-change listener calls preventDefault() |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -179,9 +177,9 @@ export class EnvironmentListExample {
 | `tc-action` | – | No | A row's action was pressed ({ id, itemId, item }: EnvironmentAction) |
 | `tc-toggles-change` | – | Yes | A row's switch was changed ({ toggles, id, value }: EnvironmentTogglesChange); cancelable – prevented, the switch stays as it was |
 
-#### Design tokens it reads (26)
+#### Design tokens it reads (22)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -362,7 +360,7 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -407,18 +405,17 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 8.6 KB | 3.5 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 7.8 KB | 3.4 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **35.3 KB** | **9.7 KB** |
-| With Lit – the first component on a page | 57.5 KB | 17.0 KB |
+| **Added to a page that already has Lit** | **33.0 KB** | **9.1 KB** |
+| With Lit – the first component on a page | 51.7 KB | 15.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -426,13 +423,13 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
+| First render | **0.7 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of items replaced |
 | First on the page | 6.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.6 ms | items: first render, 705 nodes; update 0.4 ms |
-| 1,000 items | 39 ms | items: first render, 7,005 nodes; update 3.7 ms |
+| 100 items | 3.3 ms | items: first render, 705 nodes; update 0.2 ms |
+| 1,000 items | 25 ms | items: first render, 7,005 nodes; update 2.7 ms |
 
-1,000 items of items: 39 ms, 7,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 25 ms, 7,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

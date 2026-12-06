@@ -52,14 +52,14 @@ export type ChatModel = {
   pricePerM?: number;
 };
 
-/** The element model behind each of `defaultModels` – the element draws their logos in its own look */
+/** The element model behind each of `defaultModels` – the element draws their logos */
 const builtIn = new WeakMap<ChatModel, ElementModel>();
-/** A default model's logo as a React component (outside a composer it draws in the Standard look) */
+/** A default model's logo as a React component */
 const logoComponent = (model: ElementModel) =>
   function Logo() {
     const box = React.useRef<HTMLSpanElement>(null);
     React.useLayoutEffect(() => {
-      if (box.current) litRender(chatModelLogo(model, "standard"), box.current);
+      if (box.current) litRender(chatModelLogo(model), box.current);
     }, []);
     return h("span", { ref: box, style: { display: "contents" } });
   };

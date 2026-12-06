@@ -51,13 +51,9 @@ export class FacetSidebar {
   @Input() set name(v: TcFacetSidebar["name"]) {
     this.#el.name = v;
   }
-  /** Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row) */
+  /** Show a row of keyboard hints under the filters (the card's last row) */
   @Input() set hints(v: TcFacetSidebar["hints"] | "" | "true" | "false") {
     this.#el.hints = typeof v === "string" ? v !== "false" : v;
-  }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcFacetSidebar["look"]) {
-    this.#el.look = v;
   }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcFacetSidebar["hideIcon"] | "" | "true" | "false") {

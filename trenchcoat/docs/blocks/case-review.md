@@ -9,7 +9,7 @@
 One case ready for a person to decide – evidence, a timeline, the assistant's labelled suggestion, and a decision that needs a written reason (uses `fact-sheet`, `entity-timeline`, `agent-face`)
 
 - **Element:** `<tc-case-review>`
-- **Size:** 21.6 KB gzip · 76.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.1 KB gzip · 73.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ One case ready for a person to decide – evidence, a timeline, the assistant's 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/case-review`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/case-review`; Replay restarts its animations.
 
 ## Overview
 
@@ -50,9 +50,9 @@ assistant only suggests. Its suggestion is labelled, nothing is chosen for you, 
 5. **Reason** `.ui-csr__note` – required
 6. **Record** `.ui-csr__record` – records the decision, or says what's missing
 
-## Looks
+## Appearance
 
-The composed components follow Standard or Clean. On a narrow page, the read and decision come before the evidence.
+On a narrow page, the read and decision come before the evidence.
 
 ## Usage
 
@@ -168,7 +168,6 @@ export class CaseReviewExample {
 | `decision` | – | `CaseDecision \| null` | `null` | The decision on record. Changed by the user unless a tc-decision-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<CaseReviewLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -180,9 +179,9 @@ export class CaseReviewExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-icon-size-md` | `16px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-icon-size-md` | `16px` – not set; this fallback applies |
 
 #### Design tokens it reads (48)
 
@@ -388,7 +387,7 @@ its message. Severity and the suggestion are words. `role="status"` announces th
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -429,25 +428,24 @@ its message. Severity and the suggestion are words. `role="status"` announces th
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 15.5 KB | 5.2 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 15.4 KB | 5.2 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| [entity-timeline](../components/entity-timeline.md) · Element it renders | 17.5 KB | – |
-| [fact-sheet](../components/fact-sheet.md) · Element it renders | 16.1 KB | – |
+| [entity-timeline](../components/entity-timeline.md) · Element it renders | 16.6 KB | – |
+| [fact-sheet](../components/fact-sheet.md) · Element it renders | 15.1 KB | – |
 | [agent-face](../components/agent-face.md) · Element it renders | 1.7 KB | – |
 | `src/vendor/agent-face/element/agent-face.ts` · Dependency | 4.9 KB | – |
 | `src/vendor/agent-face/engine/engine.ts` · Dependency | 4.6 KB | – |
@@ -459,8 +457,8 @@ its message. Severity and the suggestion are words. `role="status"` announces th
 | `src/vendor/agent-face/engine/random.ts` · Dependency | 0.2 KB | – |
 | `src/vendor/agent-face/element/index.ts` · Dependency | 0.1 KB | – |
 | `src/vendor/agent-face/element/no-dom.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **76.7 KB** | **21.8 KB** |
-| With Lit – the first component on a page | 98.5 KB | 29.0 KB |
+| **Added to a page that already has Lit** | **73.1 KB** | **21.1 KB** |
+| With Lit – the first component on a page | 91.4 KB | 27.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -470,7 +468,7 @@ its message. Severity and the suggestion are words. `role="status"` announces th
 | --- | --- | --- |
 | First render | **0.5 ms** | default properties, 28 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

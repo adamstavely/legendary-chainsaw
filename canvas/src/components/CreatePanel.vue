@@ -167,8 +167,8 @@ watch(
 
     <form v-else-if="!job" class="create__form" @submit.prevent="build">
       <p class="create__hint">
-        {{ agent }} builds it with the repo's <code>new-component</code> skill – the element, both looks, the docs page and the tests – in a git worktree of its
-        own. It edits files and runs commands on this computer while it works.
+        {{ agent }} builds it with the repo's <code>new-component</code> skill – the element, the docs page and the tests – in a git worktree of its own. It
+        edits files and runs commands on this computer while it works.
       </p>
       <label :for="`${id}-name`" class="create__label">Name</label>
       <input :id="`${id}-name`" v-model="name" class="create__field" type="text" required maxlength="60" autocomplete="off" />

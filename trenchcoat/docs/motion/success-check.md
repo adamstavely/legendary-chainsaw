@@ -9,7 +9,7 @@
 A small tick that draws itself once, for shared or saved, and then rests
 
 - **Element:** `<tc-success-check>`
-- **Size:** 4.7 KB gzip · 12.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.3 KB gzip · 11.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -46,9 +46,9 @@ A small tick that draws itself once, for moments like shared or saved, then rest
 1. **Ring** `.ui-sck-ring` – the circle, drawn first
 2. **Tick** `.ui-sck-tick` – drawn after it
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-success-check-size` and `--tc-success-check-color`.
+It has no surface of its own. A page can set `--tc-success-check-size` and `--tc-success-check-color`.
 
 ## Usage
 
@@ -135,10 +135,10 @@ export class SuccessCheckExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-success-check-size` | `1.25em` | both |
-| `--tc-success-check-color` | `var(--tc-status-success-fg)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-success-check-size` | `1.25em` |
+| `--tc-success-check-color` | `var(--tc-status-success-fg)` |
 
 #### Design tokens it reads (4)
 
@@ -202,7 +202,7 @@ Decorative by default and skipped, so put the words beside it. With `label` it's
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -245,15 +245,14 @@ Decorative by default and skipped, so put the words beside it. With `label` it's
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 4.1 KB | 2.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **12.4 KB** | **4.7 KB** |
-| With Lit – the first component on a page | 32.2 KB | 11.2 KB |
+| **Added to a page that already has Lit** | **11.0 KB** | **4.3 KB** |
+| With Lit – the first component on a page | 27.2 KB | 9.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -262,8 +261,8 @@ Decorative by default and skipped, so put the words beside it. With `label` it's
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.3 ms** | the gallery demo's data, 3 DOM nodes – to layout, median of 7 |
-| Typical update | **0.0 ms** | re-render with the same data |
-| First on the page | 3.6 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 5.4 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

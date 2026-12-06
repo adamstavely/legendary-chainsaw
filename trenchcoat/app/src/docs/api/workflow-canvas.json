@@ -78,14 +78,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -139,81 +131,47 @@
    "cssProperties": [
     {
      "name": "--tc-wfc-h",
-     "value": "360px",
-     "looks": [
-      "both"
-     ]
+     "value": "360px"
     },
     {
      "name": "--tc-wfc-trigger",
-     "value": "var(--tc-tone-amber-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-amber-solid)"
     },
     {
      "name": "--tc-wfc-llm",
-     "value": "var(--tc-tone-violet-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-violet-solid)"
     },
     {
      "name": "--tc-wfc-tool",
-     "value": "var(--tc-chart-1)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-1)"
     },
     {
      "name": "--tc-wfc-condition",
-     "value": "var(--tc-tone-teal-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-teal-solid)"
     },
     {
      "name": "--tc-wfc-approval",
-     "value": "var(--tc-tone-pink-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-pink-solid)"
     },
     {
      "name": "--tc-wfc-output",
-     "value": "var(--tc-status-success-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-solid)"
     },
     {
      "name": "--tc-wfc-wait",
-     "value": "var(--tc-chart-2)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-2)"
     },
     {
      "name": "--tc-wfc-dot",
-     "value": "10px",
-     "looks": [
-      "both"
-     ]
+     "value": "10px"
     },
     {
      "name": "--tc-wfc-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     },
     {
      "name": "--tc-wfc-kind",
      "value": "var(--tc-icon-muted)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -302,10 +260,8 @@
     "--tc-status-info-solid",
     "--tc-status-success-fg",
     "--tc-status-success-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-surface-sunken",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
@@ -315,8 +271,6 @@
     "--tc-tone-teal-solid",
     "--tc-tone-violet-solid",
     "--tc-tracking-caps",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -752,7 +706,7 @@
   "windowed": false
  },
  "size": {
-  "min": 52139,
-  "gzip": 15376
+  "min": 49640,
+  "gzip": 14821
  }
 }

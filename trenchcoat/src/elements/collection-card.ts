@@ -8,7 +8,7 @@ import { TcElement } from "./internal/base";
  * it: a strip of up to three previews, the title with its counts, a bold line, a description, the names of what's
  * inside (as many as fit in two lines) and a link. The whole card is one click target, but its words stay selectable:
  * a click that ends a text selection doesn't follow the link.
- * Standard: the card on a gray tray. Clean: one white card.
+ * One white card.
  *
  *   <tc-collection-card heading="Components" .count=${273} href="/components" .items=${["Agent Cursors", …]}></tc-collection-card>
  */
@@ -205,7 +205,6 @@ export class TcCollectionCard extends TcElement {
   line-height: var(--tc-line-height-normal);
   color: var(--tc-text-primary);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="clc"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 
 .ui-clc__card {
   display: flex;
@@ -219,7 +218,6 @@ export class TcCollectionCard extends TcElement {
   cursor: pointer;
   transition: transform var(--tc-duration-base) var(--tc-ease-move), box-shadow var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="clc"] .ui-clc__card { background: var(--tc-surface-on-tray); }
 .ui-clc__card:hover { transform: translateY(var(--tc-clc-lift)); box-shadow: var(--tc-card-shadow-hover); }
 .ui-clc__card:has(.ui-clc__action:focus-visible) { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 

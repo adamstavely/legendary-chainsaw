@@ -36,11 +36,11 @@ board.
 8. **Actions** `.ui-dpc__actions` – Set up, Configure, Pause or Resume
 9. **Summary** `.ui-dpc__summary` – in the header: how many are live, and how many need attention
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Component tokens: `--tc-dpc-spark-w` and `--tc-dpc-spark-h` size the traffic line, `--tc-dpc-mark` the status mark and
-`--tc-dpc-icon` the row's icon. Below 640 px a row's version, traffic and actions move under its name.
+One white card with the header as its first row. Component tokens: `--tc-dpc-spark-w` and `--tc-dpc-spark-h` size the
+traffic line, `--tc-dpc-mark` the status mark and `--tc-dpc-icon` the row's icon. Below 640 px a row's version,
+traffic and actions move under its name.
 
 ## Keyboard
 

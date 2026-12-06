@@ -67,7 +67,7 @@ on its own, unless `auto-send-queued` is off; every change to the stack is a can
 1. **Message** `.ui-chat-composer__message` – the text area; grows with the text. Beside it: attach, “Request approval”, the mic
 2. **Skills** `.ui-chat-composer__skills` – with `skills` set, the / button that opens the skills list
 3. **Send** `.ui-chat-composer__send` – sends; next to the mic, which records instead
-4. **Connect apps** `.ui-chat-composer__connect` – on the tray (Clean: the last row); then “Select a project”
+4. **Connect apps** `.ui-chat-composer__connect` – the card's last row; then “Select a project”
 5. **Model** `.ui-chat-composer__picker` – with `model-switcher="toolbar"`, model-picker's menu in the toolbar row (otherwise a model button in the card)
 6. **Settings and prompts** `.ui-chat-composer__tool` – open model-settings and prompt-library in popovers
 7. **Page context** `.ui-chat-composer__page` – connects or disconnects what's on the page; the button beside it shows what's attached
@@ -85,20 +85,17 @@ tint behind “/name” at the start of the message – and its argument hint `.
 area; the list itself is mention-picker's.
 
 Each of “Connect apps”, “Select a project” and “Request approval” can be left out: `hide-connect-apps` offers
-“Select a project” straight away, `hide-project` folds the row away once apps are connected, and with both the tray
-(Clean: the last row) has no apps row at all.
+“Select a project” straight away, `hide-project` folds the row away once apps are connected, and with both the card
+has no apps row at all.
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray that holds “Connect apps” / “Select a project” above it; it scales with its
-width, and the message shows one line and grows to two. Clean is one white card with hairline shadows and fixed
-sizes: the message on top, growing up to four lines, the tools in a row below it, and a quiet last row that connects
-apps and then lets you pick a project; its icons are 16 px glyphs with thin lines and solid shapes. In the toolbar
-row, Standard tints the connected page context chip in the accent; Clean raises it as a white chip with an accent
-eye, and draws the tool icons in a quieter gray with thinner lines. Tool chips follow the page chip: an accent tint
-in Standard, a raised white chip with an accent icon in Clean. A temporary chat dashes the card's border in Standard
-and draws a dashed hairline around the card in Clean. The skills list is mention-picker's, in the same
-look: Standard sets it on a gray tray, Clean is one white popover. The token is the same accent tint in both.
+One white card with hairline shadows and fixed sizes: the message on top, growing up to four lines, the tools in a row
+below it, and a quiet last row that connects apps and then lets you pick a project; its icons are 16 px glyphs with
+thin lines and solid shapes. In the toolbar row, the connected page context chip is raised as a white chip with an
+accent eye, and the tool icons are a quieter gray with thinner lines. Tool chips follow the page chip: a raised white
+chip with an accent icon. A temporary chat draws a dashed hairline around the card. The skills list is
+mention-picker's, one white popover. The token is an accent tint.
 
 ## Keyboard
 

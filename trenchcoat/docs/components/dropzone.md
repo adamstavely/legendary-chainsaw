@@ -9,7 +9,7 @@
 Drag files in and watch them upload – fanning documents, colored type badges, progress with time left, errors with retry
 
 - **Element:** `<tc-dropzone>`
-- **Size:** 15.6 KB gzip · 57.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 42.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ reset brings back the first list.
 5. **Remove** `.ui-dz__icon-btn` – removes the file and cancels its upload; failed uploads also get Retry
 6. **Summary** `.ui-dz__foot` – “Uploading 2 of 4 · 1.2 of 8.1 MB”, then what was uploaded, and Clear
 
-## Looks
+## Appearance
 
-Standard sets the dashed drop area and the rows in a card on the gray tray, with the summary in the tray below.
-Clean is one white card with hairline shadows: a dashed drop area, quieter rows with small file icons, and the
-summary as the card's last row, with a shimmer on “Uploading …”. Both fan out the little documents while files are
-dragged over, and the card glides to its new height as rows come and go.
+One white card with hairline shadows: a dashed drop area, quieter rows with small file icons, and the summary as the
+card's last row, with a shimmer on “Uploading …”. The little documents fan out while files are dragged over, and the
+card glides to its new height as rows come and go.
 
 ## Usage
 
@@ -189,7 +188,6 @@ export class DropzoneExample {
 | `hint` | `hint` | `string \| undefined` | `undefined` | Text under the title – defaults to the accepted types and size |
 | `autoplay` | `autoplay` | `boolean` | `false` | Plays a sample drop on its own – nice for previews |
 | `demo` | `demo` | `boolean` | `false` | Demo mode: files dropped without onUpload are simulated silently |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -201,15 +199,14 @@ export class DropzoneExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-dropzone-area-bg` | `light-dark(#fafafa, #1d1d20)` | standard |
-| `--tc-dropzone-badge-font-size` | `6.5px` | standard, clean |
-| `--tc-dropzone-area-border-hover` | `light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.26))` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-dropzone-area-border-hover` | `light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.26))` |
+| `--tc-dropzone-badge-font-size` | `6.5px` |
 
-#### Design tokens it reads (75)
+#### Design tokens it reads (65)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xl`, `--tc-radius-2xs`, `--tc-radius-3xl`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`
 
 ## Frameworks
 
@@ -460,7 +457,7 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -508,16 +505,15 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 48.1 KB | 12.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 34.8 KB | 11.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **57.6 KB** | **15.6 KB** |
-| With Lit – the first component on a page | 80.2 KB | 23.1 KB |
+| **Added to a page that already has Lit** | **42.7 KB** | **14.0 KB** |
+| With Lit – the first component on a page | 61.9 KB | 20.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -527,13 +523,13 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of accept replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | accept: first render, 31 nodes; update 0.0 ms |
-| 1,000 items | 0.8 ms | accept: first render, 31 nodes; update 0.0 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | accept: first render, 31 nodes; update 0.1 ms |
+| 1,000 items | 0.8 ms | accept: first render, 31 nodes; update 0.1 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 10 React commits (clean), 10 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

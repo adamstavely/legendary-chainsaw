@@ -36,11 +36,11 @@ The page sends that to its image model and sets `busy` while it works.
 7. **Instruction** `.ui-edr__field` – what should change
 8. **Generate** `.ui-edr__generate` – sends the edit; `.ui-edr__hint` says what's missing first
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. In both the mask is the accent colour at a tint, so the picture stays readable under it, and the box tool's
-selection is a dashed accent outline. `--tc-edr-tint-opacity` (0.45) sets how strong the tint is.
+One white card with the header as its first row. The mask is the accent colour at a tint, so the picture stays
+readable under it, and the box tool's selection is a dashed accent outline. `--tc-edr-tint-opacity` (0.45) sets how
+strong the tint is.
 
 ## Keyboard
 

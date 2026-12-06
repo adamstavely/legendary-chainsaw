@@ -9,7 +9,7 @@
 A command line for a panel – output in colour above a prompt with history, Ctrl+C and Ctrl+L; the page runs the commands
 
 - **Element:** `<tc-terminal>`
-- **Size:** 10.3 KB gzip · 29.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -52,10 +52,9 @@ end of the output until the reader scrolls up, and stays fast with long output.
 5. **Stop** `.ui-trm__stop` – shown while a command runs
 6. **Tools** `.ui-trm__tools` – Copy and Clear
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A
-page can set `--tc-terminal-bg`, the background of the output.
+One white card, with the header as its first row. A page can set `--tc-terminal-bg`, the background of the output.
 
 ## Usage
 
@@ -188,7 +187,6 @@ export class TerminalExample {
 | `inputLabel` | `input-label` | `string` | `"Command"` | Names the prompt for screen readers |
 | `stopLabel` | `stop-label` | `string` | `"Stop"` | Names the Stop button |
 | `text` | – | `` | – | The output's lines as plain text |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -211,16 +209,16 @@ export class TerminalExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-terminal-bg` | `light-dark(#fafafa, #212123)` | both, clean |
-| `--tc-terminal-cyan` | `var(--tc-tone-teal-fg)` | both |
-| `--tc-terminal-cyan-bg` | `var(--tc-tone-teal-bg)` | both |
-| `--tc-terminal-pulse` | `1200ms` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-terminal-bg` | `light-dark(#fafafa, #212123)` |
+| `--tc-terminal-cyan` | `var(--tc-tone-teal-fg)` |
+| `--tc-terminal-cyan-bg` | `var(--tc-tone-teal-bg)` |
+| `--tc-terminal-pulse` | `1200ms` |
 
-#### Design tokens it reads (50)
+#### Design tokens it reads (46)
 
-`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-color`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-color`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`
 
 ## Frameworks
 
@@ -447,7 +445,7 @@ named by `input-label`. `role="status"` says when a command starts and finishes.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -492,18 +490,17 @@ named by `input-label`. `role="status"` says when a command starts and finishes.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.5 KB | 5.6 KB |
-| Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 15.1 KB | 5.5 KB |
+| Lit · the library every element is built on, the parts it uses | 16.9 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/ansi` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **29.6 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 51.0 KB | 17.3 KB |
+| **Added to a page that already has Lit** | **27.6 KB** | **9.8 KB** |
+| With Lit – the first component on a page | 45.6 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -511,12 +508,12 @@ named by `input-label`. `role="status"` says when a command starts and finishes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 36 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of history replaced |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 0.3 ms | history: first render, 36 nodes; update 0.1 ms |
+| First render | **0.5 ms** | the gallery demo's data, 36 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of history replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 0.5 ms | history: first render, 36 nodes; update 0.0 ms |
 
-Windowed: 10,000 items of history render 36 nodes in 0.3 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of history render 36 nodes in 0.5 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

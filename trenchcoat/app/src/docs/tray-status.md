@@ -54,9 +54,9 @@ The words follow the status – and for `new-items` the `count` – unless `capt
 2. **Mark** `.ui-trs-badge` – the round badge, with a check, a cross, a download or up arrow, a "!", a count (`.ui-trs-count`), a pause mark, turning arrows, a progress ring or a funnel in ink (`empty` has none)
 3. **Words** `.ui-trs-caption` – what's happened; the default follows the status
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it sits on.
 
 ## Keyboard
 

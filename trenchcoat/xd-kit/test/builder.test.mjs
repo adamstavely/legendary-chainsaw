@@ -81,7 +81,7 @@ test("every component builds, layer for layer, in every variant", { skip: !have 
 
 test("layout: categories down, variants across, nothing overlapping", { skip: !have && "run xd-kit/extract.mjs first" }, () => {
   const data = new Map(index.components.map((c) => [c.slug, load(c)]));
-  const variants = ["standard-light", "standard-dark", "clean-light", "clean-dark"];
+  const variants = ["light", "dark"];
   const boards = layoutKit(index.categories, variants, (cat, v) =>
     index.components.filter((c) => c.category === cat && data.get(c.slug).variants[v]).map((c) => ({ slug: c.slug, name: c.name, tree: data.get(c.slug).variants[v] })),
   );

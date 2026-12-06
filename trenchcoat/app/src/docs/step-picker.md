@@ -34,10 +34,10 @@ a `workflow-canvas`, say – and closes once a step is picked.
 5. **Tool** `.ui-stp__tool` – the tool or integration it uses
 6. **Popover** `.ui-stp__pop` – the floating panel, in popover layout
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it; Clean is one white card. As a popover
-it keeps its look and floats over the page. Set its width with `--tc-stp-w` and the list's height with `--tc-stp-h`.
+One white card. As a popover it floats over the page. Set its width with `--tc-stp-w` and the list's height with
+`--tc-stp-h`.
 
 ## Keyboard
 

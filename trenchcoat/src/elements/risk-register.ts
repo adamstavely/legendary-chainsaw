@@ -19,7 +19,7 @@ import { isMac } from "./internal/util";
  *     with the whole list as it will be – prevent it and update `risks` yourself to keep them in your own store
  *   · score = likelihood × impact: 1–4 low, 5–9 medium, 10–16 high, 20–25 critical
  *   · narrow, the grid goes above the register; narrower still, the register's rows become cards
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-risk-register .risks=${[{ id: "r1", title: "Storm season delays", likelihood: 4, impact: 3 }]}></tc-risk-register>
  */
@@ -762,7 +762,7 @@ export class TcRiskRegister extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="rrg"] {
+[data-ui="rrg"] {
   --tc-rrg-cell: 44px;
   --tc-rrg-low: var(--tc-status-success-bg);
   --tc-rrg-medium: var(--tc-tone-amber-bg);
@@ -780,10 +780,8 @@ export class TcRiskRegister extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rrg"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rrg__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rrg"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rrg__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="rrg"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-rrg__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="rrg"] *, [data-ui="rrg"] *::before, [data-ui="rrg"] *::after { box-sizing: border-box; }
 :where([data-ui="rrg"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="rrg"] :is(button, [tabindex]):focus-visible, .ui-rrg__seg-opt:has(:focus-visible) { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }

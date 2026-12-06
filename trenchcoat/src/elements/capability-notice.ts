@@ -12,7 +12,7 @@ import { TcElement } from "./internal/base";
  *   · level="partial" – amber: partly proven; check the answer independently
  *   · level="unproven" – red: not proven; treat the answer as a starting point
  * The app decides the level, the cap and who was told; the notice only says so. It's a notice, not a card: no card
- * header. Standard is a toned band (warning or danger tint, hairline border); Clean is a white card with the tone as a
+ * header. A white card with the tone as a
  * thin rule down the left edge and a toned icon.
  *
  *   <tc-capability-notice level="partial" area="Tax rules outside the EU" cap="Medium" notified="Supervisor"
@@ -209,15 +209,13 @@ export class TcCapabilityNotice extends TcElement {
 [data-ui="cpn"] [hidden] { display: none !important; }
 [data-ui="cpn"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-cpn__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-cpn__glyph { stroke-width: 1.5; }
-/* ----- The box: a toned band (Standard), a white card with a toned rule (Clean) ----- */
+.ui-cpn__glyph { stroke-width: 1.5; }
+/* ----- The box: a white card with a toned rule ----- */
 .ui-cpn__box { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3) var(--tc-space-3); border-radius: var(--tc-radius-xl); animation: ui-cpn-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpn__box { background: var(--tc-capability-notice-bg); box-shadow: inset 0 0 0 1px var(--tc-capability-notice-border); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpn__box { overflow: hidden; padding-left: var(--tc-space-4); border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpn__box::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--tc-capability-notice-solid); }
+.ui-cpn__box { overflow: hidden; padding-left: var(--tc-space-4); border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-cpn__box::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--tc-capability-notice-solid); }
 .ui-cpn__icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--tc-radius-sm); color: var(--tc-capability-notice-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpn__icon { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-capability-notice-border); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpn__icon { background: var(--tc-capability-notice-bg); }
+.ui-cpn__icon { background: var(--tc-capability-notice-bg); }
 .ui-cpn__icon .ui-cpn__glyph { width: 14px; height: 14px; }
 .ui-cpn__main { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-cpn__titles { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--tc-space-2); row-gap: var(--tc-space-0-5); min-height: 24px; padding-top: var(--tc-space-0-5); }
@@ -231,8 +229,7 @@ export class TcCapabilityNotice extends TcElement {
 /* The cap and who was told: quiet chips */
 .ui-cpn__facts { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); padding-top: var(--tc-space-0-5); }
 .ui-cpn__fact { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-secondary); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpn__fact { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-capability-notice-border); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpn__fact { background: var(--tc-fill-subtle); }
+.ui-cpn__fact { background: var(--tc-fill-subtle); }
 .ui-cpn__fact .ui-cpn__glyph { width: 13px; height: 13px; color: var(--tc-capability-notice-fg); }
 .ui-cpn__fact > span { overflow: hidden; text-overflow: ellipsis; }
 /* ----- The folded detail: the distance from usual on a small scale ----- */
@@ -244,8 +241,7 @@ export class TcCapabilityNotice extends TcElement {
 .ui-cpn__chev { width: 14px; height: 14px; transition: transform var(--tc-duration-base) var(--tc-ease-move); }
 [data-ui="cpn"][open] .ui-cpn__chev { transform: rotate(180deg); }
 .ui-cpn__detail { display: grid; gap: var(--tc-space-2); max-width: 360px; padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-2-5); border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); animation: ui-cpn-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cpn__detail { box-shadow: inset 0 0 0 1px var(--tc-capability-notice-border); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cpn__detail { background: var(--tc-surface-well); }
+.ui-cpn__detail { background: var(--tc-surface-well); }
 .ui-cpn__scale { display: grid; gap: var(--tc-space-1-5); }
 .ui-cpn__track { position: relative; display: block; height: 6px; border-radius: var(--tc-radius-full); background: var(--tc-capability-notice-bg); box-shadow: inset 0 0 0 1px var(--tc-capability-notice-border); }
 /* The usual range: shaded from the low end to the threshold */

@@ -51,10 +51,6 @@ export class PersonHovercard {
   @Input() set errorText(v: TcPersonHovercard["errorText"]) {
     this.#el.errorText = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcPersonHovercard["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The card needs a person's details ({ id, signal, respondWith }: HovercardLookupDetail); cancelable – prevented without an answer, there are no details
    * Types $event; the element dispatches the event itself.

@@ -92,14 +92,6 @@
      "default": null,
      "description": "The row the selection is on",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -116,101 +108,59 @@
    "cssProperties": [
     {
      "name": "--tc-inspect-frame-select",
-     "value": "var(--tc-blue-600, #2456d6)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-blue-600, #2456d6)"
     },
     {
      "name": "--tc-inspect-frame-on-select",
-     "value": "var(--tc-text-on-accent, #ffffff)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-on-accent, #ffffff)"
     },
     {
      "name": "--tc-inspect-frame-guide",
-     "value": "var(--tc-action-danger-bg, var(--tc-red-600))",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-action-danger-bg, var(--tc-red-600))"
     },
     {
      "name": "--tc-inspect-frame-on-guide",
-     "value": "var(--tc-action-danger-fg, #ffffff)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-action-danger-fg, #ffffff)"
     },
     {
      "name": "--tc-inspect-frame-handle-fill",
-     "value": "var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))"
     },
     {
      "name": "--tc-inspect-frame-cursor",
-     "value": "var(--tc-text-primary, light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9)))",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-primary, light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9)))"
     },
     {
      "name": "--tc-inspect-frame-cursor-edge",
-     "value": "var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))"
     },
     {
      "name": "--tc-inspect-frame-tilt",
-     "value": "rotateX(22deg) rotateY(-16deg) rotateZ(5deg)",
-     "looks": [
-      "both"
-     ]
+     "value": "rotateX(22deg) rotateY(-16deg) rotateZ(5deg)"
     },
     {
      "name": "--tc-inspect-frame-tilt-mirror",
-     "value": "rotateX(22deg) rotateY(16deg) rotateZ(-5deg)",
-     "looks": [
-      "both"
-     ]
+     "value": "rotateX(22deg) rotateY(16deg) rotateZ(-5deg)"
     },
     {
      "name": "--tc-inspect-frame-perspective",
-     "value": "1100px",
-     "looks": [
-      "both"
-     ]
+     "value": "1100px"
     },
     {
      "name": "--tc-inspect-frame-width",
-     "value": "300px",
-     "looks": [
-      "both"
-     ]
+     "value": "300px"
     },
     {
      "name": "--tc-inspect-frame-fade",
-     "value": "linear-gradient(to right, #000 55%, transparent 98%)",
-     "looks": [
-      "both"
-     ]
+     "value": "linear-gradient(to right, #000 55%, transparent 98%)"
     },
     {
      "name": "--tc-inspect-frame-fade-mirror",
-     "value": "linear-gradient(to left, #000 55%, transparent 98%)",
-     "looks": [
-      "both"
-     ]
+     "value": "linear-gradient(to left, #000 55%, transparent 98%)"
     },
     {
      "name": "--tc-inspect-frame-fade-y",
-     "value": "linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent)",
-     "looks": [
-      "both"
-     ]
+     "value": "linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent)"
     }
    ],
    "tokens": [
@@ -724,7 +674,7 @@
   "windowed": false
  },
  "size": {
-  "min": 25155,
-  "gzip": 8329
+  "min": 23652,
+  "gzip": 7935
  }
 }

@@ -33,11 +33,10 @@ suggestions are data your app works out from the conversation's context; `loadin
 5. **Edit first** `.ui-pst__fill` – the pencil that fills the composer instead of sending
 6. **Key hints** `.ui-pst__foot` – ↑ ↓ to move, ↵ and → with what they do
 
-## Looks
+## Appearance
 
-Standard sets the list on a white card inside a gray tray, with the heading and the key hints on the tray. Clean is
-one white card with hairline shadows, the key hints as its last row, smaller tile radii and thinner icons. Follow-ups
-drop the tinted tiles and hints in both, for a compact list under an answer.
+One white card with hairline shadows, the key hints as its last row, smaller tile radii and thinner icons. Follow-ups
+drop the tinted tiles and hints, for a compact list under an answer.
 
 ## Keyboard
 

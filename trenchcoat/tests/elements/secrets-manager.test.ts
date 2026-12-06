@@ -1,6 +1,6 @@
 /*
  * <tc-secrets-manager> in real browsers: missing first, status in words, write-only values that are forgotten, delete
- * with its question, new names, controlled use, the React wrapper and axe in both looks and both themes.
+ * with its question, new names, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -251,10 +251,9 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`no axe violations, ${look} ${theme} – a value field and a question open`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} data-tc-theme=${theme}>
+  for (const theme of ["light", "dark"] as const)
+      test(`no axe violations, ${theme} – a value field and a question open`, async () => {
+        const wrap = await fixture<HTMLElement>(html`<div data-tc data-tc-theme=${theme}>
           <tc-secrets-manager creatable .secrets=${SECRETS} .now=${NOW}></tc-secrets-manager>
           <tc-secrets-manager heading="Second" .secrets=${SECRETS} .now=${NOW}></tc-secrets-manager>
           <tc-secrets-manager heading="Third" creatable .secrets=${SECRETS} .now=${NOW}></tc-secrets-manager>

@@ -22,15 +22,15 @@ const SPEND = [
   { x: "Imaging", series: "Staff", value: 100 },
   { x: "Imaging", series: "Equipment", value: 300 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcMarimekkoChart>(
-    html`<div style="width: 600px"><tc-marimekko-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Spend by lab" .data=${o.data ?? SPEND}></tc-marimekko-chart></div>`,
+    html`<div style="width: 600px"><tc-marimekko-chart ?bare=${o.bare} ?still=${o.still} heading="Spend by lab" .data=${o.data ?? SPEND}></tc-marimekko-chart></div>`,
   ).then((w) => w.querySelector("tc-marimekko-chart")!);
 const blocks = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-mmk__block")];
 const ticks = (el: Element) => [...el.querySelectorAll(".tc-chart__tick")].map((t) => t.textContent);
 
 describe("tc-marimekko-chart", () => {
-  chartBasics({ tag: "tc-marimekko-chart", ui: "mmk", kind: "Marimekko chart", make: make as never, marks: 4, firstRead: /^Genomics Staff: 50% · 300/ });
+  chartBasics({ tag: "tc-marimekko-chart", ui: "mmk", kind: "Marimekko chart", make: make as never, marks: 4, rows: 2, firstRead: /^Genomics Staff: 50% · 300/ });
 
   test("columns as wide as their share, blocks stacked to 100%; the first series in the accent, in the legend", async () => {
     const el = await drawn(await make({ still: true }));

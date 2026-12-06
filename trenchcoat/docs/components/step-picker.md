@@ -9,7 +9,7 @@
 What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 
 - **Element:** `<tc-step-picker>`
-- **Size:** 22.0 KB gzip · 75.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.6 KB gzip · 72.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,10 +57,10 @@ a `workflow-canvas`, say – and closes once a step is picked.
 5. **Tool** `.ui-stp__tool` – the tool or integration it uses
 6. **Popover** `.ui-stp__pop` – the floating panel, in popover layout
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it; Clean is one white card. As a popover
-it keeps its look and floats over the page. Set its width with `--tc-stp-w` and the list's height with `--tc-stp-h`.
+One white card. As a popover it floats over the page. Set its width with `--tc-stp-w` and the list's height with
+`--tc-stp-h`.
 
 ## Usage
 
@@ -184,7 +184,6 @@ export class StepPickerExample {
 | `open` | `open` | `boolean` | `false` | In popover layout: whether it's showing. Closed by the user (Escape, outside, a pick) unless prevented |
 | `anchor` | – | `HTMLElement \| null` | `null` | In popover layout: the element it floats by, and where focus returns when it closes |
 | `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds the page adds, merged over the workflow defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -199,15 +198,15 @@ export class StepPickerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-stp-w` | `420px` | both |
-| `--tc-stp-h` | `360px` | both |
-| `--tc-stp-kind` | `var(--tc-icon-muted)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-stp-w` | `420px` |
+| `--tc-stp-h` | `360px` |
+| `--tc-stp-kind` | `var(--tc-icon-muted)` – not set; this fallback applies |
 
-#### Design tokens it reads (56)
+#### Design tokens it reads (52)
 
-`--tc-accent`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-divider`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-pill-font-size`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-shadow-overlay`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-divider`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-pill-font-size`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-shadow-overlay`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-success-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`
 
 #### Functions
 
@@ -411,7 +410,7 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -438,7 +437,7 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, workflow-canvas | Focus rings for keyboard users. |
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | itself, workflow-canvas | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover, workflow-canvas | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, workflow-canvas, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, workflow-canvas, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover, workflow-canvas | – |
 
 ### Progressive
@@ -460,19 +459,18 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 17.8 KB | 6.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 17.1 KB | 6.2 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [workflow-canvas](workflow-canvas.md) · Element it renders | 39.2 KB | – |
-| **Added to a page that already has Lit** | **75.4 KB** | **22.2 KB** |
-| With Lit – the first component on a page | 97.5 KB | 29.4 KB |
+| [workflow-canvas](workflow-canvas.md) · Element it renders | 38.2 KB | – |
+| **Added to a page that already has Lit** | **72.5 KB** | **21.6 KB** |
+| With Lit – the first component on a page | 91.1 KB | 28.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -481,12 +479,12 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | items: first render, 845 nodes; update 0.4 ms |
-| 1,000 items | 28 ms | items: first render, 7,865 nodes; update 3.7 ms |
+| Typical update | **0.2 ms** | one item of items replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.5 ms | items: first render, 845 nodes; update 0.5 ms |
+| 1,000 items | 27 ms | items: first render, 7,865 nodes; update 3.6 ms |
 
-1,000 items of items: 28 ms, 7,865 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 27 ms, 7,865 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

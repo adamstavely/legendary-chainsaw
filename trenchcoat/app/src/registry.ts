@@ -1,18 +1,10 @@
 import type { ComponentType } from "react";
-import cleanTwins from "virtual:tc-clean";
 import { CATEGORIES, LIBRARY_META, categoryOf, idOf, nameOf, readmeLines, type Layout, type LibraryMeta } from "./catalog";
 
-// Components, illustrations and motion pieces ported to Lit (src/elements/<slug>.ts): their demos get the React wrappers – the same API – and the
-// stage's look comes from a look provider, so both looks load the same module
+// Components, illustrations and motion pieces ported to Lit (src/elements/<slug>.ts): their demos get the React wrappers – the same API
 const litPorts = new Set(Object.keys(import.meta.glob("../../src/elements/*.ts")).map((p) => p.match(/([^/]+)\.ts$/)![1]).filter((s) => s !== "index" && s !== "react"));
-// The look provider lives in src/elements/internal/look.ts – it has a page too
-litPorts.add("look-provider");
 const loadWrappers = () => import("../../src/elements/react");
-// Every block is a Lit element (src/elements/<slug>.ts) with a thin React file in blocks/: one file, both looks – the
-// stage's look provider picks one, as it does for the elements
-const litBlocks = new Set(Object.keys(import.meta.glob("../../blocks/*.tsx")).map((p) => p.match(/([^/]+)\.tsx$/)![1]));
 
-export type Variant = "standard" | "clean";
 export type DemoProps = { ui: any };
 export { CATEGORIES, LIBRARY_INFO, type Layout, type LibraryInfo } from "./catalog";
 
@@ -25,8 +17,10 @@ export type Entry = {
   description: string;
   category: string;
   layout: Layout;
-  files: Partial<Record<Variant, string>>;
-  load: Partial<Record<Variant, () => Promise<unknown>>>;
+  /** The source file the stage shows */
+  file: string;
+  /** Loads the module the demo gets as `ui` */
+  load: () => Promise<unknown>;
   Demo?: ComponentType<DemoProps>;
 };
 
@@ -47,14 +41,13 @@ const LIBRARIES: Library[] = LIBRARY_META.map((meta) => ({ ...meta, ...CODE[meta
 
 function build(lib: Library): Entry[] {
   const moduleFor = (file: string) => Object.entries(lib.modules).find(([path]) => path.endsWith(`/${file}.tsx`))?.[1];
-  const bySlug = new Map<string, Entry>();
-  // README lines look like: - **Name** (`name.tsx`) – description. Components have one source with both looks
-  // ("(Clean only)" for a single-look one); the Clean stage loads its in-memory twin (vite.config.ts)
-  for (const { label, file, description } of readmeLines(lib.readme)) {
-    const cleanOnly = label.endsWith(" (Clean only)");
-    const variant: Variant = file.endsWith("-clean") || cleanOnly ? "clean" : "standard";
-    const slug = file.replace(/-clean$/, "");
-    const entry = bySlug.get(slug) ?? {
+  // README lines look like: - **Name** (`name.tsx`) – description
+  return readmeLines(lib.readme).map(({ label, file, description }) => {
+    const slug = file;
+    const ported = lib.key !== "blocks" && litPorts.has(slug);
+    const load = ported ? loadWrappers : moduleFor(file);
+    if (!load) throw new Error(`${lib.key}: no module for ${file}.tsx`);
+    return {
       id: idOf(lib.key, slug),
       slug,
       library: lib.key,
@@ -62,29 +55,11 @@ function build(lib: Library): Entry[] {
       description,
       category: categoryOf(lib, slug),
       layout: lib.layout,
-      files: {},
-      load: {},
+      file: ported ? `elements/${slug}.ts` : `${file}.tsx`,
+      load,
       Demo: (lib.key === "components" ? lib.demos[`./demos/${slug}.tsx`] : lib.demos[`./demos/${lib.key}/${slug}.tsx`])?.default,
     };
-    entry.files[variant] = `${file}.tsx`;
-    entry.load[variant] = moduleFor(file);
-    if (lib.key === "components" && litPorts.has(slug)) {
-      entry.files = { standard: `elements/${slug}.ts`, clean: `elements/${slug}.ts · look="clean"` };
-      entry.load = { standard: loadWrappers, clean: loadWrappers };
-    } else if ((lib.key === "illustrations" || lib.key === "motion") && litPorts.has(slug)) {
-      // Single-look libraries: one stage, on the wrappers
-      entry.files = { standard: `elements/${slug}.ts` };
-      entry.load = { standard: loadWrappers };
-    } else if (lib.key === "blocks" && litBlocks.has(slug)) {
-      entry.files.clean = `${file}.tsx · look="clean"`;
-      entry.load.clean = entry.load.standard;
-    } else if (lib.key === "components" && !cleanOnly && cleanTwins[slug]) {
-      entry.files.clean = `${file}.tsx · look="clean"`;
-      entry.load.clean = cleanTwins[slug];
-    }
-    bySlug.set(slug, entry);
-  }
-  return [...bySlug.values()];
+  });
 }
 
 // Same order as the sidebar, so prev/next in the focus view walks it top to bottom

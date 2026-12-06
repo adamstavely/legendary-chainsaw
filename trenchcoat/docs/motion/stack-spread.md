@@ -9,7 +9,7 @@
 An overlapping row – reviewers' initials, file chips, tags – that fans apart on hover or focus, each item lifting as the pointer passes, with "+N" past a maximum
 
 - **Element:** `<tc-stack-spread>`
-- **Size:** 5.7 KB gzip · 16.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.3 KB gzip · 14.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,9 @@ An overlapping row that fans apart: the reviewers on a case as initials, a pile 
 2. **Item** `[data-sspr-item]` – your own items; the ones past `max` have `data-sspr-over` and are hidden
 3. **Count** `.ui-sspr__more` – "+N" for the items past `max`
 
-## Looks
+## Appearance
 
-No look of its own. The items keep theirs; a ring in the surface colour (`box-shadow: 0 0 0 2px var(--tc-surface-raised)`) separates overlapping avatars. A page can override `--tc-sspr-overlap` (`--tc-space-2-5`), `--tc-sspr-gap` (`--tc-space-1`) and `--tc-sspr-lift` (`--tc-space-0-5`). It follows `--tc-duration-moderate` and `--tc-ease-move`. Spreading moves the items towards the end of the line without moving anything around it, so leave room after it. With reduced motion nothing fans: the items sit apart with a small gap. Right to left, it fans to the left.
+The items keep their own styling; a ring in the surface colour (`box-shadow: 0 0 0 2px var(--tc-surface-raised)`) separates overlapping avatars. A page can override `--tc-sspr-overlap` (`--tc-space-2-5`), `--tc-sspr-gap` (`--tc-space-1`) and `--tc-sspr-lift` (`--tc-space-0-5`). It follows `--tc-duration-moderate` and `--tc-ease-move`. Spreading moves the items towards the end of the line without moving anything around it, so leave room after it. With reduced motion nothing fans: the items sit apart with a small gap. Right to left, it fans to the left.
 
 ## Usage
 
@@ -150,13 +150,13 @@ export class StackSpreadExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-sspr-overlap` | `var(--tc-space-2-5)` | both |
-| `--tc-sspr-gap` | `var(--tc-space-1)` | both |
-| `--tc-sspr-lift` | `var(--tc-space-0-5)` | both |
-| `--tc-sspr-dir` | `1` | both |
-| `--tc-sspr-n` | `1` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-sspr-overlap` | `var(--tc-space-2-5)` |
+| `--tc-sspr-gap` | `var(--tc-space-1)` |
+| `--tc-sspr-lift` | `var(--tc-space-0-5)` |
+| `--tc-sspr-dir` | `1` |
+| `--tc-sspr-n` | `1` |
 
 #### Design tokens it reads (19)
 
@@ -223,7 +223,7 @@ The row is a group named by `label` ("Items" by default; name it, such as "Revie
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -267,15 +267,14 @@ The row is a group named by `label` ("Items" by default; name it, such as "Revie
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 7.9 KB | 3.2 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **16.3 KB** | **5.8 KB** |
-| With Lit – the first component on a page | 36.1 KB | 12.2 KB |
+| **Added to a page that already has Lit** | **14.8 KB** | **5.3 KB** |
+| With Lit – the first component on a page | 31.2 KB | 10.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -284,8 +283,8 @@ The row is a group named by `label` ("Items" by default; name it, such as "Revie
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.2 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.0 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.0 ms** | re-render with the same data |
+| First on the page | 2.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

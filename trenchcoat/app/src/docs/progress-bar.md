@@ -25,9 +25,9 @@ A thin bar for a page or panel. With `value` it shows how far along things are; 
 2. **Fill** `.ui-pgb-fill` – how far along
 3. **Word** `.ui-pgb-word` – shown beside a still bar with reduced motion
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-progress-bar-height`, `--tc-progress-bar-track` and `--tc-progress-bar-fill`.
+A page can set `--tc-progress-bar-height`, `--tc-progress-bar-track` and `--tc-progress-bar-fill`.
 
 ## Keyboard
 

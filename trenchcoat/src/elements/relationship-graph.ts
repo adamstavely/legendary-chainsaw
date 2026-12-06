@@ -20,7 +20,7 @@ import { initials } from "./internal/util";
  *     Space selects it
  *   · depth (1 or 2) and the kinds shown (the legend's toggles) are properties with cancelable change events
  *   · it fits the width it's given (measured on the drawing's box, not the drawing)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-relationship-graph .nodes=${[{ id: "a", label: "Dr. Ines Ko", kind: "person" }, { id: "u", label: "Northfield University", kind: "organisation" }]}
  *     .edges=${[{ from: "u", to: "a", label: "employs", weight: 4 }]}></tc-relationship-graph>
@@ -459,7 +459,7 @@ export class TcRelationshipGraph extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="rgr"] {
+[data-ui="rgr"] {
   --tc-rgr-side-w: 260px;
   position: relative;
   box-sizing: border-box;
@@ -473,11 +473,8 @@ export class TcRelationshipGraph extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card. Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rgr"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rgr__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rgr"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rgr__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="rgr"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-rgr__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="rgr"] *, [data-ui="rgr"] *::before, [data-ui="rgr"] *::after { box-sizing: border-box; }
 :where([data-ui="rgr"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="rgr"] :is(button, [tabindex]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -522,7 +519,6 @@ export class TcRelationshipGraph extends TcElement {
 .ui-rgr__initials { fill: var(--tone-fg); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); pointer-events: none; }
 .ui-rgr__node[data-ring="0"] .ui-rgr__initials { font-size: var(--tc-font-size-md); }
 .ui-rgr__label { fill: var(--tc-text-primary); font-size: var(--tc-font-size-xs); paint-order: stroke; stroke: var(--tc-surface-raised); stroke-width: 4; stroke-linejoin: round; pointer-events: none; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-rgr__label, :where([data-look="standard"], [data-look="standard"] *) .ui-rgr__edge-label { stroke: var(--tc-surface-on-tray); }
 .ui-rgr__node[data-ring="0"] .ui-rgr__label { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); }
 .ui-rgr__side { display: grid; align-content: start; gap: var(--tc-space-3); min-width: 0; padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-left: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rgr__panel { display: grid; gap: var(--tc-space-1); }

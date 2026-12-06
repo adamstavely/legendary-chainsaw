@@ -17,7 +17,7 @@ import { TcElement } from "./internal/base";
  */
 export class TcAttentionPulse extends TcElement {
   static override ui = "atp";
-  static override looks = false;
+  static override scoped = false;
 
   /** Change this to pulse once */
   @property({ attribute: "pulse-key" }) accessor pulseKey: string | number | undefined = undefined;

@@ -34,11 +34,10 @@ and who was told; the notice says so.
 4. **Facts** `.ui-cpn__facts` – the confidence cap and who was notified
 5. **Distance from usual** `.ui-cpn__fold` – the score, and on opening the scale with the usual range and threshold
 
-## Looks
+## Appearance
 
-Standard is a band in the level's tone – amber or red tint with a hairline border – with the icon and the chips on
-white. Clean is a white card with the tone as a thin rule down its left edge, a tinted icon, lighter type and thinner
-icons. It's a notice, not a card, so neither look has a card header.
+A white card with the tone as a thin rule down its left edge, a tinted icon, lighter type and thin icons. It's a
+notice, not a card, so it has no card header.
 
 ## Keyboard
 

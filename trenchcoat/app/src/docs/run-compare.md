@@ -33,11 +33,10 @@ new prompt or model. A candidate that is still running streams in, and the compa
 4. **Numbers** `.ui-rc__nums` – time, cost, tokens, steps and score, with the candidate's change
 5. **Comparison** `.ui-rc__panel` – the open tab: the two texts or the lined-up steps
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray and the comparison on a white card inside it. Clean is one white card with
-hairline dividers, and its struck words are gray and its added words keep the text colour, over the same tints. Both stack the
-two sides – baseline above candidate – when the component is narrow.
+One white card with hairline dividers; struck words are gray and added words keep the text colour, over tints. It
+stacks the two sides – baseline above candidate – when the component is narrow.
 
 ## Keyboard
 

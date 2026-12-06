@@ -6,7 +6,6 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, RowWindowController, SmoothHeightController, rescueFocus } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { safeUrl } from "./internal/safe-url";
 import { safeMediaUrl } from "./internal/safe-media";
 
@@ -14,7 +13,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  * <tc-data-table> – the Lit port of src/components/data-table.tsx (pilot component, audit/lit-port-plan.md).
  * A database-style table that works like a small spreadsheet: select a cell or a range, edit in place, copy and
  * paste with Excel or Sheets, undo, sort, and check rows. Above 60 rows only the rows near the viewport render
- * (RowWindowController). Clean has no tray – one white card with hairline shadows, quiet gray type and a soft blue
+ * (RowWindowController). One white card with hairline shadows, quiet gray type and a soft blue
  * fill for selections.
  *
  *   <tc-data-table heading="Accounts" .columns=${columns} .rows=${rows}></tc-data-table>
@@ -82,35 +81,33 @@ let instances = 0;
 const blankBlock = (range: Range, fill = "") => Array.from({ length: range.r2 - range.r1 + 1 }, () => Array.from({ length: range.c2 - range.c1 + 1 }, () => fill));
 
 /* ---------- Icons ---------- */
-// Standard: 11–15px with 1.3–1.5px lines · Clean: 16px (column icons 14px, sort 12px), thin 1.1px lines
+// 16px (column icons 14px, sort 12px), thin 1.1px lines
 
 const line = (d: string, size = 16) =>
   html`<svg viewBox="0 0 16 16" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-const stroke = (d: string, size: number, width: number, box = 16) =>
-  html`<svg viewBox=${`0 0 ${box} ${box}`} width=${size} height=${size} fill="none" stroke="currentColor" stroke-width=${width} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-const plusIcon = (look: Look) => (look === "clean" ? line("M8 3.5v9M3.5 8h9") : stroke("M8 3v10M3 8h10", 14, 1.5));
-const trashIcon = (look: Look) => (look === "clean" ? line("M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5") : stroke("M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5", 14, 1.4));
-const undoIcon = (look: Look) => (look === "clean" ? line("M5.5 3.5 2.5 6.5l3 3M2.5 6.5h7a3.5 3.5 0 0 1 0 7H7") : stroke("M5.5 3.5 2.5 6.5l3 3M2.5 6.5h7a4 4 0 0 1 0 8H7", 15, 1.4));
-const redoIcon = (look: Look) => (look === "clean" ? line("m10.5 3.5 3 3-3 3M13.5 6.5h-7a3.5 3.5 0 0 0 0 7H9") : stroke("m10.5 3.5 3 3-3 3M13.5 6.5h-7a4 4 0 0 0 0 8H9", 15, 1.4));
-const sortIcon = (look: Look) => (look === "clean" ? line("M8 3.5v9M5 9.5l3 3 3-3", 12) : stroke("M6 2.5v7M3.5 7l2.5 2.5L8.5 7", 11, 1.4, 12));
+const plusIcon = () => (line("M8 3.5v9M3.5 8h9"));
+const trashIcon = () => (line("M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"));
+const undoIcon = () => (line("M5.5 3.5 2.5 6.5l3 3M2.5 6.5h7a3.5 3.5 0 0 1 0 7H7"));
+const redoIcon = () => (line("m10.5 3.5 3 3-3 3M13.5 6.5h-7a3.5 3.5 0 0 0 0 7H9"));
+const sortIcon = () => (line("M8 3.5v9M5 9.5l3 3 3-3", 12));
 
-/** Column icons for your column definitions, as elements (Standard 15px · Clean 14px) */
-function columnIcon(d: string, look: Look = "standard"): SVGSVGElement {
+/** Column icons for your column definitions, as elements (14px) */
+function columnIcon(d: string): SVGSVGElement {
   const ns = "http://www.w3.org/2000/svg";
   const el = document.createElementNS(ns, "svg");
-  const size = look === "clean" ? "14" : "15";
-  for (const [k, v] of Object.entries({ viewBox: "0 0 16 16", width: size, height: size, fill: "none", stroke: "currentColor", "stroke-width": look === "clean" ? "1.1" : "1.3", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }))
+  const size = "14";
+  for (const [k, v] of Object.entries({ viewBox: "0 0 16 16", width: size, height: size, fill: "none", stroke: "currentColor", "stroke-width": "1.1", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }))
     el.setAttribute(k, v);
   const path = document.createElementNS(ns, "path");
   path.setAttribute("d", d);
   el.append(path);
   return el;
 }
-export const textColumnIcon = (look?: Look) => columnIcon("M3 4h10M3 7h10M3 10h10M3 13h6", look);
-export const tagColumnIcon = (look?: Look) => columnIcon("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z", look);
-export const linkColumnIcon = (look?: Look) => columnIcon("M6.5 9.5l3-3M7.25 4.75l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M8.75 11.25l-1 1a2.5 2.5 0 0 1-3.5-3.5l1-1", look);
-export const numberColumnIcon = (look?: Look) => columnIcon("M6 2.5 4.5 13.5M11.5 2.5 10 13.5M2.5 6h11M2 10.5h11", look);
-export const dateColumnIcon = (look?: Look) => columnIcon("M3 4.5h10v9H3zM3 7.5h10M6 2.5v3M10 2.5v3", look);
+export const textColumnIcon = () => columnIcon("M3 4h10M3 7h10M3 10h10M3 13h6");
+export const tagColumnIcon = () => columnIcon("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z");
+export const linkColumnIcon = () => columnIcon("M6.5 9.5l3-3M7.25 4.75l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M8.75 11.25l-1 1a2.5 2.5 0 0 1-3.5-3.5l1-1");
+export const numberColumnIcon = () => columnIcon("M6 2.5 4.5 13.5M11.5 2.5 10 13.5M2.5 6h11M2 10.5h11");
+export const dateColumnIcon = () => columnIcon("M3 4.5h10v9H3zM3 7.5h10M6 2.5v3M10 2.5v3");
 
 const clone = (n: Element | undefined) => (n ? n.cloneNode(true) : nothing);
 
@@ -583,8 +580,6 @@ export class TcDataTable extends TcElement {
   /* ---------- Render ---------- */
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const columns = this.columns;
     const view = this.view;
     const { start, end } = this.window;
@@ -612,12 +607,12 @@ export class TcDataTable extends TcElement {
         title: this.heading,
         aside: this.editable
           ? html`<div class="ui-dt__tools">
-              <button type="button" class="ui-dt__tool" aria-label=${`Undo (${mod} Z)`} title=${`Undo · ${mod} Z`} ?disabled=${!this.history.past} @click=${this.undo}>${undoIcon(look)}</button>
-              <button type="button" class="ui-dt__tool" aria-label=${`Redo (${mod} Shift Z)`} title=${`Redo · ${mod} ⇧ Z`} ?disabled=${!this.history.future} @click=${this.redo}>${redoIcon(look)}</button>
+              <button type="button" class="ui-dt__tool" aria-label=${`Undo (${mod} Z)`} title=${`Undo · ${mod} Z`} ?disabled=${!this.history.past} @click=${this.undo}>${undoIcon()}</button>
+              <button type="button" class="ui-dt__tool" aria-label=${`Redo (${mod} Shift Z)`} title=${`Redo · ${mod} ⇧ Z`} ?disabled=${!this.history.future} @click=${this.redo}>${redoIcon()}</button>
             </div>`
           : nothing,
       })}
-      <div class=${clean ? "ui-dt__body" : "ui-dt__card"}>
+      <div class="ui-dt__body">
         <div class="ui-dt__morph">
           <div
             class="ui-dt__scroll"
@@ -637,7 +632,7 @@ export class TcDataTable extends TcElement {
               <thead>
                 <tr role="row" aria-rowindex="1">
                   ${checkable
-                    ? html`<th class="ui-dt__select" role="columnheader" style=${styleMap({ width: clean ? "40px" : "44px" })}>${this.checkbox(all, some, "Select all rows", () => this.setSelection(all ? [] : view.map((r) => r.id)))}</th>`
+                    ? html`<th class="ui-dt__select" role="columnheader" style=${styleMap({ width: "40px" })}>${this.checkbox(all, some, "Select all rows", () => this.setSelection(all ? [] : view.map((r) => r.id)))}</th>`
                     : nothing}
                   ${columns.map((col, c) => {
                     const dir = this.sort?.key === col.key ? this.sort.dir : null;
@@ -655,7 +650,7 @@ export class TcDataTable extends TcElement {
                       >
                         ${col.icon ? html`<span class="ui-dt__col-icon">${clone(col.icon)}</span>` : nothing}
                         <span class="ui-dt__th-label">${col.label}</span>
-                        <span class="ui-dt__sort" data-dir=${ifDefined(dir ?? undefined)} aria-hidden="true">${sortIcon(look)}</span>
+                        <span class="ui-dt__sort" data-dir=${ifDefined(dir ?? undefined)} aria-hidden="true">${sortIcon()}</span>
                       </button>
                     </th>`;
                   })}
@@ -666,7 +661,7 @@ export class TcDataTable extends TcElement {
                 ${repeat(
                   view.slice(start, end),
                   (row) => row.id,
-                  (row, i) => this.renderRow(row, start + i, checked.has(row.id), look, checkable),
+                  (row, i) => this.renderRow(row, start + i, checked.has(row.id), checkable),
                 )}
                 ${spacer(view.length - end)}
               </tbody>
@@ -681,7 +676,7 @@ export class TcDataTable extends TcElement {
           ? html`<div class="ui-dt__bulk">
               <span>${checkedCount} selected</span>
               ${this.editable
-                ? html`<button type="button" class="ui-dt__add ui-dt__add--danger" @click=${() => this.deleteChecked()}>${trashIcon(look)} Delete</button>`
+                ? html`<button type="button" class="ui-dt__add ui-dt__add--danger" @click=${() => this.deleteChecked()}>${trashIcon()} Delete</button>`
                 : nothing}
               <button
                 type="button"
@@ -695,14 +690,14 @@ export class TcDataTable extends TcElement {
               </button>
             </div>`
           : this.editable
-            ? html`<button type="button" class="ui-dt__add" @click=${() => this.addRow()}>${plusIcon(look)} Add row</button>`
+            ? html`<button type="button" class="ui-dt__add" @click=${() => this.addRow()}>${plusIcon()} Add row</button>`
             : html`<span></span>`}
         <span class="ui-dt__summary" title=${ifDefined(summary ?? undefined)}>${summary ?? (this.editable ? "Double-click or press Enter to edit" : "")}</span>
       </footer>
     `;
   }
 
-  private renderRow(row: DataRow, r: number, isChecked: boolean, look: Look, checkable: boolean): TemplateResult {
+  private renderRow(row: DataRow, r: number, isChecked: boolean, checkable: boolean): TemplateResult {
     const range = this.range;
     const inRows = !!range && r >= range.r1 && r <= range.r2;
     const activeC = this.active?.r === r ? this.active.c : -1;
@@ -727,7 +722,7 @@ export class TcDataTable extends TcElement {
           @pointerenter=${() => this.onCellEnter({ r, c })}
           @dblclick=${() => this.startEdit({ r, c })}
         >
-          ${isEditing ? this.renderEditor(col, r, c, look) : this.renderValue(col, row)}
+          ${isEditing ? this.renderEditor(col, r, c) : this.renderValue(col, row)}
         </td>`;
       })}
     </tr>`;
@@ -756,7 +751,7 @@ export class TcDataTable extends TcElement {
   }
 
   /** In-place editor: a text field, or a list of choices for tag columns */
-  private renderEditor(column: DataColumn, r: number, c: number, look: Look) {
+  private renderEditor(column: DataColumn, r: number, c: number) {
     const editing = this.editing!;
     const done = (save: boolean, move?: "down" | "right", picked?: string) =>
       this.finishEdit(save, move ? { r: r + (move === "down" ? 1 : 0), c: c + (move === "right" ? 1 : 0) } : undefined, picked);
@@ -765,7 +760,7 @@ export class TcDataTable extends TcElement {
       const value = editing.value;
       const first = options.includes(value) ? value : options[0];
       return html`<span class="ui-dt__picker-anchor">
-        ${look === "clean" ? html`<span class="ui-dt__picker-origin" aria-hidden="true"></span>` : nothing}
+        ${html`<span class="ui-dt__picker-origin" aria-hidden="true"></span>`}
         <div class="ui-dt__picker" role="listbox" aria-label=${column.label} style="visibility:hidden">
           ${options.map(
             (o) => html`<button
@@ -790,7 +785,7 @@ export class TcDataTable extends TcElement {
                 if (e.key.startsWith("Arrow") || e.key === "Home" || e.key === "End") e.preventDefault();
               }}
             >
-              ${look === "clean" ? html`<span class="ui-dt__tag" data-tone=${this.tagTones[o] ?? "blue"}>${o}</span>` : html`<span class="ui-dt__option-label">${o}</span>`}
+              ${html`<span class="ui-dt__tag" data-tone=${this.tagTones[o] ?? "blue"}>${o}</span>`}
               <svg viewBox="0 0 16 16" class="ui-dt__option-check" aria-hidden="true">${svg`<path d="m4 8.25 2.6 2.6L12 5.25"></path>`}</svg>
             </button>`,
           )}
@@ -821,8 +816,7 @@ export class TcDataTable extends TcElement {
   }
 
   private checkbox(checked: boolean, mixed: boolean, label: string, onChange: () => void) {
-    const clean = this.resolvedLook === "clean";
-    const d = clean ? (mixed ? "M5 8h6" : "m4.5 8.25 2.25 2.25L11.5 5.75") : mixed ? "M4.5 8h7" : "m4.25 8.25 2.5 2.5 5-5.5";
+    const d = (mixed ? "M5 8h6" : "m4.5 8.25 2.25 2.25L11.5 5.75");
     return html`<button
       type="button"
       role="checkbox"
@@ -837,25 +831,8 @@ export class TcDataTable extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dt"] {
-  /* The header of the column holding the active cell: a barely-there blue */
-  --tc-data-table-header-bg-active: light-dark(#fafbff, rgba(47, 107, 255, 0.08));
-  /* The active cell's frame while the table doesn't have focus */
-  --tc-data-table-cell-border-inactive: light-dark(#a9c1ff, rgba(107, 149, 255, 0.55));
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  /* Like the Chat Composer: a gray tray with the title, the white table card sits on top of it */
-  background: var(--tc-surface-sunken);
-  /* The gray tray frames the white card on every side – the tray recipe */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  font-family: var(--tc-font-sans);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="dt"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dt"] {
+[data-ui="dt"] {
   /* The active cell's frame while the table doesn't have focus */
   --tc-data-table-cell-border-inactive: light-dark(rgba(0, 96, 226, 0.35), rgba(77, 141, 255, 0.5));
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
@@ -875,39 +852,16 @@ export class TcDataTable extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="dt"] *, [data-ui="dt"] *::before, [data-ui="dt"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dt"] button { margin: 0; font: inherit; color: inherit; cursor: pointer; }
-:where([data-ui="dt"][data-look="clean"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-:where([data-ui="dt"][data-look="clean"]) svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dt"] button:focus-visible,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dt"] a:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-/* The header (cardHead): on the tray in Standard, the card's first row in Clean; Undo and Redo at its right */
+:where([data-ui="dt"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where([data-ui="dt"]) svg { display: block; flex: none; }
+[data-ui="dt"] button:focus-visible,
+[data-ui="dt"] a:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+/* The header (cardHead): the card's first row; Undo and Redo at its right */
 .ui-dt__tools {
   display: flex;
   gap: var(--tc-space-0-5);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__tool {
-  display: grid;
-  place-items: center;
-  width: var(--tc-control-h-sm);
-  height: var(--tc-control-h-sm);
-  padding: 0;
-  border: 0;
-  border-radius: var(--tc-control-radius-sm);
-  background: transparent;
-  color: var(--tc-action-ghost-fg) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__tool:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__tool:disabled { opacity: 0.35; cursor: default; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__tool:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__card {
-  overflow: hidden;
-  background: var(--tc-surface-raised);
-  border: var(--tc-hairline) solid var(--tc-border-default);
-  border-radius: var(--tc-card-radius);
-  box-shadow: var(--tc-shadow-control);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__tool {
+.ui-dt__tool {
   display: grid;
   place-items: center;
   width: var(--tc-control-h-md);
@@ -916,8 +870,8 @@ export class TcDataTable extends TcElement {
   color: var(--tc-icon-muted);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__tool:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__tool:disabled { opacity: 0.4; cursor: default; }
+.ui-dt__tool:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-dt__tool:disabled { opacity: 0.4; cursor: default; }
 .ui-dt__scroll {
   overflow-x: auto;
   scrollbar-width: thin;
@@ -927,57 +881,7 @@ export class TcDataTable extends TcElement {
 .ui-dt__scroll:focus-visible:not(:has(td[data-active])) { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-dt__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-dt__scroll[data-dragging] { cursor: cell; user-select: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
-  table-layout: fixed;
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-}
-/* Every row is 44px high and the selection column 44px wide, so its cells are squares */
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table th,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td {
-  position: relative;
-  height: 44px;
-  padding: 0 var(--tc-space-3-5);
-  border-top: 1px solid var(--tc-border-subtle);
-  border-left: 1px solid var(--tc-border-subtle);
-  text-align: left;
-  vertical-align: middle;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table th:first-child,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td:first-child { border-left: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table th {
-  padding: 0 var(--tc-space-1-5);
-  font-weight: var(--tc-font-weight-medium);
-  color: var(--tc-text-muted);
-  border-top: 0;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table th[data-col-active] { background: var(--tc-data-table-header-bg-active); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__th {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  width: 100%;
-  height: 32px;
-  padding: 0 var(--tc-space-2);
-  border: 0;
-  border-radius: var(--tc-radius-md);
-  background: transparent;
-  color: inherit !important;
-  text-align: left;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__th:hover { background: var(--tc-fill-hover); color: var(--tc-text-secondary) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__th:focus-visible { outline: var(--tc-focus-outline); outline-offset: -2px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__th-label { overflow: hidden; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__col-icon { display: grid; color: var(--tc-text-disabled); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table {
+.ui-dt__table {
   width: 100%;
   min-width: 600px;
   border-collapse: collapse;
@@ -986,8 +890,8 @@ export class TcDataTable extends TcElement {
   line-height: var(--tc-line-height-normal);
 }
 /* Rows are 40px high, divided by hairlines only – no vertical grid lines */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table th,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td {
+.ui-dt__table th,
+.ui-dt__table td {
   position: relative;
   height: 40px;
   padding: 0 var(--tc-space-3);
@@ -999,7 +903,7 @@ export class TcDataTable extends TcElement {
   text-overflow: ellipsis;
 }
 /* Header row: 12px gray labels under a hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table th {
+.ui-dt__table th {
   height: 36px;
   padding: 0 var(--tc-space-1-5);
   font-size: var(--tc-font-size-sm);
@@ -1008,8 +912,8 @@ export class TcDataTable extends TcElement {
   color: var(--tc-text-secondary);
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table th[data-col-active] { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__th {
+.ui-dt__table th[data-col-active] { color: var(--tc-text-primary); }
+.ui-dt__th {
   display: flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -1020,10 +924,10 @@ export class TcDataTable extends TcElement {
   text-align: left;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__th:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__th:focus-visible { outline-offset: -2px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__th-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__col-icon { display: grid; color: var(--tc-icon-muted); }
+.ui-dt__th:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-dt__th:focus-visible { outline-offset: -2px; }
+.ui-dt__th-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-dt__col-icon { display: grid; color: var(--tc-icon-muted); }
 .ui-dt__sort {
   display: grid;
   margin-left: auto;
@@ -1037,39 +941,13 @@ export class TcDataTable extends TcElement {
 /* Selection column: one checkbox per row, centered */
 .ui-dt__table .ui-dt__select { padding: 0; text-align: center; }
 .ui-dt__select .ui-dt__check { margin: 0 auto; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table tbody tr { transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table tbody tr { transition: background-color var(--tc-duration-quick) var(--tc-ease-standard); }
+.ui-dt__table tbody tr { transition: background-color var(--tc-duration-quick) var(--tc-ease-standard); }
 .ui-dt__table tbody tr:hover { background: var(--tc-fill-hover); }
 .ui-dt__table tbody tr[data-selected] { background: var(--tc-fill-selected); }
 /* Cell selection: a blue frame on the active cell, a soft tint on the rest of the range */
 .ui-dt__table td[data-cell] { cursor: cell; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td[data-in-range] { background: var(--tc-accent-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td[data-active]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--tc-accent);
-  border-radius: var(--tc-radius-xs);
-  pointer-events: none;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__scroll:not(:focus-within) td[data-active]::after { border-color: var(--tc-data-table-cell-border-inactive); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td[data-editing] {
-  padding: 0;
-  overflow: visible;
-  background: var(--tc-surface-overlay);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__input {
-  width: 100%;
-  height: 100%;
-  padding: 0 var(--tc-space-3-5);
-  border: 0;
-  outline: none;
-  background: transparent;
-  font: inherit;
-  color: var(--tc-text-primary);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td[data-in-range] { background: var(--tc-fill-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td[data-active]::after {
+.ui-dt__table td[data-in-range] { background: var(--tc-fill-selected); }
+.ui-dt__table td[data-active]::after {
   content: "";
   position: absolute;
   inset: 1px;
@@ -1077,9 +955,9 @@ export class TcDataTable extends TcElement {
   box-shadow: inset 0 0 0 1.5px var(--tc-accent-text);
   pointer-events: none;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__scroll:not(:focus-within) td[data-active]::after { box-shadow: inset 0 0 0 1px var(--tc-data-table-cell-border-inactive); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td[data-editing] { padding: 0; overflow: visible; background: var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__input {
+.ui-dt__scroll:not(:focus-within) td[data-active]::after { box-shadow: inset 0 0 0 1px var(--tc-data-table-cell-border-inactive); }
+.ui-dt__table td[data-editing] { padding: 0; overflow: visible; background: var(--tc-surface-raised); }
+.ui-dt__input {
   width: 100%;
   height: 100%;
   padding: 0 var(--tc-space-3);
@@ -1093,53 +971,11 @@ export class TcDataTable extends TcElement {
 .ui-dt__table td[data-type="number"] .ui-dt__input { font-variant-numeric: tabular-nums; }
 /* Tag picker: a fixed layer lined up with the cell, above the card and the gray footer */
 .ui-dt__picker-anchor { display: block; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__picker {
-  position: fixed;
-  z-index: var(--tc-z-dropdown);
-  display: grid;
-  gap: var(--tc-space-0-5);
-  padding: var(--tc-menu-padding);
-  border-radius: var(--tc-menu-radius);
-  background: var(--tc-menu-bg);
-  box-shadow: var(--tc-menu-shadow);
-  animation: ui-dt-drop var(--tc-duration-base) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  height: var(--tc-menu-item-h);
-  padding: 0 var(--tc-menu-item-px);
-  border: 0;
-  border-radius: var(--tc-menu-item-radius);
-  background: transparent;
-  font-size: var(--tc-menu-item-font-size) !important;
-  text-align: left;
-  color: var(--tc-text-secondary) !important;
-}
 .ui-dt__option:hover { background: var(--tc-menu-item-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__option[aria-selected="true"] { color: var(--tc-menu-item-selected-fg) !important; font-weight: var(--tc-font-weight-medium); }
 /* The focused choice gets a real ring (a hover fill alone was 1.09:1) */
 .ui-dt__option:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
-.ui-dt__option-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__name {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2-5);
-  min-width: 0;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__name-text { overflow: hidden; text-overflow: ellipsis; color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__name-text[data-empty] { color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__picker-origin { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__picker {
+.ui-dt__picker-origin { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.ui-dt__picker {
   position: fixed;
   z-index: var(--tc-z-dropdown);
   display: grid;
@@ -1150,7 +986,7 @@ export class TcDataTable extends TcElement {
   box-shadow: var(--tc-menu-shadow);
   animation: ui-dt-drop var(--tc-duration-base) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__option {
+.ui-dt__option {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1173,45 +1009,16 @@ export class TcDataTable extends TcElement {
 }
 .ui-dt__option[aria-selected="true"] .ui-dt__option-check { opacity: 1; }
 /* Title cell: logo and name */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__name { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__name-text { overflow: hidden; text-overflow: ellipsis; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__name-text[data-empty] { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__logo { display: grid; place-items: center; flex: none; width: 16px; height: 16px; }
+.ui-dt__name { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
+.ui-dt__name-text { overflow: hidden; text-overflow: ellipsis; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
+.ui-dt__name-text[data-empty] { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
+.ui-dt__logo { display: grid; place-items: center; flex: none; width: 16px; height: 16px; }
 .ui-dt__logo svg { width: 100%; height: 100%; }
 .ui-dt__logo--empty { border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check {
-  display: grid;
-  place-items: center;
-  flex: none;
-  position: relative;
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 1px solid var(--tc-border-control);
-  border-radius: var(--tc-radius-xs);
-  background: var(--tc-surface-raised);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), border-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check:hover { border-color: var(--tc-border-control-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* A 24px hit area around the small box (2.5.8) */
 .ui-dt__check::after { content: ""; position: absolute; inset: -5px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: var(--tc-text-on-inverse);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-spring);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check[aria-checked="true"],
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check[aria-checked="mixed"] { background: var(--tc-surface-inverse); border-color: var(--tc-surface-inverse); }
 /* Checkboxes: 14px with a hairline, a dark chip when checked */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check {
+.ui-dt__check {
   display: grid;
   place-items: center;
   flex: none;
@@ -1224,9 +1031,9 @@ export class TcDataTable extends TcElement {
   box-shadow: inset 0 0 0 1px var(--tc-border-control);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check:focus-visible { outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check svg {
+.ui-dt__check:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
+.ui-dt__check:focus-visible { outline-offset: var(--tc-focus-ring-offset); }
+.ui-dt__check svg {
   width: 12px;
   height: 12px;
   fill: none;
@@ -1238,8 +1045,8 @@ export class TcDataTable extends TcElement {
   transform: scale(0.6);
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-spring);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check[aria-checked="true"],
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check[aria-checked="mixed"] { background: var(--tc-surface-inverse); box-shadow: none; }
+.ui-dt__check[aria-checked="true"],
+.ui-dt__check[aria-checked="mixed"] { background: var(--tc-surface-inverse); box-shadow: none; }
 .ui-dt__check[aria-checked="true"] svg,
 .ui-dt__check[aria-checked="mixed"] svg { opacity: 1; transform: none; }
 /* Tags: soft fill with a hairline in the same hue */
@@ -1266,14 +1073,7 @@ export class TcDataTable extends TcElement {
 .ui-dt__tag[data-tone="green"] { --tc-data-table-tag-bg: var(--tc-status-success-bg); --tc-data-table-tag-fg: var(--tc-status-success-fg); }
 .ui-dt__tag[data-tone="amber"] { --tc-data-table-tag-bg: var(--tc-tone-amber-bg); --tc-data-table-tag-fg: var(--tc-tone-amber-fg); }
 .ui-dt__tag[data-tone="gray"] { --tc-data-table-tag-bg: var(--tc-fill-default); --tc-data-table-tag-fg: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__link {
-  color: var(--tc-text-secondary);
-  text-decoration: underline;
-  text-decoration-color: var(--tc-border-strong);
-  text-underline-offset: 3px;
-  transition: text-decoration-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__link {
+.ui-dt__link {
   color: var(--tc-text-secondary);
   text-decoration: underline;
   text-decoration-color: var(--tc-border-strong);
@@ -1283,60 +1083,9 @@ export class TcDataTable extends TcElement {
 }
 .ui-dt__link:hover { color: var(--tc-text-primary); text-decoration-color: currentColor; }
 .ui-dt__text { color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__empty {
-  margin: 0;
-  padding: var(--tc-space-6);
-  font-size: var(--tc-font-size-lg);
-  text-align: center;
-  color: var(--tc-text-muted);
-}
-/* Gray extension under the card: add row or bulk actions on the left, the selection summary on the right */
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  min-height: 44px;
-  padding: var(--tc-space-1-5) var(--tc-space-4) var(--tc-space-2) var(--tc-space-2);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__bulk {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-1);
-  padding-left: var(--tc-space-2-5);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-medium);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__bulk > span { margin-right: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  height: var(--tc-control-h-md);
-  padding: 0 var(--tc-control-px-md);
-  border: 0;
-  border-radius: var(--tc-control-radius-md);
-  background: none;
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  color: var(--tc-action-ghost-fg) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add--danger { color: var(--tc-status-danger-fg) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add--danger:hover { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__summary {
-  overflow: hidden;
-  font-size: var(--tc-font-size-md);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__empty { margin: 0; padding: var(--tc-space-6); border-top: var(--tc-hairline) solid var(--tc-divider); text-align: center; color: var(--tc-text-muted); }
+.ui-dt__empty { margin: 0; padding: var(--tc-space-6); border-top: var(--tc-hairline) solid var(--tc-divider); text-align: center; color: var(--tc-text-muted); }
 /* The last row inside the card: add row or bulk actions on the left, the selection summary on the right */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__foot {
+.ui-dt__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1345,9 +1094,9 @@ export class TcDataTable extends TcElement {
   padding: var(--tc-space-2) var(--tc-space-4) var(--tc-space-2) var(--tc-space-2);
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__bulk { display: flex; align-items: center; gap: var(--tc-space-0-5); min-width: 0; padding-left: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__bulk > span { margin-right: var(--tc-space-2); font-weight: var(--tc-font-weight-medium); white-space: nowrap; color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add {
+.ui-dt__bulk { display: flex; align-items: center; gap: var(--tc-space-0-5); min-width: 0; padding-left: var(--tc-space-2); }
+.ui-dt__bulk > span { margin-right: var(--tc-space-2); font-weight: var(--tc-font-weight-medium); white-space: nowrap; color: var(--tc-text-primary); }
+.ui-dt__add {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -1360,15 +1109,15 @@ export class TcDataTable extends TcElement {
   color: var(--tc-action-ghost-fg);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add svg { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add:not(:has(svg)) { padding: 0 var(--tc-control-px-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add:hover svg { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add--danger,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add--danger svg,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add--danger:hover svg { color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add--danger:hover { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__summary {
+.ui-dt__add svg { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-dt__add:not(:has(svg)) { padding: 0 var(--tc-control-px-md); }
+.ui-dt__add:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-dt__add:hover svg { color: var(--tc-text-primary); }
+.ui-dt__add--danger,
+.ui-dt__add--danger svg,
+.ui-dt__add--danger:hover svg { color: var(--tc-status-danger-fg); }
+.ui-dt__add--danger:hover { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
+.ui-dt__summary {
   min-width: 0;
   overflow: hidden;
   font-size: var(--tc-font-size-sm);
@@ -1381,36 +1130,26 @@ export class TcDataTable extends TcElement {
 @keyframes ui-dt-drop {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
 }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table tbody tr,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check svg,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__sort { transition: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__picker { animation: none; }
-}
 /* Height changes glide instead of jumping */
 .ui-dt__morph { overflow: hidden; }
 .ui-dt__morph[data-smooth] { transition: height var(--tc-duration-slower) var(--tc-ease-move); }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__morph[data-smooth] { transition: none; }
-}
 /* Narrow screens: tighter sides, the hint in the last row gives way first */
 @media (max-width: 480px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__foot { padding-right: var(--tc-space-3-5); }
+.ui-dt__foot { padding-right: var(--tc-space-3-5); }
 }
 /* Touch screens: bigger tap targets */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__tool { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td { height: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__option { height: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check { position: relative; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check::after { content: ""; position: absolute; inset: -12px; }
+.ui-dt__tool { width: 36px; height: 36px; }
+.ui-dt__add { height: 36px; }
+.ui-dt__table td { height: 44px; }
+.ui-dt__option { height: 40px; }
+.ui-dt__check { position: relative; }
+.ui-dt__check::after { content: ""; position: absolute; inset: -12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dt"] *,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dt"] *::before,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dt"] *::after { animation: none !important; transition: none !important; }
+[data-ui="dt"] *,
+[data-ui="dt"] *::before,
+[data-ui="dt"] *::after { animation: none !important; transition: none !important; }
 }
 /* Text fields: no focus box while typing – also against global :focus-visible rules of the host page */
 [data-ui="dt"] input:not([type="checkbox"]):not([type="radio"]):focus-visible,

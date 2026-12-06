@@ -85,7 +85,7 @@ const parseOrigin = (v: string | null): ConfettiOrigin => {
  */
 export class TcConfetti extends TcElement {
   static override ui = "cft";
-  static override looks = false;
+  static override scoped = false;
 
   /** Change this to fire once; never fires on first render */
   @property({ attribute: "fire-key" }) accessor fireKey: string | number | undefined = undefined;

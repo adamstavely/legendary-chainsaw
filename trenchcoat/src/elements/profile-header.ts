@@ -16,7 +16,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  *     click) selects one; selecting fires a cancelable tc-selected-change, and the page shows the panel – give a
  *     tab `controls` (the panel's id) to link them
  *   · narrow, the actions drop under the name and the tabs scroll sideways
- * Standard: a white card on a gray tray. Clean: one white card.
+ * One white card.
  *
  *   <tc-profile-header name="Northwind Traders" .status=${{ label: "Under review", tone: "warning" }}
  *     .meta=${["Wholesale", "Rotterdam", "Customer since 2019"]} .actions=${[{ id: "flag", label: "Flag", variant: "primary" }]}>
@@ -239,24 +239,8 @@ export class TcProfileHeader extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a white card on a gray tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="phd"] {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="phd"] {
+/* One quiet white card */
+[data-ui="phd"] {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -278,7 +262,6 @@ export class TcProfileHeader extends TcElement {
 [data-ui="phd"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="phd"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="phd"] h1, [data-ui="phd"] h2 { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-phd__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- Avatar, who, actions ----- */
 .ui-phd__top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "avatar who actions"; align-items: start; gap: var(--tc-space-2) var(--tc-space-4); padding: var(--tc-space-5) var(--tc-space-5) var(--tc-space-4); }
 .ui-phd__avatar { grid-area: avatar; display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-surface-sunken); color: var(--tc-text-secondary); font-size: var(--tc-font-size-2xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-none); letter-spacing: var(--tc-tracking-tight); }
@@ -325,8 +308,7 @@ export class TcProfileHeader extends TcElement {
 .ui-phd__tab { position: relative; display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-lg); padding: 0 var(--tc-space-1-5); color: var(--tc-text-muted); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-phd__tab:hover, .ui-phd__tab[aria-selected="true"] { color: var(--tc-text-primary); }
 .ui-phd__tab::after { content: ""; position: absolute; left: var(--tc-space-1-5); right: var(--tc-space-1-5); bottom: 0; height: 2px; border-radius: var(--tc-radius-full); background: transparent; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-phd__tab[aria-selected="true"]::after { background: var(--tc-surface-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-phd__tab[aria-selected="true"]::after { background: var(--tc-accent); }
+.ui-phd__tab[aria-selected="true"]::after { background: var(--tc-accent); }
 [data-ui="phd"] .ui-phd__tab:focus-visible { outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-phd__count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-full); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-none); font-variant-numeric: tabular-nums; }
 .ui-phd__tab[aria-selected="true"] .ui-phd__count { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }

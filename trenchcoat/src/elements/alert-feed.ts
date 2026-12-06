@@ -16,7 +16,7 @@ import { formatDate } from "./internal/util";
  *   · the alerts are one tab stop: ↑ / ↓ move between them, Home / End to the ends; Tab goes on to the focused
  *     alert's actions, then leaves the feed
  *   · times are epoch ms; the element reads the clock when it connects and every 30 s unless `now` is given
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-alert-feed .items=${[{ id: "a1", category: "Payment", severity: "critical", title: "Card used in two countries", time: at }]}></tc-alert-feed>
  */
@@ -302,24 +302,8 @@ export class TcAlertFeed extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="afd"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="afd"] {
+/* One quiet white card */
+[data-ui="afd"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -344,7 +328,6 @@ export class TcAlertFeed extends TcElement {
 :where([data-ui="afd"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="afd"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-afd__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-afd__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header: live, today's count, critical, Pause ----- */
 .ui-afd__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2) var(--tc-space-3); }
 .ui-afd__live { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -359,13 +342,12 @@ export class TcAlertFeed extends TcElement {
 .ui-afd__waiting { display: block; width: calc(100% - 2 * var(--tc-space-3)); margin: var(--tc-space-3) var(--tc-space-3) 0 !important; padding: var(--tc-space-1-5) var(--tc-space-3) !important; border-radius: var(--tc-radius-full); background: var(--tc-fill-selected) !important; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-selected); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-accent-text); text-align: center; }
 /* ----- The alerts ----- */
 .ui-afd__list { display: grid; gap: var(--tc-space-1-5); padding: var(--tc-space-3) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-afd__list { padding-top: var(--tc-space-1) !important; }
+.ui-afd__list { padding-top: var(--tc-space-1) !important; }
 .ui-afd__alert {
   position: relative; display: flex; align-items: flex-start; gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4);
   border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); outline: none;
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-afd__alert { background: var(--tc-surface-on-tray); }
 .ui-afd__alert:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* The severity edge, its mark and its word */
 .ui-afd__alert::before { content: ""; position: absolute; left: 0; top: var(--tc-space-2); bottom: var(--tc-space-2); width: 3px; border-radius: var(--tc-radius-full); background: var(--tc-afd-sev); }

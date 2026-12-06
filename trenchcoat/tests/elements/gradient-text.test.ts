@@ -20,10 +20,10 @@ const until = async (check: () => boolean, ms = 2000) => {
 const passes = (el: HTMLElement) => el.style.getPropertyValue("--tc-gradient-text-passes");
 
 describe("tc-gradient-text", () => {
-  test("the host is the root (no data-look: one look); classes, attributes and the caller's style stay on it", async () => {
+  test("the host is the root; classes, attributes and the caller's style stay on it", async () => {
     const el = await fixture<TcGradientText>(html`<tc-gradient-text class="mine" data-consumer="yes" style="margin-top: 4px" speed="5" text="Ship"></tc-gradient-text>`);
     expect(el.dataset.ui).toBe("gt");
-    expect(el.hasAttribute("data-look")).toBe(false);
+    expect(el.hasAttribute("data-tc")).toBe(false);
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.getAttribute("data-consumer")).toBe("yes");
     expect(el.style.marginTop).toBe("4px");

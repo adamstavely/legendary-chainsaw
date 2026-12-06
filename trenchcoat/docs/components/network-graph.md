@@ -9,7 +9,7 @@
 Any nodes and links laid out by force, so clusters and bridges show for themselves, with groups in their own inks, the most-linked named, a node's neighbourhood lit on hover or focus, and nodes that can be dragged into place.
 
 - **Element:** `<tc-network-graph>`
-- **Size:** 28.4 KB gzip · 80.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.9 KB gzip · 78.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -68,14 +68,13 @@ alone.
 4. **Name** `.tc-chart__value` – on a chip of the card's colour `.ui-nwg__chip` beside the node
 5. **Tooltip** `.tc-chart__tip` – the node's name, group, number of links and who it's linked to
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Groups take `--tc-plot-ink-1` to `--tc-plot-ink-6`;
-without groups the emphasised node takes `--tc-plot-accent` and the rest `--tc-plot-rest`. Links use
-`--tc-nwg-link` (by default `--tc-plot-line-rest`); nodes are parted by a ring of `--tc-plot-bg`. Names sit on chips
-of the card's colour, never on a node or across a line. `still` (or the system's reduced-motion setting) draws
-everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Groups take
+`--tc-plot-ink-1` to `--tc-plot-ink-6`; without groups the emphasised node takes `--tc-plot-accent` and the rest
+`--tc-plot-rest`. Links use `--tc-nwg-link` (by default `--tc-plot-line-rest`); nodes are parted by a ring of
+`--tc-plot-bg`. Names sit on chips of the card's colour, never on a node or across a line. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -224,7 +223,6 @@ export class NetworkGraphExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -250,9 +248,9 @@ export class NetworkGraphExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-nwg-link` | `var(--tc-plot-line-rest)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-nwg-link` | `var(--tc-plot-line-rest)` |
 
 #### Design tokens it reads (4)
 
@@ -461,7 +459,7 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -490,7 +488,7 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -507,22 +505,22 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 15.3 KB | 6.7 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/chart/force` · Shared Trenchcoat code | 4.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.0 KB | – |
@@ -530,15 +528,14 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/canvas` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **80.9 KB** | **28.5 KB** |
-| With Lit – the first component on a page | 100.5 KB | 34.7 KB |
+| **Added to a page that already has Lit** | **78.4 KB** | **27.9 KB** |
+| With Lit – the first component on a page | 94.5 KB | 33.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -546,11 +543,11 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **6.6 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **4.1 ms** | one item of links replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.6 ms | links: first render, 161 nodes; update 3.3 ms |
-| 1,000 items | 6.4 ms | links: first render, 161 nodes; update 3.3 ms |
+| First render | **7.0 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
+| Typical update | **4.2 ms** | one item of links replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.1 ms | links: first render, 161 nodes; update 3.6 ms |
+| 1,000 items | 6.8 ms | links: first render, 161 nodes; update 3.4 ms |
 
 What it renders doesn't grow with links (tested to 1,000 items).
 

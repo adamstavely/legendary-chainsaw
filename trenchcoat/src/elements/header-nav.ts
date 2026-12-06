@@ -155,7 +155,7 @@ export class TcHeaderNav extends TcElement {
   }
   /** The bell and the picker the page put in */
   private get panels() {
-    return [...this.children].filter((c): c is HTMLElement & { open: boolean; look?: string } => c.tagName in KINDS);
+    return [...this.children].filter((c): c is HTMLElement & { open: boolean } => c.tagName in KINDS);
   }
 
   /** Asks for `next` to be the open panel: true when nothing prevented it (then it's applied) */
@@ -255,11 +255,10 @@ export class TcHeaderNav extends TcElement {
 
   protected override updated(changed: PropertyValues<this>) {
     super.updated(changed);
-    // The bell and the picker follow `panel` and the look
+    // The bell and the picker follow `panel`
     for (const child of this.panels) {
       const open = this.panel === KINDS[child.tagName];
       if (child.open !== open) child.open = open;
-      if (this.look && child.look !== this.look) child.look = this.look;
     }
     if (changed.has("panel") && this.panel === "account") {
       // The card renders its buttons on its own update; focus the first one once it has
@@ -325,7 +324,6 @@ export class TcHeaderNav extends TcElement {
       </button>${open
         ? html`<div id=${`${this.uid}-account`} class="ui-hn__pop" role="dialog" aria-label=${this.accountLabel} tabindex="-1">
             <tc-profile-menu
-              look=${this.resolvedLook}
               .name=${u.name}
               .email=${u.email}
               .avatar=${this.face}
@@ -405,7 +403,7 @@ export class TcHeaderNav extends TcElement {
   user-select: none;
   object-fit: cover;
 }
-[data-ui="hn"][data-look="clean"] .ui-hn__face { font-weight: var(--tc-font-weight-medium); }
+[data-ui="hn"][data-ui] .ui-hn__face { font-weight: var(--tc-font-weight-medium); }
 .ui-hn__face::before { content: attr(data-initials); content: attr(data-initials) / ""; }
 img.ui-hn__face { display: block; }
 .ui-hn__face[data-tone="accent"] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
@@ -415,7 +413,7 @@ img.ui-hn__face { display: block; }
 .ui-hn__face[data-tone="rose"] { background: var(--tc-tone-rose-bg); color: var(--tc-tone-rose-fg); }
 /* In the account card the face fills the card's avatar box */
 tc-profile-menu .ui-hn__face { display: grid; width: 100%; height: 100%; font-size: var(--tc-font-size-lg); }
-[data-ui="hn"][data-look="clean"] tc-profile-menu .ui-hn__face { font-weight: var(--tc-font-weight-medium); }
+[data-ui="hn"][data-ui] tc-profile-menu .ui-hn__face { font-weight: var(--tc-font-weight-medium); }
 
 /* Presence: a dot on the avatar's bottom corner, ringed in the header's colour like the bell's badge */
 .ui-hn__dot {
@@ -432,7 +430,7 @@ tc-profile-menu .ui-hn__face { display: grid; width: 100%; height: 100%; font-si
 .ui-hn__dot[data-presence="busy"] { background: var(--tc-status-danger-solid); }
 .ui-hn__dot[data-presence="offline"] { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1.5px var(--tc-icon-muted), 0 0 0 2px var(--tc-hn-ring); }
 
-/* The account popover: the card brings its own surface – Standard's gray tray, Clean's white menu card */
+/* The account popover: the card brings its own surface – a white menu card */
 .ui-hn__pop {
   position: fixed;
   inset: auto;
@@ -453,7 +451,7 @@ tc-profile-menu .ui-hn__face { display: grid; width: 100%; height: 100%; font-si
   color: var(--tc-text-primary);
   font-family: var(--tc-font-sans);
 }
-[data-ui="hn"][data-look="clean"] .ui-hn__pop { width: min(260px, calc(100vw - 2 * var(--tc-space-2))); border-radius: var(--tc-menu-radius); box-shadow: none; }
+[data-ui="hn"][data-ui] .ui-hn__pop { width: min(260px, calc(100vw - 2 * var(--tc-space-2))); border-radius: var(--tc-menu-radius); box-shadow: none; }
 .ui-hn__pop:focus { outline: none; }
 .ui-hn__pop:not([data-placed]) { visibility: hidden; }
 .ui-hn__pop[data-placed] { animation: ui-hn-in var(--tc-duration-fast) var(--tc-ease-move) both; }

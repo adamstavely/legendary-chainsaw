@@ -32,9 +32,9 @@ function many(n: number) {
   return Array.from({ length: n }, (_, i) => ({ value: 50 + (rnd() + rnd() + rnd() - 1.5) * 30, label: `R${i + 1}` }));
 }
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcBeeswarmChart>(
-    html`<div style="width: 600px"><tc-beeswarm-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Assay turnaround" unit=" h"
+    html`<div style="width: 600px"><tc-beeswarm-chart ?bare=${o.bare} ?still=${o.still} heading="Assay turnaround" unit=" h"
       .data=${o.data ?? ROWS} .value=${"hours"} .group=${"lab"}></tc-beeswarm-chart></div>`,
   ).then((w) => w.querySelector("tc-beeswarm-chart")!);
 const dots = (el: Element) => [...el.querySelectorAll<SVGCircleElement>(".ui-bsw__dot")];

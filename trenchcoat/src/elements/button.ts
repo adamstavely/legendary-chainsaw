@@ -8,9 +8,7 @@ import { AriaForwardController, OffScreenController } from "./internal/controlle
 
 /*
  * <tc-button> – the Lit port of src/components/button.tsx (pilot component, audit/lit-port-plan.md).
- * Two looks, picked with `look` (Standard by default, or the nearest <tc-look-provider>):
- *   · Standard: a flat ink chip, a white button with the card ring, 28 · 32 · 40 high
- *   · Clean: a flat ink chip, a white button with hairline shadows, a quiet ghost and a minimal red fill, 24 · 28 · 32
+ * A flat ink chip, a white button with hairline shadows, a quiet ghost and a minimal red fill, 24 · 28 · 32 high.
  *
  *   <tc-button label="Save"></tc-button>
  *   <tc-button variant="secondary" label="Copy"><svg slot="icon" …></svg></tc-button>
@@ -31,10 +29,10 @@ import { AriaForwardController, OffScreenController } from "./internal/controlle
 export class TcButton extends TcElement {
   static override ui = "button";
 
-  /** primary: dark and filled · secondary: white with an outline (Clean: a hairline shadow) · ghost: text only ·
+  /** primary: dark and filled · secondary: white with a hairline shadow · ghost: text only ·
    *  destructive: red, for deleting */
   @property({ reflect: true }) accessor variant: "primary" | "secondary" | "ghost" | "destructive" = "primary";
-  /** Height and padding: sm, md or lg (Standard 28 · 32 · 40 px, Clean 24 · 28 · 32 px) */
+  /** Height and padding: sm, md or lg (24 · 28 · 32 px) */
   @property({ reflect: true }) accessor size: "sm" | "md" | "lg" = "md";
   /** The button's text (and its accessible name) */
   @property() accessor label = "";
@@ -190,9 +188,6 @@ export class TcButton extends TcElement {
     transform var(--tc-duration-fast) var(--tc-ease-move),
     opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="button"] {
-  letter-spacing: var(--tc-tracking-snug);
-}
 /* The native button holds the label and takes every click on the chip (its ::after covers the host) */
 [data-ui="button"] > .ui-button__hit {
   display: inline-flex;
@@ -213,7 +208,7 @@ export class TcButton extends TcElement {
   inset: 0;
   border-radius: inherit;
 }
-/* Sizes follow --tc-control-h-sm/md/lg: Standard 28 · 32 · 40, Clean 24 · 28 · 32 */
+/* Sizes follow --tc-control-h-sm/md/lg: 24 · 28 · 32 */
 [data-ui="button"][size="sm"] {
   --tc-button-h: var(--tc-control-h-sm);
   --tc-button-px: var(--tc-control-px-sm);
@@ -226,12 +221,7 @@ export class TcButton extends TcElement {
   --tc-button-px: var(--tc-control-px-lg);
   --tc-button-radius: var(--tc-control-radius-lg);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="button"][size="lg"] {
-  --tc-button-fs: var(--tc-font-size-lg);
-  --tc-button-gap: var(--tc-space-2);
-  --tc-button-icon: 18px;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="button"][size="sm"] {
+[data-ui="button"][size="sm"] {
   --tc-button-fs: var(--tc-font-size-sm);
   line-height: var(--tc-line-height-tight);
 }
@@ -283,11 +273,11 @@ export class TcButton extends TcElement {
   --tc-button-fg: var(--tc-text-primary);
   background: var(--tc-action-ghost-bg-hover);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="button"]:is([variant="secondary"], [variant="ghost"]) > :is(.ui-button__icon, [slot="icon"], [slot="icon-right"]) {
+[data-ui="button"]:is([variant="secondary"], [variant="ghost"]) > :is(.ui-button__icon, [slot="icon"], [slot="icon-right"]) {
   color: var(--tc-icon-muted);
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="button"][variant="ghost"]:hover:not([disabled]) > :is(.ui-button__icon, [slot="icon"], [slot="icon-right"]) {
+[data-ui="button"][variant="ghost"]:hover:not([disabled]) > :is(.ui-button__icon, [slot="icon"], [slot="icon-right"]) {
   color: var(--tc-text-primary);
 }
 /* destructive: red label on a light red fill */

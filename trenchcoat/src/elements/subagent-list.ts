@@ -11,7 +11,7 @@ import { cardHead } from "./internal/card-head";
  * done ("just now", "1h ago"). Each agent gets its own mark, drawn from its id: a flower, star, rings or leaves in
  * one of six tones, so the same agent looks the same everywhere. Choosing a row selects it (to show its transcript,
  * say), and agents finishing, failing or starting to wait are announced.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row. `bare`
+ * One white card, the header its first row. `bare`
  * drops both, for a place that already has a card – Session Panel's Subagents section.
  *
  *   <tc-subagent-list .agents=${[{ id: "a11y", name: "Review a11y current", status: "waiting",
@@ -329,24 +329,8 @@ export class TcSubagentList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sba"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sba"] {
+/* One quiet white card */
+[data-ui="sba"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -367,7 +351,6 @@ export class TcSubagentList extends TcElement {
 :where([data-ui="sba"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="sba"]) :is(p, ul) { margin: 0; padding: 0; }
 [data-ui="sba"] ul { list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sba__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-sba__card { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-2) 0; }
 [data-ui="sba"][bare] .ui-sba__card { padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .ui-sba__count { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }

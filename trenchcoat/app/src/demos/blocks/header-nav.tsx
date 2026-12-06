@@ -219,7 +219,7 @@ const demoCss = `
 .demo-hn__search { position: relative; display: flex; align-items: center; gap: var(--tc-space-2); flex: 0 1 360px; min-width: 0; height: var(--tc-field-h-sm); margin-left: var(--tc-space-3); padding: 0 var(--tc-space-2) 0 var(--tc-space-2-5); border-radius: var(--tc-field-radius); background: var(--tc-field-bg-sunken); color: var(--tc-text-muted); }
 .demo-hn__search:focus-within { box-shadow: var(--tc-field-shadow-focus); background: var(--tc-field-bg); }
 .demo-hn__search > svg, .demo-hn__icon svg { width: 16px; height: 16px; flex: none; stroke-width: 1.75; }
-[data-look="clean"] .demo-hn__search > svg, [data-look="clean"] .demo-hn__icon svg { stroke-width: 1.5; }
+[data-tc] .demo-hn__search > svg, [data-tc] .demo-hn__icon svg { stroke-width: 1.5; }
 .demo-hn__search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none; font: inherit; font-size: var(--tc-font-size-md); color: var(--tc-text-primary); }
 .demo-hn__search input::placeholder { color: var(--tc-text-placeholder); }
 .demo-hn__search input::-webkit-search-cancel-button { display: none; }

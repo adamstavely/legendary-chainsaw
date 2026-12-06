@@ -60,14 +60,6 @@
      "default": "undefined",
      "description": "Your model call – resolve with the full answer; a rejection shows an error with Try again. The demo answers without it",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -103,31 +95,19 @@
    "cssProperties": [
     {
      "name": "--tc-aw-side",
-     "value": "240px",
-     "looks": [
-      "both"
-     ]
+     "value": "240px"
     },
     {
      "name": "--tc-aw-h",
-     "value": "640px",
-     "looks": [
-      "both"
-     ]
+     "value": "640px"
     },
     {
      "name": "--tc-aw-chat-w",
-     "value": "620px",
-     "looks": [
-      "both"
-     ]
+     "value": "620px"
     },
     {
      "name": "--tc-aw-page-w",
-     "value": "640px",
-     "looks": [
-      "both"
-     ]
+     "value": "640px"
     }
    ],
    "tokens": [
@@ -495,8 +475,7 @@
      "context-tray",
      "model-picker",
      "model-settings",
-     "prompt-library",
-     "internal/composer-queue"
+     "prompt-library"
     ]
    },
    {
@@ -545,8 +524,7 @@
      "model-picker",
      "model-settings",
      "segmented-control",
-     "prompt-library",
-     "internal/composer-queue"
+     "prompt-library"
     ]
    },
    {
@@ -647,7 +625,6 @@
      "model-settings",
      "segmented-control",
      "prompt-library",
-     "internal/composer-queue",
      "tokens.css"
     ]
    },
@@ -816,7 +793,6 @@
      "internal/kit",
      "chat-composer",
      "mention-picker",
-     "internal/composer-queue",
      "internal/popover",
      "tokens.css"
     ]
@@ -906,14 +882,13 @@
     "CSS (model-settings)",
     "CSS (segmented-control)",
     "CSS (prompt-library)",
-    "CSS (internal/composer-queue › composerQueueCss)",
     "CSS (internal/popover › popoverCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 472263,
-  "gzip": 111093
+  "min": 371629,
+  "gzip": 97074
  }
 }

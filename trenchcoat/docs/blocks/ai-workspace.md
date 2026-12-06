@@ -9,7 +9,7 @@
 Complete assistant app – sidebar, welcome, streaming chat and projects, built on the Chat Composer (uses `chat-composer`, `button`)
 
 - **Element:** `<tc-ai-workspace>`
-- **Size:** 108.5 KB gzip · 461.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 94.8 KB gzip · 362.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Complete assistant app – sidebar, welcome, streaming chat and projects, built 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/ai-workspace`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/ai-workspace`; Replay restarts its animations.
 
 ## Overview
 
@@ -65,11 +65,9 @@ narrow container it becomes an overlay that starts closed.
 10. **Project card** `.ui-aw__project` – a project with its options menu
 11. **Dialog** `.ui-aw__dialog` – Create project
 
-## Looks
+## Appearance
 
-Standard sets the sidebar on a sunken frame and the main panel as a white card with a hairline border. Clean uses the
-tray colour for the frame, the card shadow on the panel and the Clean composer and buttons. Everything else – the
-orb, menus, project cards and dialog – is the same in both.
+The frame uses the tray colour and the panel the card shadow.
 
 ## Usage
 
@@ -188,7 +186,6 @@ export class AiWorkspaceExample {
 | `conversations` | – | `AiWorkspaceConversation[]` | `[ { id: "c1", title: "Summarize interview notes", messages: [ { id: "m1", role: "user", text: "Summarize the notes from this week's customer interviews." }, { id: "m2", role: "assistant", text: "Three themes stood out:\n\n1. People compare plans in a table before they read anything else.\n2. Seat pricing feels fair once the per-seat price is visible.\n3. Two interviewees asked for an annual invoice for their finance team.", }, ], }, { id: "c2", title: "Draft launch email", messages: [ { id: "m3", role: "user", text: "Draft a launch email for the new pricing." }, { id: "m4", role: "assistant", text: "Subject: Pricing is live\n\nHi everyone – our new plans are out today. Existing customers keep their price." }, ], }, { id: "c3", title: "Rewrite onboarding copy", messages: [ { id: "m5", role: "user", text: "Make the onboarding copy shorter." }, { id: "m6", role: "assistant", text: "Here's a tighter version: “Create your first project – it takes a minute.”" }, ], }, { id: "c4", title: "Plan sprint goals", messages: [ { id: "m7", role: "user", text: "Help me plan goals for the next sprint." }, { id: "m8", role: "assistant", text: "Pick one outcome per team and two stretch goals. Want a template?" }, ], }, ]` | The conversations, newest first |
 | `projects` | – | `AiWorkspaceProject[]` | `[ { id: "p1", name: "Brand Refresh", description: "Logo, colors and type for the new identity", updatedDaysAgo: 2 }, { id: "p2", name: "Customer Research", description: "Interview notes and survey results", updatedDaysAgo: 5 }, { id: "p3", name: "Pricing Page", description: "Plans, copy and the comparison table", updatedDaysAgo: 7 }, { id: "p4", name: "Mobile App", description: "Navigation patterns and offline mode", updatedDaysAgo: 10 }, { id: "p5", name: "Help Center", description: "Guides, FAQs and release notes", updatedDaysAgo: 12 }, { id: "p6", name: "Q4 Planning", description: "Goals, budgets and the launch calendar", updatedDaysAgo: 14 }, ]` | The projects |
 | `respond` | – | `AiWorkspaceRespond \| undefined` | `undefined` | Your model call – resolve with the full answer; a rejection shows an error with Try again. The demo answers without it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -208,12 +205,12 @@ export class AiWorkspaceExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-aw-side` | `240px` | both |
-| `--tc-aw-h` | `640px` | both |
-| `--tc-aw-chat-w` | `620px` | both |
-| `--tc-aw-page-w` | `640px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-aw-side` | `240px` |
+| `--tc-aw-h` | `640px` |
+| `--tc-aw-chat-w` | `620px` |
+| `--tc-aw-page-w` | `640px` |
 
 #### Design tokens it reads (111)
 
@@ -422,7 +419,7 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -446,14 +443,14 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 | Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | model-settings | The element's value is submitted with its form, and it takes part in form validation and reset. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | button, prompt-library, tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | chat-composer | Sizes relative to the component's own width. |
-| Container size queries | 105 | 110 | 16 | 16 | itself, chat-composer, context-tray, model-picker, model-settings, prompt-library, internal/composer-queue | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | itself, chat-composer, context-tray, model-picker, model-settings, prompt-library | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, chat-composer, context-tray, internal/controllers, model-picker, prompt-library, internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, button, internal/kit, chat-composer, context-tray, mention-picker, model-picker, model-settings, segmented-control, prompt-library, internal/composer-queue | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, button, internal/kit, chat-composer, context-tray, mention-picker, model-picker, model-settings, segmented-control, prompt-library | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself, button, chat-composer, mention-picker | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | itself | – |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, button, chat-composer, mention-picker, prompt-library, internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | model-picker, segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, button, internal/base, chat-composer, context-tray, mention-picker, model-picker, model-settings, segmented-control, prompt-library, internal/composer-queue, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, button, internal/base, chat-composer, context-tray, mention-picker, model-picker, model-settings, segmented-control, prompt-library, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | prompt-library, internal/util | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | button, chat-composer, mention-picker, segmented-control, prompt-library, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
@@ -469,7 +466,7 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 | Popover API | 114 | 125 | 17 | 18.3 | mention-picker, internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | @property | 85 | 128 | 16.4 | 16.4 | segmented-control | The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, chat-composer, mention-picker, internal/composer-queue, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, chat-composer, mention-picker, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | chat-composer, mention-picker, segmented-control | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
@@ -480,34 +477,31 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 50.1 KB | 13.7 KB |
-| Lit · the library every element is built on, the parts it uses | 22.3 KB | – |
-| `internal/composer-queue` · Shared Trenchcoat code | 13.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This piece alone** | 49.7 KB | 13.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/queued-notes` · Shared Trenchcoat code | 1.0 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](../components/chat-composer.md) · Element it renders | 144.6 KB | – |
-| [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
-| [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
-| [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [model-settings](../components/model-settings.md) · Element it renders | 30.7 KB | – |
-| [context-tray](../components/context-tray.md) · Element it renders | 25.0 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [chat-composer](../components/chat-composer.md) · Element it renders | 103.6 KB | – |
+| [mention-picker](../components/mention-picker.md) · Element it renders | 37.6 KB | – |
+| [prompt-library](../components/prompt-library.md) · Element it renders | 32.2 KB | – |
+| [model-settings](../components/model-settings.md) · Element it renders | 29.4 KB | – |
+| [model-picker](../components/model-picker.md) · Element it renders | 28.4 KB | – |
+| [context-tray](../components/context-tray.md) · Element it renders | 22.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **461.2 KB** | **109.2 KB** |
-| With Lit – the first component on a page | 481.6 KB | 115.6 KB |
+| **Added to a page that already has Lit** | **362.9 KB** | **94.8 KB** |
+| With Lit – the first component on a page | 380.2 KB | 101.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -515,11 +509,11 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | default properties, 266 DOM nodes – to layout, median of 7 |
+| First render | **2.9 ms** | default properties, 266 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 34 ms | default properties; includes adding its CSS to the document |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

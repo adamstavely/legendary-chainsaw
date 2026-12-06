@@ -35,10 +35,9 @@ Empty – and problems are listed in words: rows with a different number of cell
 5. **Preview** `.ui-fim__table` – the first rows, each column with its guessed type under its name
 6. **Continue** `.ui-fim__continue` – with how many rows are ready; held while there are none
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card, and the summary and Continue on the tray below. Clean is
-one white card with hairline dividers and thinner icons; the summary is its last row. `--tc-file-import-preview-h`
+One white card with hairline dividers and thinner icons; the summary is its last row. `--tc-file-import-preview-h`
 sets how tall the preview can grow before it scrolls (320px by default).
 
 ## Keyboard

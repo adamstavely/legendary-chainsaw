@@ -95,10 +95,6 @@ export class ExportDialog {
   @Input() set labels(v: TcExportDialog["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcExportDialog["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The dialog was opened or closed ({ open }: ExportDialogOpenChange); cancelable – prevented, `open` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -51,12 +51,11 @@ the files, links, crawl depth and texts. Unless that's prevented, the new source
    the crawl choice `.ui-ksm__depth`, Paste text `.ui-ksm__paste`, the waiting list `.ui-ksm__pending`, and Cancel
    and Add
 
-## Looks
+## Appearance
 
-Standard is a gray tray holding the header and Add source, with the list on a white card; kinds sit on tinted tiles
-and states are tinted pills. Clean is one white card with hairline dividers: outlined kind tiles, states as a coloured
-icon and plain label, thinner icons. Wide, the open source sits beside the list; narrow, below it, and in a narrow
-container the state shows as its icon alone.
+One white card with hairline dividers: outlined kind tiles, states as a coloured icon and plain label, thin icons.
+Wide, the open source sits beside the list; narrow, below it, and in a narrow container the state shows as its icon
+alone.
 
 ## Keyboard
 

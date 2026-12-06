@@ -15,9 +15,8 @@ import { clamp, prefersReducedMotion as reducedMotion } from "./internal/util";
  * (the app's, one URL per page) sits on the left with a box around every field's place on it; the fields sit on the
  * right, each with the extracted value, how confident the extraction was, and Accept / Correct / Reject. The active
  * field's box is highlighted and the page view follows it – to its page, scrolled so the box is in view. A
- * correction keeps the extracted value beside the new one ("was 1,204.00"). Standard puts the header on the gray tray
- * above the white card; Clean drops the tray: one white card, the header its first row and the progress and Confirm
- * its last.
+ * correction keeps the extracted value beside the new one ("was 1,204.00"). One white card, the header its
+ * first row and the progress and Confirm its last.
  *
  *   <tc-extraction-review heading="Invoice INV-2041" .pages=${pages} .fields=${fields}></tc-extraction-review>
  *
@@ -86,7 +85,7 @@ const STATUS_TEXT: Record<ExtractionFieldStatus, string> = { pending: "To review
 /** The columns of a row: the field, then its three buttons */
 const COLS = 4;
 
-/* ---------- Icons: 24px line glyphs – thinner in Clean ---------- */
+/* ---------- Icons: 24px line glyphs ---------- */
 
 const glyph = (d: string, className = "") =>
   html`<svg viewBox="0 0 24 24" class=${["ui-xrev__glyph", className].filter(Boolean).join(" ")} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
@@ -543,7 +542,6 @@ export class TcExtractionReview extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: scanIcon,
       title: this.heading,
@@ -553,38 +551,15 @@ export class TcExtractionReview extends TcElement {
     const body = html`<div class="ui-xrev__body">${this.renderPage()}${this.renderFields()}</div>`;
     const foot = this.renderFoot();
     return html`
-      ${clean ? html`<div class="ui-xrev__card">${head}${body}${foot}</div>` : html`${head}<div class="ui-xrev__card">${body}</div>${foot}`}
+      ${html`<div class="ui-xrev__card">${head}${body}${foot}</div>`}
       <span class="ui-xrev__sr" id=${`${this.uid}-keys`}>A accept, R reject, Enter correct, arrows move between fields</span>
       <span class="ui-xrev__sr" role="status">${this.said}</span>
     `;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the progress and Confirm sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="xrev"] {
-  /* The page view's height, and the well behind the page */
-  --tc-extraction-review-height: 440px;
-  --tc-extraction-review-height-narrow: 260px;
-  --tc-extraction-review-well: var(--tc-surface-well);
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 880px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card, the last row holds the progress */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="xrev"] {
+/* One white card, the last row holds the progress */
+[data-ui="xrev"] {
   --tc-extraction-review-height: 420px;
   --tc-extraction-review-height-narrow: 260px;
   --tc-extraction-review-well: var(--tc-fill-subtle);
@@ -608,13 +583,10 @@ export class TcExtractionReview extends TcElement {
 :where([data-ui="xrev"]) svg { display: block; flex: none; }
 [data-ui="xrev"] button:focus-visible, .ui-xrev__cell:focus-visible, .ui-xrev__viewport:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-xrev__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xrev__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-xrev__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-/* The white card */
-:where([data-look="standard"], [data-look="standard"] *).ui-xrev__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xrev__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-/* ----- The header (cardHead): on the tray in Standard, the card's first row in Clean; the source is its quiet line ----- */
-:where([data-look="clean"], [data-look="clean"] *).ui-xrev__card > .tc-head + .ui-xrev__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-xrev__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-xrev__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+/* ----- The header (cardHead): the card's first row; the source is its quiet line ----- */
+.ui-xrev__card > .tc-head + .ui-xrev__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-xrev__source { display: inline-flex; align-items: center; gap: var(--tc-space-1); max-width: 100%; min-width: 0; overflow: hidden; vertical-align: top; }
 .ui-xrev__source > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-xrev__source .ui-xrev__glyph { width: 14px; height: 14px; }
@@ -645,18 +617,17 @@ export class TcExtractionReview extends TcElement {
 .ui-xrev__fields { min-width: 0; max-height: calc(var(--tc-extraction-review-height) + 36px); overflow: auto; overscroll-behavior: contain; }
 .ui-xrev__grid { display: grid; padding: var(--tc-space-1-5); }
 .ui-xrev__row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); align-items: start; gap: var(--tc-space-0-5); padding: var(--tc-space-1); border-radius: var(--tc-radius-lg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xrev__row { border-radius: var(--tc-radius-md); }
+.ui-xrev__row { border-radius: var(--tc-radius-md); }
 .ui-xrev__row:hover { background: var(--tc-fill-subtle); }
 .ui-xrev__row[data-active] { background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xrev__row[data-active] { background: var(--tc-accent-subtle); }
+.ui-xrev__row[data-active] { background: var(--tc-accent-subtle); }
 /* A low-confidence field still to review: a warning rule on its left */
 .ui-xrev__row[data-low]::before { content: ""; position: absolute; left: 0; top: var(--tc-space-2-5); bottom: var(--tc-space-2-5); width: 2px; border-radius: var(--tc-radius-full); background: var(--tc-status-warning-fg); }
 .ui-xrev__cell { display: grid; gap: var(--tc-space-0-5); min-width: 0; padding: var(--tc-space-1) var(--tc-space-2); border-radius: var(--tc-radius-md); outline: none; cursor: default; }
 .ui-xrev__top { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-2); min-width: 0; }
 .ui-xrev__label { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 .ui-xrev__value { overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-xrev__value { font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xrev__value { color: var(--tc-text-strong); }
+.ui-xrev__value { color: var(--tc-text-strong); }
 .ui-xrev__value[data-empty] { font-style: italic; color: var(--tc-text-muted); }
 .ui-xrev__row[data-status="rejected"] .ui-xrev__value { color: var(--tc-text-muted); text-decoration: line-through; }
 .ui-xrev__was { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
@@ -683,9 +654,9 @@ export class TcExtractionReview extends TcElement {
 .ui-xrev__act[data-kind="reject"][aria-pressed="true"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-xrev__row[data-status="corrected"] .ui-xrev__act[data-kind="correct"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-xrev__empty { padding: var(--tc-space-8) var(--tc-space-4); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); text-align: center; }
-/* ----- The tray below the card (Standard) / the card's last row (Clean) ----- */
+/* ----- The card's last row ----- */
 .ui-xrev__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 44px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-3); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-xrev__foot { min-height: 48px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
+.ui-xrev__foot { min-height: 48px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
 .ui-xrev__summary { display: inline-flex; align-items: center; flex-wrap: wrap; column-gap: var(--tc-space-2); min-width: 0; }
 .ui-xrev__summary > span { white-space: nowrap; }
 .ui-xrev__progress { position: relative; flex: none; width: 48px; height: 4px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-strong); }

@@ -100,14 +100,6 @@
      "default": "false",
      "description": "Lanes view: a task's details show Open, which fires tc-open",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -392,6 +384,7 @@
     "via": [
      "agent-tree",
      "internal/controllers",
+     "internal/popover",
      "decision-inbox"
     ]
    },
@@ -447,6 +440,7 @@
     },
     "progressive": false,
     "via": [
+     "internal/popover",
      "agent-lanes"
     ]
    },
@@ -485,7 +479,6 @@
      "agent-tree",
      "internal/base",
      "agent-lanes",
-     "internal/mission",
      "decision-inbox",
      "segmented-control",
      "tokens.css"
@@ -505,6 +498,7 @@
     "progressive": false,
     "via": [
      "agent-tree",
+     "internal/popover",
      "segmented-control"
     ]
    },
@@ -561,6 +555,23 @@
     ]
    },
    {
+    "id": "popover",
+    "name": "Popover API",
+    "bcd": "api.HTMLElement.popover",
+    "versions": {
+     "chrome": "114",
+     "edge": "114",
+     "firefox": "125",
+     "safari": "17",
+     "safari_ios": "18.3"
+    },
+    "progressive": true,
+    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
+    "via": [
+     "internal/popover"
+    ]
+   },
+   {
     "id": "at-property",
     "name": "@property",
     "bcd": "css.at-rules.property",
@@ -610,6 +621,8 @@
     "via": [
      "internal/card-head",
      "internal/kit",
+     "internal/popover",
+     "internal/agent-tree-parts",
      "internal/mission",
      "tokens.css"
     ]
@@ -637,12 +650,14 @@
   "timers": [
    "setInterval, cleared (agent-tree)",
    "setTimeout (agent-tree)",
+   "setTimeout (internal/popover › PopoverController)",
    "setTimeout (agent-lanes)",
    "setTimeout (decision-inbox)",
    "setTimeout (segmented-control)"
   ],
   "frames": [
    "requestAnimationFrame, cancelled (agent-tree)",
+   "requestAnimationFrame, cancelled (internal/popover › PopoverController)",
    "requestAnimationFrame, cancelled (agent-lanes)",
    "requestAnimationFrame, cancelled (segmented-control)"
   ],
@@ -653,6 +668,7 @@
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)",
    "IntersectionObserver (internal/controllers › OnScreenController)",
+   "ResizeObserver (internal/popover › PopoverController)",
    "IntersectionObserver (agent-lanes)",
    "ResizeObserver (segmented-control)"
   ],
@@ -682,6 +698,8 @@
    "reducedMotion": [
     "CSS (agent-tree)",
     "CSS (internal/kit › kitCss)",
+    "CSS (internal/popover › popoverCss)",
+    "CSS (internal/agent-tree-parts › agentTreePartsCss)",
     "CSS (agent-lanes)",
     "CSS (decision-inbox)",
     "CSS (segmented-control)"
@@ -690,7 +708,7 @@
   "windowed": false
  },
  "size": {
-  "min": 161900,
-  "gzip": 40268
+  "min": 153871,
+  "gzip": 42696
  }
 }

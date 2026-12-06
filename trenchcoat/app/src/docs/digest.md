@@ -32,11 +32,10 @@ to do can be ticked off, and any point can cite where it came from as a small ch
 4. **Source** `.ui-dig__source` – where a point came from, as a chip or a link
 5. **Skeleton** `.ui-dig__section--skeleton` – a shimmer in each panel while it summarises
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and the panels as sunken wells. Clean is
-one white card with the header as its first row and the panels outlined with a hairline. Safe to ignore is quieter in
-both. The panels sit two across, then in one column in a narrow container.
+One white card with the header as its first row and the panels outlined with a hairline. Safe to ignore is quieter.
+The panels sit two across, then in one column in a narrow container.
 
 ## Keyboard
 

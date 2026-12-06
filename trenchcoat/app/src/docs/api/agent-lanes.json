@@ -94,14 +94,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -183,7 +175,6 @@
     "--tc-focus-outline",
     "--tc-font-sans",
     "--tc-font-size-2xs",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-size-xs",
@@ -202,7 +193,6 @@
     "--tc-pill-h-lg",
     "--tc-pill-px-lg",
     "--tc-pill-radius",
-    "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-radius-xs",
     "--tc-shadow-overlay",
@@ -214,14 +204,12 @@
     "--tc-space-2",
     "--tc-space-2-5",
     "--tc-space-3",
-    "--tc-space-3-5",
     "--tc-space-4",
     "--tc-status-danger-bg",
     "--tc-status-danger-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
@@ -232,9 +220,7 @@
     "--tc-tooltip-px",
     "--tc-tooltip-py",
     "--tc-tooltip-radius",
-    "--tc-tracking-normal",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-normal"
    ]
   }
  ],
@@ -697,7 +683,7 @@
   "windowed": false
  },
  "size": {
-  "min": 49504,
-  "gzip": 14540
+  "min": 44307,
+  "gzip": 13781
  }
 }

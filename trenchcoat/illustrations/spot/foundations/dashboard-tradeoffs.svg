@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-foundations-dashboard-tradeoffs">
+  <title>Dashboard Design Tradeoffs</title>
+  <defs>
+    <filter id="tcs-foundations-dashboard-tradeoffs-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
+    <style>
+    svg.tcs-foundations-dashboard-tradeoffs:root{color-scheme:light dark}
+    :where(.dark,[data-theme="dark"],[data-tc-theme="dark"]) .tcs-foundations-dashboard-tradeoffs{color-scheme:dark}
+    :where(.light,[data-theme="light"],[data-tc-theme="light"]) .tcs-foundations-dashboard-tradeoffs{color-scheme:light}
+    .tcs-foundations-dashboard-tradeoffs .tile{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#e4e7ec,rgba(255,255,255,0.1))}
+    .tcs-foundations-dashboard-tradeoffs .line{stroke:light-dark(#e6e9ee,#44464d)}
+    .tcs-foundations-dashboard-tradeoffs .sub-box{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#c9ced6,#5c5f67)}
+    .tcs-foundations-dashboard-tradeoffs .mark{fill:light-dark(#dce8fb,#263a5c);stroke:light-dark(#8fb0e8,#6f93d1)}
+    .tcs-foundations-dashboard-tradeoffs .ink{stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-foundations-dashboard-tradeoffs .ink-fill{fill:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-foundations-dashboard-tradeoffs .glow{fill:light-dark(rgba(120,160,230,0.22),rgba(120,160,230,0.11))}
+    </style>
+  </defs>
+  <ellipse class="glow" cx="131" cy="150" rx="30" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-foundations-dashboard-tradeoffs-glow)"/>
+  <rect class="tile" x="30" y="48" width="140" height="96" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
+  <rect class="line" x="56" y="62" width="8" height="68" rx="4" fill="#e6e9ee" stroke="none" style="fill:light-dark(#e6e9ee,#44464d)"/>
+  <rect class="line" x="86" y="62" width="8" height="68" rx="4" fill="#e6e9ee" stroke="none" style="fill:light-dark(#e6e9ee,#44464d)"/>
+  <rect class="line" x="116" y="62" width="8" height="68" rx="4" fill="#e6e9ee" stroke="none" style="fill:light-dark(#e6e9ee,#44464d)"/>
+  <rect class="line" x="146" y="62" width="8" height="68" rx="4" fill="#e6e9ee" stroke="none" style="fill:light-dark(#e6e9ee,#44464d)"/>
+  <circle class="sub-box" cx="60" cy="116" r="10" fill="#ffffff" stroke="#c9ced6" stroke-width="3.5"/>
+  <circle class="mark" cx="90" cy="76" r="10" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5"/>
+  <circle class="mark" cx="120" cy="84" r="10" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5"/>
+  <circle class="mark" cx="150" cy="72" r="10" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5"/>
+  <path class="ink" style="stroke-width:4.5" d="M60 82 V100 M54 94 L60 100 L66 94" fill="none" stroke="#2f5ea8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

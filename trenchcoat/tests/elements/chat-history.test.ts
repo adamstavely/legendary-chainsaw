@@ -9,7 +9,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/chat-history";
-import { TcChatHistory, type ChatContextChange, type ChatContextItem, type ChatConversation, type ChatConversationsChange, type ChatDeleteDetail, type ChatFolder, type ChatValueChange } from "../../src/elements/chat-history";
+import { TcChatHistory, type ChatContextChange, type ChatContextItem, type ChatConversation, type ChatConversationsChange, type ChatDeleteDetail, type ChatFolder, type ChatTagFilterChange, type ChatTagsChange, type ChatValueChange } from "../../src/elements/chat-history";
 import { ChatHistory } from "../../src/elements/react/chat-history";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
@@ -47,19 +47,18 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 const mount = () => fixture<TcChatHistory>(html`<tc-chat-history .conversations=${CHATS} .folders=${FOLDERS} .now=${NOW} value="t1"></tc-chat-history>`);
 
 describe("tc-chat-history", () => {
-  test("the host is the root; Standard puts the card in the tray, Clean is one card; the list is a named tree", async () => {
-    const el = await fixture<TcChatHistory>(html`<tc-chat-history look="standard" .conversations=${CHATS} .folders=${FOLDERS} .now=${NOW} value="t1"></tc-chat-history>`);
+  test("the host is the root, one card; the list is a named tree", async () => {
+    const el = await fixture<TcChatHistory>(html`<tc-chat-history .conversations=${CHATS} .folders=${FOLDERS} .now=${NOW} value="t1"></tc-chat-history>`);
     expect(el.dataset.ui).toBe("chh");
-    expect(el.dataset.look).toBe("standard");
-    expect(el.querySelector(".ui-chh__card .ui-chh__rows")).toBeTruthy();
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-chh__card")).toBeNull();
+    expect(el.querySelector(".ui-chh__rows")).toBeTruthy();
     expect(el.querySelector(":scope > .ui-chh__foot")).toBeTruthy();
     const tree = el.querySelector('[role="tree"]')!;
     expect(document.getElementById(tree.getAttribute("aria-labelledby")!)!.textContent).toBe("Chats");
     expect(el.querySelector(".ui-chh__count")!.textContent).toBe("11");
-    el.look = "clean";
     el.heading = "History";
     await settle();
-    expect(el.querySelector(".ui-chh__card")).toBeNull();
     expect(el.querySelector('.ui-chh__glyph[viewBox="0 0 16 16"]')).toBeTruthy();
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("History");
   });
@@ -440,65 +439,63 @@ describe("tc-chat-history", () => {
     return [...el.querySelectorAll<HTMLElement>(".ui-chh__menu-item")];
   };
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: Load as context – from the menu of a chat with a summary; exactly what's active shows, with Remove`, async () => {
-      const el = await fixture<TcChatHistory>(html`<tc-chat-history look=${look} .conversations=${WITH_SUMMARY} .now=${NOW} value="t1"></tc-chat-history>`);
-      expect(el.querySelector(".ui-chh__ctx")).toBeNull();
-      // No summary, no item
-      expect((await ctxMenu(el, "t2")).map((i) => i.textContent!.trim())).not.toContain("Load as context");
-      key(el.querySelector('[role="menu"]')!, "Escape");
-      await settle();
-      const changes: ChatContextChange[] = [];
-      el.addEventListener("tc-context-change", (e) => changes.push((e as CustomEvent<ChatContextChange>).detail));
-      (await ctxMenu(el, "y1")).find((i) => i.textContent!.trim() === "Load as context")!.click();
-      await settle();
-      expect(changes[0]).toMatchObject({ action: "load", chat: "y1", items: [{ id: "s1", chat: "y1" }, { id: "s2", chat: "y1" }] });
-      expect(el.context.map((c) => `${c.chat}/${c.id}`)).toEqual(["y1/s1", "y1/s2"]);
-      expect(status(el)).toBe("Loaded 2 items from “Summarize the Acme call” as context");
-      const section = el.querySelector<HTMLElement>(".ui-chh__ctx")!;
-      expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent).toBe("In context2");
-      expect(section.querySelector(".ui-chh__ctx-name")!.textContent).toBe("Summarize the Acme call");
-      expect([...section.querySelectorAll(".ui-chh__ctx-item")].map((i) => i.querySelector(".ui-chh__ctx-text")!.textContent)).toEqual(["FindingAcme renews only with SSO", "Next stepSend the SSO timeline"]);
-      // The row says so, and its menu now offers Remove
-      expect(row(el, "c:y1").getAttribute("aria-label")).toBe("Summarize the Acme call, loaded as context");
-      expect(row(el, "c:y1").querySelector(".ui-chh__ctx-mark")).toBeTruthy();
-      expect((await ctxMenu(el, "y1")).map((i) => i.textContent!.trim())).toContain("Remove from context");
-      key(el.querySelector('[role="menu"]')!, "Escape");
-      await settle();
-      // A second chat adds to it
-      (await ctxMenu(el, "w1")).find((i) => i.textContent!.trim() === "Load as context")!.click();
-      await settle();
-      expect(el.context.map((c) => c.id)).toEqual(["s1", "s2", "o1"]);
-      expect(el.querySelectorAll(".ui-chh__ctx-src")).toHaveLength(2);
-      // Remove one item: focus moves to the next Remove
-      const removes = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-chh__ctx-remove")];
-      expect(removes().map((b) => b.getAttribute("aria-label"))).toEqual([
-        "Remove “Summarize the Acme call” from context",
-        "Remove “Acme renews only with SSO” from context",
-        "Remove “Send the SSO timeline” from context",
-        "Remove “Plan the offsite” from context",
-        "Remove “Book the venue” from context",
-      ]);
-      removes()[1].focus();
-      removes()[1].click();
-      await settle();
-      expect(changes.at(-1)).toMatchObject({ action: "remove", chat: "y1", items: [{ id: "s1" }] });
-      expect(el.context.map((c) => c.id)).toEqual(["s2", "o1"]);
-      expect(status(el)).toBe("Removed “Acme renews only with SSO” from context");
-      expect(document.activeElement).toBe(removes()[1]);
-      // Remove a whole chat's items
-      removes()[2].click();
-      await settle();
-      expect(el.context.map((c) => c.id)).toEqual(["s2"]);
-      expect(status(el)).toBe("Removed “Plan the offsite” from context");
-      // The last one: focus goes back to the list
-      removes()[1].focus();
-      removes()[1].click();
-      await settle();
-      expect(el.querySelector(".ui-chh__ctx")).toBeNull();
-      expect(document.activeElement?.classList.contains("ui-chh__row")).toBe(true);
-    });
-  }
+  test(`Load as context – from the menu of a chat with a summary; exactly what's active shows, with Remove`, async () => {
+    const el = await fixture<TcChatHistory>(html`<tc-chat-history .conversations=${WITH_SUMMARY} .now=${NOW} value="t1"></tc-chat-history>`);
+    expect(el.querySelector(".ui-chh__ctx")).toBeNull();
+    // No summary, no item
+    expect((await ctxMenu(el, "t2")).map((i) => i.textContent!.trim())).not.toContain("Load as context");
+    key(el.querySelector('[role="menu"]')!, "Escape");
+    await settle();
+    const changes: ChatContextChange[] = [];
+    el.addEventListener("tc-context-change", (e) => changes.push((e as CustomEvent<ChatContextChange>).detail));
+    (await ctxMenu(el, "y1")).find((i) => i.textContent!.trim() === "Load as context")!.click();
+    await settle();
+    expect(changes[0]).toMatchObject({ action: "load", chat: "y1", items: [{ id: "s1", chat: "y1" }, { id: "s2", chat: "y1" }] });
+    expect(el.context.map((c) => `${c.chat}/${c.id}`)).toEqual(["y1/s1", "y1/s2"]);
+    expect(status(el)).toBe("Loaded 2 items from “Summarize the Acme call” as context");
+    const section = el.querySelector<HTMLElement>(".ui-chh__ctx")!;
+    expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent).toBe("In context2");
+    expect(section.querySelector(".ui-chh__ctx-name")!.textContent).toBe("Summarize the Acme call");
+    expect([...section.querySelectorAll(".ui-chh__ctx-item")].map((i) => i.querySelector(".ui-chh__ctx-text")!.textContent)).toEqual(["FindingAcme renews only with SSO", "Next stepSend the SSO timeline"]);
+    // The row says so, and its menu now offers Remove
+    expect(row(el, "c:y1").getAttribute("aria-label")).toBe("Summarize the Acme call, loaded as context");
+    expect(row(el, "c:y1").querySelector(".ui-chh__ctx-mark")).toBeTruthy();
+    expect((await ctxMenu(el, "y1")).map((i) => i.textContent!.trim())).toContain("Remove from context");
+    key(el.querySelector('[role="menu"]')!, "Escape");
+    await settle();
+    // A second chat adds to it
+    (await ctxMenu(el, "w1")).find((i) => i.textContent!.trim() === "Load as context")!.click();
+    await settle();
+    expect(el.context.map((c) => c.id)).toEqual(["s1", "s2", "o1"]);
+    expect(el.querySelectorAll(".ui-chh__ctx-src")).toHaveLength(2);
+    // Remove one item: focus moves to the next Remove
+    const removes = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-chh__ctx-remove")];
+    expect(removes().map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Remove “Summarize the Acme call” from context",
+      "Remove “Acme renews only with SSO” from context",
+      "Remove “Send the SSO timeline” from context",
+      "Remove “Plan the offsite” from context",
+      "Remove “Book the venue” from context",
+    ]);
+    removes()[1].focus();
+    removes()[1].click();
+    await settle();
+    expect(changes.at(-1)).toMatchObject({ action: "remove", chat: "y1", items: [{ id: "s1" }] });
+    expect(el.context.map((c) => c.id)).toEqual(["s2", "o1"]);
+    expect(status(el)).toBe("Removed “Acme renews only with SSO” from context");
+    expect(document.activeElement).toBe(removes()[1]);
+    // Remove a whole chat's items
+    removes()[2].click();
+    await settle();
+    expect(el.context.map((c) => c.id)).toEqual(["s2"]);
+    expect(status(el)).toBe("Removed “Plan the offsite” from context");
+    // The last one: focus goes back to the list
+    removes()[1].focus();
+    removes()[1].click();
+    await settle();
+    expect(el.querySelector(".ui-chh__ctx")).toBeNull();
+    expect(document.activeElement?.classList.contains("ui-chh__row")).toBe(true);
+  });
 
   test("Load as context is cancelable: controlled, nothing changes until the app passes `context` back", async () => {
     const el = await fixture<TcChatHistory>(html`<tc-chat-history .conversations=${WITH_SUMMARY} .now=${NOW}></tc-chat-history>`);
@@ -545,10 +542,10 @@ describe("tc-chat-history", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: no violations in either look (${theme}), with search marks, the menu and Undo showing`, async () => {
+    test(`axe: no violations (${theme}), with search marks, the menu and Undo showing`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-chat-history .conversations=${WITH_SUMMARY} .folders=${FOLDERS} .now=${NOW} value="t1" .context=${SUMMARY.map((x) => ({ ...x, chat: "y1" }))}></tc-chat-history>
-        <tc-chat-history look="clean" heading="Clean chats" .context=${SUMMARY.map((x) => ({ ...x, chat: "y1" }))} .conversations=${WITH_SUMMARY} .folders=${FOLDERS} .now=${NOW} value="t2"></tc-chat-history>
+        <tc-chat-history heading="Clean chats" .context=${SUMMARY.map((x) => ({ ...x, chat: "y1" }))} .conversations=${WITH_SUMMARY} .folders=${FOLDERS} .now=${NOW} value="t2"></tc-chat-history>
       </div>`);
       const [a, b] = [...wrap.querySelectorAll<TcChatHistory>("tc-chat-history")];
       row(a, "c:t2").focus();
@@ -566,6 +563,248 @@ describe("tc-chat-history", () => {
     });
 });
 
+describe("tc-chat-history: content search and tags", () => {
+  const TAGGED: ChatConversation[] = [
+    { id: "a", title: "Acme renewal", updatedAt: NOW - 1000, tags: ["Customers", "Q4"], messages: ["Renewal depends on SSO"] },
+    { id: "b", title: "Kafka lag", updatedAt: NOW - 2000, tags: ["Engineering"], messages: ["The consumer group rebalanced after the deploy", "SSO is unrelated"] },
+    { id: "c", title: "Offsite plan", updatedAt: NOW - 3000, messages: ["Lisbon in May, the venue confirmed the dates and asked about SSO badges for the guests"] },
+    { id: "d", title: "SSO rollout", updatedAt: NOW - 4000, tags: ["Engineering", "Q4", "Security"] },
+  ];
+  const mountTagged = (extra = html``) =>
+    fixture<TcChatHistory>(html`<tc-chat-history .conversations=${TAGGED} .now=${NOW} .tags=${["Q4"]}>${extra}</tc-chat-history>`);
+  const search = async (el: TcChatHistory, q: string) => {
+    const input = el.querySelector<HTMLInputElement>(".ui-chh__input")!;
+    input.value = q;
+    input.dispatchEvent(new Event("input"));
+    await settle();
+  };
+  /** A row's accessible name: its aria-label, else its text without the hidden parts */
+  const name = (r: Element) => {
+    const label = r.getAttribute("aria-label");
+    if (label) return label;
+    const copy = r.cloneNode(true) as Element;
+    copy.querySelectorAll('[aria-hidden="true"]').forEach((x) => x.remove());
+    return copy.textContent!.replace(/\s+/g, " ").trim();
+  };
+  const names = (el: Element) => [...el.querySelectorAll(".ui-chh__item")].map(name);
+  const chips = (el: Element) => [...el.querySelectorAll<HTMLElement>('.ui-chh__tagbar [role="radio"]')];
+
+  test("a title match stays in its group; chats matched by a message follow under Messages, with the match marked", async () => {
+    const el = await mountTagged();
+    await search(el, "sso");
+    expect(heads(el)).toEqual(["Today 1", "Messages 3"]);
+    expect(names(el)[0]).toBe("SSO rollout, tagged Engineering, Q4, Security");
+    expect(row(el, "c:d").hasAttribute("aria-label")).toBe(false);
+    const hit = row(el, "c:a");
+    expect(hit.dataset.hit).toBe("");
+    expect(name(hit)).toBe("Acme renewal, message: Renewal depends on SSO, tagged Customers, Q4");
+    expect(hit.querySelector(".ui-chh__hit-text mark")!.textContent).toBe("SSO");
+    expect(hit.querySelector(".ui-chh__hit-from")!.textContent).toBe("Acme renewal");
+    // A long message starts a few words before the match, with an ellipsis
+    expect(row(el, "c:c").querySelector(".ui-chh__hit-text")!.textContent!.startsWith("…")).toBe(true);
+    expect(status(el)).toBe("4 chats match");
+    // Enter on a message match opens its chat
+    const values: (string | null)[] = [];
+    el.addEventListener("tc-value-change", (e) => values.push((e as CustomEvent<ChatValueChange>).detail.value));
+    hit.focus();
+    key(hit, "Enter");
+    expect(values).toEqual(["a"]);
+  });
+
+  test("tc-search is cancelable: prevented, the page's messageHits are shown instead of searching `messages`", async () => {
+    const el = await mountTagged();
+    const queries: string[] = [];
+    el.addEventListener("tc-search", (e) => {
+      queries.push((e as CustomEvent<{ query: string }>).detail.query);
+      e.preventDefault();
+    });
+    await search(el, "venue");
+    expect(queries).toEqual(["venue"]);
+    expect(el.querySelector(".ui-chh__hit")).toBeNull();
+    el.messageHits = [{ chat: "b", text: "We picked the venue last week" }];
+    await settle();
+    expect(heads(el)).toEqual(["Messages 1"]);
+    expect(row(el, "c:b").querySelector(".ui-chh__hit-text mark")!.textContent).toBe("venue");
+    expect(status(el)).toBe("1 chat match");
+  });
+
+  test("tags show as pills (two, then +N); the tag filter narrows the list, moves with the arrows and is cancelable", async () => {
+    const el = await mountTagged();
+    const pills = [...row(el, "c:d").querySelectorAll(".ui-chh__tag")].map((t) => t.textContent);
+    expect(pills).toEqual(["Engineering", "Q4", "+1"]);
+    // `tags` first, then the rest by name
+    expect(chips(el).map((c) => c.textContent)).toEqual(["All", "Q4", "Customers", "Engineering", "Security"]);
+    expect(el.querySelector('.ui-chh__tagbar')!.getAttribute("aria-label")).toBe("Filter by tag");
+    expect(chips(el).filter((c) => c.tabIndex === 0)).toHaveLength(1);
+    const picked: (string | null)[] = [];
+    el.addEventListener("tc-tag-filter-change", (e) => picked.push((e as CustomEvent<ChatTagFilterChange>).detail.tagFilter));
+    chips(el)[0].focus();
+    key(chips(el)[0], "ArrowRight");
+    await settle();
+    expect(el.tagFilter).toBe("Q4");
+    expect(picked).toEqual(["Q4"]);
+    expect(document.activeElement).toBe(chips(el)[1]);
+    expect(names(el).map((t) => t.split(",")[0])).toEqual(["Acme renewal", "SSO rollout"]);
+    expect(heads(el)).toEqual(["Today 2"]);
+    expect(status(el)).toBe("2 chats match");
+    // Search and tag together
+    await search(el, "acme");
+    expect(names(el).map((t) => t.split(",")[0])).toEqual(["Acme renewal"]);
+    await search(el, "");
+    // Controlled: prevented, the filter stays
+    el.addEventListener("tc-tag-filter-change", (e) => e.preventDefault(), { once: true });
+    chips(el)[4].click();
+    await settle();
+    expect(el.tagFilter).toBe("Q4");
+    el.tagFilter = "Security";
+    await settle();
+    expect(names(el).map((t) => t.split(",")[0])).toEqual(["SSO rollout"]);
+    el.tagFilter = "Nothing";
+    await settle();
+    expect(el.querySelector(".ui-chh__empty")!.textContent).toBe("No chats tagged “Nothing”");
+  });
+
+  test("no tags anywhere: no tag filter", async () => {
+    const el = await mount();
+    expect(el.querySelector(".ui-chh__tagbar")).toBeNull();
+  });
+
+  test("the menu ticks tags on and off and adds new ones; tc-tags-change is cancelable", async () => {
+    const el = await mountTagged();
+    const changes: ChatTagsChange[] = [];
+    el.addEventListener("tc-tags-change", (e) => changes.push((e as CustomEvent<ChatTagsChange>).detail));
+    row(el, "c:c").focus();
+    key(row(el, "c:c"), "ContextMenu");
+    await settle();
+    const group = el.querySelector('.ui-chh__menu [role="group"][aria-label="Tags"]')!;
+    const boxes = [...group.querySelectorAll<HTMLElement>('[role="menuitemcheckbox"]')];
+    expect(boxes.map((b) => [b.textContent!.trim(), b.getAttribute("aria-checked")])).toEqual([
+      ["Q4", "false"],
+      ["Customers", "false"],
+      ["Engineering", "false"],
+      ["Security", "false"],
+    ]);
+    boxes[0].click();
+    await settle();
+    expect(changes).toEqual([{ id: "c", tags: ["Q4"] }]);
+    expect(el.conversations.find((c) => c.id === "c")!.tags).toEqual(["Q4"]);
+    expect(status(el)).toBe("Tagged “Offsite plan” Q4");
+    expect(focused()).toBe("c:c");
+    // Add tag…: a field in the row; Enter adds it, focus back on the row
+    key(row(el, "c:c"), "ContextMenu");
+    await settle();
+    const add = [...el.querySelectorAll<HTMLElement>(".ui-chh__menu-item")].find((b) => b.textContent!.includes("Add tag"))!;
+    add.click();
+    await settle();
+    const field = el.querySelector<HTMLInputElement>(".ui-chh__rename")!;
+    expect(field.getAttribute("aria-label")).toBe("Add tag");
+    expect(document.activeElement).toBe(field);
+    field.value = "Travel";
+    field.dispatchEvent(new Event("input"));
+    key(field, "Enter");
+    await settle();
+    expect(el.conversations.find((c) => c.id === "c")!.tags).toEqual(["Q4", "Travel"]);
+    expect(focused()).toBe("c:c");
+    // Untick, prevented: the tags stay
+    el.addEventListener("tc-tags-change", (e) => e.preventDefault(), { once: true });
+    key(row(el, "c:c"), "ContextMenu");
+    await settle();
+    const q4 = [...el.querySelectorAll<HTMLElement>('[role="menuitemcheckbox"]')].find((b) => b.textContent!.includes("Q4"))!;
+    expect(q4.getAttribute("aria-checked")).toBe("true");
+    q4.click();
+    await settle();
+    expect(el.conversations.find((c) => c.id === "c")!.tags).toEqual(["Q4", "Travel"]);
+    // Escape in the field cancels
+    key(row(el, "c:c"), "ContextMenu");
+    await settle();
+    [...el.querySelectorAll<HTMLElement>(".ui-chh__menu-item")].find((b) => b.textContent!.includes("Add tag"))!.click();
+    await settle();
+    const again = el.querySelector<HTMLInputElement>(".ui-chh__rename")!;
+    again.value = "Nope";
+    again.dispatchEvent(new Event("input"));
+    key(again, "Escape");
+    await settle();
+    expect(el.conversations.find((c) => c.id === "c")!.tags).toEqual(["Q4", "Travel"]);
+  });
+
+  test("React wrapper: an uncontrolled tag filter survives a re-render; onTagsChange and searchMessages are called", async () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    const filters: (string | null)[] = [];
+    const searched: string[] = [];
+    let bump = () => {};
+    function App() {
+      const [n, setN] = React.useState(0);
+      bump = () => setN((x) => x + 1);
+      return React.createElement(ChatHistory, {
+        defaultConversations: TAGGED,
+        now: NOW,
+        onTagFilterChange: (t) => void filters.push(t),
+        searchMessages: (q) => void searched.push(q),
+        messageHits: searched.length ? [{ chat: "d", text: "nothing here" }] : undefined,
+        "data-n": n,
+      } as React.ComponentProps<typeof ChatHistory>);
+    }
+    await act(async () => root.render(React.createElement(App)));
+    await settle();
+    const el = host.querySelector<TcChatHistory>("tc-chat-history")!;
+    chips(el)[2].click();
+    await settle();
+    await act(async () => bump());
+    await settle();
+    expect(filters).toEqual(["Engineering"]);
+    expect(el.tagFilter).toBe("Engineering");
+    await search(el, "deploy");
+    expect(searched).toEqual(["deploy"]);
+    // The page searches: `messages` aren't searched by the element
+    expect(el.querySelector(".ui-chh__hit")).toBeNull();
+    await act(async () => root.unmount());
+  });
+
+  test("React wrapper: a controlled tag filter stays until the parent changes it", async () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    let set: (t: string | null) => void = () => {};
+    const asked: (string | null)[] = [];
+    function App() {
+      const [tag, setTag] = React.useState<string | null>("Q4");
+      set = setTag;
+      return React.createElement(ChatHistory, { defaultConversations: TAGGED, now: NOW, tagFilter: tag, onTagFilterChange: (t) => void asked.push(t) } as React.ComponentProps<typeof ChatHistory>);
+    }
+    await act(async () => root.render(React.createElement(App)));
+    await settle();
+    const el = host.querySelector<TcChatHistory>("tc-chat-history")!;
+    chips(el)[0].click();
+    await settle();
+    expect(asked).toEqual([null]);
+    expect(el.tagFilter).toBe("Q4");
+    await act(async () => set(null));
+    await settle();
+    expect(el.tagFilter).toBeNull();
+    await act(async () => root.unmount());
+  });
+
+  for (const theme of ["light", "dark"])
+    test(`axe: no violations (${theme}) with tags, the tag filter, message matches and the tag menu`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
+        <tc-chat-history .conversations=${TAGGED} .now=${NOW} value="a"></tc-chat-history>
+        <tc-chat-history heading="Clean chats" .conversations=${TAGGED} .now=${NOW} value="b" tag-filter="Q4"></tc-chat-history>
+      </div>`);
+      const [a, b] = [...wrap.querySelectorAll<TcChatHistory>("tc-chat-history")];
+      await search(a, "sso");
+      row(b, "c:d").focus();
+      key(row(b, "c:d"), "ContextMenu");
+      await settle();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+});
+
 /* Agent sessions – what Session List did: status, unread, branch and detail, grouping by project or status, Archive */
 describe("tc-chat-history – agent sessions", () => {
   const M = 60_000;
@@ -578,12 +817,11 @@ describe("tc-chat-history – agent sessions", () => {
   ];
   const labels = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chh__head-row")].map((h) => h.querySelector(".ui-chh__group-label")!.textContent);
   const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chh__item")].map((r) => r.dataset.key!.slice(2));
-  const make = (look: "standard" | "clean" = "standard", by = "project") =>
-    fixture<TcChatHistory>(html`<tc-chat-history look=${look} group-by=${by} archivable .conversations=${SESSIONS} .now=${NOW}></tc-chat-history>`);
+  const make = (by = "project") =>
+    fixture<TcChatHistory>(html`<tc-chat-history group-by=${by} archivable .conversations=${SESSIONS} .now=${NOW}></tc-chat-history>`);
 
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: group-by="project" – Pinned, then projects A–Z, then Other; newest first`, async () => {
-      const el = await make(look);
+  test(`group-by="project" – Pinned, then projects A–Z, then Other; newest first`, async () => {
+      const el = await make();
       expect(el.groupBy).toBe("project");
       expect(labels(el)).toEqual(["Pinned", "facility-reports", "sample-tracker", "Other"]);
       expect(ids(el)).toEqual(["c", "d", "b", "a", "e"]);
@@ -591,7 +829,7 @@ describe("tc-chat-history – agent sessions", () => {
     });
 
   test('group-by="status" and "folder"; "date" is the default', async () => {
-    const el = await make("standard", "status");
+    const el = await make("status");
     expect(labels(el)).toEqual(["Pinned", "Needs you", "Running", "Failed", "Idle"]);
     el.groupBy = "folder";
     el.folders = [{ id: "f", label: "Lab" }];
@@ -691,10 +929,10 @@ describe("tc-chat-history – agent sessions", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe (${theme}): sessions with status, unread and second lines, in both looks`, async () => {
+    test(`axe (${theme}): sessions with status, unread and second lines`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-chat-history group-by="project" archivable .conversations=${SESSIONS} .now=${NOW} value="b"></tc-chat-history>
-        <tc-chat-history look="clean" group-by="status" heading="Sessions" archivable .conversations=${SESSIONS} .now=${NOW} value="a"></tc-chat-history>
+        <tc-chat-history group-by="status" heading="Sessions" archivable .conversations=${SESSIONS} .now=${NOW} value="a"></tc-chat-history>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

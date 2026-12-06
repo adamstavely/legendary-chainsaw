@@ -12,7 +12,7 @@ import { clamp } from "./internal/util";
  * side of the line, the edit on the other. For checking what an AI edit changed – a retouched photo, a cleaned-up
  * chart, an upscale. The divider is a slider: drag it (or press anywhere in the frame and drag), or focus it and use
  * the arrow keys. `orientation="vertical"` stacks them – the original above, the edit below. Side by side puts the two
- * in columns instead, labelled. Standard puts the header on the gray tray above the white card; Clean is one card.
+ * in columns instead, labelled. One card.
  *
  *   <tc-before-after .beforeImage=${{ src: "chart.png", alt: "Bar chart, original" }}
  *                    .afterImage=${{ src: "chart-edit.png", alt: "Bar chart, edited" }}></tc-before-after>
@@ -242,7 +242,6 @@ export class TcBeforeAfter extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const side = this.mode === "side-by-side";
     const toggle = this.hideMode
       ? nothing
@@ -252,36 +251,15 @@ export class TcBeforeAfter extends TcElement {
     const head = cardHead({ icon: splitIcon, title: this.heading, id: `${this.uid}-title`, subtitle: this.description, aside: toggle });
     const body = html`<div class="ui-bfa__body">${side ? this.renderSideBySide() : this.renderSlider()}</div>`;
     return html`
-      ${clean ? html`<div class="ui-bfa__card">${head}${body}</div>` : html`${head}<div class="ui-bfa__card">${body}</div>`}
+      ${html`<div class="ui-bfa__card">${head}${body}</div>`}
       <span class="ui-bfa__sr" id=${`${this.uid}-divider`}>Divider between ${this.beforeLabel.toLowerCase()} and ${this.afterLabel.toLowerCase()}</span>
       <span class="ui-bfa__sr" id=${`${this.uid}-keys`}>Arrow keys move it, with Shift by 10%; Home and End go all the way</span>
     `;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bfa"] {
-  /* The divider's handle */
-  --tc-before-after-handle: 32px;
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 760px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bfa"] {
+/* One white card */
+[data-ui="bfa"] {
   --tc-before-after-handle: 30px;
   box-sizing: border-box;
   container-type: inline-size;
@@ -303,9 +281,8 @@ export class TcBeforeAfter extends TcElement {
 :where([data-ui="bfa"]) svg { display: block; flex: none; }
 [data-ui="bfa"] button:focus-visible, .ui-bfa__handle:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-bfa__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bfa__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bfa__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bfa__card > .tc-head + .ui-bfa__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-bfa__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-bfa__card > .tc-head + .ui-bfa__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* Side by side: a toggle in the header */
 .ui-bfa__mode { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); color: var(--tc-action-ghost-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-bfa__mode svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }

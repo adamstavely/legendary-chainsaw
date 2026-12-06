@@ -11,8 +11,7 @@ import { safeUrl } from "./internal/safe-url";
  * masks it; the element shows what it's given) – and a way to ask a person to look at it again ("Request review").
  *   · layout="inline" sits in a thread where the content would have been: a card, the changes folded away
  *   · layout="banner" runs across the top of a view: one tinted row, the changes opening under it
- * Standard: a white card on the gray tray, the buttons on the tray below it (inline); a toned band (banner). Clean:
- * one quiet white card with the tone as a thin rule.
+ * Inline: one quiet white card with the tone as a thin rule; banner: a toned band.
  *
  *   <tc-guardrail-notice action="redacted" policy="Personal data" reason="The reply quoted a customer's card number."></tc-guardrail-notice>
  *
@@ -213,9 +212,8 @@ export class TcGuardrailNotice extends TcElement {
       </div>
       ${close}
     </div>`;
-    const clean = this.resolvedLook === "clean";
     const card = html`${head}${reason}${this.renderChanges()}`;
-    return html`${clean ? html`<div class="ui-grn__card">${card}${this.renderActions()}</div>` : html`<div class="ui-grn__card">${card}</div>${this.renderActions()}`}${status}`;
+    return html`${html`<div class="ui-grn__card">${card}${this.renderActions()}</div>`}${status}`;
   }
 
   static override css = /* css */ `
@@ -223,25 +221,8 @@ export class TcGuardrailNotice extends TcElement {
 [data-ui="grn"] { --tc-guardrail-notice-icon: 28px; --tc-guardrail-notice-fg: var(--tc-status-danger-fg); --tc-guardrail-notice-bg: var(--tc-status-danger-bg); --tc-guardrail-notice-border: var(--tc-status-danger-border); }
 [data-ui="grn"][action="redacted"] { --tc-guardrail-notice-fg: var(--tc-status-warning-fg); --tc-guardrail-notice-bg: var(--tc-status-warning-bg); --tc-guardrail-notice-border: var(--tc-status-warning-border); }
 [data-ui="grn"][action="rewritten"] { --tc-guardrail-notice-fg: var(--tc-status-info-fg); --tc-guardrail-notice-bg: var(--tc-status-info-bg); --tc-guardrail-notice-border: var(--tc-status-info-border); }
-/* Standard, inline: a gray tray holding a white card; the buttons sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="grn"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 520px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean, inline: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="grn"] {
+/* Inline: one quiet white card */
+[data-ui="grn"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -263,20 +244,18 @@ export class TcGuardrailNotice extends TcElement {
 [data-ui="grn"] p { margin: 0; }
 [data-ui="grn"] [hidden] { display: none !important; }
 .ui-grn__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-grn__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-grn__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .ui-grn__glyph.ui-grn__small { width: 12px; height: 12px; }
 /* ----- The card ----- */
 .ui-grn__card { min-width: 0; animation: ui-grn-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-grn__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__card { position: relative; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-/* Clean: the tone as a thin rule down the left edge */
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--tc-guardrail-notice-fg); opacity: 0.8; }
+.ui-grn__card { position: relative; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+/* The tone as a thin rule down the left edge */
+.ui-grn__card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--tc-guardrail-notice-fg); opacity: 0.8; }
 .ui-grn__head { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-3) var(--tc-space-3) 0 var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__head { padding-left: var(--tc-space-4); }
+.ui-grn__head { padding-left: var(--tc-space-4); }
 .ui-grn__icon { display: grid; flex: none; place-items: center; width: var(--tc-guardrail-notice-icon); height: var(--tc-guardrail-notice-icon); border-radius: var(--tc-radius-md); background: var(--tc-guardrail-notice-bg); color: var(--tc-guardrail-notice-fg); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="grn"] { --tc-guardrail-notice-icon: 24px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__icon { border-radius: var(--tc-radius-sm); background: none; }
+[data-ui="grn"] { --tc-guardrail-notice-icon: 24px; }
+.ui-grn__icon { border-radius: var(--tc-radius-sm); background: none; }
 .ui-grn__titles { display: flex; flex: 1; flex-wrap: wrap; align-items: center; column-gap: var(--tc-space-2); row-gap: var(--tc-space-0-5); min-width: 0; min-height: var(--tc-guardrail-notice-icon); }
 .ui-grn__title { font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); color: var(--tc-title-color); }
 /* The policy: a quiet pill with a shield */
@@ -286,12 +265,11 @@ export class TcGuardrailNotice extends TcElement {
 .ui-grn__close { display: grid; flex: none; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin: calc(var(--tc-space-0-5) * -1) calc(var(--tc-space-1) * -1) 0 0; border-radius: var(--tc-control-radius-sm); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-grn__close:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-grn__reason { padding: var(--tc-space-1-5) var(--tc-space-4) 0 calc(var(--tc-space-3-5) + var(--tc-guardrail-notice-icon) + var(--tc-space-2-5)); font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); color: var(--tc-subtitle-color); text-wrap: pretty; }
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__reason { padding-left: calc(var(--tc-space-4) + var(--tc-guardrail-notice-icon) + var(--tc-space-2-5)); }
-:where([data-look="standard"], [data-look="standard"] *)[layout="inline"] .ui-grn__card:not(:has(> .ui-grn__changes:not([hidden]))) { padding-bottom: var(--tc-space-3); }
+.ui-grn__reason { padding-left: calc(var(--tc-space-4) + var(--tc-guardrail-notice-icon) + var(--tc-space-2-5)); }
 /* ----- What changed: the original and what went out, side by side ----- */
 .ui-grn__changes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tc-space-2); margin-top: var(--tc-space-3); padding: var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); animation: ui-grn-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-grn__side { display: grid; align-content: start; gap: var(--tc-space-1); min-width: 0; padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__side { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
+.ui-grn__side { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
 .ui-grn__side-label { font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; color: var(--tc-text-muted); }
 .ui-grn__text { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-primary); overflow-wrap: anywhere; white-space: pre-wrap; }
 .ui-grn__none { font-style: italic; color: var(--tc-text-muted); }
@@ -300,10 +278,9 @@ export class TcGuardrailNotice extends TcElement {
 .ui-grn__mark[data-mark="added"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 /* Masked personal data: a dark pill, monospaced, so it reads as withheld rather than as text */
 .ui-grn__mark[data-mark="masked"] { background: var(--tc-surface-inverse); white-space: nowrap; font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-on-inverse); }
-/* ----- The buttons: on the tray (Standard), the card's last row (Clean) ----- */
+/* ----- The buttons: the card's last row ----- */
 .ui-grn__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-grn__actions { min-height: 40px; padding: var(--tc-space-1) var(--tc-space-0-5) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__actions { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-2-5); margin-top: var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-grn__actions { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-2-5); margin-top: var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-grn__changes:not([hidden]) + .ui-grn__actions { margin-top: 0 !important; }
 .ui-grn__spacer { flex: 1; }
 .ui-grn__toggle { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -316,9 +293,8 @@ export class TcGuardrailNotice extends TcElement {
 .ui-grn__requested { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-status-success-fg); white-space: nowrap; outline: none; animation: ui-grn-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 /* ----- Banner: one row across the view ----- */
 [layout="banner"] .ui-grn__card { width: 100%; }
-:where([data-look="standard"], [data-look="standard"] *)[layout="banner"] .ui-grn__card { border-radius: var(--tc-radius-xl); background: var(--tc-guardrail-notice-bg); box-shadow: inset 0 0 0 1px var(--tc-guardrail-notice-border); }
 .ui-grn__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--tc-space-2-5); row-gap: var(--tc-space-1); min-width: 0; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-grn__row { padding-left: var(--tc-space-4); }
+.ui-grn__row { padding-left: var(--tc-space-4); }
 .ui-grn__row > .ui-grn__icon { align-self: start; }
 .ui-grn__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-grn__main > .ui-grn__titles { min-height: var(--tc-guardrail-notice-icon); }
@@ -326,19 +302,13 @@ export class TcGuardrailNotice extends TcElement {
 .ui-grn__row > .ui-grn__actions { flex-wrap: nowrap; min-height: 0; margin: 0; padding: 0; border: 0; }
 .ui-grn__row > .ui-grn__actions > .ui-grn__spacer { display: none; }
 .ui-grn__row > .ui-grn__close { grid-column: 4; grid-row: 1; margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="grn"][layout="banner"] { --tc-guardrail-notice-icon: 24px; }
-:where([data-look="standard"], [data-look="standard"] *)[layout="banner"] .ui-grn__icon { background: none; }
-:where([data-look="standard"], [data-look="standard"] *)[layout="banner"] .ui-grn__policy { background: color-mix(in srgb, var(--tc-surface-raised) 70%, transparent); }
-:where([data-look="standard"], [data-look="standard"] *)[layout="banner"] .ui-grn__toggle { color: var(--tc-text-secondary); }
 [layout="banner"] .ui-grn__changes { margin-top: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[layout="banner"] .ui-grn__changes { border-top-color: var(--tc-guardrail-notice-border); }
-:where([data-look="standard"], [data-look="standard"] *)[layout="banner"] .ui-grn__side { background: var(--tc-surface-raised); }
 @keyframes ui-grn-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 /* Narrow: the before and after stack; the reason loses its indent */
 @container (max-width: 440px) {
   .ui-grn__changes { grid-template-columns: minmax(0, 1fr); }
   .ui-grn__reason { padding-left: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-grn__reason { padding-left: var(--tc-space-4); }
+  .ui-grn__reason { padding-left: var(--tc-space-4); }
 }
 /* A narrow banner: the buttons go under the text */
 @container (max-width: 600px) {

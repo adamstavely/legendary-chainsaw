@@ -13,7 +13,7 @@ import type { Row } from "./internal/chart/types";
  * layers reordered inside-out, no y axis). The pointer reads the nearest x across every series; lines draw themselves
  * in and areas rise when the chart comes on screen, and they glide when the data changes.
  *   · one tab stop: arrows move along x, each step read with every series' value there
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-line-chart heading="Median latency" unit=" ms" .data=${[{ x: "2026-03", y: 182 }, …]}></tc-line-chart>
  *   <tc-line-chart heading="Storage by tier" fill="area" .data=${rows} x="month" .y=${["hot", "warm", "cold"]}></tc-line-chart>

@@ -7,6 +7,7 @@ import { linePath, nearestIndex, roundRectPath, type Curve } from "./internal/ch
 import { extent, fitDomain, scaleBand, scaleLinear } from "./internal/chart/scale";
 import { prepSeries, type SeriesModel } from "./internal/chart/series";
 import { stack } from "./internal/chart/stack";
+import { wideTable } from "./internal/chart/table";
 import type { Accessor, Row, TooltipData } from "./internal/chart/types";
 
 /*
@@ -17,7 +18,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * line is read against. Bars grow from the baseline when the chart comes on screen, then the lines draw in; both glide
  * when the data changes.
  *   · one tab stop: arrows move along x, each step read with every series' value there
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-combo-chart heading="Samples and turnaround" .data=${rows} .bars=${["samples"]} .lines=${["hours"]}></tc-combo-chart>
  */
@@ -121,6 +122,13 @@ export class TcComboChart<T = Row> extends TcChartElement<ComboMark, T> {
 
   protected override tableHeader() {
     return "Category";
+  }
+
+  /** The table and CSV with a column per field, bars first – each written for its own axis */
+  protected override tableModel(limit?: number) {
+    const m = this.sm;
+    if (!m.series.length) return super.tableModel(limit);
+    return wideTable({ header: this.tableHeader(), labels: m.labels, series: m.series.map((field) => this.nameOf(field)), values: m.values, text: (v, s) => this.valueText(s, v, this.frame), total: this.shownTotal !== null, limit });
   }
 
   /** Series s's value at k, written for its axis */

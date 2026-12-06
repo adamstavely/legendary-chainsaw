@@ -12,7 +12,7 @@ import { RowWindowController } from "./internal/controllers";
  * icon per kind of file and an optional Git status. Folders come first unless `sort` is off. With `searchable`, "?" then
  * text and Enter asks the page to search inside files. One tab stop: arrows walk the tree, ← and → fold, typing jumps.
  * Long trees render only the rows near the view.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-file-tree .nodes=${fileTreeFromPaths(["src/a.ts", "README.md"])}></tc-file-tree>
  *
@@ -404,17 +404,7 @@ export class TcFileTree extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="ftr"] *, [data-ui="ftr"] *::before, [data-ui="ftr"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ftr"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ftr"] .ui-ftr__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ftr"] {
+[data-ui="ftr"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

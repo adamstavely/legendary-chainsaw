@@ -9,7 +9,7 @@
 Did a change make the agent better or worse – before against after per judge criterion as a dumbbell, the difference and a verdict in words (Better, likely · No clear change · Worse, likely) from the counts, cost and latency, sample sizes, a summing-up line and a segment switch
 
 - **Element:** `<tc-change-impact>`
-- **Size:** 9.1 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 27.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,12 @@ sample sizes and a line that sums it all up. A segment switch reads the same cha
 5. **Examples** `.ui-chi__examples` – buttons for each side's example chats
 6. **Cost and latency** `.ui-chi__metrics` – before → after and the change in %
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card; Clean is one white card. The overall verdict is a pill in
-the header – Better, Worse, Mixed or No clear change. A row's "after" dot and the bar between the dots take
-`--tc-change-impact-better`, `--tc-change-impact-worse` or `--tc-change-impact-same`, beside an arrow and the verdict's
-words. Narrow, each row stacks: name and verdict, the dumbbell, then the numbers and examples.
+One white card. The overall verdict is a pill in the header – Better, Worse, Mixed or No clear change. A row's "after"
+dot and the bar between the dots take `--tc-change-impact-better`, `--tc-change-impact-worse` or
+`--tc-change-impact-same`, beside an arrow and the verdict's words. Narrow, each row stacks: name and verdict, the
+dumbbell, then the numbers and examples.
 
 ## Usage
 
@@ -189,7 +189,6 @@ export class ChangeImpactExample {
 | `z` | `z` | `number` | `1.96` | How many standard errors make a difference "likely" |
 | `currency` | `currency` | `string` | `"USD"` | The currency of `cost` |
 | `locale` | `locale` | `string` | `"en-US"` | Formats numbers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -203,12 +202,12 @@ export class ChangeImpactExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-change-impact-dot` | `10px` | both |
-| `--tc-change-impact-better` | `var(--tc-status-success-solid)` | both |
-| `--tc-change-impact-worse` | `var(--tc-status-danger-solid)` | both |
-| `--tc-change-impact-same` | `var(--tc-text-muted)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-change-impact-dot` | `10px` |
+| `--tc-change-impact-better` | `var(--tc-status-success-solid)` |
+| `--tc-change-impact-worse` | `var(--tc-status-danger-solid)` |
+| `--tc-change-impact-same` | `var(--tc-text-muted)` |
 
 #### Design tokens it reads (58)
 
@@ -406,7 +405,7 @@ status region.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -450,16 +449,15 @@ status region.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.3 KB | 6.4 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 20.2 KB | 6.4 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.5 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 50.2 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **27.9 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 45.1 KB | 14.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -467,13 +465,13 @@ status region.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 142 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of criteria replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 26 ms | criteria: first render, 2,422 nodes; update 6.5 ms |
-| 1,000 items | 143 ms | criteria: first render, 23,797 nodes; update 39 ms |
+| First render | **1.4 ms** | the gallery demo's data, 142 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of criteria replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | criteria: first render, 2,422 nodes; update 4.2 ms |
+| 1,000 items | 135 ms | criteria: first render, 23,797 nodes; update 39 ms |
 
-1,000 items of criteria: 143 ms. It renders every item, so a first render passes 50 ms (a long task) at about 350 items – page or filter longer lists.
+1,000 items of criteria: 135 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

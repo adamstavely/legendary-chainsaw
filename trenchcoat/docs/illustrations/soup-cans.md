@@ -9,7 +9,7 @@
 Three plain soup cans with no labels, standing together at different heights with ridge rings, for items that are there but not yet labelled or sorted
 
 - **Element:** `<tc-soup-cans>`
-- **Size:** 5.8 KB gzip · 17.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.4 KB gzip · 15.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,10 +50,10 @@ or inventory, a pile to work through. The short can in front wobbles a couple of
 2. **Glow** `.ui-sop-glow` – the soft shadow beneath the heap
 3. **Words** `.ui-sop-caption` – optional; none by default
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own, so it takes on whatever it sits on.
 
 ## Usage
 
@@ -141,17 +141,17 @@ export class SoupCansExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-soup-cans-tin` | `light-dark(#e3e9f2, #2f3846)` | both |
-| `--tc-soup-cans-shade` | `light-dark(#cdd7e5, #262d39)` | both |
-| `--tc-soup-cans-lid` | `light-dark(#f1f4f9, #46526a)` | both |
-| `--tc-soup-cans-well` | `light-dark(#dfe6f0, #36404f)` | both |
-| `--tc-soup-cans-edge` | `light-dark(#a7b6cc, #8293ad)` | both |
-| `--tc-soup-cans-ink` | `light-dark(#4a5d7a, #d6dfec)` | both |
-| `--tc-soup-cans-glow` | `light-dark(rgba(130, 150, 190, 0.26), rgba(130, 150, 190, 0.13))` | both |
-| `--tc-soup-cans-soft` | `12px` | both |
-| `--tc-soup-cans-beat` | `3.2s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-soup-cans-tin` | `light-dark(#e3e9f2, #2f3846)` |
+| `--tc-soup-cans-shade` | `light-dark(#cdd7e5, #262d39)` |
+| `--tc-soup-cans-lid` | `light-dark(#f1f4f9, #46526a)` |
+| `--tc-soup-cans-well` | `light-dark(#dfe6f0, #36404f)` |
+| `--tc-soup-cans-edge` | `light-dark(#a7b6cc, #8293ad)` |
+| `--tc-soup-cans-ink` | `light-dark(#4a5d7a, #d6dfec)` |
+| `--tc-soup-cans-glow` | `light-dark(rgba(130, 150, 190, 0.26), rgba(130, 150, 190, 0.13))` |
+| `--tc-soup-cans-soft` | `12px` |
+| `--tc-soup-cans-beat` | `3.2s` |
 
 #### Design tokens it reads (7)
 
@@ -216,7 +216,7 @@ name it without showing anything; the host is then `role="img"`.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -262,15 +262,14 @@ name it without showing anything; the host is then `role="img"`.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 8.4 KB | 3.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **17.2 KB** | **5.9 KB** |
-| With Lit – the first component on a page | 37.0 KB | 12.3 KB |
+| **Added to a page that already has Lit** | **15.8 KB** | **5.4 KB** |
+| With Lit – the first component on a page | 32.0 KB | 11.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -278,9 +277,9 @@ name it without showing anything; the host is then `role="img"`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
-| Typical update | **0.0 ms** | re-render with the same data |
-| First on the page | 3.2 ms | default properties; includes adding its CSS to the document |
+| First render | **0.4 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 2.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

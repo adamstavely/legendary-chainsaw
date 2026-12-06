@@ -206,8 +206,7 @@ export function isbnCard(m: IsbnMatch, c: CardCtx): CardOut {
 export const isbnCss = (p: string) => /* css */ `
 .ui-${p}__book { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--tc-space-3); align-items: start; }
 .ui-${p}__cover { position: relative; display: grid; place-items: center; width: 64px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--tc-radius-xs); background: var(--tc-fill-subtle); color: var(--tc-icon-muted); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-${p}__cover:not([data-loading]) { box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-${p}__cover { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-${p}__cover { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-${p}__cover[data-loading] { background: var(--tc-fill-default); animation: ui-${p}-pulse var(--tc-duration-shimmer) var(--tc-ease-standard) infinite; }
 /* No book to show: a smaller placeholder */
 .ui-${p}__pop:is([data-status="empty"], [data-status="error"]) .ui-${p}__book { grid-template-columns: 40px minmax(0, 1fr); }

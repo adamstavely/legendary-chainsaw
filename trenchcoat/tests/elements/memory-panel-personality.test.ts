@@ -24,10 +24,9 @@ const type = (f: HTMLTextAreaElement, text: string) => {
   f.dispatchEvent(new InputEvent("input", { bubbles: true }));
 };
 
-for (const look of ["standard", "clean"] as const)
-  describe(`tc-memory-panel (${look}) – personality`, () => {
+describe(`tc-memory-panel (clean) – personality`, () => {
     test("a section named by its heading; the tones are a radiogroup; the picked one's sample describes it", async () => {
-      const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=${look} .memories=${[tea]}></tc-memory-panel>`);
+      const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]}></tc-memory-panel>`);
       const section = el.querySelector<HTMLElement>(".ui-mp__persona")!;
       expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent).toBe("How it talks to you");
       const group = section.querySelector('[role="radiogroup"]')!;
@@ -41,7 +40,7 @@ for (const look of ["standard", "clean"] as const)
     });
 
     test("a click or the arrow keys pick a tone and fire tc-tone-change; prevented, it stays", async () => {
-      const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=${look} .memories=${[tea]}></tc-memory-panel>`);
+      const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]}></tc-memory-panel>`);
       const seen: string[] = [];
       let block = false;
       el.addEventListener("tc-tone-change", (e) => {
@@ -75,7 +74,7 @@ for (const look of ["standard", "clean"] as const)
     });
 
     test("instructions: labelled, counted, capped at instructions-max; tc-instructions-change; prevented, they go back", async () => {
-      const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=${look} instructions-max="40" .memories=${[tea]}></tc-memory-panel>`);
+      const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel instructions-max="40" .memories=${[tea]}></tc-memory-panel>`);
       const f = field(el);
       expect(el.querySelector(`label[for="${f.id}"]`)!.textContent).toBe("Anything else it should know about how to answer you?");
       expect(f.maxLength).toBe(40);
@@ -106,7 +105,7 @@ for (const look of ["standard", "clean"] as const)
 
     test("tones replace the defaults; hide-personality leaves the section out", async () => {
       const el = await fixture<TcMemoryPanel>(
-        html`<tc-memory-panel look=${look} tone="brief" .memories=${[tea]} .tones=${[
+        html`<tc-memory-panel tone="brief" .memories=${[tea]} .tones=${[
           { id: "plain", label: "Plain", description: "Everyday words", sample: "Two transfers match." },
           { id: "brief", label: "Brief", description: "As short as it can be", sample: "2 matches." },
         ]}></tc-memory-panel>`,
@@ -149,10 +148,10 @@ test("React: tone and instructions are controllable, and uncontrolled they start
 });
 
 for (const theme of ["light", "dark"] as const)
-  test(`axe (${theme}): personality in both looks`, async () => {
+  test(`axe (${theme}): personality`, async () => {
     const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
       <tc-memory-panel tone="direct" instructions="Lead with the decision." .memories=${[tea]}></tc-memory-panel>
-      <tc-memory-panel look="clean" heading="Clean" tone="thorough" .memories=${[tea]}></tc-memory-panel>
+      <tc-memory-panel heading="Clean" tone="thorough" .memories=${[tea]}></tc-memory-panel>
     </div>`);
     await finish(wrap);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -33,12 +33,12 @@ rescore it.
 5. **Register** `.ui-rrg__table` – score, risk, owner, status and trend, sortable
 6. **Detail** `.ui-rrg__detail` – the mitigation and the likelihood and impact pickers
 
-## Looks
+## Appearance
 
-Standard sets the header and legend on a gray tray above a white card; Clean is one white card with the header as
-its first row. Bands use the theme's status and tone fills. A page can recolour them with `--tc-rrg-low`,
-`--tc-rrg-medium`, `--tc-rrg-high` and `--tc-rrg-critical`, and resize the cells with `--tc-rrg-cell` (44px). Narrow,
-the grid sits above the register; narrower still, the register's rows become cards.
+One white card with the header and legend as its first row. Bands use the theme's status and tone fills. A page can
+recolour them with `--tc-rrg-low`, `--tc-rrg-medium`, `--tc-rrg-high` and `--tc-rrg-critical`, and resize the cells
+with `--tc-rrg-cell` (44px). Narrow, the grid sits above the register; narrower still, the register's rows become
+cards.
 
 ## Keyboard
 

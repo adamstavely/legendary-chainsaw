@@ -38,11 +38,10 @@ everything, and earlier steps stay one click away in the step list.
 10. **Footer** `.ui-chs__footer` – Back, and Next or Go live
 11. **Done** `.ui-chs__done` – "Policy Q&A is live in Team chat"
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Component tokens: `--tc-chs-mark` sizes the step marks and `--tc-chs-glyph` the small icons. Below 480 px the step list
-becomes "Step 2 of 5 · Where" and the hours stack.
+One white card with the header as its first row.
+Component tokens: `--tc-chs-mark` sizes the step marks and `--tc-chs-glyph` the small icons. Below 480 px the step list becomes "Step 2 of 5 · Where" and the hours stack.
 
 ## Keyboard
 

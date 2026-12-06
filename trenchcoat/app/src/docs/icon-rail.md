@@ -27,10 +27,10 @@ A row of icon buttons at the top of a panel. One can be chosen, each has a toolt
 4. **Tooltip** `.ui-irl__tip` – the label, on hover and focus
 5. **Menu** `.ui-irl__menu` – the More menu's list of `.ui-irl__item`
 
-## Looks
+## Appearance
 
-Standard is a white card on the gray tray; Clean is one white card. `bare` drops both. When narrow the row wraps, and the
-buttons keep their size. A page can set `--tc-irl-size`, a button's size, and `--tc-irl-glyph`, its icon's.
+One white card; `bare` drops it. When narrow the row wraps, and the buttons keep their size. A page can set
+`--tc-irl-size`, a button's size, and `--tc-irl-glyph`, its icon's.
 
 ## Keyboard
 

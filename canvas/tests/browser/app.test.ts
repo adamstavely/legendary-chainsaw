@@ -69,13 +69,11 @@ describe("the canvas", () => {
   });
 
   for (const theme of ["Light", "Dark"])
-    for (const look of ["Standard", "Clean"])
-      it(`passes axe in ${theme}, ${look}`, async () => {
-        segment("Theme", theme).click();
-        segment("Look", look).click();
-        await settle();
-        expect(await violations()).toEqual([]);
-      });
+    it(`passes axe in ${theme}`, async () => {
+      segment("Theme", theme).click();
+      await settle();
+      expect(await violations()).toEqual([]);
+    });
 
   it("moves between cards with the arrow keys, one card in the Tab order", async () => {
     const first = currentTitle();

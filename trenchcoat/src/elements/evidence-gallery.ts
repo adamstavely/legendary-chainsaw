@@ -18,7 +18,7 @@ import "./segmented-control";
  *     source – sortable, so "most-cited" or "failed first" is a click
  * The grid and its table sit side by side when there's room, the table under the grid when not. Alt text edited in
  * the grid is kept here until `items` changes, and reported with tc-alt-change.
- * The pieces carry the look: Standard trays and cards, or Clean cards.
+ * The pieces are cards.
  *
  *   <tc-evidence-gallery heading="Evidence" subtitle="Claim 2291" .items=${[…]}></tc-evidence-gallery>
  */
@@ -141,7 +141,6 @@ export class TcEvidenceGallery extends TcElement {
   protected override render() {
     const labels = this.labels;
     const shown = this.shown;
-    const look = this.resolvedLook;
     const tiles: ImageGridTile[] = shown.map((i) => ({
       id: i.id,
       src: i.src,
@@ -160,7 +159,6 @@ export class TcEvidenceGallery extends TcElement {
 
     return html`<div class="ui-evg__bar">
         <tc-segmented-control
-          look=${look}
           aria-label="Show"
           .options=${options}
           .value=${this.filter}
@@ -177,7 +175,6 @@ export class TcEvidenceGallery extends TcElement {
       </div>
       <div class="ui-evg__panes">
         <tc-image-grid
-          look=${look}
           heading=${this.heading}
           .prompt=${this.subtitle}
           .tiles=${tiles}
@@ -187,7 +184,7 @@ export class TcEvidenceGallery extends TcElement {
           fill
           @tc-tiles-change=${this.onTiles}
         ></tc-image-grid>
-        <tc-data-table look=${look} heading="Attestation" readonly .columns=${COLUMNS} .rows=${rows} .tagTones=${tagTones}></tc-data-table>
+        <tc-data-table heading="Attestation" readonly .columns=${COLUMNS} .rows=${rows} .tagTones=${tagTones}></tc-data-table>
       </div>`;
   }
 

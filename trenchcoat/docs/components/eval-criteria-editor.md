@@ -9,7 +9,7 @@
 What an LLM judge asks about each answer – criteria as questions answered pass or fail, on a scale with words at its ends, or with a label, weights shown as each one's share of the score, worked examples, problems in words beside the field, reorder from the keyboard, the assembled judge prompt to copy, and Try on sample
 
 - **Element:** `<tc-eval-criteria-editor>`
-- **Size:** 12.1 KB gzip · 41.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 39.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,11 +62,10 @@ sample" hands the criteria to the page once nothing is wrong.
 6. **Bar** `.ui-ece__bar` – Add criterion, the Judge prompt disclosure, and Try on sample
 7. **Prompt** `.ui-ece__prompt` – the assembled judge prompt with Copy
 
-## Looks
+## Appearance
 
-Standard puts the heading and the count on a gray tray with the criteria on a white card. Clean is one white card with
-hairline dividers and uppercase captions. A criterion with problems after Try gets a red edge, and its problems are
-said in words. Below 520 px the kind and the share bar leave the row, and the fields stack.
+One white card with hairline dividers and uppercase captions. A criterion with problems after Try gets a red edge, and
+its problems are said in words. Below 520 px the kind and the share bar leave the row, and the fields stack.
 
 ## Usage
 
@@ -177,7 +176,6 @@ export class EvalCriteriaEditorExample {
 | `open` | – | `string[] \| undefined` | `undefined` | Ids of the criteria shown open; unset, the first is open |
 | `hideTry` | `hide-try` | `boolean` | `false` | Hides "Try on sample" |
 | `trying` | `trying` | `boolean` | `false` | Shows Try as busy while the page runs the judge |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -389,7 +387,7 @@ labelled block that scrolls.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -436,17 +434,16 @@ labelled block that scrolls.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 30.7 KB | 9.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 30.5 KB | 9.0 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **41.1 KB** | **12.2 KB** |
-| With Lit – the first component on a page | 63.4 KB | 19.4 KB |
+| **Added to a page that already has Lit** | **39.4 KB** | **11.6 KB** |
+| With Lit – the first component on a page | 58.2 KB | 18.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -454,13 +451,13 @@ labelled block that scrolls.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 235 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 235 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of criteria replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | criteria: first render, 6,642 nodes; update 5.4 ms |
-| 1,000 items | 176 ms | criteria: first render, 66,042 nodes; update 33 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | criteria: first render, 6,642 nodes; update 3.8 ms |
+| 1,000 items | 172 ms | criteria: first render, 66,042 nodes; update 33 ms |
 
-1,000 items of criteria: 176 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
+1,000 items of criteria: 172 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

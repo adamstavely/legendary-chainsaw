@@ -9,7 +9,7 @@
 Text that arrives word by word or letter by letter – each piece rises out of a soft blur as it scrolls into view
 
 - **Element:** `<tc-text-reveal>`
-- **Size:** 5.4 KB gzip · 15.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.0 KB gzip · 13.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -152,11 +152,11 @@ export class TextRevealExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-text-reveal-heading-weight` | `bold` | both |
-| `--tc-text-reveal-blur` | `8px` | both |
-| `--tc-text-reveal-rise` | `0.35em` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-text-reveal-heading-weight` | `bold` |
+| `--tc-text-reveal-blur` | `8px` |
+| `--tc-text-reveal-rise` | `0.35em` |
 
 #### Design tokens it reads (5)
 
@@ -237,7 +237,7 @@ shown at once, without the blur or the rise.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -281,15 +281,14 @@ shown at once, without the blur or the rise.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 6.8 KB | 2.9 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **15.2 KB** | **5.5 KB** |
-| With Lit – the first component on a page | 35.8 KB | 12.3 KB |
+| **Added to a page that already has Lit** | **13.7 KB** | **5.0 KB** |
+| With Lit – the first component on a page | 30.9 KB | 11.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -297,11 +296,11 @@ shown at once, without the blur or the rise.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 3.5 ms | default properties; includes adding its CSS to the document |
+| First render | **0.4 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 3.7 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

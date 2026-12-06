@@ -11,7 +11,7 @@ import { prefersReducedMotion as reduced } from "./internal/util";
  *   · a `listbox` named by `label` with one tab stop: ↑ / ↓ move (showing the message), Home / End go to the ends,
  *     Enter or Space jumps; the message in view is the selected option
  *   · the jump is smooth, or instant with reduced motion; while it runs, the rail doesn't follow the scrolling
- * Both looks are the bare rail; ticks are muted and the one in view is the accent colour.
+ * The bare rail; ticks are muted and the one in view is the accent colour.
  *
  *   <tc-chat-minimap .items=${[{ id: "m1", text: "Summarise the audit findings" }, …]} .scrollRoot=${chat}></tc-chat-minimap>
  */
@@ -251,8 +251,7 @@ export class TcChatMinimap extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cmm"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cmm"] {
+[data-ui="cmm"] {
   position: relative;
   display: inline-block;
   box-sizing: border-box;

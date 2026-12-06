@@ -1,7 +1,7 @@
 /*
  * <tc-step-inspector> in real browsers: the step's title and inputs, typed values and mappings from earlier steps,
  * missing inputs in words, the mapping list from the keyboard, Test with sample, the last run's Input and Output tabs,
- * the React wrapper and axe in both looks and both themes.
+ * the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -35,8 +35,8 @@ const RUN: StepRun = { status: "succeeded", duration: "1.4 s", input: { amount: 
 
 const field = (el: Element, id: string) => el.querySelector<HTMLFieldSetElement>(`[data-input="${id}"]`)!;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, composed: true, ...init }));
-const make = (look: "standard" | "clean" = "standard", run: StepRun | null = null) =>
-  fixture<TcStepInspector>(html`<tc-step-inspector look=${look} .step=${STEP} .upstream=${UPSTREAM} .lastRun=${run}></tc-step-inspector>`);
+const make = (run: StepRun | null = null) =>
+  fixture<TcStepInspector>(html`<tc-step-inspector .step=${STEP} .upstream=${UPSTREAM} .lastRun=${run}></tc-step-inspector>`);
 
 describe("tc-step-inspector", () => {
   test("resolveRef and stepInputMissing", () => {
@@ -50,33 +50,31 @@ describe("tc-step-inspector", () => {
     expect(stepInputMissing({ id: "x", label: "X", required: true, source: { kind: "ref", ref: "gone.field" } }, UPSTREAM)).toBe(true);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the title, a fieldset per input with its source, mappings as chips, and what's missing in words`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("sti");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Post to ledger");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Output · 4 inputs");
-      expect(el.querySelector(".tc-head__aside")!.textContent!.trim()).toBe("1 missing");
-      expect(el.querySelector<HTMLInputElement>(".ui-sti__field")!.value).toBe("Post to ledger");
-      expect([...el.querySelectorAll(".ui-sti__legend")].map((l) => l.textContent!.replace(/\s+/g, " ").trim())).toEqual(["Amount Required", "Account Required", "Cost centre Required", "Memo"]);
-      // A mapping: a chip naming the step and output, and its reference
-      const chip = field(el, "amount").querySelector(".ui-sti__chip")!;
-      expect(chip.textContent!.replace(/\s+/g, " ").trim()).toBe("Amount: Extract fields › amount");
-      expect(field(el, "amount").querySelector(".ui-sti__ref")!.textContent).toBe("extract.amount");
-      expect(field(el, "amount").querySelector<HTMLInputElement>('input[value="ref"]')!.checked).toBe(true);
-      expect(field(el, "account").querySelector("select")!.value).toBe("5100");
-      // Missing: marked invalid and described by the message and the description
-      const cost = field(el, "cost").querySelector<HTMLInputElement>(".ui-sti__field")!;
-      expect(cost.getAttribute("aria-invalid")).toBe("true");
-      const described = cost.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)!.textContent!.trim());
-      expect(described).toEqual(["e.g. CC-210", "Missing – type a value or map it from an earlier step"]);
-      expect(field(el, "cost").hasAttribute("data-missing")).toBe(true);
-      expect(field(el, "memo").querySelector("textarea")).toBeTruthy();
-      expect(el.querySelector(".ui-sti__test")!.getAttribute("aria-disabled")).toBe("true");
-      expect(el.querySelector(".ui-sti__norun")!.textContent).toBe("Not tested yet.");
-    });
-  }
+  test(`the title, a fieldset per input with its source, mappings as chips, and what's missing in words`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("sti");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Post to ledger");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Output · 4 inputs");
+    expect(el.querySelector(".tc-head__aside")!.textContent!.trim()).toBe("1 missing");
+    expect(el.querySelector<HTMLInputElement>(".ui-sti__field")!.value).toBe("Post to ledger");
+    expect([...el.querySelectorAll(".ui-sti__legend")].map((l) => l.textContent!.replace(/\s+/g, " ").trim())).toEqual(["Amount Required", "Account Required", "Cost centre Required", "Memo"]);
+    // A mapping: a chip naming the step and output, and its reference
+    const chip = field(el, "amount").querySelector(".ui-sti__chip")!;
+    expect(chip.textContent!.replace(/\s+/g, " ").trim()).toBe("Amount: Extract fields › amount");
+    expect(field(el, "amount").querySelector(".ui-sti__ref")!.textContent).toBe("extract.amount");
+    expect(field(el, "amount").querySelector<HTMLInputElement>('input[value="ref"]')!.checked).toBe(true);
+    expect(field(el, "account").querySelector("select")!.value).toBe("5100");
+    // Missing: marked invalid and described by the message and the description
+    const cost = field(el, "cost").querySelector<HTMLInputElement>(".ui-sti__field")!;
+    expect(cost.getAttribute("aria-invalid")).toBe("true");
+    const described = cost.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)!.textContent!.trim());
+    expect(described).toEqual(["e.g. CC-210", "Missing – type a value or map it from an earlier step"]);
+    expect(field(el, "cost").hasAttribute("data-missing")).toBe(true);
+    expect(field(el, "memo").querySelector("textarea")).toBeTruthy();
+    expect(el.querySelector(".ui-sti__test")!.getAttribute("aria-disabled")).toBe("true");
+    expect(el.querySelector(".ui-sti__norun")!.textContent).toBe("Not tested yet.");
+  });
 
   test("typing a value fires tc-step-change with the input; the missing count follows; preventDefault() keeps the step", async () => {
     const el = await make();
@@ -145,7 +143,7 @@ describe("tc-step-inspector", () => {
   });
 
   test("Test with sample fires tc-test once nothing is missing; the last run shows Input and Output as tabs", async () => {
-    const el = await make("standard", RUN);
+    const el = await make(RUN);
     const tests: StepTest[] = [];
     el.addEventListener("tc-test", (e) => tests.push((e as CustomEvent<StepTest>).detail));
     const button = el.querySelector<HTMLButtonElement>(".ui-sti__test")!;
@@ -238,11 +236,11 @@ describe("tc-step-inspector", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the mapping list open`, async () => {
+    test(`axe (${theme}): no violations, with the mapping list open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 560px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-step-inspector .step=${STEP} .upstream=${UPSTREAM} .lastRun=${RUN}></tc-step-inspector>
-        <tc-step-inspector look="clean" .step=${STEP} .upstream=${UPSTREAM}></tc-step-inspector>
-        <tc-step-inspector look="clean"></tc-step-inspector>
+        <tc-step-inspector .step=${STEP} .upstream=${UPSTREAM}></tc-step-inspector>
+        <tc-step-inspector></tc-step-inspector>
       </div>`);
       wrap.querySelector<HTMLElement>(".ui-sti__chip")!.click();
       await settle();

@@ -9,7 +9,7 @@
 Glassy blue folder with documents behind a frosted pocket that tips open on hover
 
 - **Element:** `<tc-glass-folder>`
-- **Size:** 6.4 KB gzip · 18.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.0 KB gzip · 17.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,11 +53,11 @@ hover look on demand, for example while a file is dragged over a drop target.
 2. **Document** `.ui-fd-doc--middle` – one of the three sheets that shift when the folder opens
 3. **Pocket** `.ui-fd-front` – the frosted front that tips forward on hover or with `open`
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`: in dark the paper turns charcoal with light lines,
-the folder a deeper blue, and the pocket lets less light through. It works with a `.dark` class, `data-theme`,
-`data-tc-theme` or the system setting.
+Colours follow the page theme through `light-dark()`: in dark the paper turns charcoal with light lines, the folder a
+deeper blue, and the pocket lets less light through. It works with a `.dark` class, `data-theme`, `data-tc-theme` or
+the system setting.
 
 ## Usage
 
@@ -160,22 +160,22 @@ export class GlassFolderExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-glass-folder-back` | `light-dark(#5bb7ea, #3d8fc6)` | both |
-| `--tc-glass-folder-paper-top` | `light-dark(#ffffff, #34363c)` | both |
-| `--tc-glass-folder-paper-bottom` | `light-dark(#eaf2f8, #26292f)` | both |
-| `--tc-glass-folder-ink` | `light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.1))` | both |
-| `--tc-glass-folder-line` | `light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16))` | both |
-| `--tc-glass-folder-shadow-1` | `light-dark(rgba(60, 130, 180, 0.28), rgba(0, 0, 0, 0.45))` | both |
-| `--tc-glass-folder-shadow-2` | `light-dark(rgba(60, 130, 180, 0.16), rgba(0, 0, 0, 0.3))` | both |
-| `--tc-glass-folder-shadow-3` | `light-dark(rgba(60, 130, 180, 0.1), transparent)` | both |
-| `--tc-glass-folder-doc-shadow` | `light-dark(rgba(0, 30, 60, 0.18), rgba(0, 0, 0, 0.45))` | both |
-| `--tc-glass-folder-pocket-shade` | `light-dark(rgba(0, 40, 75, 0.28), rgba(0, 20, 40, 0.4))` | both |
-| `--tc-glass-folder-pocket-top` | `light-dark(rgba(132, 214, 248, 0.45), rgba(100, 190, 235, 0.42))` | both |
-| `--tc-glass-folder-pocket-bottom` | `light-dark(rgba(69, 170, 220, 0.45), rgba(45, 130, 190, 0.5))` | both |
-| `--tc-glass-folder-pocket-rim` | `light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.14))` | both |
-| `--tc-glass-folder-pocket-lip` | `light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3))` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-glass-folder-back` | `light-dark(#5bb7ea, #3d8fc6)` |
+| `--tc-glass-folder-paper-top` | `light-dark(#ffffff, #34363c)` |
+| `--tc-glass-folder-paper-bottom` | `light-dark(#eaf2f8, #26292f)` |
+| `--tc-glass-folder-ink` | `light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.1))` |
+| `--tc-glass-folder-line` | `light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.16))` |
+| `--tc-glass-folder-shadow-1` | `light-dark(rgba(60, 130, 180, 0.28), rgba(0, 0, 0, 0.45))` |
+| `--tc-glass-folder-shadow-2` | `light-dark(rgba(60, 130, 180, 0.16), rgba(0, 0, 0, 0.3))` |
+| `--tc-glass-folder-shadow-3` | `light-dark(rgba(60, 130, 180, 0.1), transparent)` |
+| `--tc-glass-folder-doc-shadow` | `light-dark(rgba(0, 30, 60, 0.18), rgba(0, 0, 0, 0.45))` |
+| `--tc-glass-folder-pocket-shade` | `light-dark(rgba(0, 40, 75, 0.28), rgba(0, 20, 40, 0.4))` |
+| `--tc-glass-folder-pocket-top` | `light-dark(rgba(132, 214, 248, 0.45), rgba(100, 190, 235, 0.42))` |
+| `--tc-glass-folder-pocket-bottom` | `light-dark(rgba(69, 170, 220, 0.45), rgba(45, 130, 190, 0.5))` |
+| `--tc-glass-folder-pocket-rim` | `light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.14))` |
+| `--tc-glass-folder-pocket-lip` | `light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3))` |
 
 #### Design tokens it reads (3)
 
@@ -242,7 +242,7 @@ the text beside it already says what it means.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -290,15 +290,14 @@ the text beside it already says what it means.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 10.1 KB | 3.8 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **18.5 KB** | **6.5 KB** |
-| With Lit – the first component on a page | 38.2 KB | 12.9 KB |
+| **Added to a page that already has Lit** | **17.0 KB** | **6.0 KB** |
+| With Lit – the first component on a page | 33.3 KB | 11.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -306,11 +305,11 @@ the text beside it already says what it means.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.3 ms | default properties; includes adding its CSS to the document |
+| First on the page | 3.8 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

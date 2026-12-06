@@ -27,12 +27,11 @@ link it has no content, and the whole row opens something else, such as a detail
 3. **Title** `.ui-pnc__title` – the section's name
 4. **Chevron** `.ui-pnc__chevron` – points right when shut, down when open
 5. **Value** `.ui-pnc__value` – the short text at the right
-6. **Card** `.ui-pnc__card` – the white surface behind the content in Standard
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and shadow. A page can set `--tc-pnc-pad`, the space around the content.
+One white card with the header as its first row. `bare` drops the shadow. A page can set `--tc-pnc-pad`, the space
+around the content.
 
 ## Keyboard
 

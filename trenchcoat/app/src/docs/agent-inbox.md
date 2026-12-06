@@ -31,7 +31,7 @@ Reject, Retry, and Undo on done tasks marked `undoable` – so the morning's dec
 
 ## Anatomy
 
-1. **Header** – the shared card header: a boxed icon, the heading (Agents / title), and on the right the action button (Standard) and the Board / List switch
+1. **Header** – the shared card header: a boxed icon, the heading (Agents / title), and on the right the Board / List switch
 2. **Board / List** `.ui-ai__views` – the layout
 3. **Column** `.ui-ai__lane` – Needs you, Running or Done, with its count
 4. **Card** `.ui-ai__card-main` – the task's title, description, state, clock and counts; click to unfold
@@ -39,13 +39,11 @@ Reject, Retry, and Undo on done tasks marked `undoable` – so the morning's dec
 6. **Recap** `.ui-ai__recap` – “While you were away”, the period and its counts, the chart `.ui-ai__chart` with a peak
    `.ui-ai__peak` per task and a legend, then Needs you, Failed and Done with the buttons on each card
 
-## Looks
+## Appearance
 
-Both set white cards in quiet gray columns. Standard shows each card's state as a tinted pill (“Waiting for you ·
-4m 12s”) and can put an action button (“New task”) in the header. Clean has no header button, writes the column names in
-small capitals and the state as plain text beside its glyph. The recap's chart sits on a white card in Standard and in a
-quiet gray panel in Clean. In both, List stacks the columns one after another, and
-a container narrower than 620px stacks them whichever layout is picked.
+White cards in quiet gray columns. Column names are in small capitals and each card's state is plain text beside its
+glyph; there is no header button. The recap's chart sits in a quiet gray panel. List stacks the columns one after
+another, and a container narrower than 620px stacks them whichever layout is picked.
 
 ## Keyboard
 

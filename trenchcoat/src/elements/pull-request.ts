@@ -18,7 +18,7 @@ import { lucide } from "./internal/icons";
  *   · nothing here talks to a server: every button is an event, and the page changes the data when it's done
  *   · times are relative to `now`, or to the element's own clock, refreshed every minute
  *   · with no `number` and no `prTitle` it says there's no pull request and offers Create pull request
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-pull-request number="128" pr-title="Add the booking calendar" state="open" head="feature/booking-calendar" base="main"
  *     mergeable="clean" .checks=${{ passing: 6, failing: 0, pending: 1, skipped: 0 }}></tc-pull-request>
@@ -482,25 +482,8 @@ export class TcPullRequest extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="prq"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="prq"] {
+/* One quiet white card */
+[data-ui="prq"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -523,7 +506,6 @@ export class TcPullRequest extends TcElement {
 [data-ui="prq"] :is(button, a, select):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="prq"] svg { display: block; flex: none; }
 [data-ui="prq"] p { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-prq__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="prq"][bare] .ui-prq__card { border-radius: 0; background: none; box-shadow: none; }
 .ui-prq__actions { display: flex; gap: var(--tc-space-0-5); }
 .ui-prq__action { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-radius-md); color: var(--tc-icon-muted); }

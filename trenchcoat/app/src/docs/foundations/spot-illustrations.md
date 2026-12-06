@@ -1,6 +1,6 @@
 # Spot illustrations
 
-Small illustrations for page headers, cards, empty states and docs – 223 of them, in Trenchcoat's soft style: a tile,
+Small illustrations for page headers, cards, empty states and docs – 260 of them, in Trenchcoat's soft style: a tile,
 one pastel blue mark with a darker edge and ink, and a soft glow beneath. Each is a single self-contained SVG in
 `illustrations/spot/<folder>/<name>.svg`, with nothing to install and no stylesheet to load.
 

@@ -322,12 +322,12 @@ function checkDeclarations(css, offset, report) {
   for (const m of css.matchAll(/([a-z-]+)\s*:\s*([^;]+)/gi)) {
     if (!COLOR_PROP.test(m[1])) continue;
     const value = m[2].replace(/var\((?:[^()]|\([^()]*\))*\)/g, "");
-    if (COLOR.test(value)) report("hard-coded-color", offset + m.index, `${m[1].toLowerCase()} is a fixed colour, so it won't follow the look or dark mode. Use a --tc- token.`);
+    if (COLOR.test(value)) report("hard-coded-color", offset + m.index, `${m[1].toLowerCase()} is a fixed colour, so it won't follow the theme or dark mode. Use a --tc- token.`);
   }
 }
 
 function isPackagePath(path, data) {
-  if (/^(react|angular|angular\/forms|generative|headless|testing|registry\.json|vue|svelte|tokens\.css|look-provider|custom-elements\.json|package\.json)$/.test(path)) return true;
+  if (/^(react|angular|angular\/forms|generative|headless|testing|registry\.json|vue|svelte|tokens\.css|custom-elements\.json|package\.json)$/.test(path)) return true;
   if (/^(internal|elements|generative|angular|types|tokens\/dtcg)\//.test(path)) return true;
   return data.slugs.has(path) || existsSync(join(DIST, `${path}.js`));
 }

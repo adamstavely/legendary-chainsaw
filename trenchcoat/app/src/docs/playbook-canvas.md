@@ -34,12 +34,11 @@ runs for real. It is an editor of phases and steps, not a free-form canvas.
 5. **Settings** `.ui-pb__panel` – the picked step's title, type, instructions and what happens if it fails
 6. **Hints** `.ui-pb__hints` – the keys for moving and reordering steps
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: each phase sits on a gray well with white step cards, and the keyboard hints
-sit in the tray under the card. Clean is one white card: the phases are outlined with a hairline, the step cards are
-lighter, and the hints are the card's last row. From about 860 px the phases sit side by side with an arrow from each
-to the next; narrower, they stack, joined by a rail. Below 480 px the labels sit above their fields and the hints go.
+One white card: the phases are outlined with a hairline, the step cards are lighter, and the hints are the card's last
+row. From about 860 px the phases sit side by side with an arrow from each to the next; narrower, they stack, joined
+by a rail. Below 480 px the labels sit above their fields and the hints go.
 
 ## Keyboard
 

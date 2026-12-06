@@ -116,14 +116,6 @@
      "default": "false",
      "description": "No tray or card around it – for use inside another component's card",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -152,80 +144,47 @@
    "cssProperties": [
     {
      "name": "--tc-code-block-keyword",
-     "value": "var(--tc-syntax-keyword)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-keyword)"
     },
     {
      "name": "--tc-code-block-string",
-     "value": "var(--tc-syntax-string)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-string)"
     },
     {
      "name": "--tc-code-block-number",
-     "value": "var(--tc-syntax-number)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-number)"
     },
     {
      "name": "--tc-code-block-comment",
-     "value": "var(--tc-syntax-comment)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-comment)"
     },
     {
      "name": "--tc-code-block-function",
-     "value": "var(--tc-syntax-function)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-function)"
     },
     {
      "name": "--tc-code-block-type",
-     "value": "var(--tc-syntax-type)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-type)"
     },
     {
      "name": "--tc-code-block-property",
-     "value": "var(--tc-syntax-property)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-property)"
     },
     {
      "name": "--tc-code-block-tag",
-     "value": "var(--tc-syntax-tag)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-tag)"
     },
     {
      "name": "--tc-code-block-punctuation",
-     "value": "var(--tc-syntax-punctuation)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-punctuation)"
     },
     {
      "name": "--tc-code-block-text",
-     "value": "var(--tc-syntax-text)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-text)"
     },
     {
      "name": "--tc-code-block-digits",
      "value": "2",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -285,7 +244,6 @@
     "--tc-status-success-fg",
     "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-syntax-comment",
     "--tc-syntax-function",
     "--tc-syntax-keyword",
@@ -298,10 +256,7 @@
     "--tc-syntax-type",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tracking-normal",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -606,7 +561,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "inline-diff",
      "tokens.css"
@@ -749,7 +703,7 @@
   "windowed": false
  },
  "size": {
-  "min": 88294,
-  "gzip": 23872
+  "min": 71909,
+  "gzip": 21631
  }
 }

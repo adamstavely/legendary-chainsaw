@@ -26,9 +26,9 @@ it follows reduced motion and rests when nothing's happening.
 1. **Scene** `.ui-ags-art` – the tray, pages or sign
 2. **Face** `.ui-ags-face` – the assistant
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`. A page can set `size`, the face's size in pixels.
+Colours follow the page theme through `light-dark()`. A page can set `size`, the face's size in pixels.
 
 ## Keyboard
 

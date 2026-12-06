@@ -6,14 +6,13 @@ import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-dropzone> – the Lit port of src/components/dropzone.tsx: drag files in and watch them upload.
  * Dragging files over the area fans out the little documents and says how many will drop. Every file gets a row with
  * a colored type badge, size, time left and its own progress bar; files that are too large or of the wrong type say
  * so, a failed upload can be retried, any row can be removed. Without `onUpload` the uploads are simulated – set
- * `demo` for a preview, or it warns once that nothing is uploaded. Clean has no tray – one white card with hairline
+ * `demo` for a preview, or it warns once that nothing is uploaded. One white card with hairline
  * shadows, a dashed drop area, quiet rows and the summary as the card's last row.
  *
  *   <form><tc-dropzone name="files" required .accept=${[".pdf", "image/*"]} .onUpload=${upload}></tc-dropzone></form>
@@ -62,16 +61,16 @@ const formatPart = (done: number, total: number) =>
 
 const formatLeft = (s: number) => (s < 1 ? "almost done" : s < 60 ? `${Math.ceil(s)}s left` : `${Math.ceil(s / 60)} min left`);
 
-/** Badge color per file type, for each look */
-const KINDS: { exts: string[]; color: Record<Look, string> }[] = [
-  { exts: ["pdf"], color: { standard: "#e5484d", clean: "#e5484d" } },
-  { exts: ["xls", "xlsx", "csv", "numbers"], color: { standard: "#2f9e5b", clean: "#1a9a52" } },
-  { exts: ["doc", "docx", "txt", "md", "pages", "rtf"], color: { standard: "#2f6bff", clean: "#0060e2" } },
-  { exts: ["png", "jpg", "jpeg", "gif", "webp", "svg", "heic", "avif"], color: { standard: "#8b5cf6", clean: "#5B5BD6" } },
-  { exts: ["mp4", "mov", "webm", "mp3", "wav"], color: { standard: "#f08c00", clean: "#e8a20c" } },
-  { exts: ["ppt", "pptx", "key"], color: { standard: "#e8590c", clean: "#e8590c" } },
+/** Badge color per file type */
+const KINDS: { exts: string[]; color: string }[] = [
+  { exts: ["pdf"], color: "#e5484d" },
+  { exts: ["xls", "xlsx", "csv", "numbers"], color: "#1a9a52" },
+  { exts: ["doc", "docx", "txt", "md", "pages", "rtf"], color: "#0060e2" },
+  { exts: ["png", "jpg", "jpeg", "gif", "webp", "svg", "heic", "avif"], color: "#5B5BD6" },
+  { exts: ["mp4", "mov", "webm", "mp3", "wav"], color: "#e8a20c" },
+  { exts: ["ppt", "pptx", "key"], color: "#e8590c" },
 ];
-const kindColor = (name: string, look: Look) => KINDS.find((k) => k.exts.includes(ext(name)))?.color[look] ?? "#8f8f8f";
+const kindColor = (name: string) => KINDS.find((k) => k.exts.includes(ext(name)))?.color ?? "#8f8f8f";
 
 /** Simulated speed: about 1.2 MB/s with a floor, so small files still visibly fill */
 const simDuration = (size: number) => Math.min(9000, Math.max(2600, (size / (1.2 * MB)) * 1000));
@@ -116,7 +115,7 @@ const acceptLabel = (entry: string) => {
   return sub.replace(/^(x-|vnd\.)/, "").split(/[.+-]/)[0].toUpperCase();
 };
 
-/* ---------- Icons: 24px line glyphs, and (Clean) 16px solid shapes ---------- */
+/* ---------- Icons: 24px line glyphs, and 16px solid shapes ---------- */
 
 const glyph = (d: string, solid = false, className = "") =>
   html`<svg viewBox=${solid ? "0 0 16 16" : "0 0 24 24"} class=${["ui-dz__glyph", className].filter(Boolean).join(" ")} ?data-solid=${solid} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
@@ -126,22 +125,22 @@ const icons = {
   check: "M5.5 12.5l4 4L18.5 8",
   retry: "M20 12a8 8 0 1 1-2.34-5.66L20 8.5M20 4v4.5h-4.5",
   alert: "M12 8v5M12 16.5h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
-  /* Solid, 16 grid (Clean) */
+  /* Solid, 16 grid */
   checkCircle: "M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Zm8.9-1.2a.5.5 0 0 0-.8-.6L7.44 9.23 6.35 8.15a.5.5 0 1 0-.7.7l1.5 1.5a.5.5 0 0 0 .76-.06l2.5-3.5Z",
   alertCircle: "M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0ZM8 4.6a.6.6 0 0 0-.6.6v3.2a.6.6 0 0 0 1.2 0V5.2a.6.6 0 0 0-.6-.6Zm0 6.9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z",
 };
 
-/** Clean: the 16px file icon of a row – a thin document with a small label in the type's color */
+/** The 16px file icon of a row – a thin document with a small label in the type's color */
 const fileIcon = (name: string) =>
-  html`<svg viewBox="0 0 16 16" class="ui-dz__file" aria-hidden="true">${svg`<path class="ui-dz__file-sheet" d="M4 1.75h5l3.25 3.25v8A1.25 1.25 0 0 1 11 14.25H4A1.25 1.25 0 0 1 2.75 13V3A1.25 1.25 0 0 1 4 1.75Z"></path><path class="ui-dz__file-fold" d="M9 1.75V4a1 1 0 0 0 1 1h2.25"></path><rect x="1" y="8.5" width="9" height="4.5" rx="1.25" fill=${kindColor(name, "clean")}></rect>`}</svg>`;
+  html`<svg viewBox="0 0 16 16" class="ui-dz__file" aria-hidden="true">${svg`<path class="ui-dz__file-sheet" d="M4 1.75h5l3.25 3.25v8A1.25 1.25 0 0 1 11 14.25H4A1.25 1.25 0 0 1 2.75 13V3A1.25 1.25 0 0 1 4 1.75Z"></path><path class="ui-dz__file-fold" d="M9 1.75V4a1 1 0 0 0 1 1h2.25"></path><rect x="1" y="8.5" width="9" height="4.5" rx="1.25" fill=${kindColor(name)}></rect>`}</svg>`;
 
 /** A small document with a folded corner and a colored type label – on the left, or on the right with `end` */
-const fileBadge = (name: string, look: Look, end = false) => {
+const fileBadge = (name: string, end = false) => {
   const label = (ext(name) || "file").slice(0, 4).toUpperCase();
-  const width = Math.max(18, label.length * (look === "clean" ? 5.2 : 5.4) + 8);
+  const width = Math.max(18, label.length * (5.2) + 8);
   const x = end ? 30 - width : 0;
-  const color = kindColor(name, look);
-  return html`<svg viewBox="0 0 30 36" class="ui-dz__badge" aria-hidden="true">${svg`<path d="M5 1h14l10 10v20a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z" class="ui-dz__badge-sheet"></path><path d="M19 1v6a4 4 0 0 0 4 4h6" class="ui-dz__badge-fold"></path><rect x=${x} y="19" width=${width} height="11" rx="3" fill=${color} fill-opacity=${look === "clean" ? "0.12" : "0.14"}></rect><text x=${x + 4} y="27.2" class="ui-dz__badge-text" fill=${color}>${label}</text>`}</svg>`;
+  const color = kindColor(name);
+  return html`<svg viewBox="0 0 30 36" class="ui-dz__badge" aria-hidden="true">${svg`<path d="M5 1h14l10 10v20a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z" class="ui-dz__badge-sheet"></path><path d="M19 1v6a4 4 0 0 0 4 4h6" class="ui-dz__badge-fold"></path><rect x=${x} y="19" width=${width} height="11" rx="3" fill=${color} fill-opacity="0.12"></rect><text x=${x + 4} y="27.2" class="ui-dz__badge-text" fill=${color}>${label}</text>`}</svg>`;
 };
 
 /* ---------- Sample drop for previews ---------- */
@@ -544,9 +543,9 @@ export class TcDropzone extends TcElement {
     this.syncHeight();
   }
 
-  /** The card (Clean: its content – the last row stays put) glides to its new height whenever rows come, go or change */
+  /** The card's content (the last row stays put) glides to its new height whenever rows come, go or change */
   private syncHeight() {
-    const outer = this.querySelector<HTMLElement>(this.resolvedLook === "clean" ? ".ui-dz__body" : ".ui-dz__card");
+    const outer = this.querySelector<HTMLElement>(".ui-dz__body");
     const inner = this.querySelector<HTMLElement>(".ui-dz__inner");
     if (!outer || !inner || typeof ResizeObserver !== "function") return;
     if (this.sized && this.sized[0] === outer && this.sized[1] === inner) return;
@@ -614,7 +613,7 @@ export class TcDropzone extends TcElement {
     return !this.isDisabled && !!e.dataTransfer && Array.from(e.dataTransfer.types).includes("Files");
   }
 
-  private renderArea(look: Look, hint: string): TemplateResult {
+  private renderArea(hint: string): TemplateResult {
     const disabled = this.isDisabled;
     const dragging = this.dragging;
     return html`<input
@@ -644,7 +643,7 @@ export class TcDropzone extends TcElement {
         @drop=${this.onDrop}
       >
         <span class="ui-dz__stack" aria-hidden="true"
-          ><span class="ui-dz__sheet ui-dz__sheet-l">${fileBadge("file.pdf", look)}</span><span class="ui-dz__sheet ui-dz__sheet-r">${fileBadge("file.png", look, true)}</span><span class="ui-dz__sheet ui-dz__sheet-m">${glyph(icons.upload)}</span></span
+          ><span class="ui-dz__sheet ui-dz__sheet-l">${fileBadge("file.pdf")}</span><span class="ui-dz__sheet ui-dz__sheet-r">${fileBadge("file.png", true)}</span><span class="ui-dz__sheet ui-dz__sheet-m">${glyph(icons.upload)}</span></span
         >${keyed(
           dragging ? "drop" : "idle",
           html`<span class="ui-dz__title"
@@ -657,19 +656,18 @@ export class TcDropzone extends TcElement {
   }
 
   /** One file: badge, name, "1.2 of 4.1 MB · 4s left" and its bar – the moving parts are painted */
-  private renderRow(i: Row, look: Look): TemplateResult {
-    const clean = look === "clean";
+  private renderRow(i: Row): TemplateResult {
     const x = this.extra[i.id];
     const disabled = this.isDisabled;
     const retryable = i.status === "error" && (x ? !!x.retryable : !!i.file);
     // A row on its way out is inert: nothing in it can take focus while it folds away
     return html`<li class="ui-dz__row" data-id=${i.id} data-status=${i.status} ?data-removing=${!!i.removing} .inert=${!!i.removing}>
       <div class="ui-dz__row-inner">
-        ${clean ? fileIcon(i.name) : fileBadge(i.name, look)}
+        ${fileIcon(i.name)}
         <div class="ui-dz__info">
           <div class="ui-dz__line">
             <span class="ui-dz__name" title=${i.name}>${i.name}</span>${i.status === "done"
-              ? html`<span class="ui-dz__done" role="img" aria-label="Uploaded">${clean ? glyph(icons.checkCircle, true) : glyph(icons.check)}</span>`
+              ? html`<span class="ui-dz__done" role="img" aria-label="Uploaded">${glyph(icons.checkCircle, true)}</span>`
               : nothing}
           </div>
           ${keyed(
@@ -710,9 +708,8 @@ export class TcDropzone extends TcElement {
     </li>`;
   }
 
-  /** The last row (Clean) or the tray (Standard): "Uploading 2 of 4 · 1.2 of 8.1 MB", or what got uploaded, and Clear */
-  private renderFoot(look: Look): TemplateResult {
-    const clean = look === "clean";
+  /** The last row: "Uploading 2 of 4 · 1.2 of 8.1 MB", or what got uploaded, and Clear */
+  private renderFoot(): TemplateResult {
     const items = this.value;
     const uploading = items.filter((i) => i.status === "uploading");
     const done = items.filter((i) => i.status === "done");
@@ -725,14 +722,12 @@ export class TcDropzone extends TcElement {
         const label = `Uploading ${uploading.length} of ${items.length}`;
         // The sent part moves with the bars – painted
         const part = html`<span data-part="total">${formatPart(sent, total)}</span>`;
-        summary = clean
-          ? html`<span class="ui-dz__summary"><span class="ui-dz__shimmer" data-text=${label}>${label}</span><span class="ui-dz__dot">·</span>${part}</span>`
-          : html`<span>${label} · ${part}</span>`;
+        summary = html`<span class="ui-dz__summary"><span class="ui-dz__shimmer" data-text=${label}>${label}</span><span class="ui-dz__dot">·</span>${part}</span>`;
       } else {
         summary = html`<span class="ui-dz__summary ui-dz__summary-done"
           >${failed.length
-            ? glyph(clean ? icons.alertCircle : icons.alert, clean, "ui-dz__warn")
-            : glyph(clean ? icons.checkCircle : icons.check, clean, "ui-dz__ok")}${failed.length
+            ? glyph(icons.alertCircle, true, "ui-dz__warn")
+            : glyph(icons.checkCircle, true, "ui-dz__ok")}${failed.length
             ? `${done.length} of ${items.length} uploaded`
             : `${done.length} ${done.length === 1 ? "file" : "files"} uploaded`}</span
         >`;
@@ -747,7 +742,6 @@ export class TcDropzone extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const accepted = this.accepted;
     const typeText = accepted?.length
       ? accepted.length <= 3
@@ -757,46 +751,25 @@ export class TcDropzone extends TcElement {
     const hint = this.hint ?? `${typeText} · up to ${formatSize(this.maxSize)} each`;
     const rows = this.rows();
     const content = html`<div class="ui-dz__inner">
-      ${this.renderArea(look, hint)}
+      ${this.renderArea(hint)}
       <ul class="ui-dz__list" aria-label="Uploads">
         ${repeat(
           rows,
           (i) => i.id,
-          (i) => this.renderRow(i, look),
+          (i) => this.renderRow(i),
         )}
       </ul>
     </div>`;
-    const foot = this.renderFoot(look);
+    const foot = this.renderFoot();
     return html`
-      ${look === "clean" ? html`<div class="ui-dz__card"><div class="ui-dz__body">${content}</div>${foot}</div>` : html`<div class="ui-dz__card">${content}</div>${foot}`}
+      ${html`<div class="ui-dz__card"><div class="ui-dz__body">${content}</div>${foot}</div>`}
       <span class="ui-dz__live" role="status">${this.announce}</span>
     `;
   }
 
   static override css = /* css */ `
 /* Colors and motion as variables – override them on [data-ui="dz"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dz"] {
-  /* The drop area: a faint well with a dashed edge that darkens on hover */
-  --tc-dropzone-area-bg: light-dark(#fafafa, #1d1d20);
-  /* The file type printed on the little sheet icon ("PDF"): illustration-sized, below the type scale on purpose */
-  --tc-dropzone-badge-font-size: 7px;
-  --tc-dropzone-area-border-hover: light-dark(#b5b5b5, #5c5c63);
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  width: 100%;
-  max-width: 520px;
-  padding: var(--tc-space-1);
-  border-radius: var(--tc-radius-3xl);
-  background: var(--tc-surface-sunken);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: 1.45;
-  color: var(--tc-text-secondary);
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors and motion as variables – override them on [data-ui="dz"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dz"] {
+[data-ui="dz"] {
   /* The drop area's dashed edge darkens on hover */
   --tc-dropzone-area-border-hover: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.26));
   --tc-dropzone-badge-font-size: 6.5px;
@@ -818,64 +791,17 @@ export class TcDropzone extends TcElement {
 :where([data-ui="dz"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 :where([data-ui="dz"]) svg { display: block; flex: none; }
 [data-ui="dz"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* The white card */
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__card { overflow: hidden; border-radius: var(--tc-radius-2xl); transition: height var(--tc-duration-slow) var(--tc-ease-move); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__inner { display: flow-root; padding: var(--tc-space-1-5); }
 /* 16px icons with thin ~1.1px lines, or solid shapes */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__glyph[data-solid] { fill: currentColor; stroke: none; }
+.ui-dz__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.ui-dz__glyph[data-solid] { fill: currentColor; stroke: none; }
 /* One white card – the edge is a shadow, not a border */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__card { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__body { overflow: hidden; transition: height var(--tc-duration-slow) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__inner { display: flow-root; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-1); }
+.ui-dz__card { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-dz__body { overflow: hidden; transition: height var(--tc-duration-slow) var(--tc-ease-move); }
+.ui-dz__inner { display: flow-root; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-1); }
 .ui-dz__input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 [data-ui="dz"][data-disabled] .ui-dz__area { opacity: 0.55; cursor: not-allowed; }
-/* The drop area */
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  width: 100%;
-  padding: 26px var(--tc-space-5) 22px;
-  border-radius: var(--tc-radius-xl);
-  background: var(--tc-dropzone-area-bg);
-  text-align: center;
-  transition: background-color var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard);
-}
-/* The dashed outline turns solid and blue while files are dragged over */
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.5px dashed var(--tc-border-strong);
-  border-radius: inherit;
-  transition: border-color var(--tc-duration-base) var(--tc-ease-standard);
-  pointer-events: none;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area:hover::before { border-color: var(--tc-dropzone-area-border-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area[data-dragging] { background: var(--tc-accent-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area[data-dragging]::before { border-style: solid; border-color: var(--tc-border-selected); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area:focus-visible { outline-offset: 3px; }
-/* Three little documents that fan out while files are dragged over */
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__stack { position: relative; width: 64px; height: 50px; margin-bottom: var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__sheet {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 34px;
-  height: 42px;
-  margin-left: -17px;
-  border-radius: var(--tc-radius-sm);
-  background: var(--tc-surface-overlay);
-  box-shadow: 0 0 0 1px var(--tc-border-default), 0 2px 6px rgba(0, 0, 0, 0.06);
-  transition: transform var(--tc-duration-slower) var(--tc-ease-move);
-}
-/* The PDF and PNG behind: the same file badges as in the rows */
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__sheet-l,
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__sheet-r { background: none; box-shadow: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.06)); }
 /* The drop area: white with a dashed hairline; blue dashes and a faint blue wash while files are dragged over */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area {
+.ui-dz__area {
   position: relative;
   display: grid;
   justify-items: center;
@@ -888,12 +814,12 @@ export class TcDropzone extends TcElement {
   text-align: center;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), border-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area:hover { border-color: var(--tc-dropzone-area-border-hover); background-color: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area[data-dragging] { border-color: var(--tc-border-selected); background-color: var(--tc-accent-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area:focus-visible { outline-offset: 2px; }
+.ui-dz__area:hover { border-color: var(--tc-dropzone-area-border-hover); background-color: var(--tc-fill-subtle); }
+.ui-dz__area[data-dragging] { border-color: var(--tc-border-selected); background-color: var(--tc-accent-subtle); }
+.ui-dz__area:focus-visible { outline-offset: 2px; }
 /* Three little documents that fan out while files are dragged over */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__stack { position: relative; width: 64px; height: 44px; margin-bottom: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__sheet {
+.ui-dz__stack { position: relative; width: 64px; height: 44px; margin-bottom: var(--tc-space-3); }
+.ui-dz__sheet {
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -906,91 +832,53 @@ export class TcDropzone extends TcElement {
   transition: transform var(--tc-duration-slower) var(--tc-ease-move);
 }
 /* The PDF and PNG behind */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__sheet-l,
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__sheet-r { background: none; box-shadow: none; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.05)); }
+.ui-dz__sheet-l,
+.ui-dz__sheet-r { background: none; box-shadow: none; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.05)); }
 .ui-dz__sheet .ui-dz__badge { width: 100%; height: 100%; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__sheet-l { transform: translate(-9px, 2px) rotate(-10deg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__sheet-r { transform: translate(9px, 2px) rotate(10deg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__sheet-l { transform: translate(-12px, 2px) rotate(-10deg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__sheet-r { transform: translate(12px, 2px) rotate(10deg); }
+.ui-dz__sheet-l { transform: translate(-12px, 2px) rotate(-10deg); }
+.ui-dz__sheet-r { transform: translate(12px, 2px) rotate(10deg); }
 .ui-dz__sheet-m { display: grid; place-items: center; transform: translateY(-2px); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__sheet-m .ui-dz__glyph { width: 18px; height: 18px; color: var(--tc-text-primary); transition: transform var(--tc-duration-slower) var(--tc-ease-move), color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__sheet-m .ui-dz__glyph { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-dz__sheet-m .ui-dz__glyph { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-dz__area:hover .ui-dz__sheet-m { transform: translateY(-4px); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area[data-dragging] .ui-dz__sheet-l { transform: translate(-30px, 0) rotate(-16deg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area[data-dragging] .ui-dz__sheet-r { transform: translate(30px, 0) rotate(16deg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area[data-dragging] .ui-dz__sheet-m { transform: translateY(-9px) scale(1.06); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area:hover .ui-dz__sheet-m .ui-dz__glyph { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area[data-dragging] .ui-dz__sheet-l { transform: translate(-28px, 0) rotate(-16deg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area[data-dragging] .ui-dz__sheet-r { transform: translate(28px, 0) rotate(16deg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area[data-dragging] .ui-dz__sheet-m { transform: translateY(-8px) scale(1.05); }
+.ui-dz__area:hover .ui-dz__sheet-m .ui-dz__glyph { color: var(--tc-text-primary); }
+.ui-dz__area[data-dragging] .ui-dz__sheet-l { transform: translate(-28px, 0) rotate(-16deg); }
+.ui-dz__area[data-dragging] .ui-dz__sheet-r { transform: translate(28px, 0) rotate(16deg); }
+.ui-dz__area[data-dragging] .ui-dz__sheet-m { transform: translateY(-8px) scale(1.05); }
 .ui-dz__area[data-dragging] .ui-dz__sheet-m .ui-dz__glyph { color: var(--tc-accent-text); animation: ui-dz-bob 900ms ease-in-out infinite; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__title { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__badge-sheet { fill: var(--tc-surface-raised); stroke: var(--tc-border-strong); stroke-width: 0.9; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__badge-fold { fill: none; stroke: var(--tc-border-strong); stroke-width: 0.9; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__badge-text { font-family: inherit; font-size: var(--tc-dropzone-badge-font-size); font-weight: var(--tc-font-weight-medium); letter-spacing: var(--tc-tracking-caps); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__title { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
+.ui-dz__badge-sheet { fill: var(--tc-surface-raised); stroke: var(--tc-border-strong); stroke-width: 0.9; }
+.ui-dz__badge-fold { fill: none; stroke: var(--tc-border-strong); stroke-width: 0.9; stroke-linejoin: round; }
+.ui-dz__badge-text { font-family: inherit; font-size: var(--tc-dropzone-badge-font-size); font-weight: var(--tc-font-weight-medium); letter-spacing: var(--tc-tracking-caps); }
+.ui-dz__title { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-dz__browse { color: var(--tc-accent-text); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__hint { margin-top: var(--tc-space-1); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__hint { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
+.ui-dz__hint { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 /* File rows: each one grows in and folds away when removed */
 .ui-dz__list { display: grid; margin: 0; padding: 0; list-style: none; }
 .ui-dz__row { display: grid; grid-template-rows: 1fr; animation: ui-dz-grow var(--tc-duration-slower) var(--tc-ease-move) both; transition: grid-template-rows var(--tc-duration-moderate) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 /* Removing: the row flashes briefly, like closing a window on a Mac, then folds away */
 .ui-dz__row[data-removing] { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-moderate) var(--tc-ease-move) var(--tc-duration-base), opacity var(--tc-duration-base) var(--tc-ease-standard) var(--tc-duration-base); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__row-inner { position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--tc-space-3); min-height: 0; overflow: hidden; padding: var(--tc-space-2-5) var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__row-inner::before { content: ""; position: absolute; inset: 3px 0; border-radius: var(--tc-radius-lg); background: var(--tc-fill-strong); opacity: 0; pointer-events: none; z-index: -1; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__row-inner { position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--tc-space-2-5); min-height: 0; overflow: hidden; padding: var(--tc-space-2) 0 var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__row-inner::before { content: ""; position: absolute; inset: 2px 0; border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); opacity: 0; pointer-events: none; z-index: -1; }
+.ui-dz__row-inner { position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--tc-space-2-5); min-height: 0; overflow: hidden; padding: var(--tc-space-2) 0 var(--tc-space-2) var(--tc-space-2); }
+.ui-dz__row-inner::before { content: ""; position: absolute; inset: 2px 0; border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); opacity: 0; pointer-events: none; z-index: -1; }
 .ui-dz__row[data-removing] .ui-dz__row-inner::before { animation: ui-dz-flash var(--tc-duration-moderate) var(--tc-ease-decelerate) both; }
 /* A row on its way out no longer reacts – its buttons lose their hover fill right away */
 .ui-dz__row[data-removing] { pointer-events: none; }
 .ui-dz__row[data-removing] .ui-dz__icon-btn { background: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__row:first-child .ui-dz__row-inner { margin-top: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__row + .ui-dz__row .ui-dz__row-inner { border-top: 1px solid var(--tc-border-default); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__badge { width: 28px; height: 34px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__badge-sheet { fill: var(--tc-surface-overlay); stroke: var(--tc-border-strong); stroke-width: 1.2; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__badge-fold { fill: none; stroke: var(--tc-border-strong); stroke-width: 1.2; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__badge-text { font-family: inherit; font-size: var(--tc-dropzone-badge-font-size); font-weight: 700; letter-spacing: var(--tc-tracking-caps); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__row + .ui-dz__row .ui-dz__row-inner { border-top: 0.5px solid var(--tc-border-default); }
+.ui-dz__row + .ui-dz__row .ui-dz__row-inner { border-top: 0.5px solid var(--tc-border-default); }
 /* The 16px file icon, aligned with the name */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__file { align-self: flex-start; width: 16px; height: 16px; margin-top: var(--tc-space-0-5); overflow: visible; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__file-sheet,
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__file-fold { fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__file-sheet { fill: var(--tc-surface-raised); }
+.ui-dz__file { align-self: flex-start; width: 16px; height: 16px; margin-top: var(--tc-space-0-5); overflow: visible; }
+.ui-dz__file-sheet,
+.ui-dz__file-fold { fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-dz__file-sheet { fill: var(--tc-surface-raised); }
 .ui-dz__info { flex: 1; min-width: 0; }
 .ui-dz__line { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__name { overflow: hidden; color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__done { display: grid; place-items: center; flex: none; color: var(--tc-text-muted); animation: ui-dz-pop var(--tc-duration-slower) var(--tc-ease-spring) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__done .ui-dz__glyph { width: 14px; height: 14px; stroke-width: 2.2; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__meta { margin-top: 1px; font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__name { overflow: hidden; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__done { display: grid; place-items: center; flex: none; color: var(--tc-status-success-fg); animation: ui-dz-pop var(--tc-duration-slower) var(--tc-ease-spring) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__done .ui-dz__glyph { width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__meta { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
+.ui-dz__name { overflow: hidden; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
+.ui-dz__done { display: grid; place-items: center; flex: none; color: var(--tc-status-success-fg); animation: ui-dz-pop var(--tc-duration-slower) var(--tc-ease-spring) both; }
+.ui-dz__done .ui-dz__glyph { width: 14px; height: 14px; }
+.ui-dz__meta { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-dz__dot { margin: 0 var(--tc-space-1); color: var(--tc-text-disabled); }
 .ui-dz__error { color: var(--tc-status-danger-fg); }
 .ui-dz__row[data-status="error"] .ui-dz__row-inner { animation: ui-dz-shake var(--tc-duration-slower) var(--tc-ease-standard) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__bar {
-  position: relative;
-  height: 4px;
-  margin-top: var(--tc-space-2);
-  overflow: hidden;
-  border-radius: var(--tc-radius-2xs);
-  background: var(--tc-fill-default);
-  transition: height var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-moderate), margin-top var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-moderate), opacity var(--tc-duration-base) var(--tc-ease-standard) var(--tc-duration-base);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__bar[data-hidden] { height: 0; margin-top: 0; opacity: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__bar > span {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--tc-text-primary);
-  transform-origin: left;
-  transition: transform var(--tc-duration-base) linear, background-color var(--tc-duration-base) var(--tc-ease-standard);
-}
 /* A thin 2px progress bar in the accent blue */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__bar {
+.ui-dz__bar {
   position: relative;
   height: 2px;
   margin-top: var(--tc-space-1-5);
@@ -1000,8 +888,8 @@ export class TcDropzone extends TcElement {
   background: var(--tc-fill-default);
   transition: height var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-moderate), margin var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-moderate), opacity var(--tc-duration-base) var(--tc-ease-standard) var(--tc-duration-base);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__bar[data-hidden] { height: 0; margin-top: 0; margin-bottom: 0; opacity: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__bar > span {
+.ui-dz__bar[data-hidden] { height: 0; margin-top: 0; margin-bottom: 0; opacity: 0; }
+.ui-dz__bar > span {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -1014,12 +902,9 @@ export class TcDropzone extends TcElement {
 /* Icon buttons: square ghost buttons at the small control size */
 .ui-dz__icon-btn { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-dz__icon-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-/* The tray below the card */
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 40px; padding: 0 var(--tc-space-2) 0 var(--tc-space-3); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__foot > span { animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__retry:active .ui-dz__glyph { transform: rotate(120deg); transition: transform var(--tc-duration-slow) var(--tc-ease-move); }
+.ui-dz__retry:active .ui-dz__glyph { transform: rotate(120deg); transition: transform var(--tc-duration-slow) var(--tc-ease-move); }
 /* The last row inside the card */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__foot {
+.ui-dz__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1032,19 +917,15 @@ export class TcDropzone extends TcElement {
   font-variant-numeric: tabular-nums;
   color: var(--tc-text-muted);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__foot > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__summary { color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__summary .ui-dz__dot { color: var(--tc-text-disabled); }
+.ui-dz__foot > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
+.ui-dz__summary { color: var(--tc-text-secondary); }
+.ui-dz__summary .ui-dz__dot { color: var(--tc-text-disabled); }
 .ui-dz__summary-done { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__ok { width: 14px; height: 14px; stroke: var(--tc-text-muted); stroke-width: 2.2; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__warn { width: 14px; height: 14px; stroke: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__clear { height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__clear:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__ok { color: var(--tc-status-success-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__warn { color: var(--tc-status-warning-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__summary-done .ui-dz__glyph { width: 16px; height: 16px; }
+.ui-dz__ok { color: var(--tc-status-success-fg); }
+.ui-dz__warn { color: var(--tc-status-warning-fg); }
+.ui-dz__summary-done .ui-dz__glyph { width: 16px; height: 16px; }
 /* Clear: the secondary action */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__clear {
+.ui-dz__clear {
   flex: none;
   height: var(--tc-control-h-md);
   padding: 0 var(--tc-control-px-md);
@@ -1058,11 +939,11 @@ export class TcDropzone extends TcElement {
   transition: box-shadow var(--tc-duration-quick) var(--tc-ease-standard);
   animation: ui-dz-in var(--tc-duration-moderate) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__clear:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
+.ui-dz__clear:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-dz__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Shimmer over the working text – a lighter band runs through it */
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__shimmer { position: relative; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__shimmer::after {
+.ui-dz__shimmer { position: relative; }
+.ui-dz__shimmer::after {
   content: attr(data-text);
   content: attr(data-text) / "";
   position: absolute;
@@ -1081,27 +962,20 @@ export class TcDropzone extends TcElement {
 @keyframes ui-dz-bob { 50% { transform: translateY(-3px); } }
 @keyframes ui-dz-flash { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes ui-dz-shake { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
-/* Narrow (phones) */
-@container (max-width: 420px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__area { padding: 22px var(--tc-space-4) var(--tc-space-4-5); }
-}
 @keyframes ui-dz-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 /* Narrow (phones) */
 @container (max-width: 420px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__area { padding: var(--tc-space-5) var(--tc-space-3) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__foot { padding-left: var(--tc-space-3); }
+.ui-dz__area { padding: var(--tc-space-5) var(--tc-space-3) var(--tc-space-4); }
+.ui-dz__foot { padding-left: var(--tc-space-3); }
 }
 .ui-dz__for-touch { display: none; }
 /* Touch screens: bigger buttons, and a title that fits tapping */
 @media (hover: none) and (pointer: coarse) {
 .ui-dz__for-mouse { display: none; }
 .ui-dz__for-touch { display: inline; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__icon-btn { width: 40px; height: 40px; border-radius: var(--tc-radius-lg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__actions { margin-right: -4px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dz__clear { height: 36px; padding: 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__icon-btn { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__foot { height: 52px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dz__clear { height: 34px; padding: 0 var(--tc-space-3); }
+.ui-dz__icon-btn { width: 36px; height: 36px; }
+.ui-dz__foot { height: 52px; }
+.ui-dz__clear { height: 34px; padding: 0 var(--tc-space-3); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="dz"] *, [data-ui="dz"] *::before, [data-ui="dz"] *::after { animation: none !important; transition: none !important; }

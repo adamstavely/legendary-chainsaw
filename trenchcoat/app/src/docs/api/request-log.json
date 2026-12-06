@@ -102,14 +102,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -156,31 +148,19 @@
    "cssProperties": [
     {
      "name": "--tc-rqlg-cols",
-     "value": "5.5rem minmax(7rem, 1.2fr) minmax(6rem, 1fr) 8rem 7rem 7.5rem 4.5rem 3rem",
-     "looks": [
-      "both"
-     ]
+     "value": "5.5rem minmax(7rem, 1.2fr) minmax(6rem, 1fr) 8rem 7rem 7.5rem 4.5rem 3rem"
     },
     {
      "name": "--tc-rqlg-cols-narrow",
-     "value": "5rem minmax(0, 1fr) 6.5rem 5rem",
-     "looks": [
-      "both"
-     ]
+     "value": "5rem minmax(0, 1fr) 6.5rem 5rem"
     },
     {
      "name": "--tc-rqlg-bar-h",
-     "value": "4px",
-     "looks": [
-      "both"
-     ]
+     "value": "4px"
     },
     {
      "name": "--tc-rqlg-icon",
-     "value": "14px",
-     "looks": [
-      "both"
-     ]
+     "value": "14px"
     }
    ],
    "tokens": [
@@ -229,15 +209,11 @@
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -595,7 +571,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "json-viewer",
      "internal/base",
      "tokens.css"
@@ -720,7 +695,7 @@
   "windowed": false
  },
  "size": {
-  "min": 87647,
-  "gzip": 24872
+  "min": 84544,
+  "gzip": 24273
  }
 }

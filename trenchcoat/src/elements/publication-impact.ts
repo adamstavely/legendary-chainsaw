@@ -17,7 +17,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  * feedback: quotes from peer reviewers, readers and sponsors, each with who, where, when and a sentiment in words,
  * filtered All / Peer / Reader / Sponsor and summed up ("2 positive · 1 mixed").
  *   · the filter is a radio group: ← / → move and pick; picking fires a cancelable tc-filter-change
- * Standard: a white card on a gray tray. Clean: one white card.
+ * One white card.
  *
  *   <tc-publication-impact heading="Sparse spiking networks…" venue="Neural Computation Letters" .metrics=${{ downloads: 18000 }}></tc-publication-impact>
  */
@@ -274,7 +274,7 @@ export class TcPublicationImpact extends TcElement {
       ${a && (a.sectors?.length || a.split || a.places?.length)
         ? html`<section class="ui-pubi__section" aria-labelledby=${`${this.uid}-audience`}>
             <h4 class="ui-pubi__section-title" id=${`${this.uid}-audience`}>Who is reading</h4>
-            <tc-audience-mix embedded look=${this.resolvedLook} .sectors=${a.sectors ?? []} .split=${a.split ?? null} .places=${a.places ?? []} .locale=${this.locale}></tc-audience-mix>
+            <tc-audience-mix embedded .sectors=${a.sectors ?? []} .split=${a.split ?? null} .places=${a.places ?? []} .locale=${this.locale}></tc-audience-mix>
           </section>`
         : nothing}
       ${this.renderFeedback()}
@@ -282,17 +282,8 @@ export class TcPublicationImpact extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pubi"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pubi"] {
+/* One quiet white card */
+[data-ui="pubi"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -319,7 +310,6 @@ export class TcPublicationImpact extends TcElement {
 :where([data-ui="pubi"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="pubi"] :is(button, a):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-pubi__card { display: grid; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pubi__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-pubi__card > * + * { border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* ----- The header ----- */
 .ui-pubi__head { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-4); }
@@ -368,7 +358,6 @@ tc-sparkline.ui-pubi__spark-chart { display: block; aspect-ratio: 120 / 36; min-
 .ui-pubi__filter { display: flex; gap: var(--tc-space-0-5); margin-left: auto; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-pubi__filter-opt { padding: var(--tc-space-1) var(--tc-space-2-5) !important; border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-pubi__filter-opt[aria-checked="true"] { background: var(--tc-seg-thumb-bg); color: var(--tc-text-primary); box-shadow: var(--tc-seg-thumb-shadow); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-pubi__filter-opt[aria-checked="true"] { font-weight: var(--tc-font-weight-strong); }
 .ui-pubi__quotes { display: grid; gap: var(--tc-space-2); }
 .ui-pubi__quote { display: grid; gap: var(--tc-space-1-5); padding: var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); animation: ui-pubi-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-pubi__quote-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5) var(--tc-space-2); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }

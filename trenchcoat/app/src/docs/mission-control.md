@@ -47,10 +47,10 @@ needs you first.
 4. **Agents** `tc-agent-tree` (tree view) or `tc-agent-lanes` (lanes view) – the agents, filtered
 5. **Needs you** `[data-ui="mctl"] > div > aside` – the Decision Inbox, filtered
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. “Since you looked” sits on the gray tray in Standard and on a white card in
-Clean; the tree or the lanes and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight.
+The block is a page section, not a card. “Since you looked” sits on a white card, and the heading is set in a lighter
+weight; the tree or the lanes and the inbox follow.
 
 ## Keyboard
 

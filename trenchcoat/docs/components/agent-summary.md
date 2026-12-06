@@ -9,7 +9,7 @@
 One agent's profile – status, model, tools, owner, live and draft versions, two weeks of runs as a daily chart that switches to a table, success rate, median run and cost, recent failures with their errors, and Edit, Run test and Pause
 
 - **Element:** `<tc-agent-summary>`
-- **Size:** 8.6 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -51,9 +51,10 @@ One agent's profile on a card: its status, model, tools, owner, and which versio
 5. **Failures** `.ui-agsm__failure-list` – each `.ui-agsm__failure` with its `.ui-agsm__error`
 6. **Actions** `.ui-agsm__actions` – Edit, Run test, and Pause or Resume
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-agsm-chart-h`, the chart's height, and `--tc-agsm-mark`, the status mark's size.
+One white card with the header as its first row. A page can set `--tc-agsm-chart-h`, the chart's height, and
+`--tc-agsm-mark`, the status mark's size.
 
 ## Usage
 
@@ -184,7 +185,6 @@ export class AgentSummaryExample {
 | `actions` | `actions` | `boolean` | `true` | Offer Edit, Run test and Pause / Resume; set actions="false" to only show |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates, numbers and money |
 | `labels` | – | `Partial<AgentSummaryLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -197,14 +197,14 @@ export class AgentSummaryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agsm-chart-h` | `var(--tc-space-16)` | both |
-| `--tc-agsm-mark` | `var(--tc-space-2)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agsm-chart-h` | `var(--tc-space-16)` |
+| `--tc-agsm-mark` | `var(--tc-space-2)` |
 
-#### Design tokens it reads (42)
+#### Design tokens it reads (38)
 
-`--tc-action-secondary-shadow`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-radius-md`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-meter-fill`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-secondary-shadow`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-radius-md`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-meter-fill`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -294,7 +294,7 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -337,17 +337,16 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.8 KB | 5.7 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 18.1 KB | 5.7 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.3 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 48.1 KB | 15.1 KB |
+| **Added to a page that already has Lit** | **26.1 KB** | **8.1 KB** |
+| With Lit – the first component on a page | 42.4 KB | 13.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -356,9 +355,9 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.5 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of days replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.2 ms | days: first render, 689 nodes; update 2.5 ms |
+| Typical update | **0.8 ms** | one item of days replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | days: first render, 689 nodes; update 2.5 ms |
 | 1,000 items | 31 ms | days: first render, 6,089 nodes; update 23 ms |
 
 1,000 items of days: 31 ms, 6,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

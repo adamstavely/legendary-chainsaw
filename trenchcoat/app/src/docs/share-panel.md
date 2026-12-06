@@ -31,10 +31,9 @@ the share.
 6. **Remove** `.ui-shr__remove` – removes them, with Undo for someone who already has access
 7. **Share** `.ui-shr__share` – sends what passed, once every check has finished
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-A page can set `--tc-shr-avatar`.
+One white card, with the header as its first row. A page can set `--tc-shr-avatar`.
 
 ## Keyboard
 

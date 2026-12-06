@@ -32,7 +32,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  */
 export class TcBlurCrossfade extends TcElement {
   static override ui = "bx";
-  static override looks = false;
+  static override scoped = false;
 
   /** Change this to swap – the content that was there fades out, the new content fades in */
   @property({ attribute: "swap-key" }) accessor swapKey: string | number | undefined = undefined;

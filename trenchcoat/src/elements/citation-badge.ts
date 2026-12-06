@@ -14,7 +14,7 @@ import { safeUrl } from "./internal/safe-url";
  *     Supporting 29 …" (compact adds each kind's name for screen readers) – and an image by a summary, "Citations:
  *     522 publications, 29 supporting …"
  *   · on hover or focus a tooltip lists each kind in words, its count and what it means; Escape hides it
- * Standard: a white badge with a soft shadow. Clean: a hairline badge, quieter marks.
+ * A hairline badge, quiet marks.
  *
  *   <tc-citation-badge .counts=${{ publications: 522, supporting: 29, mentioning: 348, contrasting: 7 }}></tc-citation-badge>
  */
@@ -207,11 +207,10 @@ export class TcCitationBadge extends TcElement {
 [data-ui="ctb"] svg { display: block; flex: none; }
 /* The badge: one control holding the source line and the counts */
 .ui-ctb__badge { display: inline-grid; gap: var(--tc-space-1-5); padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); color: inherit; font: inherit; text-decoration: none; text-align: left; cursor: default; outline: none; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctb__badge { border: 0; box-shadow: var(--tc-shadow-control); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctb__badge { border: var(--tc-hairline) solid var(--tc-border-default); }
+.ui-ctb__badge { border: var(--tc-hairline) solid var(--tc-border-default); }
 a.ui-ctb__badge, button.ui-ctb__badge { cursor: pointer; margin: 0; }
 button.ui-ctb__badge { border: 0; }
-:where([data-look="clean"], [data-look="clean"] *)button.ui-ctb__badge { border: var(--tc-hairline) solid var(--tc-border-default); }
+button.ui-ctb__badge { border: var(--tc-hairline) solid var(--tc-border-default); }
 :is(a, button).ui-ctb__badge:hover { box-shadow: var(--tc-shadow-raised-hover); }
 .ui-ctb__badge:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-ctb__source { display: block; font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); }
@@ -223,7 +222,7 @@ button.ui-ctb__badge { border: 0; }
 .ui-ctb__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ui-ctb__label { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
 .ui-ctb__mark { display: grid; place-items: center; color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ctb__mark svg { stroke-width: 1.6; }
+.ui-ctb__mark svg { stroke-width: 1.6; }
 [data-tone="success"] > .ui-ctb__mark { color: var(--tc-status-success-fg); }
 [data-tone="info"] > .ui-ctb__mark { color: var(--tc-status-info-fg); }
 [data-tone="warning"] > .ui-ctb__mark { color: var(--tc-status-warning-fg); }
