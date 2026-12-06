@@ -495,6 +495,7 @@
     "via": [
      "itself",
      "internal/chart/element",
+     "internal/chart/period",
      "internal/kit"
     ]
    },
@@ -512,7 +513,8 @@
     "progressive": false,
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
-     "internal/chart/element"
+     "internal/chart/element",
+     "internal/chart/period"
     ]
    },
    {
@@ -528,7 +530,8 @@
     },
     "progressive": false,
     "via": [
-     "internal/chart/element"
+     "internal/chart/element",
+     "internal/chart/period"
     ]
    },
    {
@@ -564,6 +567,23 @@
     ]
    },
    {
+    "id": "individual-transforms",
+    "name": "translate, scale and rotate properties",
+    "bcd": "css.properties.translate",
+    "versions": {
+     "chrome": "104",
+     "edge": "104",
+     "firefox": "72",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "internal/chart/element",
+     "internal/chart/png-export"
+    ]
+   },
+   {
     "id": "is-where",
     "name": ":is() and :where()",
     "bcd": "css.selectors.where",
@@ -578,7 +598,9 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
+     "internal/chart/xy",
      "internal/base",
+     "internal/chart/annotations",
      "tokens.css"
     ]
    },
@@ -686,6 +708,7 @@
      "internal/kit",
      "internal/popover",
      "internal/chart/brush",
+     "internal/chart/annotations",
      "tokens.css"
     ]
    }
@@ -694,14 +717,16 @@
  "runtime": {
   "timers": [
    "setTimeout (internal/popover › PopoverController)",
-   "setTimeout (internal/csv › saveText)"
+   "setTimeout (internal/chart/png-export › saveBlob)",
+   "setTimeout (internal/csv › saveText)",
+   "setTimeout (internal/chart/live › LiveVoice)"
   ],
   "frames": [
    "requestAnimationFrame (internal/chart/motion › subscribeTick)",
    "requestAnimationFrame (internal/chart/motion › loop)",
    "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
   ],
-  "animations": 0,
+  "animations": 1,
   "observers": [
    "ResizeObserver (internal/chart/element › TcChartElement)",
    "IntersectionObserver (internal/chart/element › TcChartElement)",
@@ -724,13 +749,14 @@
     "CSS",
     "CSS (internal/chart/element › chartCss)",
     "CSS (internal/kit › kitCss)",
-    "CSS (internal/popover › popoverCss)"
+    "CSS (internal/popover › popoverCss)",
+    "CSS (internal/chart/annotations)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 123670,
-  "gzip": 41408
+  "min": 148290,
+  "gzip": 48851
  }
 }

@@ -3,14 +3,15 @@ import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from 
 import type { ChartEvent } from "../internal/chart/types";
 import type { XRange } from "../internal/chart/brush";
 import type { ChartBrushChange } from "../internal/chart/xy";
-import { h, useControlled } from "./internal";
+import { h, useChartPeriod, useControlled, type ChartPeriodProps } from "./internal";
 import { RawLineChart } from "./raw/line-chart";
 
 export type { LineFill, LineStack, StreamOffset } from "../line-chart";
+export type { ChartAnnotation, ChartTrend, EventAnnotation, ForecastAnnotation, PeriodAnnotation } from "../internal/chart/annotations";
 
 type RawProps = React.ComponentProps<typeof RawLineChart>;
-type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcBrush" | "children";
-export type LineChartProps = Omit<RawProps, Owned> & {
+type Owned = "heading" | "view" | "onTcViewChange" | "currentPeriod" | "onTcPeriodChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcBrush" | "children";
+export type LineChartProps = Omit<RawProps, Owned> & ChartPeriodProps & {
   /** The heading, and the chart's name */
   title?: string;
   /** The chart or the table – controlled when given */
@@ -27,13 +28,16 @@ export type LineChartProps = Omit<RawProps, Owned> & {
   onBrush?: (range: XRange | null) => void;
 };
 
-export function LineChart({ title, view, defaultView = "chart", onViewChange, onMarkHover, onMarkClick, onBrush, ...props }: LineChartProps) {
+export function LineChart({ title, view, defaultView = "chart", onViewChange, period, defaultPeriod, onPeriodChange, onMarkHover, onMarkClick, onBrush, ...props }: LineChartProps) {
   const v = useControlled<ChartView>(view, defaultView, onViewChange);
+  const p = useChartPeriod({ period, defaultPeriod, onPeriodChange });
   return h(RawLineChart, {
     ...props,
     heading: title ?? "",
     view: v.value,
     onTcViewChange: (e: CustomEvent<ChartViewChange>) => v.handler(e.detail.view, e),
+    currentPeriod: p.currentPeriod,
+    onTcPeriodChange: p.onTcPeriodChange,
     onTcMarkHover: onMarkHover ? (e: CustomEvent<ChartMarkHover>) => onMarkHover(e.detail.event) : undefined,
     onTcMarkClick: onMarkClick ? (e: CustomEvent<ChartMarkClick>) => onMarkClick(e.detail.event) : undefined,
     onTcBrush: onBrush ? (e: CustomEvent<ChartBrushChange>) => onBrush(e.detail.range) : undefined,

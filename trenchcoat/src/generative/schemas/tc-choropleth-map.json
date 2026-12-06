@@ -1,0 +1,522 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-choropleth-map.json",
+  "title": "tc-choropleth-map",
+  "description": "Regions shaded in steps by value, with a stepped legend, hatched no-data regions, a ranked list of the highest and\nlowest, arrow keys that move between neighbouring regions, and a selected region.",
+  "type": "object",
+  "properties": {
+    "regions": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/GeoFeatureCollection%3Calias-1%3Cstring%2Cunknown%3E%3E"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/GeoFeature%3Calias-1%3Cstring%2Cunknown%3E%3E"
+          }
+        }
+      ],
+      "description": "The regions to draw: a GeoJSON FeatureCollection or a list of Features (Polygon or MultiPolygon)"
+    },
+    "region": {
+      "type": "string",
+      "description": "The field naming a row's region – its id or its name; by default \"region\""
+    },
+    "value": {
+      "type": "string",
+      "description": "The row's value field; by default \"value\""
+    },
+    "idField": {
+      "type": "string",
+      "description": "The feature property holding a region's id; without it, the feature's own `id`"
+    },
+    "nameField": {
+      "type": "string",
+      "description": "The feature property holding a region's name"
+    },
+    "projection": {
+      "type": "string",
+      "enum": [
+        "equirectangular",
+        "mercator"
+      ],
+      "description": "How longitude and latitude become the plane: \"mercator\" or \"equirectangular\""
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "quantile",
+        "quantize"
+      ],
+      "description": "How values are cut into steps when `thresholds` isn't set: \"quantize\" (equal ranges) or \"quantile\" (equal counts)"
+    },
+    "steps": {
+      "type": "number",
+      "description": "How many steps, 2 to 9, when `thresholds` isn't set"
+    },
+    "thresholds": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "The page's own breaks between steps, low to high: [10, 20, 40] makes four steps"
+    },
+    "scale": {
+      "type": "string",
+      "enum": [
+        "diverging",
+        "sequential"
+      ],
+      "description": "\"sequential\": one ink, deeper for more. \"diverging\": two inks either side of `midpoint`"
+    },
+    "midpoint": {
+      "type": "number",
+      "description": "The value a diverging scale turns at"
+    },
+    "ranked": {
+      "type": "number",
+      "description": "How many regions the ranked list names at each end; 0 hides it"
+    },
+    "selected": {
+      "type": "string",
+      "description": "The selected region's id. Changed by a click, Enter or Space unless a tc-region-select listener calls preventDefault()"
+    },
+    "heading": {
+      "type": "string",
+      "description": "The heading, and the chart's name"
+    },
+    "description": {
+      "type": "string",
+      "description": "One line under the heading"
+    },
+    "altText": {
+      "type": "string",
+      "description": "Your own words for what the chart shows – the point it makes (\"Genomics processed nearly twice as many samples as Imaging\"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it"
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Row"
+      },
+      "description": "The rows to draw"
+    },
+    "highlight": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "What to emphasise: an index, a label, a list of them, \"max\", \"min\", \"first\", \"last\", \"none\", or a test"
+    },
+    "format": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/FormatName"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "suffix": {
+              "type": "string"
+            },
+            "prefix": {
+              "type": "string"
+            },
+            "localeMatcher": {
+              "type": "string",
+              "enum": [
+                "best fit",
+                "lookup"
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/Intl.NumberFormatOptionsStyle"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "currencyDisplay": {
+              "$ref": "#/definitions/Intl.NumberFormatOptionsCurrencyDisplay"
+            },
+            "useGrouping": {
+              "$ref": "#/definitions/Intl.NumberFormatOptionsUseGrouping"
+            },
+            "minimumIntegerDigits": {
+              "type": "number"
+            },
+            "minimumFractionDigits": {
+              "type": "number"
+            },
+            "maximumFractionDigits": {
+              "type": "number"
+            },
+            "minimumSignificantDigits": {
+              "type": "number"
+            },
+            "maximumSignificantDigits": {
+              "type": "number"
+            }
+          }
+        }
+      ],
+      "description": "How values are written: \"number\", \"integer\", \"percent\", \"compact\", \"currency\", Intl options, or a function"
+    },
+    "unit": {
+      "type": "string",
+      "description": "The unit after each value: \"%\", \"ms\", \" runs\""
+    },
+    "locale": {
+      "type": "string",
+      "description": "The language for numbers and dates, e.g. \"de\"; by default the browser's"
+    },
+    "height": {
+      "type": "number",
+      "description": "The plot's height in px; by default the chart's own for its width"
+    },
+    "still": {
+      "type": "boolean",
+      "description": "Draws everything at once: no entrance and no transitions"
+    },
+    "easing": {
+      "type": "string",
+      "enum": [
+        "easeInOut",
+        "easeOut",
+        "linear",
+        "spring"
+      ],
+      "description": "How marks move: \"spring\", \"easeOut\", \"easeInOut\" or \"linear\""
+    },
+    "duration": {
+      "type": "number",
+      "description": "How long a move takes, in ms; by default the chart's own"
+    },
+    "hideLabels": {
+      "type": "boolean",
+      "description": "Leaves the values off the marks"
+    },
+    "hideTooltip": {
+      "type": "boolean",
+      "description": "No tooltip on hover or focus"
+    },
+    "bare": {
+      "type": "boolean",
+      "description": "No card: just the plot, for a chart inside another component"
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "chart",
+        "table"
+      ],
+      "description": "The chart or the same numbers as a table. Changed by the Table button unless a tc-view-change listener calls preventDefault()"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "share": {
+          "type": "string"
+        },
+        "chart": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "more": {
+          "type": "string"
+        },
+        "total": {
+          "type": "string"
+        },
+        "download": {
+          "type": "string"
+        },
+        "downloadSvg": {
+          "type": "string"
+        },
+        "downloadPng": {
+          "type": "string"
+        },
+        "pngPending": {
+          "type": "string"
+        },
+        "pngFailed": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "options": {
+          "type": "string"
+        },
+        "viewTable": {
+          "type": "string"
+        },
+        "viewChart": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The words it shows and says, merged over defaultChartLabels"
+    },
+    "sync": {
+      "type": "string",
+      "description": "A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x)"
+    },
+    "overallTotal": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "off",
+        "on"
+      ],
+      "description": "The overall total above the plot and as the table's last row: \"auto\" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), \"on\" always, \"off\" never"
+    },
+    "periodOptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ChartPeriod"
+      },
+      "description": "Periods the chart can show – a menu button at the right of the header (\"Last 30 days ▾\"); picking one fires tc-period-change"
+    },
+    "currentPeriod": {
+      "type": "string",
+      "description": "The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault()"
+    },
+    "pngScale": {
+      "type": "number",
+      "description": "Device pixels per CSS pixel in Download as PNG and toPng()"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "GeoFeatureCollection<alias-1<string,unknown>>": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "FeatureCollection"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/GeoFeature%3Calias-1%3Cstring%2Cunknown%3E%3E"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "features"
+      ],
+      "additionalProperties": false,
+      "description": "A GeoJSON FeatureCollection"
+    },
+    "GeoFeature<alias-1<string,unknown>>": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Feature"
+        },
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "properties": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {}
+            }
+          ]
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/GeoGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "description": "A GeoJSON Feature: a region (Polygon, MultiPolygon) or a place (Point)"
+    },
+    "GeoGeometry": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/GeoMultiPolygon"
+        },
+        {
+          "$ref": "#/definitions/GeoPoint"
+        },
+        {
+          "$ref": "#/definitions/GeoPolygon"
+        }
+      ]
+    },
+    "GeoPolygon": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Polygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/GeoPosition"
+            }
+          }
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false
+    },
+    "GeoPosition": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      ],
+      "description": "[longitude, latitude] in degrees"
+    },
+    "GeoMultiPolygon": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "MultiPolygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/GeoPosition"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false
+    },
+    "GeoPoint": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Point"
+        },
+        "coordinates": {
+          "$ref": "#/definitions/GeoPosition"
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false
+    },
+    "Row": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "FormatName": {
+      "type": "string",
+      "enum": [
+        "compact",
+        "currency",
+        "decimal",
+        "integer",
+        "number",
+        "percent",
+        "ratio"
+      ],
+      "description": "Number and date formats, through Intl; the default locale is en-US"
+    },
+    "Intl.NumberFormatOptionsStyle": {},
+    "Intl.NumberFormatOptionsCurrencyDisplay": {},
+    "Intl.NumberFormatOptionsUseGrouping": {
+      "type": "boolean"
+    },
+    "ChartPeriod": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "One period a chart can show: `id` is what tc-period-change carries, `label` what the button and menu say"
+    }
+  }
+}

@@ -44,6 +44,23 @@ week against last week" on a dashboard card.
 show the same day at once, each with its own tooltip, matched by x. A chart a person is moving through with the
 keyboard keeps its own place. It works on every chart.
 
+`annotations` marks the x axis – shared with Bar and Candlestick Charts. `{ kind: "period", from, to, label }` shades a
+stretch; `{ kind: "event", at, label }` draws a line with a small labelled flag at the top (flags that would collide
+step down a row); `{ kind: "forecast", from }` draws the lines (and areas) after it again, paler and dashed. x values are
+written as the data writes them ("2026-03-09", a number or a category). `trend` (or `trend="linear"`) draws a
+least-squares line through the emphasised series, named Trend in the legend; `shade-weekends` shades Saturdays and
+Sundays on a daily date axis; `baseline-split` colours the emphasised line (or area) one way above a value and another
+below it, the legend saying which is which ("Above 55", "Below 55"). `referenceLines` stay as they were. None of them is
+for stacked areas.
+
+`live` streams: new points – from `push(point)` or a growing `data` – glide in from the right as the rest slide left,
+the y axis eases to fit, and a Live badge (`live-label`) sits in the header. `window` keeps only the last stretch of x
+in view (ms on a date axis, `window="60000"` for a minute; units on a number axis; points on categories). The pointer on
+the plot, or focus anywhere in the chart, pauses it – the badge says Paused and the drawing holds still while points
+keep arriving – and it catches up when they leave. The status region reads the newest point at most once every
+`announce-every` seconds (10 by default). With reduced motion (or `still`) points jump instead of gliding. With `sync`,
+a chart that's following another keeps its point as the window slides.
+
 ## When to use
 
 - A trend over time, with one series to watch against others.
@@ -59,7 +76,7 @@ keyboard keeps its own place. It works on every chart.
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
+1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG, Download as PNG) and, given `periodOptions`, the period button beside it ("Last 30 days ▾")
 2. **Line** `.tc-xy__line` – one per series; the emphasised one thicker, in the accent
 3. **Area** `.tc-xy__area` – a filled series (`fill="area"` or a stack), with its edge `.tc-xy__edge`
 4. **Dot** `.tc-xy__dot` – the points, when there are few
@@ -93,17 +110,36 @@ reduced-motion setting) draws everything at once.
 - A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the point with its value and position ("Imaging: 96, 2 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- Annotations, reference lines, the trend and a baseline split are listed after the chart ("Launch: 3/9",
+  "Forecast: 3/12 – 3/15", "Goal: 60"), counted in the summary, and read with each point they touch – "3/9: 57 ·
+  Launch, 8 of 14" – in the table too.
+- A live chart reads its newest point in the status region at most once every `announce-every` seconds; while you're on
+  it with the keyboard it's paused and reads only where you are.
 - `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
   samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
   description. Write it when the chart has a takeaway; the numbers are already read.
 - The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
-  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
+  move through View table, Download as CSV, Download as SVG and Download as PNG; Escape closes it and focus goes back to the button.
+- Download as PNG draws the same file as Download as SVG onto a picture at `pngScale` (2×) on the card's own
+  background, light or dark. While it's drawn the item says "Making the PNG…"; if the browser can't make it the menu
+  stays open, the item says "Couldn't make the PNG – try again" (announced too), and picking it again retries.
+  `tc-export` carries the PNG as a Blob (`format: "png"`); `toPng()` gives you one.
+- The period button is a menu button like ⋮, named "Period: Last 30 days": Enter, Space or a click opens it on the
+  period showing (checked ✓), ↓ on the first, ↑ on the last; the arrows, Home and End move; Escape closes it back to the
+  button.
 
 ## Content
 
+- Periods: give `periodOptions` (`[{ id: "30d", label: "Last 30 days" }, …]`) and the chart shows a period button at
+  the right of the header. Picking one fires a cancelable `tc-period-change` (`{ period }`) – swap `data` for that
+  period and the marks move to the new values; `currentPeriod` (`current-period`) is the one showing, controllable
+  (React: `period`, `defaultPeriod`, `onPeriodChange`). Keep the labels short and in the same form ("Last 7 days",
+  "Last 30 days").
 - Pass dates as ISO strings ("2026-03") or epoch ms; they're placed in time, not evenly.
 - Name series in a word or two; they're written at the lines' ends.
 - Label reference lines with what they mean ("Target 45 min"), not just the number.
+- Label annotations in a word or two ("Launch", "Outage") – they're written on small flags and read with the points.
+- A live chart needs a `window` once it's been running a while: without one every point stays and they bunch up.
 - Stack only series that add up to something meaningful.
 
 ## Do

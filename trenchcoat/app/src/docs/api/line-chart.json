@@ -196,6 +196,30 @@
      "default": "\"auto\"",
      "description": "The overall total above the plot and as the table's last row: \"auto\" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), \"on\" always, \"off\" never",
      "readonly": false
+    },
+    {
+     "name": "periodOptions",
+     "attribute": null,
+     "type": "readonly ChartPeriod[]",
+     "default": "[]",
+     "description": "Periods the chart can show – a menu button at the right of the header (\"Last 30 days ▾\"); picking one fires tc-period-change",
+     "readonly": false
+    },
+    {
+     "name": "currentPeriod",
+     "attribute": "current-period",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault()",
+     "readonly": false
+    },
+    {
+     "name": "pngScale",
+     "attribute": "png-scale",
+     "type": "number",
+     "default": "2",
+     "description": "Device pixels per CSS pixel in Download as PNG and toPng()",
+     "readonly": false
     }
    ],
    "events": [
@@ -226,7 +250,13 @@
     {
      "name": "tc-export",
      "detail": "",
-     "description": "Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads",
+     "description": "Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads",
+     "cancelable": true
+    },
+    {
+     "name": "tc-period-change",
+     "detail": "",
+     "description": "A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period",
      "cancelable": true
     }
    ],
@@ -255,6 +285,12 @@
      "params": "",
      "returns": "void",
      "description": "The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn"
+    },
+    {
+     "name": "toPng",
+     "params": "",
+     "returns": "Promise<Blob>",
+     "description": "The drawing as a PNG picture at `pngScale` – what Download as PNG saves. Rejects (a ChartPngError) until the chart has drawn, or when the browser can't draw it"
     }
    ],
    "ui": "lnc",
@@ -314,6 +350,7 @@
    "hides": [
     "heading",
     "view",
+    "currentPeriod",
     "children"
    ],
    "events": {
@@ -321,7 +358,8 @@
     "tc-mark-hover": "onMarkHover",
     "tc-mark-click": "onMarkClick",
     "tc-brush": "onBrush",
-    "tc-export": "onTcExport"
+    "tc-export": "onTcExport",
+    "tc-period-change": null
    }
   }
  ],
@@ -338,7 +376,8 @@
     "data",
     "highlight",
     "format",
-    "labels"
+    "labels",
+    "periodOptions"
    ],
    "attributes": [
     {
@@ -416,6 +455,14 @@
     {
      "name": "overallTotal",
      "attribute": "overall-total"
+    },
+    {
+     "name": "currentPeriod",
+     "attribute": "current-period"
+    },
+    {
+     "name": "pngScale",
+     "attribute": "png-scale"
     }
    ],
    "events": [
@@ -438,12 +485,21 @@
     {
      "name": "tc-export",
      "cancelable": true
+    },
+    {
+     "name": "tc-period-change",
+     "cancelable": true
     }
    ],
    "controlled": [
     {
      "property": "view",
      "event": "tc-view-change"
+    },
+    {
+     "property": "currentPeriod",
+     "event": "tc-period-change",
+     "field": "period"
     }
    ],
    "form": null,
@@ -560,6 +616,7 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "internal/chart/element",
+     "internal/chart/period",
      "internal/kit"
     ]
    },
@@ -577,7 +634,8 @@
     "progressive": false,
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
-     "internal/chart/element"
+     "internal/chart/element",
+     "internal/chart/period"
     ]
    },
    {
@@ -593,7 +651,8 @@
     },
     "progressive": false,
     "via": [
-     "internal/chart/element"
+     "internal/chart/element",
+     "internal/chart/period"
     ]
    },
    {
@@ -629,6 +688,23 @@
     ]
    },
    {
+    "id": "individual-transforms",
+    "name": "translate, scale and rotate properties",
+    "bcd": "css.properties.translate",
+    "versions": {
+     "chrome": "104",
+     "edge": "104",
+     "firefox": "72",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "internal/chart/element",
+     "internal/chart/png-export"
+    ]
+   },
+   {
     "id": "is-where",
     "name": ":is() and :where()",
     "bcd": "css.selectors.where",
@@ -642,7 +718,9 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
+     "internal/chart/xy",
      "internal/base",
+     "internal/chart/annotations",
      "tokens.css"
     ]
    },
@@ -749,6 +827,7 @@
      "internal/kit",
      "internal/popover",
      "internal/chart/brush",
+     "internal/chart/annotations",
      "tokens.css"
     ]
    }
@@ -757,14 +836,16 @@
  "runtime": {
   "timers": [
    "setTimeout (internal/popover › PopoverController)",
-   "setTimeout (internal/csv › saveText)"
+   "setTimeout (internal/chart/png-export › saveBlob)",
+   "setTimeout (internal/csv › saveText)",
+   "setTimeout (internal/chart/live › LiveVoice)"
   ],
   "frames": [
    "requestAnimationFrame (internal/chart/motion › subscribeTick)",
    "requestAnimationFrame (internal/chart/motion › loop)",
    "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
   ],
-  "animations": 0,
+  "animations": 1,
   "observers": [
    "ResizeObserver (internal/chart/element › TcChartElement)",
    "IntersectionObserver (internal/chart/element › TcChartElement)",
@@ -786,13 +867,14 @@
    "reducedMotion": [
     "CSS (internal/chart/element › chartCss)",
     "CSS (internal/kit › kitCss)",
-    "CSS (internal/popover › popoverCss)"
+    "CSS (internal/popover › popoverCss)",
+    "CSS (internal/chart/annotations)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 100371,
-  "gzip": 35494
+  "min": 124983,
+  "gzip": 42961
  }
 }

@@ -2,7 +2,7 @@ import * as React from "react";
 import { type CalendarCategoriesChange, type CalendarSelectedChange } from "../calendar-heatmap";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
-import { h, useControlled } from "./internal";
+import { h, useChartPeriod, useControlled, type ChartPeriodProps } from "./internal";
 import { RawCalendarHeatmap } from "./raw/calendar-heatmap";
 
 export type { CalendarCategoriesChange, CalendarColorBy, CalendarDay, CalendarLayout, CalendarSelectedChange } from "../calendar-heatmap";
@@ -10,8 +10,8 @@ export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewC
 export type { ChartEvent } from "../internal/chart/types";
 
 type RawProps = React.ComponentProps<typeof RawCalendarHeatmap>;
-type Owned = "heading" | "view" | "categories" | "selected" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcCategoriesChange" | "onTcSelectedChange" | "children";
-export type CalendarHeatmapProps = Omit<RawProps, Owned> & {
+type Owned = "heading" | "view" | "categories" | "selected" | "onTcViewChange" | "currentPeriod" | "onTcPeriodChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcCategoriesChange" | "onTcSelectedChange" | "children";
+export type CalendarHeatmapProps = Omit<RawProps, Owned> & ChartPeriodProps & {
   /** The heading, and the chart's name */
   title?: string;
   /** The chart or the table – controlled when given */
@@ -38,11 +38,12 @@ export type CalendarHeatmapProps = Omit<RawProps, Owned> & {
   onSelectedChange?: (selected: string | null, value?: number | null) => void;
 };
 
-export function CalendarHeatmap({ title, view, defaultView = "chart", onViewChange, onMarkHover, onMarkClick, categories, defaultCategories, onCategoriesChange, selected, defaultSelected = null, onSelectedChange, ...props }: CalendarHeatmapProps) {
+export function CalendarHeatmap({ title, view, defaultView = "chart", onViewChange, period, defaultPeriod, onPeriodChange, onMarkHover, onMarkClick, categories, defaultCategories, onCategoriesChange, selected, defaultSelected = null, onSelectedChange, ...props }: CalendarHeatmapProps) {
   const value = React.useRef<number | null | undefined>(undefined);
   const report = React.useCallback((next: string | null) => onSelectedChange?.(next, value.current), [onSelectedChange]);
   const s = useControlled<string | null>(selected, defaultSelected, onSelectedChange ? report : undefined);
   const v = useControlled<ChartView>(view, defaultView, onViewChange);
+  const p = useChartPeriod({ period, defaultPeriod, onPeriodChange });
   const c = useControlled<string[] | undefined>(categories, defaultCategories, onCategoriesChange as ((next: string[] | undefined) => void) | undefined);
   return h(RawCalendarHeatmap, {
     ...props,
@@ -56,6 +57,8 @@ export function CalendarHeatmap({ title, view, defaultView = "chart", onViewChan
     },
     onTcCategoriesChange: (e: CustomEvent<CalendarCategoriesChange>) => c.handler(e.detail.categories, e),
     onTcViewChange: (e: CustomEvent<ChartViewChange>) => v.handler(e.detail.view, e),
+    currentPeriod: p.currentPeriod,
+    onTcPeriodChange: p.onTcPeriodChange,
     onTcMarkHover: onMarkHover ? (e: CustomEvent<ChartMarkHover>) => onMarkHover(e.detail.event) : undefined,
     onTcMarkClick: onMarkClick ? (e: CustomEvent<ChartMarkClick>) => onMarkClick(e.detail.event) : undefined,
   });

@@ -3,6 +3,7 @@ import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcPieChart } from "../../pie-chart";
 import type { ChartExport, ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
+import type { ChartPeriodChange } from "../../internal/chart/period";
 
 /** <tc-pie-chart> as React sees it: every property a prop, every event an on… prop */
 export const RawPieChart = createComponent({
@@ -14,5 +15,6 @@ export const RawPieChart = createComponent({
     onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
     onTcExport: "tc-export" as EventName<CustomEvent<ChartExport>>,
+    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<ChartPeriodChange>>,
   },
 });

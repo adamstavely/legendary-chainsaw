@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
-import { h, useControlled } from "./internal";
+import { h, useChartPeriod, useControlled, type ChartPeriodProps } from "./internal";
 import { RawSankeyChart } from "./raw/sankey-chart";
 
 export type { SankeyLink, SankeyNode } from "../sankey-chart";
@@ -9,8 +9,8 @@ export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewC
 export type { ChartEvent } from "../internal/chart/types";
 
 type RawProps = React.ComponentProps<typeof RawSankeyChart>;
-type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "children";
-export type SankeyChartProps = Omit<RawProps, Owned> & {
+type Owned = "heading" | "view" | "onTcViewChange" | "currentPeriod" | "onTcPeriodChange" | "onTcMarkHover" | "onTcMarkClick" | "children";
+export type SankeyChartProps = Omit<RawProps, Owned> & ChartPeriodProps & {
   /** The heading, and the chart's name */
   title?: string;
   /** The chart or the table – controlled when given */
@@ -25,13 +25,16 @@ export type SankeyChartProps = Omit<RawProps, Owned> & {
   onMarkClick?: (event: ChartEvent) => void;
 };
 
-export function SankeyChart({ title, view, defaultView = "chart", onViewChange, onMarkHover, onMarkClick, ...props }: SankeyChartProps) {
+export function SankeyChart({ title, view, defaultView = "chart", onViewChange, period, defaultPeriod, onPeriodChange, onMarkHover, onMarkClick, ...props }: SankeyChartProps) {
   const v = useControlled<ChartView>(view, defaultView, onViewChange);
+  const p = useChartPeriod({ period, defaultPeriod, onPeriodChange });
   return h(RawSankeyChart, {
     ...props,
     heading: title ?? "",
     view: v.value,
     onTcViewChange: (e: CustomEvent<ChartViewChange>) => v.handler(e.detail.view, e),
+    currentPeriod: p.currentPeriod,
+    onTcPeriodChange: p.onTcPeriodChange,
     onTcMarkHover: onMarkHover ? (e: CustomEvent<ChartMarkHover>) => onMarkHover(e.detail.event) : undefined,
     onTcMarkClick: onMarkClick ? (e: CustomEvent<ChartMarkClick>) => onMarkClick(e.detail.event) : undefined,
   });

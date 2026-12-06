@@ -18,6 +18,8 @@ import { cardHead } from "../card-head";
 import { adoptStyles } from "../styles";
 import { exportFileName, saveText, toCsv, type CsvCell } from "../csv";
 import { chartSvg } from "./svg-export";
+import { saveBlob, svgToPng } from "./png-export";
+import { PeriodMenu, periodCss, type ChartPeriod, type ChartPeriodChange } from "./period";
 import { PopoverController } from "../popover";
 import { reducedMotion } from "../../../internal/reduced-motion";
 import { MotionController } from "./motion-controller";
@@ -35,8 +37,9 @@ export type ActiveVia = "pointer" | "keyboard" | "touch" | "linked" | "synced";
 
 /** Details of the events */
 export type ChartViewChange = { view: ChartView };
-/** A Download button was pressed: the table as CSV, or the drawing as SVG – the file's text and name */
-export type ChartExport = { format: "csv" | "svg"; content: string; filename: string };
+/** A Download item was picked: the table as CSV, the drawing as SVG (text) or as a PNG picture (a Blob) – the file and its name */
+export type ChartExport = { format: "csv" | "svg" | "png"; content: string | Blob; filename: string };
+export type { ChartPeriod, ChartPeriodChange } from "./period";
 export type ChartMarkHover<T = Row> = { event: ChartEvent<T> | null };
 export type ChartMarkClick<T = Row> = { event: ChartEvent<T> };
 
@@ -59,6 +62,14 @@ export type ChartLabels = {
   download: string;
   /** "Download as SVG", in the chart's menu – the drawing as a file for slides and documents */
   downloadSvg: string;
+  /** "Download as PNG", in the chart's menu – the drawing as a picture */
+  downloadPng: string;
+  /** "Making the PNG…", the PNG item while it's being drawn */
+  pngPending: string;
+  /** "Couldn't make the PNG – try again", the PNG item (and what's announced) when drawing it failed */
+  pngFailed: string;
+  /** "Period", the period button's name before the period it shows ("Period: Last 30 days") */
+  period: string;
   /** "Chart options", the name of the ⋮ button and its menu */
   options: string;
   /** "View table", in the menu while the chart shows */
@@ -77,6 +88,10 @@ export const defaultChartLabels: ChartLabels = {
   total: "Total",
   download: "Download as CSV",
   downloadSvg: "Download as SVG",
+  downloadPng: "Download as PNG",
+  pngPending: "Making the PNG…",
+  pngFailed: "Couldn't make the PNG – try again",
+  period: "Period",
   options: "Chart options",
   viewTable: "View table",
   viewChart: "View as chart",
@@ -135,7 +150,8 @@ const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{
  * @fires tc-view-change - The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was
  * @fires tc-mark-hover - The pointer or keyboard moved to a mark, or off them ({ event }: ChartMarkHover)
  * @fires tc-mark-click - A mark was clicked, or picked with Enter or Space ({ event }: ChartMarkClick)
- * @fires tc-export - Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads
+ * @fires tc-export - Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads
+ * @fires tc-period-change - A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period
  */
 export abstract class TcChartElement<M, T = Row> extends TcElement {
   /** The heading, and the chart's name */
@@ -177,6 +193,12 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
   @property() accessor sync: string | undefined = undefined;
   /** The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never */
   @property({ attribute: "overall-total" }) accessor overallTotal: ChartTotal = "auto";
+  /** Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change */
+  @property({ attribute: false }) accessor periodOptions: readonly ChartPeriod[] = [];
+  /** The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() */
+  @property({ attribute: "current-period" }) accessor currentPeriod: string | undefined = undefined;
+  /** Device pixels per CSS pixel in Download as PNG and toPng() */
+  @property({ type: Number, attribute: "png-scale" }) accessor pngScale = 2;
 
   /** @internal The measured plot width; null until measured */
   @state() accessor measured: number | null = null;
@@ -507,11 +529,18 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
       const items = this.menuItems();
       return (this.menuFrom === "last" ? items.at(-1) : items[0]) ?? null;
     },
-    onClose: () => {
-      this.menuOpen = false;
-    },
+    onClose: () => this.closeMenu(false),
   });
   private menuFrom: "first" | "last" = "first";
+  /** @internal Download as PNG: being drawn, or failed (shown in the menu until tried again) */
+  @state() accessor pngState: "idle" | "pending" | "failed" = "idle";
+  private readonly periodMenu = new PeriodMenu(this, {
+    periods: () => this.periodOptions,
+    current: () => this.currentPeriod,
+    pick: (period) => {
+      if (this.emit<ChartPeriodChange>("tc-period-change", { period }, { cancelable: true })) this.currentPeriod = period;
+    },
+  });
   private menuItems() {
     return [...this.querySelectorAll<HTMLElement>(".tc-chart__menu [role='menuitem']")].filter((b) => b.getAttribute("aria-disabled") !== "true");
   }
@@ -522,6 +551,7 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
   }
   private closeMenu(refocus: boolean) {
     this.menuOpen = false;
+    if (this.pngState === "failed") this.pngState = "idle";
     if (this.menuPop.open) this.menuPop.close("api");
     if (refocus) void this.updateComplete.then(() => this.querySelector<HTMLElement>(".tc-chart__more")?.focus());
   }
@@ -563,6 +593,8 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
             ${item("tc-chart__toggle", table ? w.viewChart : w.viewTable, () => this.setView(table ? "chart" : "table"))}
             ${item("tc-chart__download", w.download, () => this.download("csv"), { format: "csv" })}
             ${item("tc-chart__download", w.downloadSvg, () => this.download("svg"), { format: "svg", disabled: this.measured === null })}
+            <button type="button" role="menuitem" tabindex="-1" class="tc-chart__menu-item tc-chart__download" data-format="png" data-state=${this.pngState} aria-busy=${ifDefined(this.pngState === "pending" ? "true" : undefined)} aria-disabled=${ifDefined(this.measured === null ? "true" : undefined)}
+              @click=${() => this.measured !== null && void this.downloadPng()}>${this.pngState === "pending" ? w.pngPending : this.pngState === "failed" ? w.pngFailed : w.downloadPng}</button>
           </div>`
         : nothing}`;
   }
@@ -669,6 +701,29 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
     }
   }
 
+  /** The drawing as a PNG picture at `pngScale` – what Download as PNG saves. Rejects (a ChartPngError) until the chart has drawn, or when the browser can't draw it */
+  toPng(): Promise<Blob> {
+    return svgToPng(this.toSvg(), { scale: this.pngScale, doc: this.ownerDocument });
+  }
+
+  /** Download as PNG: the menu stays open while it's drawn, and says so if it fails – picking it again retries */
+  private async downloadPng() {
+    if (this.pngState === "pending") return;
+    this.pngState = "pending";
+    let content: Blob;
+    try {
+      content = await this.toPng();
+    } catch {
+      this.pngState = "failed";
+      return;
+    }
+    this.pngState = "idle";
+    // Focus back on ⋮ – unless the menu was closed while the picture was drawn, and focus has moved on
+    this.closeMenu(this.menuOpen);
+    const filename = exportFileName(this.heading || this.kind, "png");
+    if (this.emit<ChartExport>("tc-export", { format: "png", content, filename }, { cancelable: true })) saveBlob(this.ownerDocument, content, filename);
+  }
+
   private download(format: "csv" | "svg") {
     const content = format === "csv" ? this.toCsv() : this.toSvg();
     if (!content) return;
@@ -719,6 +774,7 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
     const name = this.heading || this.kind;
     const activeEvent = this.active !== null ? ev[this.active] : null;
     const live =
+      (this.pngState === "failed" ? w.pngFailed : null) ??
       this.announcement() ??
       (this.via === "keyboard" && activeEvent
         ? fill(w.position, { label: activeEvent.series ? `${activeEvent.label} ${activeEvent.series}` : activeEvent.label, value: activeEvent.formatted ?? activeEvent.value ?? "", n: (this.active ?? 0) + 1, count: ev.length })
@@ -731,9 +787,7 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
           title: name,
           subtitle: this.description,
           id: `${id}-title`,
-          aside: has
-            ? html`${legend}${this.renderMenu(table)}`
-            : legend,
+          aside: html`${legend}${this.periodMenu.render(id, w.period)}${has ? this.renderMenu(table) : nothing}`,
         });
     const plot = html`<div
         class="tc-chart__plot"
@@ -831,6 +885,8 @@ const chartCss = /* css */ `
 .tc-chart__menu-item { display: flex; align-items: center; width: 100%; min-height: var(--tc-menu-item-h); margin: 0; padding: 0 var(--tc-menu-item-px); border: 0; border-radius: var(--tc-menu-item-radius); background: none; color: var(--tc-text-primary); font: inherit; font-size: var(--tc-menu-item-font-size); text-align: left; white-space: nowrap; cursor: pointer; outline: none; }
 .tc-chart__menu-item:hover, .tc-chart__menu-item:focus-visible { background: var(--tc-menu-item-hover); }
 .tc-chart__menu-item[aria-disabled="true"] { color: var(--tc-text-disabled); cursor: default; background: none; }
+.tc-chart__menu-item[data-state="pending"] { color: var(--tc-text-secondary); cursor: progress; }
+.tc-chart__menu-item[data-state="failed"] { color: var(--tc-status-danger-fg); }
 .tc-chart__body { padding: var(--tc-space-4); }
 .tc-chart__body { padding-top: var(--tc-space-2); }
 [data-chart][bare] .tc-chart__body { padding: 0; }
@@ -907,7 +963,10 @@ const chartCss = /* css */ `
  * The sheets every chart shares, by key: the chart base's, and those of the shared parts (xy, pie, brush), which add
  * themselves here. A chart adopts them all when it connects; the server renderer collects them
  */
-export const chartSheets = new Map<string, string>([["tc-chart", chartCss]]);
+export const chartSheets = new Map<string, string>([
+  ["tc-chart", chartCss],
+  ["tc-chart-period", periodCss],
+]);
 export function registerChartSheet(key: string, css: string) {
   chartSheets.set(key, css);
 }

@@ -3,6 +3,7 @@ import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcCandlestickChart, type CandlestickBrushChange } from "../../candlestick-chart";
 import type { ChartExport, ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
+import type { ChartPeriodChange } from "../../internal/chart/period";
 
 /** <tc-candlestick-chart> as React sees it: every property a prop, every event an on… prop */
 export const RawCandlestickChart = createComponent({
@@ -15,5 +16,6 @@ export const RawCandlestickChart = createComponent({
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
     onTcBrush: "tc-brush" as EventName<CustomEvent<CandlestickBrushChange>>,
     onTcExport: "tc-export" as EventName<CustomEvent<ChartExport>>,
+    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<ChartPeriodChange>>,
   },
 });

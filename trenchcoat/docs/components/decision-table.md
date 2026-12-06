@@ -446,13 +446,13 @@ condition is read with "met", "not met" or "no value", and a flagged rule has th
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.6 ms** | the gallery demo's data, 291 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of rules replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 27 ms | rules: first render, 4,965 nodes; update 8.2 ms |
-| 1,000 items | 297 ms | rules: first render, 49,245 nodes; update 171 ms |
+| First render | **4.2 ms** | the gallery demo's data, 291 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of rules replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 33 ms | rules: first render, 4,965 nodes; update 8.9 ms |
+| 1,000 items | 294 ms | rules: first render, 49,245 nodes; update 166 ms |
 
-1,000 items of rules: 297 ms. It renders every item, so a first render passes 50 ms (a long task) at about 170 items – page or filter longer lists.
+1,000 items of rules: 294 ms. It renders every item, so a first render passes 50 ms (a long task) at about 170 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

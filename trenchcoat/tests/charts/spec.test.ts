@@ -15,9 +15,9 @@ const LABS = [
 
 describe("chart specs", () => {
   test("every type maps to a chart tag, by name or tag, with ztd's aliases", () => {
-    expect(chartTypes.length).toBe(39);
-    // Area, stream, donut and lollipop are drawn by the line, pie and bar charts
-    expect(new Set(chartTypes.map((t) => t.tag)).size).toBe(35);
+    expect(chartTypes.length).toBe(46);
+    // Area, stream, donut, lollipop and raincloud are drawn by the line, pie and bar charts and the box plot
+    expect(new Set(chartTypes.map((t) => t.tag)).size).toBe(41);
     expect(chartType("tc-line-chart")?.type).toBe("line");
     expect(chartType("streamgraph")?.tag).toBe("tc-line-chart");
     expect(chartType("bar")?.tag).toBe("tc-bar-chart");
